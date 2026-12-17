@@ -1,0 +1,13 @@
+# Facit comes from Adobe Fonts: never commit or publish it (D-002)
+brand/fonts/facit/
+
+node_modules/
+dist/
+.vitepress/cache/
+docs/.vitepress/cache/
+docs/.vitepress/dist/
+test-results/
+playwright-report/
+.review/
+.DS_Store
+docs/public/brand/
