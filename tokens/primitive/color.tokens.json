@@ -1,0 +1,69 @@
+{
+  "color": {
+    "$type": "color",
+    "$description": "Brand and neutral colors. The logo colors are the anchors; the scales are OKLCH ramps with shared lightness steps, so the same step gives the same contrast in every hue (research/color-contrast.md §3.2). Steps ≥ 700 reach 7:1 on white.",
+    "brand": {
+      "blue": { "$value": "#1d71b8", "$description": "Logo blue (blue-600). Surfaces with white text (5.1:1), large type, icons. Never small text on light backgrounds." },
+      "yellow": { "$value": "#fcea10", "$description": "Logo yellow. Small accents only (< 10 % of an area): dots, highlight behind dark text, focus halo, details on dark surfaces. Never text or meaning on light backgrounds." },
+      "anthracite": { "$value": "#2f3033", "$description": "Logo anthracite: text, dark surfaces." },
+      "gray": { "$value": "#4a4a49", "$description": "Logo gray (K 85). Only inside the logo." },
+      "gray-light": { "$value": "#e3e3e3", "$description": "Logo gray on dark backgrounds; text in dark mode." }
+    },
+    "blue": {
+      "50": { "$value": "#edf7ff" },
+      "75": { "$value": "#e8f3fc", "$description": "Website's pale blue band (between 50 and 100)." },
+      "100": { "$value": "#daeeff" },
+      "200": { "$value": "#b8dffe" },
+      "300": { "$value": "#8cc4f0", "$description": "Website's light blue: links and actions in dark mode." },
+      "400": { "$value": "#60a3e6" },
+      "500": { "$value": "#3887d0" },
+      "600": { "$value": "{color.brand.blue}" },
+      "700": { "$value": "#11558e", "$description": "Links and primary actions on light backgrounds (7.7:1)." },
+      "800": { "$value": "#0d3f6b", "$description": "Navy: emphasis bands, headings." },
+      "900": { "$value": "#0a2c4b" },
+      "950": { "$value": "#061c31" }
+    },
+    "neutral": {
+      "0": { "$value": "#ffffff" },
+      "50": { "$value": "#f4f5f7" },
+      "100": { "$value": "#eaebed" },
+      "200": { "$value": "#d7d9dc" },
+      "300": { "$value": "#bcbec1" },
+      "400": { "$value": "#9d9ea2" },
+      "500": { "$value": "#818387" },
+      "600": { "$value": "#6c6e71" },
+      "700": { "$value": "#515356" },
+      "800": { "$value": "#3c3d41" },
+      "850": { "$value": "{color.brand.anthracite}" },
+      "900": { "$value": "#292b2e" },
+      "950": { "$value": "#18191b", "$description": "Background in dark mode; never pure black." }
+    },
+    "amber": {
+      "100": { "$value": "#fff3d3" },
+      "300": { "$value": "#fec766" },
+      "700": { "$value": "#854a00", "$description": "Warning text (7.1:1). Brand yellow never means warning." }
+    },
+    "red": {
+      "100": { "$value": "#ffedeb" },
+      "300": { "$value": "#f8a49d" },
+      "600": { "$value": "#cc2827" },
+      "700": { "$value": "#a51e24" }
+    },
+    "green": {
+      "100": { "$value": "#e2faee" },
+      "300": { "$value": "#79dbb2" },
+      "600": { "$value": "#038660" },
+      "700": { "$value": "#02684a" }
+    },
+    "chart": {
+      "$description": "Categorical chart colors (Okabe–Ito, association edition), in order of use. Always label directly; never green next to purple.",
+      "1": { "$value": "{color.brand.blue}" },
+      "2": { "$value": "#e69f00" },
+      "3": { "$value": "#56b4e9" },
+      "4": { "$value": "#009e73" },
+      "5": { "$value": "#d55e00" },
+      "6": { "$value": "#cc79a7" },
+      "7": { "$value": "{color.brand.anthracite}" }
+    }
+  }
+}

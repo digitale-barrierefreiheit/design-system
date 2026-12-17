@@ -1,0 +1,184 @@
+/*
+ * Content bricks: recurring elements of editorial content, each derived from the brand.
+ *
+ * - `.kicker`: a short label above a heading, introduced by a stripe of the logo.
+ * - `.lead`: the lead paragraph of a page or section.
+ * - `.prose`: running text with spacing, lists and headings; lists keep their semantics.
+ * - `.key-figures` / `.key-figure`: a few sourced figures; the number is set large in tabular
+ *   figures above a stripe that steps from blue to yellow, and the source is always stated.
+ * - `.quotation`: a quotation as a speech bubble: the bar along its starting edge runs on past
+ *   the text like the foot of the logo, towards the person who speaks.
+ * - `.steps`: an ordered list of real steps, numbered in large figures.
+ * - `.entry-list`: an index of links with a short description each (a `<dl>` whose groups are
+ *   `<div>`s), in two columns on wide screens (three entries: one row of three), divided by
+ *   hairlines instead of boxed as cards.
+ */
+@layer components {
+  .kicker {
+    @apply flex items-start gap-3 m-0 text-small font-semibold tracking-caps uppercase text-text;
+    font-feature-settings: var(--dbf-font-feature-screen-text), 'case' 1;
+
+    &::before {
+      @apply block h-[0.55em] w-8 shrink-0 rounded-s-stripe bg-ornament;
+      /* Centred on the first line of the kicker, also when it wraps. */
+      margin-block-start: calc((1lh - 0.55em) / 2);
+      content: '';
+    }
+  }
+
+  .lead {
+    @apply text-lead leading-lead font-normal max-w-reading;
+  }
+
+  /* Text is limited to a readable measure; examples, tables, code and lists with a class of their
+     own (bricks) may use the full width of the column. A plain wrapper <div> without a class, as
+     added by VitePress and many CMSs, is looked through. */
+  .prose,
+  .prose > div:only-child:not([class]) {
+    & > :is(p, h2, h3, h4, h5, h6, blockquote),
+    & > :is(ul, ol, dl):not([class]) {
+      @apply max-w-reading;
+    }
+
+    & > * + * {
+      @apply mt-5;
+    }
+
+    & > :is(h2, h3, h4) {
+      @apply mt-14 mb-0;
+    }
+
+    & > :is(h2, h3, h4) + * {
+      @apply mt-4;
+    }
+
+    & ul:not([class]) {
+      @apply list-disc ps-6 space-y-2;
+    }
+
+    & ol:not([class]) {
+      @apply list-decimal ps-6 space-y-2;
+    }
+
+    & :is(ul, ol):not([class]) > li::marker {
+      @apply text-ornament;
+    }
+  }
+
+  /* Brand emphasis of a key phrase in a heading or display text: the yellow marker stripe without
+     the meaning of <mark> (which screen readers announce as "markiert"). */
+  .key-phrase {
+    @apply marker dark:marker-underline;
+  }
+
+  .band-emphasis .key-phrase {
+    @apply marker-underline;
+  }
+
+  .key-figures {
+    @apply grid gap-x-12 gap-y-10 sm:grid-cols-2 m-0 p-0 list-none;
+  }
+
+  .key-figure {
+    @apply flex flex-col gap-3 m-0;
+  }
+
+  .key-figure-value {
+    @apply m-0 text-heading font-bold leading-none tracking-display;
+    font-size: clamp(var(--dbf-text-size-min-figure), 2rem + 3vw, var(--dbf-text-size-figure));
+    font-variant-numeric: tabular-nums lining-nums;
+
+    &::after {
+      @apply block mt-4 h-2 w-24 rounded-s-stripe;
+      content: '';
+      background: linear-gradient(
+        to right,
+        var(--dbf-color-brand-blue) 0 25%,
+        var(--dbf-color-blue-500) 25% 50%,
+        var(--dbf-color-blue-300) 50% 75%,
+        var(--dbf-color-brand-yellow) 75% 100%
+      );
+    }
+  }
+
+  .key-figure-label {
+    @apply m-0 font-semibold max-w-label;
+  }
+
+  .key-figure-source {
+    @apply m-0 text-small text-text-muted;
+  }
+
+  .quotation {
+    @apply relative m-0 grid gap-3 ps-6 max-w-reading;
+
+    /* One continuous line from the quote down to its source, like the foot of the speech bubble. */
+    &::before {
+      @apply absolute inset-s-0 inset-y-0 w-1 bg-ornament;
+      content: '';
+    }
+
+    & blockquote {
+      @apply m-0 font-semibold leading-heading text-heading tracking-display;
+      font-size: clamp(var(--dbf-text-size-min-h3), 1rem + 1.6vw, var(--dbf-text-size-quotation));
+    }
+
+    & blockquote p {
+      @apply m-0;
+    }
+
+    & figcaption {
+      @apply text-small;
+    }
+  }
+
+  .steps {
+    @apply grid gap-10 m-0 p-0 list-none;
+    counter-reset: step;
+
+    & > li {
+      @apply grid gap-x-6 gap-y-2 m-0 sm:grid-cols-[4rem_1fr];
+      counter-increment: step;
+    }
+
+    & > li::before {
+      @apply text-h2 font-bold leading-none text-ornament-text sm:row-span-2;
+      content: counter(step);
+      content: counter(step) / '';
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  .step-title {
+    @apply m-0 text-lead font-semibold text-heading;
+  }
+
+  .step-text {
+    @apply m-0;
+  }
+
+  .entry-list {
+    @apply grid gap-x-16 md:grid-cols-2 m-0 mt-8 p-0;
+
+    /* Exactly three entries stand in one row on wide screens instead of two plus one. */
+    &:has(> div:nth-child(3):last-child) {
+      @apply lg:grid-cols-3 lg:gap-x-12 print:grid-cols-1;
+    }
+
+    & > div {
+      @apply grid content-start gap-1 py-5 border-t border-border;
+    }
+
+    & dt {
+      @apply m-0 text-lead font-semibold;
+    }
+
+    & dd {
+      @apply m-0 max-w-caption;
+    }
+
+    & dt a {
+      @apply inline-flex items-center min-h-11;
+    }
+  }
+}

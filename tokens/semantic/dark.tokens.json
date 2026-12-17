@@ -1,0 +1,114 @@
+{
+  "color": {
+    "role": {
+      "$type": "color",
+      "$description": "Color roles in dark mode (screens only).",
+      "background": {
+        "$value": "{color.neutral.950}"
+      },
+      "surface-calm": {
+        "$value": "{color.neutral.900}"
+      },
+      "surface-emphasis": {
+        "$value": "{color.blue.900}"
+      },
+      "text": {
+        "$value": "{color.brand.gray-light}"
+      },
+      "text-muted": {
+        "$value": "{color.neutral.300}"
+      },
+      "heading": {
+        "$value": "{color.neutral.50}"
+      },
+      "link": {
+        "$value": "{color.blue.300}"
+      },
+      "link-hover": {
+        "$value": "{color.neutral.0}"
+      },
+      "calm-link": {
+        "$value": "{color.blue.300}",
+        "$description": "Links on the calm surface (navy in light mode: 7:1 on pale blue)."
+      },
+      "border": {
+        "$value": "{color.neutral.700}"
+      },
+      "border-control": {
+        "$value": "{color.neutral.400}"
+      },
+      "action": {
+        "$value": "{color.blue.300}"
+      },
+      "action-hover": {
+        "$value": "{color.blue.200}"
+      },
+      "on-action": {
+        "$value": "{color.neutral.950}"
+      },
+      "accent": {
+        "$value": "{color.brand.yellow}"
+      },
+      "on-accent": {
+        "$value": "{color.neutral.950}"
+      },
+      "ornament": {
+        "$value": "{color.blue.300}"
+      },
+      "ornament-text": {
+        "$value": "{color.blue.300}"
+      },
+      "emphasis-ornament": {
+        "$value": "{color.brand.yellow}"
+      },
+      "emphasis-ring": {
+        "$value": "{color.blue.800}"
+      },
+      "focus-inner": {
+        "$value": "{color.brand.yellow}"
+      },
+      "focus-outer": {
+        "$value": "{color.neutral.950}"
+      },
+      "emphasis-text": {
+        "$value": "{color.neutral.0}"
+      },
+      "emphasis-link": {
+        "$value": "{color.neutral.0}"
+      },
+      "emphasis-action": {
+        "$value": "{color.blue.300}"
+      },
+      "emphasis-action-hover": {
+        "$value": "{color.blue.200}"
+      },
+      "emphasis-on-action": {
+        "$value": "{color.neutral.950}"
+      },
+      "error": {
+        "$value": "{color.red.300}"
+      },
+      "error-surface": {
+        "$value": "{color.neutral.900}"
+      },
+      "warning": {
+        "$value": "{color.amber.300}"
+      },
+      "warning-surface": {
+        "$value": "{color.neutral.900}"
+      },
+      "success": {
+        "$value": "{color.green.300}"
+      },
+      "success-surface": {
+        "$value": "{color.neutral.900}"
+      },
+      "info": {
+        "$value": "{color.blue.300}"
+      },
+      "info-surface": {
+        "$value": "{color.neutral.900}"
+      }
+    }
+  }
+}

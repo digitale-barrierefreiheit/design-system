@@ -1,0 +1,117 @@
+/*
+ * Layout bricks: sections, bands and columns from which pages are assembled.
+ *
+ * - `.section`: a section of the page with the vertical rhythm of the system.
+ * - `.band` with `.band-calm` or `.band-emphasis`: a surface across the whole width that sets the
+ *   color roles for its content. The emphasis band shows a crisp segment of the logo's ring at
+ *   its edge (only in bands at least 48 rem wide, so it never crosses text); `.band-ring-start` moves it to the
+ *   starting edge; `.band-without-ring` leaves it out, e.g. behind the logo, which has its own ring.
+ * - `.table-scroll`: a keyboard-focusable region that lets a wide table scroll on its own.
+ * - `.page-content`: content width with side gutters.
+ * - `.reading`: running text limited to a readable line length (about 70 characters).
+ * - `.split`: two columns, the second wider (2 : 3), stacked on narrow screens; `.split-reverse`
+ *   puts the second column first on wide screens.
+ * - `.stack`: vertical rhythm between blocks of text.
+ */
+@layer components {
+  .page-content {
+    @apply page-width;
+  }
+
+  .section {
+    @apply py-(--dbf-layout-section-narrow) sm:py-section;
+    @apply print:py-6;
+  }
+
+  .band {
+    @apply relative isolate overflow-hidden bg-background text-text;
+    /* The ring motif asks for the band's own width, not the screen's: also in narrow columns. */
+    container-type: inline-size;
+  }
+
+  .band-calm {
+    --dbf-color-role-background: var(--dbf-color-role-surface-calm);
+    --dbf-color-role-link: var(--dbf-color-role-calm-link);
+    /* Muted text reaches only 6.9 : 1 on the calm surface; text keeps AAA there. */
+    --dbf-color-role-text-muted: var(--dbf-color-role-text);
+    @apply bg-surface-calm;
+  }
+
+  .band-emphasis {
+    --dbf-color-role-background: var(--dbf-color-role-surface-emphasis);
+    --dbf-color-role-text: var(--dbf-color-role-emphasis-text);
+    --dbf-color-role-heading: var(--dbf-color-role-emphasis-text);
+    --dbf-color-role-link: var(--dbf-color-role-emphasis-link);
+    --dbf-color-role-link-hover: var(--dbf-color-role-emphasis-link);
+    --dbf-color-role-action: var(--dbf-color-role-emphasis-action);
+    --dbf-color-role-action-hover: var(--dbf-color-role-emphasis-action-hover);
+    --dbf-color-role-on-action: var(--dbf-color-role-emphasis-on-action);
+    --dbf-color-role-border: color-mix(in oklab, var(--dbf-color-role-emphasis-text) 35%, transparent);
+    --dbf-color-role-text-muted: var(--dbf-color-role-emphasis-text);
+    --dbf-color-role-border-control: var(--dbf-color-role-emphasis-link);
+    --dbf-color-role-ornament: var(--dbf-color-role-emphasis-ornament);
+    --dbf-color-role-ornament-text: var(--dbf-color-role-emphasis-ornament);
+    @apply bg-surface-emphasis;
+
+    &::before {
+      @apply absolute -z-1 pointer-events-none motif-ring-outer text-emphasis-ring;
+      @apply print:hidden;
+      content: '';
+      /* Sized by the band's width (container units), so that it stays in the corner. */
+      inline-size: min(34rem, 42cqi);
+      aspect-ratio: 1;
+      inset-block-start: -40%;
+      inset-inline-end: calc(min(34rem, 42cqi) * -0.35);
+    }
+  }
+
+  /* Only where there is room beside the text does the ring shine through; never under text. */
+  @container (width < 48rem) {
+    .band-emphasis::before {
+      display: none;
+    }
+  }
+
+  .band-without-ring::before {
+    @apply hidden;
+  }
+
+  /* Yellow under white text is unreadable: on the emphasis band the marker becomes a yellow underline. */
+  .band-emphasis mark {
+    @apply marker-underline;
+  }
+
+  .table-scroll {
+    @apply max-w-full overflow-x-auto;
+  }
+
+  .band-ring-start::before {
+    inset-inline-start: calc(min(34rem, 42cqi) * -0.35);
+    inset-inline-end: auto;
+    inset-block-start: auto;
+    inset-block-end: -45%;
+    rotate: 180deg;
+  }
+
+  .reading {
+    @apply max-w-reading;
+  }
+
+  .split {
+    @apply grid gap-8 md:grid-cols-[2fr_3fr] md:gap-16 items-start;
+    /* Paper: one column in source order, with the same gap. */
+    @apply print:grid-cols-1 print:gap-8;
+  }
+
+  .split-reverse > :first-child {
+    @apply md:order-last print:order-none;
+  }
+
+  .stack {
+    @apply flex flex-col gap-6;
+
+    & > * {
+      @apply m-0;
+    }
+  }
+}

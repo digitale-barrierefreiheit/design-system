@@ -2,7 +2,7 @@
 
 Status: 17 December 2026. Author: research agent. Scope: technical foundations for the design system of Digitale Barrierefreiheit e.V. Versions below were checked against the npm registry and official release pages on this date, unless marked "verify".
 
-Decisions already taken by the association and used here: native apps use Jetpack Compose and SwiftUI. Inter (self-hosted, OFL) is the screen typeface. Facit is for print only. The manual is written in German and the repository docs in English. After review, the manual goes public on Azure Static Web Apps, with no third-party requests.
+Decisions already taken by the association and used here: native apps use Jetpack Compose and SwiftUI. Inter (self-hosted, OFL) is the screen typeface. Facit is for print only. The manual is written in German and the repository docs in English. After review, the manual goes public as a GitHub Page with the domain design.digitale-barrierefreiheit.org (D-022), with no third-party requests.
 
 ---
 

@@ -1,0 +1,78 @@
+---
+layout: home
+title: Über dieses Design-System
+---
+
+<section class="section page-content home-intro">
+  <p class="kicker">Design-System von Digitale Barrierefreiheit e.V.</p>
+  <h1>So sieht es aus, wenn wir <span class="key-phrase">digitaler Inklusion eine Stimme</span> geben.</h1>
+  <p class="lead">Dieses Handbuch beschreibt, wie unser Verein auftritt: auf Papier, am Bildschirm, in Videos, in sozialen Medien und in unserer App. Es ist für alle, die für uns gestalten, schreiben oder entwickeln – ob Mitglied, Agentur oder Druckerei.</p>
+</section>
+
+<section class="band band-emphasis band-without-ring">
+  <div class="section page-content">
+    <h2>Drei Dinge gelten immer</h2>
+    <dl class="entry-list">
+      <div>
+        <dt>Barrierefrei vor schön</dt>
+        <dd>Jede Gestaltung erfüllt mindestens die WCAG&nbsp;2.2 auf Stufe AA, die internationalen Regeln für barrierefreie Webinhalte. Fließtext erreicht einen Kontrast von 7&#8239;:&#8239;1. Eine Barriere in unserem eigenen Auftritt kostet uns Glaubwürdigkeit.</dd>
+      </div>
+      <div>
+        <dt>Vertraut bedienen, unverwechselbar aussehen</dt>
+        <dd>Navigation, Formulare und Buttons funktionieren so, wie Menschen es gewohnt sind. Wiedererkennbar machen uns die Motive aus unserem Logo, unsere Bilder und unsere Sprache.</dd>
+      </div>
+      <div>
+        <dt>Echte Menschen, echte Inhalte</dt>
+        <dd>Wir zeigen Menschen mit Einschränkungen als Handelnde, nicht als Objekte von Mitleid. Zahlen nennen ihre Quelle. Bilder aus KI-Generatoren verwenden wir nicht.</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<section class="section page-content">
+  <h2>Wo du anfängst</h2>
+  <dl class="entry-list">
+    <div>
+      <dt><a href="/marke/prinzipien">Haltung und Prinzipien</a></dt>
+      <dd>Wofür wir stehen und welche Regeln daraus für jede Gestaltung folgen.</dd>
+    </div>
+    <div>
+      <dt><a href="/marke/logo">Logo</a></dt>
+      <dd>Varianten, Schutzzone, Mindestgröße und was du nie mit dem Logo machst.</dd>
+    </div>
+    <div>
+      <dt><a href="/marke/farben">Farben</a></dt>
+      <dd>Blau, Gelb und Anthrazit – und welche Farbe auf welcher Fläche lesbar bleibt.</dd>
+    </div>
+    <div>
+      <dt><a href="/marke/typografie">Typografie</a></dt>
+      <dd>Facit auf Papier, Inter am Bildschirm – und warum bei uns das kleine „l“ einen Bogen hat.</dd>
+    </div>
+    <div>
+      <dt><a href="/marke/motive">Motive aus dem Logo</a></dt>
+      <dd>Ring, Sprechblase, Punkte und Streifen: was sie bedeuten und wie du sie einsetzt.</dd>
+    </div>
+    <div>
+      <dt><a href="/digital/bausteine">Bausteine für Seiten</a></dt>
+      <dd>Die CSS-Klassen, aus denen du Websites zusammensetzt – mit Beispielen.</dd>
+    </div>
+    <div>
+      <dt><a href="/komponenten/">Komponenten</a></dt>
+      <dd>Bedienelemente für Web, Android und iOS: wie sie aussehen, sich verhalten und heißen.</dd>
+    </div>
+  </dl>
+</section>
+
+<section class="section page-content">
+  <div class="split">
+    <figure class="quotation">
+      <blockquote><p>Inklusion beginnt online.</p></blockquote>
+      <figcaption>Leitsatz von Digitale&nbsp;Barrierefreiheit&nbsp;e.V.</figcaption>
+    </figure>
+    <div class="stack">
+      <h2>Ein Handbuch, das sich selbst prüft</h2>
+      <p>Dieses Handbuch ist mit den Bausteinen gebaut, die es beschreibt. Jede Seite wird automatisch auf Barrieren getestet: im hellen und im dunklen Modus, auf breiten und auf schmalen Bildschirmen.</p>
+      <p>Das Design-System entsteht in Etappen. Nach jeder Etappe prüft der Verein das Ergebnis und entscheidet, was als Nächstes kommt.</p>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,117 @@
+{
+  "color": {
+    "role": {
+      "$type": "color",
+      "$description": "Color roles on paper: no colored areas, links in text color.",
+      "background": {
+        "$value": "{color.neutral.0}"
+      },
+      "surface-calm": {
+        "$value": "{color.neutral.0}"
+      },
+      "surface-emphasis": {
+        "$value": "{color.neutral.0}"
+      },
+      "text": {
+        "$value": "{color.brand.anthracite}"
+      },
+      "text-muted": {
+        "$value": "{color.neutral.700}"
+      },
+      "heading": {
+        "$value": "{color.brand.anthracite}"
+      },
+      "link": {
+        "$value": "{color.brand.anthracite}"
+      },
+      "link-hover": {
+        "$value": "{color.brand.anthracite}"
+      },
+      "calm-link": {
+        "$value": "{color.brand.anthracite}",
+        "$description": "Links on the calm surface (navy in light mode: 7:1 on pale blue)."
+      },
+      "border": {
+        "$value": "{color.neutral.300}"
+      },
+      "border-control": {
+        "$value": "{color.neutral.600}"
+      },
+      "action": {
+        "$value": "{color.neutral.0}"
+      },
+      "action-hover": {
+        "$value": "{color.neutral.0}"
+      },
+      "on-action": {
+        "$value": "{color.brand.anthracite}"
+      },
+      "accent": {
+        "$value": "{color.brand.yellow}"
+      },
+      "on-accent": {
+        "$value": "{color.brand.anthracite}"
+      },
+      "ornament": {
+        "$value": "{color.brand.blue}",
+        "$description": "Brand blue on paper: decorative only."
+      },
+      "ornament-text": {
+        "$value": "{color.brand.anthracite}"
+      },
+      "emphasis-ornament": {
+        "$value": "{color.brand.anthracite}",
+        "$description": "The emphasis surface prints white: ornaments turn anthracite."
+      },
+      "emphasis-ring": {
+        "$value": "{color.blue.75}",
+        "$description": "Not printed."
+      },
+      "focus-inner": {
+        "$value": "{color.neutral.950}"
+      },
+      "focus-outer": {
+        "$value": "{color.brand.yellow}"
+      },
+      "emphasis-text": {
+        "$value": "{color.brand.anthracite}"
+      },
+      "emphasis-link": {
+        "$value": "{color.brand.anthracite}"
+      },
+      "emphasis-action": {
+        "$value": "{color.neutral.0}"
+      },
+      "emphasis-action-hover": {
+        "$value": "{color.neutral.0}"
+      },
+      "emphasis-on-action": {
+        "$value": "{color.brand.anthracite}"
+      },
+      "error": {
+        "$value": "{color.red.700}"
+      },
+      "error-surface": {
+        "$value": "{color.red.100}"
+      },
+      "warning": {
+        "$value": "{color.amber.700}"
+      },
+      "warning-surface": {
+        "$value": "{color.amber.100}"
+      },
+      "success": {
+        "$value": "{color.green.700}"
+      },
+      "success-surface": {
+        "$value": "{color.green.100}"
+      },
+      "info": {
+        "$value": "{color.blue.700}"
+      },
+      "info-surface": {
+        "$value": "{color.blue.75}"
+      }
+    }
+  }
+}

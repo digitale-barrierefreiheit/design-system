@@ -1,0 +1,21 @@
+{
+  "radius": {
+    "$type": "dimension",
+    "$description": "Corners. Most surfaces are crisp; roundness is reserved for things that are round in the logo (dots, stripe ends).",
+    "none": { "$value": { "value": 0, "unit": "rem" } },
+    "control": { "$value": { "value": 0.25, "unit": "rem" }, "$description": "Inputs, checkboxes." },
+    "stripe": { "$value": { "value": 999, "unit": "px" }, "$description": "The rounded end of the logo's stripes: buttons and highlights round only their leading end." }
+  },
+  "border": {
+    "$type": "dimension",
+    "hairline": { "$value": { "value": 1, "unit": "px" } },
+    "control": { "$value": { "value": 2, "unit": "px" }, "$description": "Borders of inputs and secondary buttons (≥ 3:1 contrast)." },
+    "accent": { "$value": { "value": 4, "unit": "px" } }
+  },
+  "focus": {
+    "$type": "dimension",
+    "$description": "Focus indicator (WCAG 2.4.13): neutral-950 outline with a yellow halo (swapped in dark mode), visible on every surface.",
+    "outline": { "$value": { "value": 3, "unit": "px" } },
+    "halo": { "$value": { "value": 6, "unit": "px" } }
+  }
+}

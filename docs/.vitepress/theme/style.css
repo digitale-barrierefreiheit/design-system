@@ -1,0 +1,7 @@
+/*
+ * Styles of the manual: Tailwind CSS, the design system and the frame of the manual, which is
+ * itself built from the design system's tokens.
+ */
+@import 'tailwindcss';
+@import '../../../packages/css/index.css';
+@import './manual.css';

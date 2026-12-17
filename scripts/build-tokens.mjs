@@ -1,0 +1,376 @@
+/**
+ * Builds the design tokens: reads the DTCG sources in tokens/ (primitive values and the semantic
+ * color roles per mode) and writes them for every platform:
+ *
+ * - packages/tokens/css/tokens.css: CSS custom properties `--dbf-*`, roles for light mode in
+ *   `:root`, dark mode in `@media screen and (prefers-color-scheme: dark)` and print in
+ *   `@media print`
+ * - packages/css/theme.css: the Tailwind CSS `@theme inline` block that maps the variables to
+ *   utilities, so that semantic classes can `@apply` them
+ * - packages/tokens/compose/DbfTokens.kt: Jetpack Compose values
+ * - packages/tokens/swift/DbfTokens.swift: SwiftUI values
+ * - packages/tokens/json/tokens.json: resolved values for other tools (Figma, Office, tests)
+ *
+ * @module
+ */
+import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+/** Root of the repository. */
+const root = join(dirname(fileURLToPath(import.meta.url)), '..')
+
+/** Modes of the semantic color roles, in the order in which their CSS is written. */
+const MODES = ['light', 'dark', 'print']
+
+/** Pixels per rem, used to convert rem to dp, sp and pt for the apps. */
+const PX_PER_REM = 16
+
+/**
+ * A flattened token: its path, type, value and description.
+ *
+ * @typedef {{ path: string[], type: string, value: unknown, description?: string }} Token
+ */
+
+/**
+ * Reads all `*.tokens.json` files of a folder and merges them into one tree.
+ *
+ * @param {string} folder - Folder relative to tokens/.
+ * @returns {object} The merged token tree.
+ */
+function readTree(folder) {
+  const dir = join(root, 'tokens', folder)
+  const tree = {}
+  for (const file of readdirSync(dir).filter((name) => name.endsWith('.tokens.json')).sort()) {
+    Object.assign(tree, JSON.parse(readFileSync(join(dir, file), 'utf8')))
+  }
+  return tree
+}
+
+/**
+ * Flattens a DTCG tree into tokens, inheriting `$type` from groups.
+ *
+ * @param {object} node - Group or token.
+ * @param {string[]} path - Path of the node.
+ * @param {string | undefined} inheritedType - `$type` of the nearest group.
+ * @returns {Token[]} All tokens below the node.
+ */
+function flatten(node, path = [], inheritedType = undefined) {
+  const type = node.$type ?? inheritedType
+  if ('$value' in node) {
+    return [{ path, type, value: node.$value, description: node.$description }]
+  }
+  return Object.entries(node)
+    .filter(([key]) => !key.startsWith('$'))
+    .flatMap(([key, child]) => flatten(child, [...path, key], type))
+}
+
+/**
+ * Builds the name of the CSS custom property of a token path.
+ *
+ * @param {string[]} path - Token path.
+ * @returns {string} The property name, e.g. `--dbf-color-brand-blue`.
+ */
+function cssName(path) {
+  return `--dbf-${path.join('-')}`
+}
+
+/**
+ * Resolves an alias such as `{color.brand.blue}` to the token it points to.
+ *
+ * @param {unknown} value - Token value.
+ * @param {Map<string, Token>} index - All primitive tokens by dotted path.
+ * @returns {Token | undefined} The referenced token, or none if the value is no alias.
+ * @throws {Error} If the alias points to no token.
+ */
+function aliasTarget(value, index) {
+  if (typeof value !== 'string' || !/^\{.+\}$/.test(value)) return undefined
+  const target = index.get(value.slice(1, -1))
+  if (!target) throw new Error(`Broken token reference ${value}`)
+  return target
+}
+
+/**
+ * Resolves a value through aliases to its final value.
+ *
+ * @param {unknown} value - Token value or alias.
+ * @param {Map<string, Token>} index - All primitive tokens by dotted path.
+ * @returns {unknown} The final value.
+ */
+function resolve(value, index) {
+  const target = aliasTarget(value, index)
+  return target ? resolve(target.value, index) : value
+}
+
+/**
+ * Formats a resolved token value as CSS.
+ *
+ * @param {Token} token - The token.
+ * @param {unknown} value - Its resolved value.
+ * @returns {string} The CSS value.
+ */
+function cssValue(token, value) {
+  if (Array.isArray(value) && token.type === 'cubicBezier') return `cubic-bezier(${value.join(', ')})`
+  if (Array.isArray(value)) return value.map((family) => (/\s/.test(family) ? `"${family}"` : family)).join(', ')
+  if (value && typeof value === 'object' && 'unit' in value) return `${value.value}${value.unit}`
+  return String(value)
+}
+
+/**
+ * Formats a token's value for CSS, keeping aliases as `var()` references.
+ *
+ * @param {Token} token - The token.
+ * @param {Map<string, Token>} index - All primitive tokens by dotted path.
+ * @returns {string} The CSS value.
+ */
+function cssValueWithReferences(token, index) {
+  const target = aliasTarget(token.value, index)
+  return target ? `var(${cssName(target.path)})` : cssValue(token, token.value)
+}
+
+/**
+ * Converts a dimension to density-independent units of the apps (dp, sp, pt).
+ *
+ * @param {{ value: number, unit: string }} dimension - The dimension.
+ * @returns {number | undefined} The size in dp/pt, or none for relative units such as em.
+ */
+function appUnits(dimension) {
+  if (dimension.unit === 'rem') return dimension.value * PX_PER_REM
+  if (['px', 'dp', 'pt'].includes(dimension.unit)) return dimension.value
+  return undefined
+}
+
+/**
+ * Builds a camel-case identifier from a token path.
+ *
+ * @param {string[]} path - Token path.
+ * @returns {string} The identifier, e.g. `colorBrandBlue`.
+ */
+function identifier(path) {
+  return path
+    .join('-')
+    .split(/[-_.]/)
+    .map((part, i) => (i === 0 ? part : part.charAt(0).toUpperCase() + part.slice(1)))
+    .join('')
+    .replace(/^(\d)/, '_$1')
+}
+
+/**
+ * Writes a generated file and creates its folder.
+ *
+ * @param {string} relativePath - Path relative to the repository root.
+ * @param {string} content - Content of the file.
+ */
+function write(relativePath, content) {
+  const file = join(root, relativePath)
+  mkdirSync(dirname(file), { recursive: true })
+  writeFileSync(file, content)
+}
+
+/** Notice at the top of every generated file. */
+const GENERATED = 'Generated by scripts/build-tokens.mjs from tokens/ – do not edit.'
+
+const primitives = flatten(readTree('primitive'))
+const primitiveIndex = new Map(primitives.map((token) => [token.path.join('.'), token]))
+const roles = Object.fromEntries(
+  MODES.map((mode) => [mode, flatten(JSON.parse(readFileSync(join(root, 'tokens', 'semantic', `${mode}.tokens.json`), 'utf8')))]),
+)
+
+const roleNames = roles.light.map((token) => token.path.join('.'))
+for (const mode of MODES) {
+  const names = roles[mode].map((token) => token.path.join('.'))
+  const missing = roleNames.filter((name) => !names.includes(name))
+  if (missing.length) throw new Error(`Mode ${mode} lacks roles: ${missing.join(', ')}`)
+}
+
+/**
+ * CSS declarations of a list of tokens.
+ *
+ * @param {Token[]} tokens - The tokens.
+ * @param {string} indent - Indentation of each line.
+ * @returns {string} One declaration per line.
+ */
+function declarations(tokens, indent) {
+  return tokens.map((token) => `${indent}${cssName(token.path)}: ${cssValueWithReferences(token, primitiveIndex)};`).join('\n')
+}
+
+/** Units that exist only in the apps (dp, pt) are not valid in CSS and stay out of it. */
+const webPrimitives = primitives.filter(
+  (token) => !(token.value && typeof token.value === 'object' && ['dp', 'pt'].includes(token.value.unit)),
+)
+
+write(
+  'packages/tokens/css/tokens.css',
+  `/* ${GENERATED} */
+
+:root {
+${declarations(webPrimitives, '  ')}
+
+${declarations(roles.light, '  ')}
+}
+
+@media screen and (prefers-color-scheme: dark) {
+  :root {
+${declarations(roles.dark, '    ')}
+  }
+}
+
+@media print {
+  :root {
+${declarations(roles.print, '    ')}
+  }
+}
+`,
+)
+
+/**
+ * Tailwind theme variables: which token groups become which utility namespaces.
+ *
+ * @type {Array<[string, (token: Token) => boolean, (token: Token) => string]>}
+ */
+const themeMappings = [
+  ['color', (t) => t.path[0] === 'color' && t.path[1] !== 'role', (t) => `--color-${t.path.slice(1).join('-')}`],
+  ['font family', (t) => t.path[0] === 'font' && t.path[1] === 'family', (t) => `--font-${t.path[2]}`],
+  ['font weight', (t) => t.path[0] === 'font' && t.path[1] === 'weight', (t) => `--font-weight-${t.path[2]}`],
+  ['text size', (t) => t.path[0] === 'text' && t.path[1] === 'size', (t) => `--text-${t.path[2]}`],
+  ['line height', (t) => t.path[0] === 'text' && t.path[1] === 'line-height', (t) => `--leading-${t.path[2]}`],
+  ['tracking', (t) => t.path[0] === 'text' && t.path[1] === 'tracking', (t) => `--tracking-${t.path[2]}`],
+  ['measure', (t) => t.path[0] === 'text' && t.path[1] === 'measure', (t) => `--container-${t.path[2]}`],
+  ['spacing', (t) => t.path[0] === 'layout' && !t.path[1].endsWith('-narrow') && t.path[1] !== 'page-max', (t) => `--spacing-${t.path[1]}`],
+  ['page width', (t) => t.path.join('.') === 'layout.page-max', () => '--container-page'],
+  ['radius', (t) => t.path[0] === 'radius', (t) => `--radius-${t.path[1]}`],
+  ['easing', (t) => t.path[0] === 'motion' && t.path[1] === 'easing', (t) => `--ease-${t.path[2]}`],
+]
+
+const themeLines = themeMappings.flatMap(([, include, name]) =>
+  primitives.filter(include).map((token) => `  ${name(token)}: var(${cssName(token.path)});`),
+)
+const roleLines = roles.light.map((token) => `  --color-${token.path.slice(2).join('-')}: var(${cssName(token.path)});`)
+
+write(
+  'packages/css/theme.css',
+  `/* ${GENERATED} */
+/* Maps the design tokens to Tailwind utilities. Values stay CSS variables, so color roles follow
+   the color scheme, print and surfaces that override them. */
+
+@theme inline {
+  --color-*: initial;
+  --font-*: initial;
+  --text-*: initial;
+  --radius-*: initial;
+  --color-white: var(--dbf-color-neutral-0);
+  --color-black: var(--dbf-color-neutral-950);
+  --color-transparent: transparent;
+  --color-current: currentColor;
+${themeLines.join('\n')}
+
+${roleLines.join('\n')}
+}
+`,
+)
+
+const colorTokens = (tokens) => tokens.filter((token) => token.type === 'color')
+
+/**
+ * Converts a hex color to a 0xAARRGGBB literal for Kotlin.
+ *
+ * @param {string} hex - Color such as `#1d71b8`.
+ * @returns {string} The Kotlin literal.
+ */
+function kotlinColor(hex) {
+  return `Color(0xFF${hex.replace('#', '').toUpperCase()})`
+}
+
+/**
+ * Converts a hex color to a SwiftUI `Color` initializer in sRGB.
+ *
+ * @param {string} hex - Color such as `#1d71b8`.
+ * @returns {string} The Swift expression.
+ */
+function swiftColor(hex) {
+  const [r, g, b] = [1, 3, 5].map((i) => (parseInt(hex.slice(i, i + 2), 16) / 255).toFixed(4))
+  return `Color(.sRGB, red: ${r}, green: ${g}, blue: ${b})`
+}
+
+const dimensionTokens = primitives.filter(
+  (token) => token.type === 'dimension' && appUnits(token.value) !== undefined && token.path[0] !== 'print',
+)
+
+const roleObject = (mode, format) =>
+  colorTokens(roles[mode])
+    .map((token) => `        ${format(identifier(token.path.slice(2)), resolve(token.value, primitiveIndex))}`)
+    .join('\n')
+
+write(
+  'packages/tokens/compose/DbfTokens.kt',
+  `// ${GENERATED}
+package org.digitale_barrierefreiheit.design
+
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+
+/** Design tokens of Digitale Barrierefreiheit e.V. for Jetpack Compose. */
+object DbfTokens {
+    /** Brand and neutral colors. */
+    object Colors {
+${colorTokens(primitives).map((t) => `        val ${identifier(t.path.slice(1))} = ${kotlinColor(resolve(t.value, primitiveIndex))}`).join('\n')}
+    }
+
+    /** Color roles in light mode. */
+    object LightRoles {
+${roleObject('light', (name, hex) => `val ${name} = ${kotlinColor(hex)}`)}
+    }
+
+    /** Color roles in dark mode. */
+    object DarkRoles {
+${roleObject('dark', (name, hex) => `val ${name} = ${kotlinColor(hex)}`)}
+    }
+
+    /** Sizes: spacing, targets, radii in dp; text sizes in sp. */
+    object Sizes {
+${dimensionTokens.map((t) => `        val ${identifier(t.path)} = ${appUnits(t.value)}.${t.path[0] === 'text' ? 'sp' : 'dp'}`).join('\n')}
+    }
+}
+`,
+)
+
+write(
+  'packages/tokens/swift/DbfTokens.swift',
+  `// ${GENERATED}
+import SwiftUI
+
+/// Design tokens of Digitale Barrierefreiheit e.V. for SwiftUI.
+public enum DbfTokens {
+    /// Brand and neutral colors.
+    public enum Colors {
+${colorTokens(primitives).map((t) => `        public static let ${identifier(t.path.slice(1))} = ${swiftColor(resolve(t.value, primitiveIndex))}`).join('\n')}
+    }
+
+    /// Color roles in light mode.
+    public enum LightRoles {
+${roleObject('light', (name, hex) => `    public static let ${name} = ${swiftColor(hex)}`)}
+    }
+
+    /// Color roles in dark mode.
+    public enum DarkRoles {
+${roleObject('dark', (name, hex) => `    public static let ${name} = ${swiftColor(hex)}`)}
+    }
+
+    /// Sizes in points. Text sizes are base sizes that scale with Dynamic Type.
+    public enum Sizes {
+${dimensionTokens.map((t) => `        public static let ${identifier(t.path)}: CGFloat = ${appUnits(t.value)}`).join('\n')}
+    }
+}
+`,
+)
+
+const resolvedTree = {
+  primitive: Object.fromEntries(primitives.map((t) => [t.path.join('.'), cssValue(t, resolve(t.value, primitiveIndex))])),
+  roles: Object.fromEntries(
+    MODES.map((mode) => [mode, Object.fromEntries(roles[mode].map((t) => [t.path.join('.'), cssValue(t, resolve(t.value, primitiveIndex))]))]),
+  ),
+}
+write('packages/tokens/json/tokens.json', `${JSON.stringify(resolvedTree, null, 2)}\n`)
+
+console.log(`Built ${primitives.length} primitive tokens and ${roleNames.length} color roles in ${MODES.length} modes.`)

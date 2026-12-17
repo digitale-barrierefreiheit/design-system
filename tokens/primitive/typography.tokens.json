@@ -1,0 +1,284 @@
+{
+  "font": {
+    "$description": "Typefaces (D-002): Inter on screens, Facit on paper. Weights map 1:1 between them.",
+    "family": {
+      "$type": "fontFamily",
+      "screen": {
+        "$value": [
+          "Inter",
+          "Inter Fallback",
+          "Arial",
+          "sans-serif"
+        ],
+        "$description": "Inter 4.1 variable, self-hosted (SIL OFL). Everything seen on a screen."
+      },
+      "print": {
+        "$value": [
+          "Facit",
+          "Inter",
+          "Arial",
+          "sans-serif"
+        ],
+        "$description": "Facit (Adobe Fonts). Everything printed on paper and PDFs of print documents. Never embedded in websites or apps."
+      },
+      "mono": {
+        "$value": [
+          "JetBrains Mono",
+          "ui-monospace",
+          "Consolas",
+          "monospace"
+        ],
+        "$description": "Code only, never data."
+      }
+    },
+    "weight": {
+      "$type": "fontWeight",
+      "regular": {
+        "$value": 400
+      },
+      "semibold": {
+        "$value": 600,
+        "$description": "Emphasis in running text, labels, buttons."
+      },
+      "bold": {
+        "$value": 700,
+        "$description": "Headings."
+      },
+      "extrabold": {
+        "$value": 800,
+        "$description": "Display headlines only, never running text."
+      }
+    },
+    "feature": {
+      "screen-text": {
+        "$type": "string",
+        "$value": "\"cv05\" 1, \"cv08\" 1",
+        "$description": "Inter: tailed l (cv05) and serifed capital I (cv08) so that I, l and 1 never look alike. Never ss02/ss04: they swap the ß."
+      },
+      "screen-data": {
+        "$type": "string",
+        "$value": "\"cv05\" 1, \"cv08\" 1, \"zero\" 1, \"tnum\" 1",
+        "$description": "Codes, IBANs, membership numbers, form input of identifiers: slashed zero and tabular figures."
+      }
+    },
+    "print-size-factor": {
+      "$type": "number",
+      "$value": 1.09,
+      "$description": "Facit has a smaller x-height (0.499 em) than Inter (0.546 em): set Facit 9 % larger for the same apparent size."
+    }
+  },
+  "text": {
+    "$description": "Screen type scale in rem (1 rem = 16 px). Ratio about 1.25; fluid steps use clamp() with a rem term and max ≤ 2.5 × min (WCAG 1.4.4). No text below 1 rem on screen except legal footnotes (0.875 rem).",
+    "size": {
+      "$type": "dimension",
+      "fine": {
+        "$value": {
+          "value": 0.875,
+          "unit": "rem"
+        },
+        "$description": "Legal footnotes only. Never for interactive labels."
+      },
+      "small": {
+        "$value": {
+          "value": 1,
+          "unit": "rem"
+        },
+        "$description": "Meta information, captions, labels."
+      },
+      "body": {
+        "$value": {
+          "value": 1.125,
+          "unit": "rem"
+        },
+        "$description": "Running text (18 px)."
+      },
+      "lead": {
+        "$value": {
+          "value": 1.375,
+          "unit": "rem"
+        },
+        "$description": "Lead paragraphs, h4."
+      },
+      "h3": {
+        "$value": {
+          "value": 1.75,
+          "unit": "rem"
+        }
+      },
+      "h2": {
+        "$value": {
+          "value": 2.75,
+          "unit": "rem"
+        },
+        "$description": "Fluid from 1.875 rem (narrow) to 2.75 rem (wide)."
+      },
+      "h1": {
+        "$value": {
+          "value": 4,
+          "unit": "rem"
+        },
+        "$description": "Fluid from 2.375 rem to 4 rem."
+      },
+      "display": {
+        "$value": {
+          "value": 5.5,
+          "unit": "rem"
+        },
+        "$description": "Fluid from 2.75 rem to 5.5 rem. Campaign headlines, at least 3 × body size."
+      },
+      "quotation": {
+        "$value": {
+          "value": 2.25,
+          "unit": "rem"
+        },
+        "$description": "Pull quotes (.quotation)."
+      },
+      "figure": {
+        "$value": {
+          "value": 4.5,
+          "unit": "rem"
+        },
+        "$description": "Key figures; fluid from text.size-min.figure."
+      }
+    },
+    "size-min": {
+      "$type": "dimension",
+      "h3": {
+        "$value": {
+          "value": 1.375,
+          "unit": "rem"
+        }
+      },
+      "h2": {
+        "$value": {
+          "value": 1.875,
+          "unit": "rem"
+        }
+      },
+      "h1": {
+        "$value": {
+          "value": 2.375,
+          "unit": "rem"
+        }
+      },
+      "display": {
+        "$value": {
+          "value": 2.75,
+          "unit": "rem"
+        }
+      },
+      "figure": {
+        "$value": {
+          "value": 2.75,
+          "unit": "rem"
+        }
+      }
+    },
+    "line-height": {
+      "$type": "number",
+      "body": {
+        "$value": 1.55
+      },
+      "heading": {
+        "$value": 1.15
+      },
+      "display": {
+        "$value": 1.05
+      },
+      "print-body": {
+        "$value": 1.4
+      },
+      "lead": {
+        "$value": 1.45
+      }
+    },
+    "tracking": {
+      "$type": "dimension",
+      "display": {
+        "$value": {
+          "value": -0.01,
+          "unit": "em"
+        },
+        "$description": "Inter Display at display sizes; never tighter."
+      },
+      "caps": {
+        "$value": {
+          "value": 0.07,
+          "unit": "em"
+        },
+        "$description": "All-caps labels (max. three words)."
+      }
+    },
+    "measure": {
+      "$type": "dimension",
+      "reading": {
+        "$value": {
+          "value": 34,
+          "unit": "em"
+        },
+        "$description": "About 70 characters of Inter; WCAG 1.4.8 limit is 80."
+      },
+      "easy": {
+        "$value": {
+          "value": 24,
+          "unit": "em"
+        },
+        "$description": "Leichte Sprache: at most about 45 characters per line."
+      },
+      "caption": {
+        "$value": {
+          "value": 22,
+          "unit": "em"
+        },
+        "$description": "Short descriptions beside a title, e.g. in the entry list."
+      },
+      "label": {
+        "$value": {
+          "value": 12,
+          "unit": "em"
+        },
+        "$description": "Labels under key figures."
+      }
+    }
+  },
+  "print": {
+    "$description": "Print type sizes in pt (Facit).",
+    "size": {
+      "$type": "dimension",
+      "footnote": {
+        "$value": {
+          "value": 9,
+          "unit": "pt"
+        }
+      },
+      "body": {
+        "$value": {
+          "value": 11.5,
+          "unit": "pt"
+        },
+        "$description": "Reports, letters, official documents."
+      },
+      "body-inclusive": {
+        "$value": {
+          "value": 14,
+          "unit": "pt"
+        },
+        "$description": "Flyers and material aimed at people with low vision or reading difficulties."
+      },
+      "large-print": {
+        "$value": {
+          "value": 18,
+          "unit": "pt"
+        },
+        "$description": "Large-print editions; never below 16 pt."
+      },
+      "easy-language": {
+        "$value": {
+          "value": 16,
+          "unit": "pt"
+        },
+        "$description": "Leichte Sprache."
+      }
+    }
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "color": {
+    "role": {
+      "$type": "color",
+      "$description": "Color roles on screens in light mode.",
+      "background": {
+        "$value": "{color.neutral.0}"
+      },
+      "surface-calm": {
+        "$value": "{color.blue.75}"
+      },
+      "surface-emphasis": {
+        "$value": "{color.blue.800}"
+      },
+      "text": {
+        "$value": "{color.brand.anthracite}"
+      },
+      "text-muted": {
+        "$value": "{color.neutral.700}"
+      },
+      "heading": {
+        "$value": "{color.blue.800}"
+      },
+      "link": {
+        "$value": "{color.blue.700}"
+      },
+      "link-hover": {
+        "$value": "{color.blue.800}"
+      },
+      "calm-link": {
+        "$value": "{color.blue.800}",
+        "$description": "Links on the calm surface (navy in light mode: 7:1 on pale blue)."
+      },
+      "border": {
+        "$value": "{color.neutral.300}"
+      },
+      "border-control": {
+        "$value": "{color.neutral.600}"
+      },
+      "action": {
+        "$value": "{color.blue.700}"
+      },
+      "action-hover": {
+        "$value": "{color.blue.800}"
+      },
+      "on-action": {
+        "$value": "{color.neutral.0}"
+      },
+      "accent": {
+        "$value": "{color.brand.yellow}"
+      },
+      "on-accent": {
+        "$value": "{color.brand.anthracite}"
+      },
+      "ornament": {
+        "$value": "{color.brand.blue}",
+        "$description": "Decorative shapes from the logo next to text: kicker stripe, quotation line, list markers (non-text, ≥ 3:1)."
+      },
+      "ornament-text": {
+        "$value": "{color.blue.700}",
+        "$description": "Numerals set as ornament, e.g. step numbers (text, ≥ 7:1)."
+      },
+      "emphasis-ornament": {
+        "$value": "{color.brand.yellow}",
+        "$description": "Ornaments and numerals on the emphasis surface."
+      },
+      "emphasis-ring": {
+        "$value": "{color.blue.700}",
+        "$description": "Ring motif shining through the emphasis surface (decorative, deliberately low contrast)."
+      },
+      "focus-inner": {
+        "$value": "{color.neutral.950}"
+      },
+      "focus-outer": {
+        "$value": "{color.brand.yellow}"
+      },
+      "emphasis-text": {
+        "$value": "{color.neutral.0}"
+      },
+      "emphasis-link": {
+        "$value": "{color.neutral.0}"
+      },
+      "emphasis-action": {
+        "$value": "{color.blue.300}"
+      },
+      "emphasis-action-hover": {
+        "$value": "{color.blue.200}"
+      },
+      "emphasis-on-action": {
+        "$value": "{color.neutral.950}"
+      },
+      "error": {
+        "$value": "{color.red.700}"
+      },
+      "error-surface": {
+        "$value": "{color.red.100}"
+      },
+      "warning": {
+        "$value": "{color.amber.700}"
+      },
+      "warning-surface": {
+        "$value": "{color.amber.100}"
+      },
+      "success": {
+        "$value": "{color.green.700}"
+      },
+      "success-surface": {
+        "$value": "{color.green.100}"
+      },
+      "info": {
+        "$value": "{color.blue.700}"
+      },
+      "info-surface": {
+        "$value": "{color.blue.75}"
+      }
+    }
+  }
+}

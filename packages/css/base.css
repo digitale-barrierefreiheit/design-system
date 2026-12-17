@@ -1,0 +1,113 @@
+/*
+ * Base styles of plain HTML elements: typography, links, lists, tables and the focus indicator.
+ * Colors come only from the color roles, so that surfaces can override them for their content.
+ */
+@layer base {
+  html {
+    color-scheme: light dark;
+    -webkit-text-size-adjust: 100%;
+
+    @media print {
+      color-scheme: light;
+    }
+  }
+
+  body {
+    @apply bg-background text-text font-screen text-body leading-body;
+    font-feature-settings: var(--dbf-font-feature-screen-text);
+    font-optical-sizing: auto;
+    overflow-wrap: break-word;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+
+    @media print {
+      @apply font-print;
+    }
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply text-heading font-bold leading-heading text-balance;
+  }
+
+  h1 {
+    font-size: clamp(var(--dbf-text-size-min-h1), 1.4rem + 3.6vw, var(--dbf-text-size-h1));
+    @apply tracking-display;
+  }
+
+  h2 {
+    font-size: clamp(var(--dbf-text-size-min-h2), 1.3rem + 2vw, var(--dbf-text-size-h2));
+    @apply tracking-display;
+  }
+
+  h3 {
+    font-size: clamp(var(--dbf-text-size-min-h3), 1.1rem + 1vw, var(--dbf-text-size-h3));
+  }
+
+  h4 {
+    @apply text-lead font-semibold;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a {
+    @apply text-link underline decoration-1 underline-offset-[0.2em];
+
+    &:hover {
+      @apply text-link-hover decoration-2;
+    }
+  }
+
+  :focus-visible {
+    @apply focus-ring;
+  }
+
+  strong,
+  b {
+    @apply font-semibold;
+  }
+
+  mark {
+    @apply marker dark:marker-underline;
+  }
+
+  code,
+  kbd,
+  samp {
+    @apply font-mono;
+    /* Slightly smaller than the text around it, never below 1 rem. */
+    font-size: max(0.9em, 1rem);
+  }
+
+  pre {
+    @apply max-w-full overflow-x-auto;
+  }
+
+  table {
+    @apply w-full border-collapse;
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  th,
+  td {
+    @apply border-b border-border p-3 text-start align-top;
+  }
+
+  th {
+    @apply font-semibold;
+  }
+
+  hr {
+    @apply my-12 border-0 border-t-2 border-border;
+  }
+
+  img,
+  svg,
+  video {
+    @apply max-w-full h-auto;
+  }
+}

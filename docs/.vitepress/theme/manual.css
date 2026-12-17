@@ -1,0 +1,230 @@
+/*
+ * Frame of the manual: skip link, header, chapter navigation, main content, footer and the
+ * elements that only the manual needs (examples, color swatches).
+ */
+@layer components {
+  .skip-link {
+    @apply sr-only;
+
+    &:focus {
+      @apply not-sr-only fixed top-4 inset-s-4 z-50 px-6 py-3 bg-background text-text font-semibold;
+    }
+  }
+
+  .manual-header {
+    @apply border-b border-border;
+  }
+
+  .manual-header-bar {
+    @apply page-width flex flex-wrap items-center gap-x-6 gap-y-2 min-h-20 py-3;
+  }
+
+  .manual-logo {
+    @apply flex items-center min-h-11;
+
+    & img {
+      @apply block w-48 h-auto;
+    }
+  }
+
+  .manual-name {
+    @apply m-0 text-lead font-semibold text-heading sm:ps-6 sm:border-s-2 sm:border-border;
+  }
+
+  .manual-body {
+    @apply page-width grid gap-x-16 lg:grid-cols-[15rem_minmax(0,1fr)];
+  }
+
+  .chapter-navigation {
+    @apply pt-6 lg:pt-12 print:hidden;
+  }
+
+  .chapter-disclosure {
+    @apply lg:sticky lg:top-6;
+
+    & > summary {
+      @apply flex items-center justify-between gap-4 min-h-12 px-4 border-(length:--dbf-border-control) border-border-control;
+      @apply font-semibold cursor-pointer list-none lg:hidden;
+
+      /* A chevron shows that the list opens and closes. */
+      &::after {
+        @apply size-[0.6em] border-e-2 border-b-2 border-current rotate-45 -translate-y-1/4;
+        @apply motion-safe:transition-transform motion-safe:duration-(--dbf-motion-duration-quick);
+        content: '';
+      }
+
+      &::-webkit-details-marker {
+        display: none;
+      }
+    }
+
+    &[open] > summary::after {
+      @apply rotate-[225deg] translate-y-1/4;
+    }
+  }
+
+  .chapter {
+    @apply mt-8 first-of-type:mt-4 lg:first-of-type:mt-0;
+
+    & ul {
+      @apply m-0 mt-2 p-0 list-none;
+    }
+
+    & a {
+      @apply flex items-center min-h-11 py-1 ps-4 -ms-4 border-s-4 border-transparent no-underline text-text;
+
+      &:hover {
+        @apply underline text-link-hover;
+      }
+
+      &[aria-current='page'] {
+        @apply border-ornament font-semibold text-heading;
+      }
+    }
+  }
+
+  .chapter-title {
+    @apply m-0 text-small font-semibold tracking-caps uppercase text-text-muted;
+  }
+
+  .manual-main {
+    @apply min-w-0 pt-10 pb-24 lg:pt-12 outline-none;
+  }
+
+  .manual-body.is-home {
+    @apply block max-w-none px-0 overflow-x-clip;
+
+    & .manual-main {
+      @apply p-0;
+    }
+
+    & .chapter-navigation {
+      @apply hidden;
+    }
+  }
+
+  .manual-footer {
+    @apply border-t border-border py-10;
+  }
+
+  .manual-footer-content {
+    @apply page-width flex flex-wrap items-center justify-between gap-6 text-small;
+
+    & p {
+      @apply m-0;
+    }
+
+    & ul {
+      @apply m-0 p-0 flex flex-wrap gap-x-6 list-none;
+    }
+
+    & a {
+      @apply inline-flex items-center min-h-11;
+    }
+  }
+
+  .example {
+    @apply my-8 border border-border;
+  }
+
+  .example-stage {
+    @apply p-8;
+    /* Examples print with their surfaces, so that shapes such as buttons stay recognizable. */
+    print-color-adjust: exact;
+  }
+
+  .example-caption {
+    @apply m-0 px-4 py-2 border-t border-border text-small text-text-muted;
+  }
+
+  .swatches {
+    @apply grid gap-4 sm:grid-cols-2 xl:grid-cols-3 m-0 p-0 list-none max-w-none;
+  }
+
+  .swatch {
+    @apply m-0 border border-border;
+  }
+
+  .swatch-color {
+    @apply h-24 border-b border-border forced:border-[CanvasText];
+    /* The swatch shows a real color: keep it in forced colors. */
+    forced-color-adjust: none;
+  }
+
+  .swatch-text {
+    @apply p-4 text-small;
+
+    & p {
+      @apply m-0;
+    }
+
+    & code {
+      @apply font-semibold;
+    }
+  }
+
+  .home-intro {
+    @apply relative isolate pt-16 sm:pt-24;
+
+    /* The ring of the logo in the open space beside the headline, bleeding off the screen edge.
+       It is the only ring of this view: the band below has none (.band-without-ring). */
+    &::after {
+      @apply absolute -z-1 motif-ring-outer text-blue-75 dark:text-neutral-900 print:hidden;
+      @apply hidden lg:block;
+      content: '';
+      inline-size: 30rem;
+      aspect-ratio: 1;
+      inset-block-start: 2rem;
+      inset-inline-end: -10rem;
+    }
+
+    & h1 {
+      @apply mt-6 mb-0 max-w-[18ch] text-[clamp(var(--dbf-text-size-min-display),1.6rem+4.6vw,var(--dbf-text-size-display))] leading-display;
+    }
+
+    & .lead {
+      @apply mt-8;
+    }
+  }
+
+  /* Code samples: a quiet surface, scrolling on their own; the language as a small label. */
+  .prose [class*='language-'] {
+    @apply relative my-6 border border-border bg-neutral-50 dark:bg-neutral-900 print:bg-transparent;
+
+    & > .lang {
+      @apply block px-4 pt-3 text-small font-semibold tracking-caps uppercase text-text-muted;
+    }
+
+    & pre {
+      @apply m-0 px-4 pt-2 pb-4 overflow-x-auto leading-body;
+    }
+
+    & code {
+      @apply text-text;
+    }
+  }
+
+  /* On paper, buttons in examples stay visible, so that no example prints as an empty frame. */
+  .example-stage :is(.button, .button-secondary, .button-quiet, .call-to-action) {
+    @apply print:inline-flex;
+  }
+
+  /* Shows the focus indicator statically, so that screenshots and print show the focus state. */
+  .demo-focus {
+    @apply focus-ring;
+  }
+}
+
+@layer components {
+  /* Class and token names in tables stay on one line; wide tables scroll in .table-scroll. */
+  .prose :is(td, th) code {
+    @apply whitespace-nowrap;
+  }
+}
+
+@layer components {
+  /* Square logo proposals (app icons, avatars) on a white stage get a hairline edge. */
+  .example-stage :is(img[src*='/proposals/app-icon'], img[src*='/proposals/avatar']) {
+    @apply border border-border;
+  }
+}

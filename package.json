@@ -1,0 +1,33 @@
+{
+  "name": "@digitale-barrierefreiheit/design-system-repo",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22.22"
+  },
+  "scripts": {
+    "tokens:build": "node scripts/build-tokens.mjs && node scripts/sync-docs-assets.mjs",
+    "docs:dev": "npm run tokens:build && vitepress dev docs",
+    "docs:build": "npm run tokens:build && vitepress build docs",
+    "docs:preview": "vitepress preview docs --port 4173",
+    "test:unit": "vitest run",
+    "test:e2e": "playwright test",
+    "test": "npm run test:unit && npm run docs:build && npm run test:e2e",
+    "review:shots": "node scripts/screenshots.mjs",
+    "format": "prettier --write ."
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.0",
+    "@tailwindcss/vite": "4.3.5",
+    "culori": "^4.0.2",
+    "prettier": "^3.10.3",
+    "tailwindcss": "4.3.5",
+    "vitepress": "2.0.0-alpha.21",
+    "vitest": "^5.1.2",
+    "vue": "^3.5.47"
+  }
+}

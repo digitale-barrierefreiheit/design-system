@@ -1,0 +1,14 @@
+{
+  "name": "@digitale-barrierefreiheit/css",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Tailwind CSS v4 design-system package of Digitale Barrierefreiheit e.V.: tokens, base styles, semantic bricks and component classes.",
+  "type": "module",
+  "exports": {
+    ".": "./index.css",
+    "./*": "./*"
+  },
+  "peerDependencies": {
+    "tailwindcss": "^4.3.5"
+  }
+}

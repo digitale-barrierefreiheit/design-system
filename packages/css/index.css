@@ -1,0 +1,17 @@
+/*
+ * Design system of Digitale Barrierefreiheit e.V. for Tailwind CSS v4.
+ *
+ * Usage in a consuming project (which imports Tailwind CSS itself, exactly once):
+ *
+ *   @import 'tailwindcss';
+ *   @import '@digitale-barrierefreiheit/css';
+ *
+ * Markup then uses only the semantic classes of this package, never Tailwind utilities.
+ */
+@import './reference.css';
+@import './fonts.css';
+@import '../tokens/css/tokens.css';
+@import './base.css';
+@import './bricks/layout.css';
+@import './bricks/content.css';
+@import './components/button.css';

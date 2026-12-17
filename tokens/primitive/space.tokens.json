@@ -1,0 +1,34 @@
+{
+  "space": {
+    "$type": "dimension",
+    "$description": "Spacing scale on a 4 px base. Groups are held together by small steps, separated by large ones (proximity: space within a group ≤ ½ the space between groups).",
+    "1": { "$value": { "value": 0.25, "unit": "rem" } },
+    "2": { "$value": { "value": 0.5, "unit": "rem" } },
+    "3": { "$value": { "value": 0.75, "unit": "rem" } },
+    "4": { "$value": { "value": 1, "unit": "rem" } },
+    "6": { "$value": { "value": 1.5, "unit": "rem" } },
+    "8": { "$value": { "value": 2, "unit": "rem" } },
+    "12": { "$value": { "value": 3, "unit": "rem" } },
+    "16": { "$value": { "value": 4, "unit": "rem" } },
+    "24": { "$value": { "value": 6, "unit": "rem" } },
+    "32": { "$value": { "value": 8, "unit": "rem" } }
+  },
+  "layout": {
+    "$type": "dimension",
+    "$description": "Layout spacing that grows on wider screens (narrow → wide, breakpoint 40 rem), as on the website.",
+    "gutter": { "$value": { "value": 2.25, "unit": "rem" }, "$description": "Side margins of the content; 1.25 rem on narrow screens." },
+    "gutter-narrow": { "$value": { "value": 1.25, "unit": "rem" } },
+    "section": { "$value": { "value": 6, "unit": "rem" }, "$description": "Between sections; 3.5 rem on narrow screens." },
+    "section-narrow": { "$value": { "value": 3.5, "unit": "rem" } },
+    "card": { "$value": { "value": 2, "unit": "rem" }, "$description": "Inside cards and tiles; 1.5 rem on narrow screens." },
+    "card-narrow": { "$value": { "value": 1.5, "unit": "rem" } },
+    "page-max": { "$value": { "value": 80, "unit": "rem" }, "$description": "Maximum width of the page content (1280 px)." }
+  },
+  "target": {
+    "$type": "dimension",
+    "$description": "Minimum sizes of interactive targets (WCAG 2.5.5 AAA).",
+    "web": { "$value": { "value": 2.75, "unit": "rem" }, "$description": "44 CSS px." },
+    "android": { "$value": { "value": 48, "unit": "dp" } },
+    "ios": { "$value": { "value": 44, "unit": "pt" } }
+  }
+}

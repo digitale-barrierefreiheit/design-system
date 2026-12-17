@@ -17,11 +17,16 @@ Audience of the association: German-speaking persons with disabilities, politics
 
 - `ROADMAP.md` lists the milestones and their status. Work happens milestone by milestone; each ends with a review by the association. Do not start the next milestone before its review.
 - `DECISIONS.md` records every decision. Decided entries are binding. Anything the association has not decided MUST be asked explicitly or added as a **proposed** entry; never guess. Key decisions:
-  - Typefaces: **Facit on paper, Inter on screens** (D-002).
+  - Typefaces: **Facit on paper, Inter on screens** (D-002); Inter may replace Facit in print without a licence; an optional serif for design reasons (D-025).
   - **Evolve** the website's design, modernize where better (D-003). Reference website: `/home/verein/dev/website` (read its `AGENTS.md`).
   - Native apps: **Jetpack Compose and SwiftUI** (D-004).
   - Manual in **German**, repository in **English** (D-005).
   - Office suite: **Microsoft 365** (D-011).
+  - Wording: **„Menschen mit Einschränkungen“**; „Behinderung“ mainly for the legal status (D-012).
+  - Publication: public GitHub repository `digitale-barrierefreiheit/design-system`, manual as a GitHub Page on `design.digitale-barrierefreiheit.org` (D-022). Do not create the repository or push until the association asks.
+  - Abbreviation **DBF**, technical prefix `dbf`/`Dbf`; namespace `org.digitale-barrierefreiheit` (Java-like: `org.digitale_barrierefreiheit`) or `digitale-barrierefreiheit.org` (D-023).
+  - Buttons are rounded at the end they point to: the trailing end by default, the leading end for backward actions, both ends for non-directional ones (D-026).
+  - Navigation: no hover or dropdown submenus; navigations are structured lists (D-028).
 - `LESSONS.md` collects what reviews found and the rules derived from them. Read it before designing; extend it after every review round (see "Improving the system").
 
 ## Design quality
@@ -67,12 +72,24 @@ packages/
   tokens/            Generated token outputs for CSS, Jetpack Compose and SwiftUI
 docs/                VitePress manual (German) with a custom theme
 tests/               Accessibility, contrast and screenshot tests
-scripts/             Build and review helpers (token build, screenshots)
-.claude/agents/      Critic and auditor agents
-.claude/skills/      Repeatable workflows, e.g. rendering and reviewing a page
+scripts/             Build and review helpers: build-tokens.mjs, sync-docs-assets.mjs,
+                     extract-motifs.mjs, screenshots.mjs
+.claude/agents/      Critic agents: design-critic, a11y-auditor, brand-guardian, german-editor
+.claude/skills/      review-design: build, test, render, review, fix, learn
 ```
 
-Folders that do not exist yet are created in Milestone 1. Keep this section current.
+Keep this section current.
+
+## Commands
+
+```sh
+npm run tokens:build                 # tokens → CSS, Tailwind theme, Compose, SwiftUI, JSON
+npm run docs:dev                     # manual on http://localhost:5173
+npm run docs:build                   # static build in docs/.vitepress/dist
+npx vitest run                       # contrast of all color roles, also per surface
+npx playwright test                  # axe-core, reflow, text spacing, structure (needs the build)
+node scripts/screenshots.mjs [route] --slice   # screenshots in .review/ (light, dark, narrow, print)
+```
 
 ## CSS conventions
 
@@ -81,7 +98,9 @@ Folders that do not exist yet are created in Milestone 1. Keep this section curr
 - Semantic classes apply Tailwind utilities with `@apply`. Raw values (colors, sizes) come from tokens only; never write a hex value or magic number outside `tokens/`.
 - Colors are used through **color roles** (`--color-text`, `--color-background`, `--color-link`, …) that follow light mode, dark mode (`dark:`, screens only) and print (`print:`). A surface with a background of its own sets the roles for the content on it.
 - Every class works in light mode, dark mode, print, forced colors, at 320 CSS px and at 200 % text size.
-- Spacing and type sizes in rem; no text smaller than 1rem on screen.
+- Spacing and type sizes in rem; no text smaller than 1rem on screen, except legal footnotes (0.875rem, never interactive).
+- Use logical properties (`ps-*`, `inset-s-*`, `rounded-e-*`, `border-s-*`), never left/right.
+- Surfaces override every color role they change; ornaments use the roles `ornament`, `ornament-text`, never primitive colors with `dark:` overrides.
 - The focus indicator is defined once and never removed or restyled by components.
 - Motion only with `motion-safe:`; nothing flashes; nothing moves longer than 5 seconds without a way to stop it.
 

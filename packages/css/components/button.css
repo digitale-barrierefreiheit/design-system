@@ -1,0 +1,142 @@
+/*
+ * Buttons trigger actions (<button>); calls to action lead somewhere (<a>) and look like buttons
+ * with an arrow. Their shape is the stripe of the logo: rounded at one end only. The rounded end
+ * points the way (D-026): by default the trailing end, in reading direction and towards the arrow.
+ *
+ * - `.button`: the primary action of a view (at most one per view).
+ * - `.button-secondary`: further actions, outlined.
+ * - `.button-quiet`: actions of low weight, looking like a link but keeping the target size.
+ * - `.call-to-action`: a link that stands out as the call to action of its section.
+ * - `.button-backward` (with any of the above): rounded at the leading end, for actions that go
+ *   back, e.g. "Zurück"; on `.call-to-action` the arrow points back and stands first.
+ * - `.button-nondirectional` (with any of the above, not the default): rounded at both ends, for
+ *   actions without a direction, e.g. filters or toggles.
+ * - `.actions`: a row of buttons and calls to action that wraps on narrow screens.
+ * - States: `:hover`, `:active`, `:focus-visible`, `:disabled` / `[aria-disabled="true"]`,
+ *   `[aria-busy="true"]` (loading).
+ */
+@layer components {
+  .button,
+  .button-secondary,
+  .button-quiet,
+  .call-to-action {
+    @apply relative inline-flex items-center justify-center gap-2 min-h-12 min-w-(--dbf-target-web) max-w-full px-6 py-2;
+    @apply border-(length:--dbf-border-control) border-transparent rounded-e-stripe font-semibold text-body leading-tight no-underline;
+    @apply cursor-pointer select-none text-center;
+    @apply transition-[background-color,border-color,color] duration-(--dbf-motion-duration-quick) ease-standard;
+    @apply print:hidden;
+    font-family: inherit;
+    /* Long German compounds wrap inside the button instead of overflowing (1.4.10, 1.4.12). */
+    overflow-wrap: anywhere;
+    hyphens: auto;
+
+    &:hover {
+      @apply no-underline;
+    }
+
+    &:disabled,
+    &[aria-disabled='true'] {
+      @apply cursor-not-allowed;
+
+      @variant forced {
+        color: GrayText;
+        border-color: GrayText;
+      }
+    }
+  }
+
+  .button,
+  .call-to-action {
+    @apply bg-action text-on-action;
+    /* On paper the action surface is white (toner): an outline keeps the shape. */
+    @apply print:border-current;
+
+    &:hover {
+      @apply bg-action-hover text-on-action;
+    }
+
+    &:active {
+      @apply motion-safe:translate-y-px;
+    }
+
+    &:disabled,
+    &[aria-disabled='true'] {
+      @apply bg-border text-text-muted;
+    }
+
+    @variant forced {
+      border-color: ButtonText;
+    }
+  }
+
+  .button-secondary {
+    @apply bg-transparent text-link border-border-control;
+
+    &:hover {
+      @apply text-link-hover border-link-hover bg-[color-mix(in_oklab,var(--dbf-color-role-link)_8%,transparent)];
+    }
+
+    &:disabled,
+    &[aria-disabled='true'] {
+      @apply text-text-muted border-border;
+    }
+  }
+
+  .button-quiet {
+    @apply bg-transparent text-link px-3 underline decoration-1 underline-offset-[0.2em];
+
+    &:hover {
+      @apply text-link-hover underline decoration-2;
+    }
+  }
+
+  .call-to-action {
+    @apply pe-12;
+
+    &::after {
+      @apply absolute inset-e-6 top-1/2 size-[0.55em] -translate-y-1/2 rotate-45 rtl:rotate-[225deg];
+      @apply border-t-[0.14em] border-r-[0.14em] border-current;
+      @apply motion-safe:transition-transform motion-safe:duration-(--dbf-motion-duration-quick);
+      content: '';
+    }
+
+    &:hover::after {
+      @apply motion-safe:translate-x-1 rtl:motion-safe:-translate-x-1;
+    }
+  }
+
+  .button-backward {
+    @apply rounded-e-none rounded-s-stripe;
+  }
+
+  .call-to-action.button-backward {
+    @apply pe-6 ps-12;
+
+    &::after {
+      @apply inset-e-auto inset-s-6 rotate-[225deg] rtl:rotate-45;
+    }
+
+    &:hover::after {
+      @apply motion-safe:-translate-x-1 rtl:motion-safe:translate-x-1;
+    }
+  }
+
+  .button-nondirectional {
+    @apply rounded-stripe;
+  }
+
+  .actions {
+    @apply flex flex-wrap items-center gap-4;
+  }
+
+  .button[aria-busy='true'] {
+    @apply cursor-progress;
+
+    &::before {
+      @apply size-5 shrink-0 motif-ring-outer motion-safe:animate-spin;
+      /* Turns for at most 5 seconds, then stands still; the status text carries the information. */
+      animation-iteration-count: 5;
+      content: '';
+    }
+  }
+}

@@ -1,0 +1,116 @@
+/*
+ * Reference of the design system for Tailwind CSS: theme, custom variants and helper utilities.
+ * It emits no CSS by itself, so it can be used with `@reference` in separately processed styles,
+ * e.g. `<style scoped>` blocks of Vue components.
+ */
+@import './theme.css';
+
+@custom-variant dark (@media screen and (prefers-color-scheme: dark));
+@custom-variant forced (@media (forced-colors: active));
+@custom-variant more-contrast (@media (prefers-contrast: more));
+
+/* Focus indicator (WCAG 2.4.13): an outline that survives forced colors, plus a halo. */
+@utility focus-ring {
+  outline: var(--dbf-focus-outline) solid var(--dbf-color-role-focus-inner);
+  outline-offset: 0;
+  box-shadow: 0 0 0 var(--dbf-focus-halo) var(--dbf-color-role-focus-outer);
+}
+
+/*
+ * Text marker in the shape of the logo's stripes: a yellow stripe with round ends, drawn behind
+ * the lower part of the text, line by line. Its edges are slightly soft, so it flows into the
+ * background like a real text marker (D-027). The text keeps its color, which also meets the
+ * contrast requirements on the yellow. No inline padding: the text stays flush with the grid.
+ */
+/* Marker as a thick yellow underline: used where light text would sit on the yellow stripe. */
+@utility marker-underline {
+  background-image: none;
+  text-decoration-line: underline;
+  text-decoration-color: var(--dbf-color-role-accent);
+  text-decoration-thickness: 0.14em;
+  text-underline-offset: 0.18em;
+  text-decoration-skip-ink: none;
+}
+
+@utility marker {
+  --marker-height: 0.42em;
+  background-image:
+    radial-gradient(closest-side, var(--dbf-color-role-accent) 55%, transparent),
+    radial-gradient(closest-side, var(--dbf-color-role-accent) 55%, transparent),
+    linear-gradient(transparent, var(--dbf-color-role-accent) 28% 72%, transparent);
+  background-repeat: no-repeat;
+  background-size:
+    var(--marker-height) var(--marker-height),
+    var(--marker-height) var(--marker-height),
+    calc(100% - var(--marker-height)) var(--marker-height);
+  background-position:
+    0 90%,
+    100% 90%,
+    calc(var(--marker-height) / 2) 90%;
+  background-color: transparent;
+  color: inherit;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+
+  @media print {
+    background-image: none;
+    text-decoration: underline 0.12em;
+  }
+
+  @media (forced-colors: active) {
+    background-image: none;
+    text-decoration: underline 0.12em;
+  }
+}
+
+/* Brand motifs as shapes in the current color (decorative: hidden from forced colors). */
+@utility motif-ring {
+  background-color: currentColor;
+  mask: url('./motifs/ring.svg') no-repeat center / contain;
+
+  /* Decorative: contrast themes show no motifs. */
+  @media (forced-colors: active) {
+    display: none;
+  }
+}
+
+@utility motif-ring-outer {
+  background-color: currentColor;
+  mask: url('./motifs/ring-outer.svg') no-repeat center / contain;
+
+  /* Decorative: contrast themes show no motifs. */
+  @media (forced-colors: active) {
+    display: none;
+  }
+}
+
+@utility motif-speech-bubble {
+  background-color: currentColor;
+  mask: url('./motifs/speech-bubble.svg') no-repeat center / contain;
+
+  /* Decorative: contrast themes show no motifs. */
+  @media (forced-colors: active) {
+    display: none;
+  }
+}
+
+@utility motif-dots-and-stripes {
+  background-color: currentColor;
+  mask: url('./motifs/dots-and-stripes.svg') no-repeat center / contain;
+
+  /* Decorative: contrast themes show no motifs. */
+  @media (forced-colors: active) {
+    display: none;
+  }
+}
+
+/* Full width of the page content with the side gutter. */
+@utility page-width {
+  margin-inline: auto;
+  max-width: var(--container-page);
+  padding-inline: var(--dbf-layout-gutter-narrow);
+
+  @media (width >= 40rem) {
+    padding-inline: var(--dbf-layout-gutter);
+  }
+}

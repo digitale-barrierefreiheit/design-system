@@ -11,3 +11,4 @@ playwright-report/
 .review/
 .DS_Store
 docs/public/brand/
+packages/css/motifs/

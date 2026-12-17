@@ -43,5 +43,6 @@ Review 1 asks for: direction of look and feel, motifs, color and type decisions,
 ## M4 – Polish and publication readiness ☐ → Review 4
 
 - Full review rounds (critic agents and human), consistency pass
-- Legal pages links, deployment configuration, final accessibility audit
+- Legal pages links, final accessibility audit
+- Public GitHub repository `digitale-barrierefreiheit/design-system`, GitHub Pages workflow and CNAME `design.digitale-barrierefreiheit.org` (D-022), when the association asks
 - Handover to the component-library project and the website
