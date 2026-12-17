@@ -9,7 +9,7 @@ The design system is built in milestones. Each milestone ends with a **review by
 - ☑ Repository skeleton, `AGENTS.md`, `README.md`, this roadmap
 - ☑ Research digests in `research/` (typography, color, UX psychology, human craft vs. AI slop, platforms, print, digital media)
 
-## M1 – Foundations and first draft of the manual ☐ → Review 1
+## M1 – Foundations and first draft of the manual ☑ built (2026-12-17) → Review 1 pending
 
 Goal: a viewable manual that shows the character of the system, so the association can judge direction before breadth.
 
