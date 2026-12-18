@@ -62,6 +62,7 @@
   --dbf-radius-none: 0rem;
   --dbf-radius-control: 0.25rem;
   --dbf-radius-stripe: 999px;
+  --dbf-radius-button-end: 1.5rem;
   --dbf-border-hairline: 1px;
   --dbf-border-control: 2px;
   --dbf-border-accent: 4px;
@@ -89,6 +90,7 @@
   --dbf-font-family-screen: Inter, "Inter Fallback", Arial, sans-serif;
   --dbf-font-family-print: Facit, Inter, Arial, sans-serif;
   --dbf-font-family-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  --dbf-font-family-serif: Literata, Georgia, serif;
   --dbf-font-weight-regular: 400;
   --dbf-font-weight-semibold: 600;
   --dbf-font-weight-bold: 700;
@@ -96,7 +98,7 @@
   --dbf-font-feature-screen-text: "cv05" 1, "cv08" 1;
   --dbf-font-feature-screen-data: "cv05" 1, "cv08" 1, "zero" 1, "tnum" 1;
   --dbf-font-print-size-factor: 1.09;
-  --dbf-text-size-fine: 0.875rem;
+  --dbf-text-size-fine: 0.9375rem;
   --dbf-text-size-small: 1rem;
   --dbf-text-size-body: 1.125rem;
   --dbf-text-size-easy-language: 1.25rem;
@@ -162,8 +164,8 @@
   --dbf-color-role-success-surface: var(--dbf-color-green-100);
   --dbf-color-role-info: var(--dbf-color-blue-700);
   --dbf-color-role-info-surface: var(--dbf-color-blue-75);
-  --dbf-color-role-important: var(--dbf-color-brand-yellow);
-  --dbf-color-role-important-surface: var(--dbf-color-blue-800);
+  --dbf-color-role-important: var(--dbf-color-blue-800);
+  --dbf-color-role-important-surface: var(--dbf-color-neutral-50);
 }
 
 @media screen and (prefers-color-scheme: dark) {
@@ -207,7 +209,7 @@
     --dbf-color-role-info: var(--dbf-color-blue-300);
     --dbf-color-role-info-surface: var(--dbf-color-neutral-900);
     --dbf-color-role-important: var(--dbf-color-brand-yellow);
-    --dbf-color-role-important-surface: var(--dbf-color-blue-900);
+    --dbf-color-role-important-surface: var(--dbf-color-neutral-900);
   }
 }
 
@@ -251,7 +253,7 @@
     --dbf-color-role-success-surface: var(--dbf-color-green-100);
     --dbf-color-role-info: var(--dbf-color-blue-700);
     --dbf-color-role-info-surface: var(--dbf-color-blue-75);
-    --dbf-color-role-important: var(--dbf-color-brand-anthracite);
-    --dbf-color-role-important-surface: var(--dbf-color-neutral-0);
+    --dbf-color-role-important: var(--dbf-color-blue-800);
+    --dbf-color-role-important-surface: var(--dbf-color-neutral-50);
   }
 }

@@ -1,6 +1,6 @@
 # Dependencies are kept at their latest versions without exact pins (D-031).
 # Dependabot proposes updates every week; minor and patch updates come as one pull request.
-# Add the github-actions ecosystem together with the GitHub Pages workflow (Milestone 4).
+# The actions of the GitHub Pages workflow are kept current the same way.
 version: 2
 updates:
   - package-ecosystem: npm
@@ -17,3 +17,16 @@ updates:
         update-types:
           - minor
           - patch
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: '06:00'
+      timezone: Europe/Berlin
+    cooldown:
+      default-days: 7
+    groups:
+      github-actions:
+        patterns:
+          - '*'

@@ -101,8 +101,8 @@ object DbfTokens {
         val successSurface = Color(0xFFE2FAEE)
         val info = Color(0xFF11558E)
         val infoSurface = Color(0xFFE8F3FC)
-        val important = Color(0xFFFCEA10)
-        val importantSurface = Color(0xFF0D3F6B)
+        val important = Color(0xFF0D3F6B)
+        val importantSurface = Color(0xFFF4F5F7)
     }
 
     /** Color roles in dark mode. */
@@ -146,7 +146,7 @@ object DbfTokens {
         val info = Color(0xFF8CC4F0)
         val infoSurface = Color(0xFF292B2E)
         val important = Color(0xFFFCEA10)
-        val importantSurface = Color(0xFF0A2C4B)
+        val importantSurface = Color(0xFF292B2E)
     }
 
     /** Sizes: spacing, targets, radii in dp; text sizes in sp. */
@@ -154,6 +154,7 @@ object DbfTokens {
         val radiusNone = 0.dp
         val radiusControl = 4.dp
         val radiusStripe = 999.dp
+        val radiusButtonEnd = 24.dp
         val borderHairline = 1.dp
         val borderControl = 2.dp
         val borderAccent = 4.dp
@@ -180,7 +181,7 @@ object DbfTokens {
         val targetWeb = 44.dp
         val targetAndroid = 48.dp
         val targetIos = 44.dp
-        val textSizeFine = 14.sp
+        val textSizeFine = 15.sp
         val textSizeSmall = 16.sp
         val textSizeBody = 18.sp
         val textSizeEasyLanguage = 20.sp

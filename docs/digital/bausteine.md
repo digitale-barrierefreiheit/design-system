@@ -314,7 +314,7 @@ Kennungen wie eine IBAN, eine Mitgliedsnummer oder ein Aktenzeichen bekommen `.i
 
 ### Symbole: `.icon`
 
-Ein Symbol steht neben einem Wort und trägt die Klasse seiner Bedeutung. Es nimmt die Farbe der Schrift daneben an und wächst mit ihr. Für Screenreader ist es verborgen, denn das Wort sagt schon alles. Welche Symbole es gibt und wann eines ohne Wort stehen darf, steht bei den [Symbolen](/marke/symbole). Über die Symbole entscheidet der Verein noch (Entscheidung D&#8209;048).
+Ein Symbol steht neben einem Wort und trägt die Klasse seiner Bedeutung. Es nimmt die Farbe der Schrift daneben an und wächst mit ihr. Für Screenreader ist es verborgen, denn das Wort sagt schon alles. Welche Symbole es gibt und wann eines ohne Wort stehen darf, steht bei den [Symbolen](/marke/symbole). Die Symbole hat der Verein beschlossen (Entscheidung D&#8209;048).
 
 <figure class="example"><div class="example-stage"><p><button type="button" class="button-secondary"><span class="icon icon-print" aria-hidden="true"></span>Seite drucken</button></p></div><figcaption class="example-caption">Ein Symbol neben seinem Wort, in der Farbe der Beschriftung.</figcaption></figure>
 
@@ -339,6 +339,28 @@ Wer eine Datei öffnet, will vorher wissen, was kommt. Ein Link auf eine Datei s
     </a>
   </li>
 </ul>
+```
+
+### Links auf andere Websites: `.link-external`
+
+Ein Link auf eine andere Website zeigt nach seinem Text das Symbol „Externer Link“ (Entscheidung D&#8209;052). Wann ein Link auf eine andere Website führt, steht unter [Links auf andere Websites](/marke/sprache#links-auf-andere-websites).
+
+- Der Link bekommt die Klasse `.link-external` und am Ende den versteckten Text „(externer Link)“.
+- Zwischen dem letzten Wort und `</a>` steht kein Leerzeichen und kein Zeilenumbruch. Dann bleibt das Symbol beim letzten Wort, und die Unterstreichung endet mit dem Text.
+- Jeder Link trägt höchstens ein Symbol: Liegt eine Datei auf einer anderen Website, zeigt ihr Link dieses Symbol statt „Herunterladen“. Ein Aufruf zeigt es statt seines Pfeils.
+- Auf Papier fehlt das Symbol.
+- In diesem Handbuch setzt das Programm, das das Handbuch erzeugt, Klasse und Text bei Links in Markdown selbst. In HTML schreibst du beides selbst, wie im Beispiel.
+
+<figure class="example"><div class="example-stage"><div class="stack"><p>Die Regeln stehen in den <a class="link-external" href="https://www.w3.org/TR/WCAG22/">WCAG&nbsp;2.2<span class="visually-hidden"> (externer Link)</span></a>.</p><ul><li><a class="file-link link-external" href="https://www.netzwerk-leichte-sprache.de/fileadmin/content/documents/regeln/Regelwerk_NLS_web.pdf">Regelwerk des Netzwerks Leichte Sprache <span class="file-link-details">(PDF, 6,4&#8239;MB)</span><span class="visually-hidden"> (externer Link)</span></a></li></ul></div></div><figcaption class="example-caption">Zwei Links auf andere Websites: einer im Text, einer auf eine Datei. Am Bildschirm zeigt jeder nur das Symbol „Externer Link“, auf Papier fehlt es.</figcaption></figure>
+
+```html
+<a class="link-external" href="https://www.w3.org/TR/WCAG22/">WCAG 2.2<span
+  class="visually-hidden"> (externer Link)</span></a>
+
+<a class="file-link link-external"
+  href="https://www.netzwerk-leichte-sprache.de/…/Regelwerk_NLS_web.pdf">Regelwerk
+  des Netzwerks Leichte Sprache <span class="file-link-details">(PDF, 6,4&#8239;MB)</span><span
+  class="visually-hidden"> (externer Link)</span></a>
 ```
 
 ### Breite Tabellen: `.table-scroll`

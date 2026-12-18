@@ -32,10 +32,10 @@ Die Unterscheidung betrifft die Bedienung. Screenreader sagen Buttons und Links 
 
 <figure class="example"><div class="example-stage"><p><a class="call-to-action" href="#anatomie">Mitgliedsantrag ansehen</a></p></div><figcaption class="example-caption">Ein Aufruf mit allen Teilen: Fläche, Beschriftung und Pfeil.</figcaption></figure>
 
-1. Fläche (container): trägt die Farbe der Aktion. Sie ist am Anfang gerade und am Ende voll abgerundet. Eine Form, die auf einer Seite rund ist, wirkt, als zeige sie dorthin. Darum liegt die Rundung am Ende, in Leserichtung (im Deutschen rechts) und passend zum Pfeil des Aufrufs. Die Form mit einer geraden und einer runden Seite stammt von den Streifen im Logo.
+1. Fläche (container): trägt die Farbe der Aktion. Sie ist am Anfang gerade und am Ende abgerundet: auf einer Zeile als Halbkreis, auf mehreren Zeilen mit runden Ecken. Eine Form, die auf einer Seite rund ist, wirkt, als zeige sie dorthin. Darum liegt die Rundung am Ende, in Leserichtung (im Deutschen rechts) und passend zum Pfeil des Aufrufs. Die Form mit einer geraden und einer runden Seite stammt von den Streifen im Logo.
 2. Beschriftung (label): sagt, was passiert. Immer Text und immer sichtbar – außer bei Schließen, Suchen und Drucken, die als Symbol allein stehen dürfen (siehe [Name und Rolle](#name-und-rolle)).
 3. Symbol (icon), optional: steht vor der Beschriftung und unterstützt sie. Nur „Weiter“ und „Externer Link“ stehen hinter ihr, denn sie zeigen, wohin es geht.
-4. Pfeil (arrow), nur beim Aufruf: Er rückt beim Darüberfahren mit dem Mauszeiger ein Stück nach vorn, wenn Bewegung erlaubt ist.
+4. Pfeil (arrow), nur beim Aufruf: Er rückt beim Darüberfahren mit dem Mauszeiger ein Stück nach vorn, wenn Bewegung erlaubt ist. Führt der Aufruf auf eine andere Website, steht statt des Pfeils das Symbol „Externer Link“.
 
 Die englischen Namen in Klammern sind die Namen in allen Schnittstellen.
 
@@ -68,6 +68,12 @@ Die Rundung zeigt, wohin eine Aktion führt. Für die meisten Aktionen ist das v
 
 <figure class="example"><div class="example-stage"><div class="stack"><div class="actions"><button type="button" class="button-secondary button-backward">Vorheriger Schritt</button><button type="button" class="button">Nächster Schritt</button></div><p><a class="call-to-action button-backward" href="#richtung">Zurück zur Übersicht</a></p><div class="actions"><button type="button" class="button-secondary button-nondirectional">Alle auswählen</button><button type="button" class="button-quiet button-nondirectional">Filter zurücksetzen</button></div></div></div><figcaption class="example-caption">Oben ein Schritt zurück und ein Schritt vor, in der Mitte ein Aufruf zurück mit Pfeil vor dem Text, unten zwei Buttons ohne Richtung.</figcaption></figure>
 
+### Zu einer anderen Website
+
+Führt ein Aufruf auf eine andere Website, bekommt er die Klasse `.link-external` und am Ende den versteckten Text „(externer Link)“ (Entscheidung D&#8209;052). Statt des Pfeils zeigt er dann das Symbol „Externer Link“. Ein Link trägt nie zwei Symbole. Er öffnet sich im selben Tab.
+
+<figure class="example"><div class="example-stage"><p><a class="call-to-action link-external" href="https://www.w3.org/TR/WCAG22/">WCAG&nbsp;2.2 lesen<span class="visually-hidden"> (externer Link)</span></a></p></div><figcaption class="example-caption">Ein Aufruf zu einer anderen Website: An der Stelle des Pfeils steht das Symbol „Externer Link“.</figcaption></figure>
+
 ## Größen und Abstände
 
 Es gibt eine Größe. Ein Button ist mindestens 48&#8239;px (3&#8239;rem) hoch und 44&#8239;px breit. Die Beschriftung hat innen 24&#8239;px Abstand zu den Seiten. Der Aufruf lässt am Ende Platz für den Pfeil.
@@ -78,7 +84,7 @@ Es gibt eine Größe. Ein Button ist mindestens 48&#8239;px (3&#8239;rem) hoch u
 | Android | 48&#8239;×&#8239;48&#8239;dp |
 | iOS | 44&#8239;×&#8239;44&#8239;pt |
 
-Große Trefferflächen helfen allen, die zittern, ein Smartphone mit einer Hand bedienen oder eine Maus schwer führen können. Die Höhe wächst mit der Schrift: Bei 200&#8239;% Textgröße wird der Button höher und bricht bei Bedarf um. Feste Höhen gibt es nicht.
+Große Trefferflächen helfen allen, die zittern, ein Smartphone mit einer Hand bedienen oder eine Maus schwer führen können. Die Höhe wächst mit der Schrift: Bei 200&#8239;% Textgröße wird der Button höher und bricht bei Bedarf um. Feste Höhen gibt es nicht. Die Rundung bleibt dabei so groß wie auf einer Zeile, nämlich die halbe Mindesthöhe. Aus dem Halbkreis werden so runde Ecken, und kein Buchstabe ragt über die Fläche hinaus.
 
 Stehen mehrere Buttons nebeneinander, halte mindestens 8&#8239;px Abstand. Auf schmalen Bildschirmen dürfen sie untereinander rutschen. Der Hauptbutton steht dann oben.
 
@@ -140,7 +146,7 @@ Bewegung gibt es nur, wenn die Person sie zulässt: das kurze Absinken beim Drü
 
 ### Name und Rolle
 
-Der zugängliche Name eines Buttons ist seine Beschriftung. Screenreader sagen den Namen und die Rolle an – je nach Programm „Schalter“, „Taste“ oder „Schaltfläche“. Ein Aufruf wird als „Link“ angesagt.
+Der zugängliche Name eines Buttons ist seine Beschriftung. Screenreader sagen den Namen und die Rolle an – je nach Programm „Schalter“, „Taste“ oder „Schaltfläche“. Ein Aufruf wird als „Link“ angesagt. Führt er auf eine andere Website, endet sein Name mit „(externer Link)“.
 
 Ein Button nur mit Symbol braucht einen Namen. Schreib ihn als Text mit der Klasse `.visually-hidden` in den Button: Screenreader lesen ihn vor, und Übersetzungsprogramme im Browser übersetzen ihn mit. Ein `aria-label` erfüllt WCAG auch, wird aber nicht immer übersetzt. Das Symbol selbst bekommt `aria-hidden="true"`. Reine Symbolbuttons sind die Ausnahme: nur Schließen, Suchen und Drucken, in Playern auch Abspielen und Pause. Sie zeigen ihren Namen zusätzlich als Tooltip, also als kleines Schild am Symbol (siehe [Symbole](/marke/symbole#symbole-ohne-wort)). Die Startseite ist ein Link (`<a>`), kein Button. Auch er darf nur das Symbol zeigen.
 
@@ -198,6 +204,7 @@ Die Klassen liegen im Paket `@digitale-barrierefreiheit/css`. Sie funktionieren 
 | `.button-secondary` | Nebenbutton mit Rahmen |
 | `.button-quiet` | Leiser Button, unterstrichen |
 | `.call-to-action` | Aufruf: Link mit Pfeil |
+| `.link-external` | Zusatz für Aufrufe zu einer anderen Website: Symbol „Externer Link“ statt des Pfeils. Immer mit dem versteckten Text „(externer Link)“. |
 | `.button-backward` | Zusatz: am Anfang abgerundet, für Aktionen zurück; beim Aufruf zeigt der Pfeil zurück und steht vor dem Text |
 | `.button-nondirectional` | Zusatz für Buttons: an beiden Enden abgerundet, für Aktionen ohne Richtung (nicht der Standard). Nie beim Aufruf, denn er führt immer irgendwohin. |
 | `.actions` | Reihe aus Buttons und Aufrufen, bricht auf schmalen Bildschirmen um |
@@ -217,6 +224,10 @@ Die Klassen liegen im Paket `@digitale-barrierefreiheit/css`. Sie funktionieren 
 
 <!-- Aufruf: führt zu einer anderen Seite -->
 <a class="call-to-action" href="/mitglied-werden">Mitgliedsantrag ansehen</a>
+
+<!-- Aufruf zu einer anderen Website: kein Leerzeichen vor </a> -->
+<a class="call-to-action link-external" href="https://www.w3.org/TR/WCAG22/">WCAG 2.2 lesen<span
+  class="visually-hidden"> (externer Link)</span></a>
 
 <!-- Richtung: zurück und ohne Richtung -->
 <button type="button" class="button-secondary button-backward">Vorheriger Schritt</button>
@@ -316,7 +327,7 @@ defineSlots<{
 }>()
 ```
 
-`DbfCallToAction` rendert ein `<NuxtLink :to="href" class="call-to-action">`. Interne Ziele werden so ohne Neuladen geöffnet, externe als normaler Link. `direction` wirkt wie beim `DbfButton`; bei `backward` zeigt der Pfeil zurück und steht vor dem Text. Eine Richtung `none` gibt es beim Aufruf nicht, denn er führt immer irgendwohin. Ein Aufruf hat keinen Ladezustand und keinen Zustand „nicht verfügbar“: Ein Link, der nirgendwohin führt, gehört nicht auf die Seite.
+`DbfCallToAction` rendert ein `<NuxtLink :to="href" class="call-to-action">`. Ziele in der App öffnen sich so ohne Neuladen, alle anderen als normaler Link im selben Tab. Bei einem Ziel auf einer anderen Website setzt die Komponente selbst `.link-external` und den versteckten Text „(externer Link)“. `direction` wirkt wie beim `DbfButton`; bei `backward` zeigt der Pfeil zurück und steht vor dem Text. Eine Richtung `none` gibt es beim Aufruf nicht, denn er führt immer irgendwohin. Ein Aufruf hat keinen Ladezustand und keinen Zustand „nicht verfügbar“: Ein Link, der nirgendwohin führt, gehört nicht auf die Seite.
 
 ### `DbfIconButton`
 
@@ -365,7 +376,7 @@ DbfButton(onClick = { viewModel.send() }, loading = state.isSending) {
 ```
 
 - Grundlage sind die Material-3-Komponenten `Button` (Primary), `OutlinedButton` (Secondary) und `TextButton` (Quiet), eingefärbt über das Theme des Vereins.
-- Die Form ist für `Forward` `RoundedCornerShape(topEndPercent = 50, bottomEndPercent = 50)`, für `Backward` `RoundedCornerShape(topStartPercent = 50, bottomStartPercent = 50)` und für `None` `RoundedCornerShape(percent = 50)`. `Start` und `End` folgen der Leserichtung; in Sprachen mit Schrift von rechts nach links wechselt die Rundung also die Seite.
+- Die Form ist für `Forward` `RoundedCornerShape(topEnd = r, bottomEnd = r)`, für `Backward` `RoundedCornerShape(topStart = r, bottomStart = r)` und für `None` `RoundedCornerShape(r)`, mit `r` gleich `DbfTokens.Sizes.radiusButtonEnd` (24&#8239;dp, die halbe Mindesthöhe). Auf einer Zeile ist das Ende ein Halbkreis, auf mehreren Zeilen hat es runde Ecken. `Start` und `End` folgen der Leserichtung; in Sprachen mit Schrift von rechts nach links wechselt die Rundung also die Seite.
 - Die Mindesthöhe ist 48&#8239;dp (`DbfTokens.Sizes.targetAndroid`); `minimumInteractiveComponentSize()` sichert die Trefferfläche.
 - Die Beschriftung verwendet einen Textstil in `sp` und darf umbrechen. Der Button wächst mit der Schriftgröße bis 200&#8239;%.
 - `loading = true` zeigt den Ring aus dem Logo und setzt `Modifier.semantics { stateDescription = "Wird geladen" }`. Klicks werden ignoriert. Der Ring dreht sich höchstens 5 Sekunden lang; ist „Animationen entfernen“ in den Bedienungshilfen aktiv, steht er von Anfang an still. Was passiert, meldet ein Statustext mit `liveRegion = LiveRegionMode.Polite`.
@@ -419,7 +430,7 @@ extension ButtonStyle where Self == DbfButtonStyle {
 }
 ```
 
-- Die Fläche ist für `.forward` `UnevenRoundedRectangle(topLeadingRadius: 0, bottomLeadingRadius: 0, bottomTrailingRadius: r, topTrailingRadius: r)` mit `r` gleich der halben Höhe, für `.backward` gespiegelt (`Leading` gerundet) und für `.none` `Capsule()`. `Leading` und `Trailing` folgen der Leserichtung.
+- Die Fläche ist für `.forward` `UnevenRoundedRectangle(topLeadingRadius: 0, bottomLeadingRadius: 0, bottomTrailingRadius: r, topTrailingRadius: r)` mit `r` gleich `DbfTokens.Sizes.radiusButtonEnd`, höchstens der halben Höhe, für `.backward` gespiegelt (`Leading` gerundet) und für `.none` `RoundedRectangle(cornerRadius: r)`. `Leading` und `Trailing` folgen der Leserichtung.
 - Die Schrift ist `Font.custom("Inter", size: DbfTokens.Sizes.textSizeBody, relativeTo: .body)` und wächst mit Dynamic Type, auch in den großen Stufen. Abstände wachsen mit `@ScaledMetric(relativeTo: .body)`.
 - Die Mindesthöhe ist 44&#8239;pt (`DbfTokens.Sizes.targetIos`). Bei großen Schriftstufen darf die Beschriftung umbrechen; stehen zwei Buttons nebeneinander, wechseln sie mit `ViewThatFits` untereinander.
 - Die Fläche ist immer deckend, nie Liquid Glass.
@@ -444,12 +455,12 @@ DbfIconButton(.close, label: "Schließen") { dismiss() }
 | `--dbf-color-role-border-control` | Rahmen des Nebenbuttons |
 | `--dbf-color-role-border`, `--dbf-color-role-text-muted` | Nicht verfügbar |
 | `--dbf-color-role-focus-inner`, `--dbf-color-role-focus-outer` | Fokusrahmen |
-| `--dbf-radius-stripe` | Rundung am Ende (beziehungsweise am Anfang oder an beiden Enden) |
+| `--dbf-radius-button-end` | Rundung am Ende (beziehungsweise am Anfang oder an beiden Enden): die halbe Mindesthöhe |
 | `--dbf-border-control` (über `border-control`) | Rahmenstärke 2&#8239;px |
 | `--dbf-focus-outline`, `--dbf-focus-halo` | Stärke von Fokuslinie und Fokussaum |
 | `--dbf-target-web`, `--dbf-target-android`, `--dbf-target-ios` | Mindestgröße der Trefferfläche |
 | `--dbf-motion-duration-quick`, `--dbf-motion-easing-standard` (über `ease-standard`) | Dauer und Kurve der Farbwechsel |
-| `--dbf-icon-scale-default`, `icon-forward`, `icon-back` | Größe und Form des Pfeils im Aufruf und der Symbole in Buttons |
+| `--dbf-icon-scale-default`, `icon-forward`, `icon-back`, `icon-external` | Größe und Form des Pfeils im Aufruf, des Symbols „Externer Link“ und der Symbole in Buttons |
 | `--dbf-reading-direction` | Spiegelt den Pfeil des Aufrufs in Sprachen mit Schrift von rechts nach links |
 
 Mehr zu Tokens und Farbrollen auf der Seite [Design-Tokens](/digital/tokens).

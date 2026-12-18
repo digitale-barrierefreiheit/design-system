@@ -14,7 +14,7 @@
  *   class="visually-hidden">:</span></span> Die Versammlung findet online statt.</h2>`.
  * - Further content: paragraphs, lists, links and `.actions`.
  *
- * Text stays in the text color (at least 10.8 : 1 on every notice surface). On their own tinted
+ * Text stays in the text color (at least 11.1 : 1 on every notice surface). On their own tinted
  * surfaces the status colors reach only 6.2 to 6.9 : 1 in light mode, so they mark only the bar
  * and the symbol. Each type sets the color roles of
  * its surface (`roles-notice-*`), so that links, buttons and the focus indicator inside keep

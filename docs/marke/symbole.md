@@ -7,8 +7,6 @@ description: Wann Symbole helfen und wann nicht, welche wir haben, wie du sie im
 
 <p class="lead">Ein Symbol hilft, Bekanntes schneller wiederzufinden. Die Bedeutung trägt das Wort daneben. Diese Seite zeigt, welche Symbole wir haben, wann du sie einsetzt und wann nicht.</p>
 
-<p><strong>Vorschlag – noch nicht beschlossen.</strong> Die Regeln, die Größen und die Bibliothek auf dieser Seite schlagen wir vor. Der Verein entscheidet darüber (Entscheidung D&#8209;048).</p>
-
 ## Das Wort zuerst
 
 Symbole erklären sich seltener von selbst, als man denkt. In einer Studie kamen Menschen mit Wörtern allein und mit Symbol und Wort am besten zurecht. Nur mit Symbolen waren sie anfangs langsamer und baten öfter um Hilfe (Wiedenbeck 1999). Ältere Menschen haben mit Symbolen ohne Wort besonders oft Mühe (Leung und andere 2011). Nur wenige Symbole kennen fast alle: das Haus für die Startseite, die Lupe für die Suche und den Drucker für das Drucken. Herz und Stern dagegen verstehen viele falsch (Harley 2014).
@@ -25,7 +23,7 @@ Vertraute Symbole helfen Menschen mit kognitiven Einschränkungen, wenn die Symb
 - Nimm für eine Bedeutung immer dasselbe Symbol, überall: auf der Website, in Apps, auf Papier und in Leichter Sprache.
 - Lass das Symbol in der Farbe des Worts daneben. Statusfarben bekommen nur Symbole, die einen Status zeigen.
 - Zeig, was es gibt, nicht was fehlt: „Untertitel“, „Gebärdensprache“, „stufenloser Zugang“.
-- Prüf neue Symbole mit Menschen aus dem Verein (siehe [Ein neues Symbol aufnehmen](#ein-neues-symbol-aufnehmen)).
+- Prüf neue Symbole mit Menschen, die sie später nutzen (siehe [Ein neues Symbol aufnehmen](#ein-neues-symbol-aufnehmen)).
 
 ### Das machst du nicht
 
@@ -78,7 +76,7 @@ Unter jeder Bedeutung steht ihre Klasse. Die Spalte „Form“ beschreibt, was d
 | <span class="icon icon-menu" aria-hidden="true"></span> Menü<br>`icon-menu` | drei waagrechte Striche (`menu-2`) | nur mit dem Wort „Menü“ |
 | <span class="icon icon-back" aria-hidden="true"></span> Zurück<br>`icon-back` | Winkel nach links (`chevron-left`) | folgt der Leserichtung, steht vor dem Wort |
 | <span class="icon icon-forward" aria-hidden="true"></span> Weiter<br>`icon-forward` | Winkel nach rechts (`chevron-right`) | folgt der Leserichtung, steht hinter dem Wort; auch der Pfeil des Aufrufs |
-| <span class="icon icon-external" aria-hidden="true"></span> Externer Link<br>`icon-external` | Pfeil nach rechts oben aus einem Kasten (`external-link`) | folgt der Leserichtung, steht hinter dem Linktext |
+| <span class="icon icon-external" aria-hidden="true"></span> Externer Link<br>`icon-external` | Pfeil nach rechts oben aus einem Kasten (`external-link`) | folgt der Leserichtung, steht hinter dem Linktext. Ausnahme: Hinter einem Link im Fließtext zeigt es immer nach rechts oben, auch in Arabisch oder Hebräisch |
 | <span class="icon icon-download" aria-hidden="true"></span> Herunterladen<br>`icon-download` | Pfeil nach unten in eine Schale (`download`) | Format und Größe stehen im Linktext |
 
 </div>
@@ -224,7 +222,7 @@ Für Barrierefreiheit gibt es Zeichen, die andere festgelegt haben. Sie gehören
 | Zeichen | Wofür | Was du beachtest |
 | --- | --- | --- |
 | Logo für Deutsche Gebärdensprache (BITV&nbsp;2.0) | Videos und Seiten in Deutscher Gebärdensprache | Die Farben darfst du an unsere anpassen. Daneben steht der Link „Gebärdensprache“. |
-| Zeichen „Leichte Sprache“ des Bundesministeriums für Arbeit und Soziales (BMAS) | Links zu Texten und Medien in Leichter Sprache | Frei nutzbar für Texte, die der DIN SPEC 33429 folgen. Ob der Verein es nutzt, ist noch offen (Entscheidung D&#8209;046). |
+| Zeichen „Leichte Sprache“ des Bundesministeriums für Arbeit und Soziales (BMAS) | Links zu Texten und Medien in Leichter Sprache | Frei nutzbar für Texte, die der DIN SPEC 33429 folgen. Wir schlagen vor, es neben den Link „Leichte Sprache“ zu stellen (Entscheidung D&#8209;056). |
 | Logo „Accessibility“ der Vereinten Nationen | Barrierefreiheit allgemein: Informationen, Dienste, Technik und Gebäude | Nur das Original. Das Logo bedeutet nicht, dass die Vereinten Nationen uns unterstützen. Unser Symbol „Barrierefreiheit“ zeigt dieselbe Figur im Kreis. |
 | Internationales Symbol für Zugänglichkeit (Rollstuhl) | Nur für Gebäude: stufenloser Eingang, barrierefreie Toilette, barrierefreier Parkplatz | Nie für digitale Barrierefreiheit. |
 | Europäisches Logo für Leichte Sprache (Inclusion Europe) | Texte in Leichter Sprache | Nur, wenn alle Bedingungen erfüllt sind: unter anderem geprüft von Menschen mit Lernschwierigkeiten, deren Namen in der Veröffentlichung stehen, in der festen Farbe des Logos und mindestens 15&#8239;mm groß. |
@@ -289,7 +287,7 @@ Ein Symbol aus der Form des Logos folgt dem Vorbild „Wichtig“: Es überträg
 1. Prüf, ob das Wort allein genügt. Ein Symbol braucht es nur bei Bedienelementen, Meldungen, Kontaktangaben, Terminen, Dateien und Angaben zur Barrierefreiheit.
 2. Such in [Tabler Icons](https://tabler.io/icons) ein Symbol, das die Bedeutung direkt zeigt. Je näher das Bild an der Bedeutung ist, desto schneller erkennen Menschen es (Isherwood und andere 2007). Fällt dir in fünf Sekunden kein passendes Bild ein, trägt ein Symbol die Bedeutung wahrscheinlich nicht (Harley 2014).
 3. Findest du keins, zeichne ein eigenes nach den Regeln oben und leg es in `icons/own/` ab.
-4. Teste es mit Menschen aus dem Verein. Zeig es erst ohne Wort und frag, was es bedeutet. Zeig es dann mit Wort.
+4. Teste es mit Menschen, die es später nutzen. Wir schlagen vor, dafür mit Vereinen zusammenzuarbeiten, in denen Menschen mit Einschränkungen für sich selbst sprechen (Entscheidung D&#8209;056). Zeig das Symbol erst ohne Wort und frag, was es bedeutet. Zeig es dann mit Wort.
 5. Trag es in die Liste `icons/icons.json` ein: mit einem englischen Namen nach der Bedeutung (`download`, nicht `arrow-down`) und dem deutschen Namen.
 6. Führ `npm run icons:build` aus. Das Skript prüft die Bauweise jedes Symbols – Raster, Strich, runde Enden und dass kein Pfad in den Rand reicht – und erzeugt die CSS-Klassen und die SVG-Dateien. Ob ein Symbol gut lesbar ist, prüft es nicht: Das zeigt nur der Test mit Menschen.
 
@@ -305,7 +303,9 @@ Die zweite Wahl wäre Lucide. Sie hat weniger Symbole zur Barrierefreiheit und g
 
 Das CSS enthält nicht alle 5.700 Symbole, sondern nur die aus unserer Liste. Alle zusammen machen es komprimiert um etwa 2&#8239;KB größer. Die MIT-Lizenz verlangt, den Hinweis auf das Urheberrecht mitzuliefern. Das CSS-Paket und das Symbol-Paket legen ihn als `LICENSES/tabler-icons.txt` bei, und das CSS nennt Tabler in seinem ersten Kommentar. Neue Versionen schlägt das Werkzeug Dependabot jede Woche vor (Entscheidung D&#8209;031). Ändert sich dabei ein Symbol, zeigt der Test des Systems das an.
 
-<p><strong>Vorschlag – noch nicht beschlossen.</strong> Wir schlagen vor: Tabler als Bibliothek, die Symbole ohne Wort, die Größen und die Regeln für Apps. Darüber entscheidet der Verein (Entscheidung D&#8209;048). Offen ist auch, unter welcher Lizenz andere unsere eigenen Symbole nutzen dürfen und welche Zeichen für Barrierefreiheit der Verein verwenden will.</p>
+Der Verein hat beschlossen (Entscheidung D&#8209;048): Tabler als Bibliothek, die Symbole ohne Wort, die Größen und die Regeln für Apps.
+
+<p class="proposal"><strong>Vorschlag – noch nicht beschlossen.</strong> Wir schlagen vor, unsere eigenen Symbole unter der MIT-Lizenz freizugeben, so wie Tabler seine Symbole. Das Logo und die Motive aus dem Logo sind davon ausgenommen (Entscheidung D&#8209;057). Bis dahin dürfen andere unsere Symbole ansehen, aber nicht weiterverwenden.</p>
 
 ## Quellen
 

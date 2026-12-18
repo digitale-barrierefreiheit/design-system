@@ -97,8 +97,8 @@ public enum DbfTokens {
             public static let successSurface = Color(.sRGB, red: 0.8863, green: 0.9804, blue: 0.9333)
             public static let info = Color(.sRGB, red: 0.0667, green: 0.3333, blue: 0.5569)
             public static let infoSurface = Color(.sRGB, red: 0.9098, green: 0.9529, blue: 0.9882)
-            public static let important = Color(.sRGB, red: 0.9882, green: 0.9176, blue: 0.0627)
-            public static let importantSurface = Color(.sRGB, red: 0.0510, green: 0.2471, blue: 0.4196)
+            public static let important = Color(.sRGB, red: 0.0510, green: 0.2471, blue: 0.4196)
+            public static let importantSurface = Color(.sRGB, red: 0.9569, green: 0.9608, blue: 0.9686)
     }
 
     /// Color roles in dark mode.
@@ -142,7 +142,7 @@ public enum DbfTokens {
             public static let info = Color(.sRGB, red: 0.5490, green: 0.7686, blue: 0.9412)
             public static let infoSurface = Color(.sRGB, red: 0.1608, green: 0.1686, blue: 0.1804)
             public static let important = Color(.sRGB, red: 0.9882, green: 0.9176, blue: 0.0627)
-            public static let importantSurface = Color(.sRGB, red: 0.0392, green: 0.1725, blue: 0.2941)
+            public static let importantSurface = Color(.sRGB, red: 0.1608, green: 0.1686, blue: 0.1804)
     }
 
     /// Sizes in points. Text sizes are base sizes that scale with Dynamic Type.
@@ -150,6 +150,7 @@ public enum DbfTokens {
         public static let radiusNone: CGFloat = 0
         public static let radiusControl: CGFloat = 4
         public static let radiusStripe: CGFloat = 999
+        public static let radiusButtonEnd: CGFloat = 24
         public static let borderHairline: CGFloat = 1
         public static let borderControl: CGFloat = 2
         public static let borderAccent: CGFloat = 4
@@ -176,7 +177,7 @@ public enum DbfTokens {
         public static let targetWeb: CGFloat = 44
         public static let targetAndroid: CGFloat = 48
         public static let targetIos: CGFloat = 44
-        public static let textSizeFine: CGFloat = 14
+        public static let textSizeFine: CGFloat = 15
         public static let textSizeSmall: CGFloat = 16
         public static let textSizeBody: CGFloat = 18
         public static let textSizeEasyLanguage: CGFloat = 20

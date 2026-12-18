@@ -59,7 +59,7 @@ In Grafik- und Videowerkzeugen stellst du dieselben Varianten ein, wenn das Werk
 
 ## Schriftgrößen am Bildschirm
 
-Fließtext ist 18&#8239;px groß (1,125&#8239;rem). Außer rechtlichen Fußnoten (14&#8239;px) ist kein Text kleiner als 16&#8239;px. Größe und Abstand helfen Menschen mit Seheinschränkungen und Legasthenie mehr als jede besondere Schrift (Legge und Bigelow 2011; Rello und andere 2016).
+Fließtext ist 18&#8239;px groß (1,125&#8239;rem). Außer rechtlichen Fußnoten (15&#8239;px) ist kein Text kleiner als 16&#8239;px. Größe und Abstand helfen Menschen mit Seheinschränkungen und Legasthenie mehr als jede besondere Schrift (Legge und Bigelow 2011; Rello und andere 2016).
 
 Große Überschriften wachsen mit der Breite des Bildschirms. Sie bleiben dabei an die Schriftgröße des Browsers gebunden, damit eine Vergrößerung auf 200&#8239;% immer funktioniert.
 
@@ -72,9 +72,9 @@ Große Überschriften wachsen mit der Breite des Bildschirms. Sie bleiben dabei 
 | `lead` | 22&#8239;px | 1,45 | Vorspann, Überschrift 4 in Semibold |
 | `body` | 18&#8239;px | 1,55 | Fließtext |
 | `small` | 16&#8239;px | 1,55 | Bildunterschriften, Quellen, Beschriftungen |
-| `fine` | 14&#8239;px | 1,55 | Nur rechtliche Fußnoten, nie an Bedienelementen |
+| `fine` | 15&#8239;px | 1,55 | Nur rechtliche Fußnoten, nie an Bedienelementen |
 
-<p><strong>Vorschlag – noch nicht beschlossen.</strong> WCAG schreibt keine kleinste Schriftgröße vor. Der Verein hat 14&#8239;px für rechtliche Fußnoten erlaubt (Entscheidung D&#8209;037). Die europäische Norm EN&nbsp;301&nbsp;549 empfiehlt seit 2026 in einer Anmerkung, dass die Kleinbuchstaben auch im kleinsten Text mindestens 8&#8239;px hoch sind. In Inter sind sie bei 14&#8239;px 7,6&#8239;px hoch, bei 15&#8239;px 8,2&#8239;px. Wir schlagen vor, <code>fine</code> auf 15&#8239;px (0,9375&#8239;rem) anzuheben. Das kostet kaum Platz (Entscheidung D&#8209;047).</p>
+WCAG schreibt keine kleinste Schriftgröße vor. Die europäische Norm EN&nbsp;301&nbsp;549 empfiehlt seit 2026 in einer Anmerkung, dass die Kleinbuchstaben auch im kleinsten Text mindestens 8&#8239;px hoch sind. In Inter sind sie bei 15&#8239;px 8,2&#8239;px hoch, bei 14&#8239;px nur 7,6&#8239;px. Darum sind rechtliche Fußnoten 15&#8239;px groß, das sind 0,9375&#8239;rem (Entscheidung D&#8209;047).
 
 Inter passt ihre Formen von selbst der Größe an. Ab 32&#8239;px zeigt sie die Formen für große Größen (Inter Display): Die Buchstaben stehen etwas enger und wirken ruhiger.
 
@@ -172,7 +172,7 @@ Dass Wörter am Bildschirm ganz bleiben, hat der Verein entschieden (Entscheidun
 
 Oft heißt es, lange gedruckte Texte lese man in einer Schrift mit Serifen leichter. Die Forschung bestätigt das nicht. Studien finden beim Lesetempo und beim Verstehen keinen Unterschied zwischen Schriften mit und ohne Serifen. Das gilt auf Papier wie am Bildschirm, und eine systematische Übersichtsarbeit kommt zum selben Ergebnis. Entscheidend sind Schriftgröße, Zeilenabstand, Zeilenlänge, eine große x-Höhe (die Höhe der Kleinbuchstaben), ein geringer Kontrast zwischen dicken und dünnen Strichen und Buchstaben, die sich deutlich unterscheiden. Der DBSV empfiehlt für Menschen, die schlecht sehen, sogar serifenlose Schriften für alle Textarten. Lange Texte setzt du deshalb in Facit.
 
-Für besondere Fälle, in denen eine Serifenschrift aus gestalterischen Gründen passt, schlagen wir **Literata** vor: für Bücher, lange Berichte, redaktionelle Beiträge und Zitate. Literata wurde für langes Lesen auf Bildschirm und Papier entworfen. Ihre Serifen sind kräftig, und ihre x-Höhe ist fast so groß wie die von Facit. Sie steht unter einer freien Lizenz (SIL Open Font License) und darf in Druck, Web, Apps und Office-Dokumenten verwendet werden.
+Für besondere Fälle, in denen eine Serifenschrift aus gestalterischen Gründen passt, nehmen wir im Druck und in PDFs **Literata** (Entscheidung D&#8209;029). Das gilt für Bücher, lange Berichte, redaktionelle Beiträge und Zitate. Literata wurde für langes Lesen auf Bildschirm und Papier entworfen. Ihre Serifen sind kräftig, und ihre x-Höhe ist fast so groß wie die von Facit. Sie steht unter einer freien Lizenz (<span lang="en">SIL Open Font License</span>). Darum dürfen wir sie kostenlos nutzen und in PDFs einbetten, die wir weitergeben.
 
 <figure class="example"><div class="example-stage"><div class="serif-specimen"><p class="serif-specimen-running-head">Kapitel 2</p><p class="serif-specimen-title">Lesen ohne Hürden</p><p>Ein langer Text braucht Ruhe. Die Zeilen sind nicht zu lang, zwischen ihnen bleibt Luft, und die Schrift drängt sich nicht vor. Wer liest, soll den Inhalt bemerken, nicht die Gestaltung. So beschreibt es Beatrice Warde in <cite lang="en">The Crystal Goblet</cite>.</p><p>Literata wurde für solche Texte entworfen, für Bücher auf Papier und am Bildschirm. Ihre Serifen sind kräftig, und auch ihre feinsten Striche bleiben gut sichtbar. Damit das so bleibt, nehmen wir in jeder Größe die Textfassung der Schrift – auch für Titel und Zitate.</p><p class="serif-specimen-folio" aria-hidden="true">15</p></div></div><figcaption class="example-caption">Eine Buchseite in Literata: Titel in Bold, Fließtext in Regular mit 22&#8239;px, ein Werktitel kursiv. Kopfzeile und Seitenzahl stehen in Inter.</figcaption></figure>
 
@@ -184,22 +184,20 @@ Literata hat eigene Fassungen für verschiedene Größen. Ihre Textfassung ist k
 
 Deshalb gilt für Literata:
 
-- Nimm in jeder Größe die Textfassung, auch für Überschriften und Zitate. Im Web gibt es dafür eine eigene Schriftdatei, die nur die Textfassung enthält. In InDesign und Word installierst du nur „Literata“ und für sehr kleine Schrift „Literata 7pt“, nie „Literata 36pt“ oder „Literata 72pt“.
+- Nimm in jeder Größe die Textfassung, auch für Überschriften und Zitate. Die Schriftproben in diesem Handbuch nutzen dafür eine eigene Schriftdatei, die nur die Textfassung enthält. In InDesign und Word installierst du nur „Literata“ und für sehr kleine Schrift „Literata 7pt“, nie „Literata 36pt“ oder „Literata 72pt“.
 - Nimm Regular für den Fließtext, Semibold zum Hervorheben und Bold für Überschriften. Light und ExtraLight nimmst du nie. Setze nur kurze Stellen kursiv, etwa Werktitel.
-- Setze Fließtext am Bildschirm mindestens 18&#8239;px groß, besser 20&#8239;px. Im Druck gilt dasselbe wie für Facit: Fließtext 11,5&#8239;pt, Fußnoten 9&#8239;pt.
+- Setze Fließtext so groß wie in Facit: 11,5&#8239;pt, Fußnoten 9&#8239;pt.
 - Nimm die Serifenschrift nie für Bedienelemente, Formulare, Texte in Leichter Sprache, Großdruck oder Texte für Menschen mit Seheinschränkungen. Dort bleiben Facit und Inter, denn der DBSV empfiehlt für Menschen, die schlecht sehen, serifenlose Schriften.
 
-<p><strong>Vorschlag – noch nicht beschlossen.</strong> Ob Literata unsere Serifenschrift wird, entscheidet der Verein (Entscheidung D&#8209;029). Er entscheidet auch, ob sie am Bildschirm erscheinen darf, etwa in E-Books oder in redaktionellen Beiträgen der Website. Bisher gilt am Bildschirm nur Inter (Entscheidung D&#8209;002), und die Serifenschrift war nur für den Druck vorgesehen (Entscheidung D&#8209;025). Die Alternative wäre Roboto Serif. Ihre Striche sind ebenso kräftig, und ihre Fassungen für große Titel sind die kräftigsten aller geprüften Schriften. Source Serif 4 kommt nicht infrage, weil ihre Striche dünner sind. Literata und Roboto Serif enthalten kein schmales geschütztes Leerzeichen. Am Bildschirm springt dafür eine andere Schrift ein, in InDesign das schmale Leerzeichen des Programms.</p>
+Auf Websites und in Apps bleibt es bei Inter (Entscheidung D&#8209;002). Nur die Schriftproben in diesem Handbuch zeigen Literata am Bildschirm. Literata enthält kein schmales geschütztes Leerzeichen. In InDesign setzt du dafür das schmale Leerzeichen des Programms.
 
 Belege: Richardson (2022) fasst die Forschung zu Schriften mit und ohne Serifen zusammen. Arditi und Cho (2005) haben Schriften verglichen, die sich nur in den Serifen unterscheiden. Minakata und andere (2023) haben Serifen und Strichkontrast bei Menschen untersucht, die schlecht sehen. Dazu kommen die Empfehlungen des DBSV zur Strichstärke und eigene Messungen im Forschungsbericht „<span lang="en">Serif typeface</span>“. Alle Angaben stehen bei den [Quellen](#quellen).
 
 ## Schrift für Code
 
-<p><strong>Vorschlag – noch nicht beschlossen.</strong> Für Programmcode schlagen wir eine Schrift vor, die der Verein noch bestätigen muss (Entscheidung D&#8209;051).</p>
+Für Programmcode nehmen wir **JetBrains Mono** (Entscheidung D&#8209;051). Sie steht unter einer freien Lizenz, hat große Kleinbuchstaben und unterscheidet „0“ und „O“ sowie „1“, „l“ und „I“ deutlich.
 
-Für Programmcode schlagen wir **JetBrains Mono** vor. Sie steht unter einer freien Lizenz, hat große Kleinbuchstaben und unterscheidet „0“ und „O“ sowie „1“, „l“ und „I“ deutlich. Die Alternative wäre Atkinson Hyperlegible Mono.
-
-Die Schrift ist nur für Programmcode da, nicht für Tabellen. Zahlen in Tabellen stehen in Inter mit gleich breiten Ziffern (siehe oben). Neben Inter setzt du Code etwa 10&#8239;% kleiner, damit die Kleinbuchstaben gleich hoch wirken. Solange JetBrains Mono nicht eingebunden ist, zeigt dieses Handbuch Code in der Festbreitenschrift des Systems.
+Die Schrift ist nur für Programmcode da, nicht für Tabellen. Zahlen in Tabellen stehen in Inter mit gleich breiten Ziffern (siehe oben). Neben Inter setzt du Code etwa 10&#8239;% kleiner, denn die Zeichen von JetBrains Mono sind breiter als die von Inter. So braucht Code etwa so viel Platz wie die Wörter daneben. Kleiner als 16&#8239;px wird er nie. Das CSS-Paket bringt die Schrift mit. Es schaltet ihre verbundenen Zeichen ab, die etwa aus `->` einen einzigen Pfeil machen: Code zeigt jedes Zeichen so, wie es getippt wird.
 
 ## Offene Fragen
 
@@ -207,7 +205,6 @@ Diese Punkte muss der Verein noch entscheiden:
 
 - Bleibt der Fließtext am Bildschirm bei 18&#8239;px, oder wird er für unser Publikum mit Seheinschränkungen auf 19 bis 20&#8239;px vergrößert?
 - Wird das „l“ in Facit im ganzen Dokument ausgetauscht oder nur im Fließtext und in Formularen?
-- JetBrains Mono oder Atkinson Hyperlegible Mono für Code?
 
 ## Quellen
 

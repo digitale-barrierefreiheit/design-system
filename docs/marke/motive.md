@@ -120,7 +120,7 @@ Im System trägt das Zitat (`.quotation`) diesen Fuß. Die blaue Linie am Anfang
 
 Nimm den Fuß nur dort, wo wirklich jemand spricht: Zitate, Stimmen von Mitgliedern, Kommentare, Chat. Als bloße Verzierung verliert er seine Bedeutung. Die Sprechblase zeigt immer nach unten links, wie im Logo. Erfinde nie ein Zitat, um sie zeigen zu können.
 
-<p><strong>Vorschlag – noch nicht beschlossen.</strong> Für die <a href="/komponenten/meldung">Meldung</a> „Wichtig“ schlagen wir ein Symbol aus der Sprechblase vor. In dieser Meldung spricht der Verein selbst. Das Symbol ist vereinfacht nachgezeichnet, damit es auch klein erkennbar bleibt, und zeigt ein Ausrufezeichen. Anders als ein Motiv trägt es Bedeutung und bleibt deshalb auch im Kontrastmodus sichtbar. Es gibt dieses Symbol nur in dieser Meldung; überall sonst bleibt der Fuß ein Motiv für Stimmen. Darüber entscheidet der Verein (Entscheidungen D&#8209;040 und D&#8209;048). Mehr dazu bei den <a href="/marke/symbole">Symbolen</a>.</p>
+Für die [Meldung](/komponenten/meldung) „Wichtig“ gibt es ein Symbol aus der Sprechblase, denn in dieser Meldung spricht der Verein selbst. Das Symbol ist vereinfacht nachgezeichnet, damit es auch klein erkennbar bleibt, und zeigt ein Ausrufezeichen. Anders als ein Motiv trägt es Bedeutung und bleibt deshalb auch im Kontrastmodus sichtbar. Es gibt dieses Symbol nur in dieser Meldung; überall sonst bleibt der Fuß ein Motiv für Stimmen. Der Verein hat es mit den anderen Symbolen angenommen (Entscheidung D&#8209;048). Mehr dazu bei den [Symbolen](/marke/symbole).
 
 ## Drei Punkte der Armbinde
 

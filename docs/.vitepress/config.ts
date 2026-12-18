@@ -7,6 +7,41 @@
 import { defineConfig } from 'vitepress'
 import tailwindcss from '@tailwindcss/vite'
 
+/**
+ * Path under which the manual is served: "/" on its own domain, "/design-system/" on the project
+ * page of GitHub Pages until the domain points there (D-055). The Pages workflow sets DOCS_BASE
+ * from actions/configure-pages; locally the manual is served at "/".
+ */
+const base = `/${(process.env.DOCS_BASE ?? '').replace(/^\/+|\/+$/g, '')}/`.replace('//', '/')
+
+/** Domain of the association: its websites and their subdomains are never "other websites". */
+const OWN_DOMAIN = 'digitale-barrierefreiheit.org'
+
+/**
+ * Tells whether a link leads to a website that does not belong to the association (D-052).
+ *
+ * @param href - Target of the link as written in the Markdown.
+ * @returns True for http(s) links to other hosts; false for the association's domain and its
+ *   subdomains, for links within the manual and for mailto: and tel:.
+ */
+function isExternal(href: string): boolean {
+  if (!/^https?:\/\//i.test(href)) return false
+  const host = new URL(href).hostname.toLowerCase()
+  return host !== OWN_DOMAIN && !host.endsWith(`.${OWN_DOMAIN}`)
+}
+
+/**
+ * Puts the base path in front of the root-relative links of raw HTML, which VitePress leaves as
+ * they are (it rewrites Markdown links, and Vite rewrites the sources of images).
+ *
+ * @param html - Raw HTML of the manual's Markdown.
+ * @returns The HTML with every `<a href="/…">` below the base path.
+ */
+function withBaseInHtml(html: string): string {
+  if (base === '/') return html
+  return html.replace(/(<a\b[^>]*?\shref=")\/(?!\/)/g, `$1${base}`)
+}
+
 /** Sidebar of the manual: chapters and their pages, in reading order. */
 const sidebar = [
   {
@@ -112,7 +147,9 @@ function plainText(inline: TableToken | undefined, separators: 'drawn' | 'spoken
 /**
  * Keeps together what German typography never separates at the end of a line: a spaced en dash
  * stays with the word before it („Wort – Wort“), a range of numbers stays whole („2001–2004“), a
- * color stays with its step („Neutral 700“) and a CMYK value with its parts („C100 M60 Y0 K50“).
+ * color stays with its step („Neutral 700“), a CMYK value with its parts („C100 M60 Y0 K50“), a
+ * standard with its number („DIN 32975“, „DIN SPEC 33429“, „DIN 5008:2020-03“) and a code with
+ * the word before it („Leitfaden G003“).
  *
  * @param text - Plain text.
  * @returns The text with no-break spaces.
@@ -123,6 +160,10 @@ function keepTogether(text: string): string {
     .replace(/(?<=\d)–(?=\d)/g, '–\u2060')
     .replace(/(?<=\b(?:Blau|Gelb|Neutral|Rot|Grün|Bernstein)) (?=\d)/g, '\u00a0')
     .replace(/(?<=\b[CMY]\d{1,3}) (?=[MYK]\d)/g, '\u00a0')
+    .replace(/(?<=\bDIN) (?=(?:SPEC|EN|ISO)\b)/g, '\u00a0')
+    .replace(/(?<=\b(?:DIN|EN|ISO|IEC|SPEC)) (?=\d)/g, '\u00a0')
+    .replace(/(?<=\d)-(?=\d)/g, '-\u2060')
+    .replace(/(?<=\p{L}) (?=\p{Lu}\d{3}\b)/gu, '\u00a0')
 }
 
 /**
@@ -181,11 +222,12 @@ export default defineConfig({
   titleTemplate: ':title – Digitale Barrierefreiheit e.V.',
   description:
     'Das Design-System von Digitale Barrierefreiheit e.V.: Marke, Gestaltung, Komponenten, Druck und digitale Medien.',
+  base,
   cleanUrls: true,
   lastUpdated: false,
   appearance: false,
   head: [
-    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/brand/logo/favicon.svg' }],
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: `${base}brand/logo/favicon.svg` }],
   ],
   markdown: {
     anchor: { permalink: undefined },
@@ -227,8 +269,8 @@ export default defineConfig({
       // Short inline code stays on one line: browsers break after a hyphen, and `---:` or
       // `icon-close` would leave a lone piece at the end of a line. Longer code may still wrap,
       // so that it never widens the page at 320 px; a path or a qualified name breaks after a slash
-      // or a dot between names rather than inside a name (`packages/tokens/compose/DbfTokens.kt`,
-      // `AccessibilityNotification.Announcement`).
+      // or a dot between names, and a long name between the words of its camel case, rather than
+      // inside a word (`packages/tokens/compose/DbfTokens.kt`, `AccessibilityNotification.Announcement`).
       const codeInline = md.renderer.rules.code_inline!
       md.renderer.rules.code_inline = (tokens, index, options, env, self) => {
         const { content } = tokens[index]
@@ -239,7 +281,11 @@ export default defineConfig({
         const html = codeInline(tokens, index, options, env, self)
         const start = html.indexOf('>') + 1
         const end = html.lastIndexOf('</code>')
-        const breakable = html.slice(start, end).replace(/\//g, '/<wbr>').replace(/(?<=\w)\.(?=[A-Za-z])/g, '.<wbr>')
+        const breakable = html
+          .slice(start, end)
+          .replace(/\//g, '/<wbr>')
+          .replace(/(?<=\w)\.(?=[A-Za-z])/g, '.<wbr>')
+          .replace(/(?<=[a-z])(?=[A-Z])/g, '<wbr>')
         return html.slice(0, start) + breakable + html.slice(end)
       }
 
@@ -265,6 +311,47 @@ export default defineConfig({
           for (const token of block.children) {
             if (token.type === 'text') token.content = keepTogether(token.content)
             if (token.type === 'html_inline') token.content = keepTogetherInHtml(token.content)
+          }
+        }
+      })
+
+      // Links to other websites (D-052): they open in the same tab like every link; the class
+      // link-external draws the symbol "Externer Link" after the text, and a hidden text tells
+      // screen readers the same, also in their list of links. The hidden text is German even in a
+      // link with an English title. A link to a file on another website keeps its format and size
+      // and shows the symbol of the external link instead of the download symbol (bricks/content.css).
+      // Links written as raw HTML set both themselves; a test checks every built page.
+      md.core.ruler.push('external-links', (state) => {
+        for (const block of state.tokens) {
+          if (block.type !== 'inline' || !block.children) continue
+          const children = block.children
+          for (let index = 0; index < children.length; index++) {
+            const open = children[index]
+            if (open.type !== 'link_open' || !isExternal(open.attrGet('href') ?? '')) continue
+            open.attrJoin('class', 'link-external')
+            const lang = open.attrGet('lang')
+            let depth = 0
+            for (let close = index + 1; close < children.length; close++) {
+              if (children[close].type === 'link_open') depth++
+              if (children[close].type !== 'link_close') continue
+              if (depth-- > 0) continue
+              const hidden = new state.Token('html_inline', '', 0)
+              const langAttribute = lang && !/^de\b/i.test(lang) ? ' lang="de"' : ''
+              hidden.content = `<span class="visually-hidden"${langAttribute}> (externer Link)</span>`
+              children.splice(close, 0, hidden)
+              break
+            }
+          }
+        }
+      })
+
+      // Root-relative links of raw HTML get the base path, as Markdown links do (D-055).
+      md.core.ruler.push('base-in-html', (state) => {
+        for (const block of state.tokens) {
+          if (block.type === 'html_block') block.content = withBaseInHtml(block.content)
+          if (block.type !== 'inline' || !block.children) continue
+          for (const token of block.children) {
+            if (token.type === 'html_inline') token.content = withBaseInHtml(token.content)
           }
         }
       })

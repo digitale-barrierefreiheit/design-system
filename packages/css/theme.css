@@ -64,6 +64,7 @@
   --font-screen: var(--dbf-font-family-screen);
   --font-print: var(--dbf-font-family-print);
   --font-mono: var(--dbf-font-family-mono);
+  --font-serif: var(--dbf-font-family-serif);
   --font-weight-regular: var(--dbf-font-weight-regular);
   --font-weight-semibold: var(--dbf-font-weight-semibold);
   --font-weight-bold: var(--dbf-font-weight-bold);
@@ -98,6 +99,7 @@
   --radius-none: var(--dbf-radius-none);
   --radius-control: var(--dbf-radius-control);
   --radius-stripe: var(--dbf-radius-stripe);
+  --radius-button-end: var(--dbf-radius-button-end);
   --ease-standard: var(--dbf-motion-easing-standard);
   --ease-exit: var(--dbf-motion-easing-exit);
 
@@ -187,8 +189,8 @@
   --dbf-color-role-success-surface: var(--dbf-color-green-100);
   --dbf-color-role-info: var(--dbf-color-blue-700);
   --dbf-color-role-info-surface: var(--dbf-color-blue-75);
-  --dbf-color-role-important: var(--dbf-color-brand-yellow);
-  --dbf-color-role-important-surface: var(--dbf-color-blue-800);
+  --dbf-color-role-important: var(--dbf-color-blue-800);
+  --dbf-color-role-important-surface: var(--dbf-color-neutral-50);
 }
 
 @utility roles-dark {
@@ -231,5 +233,5 @@
   --dbf-color-role-info: var(--dbf-color-blue-300);
   --dbf-color-role-info-surface: var(--dbf-color-neutral-900);
   --dbf-color-role-important: var(--dbf-color-brand-yellow);
-  --dbf-color-role-important-surface: var(--dbf-color-blue-900);
+  --dbf-color-role-important-surface: var(--dbf-color-neutral-900);
 }

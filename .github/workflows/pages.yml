@@ -1,0 +1,81 @@
+# Tests the manual and publishes it on GitHub Pages (D-022, D-055).
+# Every push to main is tested, built with the base path of the Pages site and deployed only if
+# the tests pass. Pull requests are tested only. Facit is never needed or present here (D-058).
+name: Manual
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+      - run: npm ci
+      - name: Unit tests (contrast of every color role, symbols up to date, swatches)
+        run: npx vitest run
+      - name: Build at the root path
+        run: npm run docs:build
+      - name: Links of the build
+        run: node scripts/check-links.mjs
+      - run: npx playwright install --with-deps chromium
+      - name: Browser tests (axe-core, contrast, reflow, print, links)
+        run: npx playwright test
+
+  build:
+    name: Build for GitHub Pages
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+      - id: pages
+        uses: actions/configure-pages@v6
+      - run: npm ci
+      - name: Build at the base path of the Pages site
+        run: npm run docs:build
+        env:
+          DOCS_BASE: ${{ steps.pages.outputs.base_path }}
+      - name: Links of the build
+        run: node scripts/check-links.mjs
+        env:
+          DOCS_BASE: ${{ steps.pages.outputs.base_path }}
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: docs/.vitepress/dist
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: [test, build]
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    # One deployment at a time; a running deployment is finished, not cancelled.
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

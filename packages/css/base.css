@@ -94,8 +94,12 @@
   kbd,
   samp {
     @apply font-mono;
-    /* Slightly smaller than the text around it, never below 1 rem. */
+    /* JetBrains Mono's lowercase letters are as high as Inter's (0.55 em) but wider (0.6 em
+       against 0.54 em on average). At 0.9 em, code takes about the room of the words around it,
+       and its letters are a little lower; it never goes below 1 rem. */
     font-size: max(0.9em, 1rem);
+    /* Every character as typed: JetBrains Mono would join -> or != into one sign. */
+    font-variant-ligatures: none;
   }
 
   /* Code blocks scroll on screens; on paper nothing scrolls, so long lines wrap. */

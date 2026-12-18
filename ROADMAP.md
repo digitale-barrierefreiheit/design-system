@@ -9,7 +9,7 @@ The design system is built in milestones. Each milestone ends with a **review by
 - ☑ Repository skeleton, `AGENTS.md`, `README.md`, this roadmap
 - ☑ Research digests in `research/` (typography, color, UX psychology, human craft vs. AI slop, platforms, print, digital media)
 
-## M1 – Foundations and first draft of the manual ◐ Review 1 held (2026-12-17), rework done, Review 1b pending
+## M1 – Foundations and first draft of the manual ◐ Review 1 held (2026-12-17), Review 1b held (2026-12-18), decisions applied; the pale „Wichtig“ awaits confirmation
 
 Goal: a viewable manual that shows the character of the system, so the association can judge direction before breadth.
 
@@ -45,17 +45,38 @@ Review 1 asks for: direction of look and feel, motifs, color and type decisions,
 - ☑ Findings of the critics: record tables stack on narrow screens and matrices scroll, nothing is cut off in print (A4), one pattern for links to files, real content in the examples, every source checked (Crossref), new tests for print, word breaks, captions and empty table rows
 - ☑ Render check: the ring of the emphasis band never lies behind text (`.band-ring-start` removed), A4 PDFs keep figures, swatches and headings together, tables of records fit laptops, the steps from blue to yellow stand in one row
 - ☑ Review loop (critic agents, tests), lessons, commit
-- ◐ Review 1b by the association
+- ☑ Review 1b by the association (2026-12-18)
+
+### After Review 1b
+
+- ☑ Decisions recorded: Literata in print and PDF only (D-029), Blau 400 in every dark logo (D-042), blue logo in `#1d71b8` (D-043), both effect versions (D-044), gender colon stays hidden (D-045), „du“ also in Leichte Sprache (D-046), 15 px small print (D-047), symbols (D-048), clear space (D-049), Pantone spot colour (D-050), JetBrains Mono (D-051)
+- ☑ „Wichtig“: second, pale version with the colours of the logo in bar and symbol (D-040, to be confirmed)
+- ☑ Logo files out of the proposals; dark versions with Blau 400
+- ☑ JetBrains Mono embedded in the CSS package, ligatures off
+- ☑ Links to other websites marked by symbol and hidden text; same tab everywhere (D-052); file sizes in KB (D-053)
+- ☑ Leichte Sprache: rules attributed to their sources (BMAS, Netzwerk, DIN draft); recommendations without an own test group (D-056)
+- ☑ Proposals: licences (D-057), Facit never on servers (D-058)
+- ☑ Start page: „Kommunikation beginnt mit Haltung und Prinzipien“
+- ☑ Publication pulled forward from M4 (D-055): public repository, GitHub Pages workflow with tests and link check, base path for the project page
+- ☑ Calls to action to other websites show the symbol „Externer Link“ instead of their arrow; rounded ends of wrapped buttons no longer cut letters off (`radius-button-end`)
+- ☐ Association: confirm the pale „Wichtig“ and choose how it stands apart from „Hinweis“ and „Achtung“ (D-040, open point); decide D-056 – D-058; send the designer's original logo artwork (D-050); set the DNS record for `design.digitale-barrierefreiheit.org`
 
 ## M2 – Complete UI component library and digital media ☐ → Review 2
 
 - Core components from M1: link, text field, checkbox/radio, card
+- Layouts (D-054): app frames (app shells) for the website, web apps and the Android and iOS apps – header, navigation, content, footer, the order in which assistive technology reads them, their behaviour at 320 CSS px and 200 % text – each with the reasons for its layout
 - Remaining components (navigation, tabs, dialog, accordion, table, pagination, forms complete, error summary, toast/snackbar, progress, badges, …)
 - Mobile patterns (top bar, tab bar, lists, sheets)
 - Imagery (photography, illustration, the paper figures, representation of disability)
 - Symbols: tooltip component for symbol-only buttons; symbols aligned with the first line of wrapped labels; generated outputs for Jetpack Compose (`ImageVector`) and custom SF Symbols; a sign-language symbol drawn with Deaf people (D-048)
-- Leichte Sprache: a page of the manual in Leichte Sprache, a layout brick for texts in Leichte Sprache and the link "Leichte Sprache" (after D-046)
+- Leichte Sprache: a page of the manual in Leichte Sprache, a layout brick for texts in Leichte Sprache and the link "Leichte Sprache" (after D-056)
 - Digital media: social media, slides, video (titles, lower thirds, subtitles, sign language), GIFs and banners, newsletter and email signature, SaaS customization, eBooks, app-store presence
+- Slide layouts for PowerPoint (D-054): title, section, text, image, quotation, key figure, closing – each with the reasons for its layout (reading order in PowerPoint, contrast on projectors, size for the back row)
+- Manual (association's wishes at Review 1b):
+  - a switch for light and dark mode that overrides the system setting, remembers the choice without cookies and keeps the system setting without JavaScript
+  - code samples with syntax highlighting and a copy button: VitePress's built-in highlighter with a theme of our own that reaches 7 : 1 on `surface-code` in both modes, and a button „Code kopieren“ that confirms the copy to screen readers; not Monaco, which is an editor of several megabytes and not meant for reading
+  - „Ausprobieren“: open an example in an online editor (CodePen or JSFiddle for HTML and CSS; the Vue Playground once the component library exists). The editor loads the CSS package from the published manual; the manual itself still makes no request to others until someone clicks
+  - examples shown as they look on the web, on a phone and on paper, side by side or to switch, so that people apply the system the right way on each medium
 
 ## M3 – Print and documents ☐ → Review 3
 
@@ -63,11 +84,17 @@ Review 1 asks for: direction of look and feel, motifs, color and type decisions,
 - Logo and symbol files tested in Microsoft 365 and InDesign (effect variants, `currentColor` in the symbol SVGs)
 - Marketing print: flyer, poster, roll-up, event signage, name badges
 - Reports and official documents (annual report, statutes, minutes, invitations, membership application), books, Leichte Sprache
+- Print layouts (D-054): grids for A4 and A5, letter, report, flyer and poster – each with the reasons for its layout (DIN 5008, reading distance, DBSV recommendations)
+- Logo: compare the print values with the designer's original artwork, choose the Pantone spot colour with proof prints, fix the minimum sizes (D-049, D-050)
 - Production specifications (CMYK, Pantone, paper, PDF/X, accessible PDF)
+- Printed links: on paper, where the symbol „Externer Link“ is left out, a link to another website shows its address (for example its host after the link text), so that a printed source can still be found
 
 ## M4 – Polish and publication readiness ☐ → Review 4
 
 - Full review rounds (critic agents and human), consistency pass
-- Legal pages links, final accessibility audit
-- Public GitHub repository `digitale-barrierefreiheit/design-system`, GitHub Pages workflow and CNAME `design.digitale-barrierefreiheit.org` (D-022), when the association asks
+- Legal pages links, final accessibility audit, including the colour of visited links in the Windows contrast themes, checked by hand (headless browsers keep no history)
+- A weekly check of the links to other websites that reports dead sources without blocking a deployment
+- ☑ Public GitHub repository `digitale-barrierefreiheit/design-system` and GitHub Pages workflow (D-022), pulled forward at Review 1b (D-055)
+- Custom domain `design.digitale-barrierefreiheit.org` once the association has set the DNS record; an accessibility statement of the manual itself
+- Licences (D-057)
 - Handover to the component-library project and the website, with the findings about the website collected since Review 1 (D-039)

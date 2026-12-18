@@ -22,6 +22,8 @@
  * - `.icon`: a symbol next to a word, with the class of its meaning, e.g. `icon icon-download`.
  * - `.file-link` with `.file-link-details`: a link to a file that says what the file holds, then its
  *   format and size, followed by the download symbol, e.g. „Satzung (PDF, 300 KB)“.
+ * - `.link-external`: a link to a website that does not belong to the association, marked by the
+ *   symbol "Externer Link" and a hidden text (D-052).
  * - `.visually-hidden`: text for screen readers only, e.g. the name of a button with a symbol only.
  * - `.gender-colon`, `.thousands-separator`: optical separators drawn by CSS and hidden from
  *   assistive technology (the association's convention from its website, D-030), e.g.
@@ -272,6 +274,41 @@
     .file-link:visited .file-link-details::after {
       background-color: VisitedText;
     }
+  }
+
+  /*
+   * A link to another website (D-052): `<a class="link-external" href="https://…">WCAG 2.2<span
+   * class="visually-hidden"> (externer Link)</span></a>`. It opens in the same tab like every link;
+   * the symbol "Externer Link" after its text says that it leaves the association's websites, and
+   * the hidden text says the same to screen readers, also in their list of links. The symbol is an
+   * empty inline box, not an inline block: an inline block may wrap alone to the next line, this
+   * box stays with the last word, and the underline ends with the text. An inline box cannot be
+   * mirrored, so the symbol keeps pointing to the end of a left-to-right line. In a link laid out
+   * as flex, such as an entry of `.entry-list`, the box becomes a flex item: there it takes its
+   * height from `block-size` and never shrinks; inline, both properties do nothing. A call to
+   * action shows the symbol instead of its arrow (button.css). On paper, where nothing is clicked,
+   * it is left out.
+   */
+  .link-external::after {
+    @apply icon-external ms-1 shrink-0 print:hidden;
+    content: '';
+    padding-inline-start: calc(var(--dbf-icon-scale-inline) * 1em);
+    block-size: calc(var(--dbf-icon-scale-inline) * 1em);
+    background-color: currentColor;
+    mask-repeat: no-repeat;
+    mask-position: center;
+    mask-size: calc(var(--dbf-icon-scale-inline) * 1em);
+
+    /* Contrast themes: the symbol takes the system color of the link, also of a visited one. */
+    @media (forced-colors: active) {
+      forced-color-adjust: preserve-parent-color;
+      background-color: currentColor;
+    }
+  }
+
+  /* A file on another website shows one symbol: the external link replaces the download symbol. */
+  .file-link.link-external .file-link-details::after {
+    @apply hidden;
   }
 
   /* Text for screen readers only, e.g. the name of a button that shows only a symbol. */

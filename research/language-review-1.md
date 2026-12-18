@@ -495,7 +495,7 @@ Component specifications and token pages are not translated.
 - **No apology, no false promise.** Do not apologise in a way that talks down to readers, and do not promise translations that will not come.
 - **Same wording everywhere.** Use the same text on every technical page.
 
-**Draft in Leichte Sprache,** to be checked by a Prüfgruppe (it uses „Sie“, see § 5; „Apps“ may need an explanation):
+**Draft in Leichte Sprache,** to be checked by a Prüfgruppe (it uses „Sie“, see § 5; „Apps“ may need an explanation). Superseded in part: at Review 1b the association chose „du“ for Leichte Sprache too (D-046).
 
 ```text
 Diese Seite ist ein Fach-Text.

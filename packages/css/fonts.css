@@ -20,6 +20,20 @@
   src: url('./fonts/inter/InterVariable-Italic.woff2') format('woff2');
 }
 
+/*
+ * JetBrains Mono 2.304 (SIL Open Font License, see fonts/jetbrains-mono/LICENSE.txt), self-hosted:
+ * program code only, never data (D-051). One variable file covers the weights 100–800; it holds
+ * Latin and the characters of code (research/tools/jetbrains_mono_webfont.py). Browsers load it
+ * only on pages that show code.
+ */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url('./fonts/jetbrains-mono/JetBrainsMono.woff2') format('woff2');
+}
+
 @font-face {
   font-family: 'Inter Fallback';
   src: local('Arial'), local('Helvetica'), local('Liberation Sans');

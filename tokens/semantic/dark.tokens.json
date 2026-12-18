@@ -122,11 +122,11 @@
       },
       "important": {
         "$value": "{color.brand.yellow}",
-        "$description": "Bar and symbol of an important notice; its word stays in the text color (D-036, color proposed in D-040)."
+        "$description": "Bar and symbol of an important notice: colours of the brand, the navy of the website on light surfaces and paper, the yellow of the logo in dark mode; its word stays in the text color (D-036, D-040)."
       },
       "important-surface": {
-        "$value": "{color.blue.900}",
-        "$description": "Surface of an important notice: the emphasis surface; its content takes the emphasis roles."
+        "$value": "{color.neutral.900}",
+        "$description": "Surface of an important notice: as calm as the other four types, in neutral instead of a hue of its own; its content keeps the calm roles (D-040)."
       }
     }
   }

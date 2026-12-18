@@ -107,7 +107,7 @@ Tabular lining figures (`tnum lnum`) align columns and suit tables, prices and t
 - **DON'T** load Facit from Adobe on the website, or put the Adobe-synced files into repositories, apps or Canva.
 
 ### 3.2 Sizes
-- **Screen** (1 rem = 16 px, never fixed in px for text): body **1.125 rem (18 px)**; small/meta **1 rem**; absolute minimum **0.875 rem (14 px)**, only for legal footnotes and secondary captions, never for interactive labels. Buttons and inputs: **≥ 1 rem**, with 44×44 px targets.
+- **Screen** (1 rem = 16 px, never fixed in px for text): body **1.125 rem (18 px)**; small/meta **1 rem**; absolute minimum **0.875 rem (14 px)**, only for legal footnotes and secondary captions, never for interactive labels. (Superseded: 0.9375 rem, 15 px, since Review 1b, D-047.) Buttons and inputs: **≥ 1 rem**, with 44×44 px targets.
 - **Apps:** respect Dynamic Type (iOS) and the font scale setting (Android, `sp`); body ≥ 17 pt (iOS) / 16–18 sp (Android); test at 200 % font scale.
 - **Print (Facit):** body **11–12 pt** for reports and official documents; **14 pt** for flyers and material aimed at people with disabilities; **≥ 16 pt** for large-print editions; footnotes **≥ 9 pt**; nothing below 8 pt (legal imprint only).
 - **Slides and video:** text ≥ **28 px at 1080p** for slides and ≥ 36 px for video captions/titles; no more than about 6 lines per slide.

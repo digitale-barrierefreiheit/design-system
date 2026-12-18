@@ -24,7 +24,7 @@ The scratch scripts are temporary: `/tmp/claude-1000/-home-verein-dev-design-sys
 
    On navy, use the white logo, or a variant whose blue parts are blue-400 `#60a3e6` (4.06:1). Drop the 160 px rule.
 4. **AI images.** Since 2 August 2026, Article 50 (4) of the AI Act obliges the association to disclose realistic AI images in a visible and accessible way. This includes images of invented people. Research and disability organisations document stereotyped AI depictions of disability. Rules follow in § 4.7.
-5. **Minimum font size.** WCAG 2.2, BITV 2.0 and the European Accessibility Act set no minimum for normal web text. EN 301 549 V4.1.1 (2026) adds an informative best-practice note: the smallest text should have an x-height of at least 8 CSS px. In Inter that means 15 px. The decided 14 px (D-037) reaches an x-height of 7.6 px.
+5. **Minimum font size.** WCAG 2.2, BITV 2.0 and the European Accessibility Act set no minimum for normal web text. EN 301 549 V4.1.1 (2026) adds an informative best-practice note: the smallest text should have an x-height of at least 8 CSS px. In Inter that means 15 px. The decided 14 px (D-037) reaches an x-height of 7.6 px. Superseded at Review 1b: the association raised it to 15 px (D-047).
 
 ---
 

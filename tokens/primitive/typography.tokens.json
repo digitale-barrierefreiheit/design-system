@@ -1,6 +1,6 @@
 {
   "font": {
-    "$description": "Typefaces (D-002): Inter on screens, Facit on paper. Weights map 1:1 between them.",
+    "$description": "Typefaces (D-002): Inter on screens, Facit on paper, Literata as the optional serif in print (D-029), JetBrains Mono for code (D-051). Weights map 1:1 between Inter and Facit.",
     "family": {
       "$type": "fontFamily",
       "screen": {
@@ -28,7 +28,15 @@
           "Consolas",
           "monospace"
         ],
-        "$description": "Code only, never data."
+        "$description": "JetBrains Mono 2.304, self-hosted (SIL OFL): program code only, never data (D-051)."
+      },
+      "serif": {
+        "$value": [
+          "Literata",
+          "Georgia",
+          "serif"
+        ],
+        "$description": "Literata (SIL OFL), the optional serif for books, long reports and editorial pieces in print and PDF (D-029): the text design at optical size 12 in every size, Regular, Semibold and Bold. Never on screens, for controls, forms, Leichte Sprache or large print."
       }
     },
     "weight": {
@@ -68,15 +76,15 @@
     }
   },
   "text": {
-    "$description": "Screen type scale in rem (1 rem = 16 px). Ratio about 1.25; fluid steps use clamp() with a rem term and max ≤ 2.5 × min (WCAG 1.4.4). No text below 1 rem on screen except legal footnotes (0.875 rem).",
+    "$description": "Screen type scale in rem (1 rem = 16 px). Ratio about 1.25; fluid steps use clamp() with a rem term and max ≤ 2.5 × min (WCAG 1.4.4). No text below 1 rem on screen except legal footnotes (0.9375 rem, D-047).",
     "size": {
       "$type": "dimension",
       "fine": {
         "$value": {
-          "value": 0.875,
+          "value": 0.9375,
           "unit": "rem"
         },
-        "$description": "Legal footnotes only. Never for interactive labels."
+        "$description": "Legal footnotes only, 15 px: an x-height of at least 8 px as EN 301 549 recommends (D-047). Never for interactive labels."
       },
       "small": {
         "$value": {

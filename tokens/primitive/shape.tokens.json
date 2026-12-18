@@ -4,7 +4,8 @@
     "$description": "Corners. Most surfaces are crisp; roundness is reserved for things that are round in the logo (dots, stripe ends).",
     "none": { "$value": { "value": 0, "unit": "rem" } },
     "control": { "$value": { "value": 0.25, "unit": "rem" }, "$description": "Inputs, checkboxes." },
-    "stripe": { "$value": { "value": 999, "unit": "px" }, "$description": "The rounded end of the logo's stripes. Buttons round the end they point to (D-026): the trailing end by default, the leading end for backward actions, both ends for actions without a direction; the kicker rounds its leading end." }
+    "stripe": { "$value": { "value": 999, "unit": "px" }, "$description": "The rounded end of the logo's stripes: a half circle at any height. The stripes of the kicker and of key figures round their leading end." },
+    "button-end": { "$value": { "value": 1.5, "unit": "rem" }, "$description": "The rounded end of buttons and calls to action, half their minimum height (3 rem): on one line a half circle like the end of a stripe, on several lines rounded corners that leave the words whole. Buttons round the end they point to (D-026): the trailing end by default, the leading end for backward actions, both ends for actions without a direction." }
   },
   "border": {
     "$type": "dimension",

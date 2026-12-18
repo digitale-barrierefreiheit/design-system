@@ -79,7 +79,7 @@ Die Farben des Logos sind feste Punkte der Skalen: Blau ist Blau 600, Anthrazit 
   <li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-blue-100)"></div><div class="swatch-text"><p><strong>Blau 100</strong></p><p><code>#daeeff</code></p><p>1,2&#8239;:&#8239;1 zu&nbsp;Weiß</p><p>14,8&#8239;:&#8239;1 zu&nbsp;Neutral&nbsp;950</p></div></li>
   <li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-blue-200)"></div><div class="swatch-text"><p><strong>Blau 200</strong></p><p><code>#b8dffe</code></p><p>1,4&#8239;:&#8239;1 zu&nbsp;Weiß</p><p>12,6&#8239;:&#8239;1 zu&nbsp;Neutral&nbsp;950</p></div></li>
   <li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-blue-300)"></div><div class="swatch-text"><p><strong>Blau 300</strong></p><p><code>#8cc4f0</code></p><p>1,9&#8239;:&#8239;1 zu&nbsp;Weiß</p><p>9,4&#8239;:&#8239;1 zu&nbsp;Neutral&nbsp;950</p><p>Links und Buttons im dunklen Modus</p></div></li>
-  <li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-blue-400)"></div><div class="swatch-text"><p><strong>Blau 400</strong></p><p><code>#60a3e6</code></p><p>2,7&#8239;:&#8239;1 zu&nbsp;Weiß</p><p>6,6&#8239;:&#8239;1 zu&nbsp;Neutral&nbsp;950</p></div></li>
+  <li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-blue-400)"></div><div class="swatch-text"><p><strong>Blau 400</strong></p><p><code>#60a3e6</code></p><p>2,7&#8239;:&#8239;1 zu&nbsp;Weiß</p><p>6,6&#8239;:&#8239;1 zu&nbsp;Neutral&nbsp;950</p><p>Das Blau der dunklen Logo-Fassung</p></div></li>
   <li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-blue-500)"></div><div class="swatch-text"><p><strong>Blau 500</strong></p><p><code>#3887d0</code></p><p>3,8&#8239;:&#8239;1 zu&nbsp;Weiß</p><p>4,6&#8239;:&#8239;1 zu&nbsp;Neutral&nbsp;950</p></div></li>
   <li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-blue-600)"></div><div class="swatch-text"><p><strong>Blau 600</strong></p><p><code>#1d71b8</code></p><p>5,1&#8239;:&#8239;1 zu&nbsp;Weiß</p><p>3,4&#8239;:&#8239;1 zu&nbsp;Neutral&nbsp;950</p><p>Das Blau des Logos</p></div></li>
   <li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-blue-700)"></div><div class="swatch-text"><p><strong>Blau 700</strong></p><p><code>#11558e</code></p><p>7,7&#8239;:&#8239;1 zu&nbsp;Weiß</p><p>2,3&#8239;:&#8239;1 zu&nbsp;Neutral&nbsp;950</p><p>Links und Buttons auf hellem Grund</p></div></li>
@@ -138,7 +138,7 @@ Im Code heißen die Rollen `--dbf-color-role-…`, also zum Beispiel `--dbf-colo
 
 Auf dem betonten Band gelten eigene Rollen (`emphasis-text`, `emphasis-link`, `emphasis-action`, `emphasis-marker` und weitere). Schrift und Links sind dort weiß, Buttons Blau 300 mit dunkler Schrift. Die Markierung ist dort Gelb 700 `#6e5600`. Das Band setzt diese Rollen selbst. Du schreibst einfach Text hinein.
 
-Die Spalte „Druck“ gilt, wenn jemand eine Webseite ausdruckt. Dann entfallen farbige Flächen, und Links stehen in Textfarbe. Nur die [Meldungen](#statusfarben) für Fehler, Warnung, Hinweis und Erfolg behalten ihre getönte Fläche, denn ihre Farbe trägt Bedeutung. „Wichtig“ wird weiß mit Leiste und Symbol in Anthrazit. Gestaltete Drucksachen wie Flyer und Berichte verwenden die [Druckfarben](#druckfarben) weiter unten.
+Die Spalte „Druck“ gilt, wenn jemand eine Webseite ausdruckt. Dann entfallen farbige Flächen, und Links stehen in Textfarbe. Nur die [Meldungen](#statusfarben) behalten ihre blasse Fläche, denn ihre Farbe trägt Bedeutung. Gestaltete Drucksachen wie Flyer und Berichte verwenden die [Druckfarben](#druckfarben) weiter unten.
 
 ### Beispiel: Text auf den beiden Bändern
 
@@ -243,25 +243,25 @@ Meldungen sagen dir, dass etwas schiefging, Vorsicht nötig ist, etwas wissenswe
 
 <figure class="example"><div class="example-stage"><div class="stack"><div class="notice notice-error"><p class="notice-label">Fehler</p><p class="notice-title">Der Antrag wurde nicht gesendet.</p></div><div class="notice notice-warning"><p class="notice-label">Achtung</p><p class="notice-title">Du löschst dein Konto.</p></div><div class="notice notice-info"><p class="notice-label">Hinweis</p><p class="notice-title">Du kannst den Antrag auch auf Papier stellen.</p></div><div class="notice notice-success"><p class="notice-label">Erledigt</p><p class="notice-title">Dein Antrag ist angekommen.</p></div><div class="notice notice-important"><p class="notice-label">Wichtig</p><p class="notice-title">Die Mitgliederversammlung findet online statt.</p></div></div></div><figcaption class="example-caption">Die fünf Arten als Meldungen. Wie Meldungen aufgebaut sind und sich verhalten, steht bei der Komponente <a href="/komponenten/meldung">Meldung</a>.</figcaption></figure>
 
-| Art | Rolle | Symbol und Wort | Hell und Druck: Farbe · Fläche | Dunkel: Farbe · Fläche |
-| --- | --- | --- | --- | --- |
-| Fehler | `error` | Kreuz im Kreis, „Fehler“ | Rot 700 `#a51e24` (7,5&#8239;:&#8239;1) · Rot 100 `#ffedeb` | Rot 300 `#f8a49d` (9,0&#8239;:&#8239;1) · Neutral 900 |
-| Warnung | `warning` | Ausrufezeichen im Dreieck, „Achtung“ | Bernstein 700 `#854a00` (7,1&#8239;:&#8239;1) · Bernstein 100 `#fff3d3` | Bernstein 300 `#fec766` (11,4&#8239;:&#8239;1) · Neutral 900 |
-| Hinweis | `info` | „i“ im Kreis, „Hinweis“ | Blau 700 `#11558e` (7,7&#8239;:&#8239;1) · Blau 75 `#e8f3fc` | Blau 300 `#8cc4f0` (9,4&#8239;:&#8239;1) · Neutral 900 |
-| Erfolg | `success` | Haken im Kreis, „Erledigt“ oder „Gespeichert“ | Grün 700 `#02684a` (6,8&#8239;:&#8239;1) · Grün 100 `#e2faee` | Grün 300 `#79dbb2` (10,6&#8239;:&#8239;1) · Neutral 900 |
-| Wichtig | `important` | Sprechblase aus dem Logo mit Ausrufezeichen, „Wichtig“ | Gelb `#fcea10` (8,7&#8239;:&#8239;1 zur Fläche) · Marineblau `#0d3f6b`; im Druck Anthrazit · Weiß | Gelb (11,5&#8239;:&#8239;1 zur Fläche) · Blau 900 `#0a2c4b` |
+| Art | Symbol und Wort | Hell und Druck | Dunkel |
+| --- | --- | --- | --- |
+| Fehler<br>`error` | Kreuz im Kreis, „Fehler“ | Farbe:<br>Rot 700<br>`#a51e24`&nbsp;(7,5&#8239;:&#8239;1)<br>Fläche:<br>Rot 100<br>`#ffedeb` | Farbe:<br>Rot 300<br>`#f8a49d`&nbsp;(9,0&#8239;:&#8239;1)<br>Fläche:<br>Neutral 900<br>`#292b2e` |
+| Warnung<br>`warning` | Ausrufezeichen im Dreieck, „Achtung“ | Farbe:<br>Bernstein 700<br>`#854a00`&nbsp;(7,1&#8239;:&#8239;1)<br>Fläche:<br>Bernstein 100<br>`#fff3d3` | Farbe:<br>Bernstein 300<br>`#fec766`&nbsp;(11,4&#8239;:&#8239;1)<br>Fläche:<br>Neutral 900<br>`#292b2e` |
+| Hinweis<br>`info` | „i“ im Kreis, „Hinweis“ | Farbe:<br>Blau 700<br>`#11558e`&nbsp;(7,7&#8239;:&#8239;1)<br>Fläche:<br>Blau 75<br>`#e8f3fc` | Farbe:<br>Blau 300<br>`#8cc4f0`&nbsp;(9,4&#8239;:&#8239;1)<br>Fläche:<br>Neutral 900<br>`#292b2e` |
+| Erfolg<br>`success` | Haken im Kreis, „Erledigt“ oder „Gespeichert“ | Farbe:<br>Grün 700<br>`#02684a`&nbsp;(6,8&#8239;:&#8239;1)<br>Fläche:<br>Grün 100<br>`#e2faee` | Farbe:<br>Grün 300<br>`#79dbb2`&nbsp;(10,6&#8239;:&#8239;1)<br>Fläche:<br>Neutral 900<br>`#292b2e` |
+| Wichtig<br>`important` | Sprechblase aus dem Logo mit Ausrufezeichen, „Wichtig“ | Farbe:<br>Marineblau<br>`#0d3f6b`&nbsp;(10,8&#8239;:&#8239;1)<br>Fläche:<br>Neutral 50<br>`#f4f5f7` | Farbe:<br>Gelb<br>`#fcea10`&nbsp;(14,2&#8239;:&#8239;1)<br>Fläche:<br>Neutral 900<br>`#292b2e` |
 
-Die Rollen heißen im Code `--dbf-color-role-error`, `--dbf-color-role-error-surface` und so weiter. Die Kontraste in Klammern beziehen sich auf Weiß (hell) und auf Neutral 950 (dunkel), bei „Wichtig“ auf die eigene Fläche. Auf ihrer eigenen getönten Fläche erreichen die ersten vier Farben im hellen Modus nur 6,2 bis 6,9&#8239;:&#8239;1, im dunklen Modus 7,3 bis 9,2&#8239;:&#8239;1. Grün 700 bleibt auch auf Weiß knapp unter 7&#8239;:&#8239;1.
+Die Rollen heißen im Code `--dbf-color-role-error`, `--dbf-color-role-error-surface` und so weiter. Die Kontraste in Klammern beziehen sich auf Weiß (hell) und auf Neutral 950 (dunkel). Auf ihrer eigenen getönten Fläche erreichen die ersten vier Farben im hellen Modus nur 6,2 bis 6,9&#8239;:&#8239;1, im dunklen Modus 7,3 bis 9,2&#8239;:&#8239;1. Grün 700 bleibt auch auf Weiß knapp unter 7&#8239;:&#8239;1.
 
 Daraus folgen diese Regeln:
 
-- Schreib den Text einer Meldung in der normalen Textfarbe (auf jeder Fläche mindestens 10,8&#8239;:&#8239;1). Die Statusfarbe ist nur für Leiste und Symbol da.
-- Im hellen Modus ist „Wichtig“ die einzige dunkle Art. Die umgekehrte Helligkeit unterscheidet sie auch ohne Farbe von den anderen vier. Im dunklen Modus tragen Symbol und Wort den Unterschied.
-- Gelb ist nie eine Warnfarbe. Warnungen bekommen Bernstein. Bei „Wichtig“ steht Gelb auf Marineblau als Stimme des Vereins, nicht als Warnung. So bleibt Gelb positiv.
+- Schreib den Text einer Meldung in der normalen Textfarbe (auf jeder Fläche mindestens 11,1&#8239;:&#8239;1). Die Statusfarbe ist nur für Leiste und Symbol da.
+- Im hellen Modus und auf Papier ist „Wichtig“ so blass wie die anderen Arten, aber grau statt getönt. Leiste und Symbol tragen Farben der Marke: Marineblau, im dunklen Modus das Gelb aus dem Logo.
+- Gelb ist nie eine Warnfarbe. Warnungen bekommen Bernstein. Bei „Wichtig“ steht Gelb im dunklen Modus für die Stimme des Vereins, nicht für eine Warnung. So bleibt Gelb positiv.
 - Fehler in Formularen beschreibst du zusätzlich in Worten direkt am Feld.
 - Wann ein Screenreader eine Meldung vorliest, steht bei der Komponente [Meldung](/komponenten/meldung#verhalten).
 
-<p><strong>Vorschlag – noch nicht beschlossen.</strong> Farbe und Symbol der fünften Art „Wichtig“ schlagen wir vor (Entscheidung D&#8209;040). Dass es eine fünfte Art gibt, hat der Verein entschieden (Entscheidung D&#8209;036).</p>
+<p class="proposal"><strong>Vorschlag – noch nicht beschlossen.</strong> Die Farben der fünften Art „Wichtig“ schlagen wir in einer zweiten, blassen Fassung vor (Entscheidung D&#8209;040). Dass es eine fünfte Art gibt, hat der Verein entschieden (Entscheidung D&#8209;036). Ihr Symbol hat er mit den anderen Symbolen angenommen (Entscheidung D&#8209;048).</p>
 
 Die vier Statusfarben hat der Verein beschlossen (Entscheidung D&#8209;019). Sie sind am Rechner berechnet und geprüft, aber noch nicht mit Menschen getestet.
 
@@ -299,7 +299,7 @@ Websites und Apps folgen der Einstellung des Geräts. Dunkle Schrift auf hellem 
 
 ## Druckfarben
 
-<p><strong>Vorschlag – noch nicht beschlossen.</strong> Die Druckwerte sind berechnet. Vor dem ersten Druck prüft eine Druckerei die Werte mit einem Andruck, also einem Probedruck auf dem echten Papier (Entscheidung D&#8209;050).</p>
+<p><strong>Vorläufig.</strong> Die Druckwerte sind berechnet. Wir vergleichen sie mit der Originaldatei des Logos. Vor dem ersten Druck prüft eine Druckerei sie mit einem Andruck, also einem Probedruck auf dem echten Papier. Für das Blau legt der Verein eine Pantone-Sonderfarbe fest (Entscheidung D&#8209;050).</p>
 
 Für das Logo gibt es bisher keine offiziellen Druckwerte. Wir haben sie aus den Bildschirmfarben zurückgerechnet. Die runden Werte auf dem Standardprofil für gestrichenes Papier (ISO Coated v2, FOGRA39) treffen die Farben fast genau. Das spricht dafür, dass das Logo ursprünglich so angelegt wurde. Bei Pantone steht C für gestrichenes und U für ungestrichenes Papier.
 
@@ -312,7 +312,7 @@ Für das Logo gibt es bisher keine offiziellen Druckwerte. Wir haben sie aus den
 | Hellgrau `#e3e3e3` | K15 | Cool Gray&nbsp;1&nbsp;C | Cool Gray&nbsp;1&nbsp;U | 7047 Telegrau&nbsp;4 |
 | Marineblau `#0d3f6b` | C100 M60 Y0 K50 | 654 C | 295 U | 5010 Enzianblau |
 
-- Auf ungestrichenem Papier lassen sich Blau, Marineblau und Anthrazit in CMYK nicht genau drucken. Für Briefpapier oder Werbeartikel auf Naturpapier kommt deshalb ein Pantone-Blau als Sonderfarbe infrage.
+- Auf ungestrichenem Papier lassen sich Blau, Marineblau und Anthrazit in CMYK nicht genau drucken. Für Briefpapier oder Werbeartikel auf Naturpapier nehmen wir deshalb ein Pantone-Blau als Sonderfarbe (Entscheidung D&#8209;050).
 - Die Pantone-Werte stammen aus digitalen Farbbibliotheken von 2014. Wähle Sonderfarben aus einem aktuellen gedruckten Pantone-Fächer unter Normlicht.
 - Die RAL-Werte sind Annäherungen am Bildschirm. Für Textilien, Schilder und Messestände prüfst du sie am gedruckten RAL-Fächer.
 - Fließtext steht im Druck in Anthrazit oder Marineblau, nie im Blau des Logos. Gedruckt erreicht das Blau auf Naturpapier kaum noch den Kontrast, den die Norm DIN 32975 für Schrift verlangt. Blau ist für Überschriften ab 14&#8239;pt, Linien und Flächen da.

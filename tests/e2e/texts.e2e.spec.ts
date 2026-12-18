@@ -1,5 +1,6 @@
 /**
- * Texts for assistive technology that axe-core does not judge: their length.
+ * Texts for assistive technology that axe-core does not judge: their length, and whether captions
+ * stay true in contrast themes.
  *
  * @module
  */
@@ -56,6 +57,34 @@ for (const forcedColors of ['none', 'active'] as const) {
         )
       }
       checked += captions.length
+    }
+    expect(checked).toBeGreaterThan(0)
+    await context.close()
+  })
+}
+
+for (const colorScheme of ['light', 'dark'] as const) {
+  test(`in a ${colorScheme} contrast theme every dark logo keeps the surface its caption names`, async ({
+    browser,
+  }) => {
+    // The dark logo was made for dark surfaces; in a light contrast theme the emphasis band behind it
+    // turned white, the light grey of the ring vanished and the caption's contrast values were
+    // false (Review 1b). A stage whose surface belongs to the example keeps its colors. App
+    // symbols and profile pictures bring their own dark ground, which no theme changes.
+    const context = await browser.newContext({ forcedColors: 'active', colorScheme })
+    const page = await context.newPage()
+    let checked = 0
+    for (const route of ROUTES) {
+      await page.goto(route)
+      const loose = await page
+        .locator('figure .example-stage img[src*="_dark."]:not([src*="app-icon"]):not([src*="avatar"])')
+        .evaluateAll((images) =>
+          images
+            .filter((image) => (image as HTMLImageElement).checkVisibility())
+            .map((image) => ({ src: image.getAttribute('src'), adjust: getComputedStyle(image).forcedColorAdjust })),
+        )
+      for (const { src, adjust } of loose) expect(adjust, `${route}: ${src}`).toBe('none')
+      checked += loose.length
     }
     expect(checked).toBeGreaterThan(0)
     await context.close()

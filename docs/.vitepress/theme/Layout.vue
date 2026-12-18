@@ -250,11 +250,11 @@ function isCurrent(link: string): boolean {
       <a :href="withBase('/')" class="manual-logo" rel="home">
         <picture>
           <source
-            srcset="/brand/logo/logo-wordmark_dark.svg"
+            :srcset="withBase('/brand/logo/logo-wordmark_dark.svg')"
             media="screen and (prefers-color-scheme: dark)"
           />
           <img
-            src="/brand/logo/logo-wordmark_light.svg"
+            :src="withBase('/brand/logo/logo-wordmark_light.svg')"
             alt="Logo des Vereins Digitale Barrierefreiheit e.V. &ndash; Startseite des Design-Systems"
             width="200"
             height="45"

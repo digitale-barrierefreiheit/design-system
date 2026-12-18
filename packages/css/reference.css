@@ -183,8 +183,8 @@
 }
 
 /*
- * Notices: the four status types sit on the tinted surface of their type and keep the calm roles
- * (dark links, muted text as text); the important notice is a small emphasis surface.
+ * Notices: every type sits on the pale surface of its type and keeps the calm roles (dark links,
+ * muted text as text); the important notice is pale as well, in neutral (D-040).
  */
 @utility roles-notice-error {
   @apply roles-calm;
@@ -207,7 +207,7 @@
 }
 
 @utility roles-notice-important {
-  @apply roles-emphasis;
+  @apply roles-calm;
   --dbf-color-role-background: var(--dbf-color-role-important-surface);
 }
 

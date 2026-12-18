@@ -56,7 +56,7 @@ const SCREEN_PAIRS: Pair[] = [
   ['text', 'warning-surface', AAA_TEXT],
   ['text', 'success-surface', AAA_TEXT],
   ['text', 'info-surface', AAA_TEXT],
-  ['emphasis-text', 'important-surface', AAA_TEXT],
+  ['text', 'important-surface', AAA_TEXT],
   ['important', 'important-surface', AAA_TEXT],
   ['border-control', 'background', NON_TEXT],
   ['border-control', 'surface-calm', NON_TEXT],
@@ -78,6 +78,8 @@ const PRINT_PAIRS: Pair[] = [
   ['emphasis-text', 'surface-emphasis', AAA_TEXT],
   ['ornament-text', 'background', AAA_TEXT],
   ['emphasis-ornament', 'background', AAA_TEXT],
+  ['text', 'important-surface', AAA_TEXT],
+  ['important', 'important-surface', NON_TEXT],
 ]
 
 /**

@@ -196,6 +196,24 @@
     }
   }
 
+  /*
+   * A proposal that the association has not decided yet, with everything that belongs to it: a
+   * dashed line at its start, like a pencil line, sets it apart from the rules around it and shows
+   * where it ends. The label „Vorschlag – noch nicht beschlossen.“ says the same in words. Notices
+   * and quotations have solid lines; the dashes keep the proposal from looking like either.
+   */
+  .proposal {
+    @apply my-6 ps-4 sm:ps-6 border-s-2 border-dashed border-border-control;
+
+    & > :first-child {
+      @apply mt-0;
+    }
+
+    & > :last-child {
+      @apply mb-0;
+    }
+  }
+
   /* A <figure>: screen readers announce the frame, so that nobody takes a demo for real content. */
   .example {
     @apply my-8 mx-0 border border-border;
@@ -240,6 +258,14 @@
     @media screen {
       @apply roles-light;
     }
+  }
+
+  /* A stage whose surface belongs to the example, such as the dark logo on the emphasis band:
+     like a swatch it keeps its colors in forced colors, where the band would otherwise give way
+     to the background of the theme and the caption's contrast values would be false. On paper
+     its surfaces turn white as everywhere. */
+  .example-stage-fixed-colors {
+    forced-color-adjust: none;
   }
 
   /* An example that only works on screens, such as a logo with effects on a dark band: on paper
@@ -455,7 +481,7 @@
 }
 
 /*
- * Literata, the proposed serif (D-029), for the specimen on the typography page only: the text
+ * Literata, the serif for print and PDF (D-029), for the specimen on the typography page only: the text
  * design with its optical size fixed at 12 and weights 400 to 700, never Light. The fonts are built
  * from the variable fonts of google/fonts with research/tools/literata_webfonts.py (SIL OFL 1.1,
  * see fonts/literata/OFL.txt). Browsers load them only where the specimen uses them.

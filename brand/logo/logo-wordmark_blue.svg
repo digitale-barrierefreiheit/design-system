@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2114.8977 1534.3093" fill="#1d71b8">
-  <title>Digitale Barrierefreiheit e.V. – Logo, Name unter der Bildmarke, einfarbig blau (Vorschlag)</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2636.5524 595.2756" fill="#1d71b8">
+  <title>Digitale Barrierefreiheit e.V. – Logo mit Namen einfarbig blau</title>
   <defs>
     <!-- Gap between body and armband: the armband outline, widened by a stroke, cut out of the body. -->
-    <mask id="logo-stacked_blue-koerper" maskUnits="userSpaceOnUse" x="0" y="0" width="439.3701" height="439.3701">
+    <mask id="logo-wordmark_blue-koerper" maskUnits="userSpaceOnUse" x="0" y="0" width="439.3701" height="439.3701">
       <rect width="439.3701" height="439.3701" fill="#fff"/>
       <path fill="#000" stroke="#000" stroke-width="18" stroke-linejoin="round" d="M171.2235,254.6205l80.8581-21.851c10.5554,15.7539,14.3196,41.7468,14.1229,74.0359l-101.665,29.834c-.7092-28.525.3082-56.307,6.684-82.0189Z"/>
     </mask>
     <!-- The three dots of the armband cut out of the band. -->
-    <mask id="logo-stacked_blue-punkte" maskUnits="userSpaceOnUse" x="0" y="0" width="439.3701" height="439.3701">
+    <mask id="logo-wordmark_blue-punkte" maskUnits="userSpaceOnUse" x="0" y="0" width="439.3701" height="439.3701">
       <rect width="439.3701" height="439.3701" fill="#fff"/>
       <circle fill="#000" cx="210.3552" cy="270.3237" r="12.4528"/>
       <circle fill="#000" cx="202.0722" cy="304.0596" r="12.4528"/>
       <circle fill="#000" cx="237.1665" cy="293.1916" r="12.4528"/>
     </mask>
   </defs>
-  <g id="Bildmarke" transform="translate(61.9680 48.3690) scale(2)">
+  <g id="Bildmarke" transform="translate(68.9895 73.341)">
     <g id="_äußerer_Kreis" data-name="äußerer Kreis">
       <path id="Weiß_1" data-name="Weiß 1" d="M208.915,10.8155v30.1132c-20.2533.3035-42.9002,5.728-68.3774,17.2075l-16.3019-26.717c33.4858-16.2346,60.0942-20.2774,84.6792-20.6038Z"/>
       <path id="Weiß_2" data-name="Weiß 2" d="M110.6009,37.8829l16.9057,27.0189c-1.7677-.8863-35.796,24.0591-49.2075,42.4151-7.7987-7.6478-15.5975-15.2956-23.3962-22.9434,6.5525-12.0002,55.7627-47.5909,55.6981-46.4906Z"/>
@@ -50,14 +50,14 @@
       <circle id="Weiß_4-3" data-name="Weiß 4" cx="315.7892" cy="214.3237" r="11.3774"/>
     </g>
     <g id="Person">
-      <path id="Körper" mask="url(#logo-stacked_blue-koerper)" d="M164.5816,338.8143c30.7585,10.7641,64.1409,10.9716,100.3019,0,5.3932-74.3057-4.569-126.8674-51.1698-127.5471-42.5392.3632-49.9796,57.2063-49.1321,127.5471Z"/>
+      <path id="Körper" mask="url(#logo-wordmark_blue-koerper)" d="M164.5816,338.8143c30.7585,10.7641,64.1409,10.9716,100.3019,0,5.3932-74.3057-4.569-126.8674-51.1698-127.5471-42.5392.3632-49.9796,57.2063-49.1321,127.5471Z"/>
       <path id="Kopf" d="M240.0699,165.3332c0,14.3477-10.1051,32.4129-24.4528,32.4129s-27.505-18.0651-27.505-32.4129,11.6311-25.9789,25.9789-25.9789,25.9789,11.6311,25.9789,25.9789Z"/>
     </g>
     <g id="Binde">
-      <path id="Binde-2" mask="url(#logo-stacked_blue-punkte)" data-name="Binde" d="M171.2235,254.6205l80.8581-21.851c10.5554,15.7539,14.3196,41.7468,14.1229,74.0359l-101.665,29.834c-.7092-28.525.3082-56.307,6.684-82.0189Z"/>
+      <path id="Binde-2" mask="url(#logo-wordmark_blue-punkte)" data-name="Binde" d="M171.2235,254.6205l80.8581-21.851c10.5554,15.7539,14.3196,41.7468,14.1229,74.0359l-101.665,29.834c-.7092-28.525.3082-56.307,6.684-82.0189Z"/>
     </g>
   </g>
-  <g id="Name" transform="translate(-509.4436 963.1419)">
+  <g id="Name">
     <g>
       <path d="M635.7192,78.2144c22.6064,0,37.998,5.291,48.3398,15.1514,14.6699,13.708,18.5176,35.5933,18.5176,67.0977,0,26.9355-2.8857,51.9468-19.2393,67.8193-10.3408,10.1006-25.252,15.8726-46.8965,15.8726h-56.9971V78.2144h56.2754ZM602.0503,224.4346h33.1885c14.6699,0,25.0117-3.6074,31.9854-11.0625,8.6582-9.1387,11.7842-24.29,11.7842-51.7061,0-28.3784-3.3662-44.251-11.7842-53.3896-6.7334-6.9746-16.834-10.3413-31.9854-10.3413h-33.1885v126.4995Z"/>
       <path d="M747.0659,69.7974c7.9365,0,13.9482,6.0122,13.9482,13.9487,0,8.1768-6.0117,14.189-13.9482,14.189s-13.9492-6.2529-13.9492-14.189,6.0127-13.9487,13.9492-13.9487ZM757.8882,124.1489v120.0063h-21.6445v-120.0063h21.6445Z"/>

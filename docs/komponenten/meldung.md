@@ -28,7 +28,7 @@ Nimm eine Meldung, wenn eine Person etwas wissen muss, das über den normalen In
 - Für Werbung, Spendenaufrufe oder Einladungen: Dafür gibt es das betonte Band mit einem Aufruf. Eine Meldung ist kein Werbeplatz. Wer sie zu oft sieht, übersieht sie, wenn es darauf ankommt.
 - Für Zitate und hervorgehobene Sätze: Dafür gibt es das Zitat und die Markierung in den [Bausteinen](/digital/bausteine).
 - Für kurze Einblendungen am Rand des Bildschirms, sogenannte Toasts: Sie folgen in einer späteren Etappe. Auch sie verschwinden nie von selbst.
-- „Wichtig“ in einem Formular oder neben einer Fehlermeldung: Die dunkle Fläche zöge den Blick vom Fehler weg. Eine Botschaft des Vereins steht oben auf der Seite, ein Fehler dort, wo er passiert ist.
+- „Wichtig“ in einem Formular oder neben einer Fehlermeldung: Eine Botschaft des Vereins steht oben auf der Seite, ein Fehler dort, wo er passiert ist.
 - Mehrere Meldungen untereinander: Fasse sie zu einer zusammen. Drei Meldungen untereinander sagen: Hier ist alles dringend.
 
 ## Anatomie
@@ -36,7 +36,7 @@ Nimm eine Meldung, wenn eine Person etwas wissen muss, das über den normalen In
 <figure class="example"><div class="example-stage"><div class="notice notice-error"><p class="notice-label">Fehler</p><p class="notice-title">Der Antrag wurde nicht gesendet.</p><p>Die Verbindung zum Server ist abgebrochen. Deine Eingaben bleiben erhalten.</p><div class="actions"><button type="button" class="button-secondary">Noch einmal senden</button></div></div></div><figcaption class="example-caption">Eine Meldung mit allen Teilen: Leiste, Fläche, Symbol, Art, Titel, Text und Aktion.</figcaption></figure>
 
 1. Leiste (bar): 4&#8239;px breit, am Anfang der Meldung, in der Farbe der Art. Wie beim Zitat hebt die Leiste die Meldung vom übrigen Text ab.
-2. Fläche (surface): leicht getönt in der Farbe der Art. Im dunklen Modus ist sie Neutral 900, bei der Art „Wichtig“ Blau 900.
+2. Fläche (surface): leicht getönt in der Farbe der Art, bei „Wichtig“ Neutral 50, ein sehr helles Grau. Im dunklen Modus ist sie bei allen Arten Neutral 900.
 3. Symbol (icon): steht vor der Art, in der Farbe der Art.
 4. Art (label): das Wort „Fehler“, „Achtung“, „Hinweis“, „Erledigt“ oder „Wichtig“. Es ist gebaut wie eine Dachzeile: klein, in Semibold und in Großbuchstaben. Wo eine Dachzeile ihren Streifen hat, steht hier das Symbol. Ist der Titel eine Überschrift, steht das Wort in ihr (siehe [Verhalten](#verhalten)).
 5. Titel (title), optional: was passiert ist, in einem Satz.
@@ -59,13 +59,13 @@ Es gibt fünf Arten. Jede hat eine Farbe, ein Symbol und ein Wort. Farbe und Fl�
 
 <figure class="example"><div class="example-stage"><div class="stack"><div class="notice notice-error"><p class="notice-label">Fehler</p><p class="notice-title">Der Antrag wurde nicht gesendet.</p><p>Die Verbindung zum Server ist abgebrochen. Deine Eingaben bleiben erhalten.</p></div><div class="notice notice-warning"><p class="notice-label">Achtung</p><p class="notice-title">Du löschst dein Konto.</p><p>Deine Anmeldungen zu Veranstaltungen werden ebenfalls gelöscht. Das lässt sich nicht rückgängig machen.</p></div><div class="notice notice-info"><p class="notice-label">Hinweis</p><p class="notice-title">Du kannst den Antrag auch auf Papier stellen.</p><p>Lade den <a class="file-link" href="#varianten">Mitgliedsantrag <span class="file-link-details">(PDF, 120&#8239;KB)</span></a> herunter und schick ihn per Post an die Geschäftsstelle.</p></div><div class="notice notice-success"><p class="notice-label">Erledigt</p><p class="notice-title">Dein Antrag ist angekommen.</p><p>Du bekommst in den nächsten Tagen eine Bestätigung per E-Mail.</p></div><div class="notice notice-important"><p class="notice-label">Wichtig</p><p class="notice-title">Die Mitgliederversammlung findet online statt.</p><p>Am 14.&nbsp;März um 18&nbsp;Uhr. Den Link zur Teilnahme bekommst du eine Woche vorher per E-Mail. <a href="#varianten">Tagesordnung ansehen</a></p></div></div></div><figcaption class="example-caption">Die fünf Arten untereinander: Fehler, Warnung, Hinweis, Erfolg und Wichtig.</figcaption></figure>
 
-### Warum „Wichtig“ marineblau ist
+### Die Farben von „Wichtig“
 
-„Wichtig“ ist die Stimme des Vereins. Darum trägt diese Art Blau und Gelb wie das Logo: eine marineblaue Fläche mit gelber Leiste und gelbem Symbol. Gelb steht bei uns ohnehin für das, was hervorgehoben ist – wie die Markierung im Text. Eine Warnfarbe ist Gelb nie, Warnungen bekommen Bernstein.
+„Wichtig“ ist die Stimme des Vereins. Darum tragen Leiste und Symbol Farben der Marke: im hellen Modus und auf Papier Marineblau, im dunklen Modus das Gelb aus dem Logo. Die Fläche ist im hellen Modus Neutral 50, ein sehr helles Grau, im dunklen Modus wie bei allen Arten Neutral 900. So bleibt „Wichtig“ ebenso ruhig wie die anderen Meldungen. Grau ist die Fläche, weil getönte Flächen in Rot, Bernstein, Blau und Grün schon den anderen vier Arten gehören. Gelb ist bei uns nie eine Warnfarbe, Warnungen bekommen Bernstein.
 
-Im hellen Modus hebt sich „Wichtig“ durch die dunkle Fläche von den vier hellen Arten ab. Das sehen auch Menschen, die Farben nicht unterscheiden können. Im dunklen Modus tragen Symbol und Wort den Unterschied. Das Symbol ist die Sprechblase aus dem Logo mit einem Ausrufezeichen. Dieses Symbol gibt es nur bei „Wichtig“.
+Wer Farben nicht unterscheiden kann, erkennt „Wichtig“ an Symbol und Wort. Das Symbol ist die Sprechblase aus dem Logo mit einem Ausrufezeichen. Dieses Symbol gibt es nur bei „Wichtig“.
 
-<p><strong>Vorschlag – noch nicht beschlossen.</strong> Über Farbe und Symbol der Art „Wichtig“ entscheidet der Verein (Entscheidung D&#8209;040). Die Alternative wäre ein eigenes Violett.</p>
+<p class="proposal"><strong>Vorschlag – noch nicht beschlossen.</strong> Über die Farben der Art „Wichtig“ entscheidet der Verein (Entscheidung D&#8209;040). Dies ist die zweite Fassung. Die erste hatte eine marineblaue Fläche und war neben den blassen Arten zu kräftig.</p>
 
 ## Größen und Abstände
 
@@ -75,15 +75,15 @@ Das Symbol ist 24&#8239;px groß und wächst mit der Schrift. Eine Meldung hat k
 
 ## Zustände
 
-Eine Meldung selbst hat keine Zustände wie „Zeiger darüber“ oder „gedrückt“. Links und Buttons in ihr haben ihre eigenen Zustände und passen sich der Fläche an: Auf den getönten Flächen sind Links marineblau, auf „Wichtig“ weiß.
+Eine Meldung selbst hat keine Zustände wie „Zeiger darüber“ oder „gedrückt“. Links und Buttons in ihr haben ihre eigenen Zustände und passen sich der Fläche an. Links sind auf allen fünf Flächen marineblau, im dunklen Modus Blau 300.
 
 Eine Meldung bleibt stehen, bis ihr Anlass vorbei ist. Eine Fehlermeldung verschwindet, wenn der Fehler behoben ist. Ein Button zum Schließen für Hinweise und Erfolgsmeldungen folgt in der nächsten Etappe, zusammen mit dem Tooltip für Buttons, die nur ein Symbol zeigen.
 
 ### Dunkler Modus, Kontrastmodi und Druck
 
-- Im dunklen Modus ist die Fläche Neutral 900. Leiste und Symbol nehmen die hellen Statusfarben, etwa Rot 300. „Wichtig“ wird Blau 900 mit Gelb.
+- Im dunklen Modus ist die Fläche Neutral 900. Leiste und Symbol nehmen die hellen Statusfarben, etwa Rot 300, bei „Wichtig“ das Gelb des Logos.
 - In den Kontrastmodi von Windows entfällt die Fläche. Ein Rahmen in der Systemfarbe hält die Meldung zusammen, Leiste und Symbol erscheinen in der Systemtextfarbe. Das Wort sagt weiterhin, um welche Art es geht.
-- Im Druck bleiben Fläche, Leiste und Symbol erhalten, denn sie tragen Bedeutung. „Wichtig“ wird auf Papier weiß mit anthrazitfarbener Leiste. Eine Meldung wird nie über zwei Seiten getrennt.
+- Im Druck bleiben Fläche, Leiste und Symbol erhalten, denn sie tragen Bedeutung. Eine Meldung wird nie über zwei Seiten getrennt.
 
 ## Verhalten
 
@@ -127,15 +127,14 @@ Text, Art und Titel stehen in der normalen Textfarbe. Auf ihrer eigenen getönte
 
 | Paarung | Modus | Kontrast | Anforderung |
 | --- | --- | --- | --- |
-| Text (Anthrazit) auf den getönten Flächen | hell | 11,7 bis 12,0&#8239;:&#8239;1 | 7&#8239;:&#8239;1 (AAA) |
-| Links (Marineblau) auf den getönten Flächen | hell | 9,6 bis 9,9&#8239;:&#8239;1 | 7&#8239;:&#8239;1 (AAA) |
+| Text (Anthrazit) auf den fünf Flächen | hell | 11,7 bis 12,1&#8239;:&#8239;1 | 7&#8239;:&#8239;1 (AAA) |
+| Links (Marineblau) auf den fünf Flächen | hell | 9,6 bis 9,9&#8239;:&#8239;1 | 7&#8239;:&#8239;1 (AAA) |
 | Leiste und Symbol auf ihrer Fläche (Rot, Bernstein, Blau, Grün 700) | hell | 6,2 bis 6,9&#8239;:&#8239;1 | 3&#8239;:&#8239;1 |
+| Leiste und Symbol von „Wichtig“ (Marineblau) auf Neutral 50 | hell | 9,9&#8239;:&#8239;1 | 3&#8239;:&#8239;1 |
 | Text (Hellgrau) auf Neutral 900 | dunkel | 11,1&#8239;:&#8239;1 | 7&#8239;:&#8239;1 (AAA) |
 | Links (Blau 300) auf Neutral 900 | dunkel | 7,6&#8239;:&#8239;1 | 7&#8239;:&#8239;1 (AAA) |
 | Leiste und Symbol auf Neutral 900 (Rot, Bernstein, Blau, Grün 300) | dunkel | 7,3 bis 9,2&#8239;:&#8239;1 | 3&#8239;:&#8239;1 |
-| Weiß auf Marineblau („Wichtig“) | hell | 10,8&#8239;:&#8239;1 | 7&#8239;:&#8239;1 (AAA) |
-| Gelb auf Marineblau („Wichtig“) | hell | 8,7&#8239;:&#8239;1 | 3&#8239;:&#8239;1 |
-| Weiß und Gelb auf Blau 900 („Wichtig“) | dunkel | 14,2 und 11,5&#8239;:&#8239;1 | 7&#8239;:&#8239;1 und 3&#8239;:&#8239;1 |
+| Leiste und Symbol von „Wichtig“ (Gelb) auf Neutral 900 | dunkel | 11,4&#8239;:&#8239;1 | 3&#8239;:&#8239;1 |
 
 Diese Werte prüfen die automatischen Tests bei jeder Änderung, für alle fünf Flächen, auch für Links, Buttons und Fokusrahmen in der Meldung.
 
@@ -347,8 +346,7 @@ public struct DbfNotice<Content: View, Actions: View>: View {
 | `--dbf-color-role-error`, `-warning`, `-info`, `-success`, `-important` | Leiste und Symbol |
 | `--dbf-color-role-error-surface`, `-warning-surface`, `-info-surface`, `-success-surface`, `-important-surface` | Fläche |
 | `--dbf-color-role-text` | Art, Titel und Text |
-| `--dbf-color-role-calm-link` | Links auf den getönten Flächen |
-| `--dbf-color-role-emphasis-text`, `--dbf-color-role-emphasis-link`, `--dbf-color-role-emphasis-action` | Text, Links und Buttons der Art „Wichtig“ |
+| `--dbf-color-role-calm-link` | Links auf den Flächen aller fünf Arten |
 | `--dbf-border-accent` | Leiste, 4&#8239;px |
 | `--dbf-border-hairline` | Rahmen in den Kontrastmodi |
 | `--dbf-text-size-small`, `--dbf-text-tracking-caps` | Wort der Art |

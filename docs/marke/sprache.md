@@ -56,17 +56,30 @@ Technische Spezifikationen übersetzen wir nicht, zum Beispiel die Beschreibunge
 | „Leichte Sprache“ | „vereinfachte Fassung für Behinderte“, „Sonderfassung“ |
 | „Menschen mit Lernschwierigkeiten“ | „geistig behindert“ |
 
-Für Texte in Leichter Sprache folgen wir der DIN SPEC 33429 und dem Ratgeber Leichte Sprache des Bundesministeriums für Arbeit und Soziales (BMAS), der auf ihr beruht:
+Für Texte in Leichter Sprache folgen wir dem Ratgeber Leichte Sprache des Bundesministeriums für Arbeit und Soziales (BMAS). Seine Regeln stammen aus der DIN SPEC 33429, den „Empfehlungen für Deutsche Leichte Sprache“ des Deutschen Instituts für Normung (DIN). Die DIN SPEC selbst kennen wir aus ihrem Entwurf, den das DIN auch in Leichter Sprache veröffentlicht hat.
 
 - Jeder Satz beginnt in einer neuen Zeile. Der Text steht linksbündig, ohne Silbentrennung am Zeilenende.
-- Lange Wörter trennen wir mit Bindestrich: „Bundes-Tag“. Den Mediopunkt („Bundes·tag“) nehmen wir nicht. Die meisten Menschen mit Lernschwierigkeiten lesen den Bindestrich lieber, und Screenreader lesen den Mediopunkt sehr unterschiedlich vor.
-- Die Schrift ist am Bildschirm mindestens 20&#8239;px groß. Im Druck setzen wir 16&#8239;pt mit 150&#8239;% Zeilenabstand; die Regeln verlangen mindestens 14&#8239;pt und einen Zeilenabstand vom 1,3-Fachen.
+- Lange Wörter gliedern wir mit Bindestrich: „Bundes-Tag“. Der Entwurf der DIN SPEC erlaubt auch den Mediopunkt („Bundes·tag“). Wir nehmen ihn nicht: Die meisten Menschen mit Lernschwierigkeiten lesen den Bindestrich lieber, sagt das Netzwerk Leichte Sprache. Und Screenreader lesen den Mediopunkt sehr unterschiedlich vor.
+- Die Schrift ist am Bildschirm mindestens 20&#8239;px groß. Die BITV&nbsp;2.0 verlangt 120&#8239;% der normalen Schriftgröße, also gut 19&#8239;px. Im Druck setzen wir 16&#8239;pt mit 150&#8239;% Zeilenabstand. Der Ratgeber empfiehlt mindestens 14&#8239;pt und einen Zeilenabstand vom 1,3-Fachen.
 - Bilder stehen neben dem Text, nie hinter ihm. Kursivschrift und viele Sonderzeichen vermeiden wir.
-- Zeichen zum Gendern nehmen wir in Leichter Sprache nicht. Wir schreiben neutral: „Menschen“, „Mitglieder“.
 
-Ein Text in Leichter Sprache ist erst fertig, wenn eine Prüfgruppe aus mindestens zwei Menschen mit Lernschwierigkeiten ihn gelesen und verstanden hat. Die Prüfgruppe hat das letzte Wort. Das gilt auch für Texte, die ein KI-Programm vorbereitet hat.
+Auch in Leichter Sprache sagen wir „du“ (Entscheidung D&#8209;046). Der Ratgeber und das Netzwerk Leichte Sprache empfehlen für Erwachsene das „Sie“, der Entwurf der DIN SPEC für alle ab 14 Jahren. Wir bleiben beim „du“ wie auf unserer Website: Wer Leichte Sprache liest, wird genauso angesprochen wie alle anderen. Ein Text wechselt nie zwischen „du“ und „Sie“.
 
-<p><strong>Offene Entscheidungen.</strong> Der Verein entscheidet noch vier Fragen (Entscheidung D&#8209;046): Sagen wir in Leichter Sprache „Sie“, wie es das BMAS und das Netzwerk Leichte Sprache für Erwachsene empfehlen, oder bleiben wir beim „du“? Wer prüft die Texte? Steht oben auf jeder Seite ein Link „Leichte Sprache“ mit dem <a href="/marke/symbole#zeichen-fur-barrierefreiheit">Zeichen des BMAS</a>? Gibt es die wichtigsten Erklärungen auch in Deutscher Gebärdensprache? Danach bekommt auch dieses Handbuch eine Seite in Leichter Sprache.</p>
+Ein Text in Leichter Sprache ist erst fertig, wenn eine Prüfgruppe ihn gelesen und verstanden hat. Der Ratgeber empfiehlt mindestens zwei Prüfer:innen mit Lernschwierigkeiten. Die Prüfgruppe hat das letzte Wort. Das gilt auch für Texte, die ein KI-Programm vorbereitet hat.
+
+<div class="proposal">
+
+<p><strong>Vorschlag – noch nicht beschlossen.</strong> Der Verein hat noch keine eigene Prüfgruppe. Wir schlagen vor (Entscheidung D&#8209;056):</p>
+
+- Ein Büro für Leichte Sprache übersetzt unsere Texte und lässt sie von seiner Prüfgruppe prüfen. Die Prüfer:innen werden bezahlt. Wir beginnen mit der Startseite, der Mitgliedschaft und dem Kontakt.
+- Oben auf jeder Seite steht ein Link „Leichte Sprache“ mit dem [Zeichen des BMAS](/marke/symbole#zeichen-fur-barrierefreiheit). Der Entwurf der DIN SPEC empfiehlt, dass man Leichte Sprache im oberen Bereich einer Website findet.
+- Für alle Geschlechter schreiben wir neutral: „Menschen“, „Mitglieder“. Wo das nicht geht, nennen wir beide Formen: „Mitarbeiter und Mitarbeiterinnen“. Den Doppelpunkt nehmen wir in Leichter Sprache nicht: Dort kündigt er nur an, was folgt. Der Entwurf der DIN SPEC erlaubt Zeichen im Wort nur, wenn der Text sie erklärt.
+- Videos in Deutscher Gebärdensprache nehmen wir mit tauben Menschen auf, für die Gebärdensprache die erste Sprache ist. Computerfiguren, die gebärden (Avatare), nehmen wir nicht. Die Weltverbände der Gehörlosen und der Gebärdensprachdolmetscher:innen warnen davor, Avatare statt Menschen gebärden zu lassen (WFD und WASLI 2018). Das erste Video erklärt die Startseite, sobald Geld dafür da ist.
+- Auf Dauer arbeiten wir mit Vereinen zusammen, in denen Menschen mit Einschränkungen für sich selbst sprechen. Diese Vereine prüfen auch Bilder und neue Symbole.
+
+Sobald der Verein über diese Vorschläge entschieden hat, bekommt auch dieses Handbuch eine Seite in Leichter Sprache.
+
+</div>
 
 ## Über Einschränkungen sprechen
 
@@ -115,7 +128,7 @@ Das hat Folgen, die du kennen solltest:
 - Wer den Text kopiert, auf der Seite sucht oder übersetzen lässt, bekommt das Wort ebenfalls ohne Doppelpunkt.
 - In Word, PDF und Apps gibt es diesen Kniff nicht. Dort steht der Doppelpunkt als echtes Zeichen.
 
-<p><strong>Vorschlag – noch nicht beschlossen.</strong> Unsere Prüfung nach der ersten Abnahme hat gezeigt, dass ein echter Doppelpunkt weniger stört als gedacht. Der verbreitete Screenreader NVDA sagt in seiner Grundeinstellung nicht „Doppelpunkt“, sondern macht eine kurze Pause. Diese Pause klingt wie die kurze Pause, mit der viele Menschen „Nutzer:innen“ sprechen. JAWS sagt dagegen „Doppelpunkt“. Wir schlagen deshalb vor, den Doppelpunkt wieder als echtes Zeichen zu schreiben (Entscheidung D&#8209;045). Bis der Verein entscheidet, gilt D&#8209;030.</p>
+Wir haben geprüft, ob ein echter Doppelpunkt besser wäre. Der verbreitete Screenreader NVDA sagt in seiner Grundeinstellung nicht „Doppelpunkt“, sondern macht eine kurze Pause. Sie klingt wie die Pause, mit der viele Menschen „Nutzer\:innen“ sprechen. JAWS sagt dagegen „Doppelpunkt“. Der Verein hat entschieden: Der Doppelpunkt bleibt für Screenreader verborgen (Entscheidung D&#8209;045).
 
 ## Deutsche Typografie
 
@@ -130,6 +143,7 @@ Sorgfältig gesetzter Text liest sich ruhiger und wirkt glaubwürdiger. Diese Re
 | Dezimalzahlen | 3,2 | 3.2 |
 | Große Zahlen | 10.670, bei Geld 10.000&#8239;€ (Punkt als Tausendertrennzeichen) | 10,670 |
 | Verhältnisse | 7&#8239;:&#8239;1 | 7:1 |
+| Dateigrößen | 120&#8239;KB, 2,6&#8239;MB (1&#8239;KB sind 1.024 Byte, wie in Windows; Entscheidung D&#8209;053) | 120KB, 120&#8239;kB (kB sind 1.000 Byte) |
 | Datum | 17.12.2026 oder 17. Dezember 2026 | 12/17/2026 |
 | Abkürzungen | z.&#8239;B., d.&#8239;h., S.&#8239;12 | z.B., zB |
 | Telefonnummern | +49 911 1234567 | 0911/1234567 |
@@ -235,6 +249,23 @@ In sozialen Medien steht vor jeder Adresse ein klarer Text, der das Ziel nennt. 
 
 Wer eine Datei öffnet, will vorher wissen, was kommt. Ein PDF öffnet sich anders als eine Webseite, und eine große Datei kostet Zeit und Datenvolumen. Links auf Dateien nennen deshalb Format und Größe in Klammern, zum Beispiel „Mitgliedsantrag (PDF, 120&#8239;KB)“. Ändert sich die Datei, ändern wir auch die Größe im Linktext.
 
+### Links auf andere Websites
+
+Jeder Link öffnet sich im selben Tab, auch ein Link auf eine andere Website (Entscheidung D&#8209;052). Ein neuer Tab, der ungefragt aufgeht, verwirrt viele Menschen, besonders mit Screenreader oder Bildschirmlupe. Oft bemerken sie den neuen Tab nicht. Und der Zurück-Button des Browsers führt dort nicht mehr zurück. Wer einen neuen Tab will, öffnet ihn selbst.
+
+Ein Link auf eine andere Website zeigt, dass er von unseren Websites wegführt. Am Bildschirm steht nach dem Linktext das Symbol „Externer Link“. Screenreader lesen dazu „externer Link“ vor. Links auf unsere eigenen Adressen bekommen kein Symbol: auf digitale-barrierefreiheit.org und auf alle Adressen, die darauf enden, zum Beispiel design.digitale-barrierefreiheit.org.
+
+<figure class="example"><div class="example-stage">
+<p>Die Regeln stehen in den <a class="link-external" href="https://www.w3.org/TR/WCAG22/">WCAG&nbsp;2.2<span class="visually-hidden"> (externer Link)</span></a>.</p>
+</div><figcaption class="example-caption">Ein Link auf eine andere Website. Am Bildschirm folgt ihm das Symbol „Externer Link“, auf Papier fehlt es.</figcaption></figure>
+
+```html
+<a class="link-external" href="https://www.w3.org/TR/WCAG22/">WCAG 2.2<span
+  class="visually-hidden"> (externer Link)</span></a>
+```
+
+Liegt eine Datei auf einer anderen Website, zeigt ihr Link das Symbol „Externer Link“ statt „Herunterladen“. In diesem Handbuch setzt das Programm, das das Handbuch erzeugt, Klasse und Text bei Links in Markdown selbst. Schreibst du einen Link in HTML, setzt du beides selbst.
+
 ## Quellen
 
 - Grotlüschen und andere (2019): [LEO 2018 – Leben mit geringer Literalität, Pressebroschüre <span class="file-link-details">(PDF, 2,6&#8239;MB)</span>](https://leo.blogs.uni-hamburg.de/wp-content/uploads/2022/09/LEO2018-Presseheft.pdf){.file-link}. Universität Hamburg.
@@ -242,11 +273,13 @@ Wer eine Datei öffnet, will vorher wissen, was kommt. Ein PDF öffnet sich ande
 - GOV.UK: [Writing for GOV.UK](https://www.gov.uk/guidance/content-design/writing-for-gov-uk){lang=en}.
 - Nielsen (2009): [First 2 Words: A Signal for the Scanning Eye](https://www.nngroup.com/articles/first-2-words-a-signal-for-scanning/){lang=en}. <span lang="en">Nielsen Norman Group</span>.
 - DIN (2025): [DIN SPEC 33429:2025-03 Empfehlungen für Deutsche Leichte Sprache](https://www.dinmedia.de/de/technische-regel/din-spec-33429/387728031).
+- DIN (2023): [Entwurf der DIN SPEC 33429 Empfehlungen für Deutsche Leichte Sprache, übersetzt in Leichte Sprache <span class="file-link-details">(PDF, 9,2&#8239;MB)</span>](https://www.din.de/resource/blob/901382/6abb95434c717f0b168af958748c80bd/din-spec-33429-leichte-sprache-fassung-data.pdf){.file-link}, Seiten 29–33, 35–36, 77 und 128–129.
 - Netzwerk Leichte Sprache (2025): [Regelwerk <span class="file-link-details">(PDF, 6,4&#8239;MB)</span>](https://www.netzwerk-leichte-sprache.de/fileadmin/content/documents/regeln/Regelwerk_NLS_web.pdf){.file-link}.
 - Netzwerk Leichte Sprache (2022): [Information zur Verwendung von Worttrennzeichen <span class="file-link-details">(PDF, 174&#8239;KB)</span>](https://netzwerk-leichte-sprache.de/fileadmin/content/documents/regeln/Information-zur-Worttrennung_Alltagssprache.pdf){.file-link}.
 - Bundesministerium für Arbeit und Soziales (2025): [Ratgeber Leichte Sprache, Heft 1: Regeln <span class="file-link-details">(PDF, 2,8&#8239;MB)</span>](https://www.bmas.de/SharedDocs/Downloads/DE/Publikationen/a752l-1-ratgeber-zu-den-regeln-von-leichter-sprache.pdf?__blob=publicationFile&v=3){.file-link}.
 - Bundesministerium für Arbeit und Soziales (2025): [Ratgeber Leichte Sprache, Heft 2: Arbeit mit Leichter Sprache <span class="file-link-details">(PDF, 3,2&#8239;MB)</span>](https://www.bmas.de/SharedDocs/Downloads/DE/Publikationen/a752l-2-ratgeber-zur-arbeit-mit-leichter-sprache.pdf?__blob=publicationFile&v=3){.file-link}.
 - Bundesministerium der Justiz: [Barrierefreie-Informationstechnik-Verordnung (BITV&nbsp;2.0)](https://www.gesetze-im-internet.de/bitv_2_0/), §&#8239;4 und Anlage&nbsp;2.
+- <span lang="en">World Federation of the Deaf</span> (WFD) und <span lang="en">World Association of Sign Language Interpreters</span> (WASLI) (2018): [<span lang="en">Statement on Use of Signing Avatars</span> <span class="file-link-details">(PDF, 236&#8239;KB)</span>](https://wfdeaf.org/wp-content/uploads/WFD-and-WASLI-Statement-on-Avatar-FINAL-14032018-Updated-14042018.pdf){.file-link}.
 - Leidmedien (Sozialhelden): [Begriffe A–Z](https://leidmedien.de/begriffe/).
 - Kenny und andere (2016): [Which terms should be used to describe autism? Perspectives from the UK autism community](https://doi.org/10.1177/1362361315588200){lang=en}. <span lang="en">Autism</span> 20(4), 442–462.
 - DBSV (2024): [Gendern](https://www.dbsv.org/gendern.html).

@@ -11,7 +11,7 @@
  *   the component library and the apps
  * - LICENSES/tabler-icons.txt in both packages: the MIT notice of the library glyphs
  *
- * Library glyphs come from @tabler/icons (outline style, MIT; proposal D-048), our own symbols
+ * Library glyphs come from @tabler/icons (outline style, MIT; D-048), our own symbols
  * from icons/own/. Every symbol must follow the shared construction: 24-unit grid, stroke width 2,
  * round caps and joins, no fill, `currentColor`, no path in the margin of 2 units. The build stops
  * at the first symbol that does not.

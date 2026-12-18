@@ -2,11 +2,16 @@
  * Buttons trigger actions (<button>); calls to action lead somewhere (<a>) and look like buttons
  * with an arrow. Their shape is the stripe of the logo: rounded at one end only. The rounded end
  * points the way (D-026): by default the trailing end, in reading direction and towards the arrow.
+ * Its radius is half the minimum height (`radius-button-end`): on one line the end is a half
+ * circle, and a label that wraps, e.g. with enlarged text, gets rounded corners instead of a half
+ * circle that would cut into its words.
  *
  * - `.button`: the primary action of a view (at most one per view).
  * - `.button-secondary`: further actions, outlined.
  * - `.button-quiet`: actions of low weight, looking like a link but keeping the target size.
- * - `.call-to-action`: a link that stands out as the call to action of its section.
+ * - `.call-to-action`: a link that stands out as the call to action of its section. With
+ *   `.link-external` it leads to another website and shows the symbol "Externer Link" instead of
+ *   its arrow (D-052).
  * - `.button-backward` (with any of the above): rounded at the leading end, for actions that go
  *   back, e.g. "Zurück"; on `.call-to-action` the arrow points back and stands first.
  * - `.button-nondirectional` (with a button, not the default): rounded at both ends, for actions
@@ -22,7 +27,7 @@
   .button-quiet,
   .call-to-action {
     @apply relative inline-flex items-center justify-center gap-2 min-h-12 min-w-(--dbf-target-web) max-w-full px-6 py-2;
-    @apply border-(length:--dbf-border-control) border-transparent rounded-e-stripe font-semibold text-body leading-tight no-underline;
+    @apply border-(length:--dbf-border-control) border-transparent rounded-e-button-end font-semibold text-body leading-tight no-underline;
     @apply cursor-pointer select-none text-center;
     @apply transition-[background-color,border-color,color] duration-(--dbf-motion-duration-quick) ease-standard;
     @apply print:hidden;
@@ -93,6 +98,11 @@
 
   .call-to-action {
     @apply pe-12;
+    /* A call to action leads into content and may carry a longer label than a button. When it
+       wraps on a narrow screen, its lines start where the text above them starts and share the
+       words evenly, so that no word stands alone (Review 1b). */
+    @apply justify-start text-start;
+    text-wrap: balance;
 
     /*
      * The symbol "Weiter" (docs/marke/symbole.md): one meaning, one symbol. It mirrors in
@@ -119,8 +129,14 @@
     }
   }
 
+  /* To another website (D-052): one symbol per link, as on a file link on another website, so
+     "Externer Link" replaces the arrow. It mirrors in right-to-left text and moves like the arrow. */
+  .call-to-action.link-external::after {
+    @apply icon-external ms-0 p-0;
+  }
+
   .button-backward {
-    @apply rounded-e-none rounded-s-stripe;
+    @apply rounded-e-none rounded-s-button-end;
   }
 
   .call-to-action.button-backward {
@@ -138,7 +154,7 @@
   }
 
   .button-nondirectional {
-    @apply rounded-stripe;
+    @apply rounded-button-end;
   }
 
   .actions {
