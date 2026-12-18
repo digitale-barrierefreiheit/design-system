@@ -7,7 +7,8 @@ title: Über dieses Design-System
   <p class="kicker">Design-System von Digitale Barrierefreiheit e.V.</p>
   <h1>So sieht es aus, wenn wir <span class="key-phrase">digitaler Inklusion eine Stimme</span> geben.</h1>
   <p class="lead">Dieses Handbuch beschreibt, wie unser Verein auftritt: auf Papier, am Bildschirm, in Videos, in sozialen Medien und in unserer App. Es ist für alle, die für uns gestalten, schreiben oder entwickeln – ob Mitglied, Agentur oder Druckerei.</p>
-  <p><a class="call-to-action" href="/marke/prinzipien">Kommunikation beginnt mit Haltung und Prinzipien</a></p>
+  <p class="lead">Kommunikation beginnt mit Haltung und Prinzipien.</p>
+  <p><a class="call-to-action" href="/marke/prinzipien">Haltung und Prinzipien lesen</a></p>
 </section>
 
 <section class="band band-emphasis band-without-ring">

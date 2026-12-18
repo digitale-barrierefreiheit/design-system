@@ -71,6 +71,8 @@ Das Skript `scripts/build-tokens.mjs` liest alle Dateien in `tokens/`, löst die
 | `packages/tokens/swift/DbfTokens.swift` | iOS-Apps mit SwiftUI |
 | `packages/tokens/json/tokens.json` | Andere Werkzeuge: Figma, Office-Vorlagen, Tests |
 
+Die Tokens und alles, was der Generator daraus erzeugt, stehen unter der <span lang="en">MIT-</span>Lizenz, einer kurzen, weit verbreiteten Lizenz für Software. Du darfst sie auch für eigene Projekte verwenden. Was dabei gilt, steht unter [Lizenzen](/lizenzen).
+
 ### CSS-Variablen
 
 Jedes Token wird zu einer CSS-Variable mit dem Präfix `--dbf-` und dem Pfad des Tokens, getrennt durch Bindestriche. Aus `color.role.link` wird `--dbf-color-role-link`. Verweise bleiben Verweise:

@@ -86,6 +86,10 @@ Es gibt eine Größe. Ein Button ist mindestens 48&#8239;px (3&#8239;rem) hoch u
 
 Große Trefferflächen helfen allen, die zittern, ein Smartphone mit einer Hand bedienen oder eine Maus schwer führen können. Die Höhe wächst mit der Schrift: Bei 200&#8239;% Textgröße wird der Button höher und bricht bei Bedarf um. Feste Höhen gibt es nicht. Die Rundung bleibt dabei so groß wie auf einer Zeile, nämlich die halbe Mindesthöhe. Aus dem Halbkreis werden so runde Ecken, und kein Buchstabe ragt über die Fläche hinaus.
 
+Passen nur wenige Zeichen in eine Zeile, bekommt die Beschriftung eines Aufrufs mehr Platz. Das ist der Fall, wenn der Bildschirm schmaler als 13&#8239;rem ist, etwa bei 200&#8239;% Textgröße oder 200&#8239;% Zoom auf einem Smartphone. Der Abstand am Anfang schrumpft dann von 1,5 auf 0,75&#8239;rem, der Platz am Ende von 3 auf 2,5&#8239;rem. Der Pfeil steht 0,5 statt 1&#8239;rem vor dem Rand, und sein Abstand zur Beschriftung bleibt gleich. Beim Aufruf zurück tauschen Anfang und Ende die Werte, denn dort steht der Pfeil am Anfang.
+
+So bleibt ab 360&#8239;px Bildschirmbreite auch ein Wort wie „Prinzipien“ ungeteilt, wenn der Aufruf so breit werden kann wie die Textspalte. „Mitmachen“ hat nur neun Buchstaben, ist aber breiter und braucht mehr Platz. Wo der Aufruf weniger Platz hat, etwa in einer Meldung, kann der Browser lange Wörter noch auf zwei Zeilen verteilen. Das lösen wir in der nächsten Etappe, zusammen mit den übrigen Komponenten.
+
 Stehen mehrere Buttons nebeneinander, halte mindestens 8&#8239;px Abstand. Auf schmalen Bildschirmen dürfen sie untereinander rutschen. Der Hauptbutton steht dann oben.
 
 ## Zustände

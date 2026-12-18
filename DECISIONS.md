@@ -9,11 +9,15 @@ Log of the decisions that shape the design system. Each entry states the decisio
 | D-022 – D-028 | 2026-12-17 | decided by the association (feedback on the first draft) |
 | D-029 | 2026-12-17 | proposed by the agent; revised on 2026-12-18 after Review 1; decided at Review 1b on 2026-12-18 (print and PDF only) |
 | D-030 – D-039 | 2026-12-17 | decided by the association at Review 1 |
-| D-040 | 2026-12-18 | proposed by the agent; revised after Review 1b on 2026-12-18 (pale surface) |
+| D-040 | 2026-12-18 | proposed by the agent; revised after Review 1b on 2026-12-18 (pale surface); decided by the association on 2026-12-18 (the pale version as it is) |
 | D-041 | 2026-12-17 | decided by the association at Review 1 (recorded on 2026-12-18) |
 | D-042 – D-051 | 2026-12-18 | proposed by the agent in the rework after Review 1; decided at Review 1b on 2026-12-18 (D-045 declined, so D-030 stays; the open parts of D-046 and D-048 proposed again in D-056 and D-057) |
 | D-052 – D-055 | 2026-12-18 | decided by the association at Review 1b |
-| D-056 – D-058 | 2026-12-18 | proposed by the agent after Review 1b |
+| D-056 | 2026-12-18 | proposed by the agent after Review 1b |
+| D-057, D-058 | 2026-12-18 | proposed by the agent after Review 1b; decided by the association on 2026-12-18, as proposed |
+| D-059, D-060 | 2026-12-18 | decided by the association (the open questions of the typography page; D-060 as the agent recommended) |
+| D-061 | 2026-12-19 | proposed by the agent (the open question of the colours page) |
+| D-062 | 2026-12-19 | proposed by the agent (a finding of the design critic on a decided label) |
 
 ## Decided
 
@@ -203,6 +207,16 @@ Decided by the association at Review 1 on 2026-12-17. The association has no bud
 
 Decided by the association at Review 1 on 2026-12-17. The website is reworked when the design system is finished. Until then the design system only collects findings about the website (for example key figures without sources, a stock "Symbolbild") for the handover in Milestone 4.
 
+### D-040 Colours and symbol of the fifth status type "Wichtig"
+
+**Proposal** (answers D-036): The fifth type of notice is called "Wichtig" (code `important`). It is the voice of the association and wears the colours of the logo: a navy surface (blue-800 `#0d3f6b`, in dark mode blue-900 `#0a2c4b`) with a yellow bar and a yellow symbol (brand yellow, 8.7 : 1 and 11.5 : 1 to the surface) and white text (10.8 : 1 and 14.2 : 1). Reasons: yellow already means "highlighted" in the system (the marker) and never "warning" (warnings are amber); in light mode the inverted luminance tells this type apart from the four light ones without relying on colour vision; its symbol, the speech bubble of the logo with an exclamation mark, is unique to it. On paper the notice is white with an anthracite bar and symbol. At most one per page; never for advertising or appeals for donations. Alternative: a violet of its own, which would add a hue without a reason in the brand. The notice component (`docs/komponenten/meldung.md`, `packages/css/components/notice.css`) implements this proposal; the tokens are the roles `important` and `important-surface`.
+
+**Revised after Review 1b on 2026-12-18.** The association found the navy surface too dominant next to the four pale types ("All other status colors are pale, the navy is too dominant with this strength"). Second version: the notice is pale like the others, in neutral instead of a hue of its own, and keeps colours of the brand in its bar and symbol: the navy of the website (blue-800, 9.9 : 1 to the surface) on neutral-50 in light mode and on paper; the yellow of the logo (11.4 : 1) on neutral-900 in dark mode; the text and links keep the calm roles (text 12.1 : 1 and 11.1 : 1). It differs from the four other types by the grey surface, its symbol and its word, never by colour alone. The symbol was accepted with D-048.
+
+**Open point for the confirmation.** The critics found that colour now helps little to tell "Wichtig" apart; WCAG 1.4.1 is met through word and symbol. In light mode and on paper its navy bar is close to the blue-700 bar of "Hinweis" (OKLab ΔE 8, contrast between the bars 1.4 : 1), and the two surfaces differ by about one just-noticeable step (ΔE 1.8). In dark mode its yellow is close to the amber of "Achtung" (ΔE 11, 7.9 for people with red-green or blue-yellow colour blindness), and both symbols carry an exclamation mark. Options, for the association to choose: (a) keep the second version; (b) a yellow marker behind the word "Wichtig", the brand's sign for "highlighted" (D-027), which keeps the surface pale; (c) a filled symbol, which would break the outline style of the approved symbol set (D-048). The critics recommend (b).
+
+**Decided by the association on 2026-12-18** ("Great. a)!"): the second, pale version as it is, option (a) of the open point. „Wichtig“ stands apart from „Hinweis“ and „Achtung“ by its word and its symbol and, in light mode and on paper, by its grey surface (in dark mode all five surfaces are neutral-900); its colours support word and symbol but do not carry the difference (WCAG 1.4.1). No marker behind the word, no filled symbol.
+
 ### D-041 Logo variants approved
 
 Decided by the association at Review 1 on 2026-12-17 ("The variants are great"), approving the proposals made under D-007: the one-colour logo in black and in white, each with and without the name; the stacked logo with the name below the mark, for light and dark surfaces; the app icons for iOS and Android; the profile pictures; and the favicon. The files moved from `brand/logo/proposals/` to `brand/logo/`; `brand/logo/proposals/` keeps only what is still proposed. The association also asked for a blue one-colour variant and for a modern variant with gradients, shadows or other effects that keeps the character and shape of the logo (proposed in D-043 and D-044), and whether science recommends how to show the logo on navy (answered in D-042).
@@ -252,6 +266,8 @@ Rules: only for big appearances (stage, video, posters, social media, merchandis
 After these decisions the manual gets its own page in Leichte Sprache.
 
 **Decided in part by the association at Review 1b on 2026-12-18**: texts in Leichte Sprache say **"du"**, like every text of the association. For the other questions the association asked for recommendations, given that it has no people with disabilities who could check its texts; they are proposed in D-056. The Leichte Sprache version of the DIN SPEC 33429 draft (2023), which the association linked, was read for this: it advises "Sie" for readers of 14 years and older and notes that "du" can make them feel devalued (page 77). The manual names the recommendations of the BMAS, the Netzwerk Leichte Sprache and the DIN draft next to the decision, and attributes each rule to its source.
+
+**Confirmed by the association on 2026-12-18** ("Keep"), after the recommendations of the BMAS, the Netzwerk Leichte Sprache and the DIN draft for „Sie“ had been laid out to it: texts in Leichte Sprache keep „du“.
 
 ### D-047 Small print on screen: 15 px instead of 14 px
 
@@ -308,17 +324,51 @@ Decided by the association at Review 1b on 2026-12-18 ("Please also commit and p
 
 **Custom domain since 2026-12-18.** Right after the first deployment, the custom domain was entered in the repository's Pages settings; its DNS record already pointed to GitHub Pages. The first build, made for the base path `/design-system/` of the project page, was built again for the root of the domain. The manual is served at `https://design.digitale-barrierefreiheit.org/`; the project page redirects there. The deploy job fails when the path of the published address differs from the path the manual was built for; after a change of the custom domain, the workflow runs again.
 
+**HTTPS enforced since 2026-12-18**, as the association approved: the repository's Pages settings answer plain http with a permanent redirect to https.
+
+### D-057 Licences of the design system
+
+**Proposal** (answers the question at Review 1b: "Do you have a recommendation about license for our own symbols/icons? Creative Commons, MIT?"). This is not legal advice.
+
+- **Code and own symbols: MIT.** The CSS, the tokens and their generated outputs, the scripts and the association's own symbols. MIT is the licence of Tabler Icons, so the symbol package has one licence for all its symbols; it is short, known to developers and allows the use in apps. Creative Commons itself advises against its licences for software, and the symbols ship as code (CSS, SVG, Compose, SwiftUI).
+- **Texts and images of the manual: CC BY 4.0.** Others may reuse and adapt them if they name the source, which serves the association's aim of spreading accessible design.
+- **Excluded: the brand.** The logo, the word mark, the name and the motifs taken from the logo (the segmented ring, the speech bubble, the three dots of the armband) keep all rights reserved; they identify the association. Material of others keeps its licence: Inter, Literata and JetBrains Mono (SIL Open Font License), Tabler Icons (MIT), Facit (Adobe Fonts, never distributed, D-058).
+- **Files:** `LICENSE` (MIT) and a licence section in `README.md` for the texts and the exclusions; optionally the REUSE convention (`LICENSES/` and SPDX lines) to state the licence of every file.
+
+Until the association decides, the repository is public without a licence, which means that others may read it but not reuse it.
+
+**Decided by the association on 2026-12-18** ("Ok"), as proposed. Applied on 2026-12-19, to the letter of the proposal, because a licence once granted cannot be taken back: `LICENSE` (MIT) at the root of the repository; the licence section of `README.md`, which lists what each licence covers; the manual's page „Lizenzen“ (`docs/lizenzen.md`), linked from the footer of every page and from the pages on the CSS package, the tokens and the symbols, which also names the authors of the fonts and symbols of others with links to their licence texts, because the manual ships them; and a short notice in the first comment of the CSS package (`packages/css/index.css`) that names the brand as not covered. Built stylesheets lose that comment (the manual's own build keeps only Tailwind's banner), so the page asks everyone to pass the `LICENSE` file on. How the agent read the proposal:
+
+- **Code** includes the code that builds the manual (`docs/.vitepress/`, without the Literata fonts), the manual's code samples, so that they can be copied into projects like the CSS package, the symbol manifest `icons/icons.json`, the measuring scripts of the research (`research/tools/`) and the tests.
+- **The symbol „Wichtig“** is one of the association's own symbols and so under MIT, although it is drawn after the speech bubble of the logo; the speech bubble as a motif stays reserved.
+- **The motif files inside the CSS package** (`packages/css/motifs/`: the ring of `.band-emphasis` and of a loading `.button`) stay reserved like every motif. Whoever uses the package for something other than the association replaces them or asks first.
+- **Texts the proposal does not name** – the research digests (`research/`, without its tools) and the repository's documents (`README.md`, `AGENTS.md`, `DECISIONS.md`, `LESSONS.md`, `ROADMAP.md`) – are not licensed until the association decides; asked on 2026-12-19. Neither are the Microsoft 365 templates in `brand/office/`, which carry the logo.
+
+The REUSE convention is not applied yet; it can follow when someone needs the licence of every single file.
+
+### D-058 Facit stays on the computers that hold its licence
+
+**Proposal** (answers the request on 2026-12-18 to keep the Facit files in GitHub secrets or encrypted in the repository, so that only the build can use them). Facit comes from Adobe Fonts. Adobe's licensing FAQ says that fonts from Adobe Fonts may not be installed on a server, copied to another computer or a shared drive, or packaged with files; a GitHub Actions runner is a server, and a secret or an encrypted copy still copies the files there. Documents made with the fonts, such as PDFs with embedded fonts and images, may be shared. The build does not need Facit: the manual shows Inter on screens (D-002), and no step of the build or of the tests reads Facit. Rules:
+
+- The Facit files are never committed, neither in clear text nor encrypted, never stored as secrets and never copied into build output.
+- Printed matter is set on computers with an Adobe Creative Cloud subscription; its PDFs with embedded fonts are shared.
+- If the association ever needs Facit on a server, for example to make PDFs automatically, it licenses that use from Just Another Foundry, the publisher of Facit.
+
+Source: Adobe, Font licensing FAQs (https://helpx.adobe.com/ca/fonts/web/font-licensing/font-licensing.html), the questions on servers, other computers and shared documents (read through search results on 2026-12-18; the page refuses automated requests).
+
+**Decided by the association on 2026-12-18** ("Ok"), as proposed.
+
+### D-059 Body text on screens stays at 18 px
+
+Decided by the association on 2026-12-18 ("18px"), answering an open question of the typography page since Milestone 1: whether body text on screens grows from 18 px to 19–20 px for the association's readers with low vision. It stays at 1.125 rem (18 px), the token `text.size.body`. Readers who need larger text enlarge it in the browser or the operating system, so every page has to work at 200 % text size (WCAG 1.4.4).
+
+### D-060 Facit's l with a tail throughout
+
+Decided by the association on 2026-12-18 ("as you recommend"), answering the other open question of the typography page since Milestone 1: whether Facit's alternate `l.alt`, the l with a tail, which Facit offers only through `aalt` and the glyph panel, replaces the plain `l` in the whole document or only in body text and forms. The agent recommended the whole document: in every text set in Facit – headings, body text, tables, captions and forms – `l` becomes `l.alt`. Reasons: Inter carries its l with a tail (`cv05`, D-015) in every text on screens, so paper and screen look alike; headings, names and short labels are where letters have the least context around them; and one saved query for the whole document is simpler and safer than a choice by paragraph style. The query runs again before every PDF export, because new text gets the plain `l`. Word cannot reach `l.alt` (Facit has no stylistic set for it); which typeface the Word templates use is settled with the templates in Milestone 3.
+
 ## Proposed
 
 Proposals wait for the association's decision at the next milestone review.
-
-### D-040 Colours and symbol of the fifth status type "Wichtig"
-
-**Proposal** (answers D-036): The fifth type of notice is called "Wichtig" (code `important`). It is the voice of the association and wears the colours of the logo: a navy surface (blue-800 `#0d3f6b`, in dark mode blue-900 `#0a2c4b`) with a yellow bar and a yellow symbol (brand yellow, 8.7 : 1 and 11.5 : 1 to the surface) and white text (10.8 : 1 and 14.2 : 1). Reasons: yellow already means "highlighted" in the system (the marker) and never "warning" (warnings are amber); in light mode the inverted luminance tells this type apart from the four light ones without relying on colour vision; its symbol, the speech bubble of the logo with an exclamation mark, is unique to it. On paper the notice is white with an anthracite bar and symbol. At most one per page; never for advertising or appeals for donations. Alternative: a violet of its own, which would add a hue without a reason in the brand. The notice component (`docs/komponenten/meldung.md`, `packages/css/components/notice.css`) implements this proposal; the tokens are the roles `important` and `important-surface`.
-
-**Revised after Review 1b on 2026-12-18.** The association found the navy surface too dominant next to the four pale types ("All other status colors are pale, the navy is too dominant with this strength"). Second version: the notice is pale like the others, in neutral instead of a hue of its own, and keeps colours of the brand in its bar and symbol: the navy of the website (blue-800, 9.9 : 1 to the surface) on neutral-50 in light mode and on paper; the yellow of the logo (11.4 : 1) on neutral-900 in dark mode; the text and links keep the calm roles (text 12.1 : 1 and 11.1 : 1). It differs from the four other types by the grey surface, its symbol and its word, never by colour alone. The symbol was accepted with D-048.
-
-**Open point for the confirmation.** The critics found that colour now helps little to tell "Wichtig" apart; WCAG 1.4.1 is met through word and symbol. In light mode and on paper its navy bar is close to the blue-700 bar of "Hinweis" (OKLab ΔE 8, contrast between the bars 1.4 : 1), and the two surfaces differ by about one just-noticeable step (ΔE 1.8). In dark mode its yellow is close to the amber of "Achtung" (ΔE 11, 7.9 for people with red-green or blue-yellow colour blindness), and both symbols carry an exclamation mark. Options, for the association to choose: (a) keep the second version; (b) a yellow marker behind the word "Wichtig", the brand's sign for "highlighted" (D-027), which keeps the surface pale; (c) a filled symbol, which would break the outline style of the approved symbol set (D-048). The critics recommend (b).
 
 ### D-056 Leichte Sprache without a test group of the association's own
 
@@ -332,23 +382,10 @@ Proposals wait for the association's decision at the next milestone review.
 
 After these decisions the manual gets its own page in Leichte Sprache.
 
-### D-057 Licences of the design system
+### D-061 Paper tone of long reports and eBooks: pure white
 
-**Proposal** (answers the question at Review 1b: "Do you have a recommendation about license for our own symbols/icons? Creative Commons, MIT?"). This is not legal advice.
+**Proposal** (answers the open question of the colours page since Milestone 1: pure white, or a very slightly warm white such as `#fbfaf7` for long reports and eBooks). The agent proposes pure white. The evidence for a warm tone is weak: a single online study found slightly better reading on warm backgrounds than on cool ones, for readers with and without dyslexia (Rello and Bigham 2017, n = 341; `research/color-contrast.md`, background tints and open question 5); it compared tints, not white against a nearly white tone, and the contrast lost is negligible either way. Against a tone of the association's own: on paper the stock decides the tone, and a printed tint costs an extra colour or turns into a raster; eBook readers set their own background and override a tone in the document; a second white is one more value to keep in step across Word, InDesign and the screen. If a special print wants a warm tone, the print shop chooses a warm paper; the file stays white.
 
-- **Code and own symbols: MIT.** The CSS, the tokens and their generated outputs, the scripts and the association's own symbols. MIT is the licence of Tabler Icons, so the symbol package has one licence for all its symbols; it is short, known to developers and allows the use in apps. Creative Commons itself advises against its licences for software, and the symbols ship as code (CSS, SVG, Compose, SwiftUI).
-- **Texts and images of the manual: CC BY 4.0.** Others may reuse and adapt them if they name the source, which serves the association's aim of spreading accessible design.
-- **Excluded: the brand.** The logo, the word mark, the name and the motifs taken from the logo (the segmented ring, the speech bubble, the three dots of the armband) keep all rights reserved; they identify the association. Material of others keeps its licence: Inter, Literata and JetBrains Mono (SIL Open Font License), Tabler Icons (MIT), Facit (Adobe Fonts, never distributed, D-058).
-- **Files:** `LICENSE` (MIT) and a licence section in `README.md` for the texts and the exclusions; optionally the REUSE convention (`LICENSES/` and SPDX lines) to state the licence of every file.
+### D-062 Label of the start page's call to action
 
-Until the association decides, the repository is public without a licence, which means that others may read it but not reuse it.
-
-### D-058 Facit stays on the computers that hold its licence
-
-**Proposal** (answers the request on 2026-12-18 to keep the Facit files in GitHub secrets or encrypted in the repository, so that only the build can use them). Facit comes from Adobe Fonts. Adobe's licensing FAQ says that fonts from Adobe Fonts may not be installed on a server, copied to another computer or a shared drive, or packaged with files; a GitHub Actions runner is a server, and a secret or an encrypted copy still copies the files there. Documents made with the fonts, such as PDFs with embedded fonts and images, may be shared. The build does not need Facit: the manual shows Inter on screens (D-002), and no step of the build or of the tests reads Facit. Rules:
-
-- The Facit files are never committed, neither in clear text nor encrypted, never stored as secrets and never copied into build output.
-- Printed matter is set on computers with an Adobe Creative Cloud subscription; its PDFs with embedded fonts are shared.
-- If the association ever needs Facit on a server, for example to make PDFs automatically, it licenses that use from Just Another Foundry, the publisher of Facit.
-
-Source: Adobe, Font licensing FAQs (https://helpx.adobe.com/ca/fonts/web/font-licensing/font-licensing.html), the questions on servers, other computers and shared documents (read through search results on 2026-12-18; the page refuses automated requests).
+**Proposal** (a finding of the design critic on the decision of 2026-12-18 to introduce the call to action with the sentence „Kommunikation beginnt mit Haltung und Prinzipien.“ and to give it the short label „Haltung und Prinzipien lesen“). On the most common phone widths, from 340 to 400 px, the sentence breaks before „Haltung und Prinzipien.“, which then stands directly above the button's „Haltung und Prinzipien lesen“: the same words twice in a row, made by the line break rather than by the design. On wide screens and on paper the repetition reads as intended, a statement followed by the action. No spacing, line break or no-break space removes it. Options: (a) keep the label and accept the repetition on phones; (b) the label „Lesen, wofür wir stehen“, the start page's own description of the target page in „Wo du anfängst“. With (b) the sentence still names „Haltung“, as the association asked at Review 1b; the label fits on one line from 360 px, and at 200 % text its words stay whole even at 320 px. The agent recommends (b). Until the association decides, the start page keeps the decided label.

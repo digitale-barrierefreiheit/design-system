@@ -65,7 +65,9 @@
     @apply text-lead font-semibold;
   }
 
-  p {
+  /* No single word on the last line of a paragraph or a list item. */
+  p,
+  li {
     text-wrap: pretty;
   }
 

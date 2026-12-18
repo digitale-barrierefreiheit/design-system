@@ -59,9 +59,11 @@ In Grafik- und Videowerkzeugen stellst du dieselben Varianten ein, wenn das Werk
 
 ## Schriftgrößen am Bildschirm
 
-Fließtext ist 18&#8239;px groß (1,125&#8239;rem). Außer rechtlichen Fußnoten (15&#8239;px) ist kein Text kleiner als 16&#8239;px. Größe und Abstand helfen Menschen mit Seheinschränkungen und Legasthenie mehr als jede besondere Schrift (Legge und Bigelow 2011; Rello und andere 2016).
+Fließtext ist 18&#8239;px groß, das sind 1,125&#8239;rem (Entscheidung D&#8209;059). Außer rechtlichen Fußnoten (15&#8239;px) ist kein Text kleiner als 16&#8239;px. Größe und Abstand helfen Menschen mit Seheinschränkungen und Legasthenie mehr als jede besondere Schrift (Legge und Bigelow 2011; Rello und andere 2016).
 
-Große Überschriften wachsen mit der Breite des Bildschirms. Sie bleiben dabei an die Schriftgröße des Browsers gebunden, damit eine Vergrößerung auf 200&#8239;% immer funktioniert.
+Wer größere Schrift braucht, vergrößert sie im Browser. Darum muss jede Seite auch mit doppelt so großer Schrift funktionieren.
+
+Große Überschriften wachsen mit der Breite des Bildschirms. Wer im Browser die Schrift vergrößert, vergrößert auch die Überschriften: auf schmalen Bildschirmen so stark wie den Fließtext, auf breiten weniger.
 
 | Stufe | Größe schmal bis breit | Zeilenhöhe | Wofür |
 | --- | --- | ---: | --- |
@@ -141,11 +143,15 @@ Facit hat kleinere Kleinbuchstaben als Inter. Bei gleicher Punktgröße wirkt Fa
 
 ### Das kleine l austauschen
 
-Auch in Facit sehen das große „I“ und das kleine „l“ fast gleich aus. Facit hat ein zweites „l“ mit Bogen (`l.alt`), schaltet es aber nicht von selbst ein. In InDesign tauschst du es im ganzen Dokument aus:
+Auch in Facit sehen das große „I“ und das kleine „l“ fast gleich aus. Facit hat ein zweites „l“ mit Bogen (`l.alt`), schaltet es aber nicht von selbst ein. Setze es überall ein, wo du Facit verwendest: in Überschriften, Fließtext, Tabellen, Bildunterschriften und Formularen (Entscheidung D&#8209;060). So hat das „l“ auch auf Papier einen Bogen, wie in Inter am Bildschirm. Das Logo bleibt, wie es ist. In InDesign geht das so:
 
 1. Öffne „Suchen/Ersetzen“ und wähle den Reiter „Glyphe“.
 2. Suche das „l“ aus Facit und ersetze es durch `l.alt`.
-3. Speichere die Abfrage in der Vorlage, damit sie für jedes Dokument bereitsteht.
+3. Speichere die Abfrage unter einem Namen. InDesign bietet sie dann in jedem Dokument an.
+4. Führ die Abfrage vor jedem Export als PDF noch einmal aus. Sonst steht in neuem Text das „l“ ohne Bogen.
+5. Prüf das fertige PDF: Kopierst du ein Wort mit „l“, muss ein normales „l“ herauskommen. Sonst lesen Screenreader das Wort falsch.
+
+In Word lässt sich das zweite „l“ nicht einstellen. Welche Schrift die Vorlagen für Word bekommen, legen wir in der Etappe mit den Vorlagen fest.
 
 Codes, Kennungen und Passwörter setzt du im Druck nicht in Facit, sondern in einer Schrift mit klar unterscheidbaren Zeichen.
 
@@ -198,13 +204,6 @@ Belege: Richardson (2022) fasst die Forschung zu Schriften mit und ohne Serifen 
 Für Programmcode nehmen wir **JetBrains Mono** (Entscheidung D&#8209;051). Sie steht unter einer freien Lizenz, hat große Kleinbuchstaben und unterscheidet „0“ und „O“ sowie „1“, „l“ und „I“ deutlich.
 
 Die Schrift ist nur für Programmcode da, nicht für Tabellen. Zahlen in Tabellen stehen in Inter mit gleich breiten Ziffern (siehe oben). Neben Inter setzt du Code etwa 10&#8239;% kleiner, denn die Zeichen von JetBrains Mono sind breiter als die von Inter. So braucht Code etwa so viel Platz wie die Wörter daneben. Kleiner als 16&#8239;px wird er nie. Das CSS-Paket bringt die Schrift mit. Es schaltet ihre verbundenen Zeichen ab, die etwa aus `->` einen einzigen Pfeil machen: Code zeigt jedes Zeichen so, wie es getippt wird.
-
-## Offene Fragen
-
-Diese Punkte muss der Verein noch entscheiden:
-
-- Bleibt der Fließtext am Bildschirm bei 18&#8239;px, oder wird er für unser Publikum mit Seheinschränkungen auf 19 bis 20&#8239;px vergrößert?
-- Wird das „l“ in Facit im ganzen Dokument ausgetauscht oder nur im Fließtext und in Formularen?
 
 ## Quellen
 

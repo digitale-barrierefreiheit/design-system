@@ -32,6 +32,8 @@ Es gibt vier Hauptdateien im Format SVG. SVG ist ein Vektorformat: Du kannst es 
 
 In den Fassungen für dunkle Flächen ist das Blau aufgehellt, damit es auf jeder dunklen Fläche genug Kontrast hat (siehe [Dunkle Fassung mit aufgehelltem Blau](#dunkle-fassung-mit-aufgehelltem-blau)).
 
+Die Dateien sind für alle, die für den Verein gestalten. Alle Rechte am Logo behält der Verein. Willst du es für etwas anderes verwenden, frag den Verein vorher. Mehr dazu unter [Lizenzen](/lizenzen#ausgenommen-logo-name-und-motive).
+
 Nimm das Logo mit Namen, wenn der Name des Vereins nicht ohnehin danebensteht. Das ist der Normalfall: Briefbogen, Website, Plakat, Folie. Die Bildmarke allein passt dort, wo nur ein Quadrat Platz hat und der Name in der Nähe steht, etwa als Profilbild neben dem Kontonamen.
 
 Die Bezeichnungen „hell“ und „dunkel“ beziehen sich auf die Fläche, nicht auf das Logo. Die helle Fassung gehört auf helle Flächen.

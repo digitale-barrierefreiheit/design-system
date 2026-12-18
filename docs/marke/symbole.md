@@ -297,15 +297,15 @@ Die meisten Symbole zeichnen wir nicht selbst. Sie stammen aus [Tabler Icons](ht
 
 - Unsere eigenen Symbole folgen derselben Bauweise: Raster aus 24 Einheiten, Strich 2, runde Enden, Kreise mit Radius 9. Unsere fünf Symbole für Status passen ohne Änderung dazu.
 - Unter den Sammlungen mit Strichsymbolen hat Tabler die meisten Symbole zur Barrierefreiheit, etwa für Brailleschrift, Audiodeskription und Schriftgröße.
-- Die Lizenz ist frei (MIT), die Sammlung wird gepflegt, und es gibt sie als Paket für Vue.
+- Die Lizenz ist frei (<span lang="en">MIT</span>), die Sammlung wird gepflegt, und es gibt sie als Paket für Vue.
 
 Die zweite Wahl wäre Lucide. Sie hat weniger Symbole zur Barrierefreiheit und größere Kreise, sodass unsere Symbole daneben kleiner wirken. Außerdem gehört Lucide zum Standardbaukasten vieler KI-Werkzeuge.
 
-Das CSS enthält nicht alle 5.700 Symbole, sondern nur die aus unserer Liste. Alle zusammen machen es komprimiert um etwa 2&#8239;KB größer. Die MIT-Lizenz verlangt, den Hinweis auf das Urheberrecht mitzuliefern. Das CSS-Paket und das Symbol-Paket legen ihn als `LICENSES/tabler-icons.txt` bei, und das CSS nennt Tabler in seinem ersten Kommentar. Neue Versionen schlägt das Werkzeug Dependabot jede Woche vor (Entscheidung D&#8209;031). Ändert sich dabei ein Symbol, zeigt der Test des Systems das an.
+Das CSS enthält nicht alle 5.700 Symbole, sondern nur die aus unserer Liste. Alle zusammen machen es komprimiert um etwa 2&#8239;KB größer. Die <span lang="en">MIT-</span>Lizenz verlangt, den Lizenzhinweis mitzuliefern. Das CSS-Paket und das Symbol-Paket legen ihn als `LICENSES/tabler-icons.txt` bei, und das CSS nennt Tabler in seinem ersten Kommentar. Neue Versionen schlägt das Werkzeug Dependabot jede Woche vor (Entscheidung D&#8209;031). Ändert sich dabei ein Symbol, zeigt der Test des Systems das an.
 
 Der Verein hat beschlossen (Entscheidung D&#8209;048): Tabler als Bibliothek, die Symbole ohne Wort, die Größen und die Regeln für Apps.
 
-<p class="proposal"><strong>Vorschlag – noch nicht beschlossen.</strong> Wir schlagen vor, unsere eigenen Symbole unter der MIT-Lizenz freizugeben, so wie Tabler seine Symbole. Das Logo und die Motive aus dem Logo sind davon ausgenommen (Entscheidung D&#8209;057). Bis dahin dürfen andere unsere Symbole ansehen, aber nicht weiterverwenden.</p>
+Unsere eigenen Symbole stehen unter der <span lang="en">MIT-</span>Lizenz, wie die Symbole von Tabler (Entscheidung D&#8209;057). Andere dürfen sie verwenden, verändern und weitergeben, wenn sie den Lizenzhinweis mitliefern. Das gilt auch für das Symbol „Wichtig“: Es ist nach der Sprechblase aus dem Logo gezeichnet, aber ein Symbol wie die anderen. Für das Logo und die Motive aus dem Logo gilt die <span lang="en">MIT-</span>Lizenz nicht. Welche Lizenz wofür gilt, steht unter [Lizenzen](/lizenzen).
 
 ## Quellen
 
@@ -326,4 +326,4 @@ Der Verein hat beschlossen (Entscheidung D&#8209;048): Tabler als Bibliothek, di
 - Netzwerk Leichte Sprache: [Das Qualitätssiegel](https://www.netzwerk-leichte-sprache.de/de/infos-zur-leichten-sprache/das-qualitaetssiegel).
 - Apple: [Human Interface Guidelines: SF Symbols](https://developer.apple.com/design/human-interface-guidelines/sf-symbols){lang=en}.
 - Android Developers: [Material icons in Compose](https://developer.android.com/develop/ui/compose/graphics/images/material){lang=en}.
-- Tabler Icons, MIT-Lizenz: [Quellcode auf GitHub](https://github.com/tabler/tabler-icons).
+- Tabler Icons, <span lang="en">MIT-</span>Lizenz: [Quellcode auf GitHub](https://github.com/tabler/tabler-icons).

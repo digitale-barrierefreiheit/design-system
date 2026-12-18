@@ -65,7 +65,7 @@ Es gibt fünf Arten. Jede hat eine Farbe, ein Symbol und ein Wort. Farbe und Fl�
 
 Wer Farben nicht unterscheiden kann, erkennt „Wichtig“ an Symbol und Wort. Das Symbol ist die Sprechblase aus dem Logo mit einem Ausrufezeichen. Dieses Symbol gibt es nur bei „Wichtig“.
 
-<p class="proposal"><strong>Vorschlag – noch nicht beschlossen.</strong> Über die Farben der Art „Wichtig“ entscheidet der Verein (Entscheidung D&#8209;040). Dies ist die zweite Fassung. Die erste hatte eine marineblaue Fläche und war neben den blassen Arten zu kräftig.</p>
+Die Farben von „Wichtig“ hat der Verein so beschlossen (Entscheidung D&#8209;040). Eine erste Fassung mit marineblauer Fläche war neben den blassen Flächen der anderen Arten zu kräftig.
 
 ## Größen und Abstände
 

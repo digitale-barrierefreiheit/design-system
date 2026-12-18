@@ -30,6 +30,8 @@ interface Heading {
   level: number
   /** Text of the heading. */
   title: string
+  /** The same as HTML, with the language of words and the optical separators (config.ts). */
+  titleHtml?: string
   /** Fragment link to the heading, e.g. `#varianten`. */
   link: string
   /** Headings one level below. */
@@ -95,6 +97,22 @@ function limit(headings: Heading[]): Heading[] {
 
 /** Headings of the in-page navigation. */
 const outline = computed<Heading[]>(() => limit((page.value.headers ?? []) as Heading[]))
+
+/**
+ * Title of a heading in the in-page navigation: the HTML that the build made from the Markdown of
+ * the manual (config.ts, `titleHtml`), which keeps the language of words. The plain title is
+ * escaped like text in VitePress, which keeps entities as written in the Markdown.
+ *
+ * @param heading - A heading of the page.
+ * @returns The title as HTML. It wraps in a span: the link is a flex box, which would make each
+ *   of its children a box of its own.
+ */
+function titleOf(heading: Heading): string {
+  return (
+    heading.titleHtml ??
+    heading.title.replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/&(?![\w#]+;)/g, '&amp;')
+  )
+}
 
 /**
  * Whether the page shows the in-page navigation: on by default (`aside: true`), off on the start
@@ -290,14 +308,14 @@ function isCurrent(link: string): boolean {
         <p class="page-outline-title" aria-hidden="true">Auf dieser Seite</p>
         <ul>
           <li v-for="heading in outline" :key="heading.link">
-            <a :href="heading.link" :aria-current="currentSection === heading.link ? 'location' : undefined">{{
-              heading.title
-            }}</a>
+            <a :href="heading.link" :aria-current="currentSection === heading.link ? 'location' : undefined"
+              ><span v-html="titleOf(heading)"></span
+            ></a>
             <ul v-if="heading.children.length">
               <li v-for="child in heading.children" :key="child.link">
-                <a :href="child.link" :aria-current="currentSection === child.link ? 'location' : undefined">{{
-                  child.title
-                }}</a>
+                <a :href="child.link" :aria-current="currentSection === child.link ? 'location' : undefined"
+                  ><span v-html="titleOf(child)"></span
+                ></a>
               </li>
             </ul>
           </li>
@@ -312,7 +330,11 @@ function isCurrent(link: string): boolean {
 
   <footer class="manual-footer">
     <div class="manual-footer-content" :class="{ 'is-documentation': !isHome }">
-      <p><strong>Digitale Barrierefreiheit e.V.</strong> &middot; Design-System</p>
+      <p>
+        <strong>Digitale Barrierefreiheit e.V.</strong>
+        <span class="manual-footer-separator">&middot;</span>
+        Design-System
+      </p>
       <nav aria-label="Rechtliches">
         <ul>
           <li><a href="https://digitale-barrierefreiheit.org/legal-notice">Impressum</a></li>
@@ -321,6 +343,9 @@ function isCurrent(link: string): boolean {
             <a href="https://digitale-barrierefreiheit.org/accessibility-statement"
               >Erklärung zur Barrierefreiheit</a
             >
+          </li>
+          <li>
+            <a :href="withBase('/lizenzen')" :aria-current="isCurrent('/lizenzen') ? 'page' : undefined">Lizenzen</a>
           </li>
         </ul>
       </nav>

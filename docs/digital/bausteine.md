@@ -22,6 +22,8 @@ Dein Projekt bindet Tailwind CSS selbst ein, und zwar genau einmal. In die zentr
 
 Danach stehen Schriften, Farben, Abstände, Fokusrahmen und alle Bausteine bereit. Heller und dunkler Modus, Druck und Kontrastmodi von Windows sind schon eingebaut.
 
+Das Paket steht unter der <span lang="en">MIT-</span>Lizenz, einer kurzen, weit verbreiteten Lizenz für Software. Du darfst es auch für eigene Projekte verwenden. Nur die Motive aus dem Logo, etwa den Ring im betonten Band, ersetzt du dann durch eigene Formen oder fragst den Verein. Was sonst gilt, auch für die Schriften, steht unter [Lizenzen](/lizenzen).
+
 ### Im Markup nur sprechende Klassen
 
 Im HTML stehen nur die Klassen des Design-Systems und deine eigenen sprechenden Klassen – also Klassen, deren Name sagt, was ein Element ist. Tailwind-Utilities wie `flex`, `p-4` oder `text-blue-700` gehören nie ins Markup.

@@ -1,7 +1,7 @@
 /*
  * Notices ("Meldungen") tell people that something went wrong (error), needs care (warning), is
  * worth knowing (info) or worked (success). The association's own important messages are the
- * fifth type (important, D-036; colors proposed in D-040). A notice names its type three times –
+ * fifth type (important, D-036; colors decided in D-040). A notice names its type three times –
  * by color, by symbol and by word (WCAG 1.4.1) – and stands apart like a quotation: a bar runs
  * along its starting edge.
  *

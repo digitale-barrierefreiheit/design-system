@@ -1,0 +1,140 @@
+/**
+ * Text size 200 % (WCAG 1.4.4): with the browser's text size doubled, no text runs out of the
+ * screen and the page never scrolls sideways – on wide screens, where the side navigations stand
+ * beside the content, and at 640 px, which is as many rem wide as the narrowest screen of the
+ * reflow rule (320 CSS px, WCAG 1.4.10). Code blocks and table regions, which scroll on purpose,
+ * and text hidden for screen readers only are left out; closed disclosures are opened first. The
+ * text size is set as a reader sets it, in the browser's settings (Chrome DevTools Protocol,
+ * `Page.setFontSizes`), so that media queries in rem follow it too.
+ *
+ * @module
+ */
+import { expect, test, type Page } from '@playwright/test'
+import { ROUTES } from './routes'
+
+/**
+ * Sets the browser's text size, as a reader does in the settings.
+ *
+ * @param page - The page whose browser gets the setting.
+ * @param standard - Size of proportional text in px; 16 is the default, 32 is 200 %.
+ */
+async function setTextSize(page: Page, standard: number): Promise<void> {
+  const cdp = await page.context().newCDPSession(page)
+  await cdp.send('Page.setFontSizes', { fontSizes: { standard, fixed: (standard * 13) / 16 } })
+}
+
+for (const width of [2560, 1280, 640]) {
+  test(`at 200 % text size and ${width} px, no text runs out of the screen`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 })
+    await setTextSize(page, 32)
+
+    const failures: string[] = []
+    for (const route of ROUTES) {
+      await page.goto(route)
+      await page.evaluate(() => document.fonts.ready)
+      const rootSize = await page.evaluate(
+        () => getComputedStyle(document.documentElement).fontSize,
+      )
+      if (rootSize !== '32px') failures.push(`${route}: root font size ${rootSize}`)
+
+      const outside = await page.evaluate(() => {
+        for (const disclosure of document.querySelectorAll('details')) disclosure.open = true
+        const screen = document.documentElement.clientWidth
+
+        /** Whether the text lies in a code block or a table region that scrolls on purpose. */
+        const scrolls = (element: Element) => {
+          const region = element.closest('pre, .table-scroll')
+          return region !== null && region.scrollWidth > region.clientWidth
+        }
+        /** Whether the element is hidden visually but read by screen readers, such as the hidden
+            text of a link or the skip link before it gets the focus (both `sr-only`). */
+        const hidden = (element: Element) => {
+          for (let node: Element | null = element; node; node = node.parentElement) {
+            if (getComputedStyle(node).clipPath === 'inset(50%)') return true
+          }
+          return false
+        }
+
+        const found: string[] = []
+        if (document.documentElement.scrollWidth > screen) {
+          found.push(`the page scrolls sideways (${document.documentElement.scrollWidth} px)`)
+        }
+        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT)
+        for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+          const element = node.parentElement
+          if (!element || !node.textContent?.trim() || hidden(element) || scrolls(element)) continue
+          const range = document.createRange()
+          range.selectNodeContents(node)
+          for (const box of range.getClientRects()) {
+            if (box.width > 0 && (box.right > screen + 0.5 || box.left < -0.5)) {
+              found.push(
+                `${element.tagName.toLowerCase()} „${node.textContent.trim().slice(0, 40)}“`,
+              )
+              break
+            }
+          }
+        }
+        return found
+      })
+      failures.push(...outside.map((text) => `${route}: ${text}`))
+    }
+    expect(failures).toEqual([])
+  })
+}
+
+/**
+ * Lists the words of the calls to action on the page that break across lines.
+ *
+ * @param page - A page of the manual.
+ * @returns The broken words.
+ */
+function brokenWordsInCallsToAction(page: Page): Promise<string[]> {
+  return page.evaluate(() => {
+    const found: string[] = []
+    for (const link of document.querySelectorAll('main .call-to-action')) {
+      const walker = document.createTreeWalker(link, NodeFilter.SHOW_TEXT)
+      for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+        const text = node.textContent ?? ''
+        const top = (index: number) => {
+          const range = document.createRange()
+          range.setStart(node!, index)
+          range.setEnd(node!, index + 1)
+          const box = [...range.getClientRects()].find((rect) => rect.width > 0)
+          return box ? Math.round(box.top) : undefined
+        }
+        const part = /[^\s\u00ad-]+/g
+        for (let match = part.exec(text); match; match = part.exec(text)) {
+          const first = top(match.index)
+          const last = top(match.index + match[0].length - 1)
+          if (first !== undefined && last !== undefined && first !== last) found.push(match[0])
+        }
+      }
+    }
+    return found
+  })
+}
+
+/* On a phone at 200 % text size or 200 % zoom, the call to action of the start page breaks
+   between its words only. Below 13 rem of width its label gets more room (button.css), enough for
+   a word of ten letters such as „Prinzipien“ on a phone of 360 px. Zoom is the same as a page of
+   half the width in CSS px at normal text size. The widths around the threshold are checked too:
+   415 and 416 px at 200 % text, 207 and 208 CSS px at 200 % zoom. 320 px at 200 % is as narrow as
+   160 px at normal size, below the reflow rule, and is left out. */
+for (const [setting, size, widths] of [
+  ['200 % text size', 32, [360, 375, 384, 389, 390, 412, 415, 416, 430]],
+  ['200 % zoom', 16, [180, 187, 195, 196, 206, 207, 208, 215]],
+] as const) {
+  test(`at ${setting} on phones, the call to action of the start page keeps its words whole`, async ({
+    page,
+  }) => {
+    await setTextSize(page, size)
+    const broken: string[] = []
+    for (const width of widths) {
+      await page.setViewportSize({ width, height: 900 })
+      await page.goto('/')
+      await page.evaluate(() => document.fonts.ready)
+      broken.push(...(await brokenWordsInCallsToAction(page)).map((word) => `${width} px: ${word}`))
+    }
+    expect(broken).toEqual([])
+  })
+}

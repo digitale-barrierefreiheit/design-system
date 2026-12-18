@@ -32,10 +32,11 @@ Audience of the association: German-speaking persons with disabilities, politics
   - Real people first; AI images only labelled, never of real persons, checked by people with lived experience (D-033).
   - The three dots of the armband are a motif, used with respect and always rotated as in the logo (D-034).
   - Dependencies follow their latest versions without exact pins; Dependabot proposes updates weekly (D-031).
-  - Fonts: Literata as the serif in print and PDF only (D-029); JetBrains Mono for code, ligatures off (D-051); legal footnotes 15 px (D-047).
+  - Fonts: Literata as the serif in print and PDF only (D-029); JetBrains Mono for code, ligatures off (D-051); body text 18 px on screens (D-059); legal footnotes 15 px (D-047); in every text set in Facit, `l.alt` replaces `l` (D-060).
   - Logo: the dark version uses Blau 400 `#60a3e6` on every dark surface (D-042); blue one-colour version in `#1d71b8` (D-043); two versions with effects for big appearances (D-044).
   - Links open in the same tab; links to other websites carry the symbol and the hidden text „(externer Link)“ (D-052). File sizes in KB and MB with 1 KB = 1,024 bytes (D-053).
   - Besides components, the system specifies layouts – app frames, slides, print – each with the reasons for its layout (D-054).
+  - Licences (D-057, details in `README.md`): MIT for code – CSS, tokens and the outputs generated from tokens and symbols, the symbol manifest and the association's own symbols (also „Wichtig“), the manual's build code and code samples, scripts and tests (`LICENSE`); CC BY 4.0 for the manual's texts and images; the logo, the word mark, the name and the motifs taken from the logo keep all rights reserved, also where the CSS package shows them. Research digests and repository documents are not licensed until the association decides. Material of others keeps its licence; Facit never leaves the computers that hold its licence (D-058).
 - `LESSONS.md` collects what reviews found and the rules derived from them. Read it before designing; extend it after every review round (see "Improving the system").
 
 ## Design quality
@@ -66,7 +67,9 @@ The association demands designs that a skilled human designer would make. Design
 
 ```text
 AGENTS.md            This file. CLAUDE.md only refers to it.
-README.md            Introduction for humans
+README.md            Introduction for humans, with the licence section
+LICENSE              MIT licence text; what it covers, the CC BY 4.0 texts and the excluded brand:
+                     README.md, section „Licence“ (D-057)
 ROADMAP.md           Milestones and status
 DECISIONS.md         Decision log (decided / proposed)
 LESSONS.md           Findings of reviews and the rules derived from them
@@ -104,7 +107,10 @@ tests/               Unit tests: contrast of all color roles, symbols up to date
                      symbols in every mode, lengths of alternative texts and captions (also in
                      contrast themes), names without markup, empty table rows, tables that fit
                      or scroll by a column, motifs never behind text, typography, word breaks
-                     and dashes at 320 px, links to other websites marked (e2e/)
+                     at 320 px and at 640 px with 200 % text, dashes, links to other websites
+                     marked; at 200 % text size (browser setting) no text off the screen at 2560,
+                     1280 and 640 px, and whole words in the start page's call to action on phones,
+                     also at 200 % zoom (e2e/)
 scripts/             Build and review helpers: build-tokens.mjs, build-icons.mjs,
                      sync-docs-assets.mjs, extract-motifs.mjs, screenshots.mjs, check-links.mjs
 .claude/agents/      Critic agents: design-critic, a11y-auditor, brand-guardian, german-editor
@@ -124,7 +130,8 @@ npm run docs:dev                     # manual on http://localhost:5173 (builds t
 npm run docs:build                   # static build in docs/.vitepress/dist
 npx vitest run                       # contrast of all color roles, also per surface; symbols up to date;
                                      # hex and contrast values on the manual's swatches
-npx playwright test                  # axe-core, reflow, text spacing, structure, symbols (needs the build)
+npx playwright test                  # axe-core, reflow, text spacing, 200 % text, structure, symbols
+                                     # (needs the build)
 node scripts/check-links.mjs         # every link of the build leads to a file and an element
 DOCS_BASE=/design-system/ npm run docs:build   # build below a base path, as on GitHub Pages
 node scripts/screenshots.mjs [route] --slice   # screenshots in .review/ (light, dark, narrow, print,

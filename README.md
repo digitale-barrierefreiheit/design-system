@@ -58,7 +58,13 @@ npx playwright test # accessibility, navigation, reflow and links of every page 
 
 ## Licence
 
-Not decided yet: the association is asked to choose the licences (proposed in D-057: MIT for code and the association's own symbols, CC BY 4.0 for the manual's texts and images, the logo and the brand excluded). Until then, all rights are reserved. Material of others keeps its licence: Inter, Literata and JetBrains Mono (SIL Open Font License), Tabler Icons (MIT).
+Decided by the association on 2026-12-18 (D-057); the manual explains it in German on the page [Lizenzen](https://design.digitale-barrierefreiheit.org/lizenzen).
+
+- **Code and the association's own symbols: [MIT](LICENSE).** The CSS package, the design tokens and the outputs generated from tokens and symbols, the symbol manifest `icons/icons.json` and the association's own symbols in `icons/own/` – also „Wichtig“, which is drawn after the speech bubble of the logo but is a symbol like the others –, the code that builds the manual (`docs/.vitepress/`, without the Literata fonts) and the manual's code samples, the scripts (`scripts/`, `research/tools/`) and the tests.
+- **Texts and images of the manual: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).** The pages in `docs/` and their images, unless this section says otherwise. Name the source, for example „Design-System von Digitale Barrierefreiheit e.V., design.digitale-barrierefreiheit.org, Lizenz: CC BY 4.0, creativecommons.org/licenses/by/4.0/deed.de“, and say if you changed something. Quotations of others keep their rights.
+- **Excluded: the brand.** The logo in every version, with and without the name (the word mark), the name „Digitale Barrierefreiheit e.V.“ and the motifs taken from the logo, such as the segmented ring, the speech bubble and the three dots of the armband. This covers everything in `brand/` – the Microsoft 365 templates too, which carry the logo – and its copies in the manual and in the CSS package (`packages/css/motifs/`, shown by the ring of `.band-emphasis` and by a loading `.button`). The association keeps all rights: ask before you use them for anything but the association's own work. You may name the association as the source, but your work must not look as if it came from the association or as if the association endorsed it.
+- **Not licensed yet:** the research digests (`research/`, without its tools) and the documents of this repository (`README.md`, `AGENTS.md`, `DECISIONS.md`, `LESSONS.md`, `ROADMAP.md`). D-057 names the manual's texts only; the association decides whether these follow.
+- **Material of others keeps its licence:** Inter, Literata and JetBrains Mono (SIL Open Font License, with their licence texts next to the font files), Tabler Icons (MIT, `LICENSES/tabler-icons.txt` in the packages). The Facit font files are not part of this repository (D-058).
 
 ## Work in progress
 

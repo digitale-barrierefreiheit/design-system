@@ -261,9 +261,7 @@ Daraus folgen diese Regeln:
 - Fehler in Formularen beschreibst du zusätzlich in Worten direkt am Feld.
 - Wann ein Screenreader eine Meldung vorliest, steht bei der Komponente [Meldung](/komponenten/meldung#verhalten).
 
-<p class="proposal"><strong>Vorschlag – noch nicht beschlossen.</strong> Die Farben der fünften Art „Wichtig“ schlagen wir in einer zweiten, blassen Fassung vor (Entscheidung D&#8209;040). Dass es eine fünfte Art gibt, hat der Verein entschieden (Entscheidung D&#8209;036). Ihr Symbol hat er mit den anderen Symbolen angenommen (Entscheidung D&#8209;048).</p>
-
-Die vier Statusfarben hat der Verein beschlossen (Entscheidung D&#8209;019). Sie sind am Rechner berechnet und geprüft, aber noch nicht mit Menschen getestet.
+Die vier Statusfarben hat der Verein beschlossen (Entscheidung D&#8209;019), ebenso die Farben der fünften Art „Wichtig“ (Entscheidung D&#8209;040). Das Symbol von „Wichtig“ hat er mit den anderen Symbolen angenommen (Entscheidung D&#8209;048). Alle Statusfarben sind am Rechner berechnet und geprüft, aber noch nicht mit Menschen getestet.
 
 ## Diagrammfarben
 
@@ -340,7 +338,7 @@ Auch „Kontrast erhöhen“ in macOS, iOS und Android gehört dazu. Eine eigene
 
 Diesen Punkt muss der Verein noch entscheiden:
 
-- Sollen lange Berichte und E-Books auf Reinweiß stehen oder auf einem ganz leicht warmen Weiß? Die Studienlage ist dünn, es ist eher eine Geschmacksfrage.
+- Sollen lange Berichte und E-Books auf Reinweiß stehen oder auf einem ganz leicht warmen Weiß? Die Studienlage ist dünn, es ist eher eine Geschmacksfrage. Wir schlagen Reinweiß vor (Entscheidung D&#8209;061).
 
 ## Quellen
 

@@ -140,7 +140,7 @@ Tabular lining figures (`tnum lnum`) align columns and suit tables, prices and t
 - **Inter global:** `font-feature-settings: "cv05" 1, "cv08" 1;` (tailed l, serifed I); `font-optical-sizing: auto`.
 - **Codes, IBANs, membership numbers, URLs in forms:** add `"zero" 1, "tnum" 1` (and consider `"cv01"` for the 1).
 - **Tables and numeric UI:** `font-variant-numeric: tabular-nums lining-nums`. Running text: proportional.
-- **Facit print:** replace `l` with `l.alt` in body and labels (InDesign Find/Change → Glyph, as a saved query in the template); `lnum` on; `tnum` is the default and is right for tables. Running text may use `pnum`.
+- **Facit print:** replace `l` with `l.alt` in body and labels (InDesign Find/Change → Glyph, as a saved query in the template; superseded: in every text set in Facit, D-060); `lnum` on; `tnum` is the default and is right for tables. Running text may use `pnum`.
 - **`case`** on for all-caps labels (Inter and Facit) so hyphens and brackets sit at cap height.
 - **Quotes and spacing:** „…“; dash " – "; ranges "–"; narrow no-break space (U+202F) in abbreviations and number groups on screen. In print, use InDesign's thin/sixth space plus a no-break style, because Facit lacks U+202F and U+2009.
 
@@ -157,8 +157,8 @@ Recommended: **JetBrains Mono** (OFL; tall x-height, distinct 0/O, 1/l/I; https:
 ## 4. Open questions for the association
 
 1. **Gender-inclusive form:** keep the colon (current website), switch to the asterisk (DBSV preference), or require neutral wording first with a fallback character? This needs a board decision and possibly a consultation with DBSV contacts.
-2. **Body size:** 18 px screen body is our recommendation. Accept it, or go up to 19–20 px given the low-vision audience (at the cost of more scrolling)?
-3. **Facit `l.alt` in print:** apply it globally, which changes the typeface's look slightly, or only in body text and forms?
+2. **Body size:** 18 px screen body is our recommendation. Accept it, or go up to 19–20 px given the low-vision audience (at the cost of more scrolling)? (Decided: 18 px, D-059.)
+3. **Facit `l.alt` in print:** apply it globally, which changes the typeface's look slightly, or only in body text and forms? (Decided: globally, D-060.)
 4. **Large print and Leichte Sprache:** should every major publication have a large-print (16 pt+) and a Leichte Sprache edition, or only on request?
 5. **Reader preferences on the website:** offer a "reading settings" panel (size, line spacing, letter spacing, optional Atkinson Hyperlegible Next as a reading font), or rely only on browser settings?
 6. **Facit for volunteers without Creative Cloud:** buy a small JAF desktop licence pack (and later Facit Web, if wanted), or declare Inter the fallback for all non-Adobe tools (Canva, Office)?

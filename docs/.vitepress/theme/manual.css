@@ -124,6 +124,16 @@
       &[aria-current='location'] {
         @apply border-ornament font-semibold text-heading;
       }
+
+      /* Contrast themes draw transparent borders in the link color: only the current link keeps
+         its bar. */
+      @variant forced {
+        border-color: Canvas;
+
+        &[aria-current='location'] {
+          border-color: CanvasText;
+        }
+      }
     }
   }
 
@@ -147,6 +157,15 @@
 
       &[aria-current='page'] {
         @apply border-ornament font-semibold text-heading;
+      }
+
+      /* As in the in-page navigation: in contrast themes only the current link keeps its bar. */
+      @variant forced {
+        border-color: Canvas;
+
+        &[aria-current='page'] {
+          border-color: CanvasText;
+        }
       }
     }
   }
@@ -187,13 +206,29 @@
       @apply m-0;
     }
 
+    /* On narrow screens the names stand on two lines, without the dot between them, which would
+       otherwise end the first line. */
+    & strong {
+      @apply block sm:inline;
+    }
+
+    /* On narrow screens one link per row, like every navigation list (D-028): four links in a
+       row would wrap into rows of two, one and one. */
     & ul {
-      @apply m-0 p-0 flex flex-wrap gap-x-6 list-none;
+      @apply m-0 p-0 flex flex-col sm:flex-row sm:flex-wrap gap-x-6 list-none;
     }
 
     & a {
       @apply inline-flex items-center min-h-11;
+
+      &[aria-current='page'] {
+        @apply font-semibold text-heading no-underline;
+      }
     }
+  }
+
+  .manual-footer-separator {
+    @apply hidden sm:inline;
   }
 
   /*
@@ -421,9 +456,16 @@
       @apply mt-8;
     }
 
-    /* The call to action keeps the rhythm of the intro: the same gap as above the lead. */
-    & .lead + p {
-      @apply mt-8 mb-0;
+    /* The sentence that introduces the call to action is a second paragraph of the lead. It stands
+       twice as far from the paragraph above as from the button below, so that sentence and button
+       read as one step (proximity: at most half the gap, research/ux-psychology.md). The button
+       keeps a short label of its own: at 200 % text size its words stay whole from 360 px on. */
+    & .lead + .lead {
+      @apply mt-8;
+    }
+
+    & p:has(> .call-to-action) {
+      @apply mt-4 mb-0;
     }
   }
 

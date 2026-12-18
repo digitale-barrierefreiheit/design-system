@@ -153,6 +153,35 @@
     }
   }
 
+  /*
+   * Large text on a narrow screen leaves a call to action little room: at 200 % text size on a
+   * 375 px screen its label had 151 px, less than a word of ten letters such as „Prinzipien“ needs
+   * (162 px); with the usual padding it fits from 390 px on, without a pixel to spare. Where fewer
+   * than 13 rem fit across the screen, the label moves closer to its start and the arrow closer to
+   * the end, while the gap between them stays (0.53 em). A call to action as wide as the column
+   * then keeps such a word whole from 350 px on at 200 % text, and from 178 CSS px on at 200 %
+   * zoom, which covers phones of 360 px. Media queries count rem from the text size set in the
+   * browser, so this happens only when the text is enlarged or the page is zoomed: with 200 % text,
+   * from 415 px down.
+   */
+  @media (width < 13rem) {
+    .call-to-action {
+      @apply ps-3 pe-10;
+
+      &::after {
+        @apply inset-e-2;
+      }
+    }
+
+    .call-to-action.button-backward {
+      @apply ps-10 pe-3;
+
+      &::after {
+        @apply inset-e-auto inset-s-2;
+      }
+    }
+  }
+
   .button-nondirectional {
     @apply rounded-button-end;
   }

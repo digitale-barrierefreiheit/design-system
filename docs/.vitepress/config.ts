@@ -120,9 +120,16 @@ interface TableToken {
 }
 
 /**
+ * Decodes the entities of Markdown text into characters. VitePress keeps entities in text as they
+ * stand in the Markdown (restoreEntities), so that `Pantone&nbsp;C` would reach a label as written.
+ * markdown-it's own decoder, set when the Markdown renderer is configured.
+ */
+let decodeEntities: (text: string) => string = (text) => text
+
+/**
  * Turns the inline content of a heading or a header cell into plain text, for a name or a label.
  * It reads the parsed children when the page is rendered, after every plugin has run: attribute
- * blocks such as `{#anchor}` are gone, entities are characters, and tags such as
+ * blocks such as `{#anchor}` are gone, entities become characters, and tags such as
  * `<span lang="en">` drop out. The raw source would leak all of them into names (Review 1b).
  *
  * @param inline - The inline token after heading_open or th_open.
@@ -133,7 +140,8 @@ interface TableToken {
 function plainText(inline: TableToken | undefined, separators: 'drawn' | 'spoken'): string {
   const text = (inline?.children ?? [])
     .map((child) => {
-      if (child.type === 'text' || child.type === 'code_inline') return child.content
+      if (child.type === 'text') return decodeEntities(child.content)
+      if (child.type === 'code_inline') return child.content
       if (child.type === 'softbreak' || child.type === 'hardbreak') return ' '
       if (child.type !== 'html_inline' || separators === 'spoken') return ''
       if (child.content.includes('gender-colon')) return ':'
@@ -142,6 +150,40 @@ function plainText(inline: TableToken | undefined, separators: 'drawn' | 'spoken
     })
     .join('')
   return text.replace(/\u00ad/g, '').replace(/[ \t\n]+/g, ' ').trim()
+}
+
+/**
+ * Turns the inline content of a heading into HTML for the in-page navigation. Text is escaped;
+ * of the tags only spans stay: the language of a word (`<span lang="en">MIT</span>`, 3.1.2) and
+ * the optical separators (D-030). VitePress collects the titles of headings as plain text, so a
+ * German voice would read „MIT-Lizenz“ in the navigation as „mit Lizenz“ (a11y-auditor), and the
+ * theme showed entities such as `&nbsp;` as written: VitePress keeps them in text as they stand in
+ * the Markdown (restoreEntities) and escapes text the same way as here.
+ *
+ * @param inline - The inline token after heading_open.
+ * @returns The title as HTML, without soft hyphens and line breaks.
+ */
+function titleHtml(inline: TableToken | undefined): string {
+  const escapeText = (text: string) =>
+    text.replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/&(?![\w#]+;)/g, '&amp;')
+  const escapeCode = (code: string) => code.replace(/[&<>"]/g, (character) => `&#${character.charCodeAt(0)};`)
+  const html = (inline?.children ?? [])
+    .map((child) => {
+      if (child.type === 'text') return escapeText(child.content)
+      if (child.type === 'code_inline') return escapeCode(child.content)
+      if (child.type === 'softbreak' || child.type === 'hardbreak') return ' '
+      if (child.type === 'html_inline' && /^<\/?span\b/.test(child.content)) return child.content
+      return ''
+    })
+    .join('')
+  return html.replace(/\u00ad|&shy;/g, '').replace(/[ \t\n]+/g, ' ').trim()
+}
+
+/** A heading in the page data of VitePress, with the title as HTML that the theme renders. */
+interface PageHeader {
+  title: string
+  titleHtml?: string
+  children: PageHeader[]
 }
 
 /**
@@ -239,6 +281,8 @@ export default defineConfig({
     // at build time: it works without JavaScript.
     headers: { level: [2, 3] },
     config(md) {
+      decodeEntities = md.utils.unescapeAll
+
       // The custom theme has no copy function: drop VitePress's empty, English copy button, which
       // would be an invisible tab stop (2.4.7, 4.1.2).
       const fence = md.renderer.rules.fence!
@@ -355,6 +399,25 @@ export default defineConfig({
           }
         }
       })
+
+      // The in-page navigation repeats the h2 and h3 of the page (markdown.headers). VitePress
+      // collects their titles as plain text while it renders; each title also gets its HTML, which
+      // keeps the language of words and the optical separators (titleHtml). VitePress takes the
+      // same headings in the same order: h2 and h3 outside of containers.
+      const render = md.renderer.render.bind(md.renderer)
+      md.renderer.render = (tokens, options, env) => {
+        const html = render(tokens, options, env)
+        const titles = tokens.flatMap((token, index) =>
+          token.type === 'heading_open' && token.level === 0 && (token.tag === 'h2' || token.tag === 'h3')
+            ? [titleHtml(tokens[index + 1] as unknown as TableToken)]
+            : [],
+        )
+        const all = (headers: PageHeader[]): PageHeader[] => headers.flatMap((header) => [header, ...all(header.children)])
+        all((env.headers ?? []) as PageHeader[]).forEach((header, index) => {
+          header.titleHtml = titles[index]
+        })
+        return html
+      }
 
       // Optical separators (D-030): authors write "Nutzer:innen" and "10.670"; the manual sets the
       // gender colon and the thousands separator as CSS-drawn characters that screen readers skip.
