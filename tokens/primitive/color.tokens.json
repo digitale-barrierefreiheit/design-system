@@ -4,7 +4,7 @@
     "$description": "Brand and neutral colors. The logo colors are the anchors; the scales are OKLCH ramps with shared lightness steps, so the same step gives the same contrast in every hue (research/color-contrast.md §3.2). Steps ≥ 700 reach 7:1 on white.",
     "brand": {
       "blue": { "$value": "#1d71b8", "$description": "Logo blue (blue-600). Surfaces with white text (5.1:1), large type, icons. Never small text on light backgrounds." },
-      "yellow": { "$value": "#fcea10", "$description": "Logo yellow. Small accents only (< 10 % of an area): dots, highlight behind dark text, focus halo, details on dark surfaces. Never text or meaning on light backgrounds." },
+      "yellow": { "$value": "#fcea10", "$description": "Logo yellow. Small accents only (at most 10 % of an area, D-037): dots, highlight behind dark text, focus halo, details on dark surfaces. Never text or meaning on light backgrounds." },
       "anthracite": { "$value": "#2f3033", "$description": "Logo anthracite: text, dark surfaces." },
       "gray": { "$value": "#4a4a49", "$description": "Logo gray (K 85). Only inside the logo." },
       "gray-light": { "$value": "#e3e3e3", "$description": "Logo gray on dark backgrounds; text in dark mode." }
@@ -37,6 +37,11 @@
       "850": { "$value": "{color.brand.anthracite}" },
       "900": { "$value": "#292b2e" },
       "950": { "$value": "#18191b", "$description": "Background in dark mode; never pure black." }
+    },
+    "yellow": {
+      "$description": "Dark steps of the brand yellow for the marker behind light text (D-027, Review 1). Hue of the brand yellow, lightness chosen for 7:1 with light text.",
+      "700": { "$value": "#6e5600", "$description": "Marker behind white text on the emphasis band (7.0:1)." },
+      "800": { "$value": "#5a4600", "$description": "Marker behind light text in dark mode (7.1:1 with light gray)." }
     },
     "amber": {
       "100": { "$value": "#fff3d3" },

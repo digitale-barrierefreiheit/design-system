@@ -50,8 +50,6 @@ Wir gestalten gemeinsam mit Menschen mit Einschränkungen. Der Grundsatz der Beh
 
 Die Prinzipien stützen sich auf Forschung zu Wahrnehmung, Bedienbarkeit und Vertrauen. Zu jedem Prinzip gehört eine Prüffrage, mit der du einen Entwurf selbst kontrollieren kannst.
 
-<p><strong>Vorschlag – noch nicht beschlossen.</strong> Die Prinzipien und ihre Grenzwerte werden bei der Abnahme der ersten Etappe mit dem Verein abgestimmt.</p>
-
 ### 1. Vertraut bedienen, unverwechselbar aussehen
 
 Menschen mögen Seiten, die einfach aufgebaut sind und so funktionieren, wie sie es kennen. Neues gefällt nur, solange es vertraut bleibt. Deshalb bleiben Navigation, Formulare und Buttons konventionell. Unsere Eigenart zeigt sich in Motiven, Bildern, Typografie und Sprache.
@@ -108,11 +106,21 @@ Viele Menschen reagieren auf Bewegung am Bildschirm mit Schwindel oder Übelkeit
 
 Prüfe: Verschwindet jede nicht nötige Bewegung, wenn im System „Bewegung reduzieren“ eingestellt ist? Blinkt nichts? Startet nichts von selbst?
 
-### 10. Echte Menschen, die selbst handeln
+### 10. Echte Menschen zuerst
 
-Wir zeigen Menschen mit Einschränkungen als Fachleute, Handelnde und Teil des Alltags. Mitleid und Heldengeschichten lehnen wir ab. Bilder aus KI-Generatoren zeigen Menschen mit Einschränkungen oft verzerrt und nach Klischee. Wir verwenden sie nicht.
+Wir zeigen Menschen mit Einschränkungen als Fachleute, Handelnde und Teil des Alltags. Mitleid und Heldengeschichten lehnen wir ab. Fotos echter Menschen haben bei uns Vorrang: Sie zeigen echte Situationen und echte Hilfsmittel, und sie schaffen Vertrauen.
 
-Prüfe: Zeigt jedes Bild von Menschen echte Personen, die eingewilligt haben, mit Bildunterschrift? Ist kein Bild von Menschen mit einer KI erzeugt?
+Nicht für jedes Thema können wir Fotos machen lassen. Dann verwenden wir auch Bilder aus KI-Generatoren – mit Sorgfalt. Solche Generatoren zeigen Menschen mit Einschränkungen oft nach Klischee: im Rollstuhl, traurig oder hilflos, mit falsch gezeichneten Hilfsmitteln (Mack und andere 2024). Darum gilt für jedes KI-Bild:
+
+- Es ist auf den ersten Blick gekennzeichnet. In der Bildunterschrift steht „KI-generiertes Bild“. Wo es keine Bildunterschrift gibt, etwa in sozialen Medien, beginnt der Alternativtext mit „KI-generiertes Bild:“, und auch der Text des Beitrags sagt es. Ein unsichtbares Kennzeichen in der Datei genügt nicht. Für Bilder, die echt wirken, verlangt die KI-Verordnung der EU seit August 2026 einen deutlichen Hinweis (Artikel 50).
+- Es zeigt keine echte, erkennbare Person. Es gibt sich nie als Foto eines echten Ereignisses, Projekts oder Mitglieds aus.
+- Zeigt es Menschen mit Einschränkungen, prüft es vor der Veröffentlichung jemand, der selbst mit dieser Einschränkung lebt.
+- Wir lassen mehrere Fassungen erzeugen und wählen die Fassung, die am wenigsten dem Klischee folgt.
+- Wir halten fest, mit welchem Werkzeug es wann entstanden ist und wer es geprüft hat.
+
+Korrigierst du an einem Foto mit KI-Werkzeugen nur Farbe, Licht oder Bildrauschen, braucht das Foto kein Kennzeichen. Ändert ein KI-Werkzeug, wer zu sehen ist oder was geschehen ist, braucht das Foto eines.
+
+Prüfe: Haben alle Menschen auf Fotos eingewilligt? Steht bei jedem KI-Bild „KI-generiertes Bild“ in der Bildunterschrift oder am Anfang des Alternativtexts? Sagt es in sozialen Medien auch der Text des Beitrags? Stimmen Hilfsmittel wie Langstock, Rollstuhl oder Hörgerät? Hat jemand mit eigener Erfahrung jedes KI-Bild von Menschen mit Einschränkungen geprüft?
 
 ### 11. Mit Wahrheit überzeugen
 
@@ -141,11 +149,11 @@ Wiedererkennung entsteht durch wenige eigene Elemente, die über Jahre gleich ei
   </div>
   <div>
     <dt>Die drei Punkte</dt>
-    <dd>Die gelbe Armbinde mit drei Punkten ist in Deutschland das Zeichen blinder Menschen. Wir verwenden sie bisher nicht. Erst fragen wir blinde Mitglieder und den Deutschen Blinden- und Sehbehindertenverband (DBSV), ob und wo wir sie zeigen dürfen.</dd>
+    <dd>Die gelbe Armbinde mit drei Punkten ist in Deutschland ein Verkehrsschutzzeichen, bekannt vor allem als Zeichen blinder und sehbehinderter Menschen. Wir zeigen die Punkte so gedreht wie im Logo, sparsam und immer mit Respekt vor den Menschen, die dieses Zeichen tragen.</dd>
   </div>
   <div>
     <dt>Punkte und runde Streifen</dt>
-    <dd>Sie erinnern an eine Liste oder an Brailleschrift. Die gelbe Markierung hinter einem Schlüsselwort ist unsere Art, etwas hervorzuheben. Ihr Rand ist leicht weich wie bei einem echten Textmarker. Auch unsere Buttons sind wie diese Streifen nur an einem Ende abgerundet: am Ende in Leserichtung, also rechts. Eine Form, die auf einer Seite rund ist, scheint dorthin zu zeigen.</dd>
+    <dd>Sie erinnern an eine Liste oder an Brailleschrift. Die gelbe Markierung hinter einem Schlüsselwort ist unsere Art, etwas hervorzuheben. Ihr Rand ist leicht weich wie bei einem echten Textmarker. Auch unsere Buttons sind wie diese Streifen an einem Ende abgerundet, und zwar dort, wohin sie führen: meist rechts in Leserichtung, beim Zurückgehen links. Eine Form, die auf einer Seite rund ist, scheint dorthin zu zeigen.</dd>
   </div>
   <div>
     <dt>Von Blau zu Gelb</dt>
@@ -159,9 +167,9 @@ Wiedererkennung entsteht durch wenige eigene Elemente, die über Jahre gleich ei
 
 So sieht die Markierung aus:
 
-<div class="example"><div class="example-stage">
+<figure class="example"><div class="example-stage">
 <p class="lead">Teilhabe darf nicht an einem <span class="key-phrase">Bildschirm scheitern</span>.</p>
-</div><p class="example-caption">Die Markierung hebt ein Schlüsselwort hervor. Markiere höchstens eine Wortgruppe pro Absatz, wenige pro Seite.</p></div>
+</div><figcaption class="example-caption">Die Markierung hebt ein Schlüsselwort hervor. Markiere höchstens eine Wortgruppe pro Absatz, wenige pro Seite.</figcaption></figure>
 
 ```html
 <p class="lead">Teilhabe darf nicht an einem <span class="key-phrase">Bildschirm scheitern</span>.</p>
@@ -202,27 +210,31 @@ Zu den beliebigen Merkmalen gehören zum Beispiel Farbverläufe auf Buttons, Leu
 
 ## Quellen
 
-- Hekkert, Snelders & van Wieringen (2003): „Most advanced, yet acceptable“. [doi.org/10.1348/000712603762842147](https://doi.org/10.1348/000712603762842147)
-- Lindgaard und andere (2006): Attention web designers: You have 50 milliseconds to make a good first impression! [doi.org/10.1080/01449290500330448](https://doi.org/10.1080/01449290500330448)
-- Hunt (1995): The subtlety of distinctiveness (Von-Restorff-Effekt). [doi.org/10.3758/BF03214414](https://doi.org/10.3758/BF03214414)
-- Wagemans und andere (2012): A century of Gestalt psychology in visual perception. [doi.org/10.1037/a0029333](https://doi.org/10.1037/a0029333)
-- Nielsen (2009): First 2 Words: A Signal for the Scanning Eye. [nngroup.com](https://www.nngroup.com/articles/first-2-words-a-signal-for-scanning/)
-- Pernice (2019): Text Scanning Patterns. [nngroup.com](https://www.nngroup.com/articles/text-scanning-patterns-eyetracking/)
-- Fitts (1954): The information capacity of the human motor system. [doi.org/10.1037/h0055392](https://doi.org/10.1037/h0055392)
-- W3C (2023): WCAG&nbsp;2.2, Erfolgskriterium 2.5.5 Target Size (Enhanced). [w3.org](https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html)
-- Budiu (2014): Memory Recognition and Recall in User Interfaces. [nngroup.com](https://www.nngroup.com/articles/recognition-and-recall/)
-- W3C (2021): Making Content Usable for People with Cognitive and Learning Disabilities (COGA). [w3.org](https://www.w3.org/TR/coga-usable/)
-- Universität Hamburg (2018): LEO-Studie 2018 – Leben mit geringer Literalität. [leo.blogs.uni-hamburg.de](https://leo.blogs.uni-hamburg.de/)
-- GOV.UK Design System: Validation. [design-system.service.gov.uk](https://design-system.service.gov.uk/patterns/validation/)
-- Agrawal und andere (2009): Disorders of Balance and Vestibular Function in US Adults. [doi.org/10.1001/archinternmed.2009.109](https://doi.org/10.1001/archinternmed.2009.109)
-- W3C (2023): WCAG&nbsp;2.2, Erfolgskriterium 2.3.1 Three Flashes or Below Threshold. [w3.org](https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html)
-- Leidmedien (Sozialhelden): Begriffe A–Z. [leidmedien.de](https://leidmedien.de/begriffe/)
-- Charlton (1998): Nothing About Us Without Us. [ucpress.edu](https://www.ucpress.edu/books/nothing-about-us-without-us/paper)
-- Mathur und andere (2019): Dark Patterns at Scale. [doi.org/10.1145/3359183](https://doi.org/10.1145/3359183)
-- Gerichtshof der Europäischen Union (2019): Planet49, C-673/17. [curia.europa.eu](https://curia.europa.eu/juris/liste.jsf?num=C-673/17)
-- Fogg (2002): Stanford Guidelines for Web Credibility. [credibility.stanford.edu](https://credibility.stanford.edu/guidelines/index.html)
-- Initiative Transparente Zivilgesellschaft. [transparency.de](https://www.transparency.de/mitmachen/initiative-transparente-zivilgesellschaft)
-- Krebs (2026): Scoring Show HN submissions for AI design patterns. [adriankrebs.ch](https://www.adriankrebs.ch/blog/design-slop/)
-- Canatselis (2026): Spot the Slop. [world.hey.com](https://world.hey.com/kostac/spot-the-slop-a-ui-designer-s-guide-to-fixing-ai-defaults-4c448c9c)
-- Rajasekaran, Wei & Bricken (2025): Improving frontend design through Skills. [claude.com](https://claude.com/blog/improving-frontend-design-through-skills)
-- Bellaiche und andere (2023): Humans versus AI: whether and why we prefer human-created compared to AI-created artwork. [pubmed.ncbi.nlm.nih.gov](https://pubmed.ncbi.nlm.nih.gov/37401999/)
+- Hekkert, Snelders und van Wieringen (2003): [„Most advanced, yet acceptable“: Typicality and novelty as joint predictors of aesthetic preference in industrial design](https://doi.org/10.1348/000712603762842147){lang=en}. <span lang="en">British Journal of Psychology</span> 94(1), 111–124.
+- Lindgaard und andere (2006): [Attention web designers: You have 50 milliseconds to make a good first impression!](https://doi.org/10.1080/01449290500330448){lang=en} <span lang="en">Behaviour & Information Technology</span> 25(2), 115–126.
+- Hunt (1995): [The subtlety of distinctiveness: What von Restorff really did](https://doi.org/10.3758/BF03214414){lang=en}. <span lang="en">Psychonomic Bulletin & Review</span> 2(1), 105–112.
+- Wagemans und andere (2012): [A century of Gestalt psychology in visual perception: I. Perceptual grouping and figure–ground organization](https://doi.org/10.1037/a0029333){lang=en}. <span lang="en">Psychological Bulletin</span> 138(6), 1172–1217.
+- Nielsen (2009): [First 2 Words: A Signal for the Scanning Eye](https://www.nngroup.com/articles/first-2-words-a-signal-for-scanning/){lang=en}. <span lang="en">Nielsen Norman Group</span>.
+- Pernice (2019): [Text Scanning Patterns](https://www.nngroup.com/articles/text-scanning-patterns-eyetracking/){lang=en}. <span lang="en">Nielsen Norman Group</span>.
+- Fitts (1954): [The information capacity of the human motor system in controlling the amplitude of movement](https://doi.org/10.1037/h0055392){lang=en}. <span lang="en">Journal of Experimental Psychology</span> 47(6), 381–391.
+- W3C (2023): WCAG&nbsp;2.2, Erfolgskriterium 2.5.5 [Target Size (Enhanced)](https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html){lang=en}.
+- Budiu (2014): [Memory Recognition and Recall in User Interfaces](https://www.nngroup.com/articles/recognition-and-recall/){lang=en}. <span lang="en">Nielsen Norman Group</span>.
+- W3C (2021): [Making Content Usable for People with Cognitive and Learning Disabilities](https://www.w3.org/TR/coga-usable/){lang=en}.
+- Grotlüschen und andere (2019): [LEO 2018 – Leben mit geringer Literalität, Pressebroschüre <span class="file-link-details">(PDF, 2,6&#8239;MB)</span>](https://leo.blogs.uni-hamburg.de/wp-content/uploads/2022/09/LEO2018-Presseheft.pdf){.file-link}. Universität Hamburg.
+- GOV.UK Design System: [Validation](https://design-system.service.gov.uk/patterns/validation/){lang=en}.
+- Agrawal und andere (2009): [Disorders of Balance and Vestibular Function in US Adults: Data From the National Health and Nutrition Examination Survey, 2001–2004](https://doi.org/10.1001/archinternmed.2009.66){lang=en}. <span lang="en">Archives of Internal Medicine</span> 169(10), 938–944.
+- W3C (2023): WCAG&nbsp;2.2, Erfolgskriterium 2.3.1 [Three Flashes or Below Threshold](https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html){lang=en}.
+- Leidmedien (Sozialhelden): [Begriffe A–Z](https://leidmedien.de/begriffe/).
+- Europäische Union (2024): [Verordnung (EU) 2024/1689 (KI-Verordnung)](https://eur-lex.europa.eu/eli/reg/2024/1689/oj/deu), Artikel 50 Absatz 4 und 5.
+- Europäische Kommission (2026): [Leitlinien zu den Transparenzpflichten nach Artikel 50 der KI-Verordnung](https://publications.europa.eu/resource/celex/52026XC06005), C/2026/6005.
+- Mack und andere (2024): [„They only care to show us the wheelchair“: disability representation in text-to-image AI models](https://doi.org/10.1145/3613904.3642166){lang=en}. <span lang="en">Proceedings of the CHI Conference on Human Factors in Computing Systems</span>, 1–23.
+- Toolbox Barrierefreie Digitalisierung: [Bilder generieren mit KI](https://toolbox-barrierefrei.de/tools/bilder-generieren-mit-ki).
+- Charlton (1998): [Nothing About Us Without Us](https://www.ucpress.edu/books/nothing-about-us-without-us/paper){lang=en}.
+- Mathur und andere (2019): [Dark Patterns at Scale: Findings from a Crawl of 11K Shopping Websites](https://doi.org/10.1145/3359183){lang=en}. <span lang="en">Proceedings of the ACM on Human-Computer Interaction</span> 3 (CSCW), 1–32.
+- Gerichtshof der Europäischen Union (2019): [Planet49, C-673/17](https://curia.europa.eu/juris/liste.jsf?num=C-673/17).
+- Fogg (2002): [Stanford Guidelines for Web Credibility](https://credibility.stanford.edu/guidelines/index.html){lang=en}.
+- Transparency International Deutschland: [Initiative Transparente Zivilgesellschaft](https://www.transparency.de/mitmachen/initiative-transparente-zivilgesellschaft).
+- Krebs (2026): [Scoring Show HN submissions for AI design patterns](https://www.adriankrebs.ch/blog/design-slop/){lang=en}.
+- Canatselis (2026): [Spot the Slop](https://world.hey.com/kostac/spot-the-slop-a-ui-designer-s-guide-to-fixing-ai-defaults-4c448c9c){lang=en}.
+- Rajasekaran, Wei und Bricken (2025): [Improving frontend design through Skills](https://claude.com/blog/improving-frontend-design-through-skills){lang=en}.
+- Bellaiche und andere (2023): [Humans versus AI: whether and why we prefer human-created compared to AI-created artwork](https://doi.org/10.1186/s41235-023-00499-6){lang=en}. <span lang="en">Cognitive Research: Principles and Implications</span> 8, 42.

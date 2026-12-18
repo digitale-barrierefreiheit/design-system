@@ -9,6 +9,10 @@
       "surface-calm": {
         "$value": "{color.blue.75}"
       },
+      "surface-code": {
+        "$value": "{color.neutral.50}",
+        "$description": "Background of code examples."
+      },
       "surface-emphasis": {
         "$value": "{color.blue.800}"
       },
@@ -51,6 +55,14 @@
       },
       "on-accent": {
         "$value": "{color.brand.anthracite}"
+      },
+      "marker": {
+        "$value": "{color.brand.yellow}",
+        "$description": "Marker stripe behind text; the text keeps its color and reaches 7:1 on it."
+      },
+      "emphasis-marker": {
+        "$value": "{color.yellow.700}",
+        "$description": "Marker stripe behind white text on the emphasis surface."
       },
       "ornament": {
         "$value": "{color.brand.blue}",
@@ -112,6 +124,14 @@
       },
       "info-surface": {
         "$value": "{color.blue.75}"
+      },
+      "important": {
+        "$value": "{color.brand.yellow}",
+        "$description": "Bar and symbol of an important notice; its word stays in the text color (D-036, color proposed in D-040)."
+      },
+      "important-surface": {
+        "$value": "{color.blue.800}",
+        "$description": "Surface of an important notice: the emphasis surface; its content takes the emphasis roles."
       }
     }
   }

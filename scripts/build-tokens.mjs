@@ -236,8 +236,9 @@ const themeMappings = [
   ['line height', (t) => t.path[0] === 'text' && t.path[1] === 'line-height', (t) => `--leading-${t.path[2]}`],
   ['tracking', (t) => t.path[0] === 'text' && t.path[1] === 'tracking', (t) => `--tracking-${t.path[2]}`],
   ['measure', (t) => t.path[0] === 'text' && t.path[1] === 'measure', (t) => `--container-${t.path[2]}`],
-  ['spacing', (t) => t.path[0] === 'layout' && !t.path[1].endsWith('-narrow') && t.path[1] !== 'page-max', (t) => `--spacing-${t.path[1]}`],
+  ['spacing', (t) => t.path[0] === 'layout' && !t.path[1].endsWith('-narrow') && !t.path[1].startsWith('page-max'), (t) => `--spacing-${t.path[1]}`],
   ['page width', (t) => t.path.join('.') === 'layout.page-max', () => '--container-page'],
+  ['wide page width', (t) => t.path.join('.') === 'layout.page-max-wide', () => '--container-page-wide'],
   ['radius', (t) => t.path[0] === 'radius', (t) => `--radius-${t.path[1]}`],
   ['easing', (t) => t.path[0] === 'motion' && t.path[1] === 'easing', (t) => `--ease-${t.path[2]}`],
 ]
@@ -265,6 +266,19 @@ write(
 ${themeLines.join('\n')}
 
 ${roleLines.join('\n')}
+}
+
+/*
+ * The color roles of one mode, for a surface that keeps that mode in every color scheme, such as
+ * an example of the dark logo on the background of dark mode. Apply them for screens only: on
+ * paper the print roles stay.
+ */
+@utility roles-light {
+${declarations(roles.light, '  ')}
+}
+
+@utility roles-dark {
+${declarations(roles.dark, '  ')}
 }
 `,
 )
@@ -295,6 +309,9 @@ function swiftColor(hex) {
 const dimensionTokens = primitives.filter(
   (token) => token.type === 'dimension' && appUnits(token.value) !== undefined && token.path[0] !== 'print',
 )
+
+/** Symbol sizes as multiples of the font size of their text (`icon.scale.*`). */
+const iconScales = primitives.filter((token) => token.type === 'number' && token.path[0] === 'icon')
 
 const roleObject = (mode, format) =>
   colorTokens(roles[mode])
@@ -331,6 +348,11 @@ ${roleObject('dark', (name, hex) => `val ${name} = ${kotlinColor(hex)}`)}
     object Sizes {
 ${dimensionTokens.map((t) => `        val ${identifier(t.path)} = ${appUnits(t.value)}.${t.path[0] === 'text' ? 'sp' : 'dp'}`).join('\n')}
     }
+
+    /** Symbols next to text: size as a multiple of the font size of that text, so in sp. */
+    object Icon {
+${iconScales.map((t) => `        const val ${identifier(t.path.slice(1))} = ${t.value}f`).join('\n')}
+    }
 }
 `,
 )
@@ -360,6 +382,12 @@ ${roleObject('dark', (name, hex) => `    public static let ${name} = ${swiftColo
     /// Sizes in points. Text sizes are base sizes that scale with Dynamic Type.
     public enum Sizes {
 ${dimensionTokens.map((t) => `        public static let ${identifier(t.path)}: CGFloat = ${appUnits(t.value)}`).join('\n')}
+    }
+
+    /// Symbols next to text: size as a multiple of the font size of that text. SF Symbols scale
+    /// with the text by themselves; our own symbols use these factors.
+    public enum Icon {
+${iconScales.map((t) => `        public static let ${identifier(t.path.slice(1))}: CGFloat = ${t.value}`).join('\n')}
     }
 }
 `,

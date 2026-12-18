@@ -7,6 +7,7 @@ title: Über dieses Design-System
   <p class="kicker">Design-System von Digitale Barrierefreiheit e.V.</p>
   <h1>So sieht es aus, wenn wir <span class="key-phrase">digitaler Inklusion eine Stimme</span> geben.</h1>
   <p class="lead">Dieses Handbuch beschreibt, wie unser Verein auftritt: auf Papier, am Bildschirm, in Videos, in sozialen Medien und in unserer App. Es ist für alle, die für uns gestalten, schreiben oder entwickeln – ob Mitglied, Agentur oder Druckerei.</p>
+  <p><a class="call-to-action" href="/marke/prinzipien">Mit den Prinzipien beginnen</a></p>
 </section>
 
 <section class="band band-emphasis band-without-ring">
@@ -23,7 +24,7 @@ title: Über dieses Design-System
       </div>
       <div>
         <dt>Echte Menschen, echte Inhalte</dt>
-        <dd>Wir zeigen Menschen mit Einschränkungen als Handelnde, nicht als Objekte von Mitleid. Zahlen nennen ihre Quelle. Bilder aus KI-Generatoren verwenden wir nicht.</dd>
+        <dd>Wir zeigen Menschen mit Einschränkungen als Handelnde, nicht als Objekte von Mitleid. Fotos echter Menschen haben Vorrang, Bilder aus KI-Generatoren kennzeichnen wir. Zahlen nennen ihre Quelle.</dd>
       </div>
     </dl>
   </div>
@@ -51,6 +52,14 @@ title: Über dieses Design-System
     <div>
       <dt><a href="/marke/motive">Motive aus dem Logo</a></dt>
       <dd>Ring, Sprechblase, Punkte und Streifen: was sie bedeuten und wie du sie einsetzt.</dd>
+    </div>
+    <div>
+      <dt><a href="/marke/symbole">Symbole</a></dt>
+      <dd>Welche Symbole es gibt, wann ein Symbol hilft und warum das Wort fast immer daneben steht.</dd>
+    </div>
+    <div>
+      <dt><a href="/marke/sprache">Sprache und Ton</a></dt>
+      <dd>Wie wir schreiben: einfach, mit „du“ und geschlechtergerecht – und wie wir über Einschränkungen sprechen.</dd>
     </div>
     <div>
       <dt><a href="/digital/bausteine">Bausteine für Seiten</a></dt>

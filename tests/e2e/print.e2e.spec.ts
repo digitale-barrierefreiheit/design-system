@@ -1,0 +1,75 @@
+/**
+ * Print: on paper nothing scrolls, so nothing may be wider than the page. Code wraps, tables fit
+ * the width of A4. Figures, swatches and table rows stay whole, headings stay with their text.
+ *
+ * @module
+ */
+import { expect, test } from '@playwright/test'
+import { ROUTES } from './routes'
+
+/**
+ * Printable widths of A4 in CSS px: with the browser's default margins of about 10 mm, and with
+ * margins of 20 mm, which many people set for printing.
+ */
+const A4_WIDTHS = [718, 642]
+
+test('nothing is cut off on paper', async ({ page }) => {
+  await page.emulateMedia({ media: 'print' })
+  for (const width of A4_WIDTHS) {
+    await page.setViewportSize({ width, height: 1000 })
+    for (const route of ROUTES) {
+      await page.goto(route)
+      await page.evaluate(() => document.fonts.ready)
+      const cut = await page.evaluate(() => {
+        const root = document.documentElement
+        const found: string[] = []
+        if (root.scrollWidth > root.clientWidth + 1) found.push(`the page: ${root.scrollWidth} px in ${root.clientWidth} px`)
+        // Text for screen readers only is a clipped 1 px box that reports a wider content, such as
+        // the header row of a stacked table.
+        const hidden = [...document.querySelectorAll('main *')].filter(
+          (element) => getComputedStyle(element).clipPath === 'inset(50%)',
+        )
+        for (const element of document.querySelectorAll('main *')) {
+          if (hidden.some((box) => box.contains(element))) continue
+          const box = element.getBoundingClientRect()
+          if (box.width === 0) continue
+          const clips = getComputedStyle(element).overflowX !== 'visible'
+          if ((clips && element.scrollWidth > element.clientWidth + 1) || box.right > root.clientWidth + 1) {
+            const name = element.getAttribute('aria-label') ?? element.textContent?.trim().slice(0, 40)
+            found.push(`${element.tagName.toLowerCase()} "${name}": ${Math.round(box.right)} px, ${element.scrollWidth} px in ${element.clientWidth} px`)
+          }
+        }
+        return found
+      })
+      expect(cut, `${route} at ${width} px: cut off on paper`).toEqual([])
+    }
+  }
+})
+
+test('on paper, figures, swatches and table rows stay whole and headings stay with their text', async ({ page }) => {
+  // Print screenshots have no page breaks; only real A4 PDFs showed swatches cut in two, motifs torn
+  // from their captions and headings alone at the foot of a page (Review 1b). The PDFs are checked
+  // by eye (scripts/screenshots.mjs --pdf); this test keeps the rules that prevent those breaks.
+  await page.emulateMedia({ media: 'print' })
+  await page.setViewportSize({ width: A4_WIDTHS[0], height: 1000 })
+  for (const route of ['/marke/farben', '/marke/motive', '/digital/bausteine']) {
+    await page.goto(route)
+    const breaks = await page.evaluate(() => {
+      const style = (selector: string) => {
+        const element = document.querySelector(`main ${selector}`)
+        return element ? getComputedStyle(element) : null
+      }
+      return {
+        figure: style('figure')?.breakInside,
+        swatch: style('.swatch')?.breakInside,
+        row: style('tr')?.breakInside,
+        heading: style('h2')?.breakAfter,
+      }
+    })
+    const expected = { figure: 'avoid', swatch: 'avoid', row: 'avoid', heading: 'avoid' }
+    // Pages without swatches or tables report undefined for them.
+    for (const [key, value] of Object.entries(breaks)) {
+      if (value !== undefined) expect(value, `${route}: ${key}`).toBe(expected[key as keyof typeof expected])
+    }
+  }
+})

@@ -28,6 +28,8 @@ const SCREEN_PAIRS: Pair[] = [
   ['text', 'surface-calm', AAA_TEXT],
   ['heading', 'background', AAA_TEXT],
   ['heading', 'surface-calm', AAA_TEXT],
+  ['text', 'surface-code', AAA_TEXT],
+  ['text-muted', 'surface-code', AAA_TEXT],
   ['text-muted', 'background', AAA_TEXT],
   ['link', 'background', AAA_TEXT],
   ['calm-link', 'surface-calm', AAA_TEXT],
@@ -39,6 +41,9 @@ const SCREEN_PAIRS: Pair[] = [
   ['emphasis-on-action', 'emphasis-action', AAA_TEXT],
   ['emphasis-on-action', 'emphasis-action-hover', AAA_TEXT],
   ['on-accent', 'accent', AAA_TEXT],
+  ['text', 'marker', AAA_TEXT],
+  ['heading', 'marker', AAA_TEXT],
+  ['emphasis-text', 'emphasis-marker', AAA_TEXT],
   ['error', 'background', AA_TEXT],
   ['warning', 'background', AA_TEXT],
   ['success', 'background', AA_TEXT],
@@ -51,6 +56,8 @@ const SCREEN_PAIRS: Pair[] = [
   ['text', 'warning-surface', AAA_TEXT],
   ['text', 'success-surface', AAA_TEXT],
   ['text', 'info-surface', AAA_TEXT],
+  ['emphasis-text', 'important-surface', AAA_TEXT],
+  ['important', 'important-surface', AAA_TEXT],
   ['border-control', 'background', NON_TEXT],
   ['border-control', 'surface-calm', NON_TEXT],
   ['action', 'background', NON_TEXT],
@@ -74,24 +81,29 @@ const PRINT_PAIRS: Pair[] = [
 ]
 
 /**
- * Surfaces (bands) set color roles for their content in packages/css/bricks/layout.css. The roles
- * are read from the CSS, so that a role a surface forgets to override is caught here.
+ * Surfaces set color roles for their content with the `roles-*` utilities in
+ * packages/css/reference.css (used by the bands and the notices). The roles are read
+ * from the CSS, so that a role a surface forgets to override is caught here.
  */
-const LAYOUT_CSS = readFileSync(
-  new URL('../../packages/css/bricks/layout.css', import.meta.url),
+const REFERENCE_CSS = readFileSync(
+  new URL('../../packages/css/reference.css', import.meta.url),
   'utf8',
 )
 
 /**
- * Reads the role overrides of a surface class from the CSS.
+ * Reads the role overrides of a surface utility from the CSS.
  *
- * @param className - Class of the surface, e.g. `band-calm`.
+ * @param utility - Name of the utility, e.g. `roles-calm`.
  * @returns Overridden role → role it now points to.
  */
-function surfaceOverrides(className: string): Map<string, string> {
-  const block = LAYOUT_CSS.match(new RegExp(`\\.${className} \\{([\\s\\S]*?)\\n  \\}`))?.[1]
-  if (!block) throw new Error(`No rule for .${className}`)
+function surfaceOverrides(utility: string): Map<string, string> {
+  const block = REFERENCE_CSS.match(new RegExp(`@utility ${utility} \\{([\\s\\S]*?)\\n\\}`))?.[1]
+  if (!block) throw new Error(`No utility ${utility}`)
+  // Roles of a surface the utility builds on (`@apply roles-calm;`) first, its own roles after.
   const overrides = new Map<string, string>()
+  for (const [, base] of block.matchAll(/@apply (roles-[\w-]+);/g)) {
+    for (const [role, target] of surfaceOverrides(base)) overrides.set(role, target)
+  }
   for (const [, role, target] of block.matchAll(
     /--dbf-color-role-([\w-]+):\s*var\(--dbf-color-role-([\w-]+)\)/g,
   )) {
@@ -113,9 +125,19 @@ const SURFACE_PAIRS: Pair[] = [
   ['action', 'background', NON_TEXT],
   ['ornament', 'background', NON_TEXT],
   ['ornament-text', 'background', AA_TEXT],
+  ['text', 'marker', AAA_TEXT],
+  ['heading', 'marker', AAA_TEXT],
 ]
 
-const SURFACES = ['band-calm', 'band-emphasis']
+const SURFACES = [
+  'roles-calm',
+  'roles-emphasis',
+  'roles-notice-error',
+  'roles-notice-warning',
+  'roles-notice-info',
+  'roles-notice-success',
+  'roles-notice-important',
+]
 
 /** Focus indicator: at least one of its two rings must stand out from every surface (2.4.13). */
 const FOCUS_SURFACES = ['background', 'surface-calm', 'surface-emphasis', 'action']
@@ -141,7 +163,7 @@ for (const [mode, pairs] of [
       for (const surface of SURFACES) {
         const overrides = surfaceOverrides(surface)
         const effective = (role: string): string => color(overrides.get(role) ?? role)
-        it.each(SURFACE_PAIRS)(`on .${surface}: %s on %s reaches %d:1`, (foreground, background, minimum) => {
+        it.each(SURFACE_PAIRS)(`with ${surface}: %s on %s reaches %d:1`, (foreground, background, minimum) => {
           expect(wcagContrast(effective(foreground), effective(background))).toBeGreaterThanOrEqual(
             minimum,
           )

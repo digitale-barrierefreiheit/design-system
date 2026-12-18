@@ -79,7 +79,7 @@ Research digest, 17 December 2026. Scope: the evidence the design system builds 
 - *Myth:* "Dyslexia fonts help." OpenDyslexic and Dyslexie showed no benefit ([Wery & Diliberto 2017](https://doi.org/10.1007/s11881-016-0127-1); [Kuster et al. 2018](https://doi.org/10.1007/s11881-017-0154-6)). Spacing, size and plain language help more.
 
 ### 2.8 Motion, flashing and vestibular disorders
-- **Vestibular dysfunction** (strong). About 35 % of US adults aged 40 and over have experienced it ([Agrawal et al. 2009](https://doi.org/10.1001/archinternmed.2009.109)). Parallax, zoom effects and scroll-jacking can trigger dizziness and nausea.
+- **Vestibular dysfunction** (strong). About 35 % of US adults aged 40 and over have experienced it ([Agrawal et al. 2009](https://doi.org/10.1001/archinternmed.2009.66)). Parallax, zoom effects and scroll-jacking can trigger dizziness and nausea.
 - **Standards** (normative).
   - [WCAG 2.3.3](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html) (AAA): motion triggered by interaction can be disabled.
   - [2.2.2](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html) (A): anything that moves for more than 5 s must be pausable.

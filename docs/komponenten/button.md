@@ -11,7 +11,7 @@ platforms: [web, vue, compose, swiftui]
 
 Status: Entwurf. Aussehen und Schnittstelle können sich bis zur Prüfung durch den Verein noch ändern.
 
-<div class="example"><div class="example-stage"><p><button type="button" class="button">Antrag herunterladen</button></p></div><p class="example-caption">Der Hauptbutton einer Ansicht.</p></div>
+<figure class="example"><div class="example-stage"><p><button type="button" class="button">Antrag herunterladen</button></p></div><figcaption class="example-caption">Der Hauptbutton einer Ansicht.</figcaption></figure>
 
 ## Wann verwenden
 
@@ -30,11 +30,11 @@ Die Unterscheidung betrifft die Bedienung. Screenreader sagen Buttons und Links 
 
 ## Anatomie
 
-<div class="example"><div class="example-stage"><p><a class="call-to-action" href="#anatomie">Mitgliedsantrag ansehen</a></p></div><p class="example-caption">Ein Aufruf mit allen Teilen: Fläche, Beschriftung und Pfeil.</p></div>
+<figure class="example"><div class="example-stage"><p><a class="call-to-action" href="#anatomie">Mitgliedsantrag ansehen</a></p></div><figcaption class="example-caption">Ein Aufruf mit allen Teilen: Fläche, Beschriftung und Pfeil.</figcaption></figure>
 
 1. Fläche (container): trägt die Farbe der Aktion. Sie ist am Anfang gerade und am Ende voll abgerundet. Eine Form, die auf einer Seite rund ist, wirkt, als zeige sie dorthin. Darum liegt die Rundung am Ende, in Leserichtung (im Deutschen rechts) und passend zum Pfeil des Aufrufs. Die Form mit einer geraden und einer runden Seite stammt von den Streifen im Logo.
-2. Beschriftung (label): sagt, was passiert. Immer Text, immer sichtbar.
-3. Symbol (icon), optional: steht vor der Beschriftung und unterstützt sie. Es ersetzt sie nie, außer bei reinen Symbolbuttons (siehe Barrierefreiheit).
+2. Beschriftung (label): sagt, was passiert. Immer Text und immer sichtbar – außer bei Schließen, Suchen und Drucken, die als Symbol allein stehen dürfen (siehe [Name und Rolle](#name-und-rolle)).
+3. Symbol (icon), optional: steht vor der Beschriftung und unterstützt sie. Nur „Weiter“ und „Externer Link“ stehen hinter ihr, denn sie zeigen, wohin es geht.
 4. Pfeil (arrow), nur beim Aufruf: Er rückt beim Darüberfahren mit dem Mauszeiger ein Stück nach vorn, wenn Bewegung erlaubt ist.
 
 Die englischen Namen in Klammern sind die Namen in allen Schnittstellen.
@@ -50,11 +50,11 @@ Die englischen Namen in Klammern sind die Namen in allen Schnittstellen.
 
 Warum nur ein Hauptbutton? Ein Hauptbutton zieht den Blick auf sich. Stehen zwei davon nebeneinander, muss man erst überlegen, welcher gemeint ist. Eine klare Rangfolge hilft allen, besonders Menschen mit kognitiven Einschränkungen.
 
-<div class="example"><div class="example-stage"><div class="stack"><div class="actions"><button type="button" class="button">Antrag absenden</button><button type="button" class="button-secondary">Entwurf speichern</button><button type="button" class="button-quiet">Eingaben löschen</button></div><p><a class="call-to-action" href="#varianten">Mitgliedsantrag ansehen</a></p></div></div><p class="example-caption">Hauptbutton, Nebenbutton, leiser Button und Aufruf auf der normalen Seitenfläche.</p></div>
+<figure class="example"><div class="example-stage"><div class="stack"><div class="actions"><button type="button" class="button">Antrag absenden</button><button type="button" class="button-secondary">Entwurf speichern</button><button type="button" class="button-quiet">Eingaben löschen</button></div><p><a class="call-to-action" href="#varianten">Mitgliedsantrag ansehen</a></p></div></div><figcaption class="example-caption">Hauptbutton, Nebenbutton, leiser Button und Aufruf auf der normalen Seitenfläche.</figcaption></figure>
 
 Das betonte Band setzt die Farbrollen neu. Der Hauptbutton wird hellblau mit dunkler Schrift, der Nebenbutton und der leise Button werden weiß. Du musst dafür nichts tun.
 
-<div class="example"><div class="example-stage"><section class="band band-emphasis"><div class="section page-content stack"><h3>Mitglied werden</h3><p><a class="call-to-action" href="#varianten">Mitgliedsantrag ansehen</a></p><div class="actions"><button type="button" class="button">Antrag absenden</button><button type="button" class="button-secondary">Entwurf speichern</button><button type="button" class="button-quiet">Eingaben löschen</button></div></div></section></div><p class="example-caption">Alle Varianten auf dem betonten Band: Die Farben folgen den Rollen des Bandes.</p></div>
+<figure class="example"><div class="example-stage"><section class="band band-emphasis"><div class="section page-content stack"><h3>Mitglied werden</h3><p><a class="call-to-action" href="#varianten">Mitgliedsantrag ansehen</a></p><div class="actions"><button type="button" class="button">Antrag absenden</button><button type="button" class="button-secondary">Entwurf speichern</button><button type="button" class="button-quiet">Eingaben löschen</button></div></div></section></div><figcaption class="example-caption">Alle Varianten auf dem betonten Band: Die Farben folgen den Rollen des Bandes.</figcaption></figure>
 
 ### Richtung
 
@@ -66,7 +66,7 @@ Die Rundung zeigt, wohin eine Aktion führt. Für die meisten Aktionen ist das v
 | Zurück | `.button-backward` | Am Anfang abgerundet; beim Aufruf zeigt der Pfeil zurück und steht vor dem Text | „Zurück“, „Vorheriger Schritt“ |
 | Ohne Richtung | `.button-nondirectional` | An beiden Enden abgerundet | Aktionen ohne Richtung, etwa Filter, Umschalter oder „Alle auswählen“. Nicht der Standard. |
 
-<div class="example"><div class="example-stage"><div class="stack"><div class="actions"><button type="button" class="button-secondary button-backward">Vorheriger Schritt</button><button type="button" class="button">Nächster Schritt</button></div><p><a class="call-to-action button-backward" href="#richtung">Zurück zur Übersicht</a></p><div class="actions"><button type="button" class="button-secondary button-nondirectional">Alle auswählen</button><button type="button" class="button-quiet button-nondirectional">Filter zurücksetzen</button></div></div></div><p class="example-caption">Oben ein Schritt zurück und ein Schritt vor, in der Mitte ein Aufruf zurück mit Pfeil vor dem Text, unten zwei Buttons ohne Richtung.</p></div>
+<figure class="example"><div class="example-stage"><div class="stack"><div class="actions"><button type="button" class="button-secondary button-backward">Vorheriger Schritt</button><button type="button" class="button">Nächster Schritt</button></div><p><a class="call-to-action button-backward" href="#richtung">Zurück zur Übersicht</a></p><div class="actions"><button type="button" class="button-secondary button-nondirectional">Alle auswählen</button><button type="button" class="button-quiet button-nondirectional">Filter zurücksetzen</button></div></div></div><figcaption class="example-caption">Oben ein Schritt zurück und ein Schritt vor, in der Mitte ein Aufruf zurück mit Pfeil vor dem Text, unten zwei Buttons ohne Richtung.</figcaption></figure>
 
 ## Größen und Abstände
 
@@ -97,7 +97,7 @@ Stehen mehrere Buttons nebeneinander, halte mindestens 8&#8239;px Abstand. Auf s
 
 Den Fokusrahmen siehst du, wenn du mit der Tabulatortaste auf einen Button gehst. Er besteht aus einer 3&#8239;px breiten dunklen Linie (Neutral 950) und einem gelben Saum darum. Im dunklen Modus ist es umgekehrt: gelbe Linie, dunkler Saum. Damit hebt er sich auf jeder Fläche ab: auf Weiß durch die dunkle Linie, auf Marineblau durch den gelben Saum. Komponenten verändern den Fokusrahmen nie.
 
-<div class="example"><div class="example-stage"><div class="stack"><div class="actions"><button type="button" class="button demo-focus">Antrag absenden</button><button type="button" class="button-secondary">Entwurf speichern</button></div></div></div><p class="example-caption">Der erste Button zeigt den Fokusrahmen dauerhaft, damit er auch auf Bildschirmfotos und im Druck zu sehen ist. Geh mit der Tabulatortaste auf die Buttons, um ihn live zu sehen.</p></div>
+<figure class="example"><div class="example-stage"><div class="stack"><div class="actions"><button type="button" class="button demo-focus">Antrag absenden</button><button type="button" class="button-secondary">Entwurf speichern</button></div></div></div><figcaption class="example-caption">Der erste Button zeigt den Fokusrahmen dauerhaft, damit man ihn auch im Druck sieht. Mit der Tabulatortaste siehst du ihn live.</figcaption></figure>
 
 ### Nicht verfügbar
 
@@ -108,7 +108,7 @@ Ein Button, der gerade nicht funktioniert, sagt, warum. Ein grauer Button ohne E
 - Mit `aria-disabled` muss das Skript die Aktion selbst verhindern. Das Attribut allein blockiert nichts.
 - Oft ist es besser, den Button aktiv zu lassen und beim Absenden zu erklären, was fehlt. Das ist bei Formularen der Normalfall.
 
-<div class="example"><div class="example-stage"><div class="stack"><p><button type="button" class="button" aria-disabled="true" aria-describedby="button-grund-beispiel">Antrag absenden</button></p><p id="button-grund-beispiel">Du kannst den Antrag absenden, sobald du die Satzung bestätigt hast.</p></div></div><p class="example-caption">Nicht verfügbar mit sichtbarer Begründung, die mit dem Button verknüpft ist.</p></div>
+<figure class="example"><div class="example-stage"><div class="stack"><p><button type="button" class="button" aria-disabled="true" aria-describedby="button-grund-beispiel">Antrag absenden</button></p><p id="button-grund-beispiel">Du kannst den Antrag absenden, sobald du die Satzung bestätigt hast.</p></div></div><figcaption class="example-caption">Nicht verfügbar mit sichtbarer Begründung, die mit dem Button verknüpft ist.</figcaption></figure>
 
 ### Lädt
 
@@ -116,11 +116,11 @@ Dauert eine Aktion länger als etwa eine Sekunde, zeigt der Button, dass er arbe
 
 Die eigentliche Information trägt der Statustext, nicht der Ring: Ein Statusbereich (`role="status"`) meldet, was gerade passiert („Der Antrag wird gesendet.“), und später das Ergebnis. Screenreader lesen ihn vor, weil er ein Live-Bereich ist. Das ist nötig, weil nicht alle Screenreader `aria-busy` ansagen. Während der Button lädt, löst ein erneuter Klick nichts aus.
 
-<div class="example"><div class="example-stage"><div class="stack"><p><button type="button" class="button" aria-busy="true">Antrag absenden</button></p><p role="status">Der Antrag wird gesendet.</p></div></div><p class="example-caption">Ladezustand: Der Ring aus dem Logo dreht sich, ein Statusbereich meldet den Vorgang.</p></div>
+<figure class="example"><div class="example-stage"><div class="stack"><p><button type="button" class="button" aria-busy="true">Antrag absenden</button></p><p role="status">Der Antrag wird gesendet.</p></div></div><figcaption class="example-caption">Ladezustand: Der Ring aus dem Logo dreht sich, ein Statusbereich meldet den Vorgang.</figcaption></figure>
 
 ### Dunkler Modus, Kontrastmodi und Druck
 
-Im dunklen Modus wird der Hauptbutton hellblau mit fast schwarzer Schrift. In den Kontrastmodi von Windows bekommt jeder Button einen Rahmen in der Systemfarbe für Buttons, weil die Flächenfarbe dort entfällt. Ein nicht verfügbarer Button erscheint dort in der Systemfarbe für deaktivierten Text (`GrayText`). Im Druck werden Buttons und Aufrufe ausgeblendet. Auf Papier kann man nichts anklicken. Steht auf einer Seite, die gedruckt werden soll, ein wichtiger Aufruf, schreib die Adresse zusätzlich in den Text.
+Im dunklen Modus wird der Hauptbutton hellblau mit fast schwarzer Schrift. In den Kontrastmodi von Windows bekommt jeder Button einen Rahmen in der Systemfarbe für Buttons, weil die Flächenfarbe dort entfällt. Ein nicht verfügbarer Button erscheint dort in der Systemfarbe für deaktivierten Text (`GrayText`). Im Druck werden Buttons und Aufrufe ausgeblendet, denn auf Papier kann man nichts anklicken. Nur die Beispiele in diesem Handbuch zeigen sie auch gedruckt, als Umriss. Steht auf einer Seite, die gedruckt werden soll, ein wichtiger Aufruf, schreib die Adresse zusätzlich in den Text.
 
 ## Verhalten
 
@@ -142,7 +142,7 @@ Bewegung gibt es nur, wenn die Person sie zulässt: das kurze Absinken beim Drü
 
 Der zugängliche Name eines Buttons ist seine Beschriftung. Screenreader sagen den Namen und die Rolle an – je nach Programm „Schalter“, „Taste“ oder „Schaltfläche“. Ein Aufruf wird als „Link“ angesagt.
 
-Ein Button nur mit Symbol braucht einen Namen über `aria-label`. Das Symbol selbst bekommt `aria-hidden="true"`. Reine Symbolbuttons sind die Ausnahme: Verwende sie nur für Symbole, die alle kennen, etwa „Schließen“, und zeig den Namen zusätzlich als Tooltip.
+Ein Button nur mit Symbol braucht einen Namen. Schreib ihn als Text mit der Klasse `.visually-hidden` in den Button: Screenreader lesen ihn vor, und Übersetzungsprogramme im Browser übersetzen ihn mit. Ein `aria-label` erfüllt WCAG auch, wird aber nicht immer übersetzt. Das Symbol selbst bekommt `aria-hidden="true"`. Reine Symbolbuttons sind die Ausnahme: nur Schließen, Suchen und Drucken, in Playern auch Abspielen und Pause. Sie zeigen ihren Namen zusätzlich als Tooltip, also als kleines Schild am Symbol (siehe [Symbole](/marke/symbole#symbole-ohne-wort)). Die Startseite ist ein Link (`<a>`), kein Button. Auch er darf nur das Symbol zeigen.
 
 Steht die Beschriftung sichtbar da, schreibst du kein abweichendes `aria-label`. Wer per Sprache steuert, spricht die sichtbare Beschriftung aus. Ein anderer Name im Code würde das verhindern.
 
@@ -186,7 +186,7 @@ WCAG&nbsp;2.2: 1.4.6 Kontrast (erweitert), 1.4.11 Nicht-Text-Kontrast, 2.1.1 Tas
 | Einfarbige Fläche in der Aktionsfarbe | Verläufe, Schatten oder Leuchteffekte am Button |
 | Rundung am Ende bei „Weiter“, am Anfang bei „Zurück“ (`.button-backward`) | Rundung am Anfang bei „Antrag absenden“ – der Button scheint zurückzuzeigen |
 | `.button-nondirectional` für Filter und Umschalter | Beidseitig runde Buttons als Standard für alle Aktionen |
-| Symbolbutton mit `aria-label="Schließen"` | Symbolbutton ohne Namen |
+| Symbolbutton mit verstecktem Namen „Schließen“ | Symbolbutton ohne Namen |
 
 ## Schnittstelle: CSS-Klassen
 
@@ -199,7 +199,7 @@ Die Klassen liegen im Paket `@digitale-barrierefreiheit/css`. Sie funktionieren 
 | `.button-quiet` | Leiser Button, unterstrichen |
 | `.call-to-action` | Aufruf: Link mit Pfeil |
 | `.button-backward` | Zusatz: am Anfang abgerundet, für Aktionen zurück; beim Aufruf zeigt der Pfeil zurück und steht vor dem Text |
-| `.button-nondirectional` | Zusatz: an beiden Enden abgerundet, für Aktionen ohne Richtung (nicht der Standard) |
+| `.button-nondirectional` | Zusatz für Buttons: an beiden Enden abgerundet, für Aktionen ohne Richtung (nicht der Standard). Nie beim Aufruf, denn er führt immer irgendwohin. |
 | `.actions` | Reihe aus Buttons und Aufrufen, bricht auf schmalen Bildschirmen um |
 | `aria-disabled="true"` | Nicht verfügbar (bevorzugt), mit `aria-describedby` auf die Begründung |
 | `disabled` | Nicht verfügbar, nur wenn keine Begründung möglich ist |
@@ -234,8 +234,9 @@ Die Klassen liegen im Paket `@digitale-barrierefreiheit/css`. Sie funktionieren 
 <p role="status">Der Antrag wird gesendet.</p>
 
 <!-- Nur Symbol -->
-<button type="button" class="button-quiet" aria-label="Schließen">
-  <svg aria-hidden="true" focusable="false">…</svg>
+<button type="button" class="button-quiet">
+  <span class="icon icon-close" aria-hidden="true"></span>
+  <span class="visually-hidden">Schließen</span>
 </button>
 ```
 
@@ -263,7 +264,6 @@ const {
   loading = false,
   loadingLabel,
   disabledReason,
-  label,
 } = defineProps<{
   variant?: 'primary' | 'secondary' | 'quiet'
   direction?: 'forward' | 'backward' | 'none'
@@ -271,7 +271,6 @@ const {
   loading?: boolean
   loadingLabel?: string
   disabledReason?: string
-  label?: string
 }>()
 
 const emit = defineEmits<{
@@ -281,6 +280,7 @@ const emit = defineEmits<{
 defineSlots<{
   default(): any
   icon?(): any
+  trailingIcon?(): any
 }>()
 ```
 
@@ -292,10 +292,10 @@ defineSlots<{
 | `loading` | Prop | `boolean` | `false` | Setzt `aria-busy="true"`, zeigt den Ring und ignoriert weitere Klicks |
 | `loadingLabel` | Prop | `string` | – | Text für den Statusbereich, solange `loading` aktiv ist |
 | `disabledReason` | Prop | `string` | – | Macht den Button nicht verfügbar (`aria-disabled`) und zeigt die Begründung sichtbar an, verknüpft über `aria-describedby` mit einer ID aus `useId()` |
-| `label` | Prop | `string` | – | Pflicht, wenn der Button nur ein Symbol hat; wird zu `aria-label` |
 | `click` | Event | `[event: MouseEvent]` | – | Wird nicht ausgelöst, solange `loading` oder `disabledReason` gesetzt ist |
 | `default` | Slot | – | – | Die Beschriftung |
 | `icon` | Slot | – | – | Optionales Symbol vor der Beschriftung, wird mit `aria-hidden` versehen |
+| `trailingIcon` | Slot | – | – | Optionales Symbol hinter der Beschriftung, nur „Weiter“ und „Externer Link“; wird mit `aria-hidden` versehen |
 
 Einen Prop `disabled` ohne Begründung gibt es bewusst nicht. Wer einen Button auf „nicht verfügbar“ setzt, muss sagen, warum.
 
@@ -308,7 +308,7 @@ Einen Prop `disabled` ohne Begründung gibt es bewusst nicht. Wer einen Button a
 ```ts
 const { href, direction = 'forward' } = defineProps<{
   href: string
-  direction?: 'forward' | 'backward' | 'none'
+  direction?: 'forward' | 'backward'
 }>()
 
 defineSlots<{
@@ -316,7 +316,27 @@ defineSlots<{
 }>()
 ```
 
-`DbfCallToAction` rendert ein `<NuxtLink :to="href" class="call-to-action">`. Interne Ziele werden so ohne Neuladen geöffnet, externe als normaler Link. `direction` wirkt wie beim `DbfButton`; bei `backward` zeigt der Pfeil zurück und steht vor dem Text. Ein Aufruf hat keinen Ladezustand und keinen Zustand „nicht verfügbar“: Ein Link, der nirgendwohin führt, gehört nicht auf die Seite.
+`DbfCallToAction` rendert ein `<NuxtLink :to="href" class="call-to-action">`. Interne Ziele werden so ohne Neuladen geöffnet, externe als normaler Link. `direction` wirkt wie beim `DbfButton`; bei `backward` zeigt der Pfeil zurück und steht vor dem Text. Eine Richtung `none` gibt es beim Aufruf nicht, denn er führt immer irgendwohin. Ein Aufruf hat keinen Ladezustand und keinen Zustand „nicht verfügbar“: Ein Link, der nirgendwohin führt, gehört nicht auf die Seite.
+
+### `DbfIconButton`
+
+```vue
+<DbfIconButton icon="close" label="Schließen" @click="close" />
+```
+
+```ts
+const { icon, label, variant = 'quiet' } = defineProps<{
+  icon: 'close' | 'search' | 'print'
+  label: string
+  variant?: 'secondary' | 'quiet'
+}>()
+
+const emit = defineEmits<{
+  click: [event: MouseEvent]
+}>()
+```
+
+`DbfIconButton` ist der Button, der nur ein Symbol zeigt. `icon` lässt nur die drei Symbole zu, die als Button ohne Wort stehen dürfen. `label` ist Pflicht: Die Komponente schreibt den Namen als versteckten Text (`.visually-hidden`) in den Button und zeigt ihn als Tooltip, sobald es die Komponente Tooltip gibt. Die Startseite ist ein Link und gehört zur Navigation, nicht zu dieser Komponente.
 
 ## Schnittstelle: Jetpack Compose
 
@@ -350,6 +370,21 @@ DbfButton(onClick = { viewModel.send() }, loading = state.isSending) {
 - Die Beschriftung verwendet einen Textstil in `sp` und darf umbrechen. Der Button wächst mit der Schriftgröße bis 200&#8239;%.
 - `loading = true` zeigt den Ring aus dem Logo und setzt `Modifier.semantics { stateDescription = "Wird geladen" }`. Klicks werden ignoriert. Der Ring dreht sich höchstens 5 Sekunden lang; ist „Animationen entfernen“ in den Bedienungshilfen aktiv, steht er von Anfang an still. Was passiert, meldet ein Statustext mit `liveRegion = LiveRegionMode.Polite`.
 - `enabled = false` nur zusammen mit einem sichtbaren Text, der erklärt, warum.
+
+```kotlin
+enum class DbfIconButtonSymbol { Close, Search, Print }
+
+@Composable
+fun DbfIconButton(
+    symbol: DbfIconButtonSymbol,
+    label: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+)
+```
+
+- `DbfIconButton` zeigt nur ein Symbol. Grundlage ist `IconButton` aus Material&nbsp;3 mit 48&#8239;dp Trefferfläche und dem Symbol des Systems aus Material Symbols Rounded.
+- `label` ist Pflicht. Er wird die `contentDescription` des Symbols und der Text eines `PlainTooltip` in einer `TooltipBox`, der bei langem Drücken und mit der Maus erscheint.
 
 ## Schnittstelle: SwiftUI
 
@@ -391,6 +426,13 @@ extension ButtonStyle where Self == DbfButtonStyle {
 - `isLoading` zeigt den Ring aus dem Logo und setzt `.accessibilityValue("Wird geladen")`. Der Ring dreht sich höchstens 5 Sekunden lang; bei `accessibilityReduceMotion` steht er von Anfang an still. Was passiert, meldet ein Statustext, den VoiceOver mit `AccessibilityNotification.Announcement` vorliest.
 - Ist „Fetter Text“ aktiv (`legibilityWeight == .bold`), wird die Beschriftung eine Stufe kräftiger.
 
+```swift
+DbfIconButton(.close, label: "Schließen") { dismiss() }
+```
+
+- `DbfIconButton` zeigt nur ein Symbol: ein `Button` mit `Label(label, systemImage:)` und `.labelStyle(.iconOnly)`, mit den SF Symbols `xmark`, `magnifyingglass` und `printer`.
+- VoiceOver liest `label` vor. `.help(label)` zeigt ihn als Tooltip, wenn ein Zeiger darüberfährt. Die Trefferfläche misst mindestens 44&#8239;×&#8239;44&#8239;pt.
+
 ## Verwendete Design-Tokens
 
 | Token | Verwendung |
@@ -405,8 +447,10 @@ extension ButtonStyle where Self == DbfButtonStyle {
 | `--dbf-radius-stripe` | Rundung am Ende (beziehungsweise am Anfang oder an beiden Enden) |
 | `--dbf-border-control` (über `border-control`) | Rahmenstärke 2&#8239;px |
 | `--dbf-focus-outline`, `--dbf-focus-halo` | Stärke von Fokuslinie und Fokussaum |
-| `--dbf-target-web` (über `min-h-target`), `--dbf-target-android`, `--dbf-target-ios` | Mindestgröße der Trefferfläche |
-| `--dbf-motion-duration-quick` (über `duration-quick`), `--dbf-motion-easing-standard` | Dauer und Kurve der Farbwechsel |
+| `--dbf-target-web`, `--dbf-target-android`, `--dbf-target-ios` | Mindestgröße der Trefferfläche |
+| `--dbf-motion-duration-quick`, `--dbf-motion-easing-standard` (über `ease-standard`) | Dauer und Kurve der Farbwechsel |
+| `--dbf-icon-scale-default`, `icon-forward`, `icon-back` | Größe und Form des Pfeils im Aufruf und der Symbole in Buttons |
+| `--dbf-reading-direction` | Spiegelt den Pfeil des Aufrufs in Sprachen mit Schrift von rechts nach links |
 
 Mehr zu Tokens und Farbrollen auf der Seite [Design-Tokens](/digital/tokens).
 
@@ -419,13 +463,13 @@ Mehr zu Tokens und Farbrollen auf der Seite [Design-Tokens](/digital/tokens).
 
 ## Quellen
 
-- W3C (2023): WCAG 2.2. [w3.org: WCAG 2.2](https://www.w3.org/TR/WCAG22/)
-- W3C (2023): Understanding Focus Appearance (2.4.13). [w3.org: Understanding Focus Appearance](https://www.w3.org/WAI/WCAG22/Understanding/focus-appearance.html)
-- W3C (2023): Understanding Target Size (Enhanced) (2.5.5). [w3.org: Understanding Target Size (Enhanced)](https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html)
-- W3C (2023): Understanding Animation from Interactions (2.3.3). [w3.org: Understanding Animation from Interactions](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html)
-- W3C (2023): WAI-ARIA 1.2, `aria-disabled` und `aria-busy`. [w3.org: WAI-ARIA 1.2](https://www.w3.org/TR/wai-aria-1.2/)
-- Mozilla (2026): `forced-colors` – Kontrastmodi von Windows. [developer.mozilla.org: forced-colors](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/forced-colors)
-- Fitts, P. M. (1954): The information capacity of the human motor system. [doi.org/10.1037/h0055392](https://doi.org/10.1037/h0055392)
-- Nielsen, J. (2009): First 2 Words: A Signal for the Scanning Eye. Nielsen Norman Group. [nngroup.com: First 2 Words](https://www.nngroup.com/articles/first-2-words-a-signal-for-scanning/)
-- W3C (2021): Making Content Usable for People with Cognitive and Learning Disabilities. [w3.org: Making Content Usable](https://www.w3.org/TR/coga-usable/)
-- Google (2026): Compose Material 3 – Release Notes. [developer.android.com: Compose Material 3 releases](https://developer.android.com/jetpack/androidx/releases/compose-material3)
+- W3C (2023): [WCAG&nbsp;2.2](https://www.w3.org/TR/WCAG22/).
+- W3C (2023): WCAG&nbsp;2.2, Erfolgskriterium 2.4.13 [Focus Appearance](https://www.w3.org/WAI/WCAG22/Understanding/focus-appearance.html){lang=en}.
+- W3C (2023): WCAG&nbsp;2.2, Erfolgskriterium 2.5.5 [Target Size (Enhanced)](https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html){lang=en}.
+- W3C (2023): WCAG&nbsp;2.2, Erfolgskriterium 2.3.3 [Animation from Interactions](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html){lang=en}.
+- W3C (2023): [WAI-ARIA 1.2](https://www.w3.org/TR/wai-aria-1.2/), `aria-disabled` und `aria-busy`.
+- Mozilla (2026): [`forced-colors`](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/forced-colors) – Kontrastmodi von Windows.
+- Fitts (1954): [The information capacity of the human motor system in controlling the amplitude of movement](https://doi.org/10.1037/h0055392){lang=en}. <span lang="en">Journal of Experimental Psychology</span> 47(6), 381–391.
+- Nielsen (2009): [First 2 Words: A Signal for the Scanning Eye](https://www.nngroup.com/articles/first-2-words-a-signal-for-scanning/){lang=en}. <span lang="en">Nielsen Norman Group</span>.
+- W3C (2021): [Making Content Usable for People with Cognitive and Learning Disabilities](https://www.w3.org/TR/coga-usable/){lang=en}.
+- Google (2026): [Compose Material 3 – Release Notes](https://developer.android.com/jetpack/androidx/releases/compose-material3){lang=en}.

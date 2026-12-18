@@ -35,6 +35,8 @@ public enum DbfTokens {
         public static let neutral850 = Color(.sRGB, red: 0.1843, green: 0.1882, blue: 0.2000)
         public static let neutral900 = Color(.sRGB, red: 0.1608, green: 0.1686, blue: 0.1804)
         public static let neutral950 = Color(.sRGB, red: 0.0941, green: 0.0980, blue: 0.1059)
+        public static let yellow700 = Color(.sRGB, red: 0.4314, green: 0.3373, blue: 0.0000)
+        public static let yellow800 = Color(.sRGB, red: 0.3529, green: 0.2745, blue: 0.0000)
         public static let amber100 = Color(.sRGB, red: 1.0000, green: 0.9529, blue: 0.8275)
         public static let amber300 = Color(.sRGB, red: 0.9961, green: 0.7804, blue: 0.4000)
         public static let amber700 = Color(.sRGB, red: 0.5216, green: 0.2902, blue: 0.0000)
@@ -59,6 +61,7 @@ public enum DbfTokens {
     public enum LightRoles {
             public static let background = Color(.sRGB, red: 1.0000, green: 1.0000, blue: 1.0000)
             public static let surfaceCalm = Color(.sRGB, red: 0.9098, green: 0.9529, blue: 0.9882)
+            public static let surfaceCode = Color(.sRGB, red: 0.9569, green: 0.9608, blue: 0.9686)
             public static let surfaceEmphasis = Color(.sRGB, red: 0.0510, green: 0.2471, blue: 0.4196)
             public static let text = Color(.sRGB, red: 0.1843, green: 0.1882, blue: 0.2000)
             public static let textMuted = Color(.sRGB, red: 0.3176, green: 0.3255, blue: 0.3373)
@@ -73,6 +76,8 @@ public enum DbfTokens {
             public static let onAction = Color(.sRGB, red: 1.0000, green: 1.0000, blue: 1.0000)
             public static let accent = Color(.sRGB, red: 0.9882, green: 0.9176, blue: 0.0627)
             public static let onAccent = Color(.sRGB, red: 0.1843, green: 0.1882, blue: 0.2000)
+            public static let marker = Color(.sRGB, red: 0.9882, green: 0.9176, blue: 0.0627)
+            public static let emphasisMarker = Color(.sRGB, red: 0.4314, green: 0.3373, blue: 0.0000)
             public static let ornament = Color(.sRGB, red: 0.1137, green: 0.4431, blue: 0.7216)
             public static let ornamentText = Color(.sRGB, red: 0.0667, green: 0.3333, blue: 0.5569)
             public static let emphasisOrnament = Color(.sRGB, red: 0.9882, green: 0.9176, blue: 0.0627)
@@ -92,12 +97,15 @@ public enum DbfTokens {
             public static let successSurface = Color(.sRGB, red: 0.8863, green: 0.9804, blue: 0.9333)
             public static let info = Color(.sRGB, red: 0.0667, green: 0.3333, blue: 0.5569)
             public static let infoSurface = Color(.sRGB, red: 0.9098, green: 0.9529, blue: 0.9882)
+            public static let important = Color(.sRGB, red: 0.9882, green: 0.9176, blue: 0.0627)
+            public static let importantSurface = Color(.sRGB, red: 0.0510, green: 0.2471, blue: 0.4196)
     }
 
     /// Color roles in dark mode.
     public enum DarkRoles {
             public static let background = Color(.sRGB, red: 0.0941, green: 0.0980, blue: 0.1059)
             public static let surfaceCalm = Color(.sRGB, red: 0.1608, green: 0.1686, blue: 0.1804)
+            public static let surfaceCode = Color(.sRGB, red: 0.1608, green: 0.1686, blue: 0.1804)
             public static let surfaceEmphasis = Color(.sRGB, red: 0.0392, green: 0.1725, blue: 0.2941)
             public static let text = Color(.sRGB, red: 0.8902, green: 0.8902, blue: 0.8902)
             public static let textMuted = Color(.sRGB, red: 0.7373, green: 0.7451, blue: 0.7569)
@@ -112,6 +120,8 @@ public enum DbfTokens {
             public static let onAction = Color(.sRGB, red: 0.0941, green: 0.0980, blue: 0.1059)
             public static let accent = Color(.sRGB, red: 0.9882, green: 0.9176, blue: 0.0627)
             public static let onAccent = Color(.sRGB, red: 0.0941, green: 0.0980, blue: 0.1059)
+            public static let marker = Color(.sRGB, red: 0.3529, green: 0.2745, blue: 0.0000)
+            public static let emphasisMarker = Color(.sRGB, red: 0.4314, green: 0.3373, blue: 0.0000)
             public static let ornament = Color(.sRGB, red: 0.5490, green: 0.7686, blue: 0.9412)
             public static let ornamentText = Color(.sRGB, red: 0.5490, green: 0.7686, blue: 0.9412)
             public static let emphasisOrnament = Color(.sRGB, red: 0.9882, green: 0.9176, blue: 0.0627)
@@ -131,6 +141,8 @@ public enum DbfTokens {
             public static let successSurface = Color(.sRGB, red: 0.1608, green: 0.1686, blue: 0.1804)
             public static let info = Color(.sRGB, red: 0.5490, green: 0.7686, blue: 0.9412)
             public static let infoSurface = Color(.sRGB, red: 0.1608, green: 0.1686, blue: 0.1804)
+            public static let important = Color(.sRGB, red: 0.9882, green: 0.9176, blue: 0.0627)
+            public static let importantSurface = Color(.sRGB, red: 0.0392, green: 0.1725, blue: 0.2941)
     }
 
     /// Sizes in points. Text sizes are base sizes that scale with Dynamic Type.
@@ -160,12 +172,14 @@ public enum DbfTokens {
         public static let layoutCard: CGFloat = 32
         public static let layoutCardNarrow: CGFloat = 24
         public static let layoutPageMax: CGFloat = 1280
+        public static let layoutPageMaxWide: CGFloat = 1440
         public static let targetWeb: CGFloat = 44
         public static let targetAndroid: CGFloat = 48
         public static let targetIos: CGFloat = 44
         public static let textSizeFine: CGFloat = 14
         public static let textSizeSmall: CGFloat = 16
         public static let textSizeBody: CGFloat = 18
+        public static let textSizeEasyLanguage: CGFloat = 20
         public static let textSizeLead: CGFloat = 22
         public static let textSizeH3: CGFloat = 28
         public static let textSizeH2: CGFloat = 44
@@ -178,5 +192,13 @@ public enum DbfTokens {
         public static let textSizeMinH1: CGFloat = 38
         public static let textSizeMinDisplay: CGFloat = 44
         public static let textSizeMinFigure: CGFloat = 44
+    }
+
+    /// Symbols next to text: size as a multiple of the font size of that text. SF Symbols scale
+    /// with the text by themselves; our own symbols use these factors.
+    public enum Icon {
+        public static let scaleDefault: CGFloat = 1.25
+        public static let scaleInline: CGFloat = 1.125
+        public static let scaleStatus: CGFloat = 1.5
     }
 }

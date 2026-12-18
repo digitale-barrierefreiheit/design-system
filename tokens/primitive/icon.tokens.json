@@ -1,0 +1,20 @@
+{
+  "icon": {
+    "$description": "Symbols (docs/marke/symbole.md) are sized relative to the text they belong to, so they grow with it.",
+    "scale": {
+      "$type": "number",
+      "default": {
+        "$value": 1.25,
+        "$description": "Symbol next to a label: on the 24-unit grid its 2-unit stroke balances Inter SemiBold."
+      },
+      "inline": {
+        "$value": 1.125,
+        "$description": "Rare: a symbol inside running text in Inter Regular."
+      },
+      "status": {
+        "$value": 1.5,
+        "$description": "Status symbol of a notice: 24 px next to the 16 px label."
+      }
+    }
+  }
+}

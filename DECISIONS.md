@@ -5,9 +5,13 @@ Log of the decisions that shape the design system. Each entry states the decisio
 | ID | Date | Status |
 | --- | --- | --- |
 | D-001 – D-012 | 2026-12-17 | decided by the association |
-| D-013 – D-021 | 2026-12-17 | proposed by the agent (D-016 replaced by D-026) |
+| D-013 – D-021 | 2026-12-17 | proposed by the agent; decided at Review 1 (D-014, D-015, D-017 – D-021 as proposed; D-013 changed by D-031; D-016 replaced by D-026) |
 | D-022 – D-028 | 2026-12-17 | decided by the association (feedback on the first draft) |
-| D-029 | 2026-12-17 | proposed by the agent |
+| D-029 | 2026-12-17 | proposed by the agent; Review 1 asked to check the thin strokes of Literata; revised on 2026-12-18 after the check |
+| D-030 – D-039 | 2026-12-17 | decided by the association at Review 1 |
+| D-040 | 2026-12-18 | proposed by the agent |
+| D-041 | 2026-12-17 | decided by the association at Review 1 (recorded on 2026-12-18) |
+| D-042 – D-051 | 2026-12-18 | proposed by the agent in the rework after Review 1 (D-049 – D-051 record proposals that the manual already marked as open) |
 
 ## Decided
 
@@ -65,6 +69,60 @@ Office templates (letterhead, documents, slides) are Word and PowerPoint templat
 
 Decided by the association on 2026-12-17. The default term for the people the association works for is **"Menschen mit Einschränkungen"**, which is more humane and polite. **"Behinderung"** is used primarily for the legal status ("behindert", "schwerbehindert", Grad der Behinderung, laws such as BGG and SGB IX). Proper names, quotations and self-designations stay unchanged.
 
+### D-013 VitePress 2 (alpha), pinned exactly
+
+**Proposal:** The manual uses VitePress 2.0.0-alpha.21 on Vite 8 with a fully custom theme, pinned to the exact version and updated deliberately. **Reason:** VitePress 1 is tied to Vite 5 and Tailwind CSS 4 integrates best with current Vite; the custom theme uses only stable VitePress APIs (`Content`, `useData`, `useRoute`). **Alternative:** VitePress 1.6 with an older Vite.
+
+Decided at Review 1 on 2026-12-17: VitePress 2 yes, exact pinning no – replaced by D-031.
+
+### D-014 Own token generator instead of Style Dictionary
+
+`scripts/build-tokens.mjs` (about 300 lines, no dependencies) turns the DTCG tokens into CSS, the Tailwind theme, Jetpack Compose, SwiftUI and JSON. **Reason:** the outputs are few and specific (color roles per mode, Compose and SwiftUI types); the generator checks that every mode defines the same roles. **Alternative:** Style Dictionary 4 with custom formats.
+
+Decided by the association at Review 1 on 2026-12-17, as proposed.
+
+### D-015 Inter with the alternates "tailed l" and "serifed I"
+
+Inter is set with the OpenType features `cv05` (l with tail) and `cv08` (I with serifs) so that I, l and 1 are distinct, as recommended for readers with low vision and dyslexia. Codes additionally use slashed zero and tabular figures. **Never** `ss02` or `ss04`, which change ß.
+
+Decided by the association at Review 1 on 2026-12-17, as proposed.
+
+### D-016 Buttons in the shape of the logo's stripes (replaced by D-026)
+
+**Proposal:** Buttons and other actions have fully rounded ends like the stripes of the logo (radius 999 px), at least 48 px high. Inputs keep a small radius (4 px) so that they are not mistaken for buttons.
+
+Replaced by D-026 on 2026-12-17.
+
+### D-017 No automatic hyphenation on screen
+
+Text on screen is not hyphenated automatically (`hyphens: manual`, soft hyphens where needed), as on the website: browser hyphenation in German is uneven and splits words that screen-reader users and people with dyslexia read worse. Print hyphenates with care (minimum 3 + 3 letters, at most two consecutive lines). **Alternative from the research:** `hyphens: auto` with `lang="de"` for narrow columns.
+
+Decided by the association at Review 1 on 2026-12-17, as proposed.
+
+### D-018 Class names without prefix
+
+Semantic classes have no prefix (`.button`, `.quotation`, `.band-emphasis`), only the CSS variables carry `--dbf-`. **Reason:** markup stays readable; the association controls all its sites. **Alternative:** `dbf-` prefix on every class for embedding in third-party systems (SaaS customization) – could be added as a build option.
+
+Decided by the association at Review 1 on 2026-12-17, as proposed.
+
+### D-019 Status and chart colors
+
+Status colors red (error), amber (warning), green (success) and blue (info) are always combined with an icon and text. Charts use the Okabe–Ito palette (distinguishable with color vision deficiencies) plus patterns or direct labels.
+
+Decided by the association at Review 1 on 2026-12-17, as proposed.
+
+### D-020 Own link color on calm surfaces
+
+On the pale blue calm band, links use the darker blue 800 (role `calm-link`), because blue 700 reaches only 6.87:1 there and misses AAA (7:1).
+
+Decided by the association at Review 1 on 2026-12-17, as proposed.
+
+### D-021 Two-tone focus indicator
+
+The focus indicator is a 3 px outline in Neutral 950 with a 6 px yellow halo (swapped in dark mode: yellow outline, dark halo), so it is visible on every surface (2.4.13 AAA) and survives Windows contrast themes.
+
+Decided by the association at Review 1 on 2026-12-17, as proposed.
+
 ### D-022 Publication on GitHub Pages (replaces the hosting example in D-006)
 
 Decided by the association on 2026-12-17. The design system becomes the **public GitHub repository `digitale-barrierefreiheit/design-system`**. The manual is published as a **GitHub Page** with the custom domain **`design.digitale-barrierefreiheit.org`** (CNAME), not on Azure Static Web Apps: the audience is mainly creators and developers. Publication still happens only after the review (D-006); creating the repository and pushing is done when the association asks for it.
@@ -93,47 +151,125 @@ Decided by the association on 2026-12-17. The yellow marker stripe behind text g
 
 Decided by the association on 2026-12-17, from the experience with the website. Main navigations have no submenus that open on hover or as dropdowns: they are hard for people with motor impairments and are missed by people using strong screen magnification. Navigations are always structured lists with an accessible concept (e.g. a section page with its own list of subpages, or a disclosure button opened by click or keyboard).
 
+### D-030 Gender-inclusive language: the colon, drawn by CSS
+
+Decided by the association at Review 1 on 2026-12-17. The association writes gender-inclusive German with the colon ("Nutzer:innen"), as long as gender research does not establish a newer form as the state of the art; neutral wording is used where it sounds natural. From its website the design system takes the convention that optical separators are drawn by CSS so that screen readers do not announce them: the gender colon (`.gender-colon`) and the thousands separator, a point as in "10.670" (`.thousands-separator`, called `.decimal-point` on the website). Review 1 found that the website's technique (`content: ':'`) still exposes the character to screen readers in Chromium; the design system therefore gives the generated character an empty text alternative (`content: ':' / ''`) and keeps the website's declaration as the fallback.
+
+### D-031 Dependencies at their latest versions, no exact pins (changes D-013)
+
+Decided by the association at Review 1 on 2026-12-17. Dependencies are not pinned to exact versions; they follow their latest releases (caret ranges; VitePress follows its 2.x prereleases until 2.0 is stable). Dependabot (`.github/dependabot.yml`) proposes updates every week, as on the website.
+
+### D-032 Leichte Sprache for every important page
+
+Decided by the association at Review 1 on 2026-12-17. Every important page and document of the association is also offered in Leichte Sprache. Complex technical descriptions, such as the component specifications of this manual, are not translated; the design system describes respectfully which content needs a version in Leichte Sprache and why technical specifications do not.
+
+### D-033 Real people first; AI images with care (changes principle 10)
+
+Decided by the association at Review 1 on 2026-12-17. Photos of real people are valued more than AI-generated images, but the association cannot afford a photo shoot for every topic and does not promise never to use AI images. Principle 10 therefore says "real people first" and sets rules for AI images instead of banning them.
+
+### D-034 The three dots of the armband may be used, with respect
+
+Decided by the association at Review 1 on 2026-12-17. The three dots and the sign of the armband (Verkehrsschutzzeichen) may be used as motifs, always with a respectful, humanistic mindset. The association's version shows the dots rotated, as in the logo. The motif file `three-dots.svg` is published again.
+
+### D-035 Principles and motifs confirmed
+
+Decided by the association at Review 1 on 2026-12-17. The twelve design principles are confirmed, with principle 10 as changed by D-033. The motifs derived from the logo and their rules are confirmed, with the three dots as decided in D-034.
+
+### D-036 A fifth status type for urgent notices
+
+Decided by the association at Review 1 on 2026-12-17. Besides error, warning, information and success, notices ("Meldungen") get a fifth type with its own colour for urgent or important announcements. Its colour is proposed in D-040.
+
+### D-037 Small type and accents
+
+Decided by the association at Review 1 on 2026-12-17: legal footnotes may use 0.875 rem (14 px) on screen, which WCAG 2.2 allows because it sets no minimum font size; footnotes in print are set in 9 pt; yellow covers at most 10 % of an area; Microsoft PowerPoint cannot switch on Inter's alternates `cv05` and `cv08`, which is accepted.
+
+### D-038 No purchase of standards
+
+Decided by the association at Review 1 on 2026-12-17. The association has no budget to buy standards such as DIN 1450:2024-11. The design system relies on freely available secondary sources and says so where a value comes from one. Claims that cannot be confirmed by at least one secondary source are dropped.
+
+### D-039 No changes to the website yet
+
+Decided by the association at Review 1 on 2026-12-17. The website is reworked when the design system is finished. Until then the design system only collects findings about the website (for example key figures without sources, a stock "Symbolbild") for the handover in Milestone 4.
+
+### D-041 Logo variants approved
+
+Decided by the association at Review 1 on 2026-12-17 ("The variants are great"), approving the proposals made under D-007: the one-colour logo in black and in white, each with and without the name; the stacked logo with the name below the mark, for light and dark surfaces; the app icons for iOS and Android; the profile pictures; and the favicon. The files moved from `brand/logo/proposals/` to `brand/logo/`; `brand/logo/proposals/` keeps only what is still proposed. The association also asked for a blue one-colour variant and for a modern variant with gradients, shadows or other effects that keeps the character and shape of the logo (proposed in D-043 and D-044), and whether science recommends how to show the logo on navy (answered in D-042).
+
 ## Proposed
 
-Proposals are added here during Milestone 1 and confirmed or rejected at its review.
-
-### D-013 VitePress 2 (alpha), pinned exactly
-
-**Proposal:** The manual uses VitePress 2.0.0-alpha.21 on Vite 8 with a fully custom theme, pinned to the exact version and updated deliberately. **Reason:** VitePress 1 is tied to Vite 5 and Tailwind CSS 4 integrates best with current Vite; the custom theme uses only stable VitePress APIs (`Content`, `useData`, `useRoute`). **Alternative:** VitePress 1.6 with an older Vite.
-
-### D-014 Own token generator instead of Style Dictionary
-
-**Proposal:** `scripts/build-tokens.mjs` (about 300 lines, no dependencies) turns the DTCG tokens into CSS, the Tailwind theme, Jetpack Compose, SwiftUI and JSON. **Reason:** the outputs are few and specific (color roles per mode, Compose and SwiftUI types); the generator checks that every mode defines the same roles. **Alternative:** Style Dictionary 4 with custom formats.
-
-### D-015 Inter with the alternates "tailed l" and "serifed I"
-
-**Proposal:** Inter is set with the OpenType features `cv05` (l with tail) and `cv08` (I with serifs) so that I, l and 1 are distinct, as recommended for readers with low vision and dyslexia. Codes additionally use slashed zero and tabular figures. **Never** `ss02` or `ss04`, which change ß.
-
-### D-016 Buttons in the shape of the logo's stripes (replaced by D-026)
-
-**Proposal:** Buttons and other actions have fully rounded ends like the stripes of the logo (radius 999 px), at least 48 px high. Inputs keep a small radius (4 px) so that they are not mistaken for buttons.
-
-### D-017 No automatic hyphenation on screen
-
-**Proposal:** Text on screen is not hyphenated automatically (`hyphens: manual`, soft hyphens where needed), as on the website: browser hyphenation in German is uneven and splits words that screen-reader users and people with dyslexia read worse. Print hyphenates with care (minimum 3 + 3 letters, at most two consecutive lines). **Alternative from the research:** `hyphens: auto` with `lang="de"` for narrow columns.
-
-### D-018 Class names without prefix
-
-**Proposal:** Semantic classes have no prefix (`.button`, `.quotation`, `.band-emphasis`), only the CSS variables carry `--dbf-`. **Reason:** markup stays readable; the association controls all its sites. **Alternative:** `dbf-` prefix on every class for embedding in third-party systems (SaaS customization) – could be added as a build option.
-
-### D-019 Status and chart colors
-
-**Proposal:** Status colors red (error), amber (warning), green (success) and blue (info) are always combined with an icon and text. Charts use the Okabe–Ito palette (distinguishable with color vision deficiencies) plus patterns or direct labels.
-
-### D-020 Own link color on calm surfaces
-
-**Proposal:** On the pale blue calm band, links use the darker blue 800 (role `calm-link`), because blue 700 reaches only 6.87:1 there and misses AAA (7:1).
-
-### D-021 Two-tone focus indicator
-
-**Proposal:** The focus indicator is a 3 px outline in Neutral 950 with a 6 px yellow halo (swapped in dark mode: yellow outline, dark halo), so it is visible on every surface (2.4.13 AAA) and survives Windows contrast themes.
+Proposals wait for the association's decision at the next milestone review.
 
 ### D-029 Literata as the optional serif
 
-**Proposal** (answers D-025, research in `research/serif-typeface.md`): It is **not** proven that long printed texts read better in a serif; the strongest evidence (Richardson 2022 systematic review; Arditi & Cho 2005; Tinker, Zachrisson, Lund) finds no difference in speed or comprehension. Facit therefore stays the typeface for long print, and the system needs no serif for legibility. For design reasons (books, long reports, editorial pieces, quotations) the optional serif is **Literata** (TypeTogether, SIL OFL): lowest stroke contrast of the candidates, sturdy serifs, variable with optical sizes 7–72 and weights 200–900, true italics, x-height within 1.6 % of Facit. Never for UI, forms, Leichte Sprache or large print. Runner-up: Source Serif 4. Open: Literata lacks the narrow no-break space (U+202F); browsers fall back to another font for that space, InDesign uses its own spaces.
+**Proposal** (answers D-025, research in `research/serif-typeface.md`; would extend D-002 and D-025 to screens, see the last paragraph): It is **not** proven that long printed texts read better in a serif; the strongest evidence (Richardson 2022 systematic review; Arditi & Cho 2005; Tinker, Zachrisson, Lund) finds no difference in speed or comprehension. Facit therefore stays the typeface for long print, and the system needs no serif for legibility. For design reasons (books, long reports, editorial pieces, quotations) the optional serif is **Literata** (TypeTogether, SIL OFL): lowest stroke contrast of the candidates, sturdy serifs, variable with optical sizes 7–72 and weights 200–900, true italics, x-height within 1.6 % of Facit. Never for UI, forms, Leichte Sprache or large print. Runner-up: Source Serif 4. Open: Literata lacks the narrow no-break space (U+202F); browsers fall back to another font for that space, InDesign uses its own spaces.
 
+**Revised on 2026-12-18** after Review 1 asked whether the thin strokes of Literata are a barrier (measurements in `research/serif-typeface.md`, section "Review 1: thin strokes and stroke contrast"). The hairlines belong to the display designs (optical sizes 36–72), which browsers (`font-optical-sizing: auto`) and InDesign choose by themselves at large sizes; people who enlarge text would get exactly the finest design. The text design (optical size 12) is sturdy: its stems match Facit Regular, its thinnest strokes Facit Light, within the DBSV range for reading text. The proposal is therefore Literata **with the optical size fixed at 12 for every size**: on the web a font file instanced at optical size 12 (`docs/.vitepress/theme/fonts/literata/`, made with `research/tools/literata_webfonts.py`); in InDesign and Word only the families "Literata" and "Literata 7pt" are installed, never "Literata 36pt" or "72pt". Weights Regular, Semibold and Bold, never Light or ExtraLight; running text at least 18 px on screen (better 20 px) and 11.5 pt in print, like Facit. Never for controls, forms, Leichte Sprache, large print or texts for people with low vision. The runner-up becomes **Roboto Serif**, equally sturdy and with the sturdiest display designs of the candidates; Source Serif 4 has thinner strokes. The manual shows a book page and the display and text designs side by side (`docs/marke/typografie.md`).
+
+**Screens:** D-002 sets Inter for everything seen on a screen, eBooks included, and D-025 added the serif for print. Literata on screens (eBooks, editorial pages of the website, long reports read as PDF on screen) would extend both decisions. To decide: Literata on screens as well, or in print and PDF only, with the web font serving only the specimen in this manual.
+
+### D-040 Colours and symbol of the fifth status type "Wichtig"
+
+**Proposal** (answers D-036): The fifth type of notice is called "Wichtig" (code `important`). It is the voice of the association and wears the colours of the logo: a navy surface (blue-800 `#0d3f6b`, in dark mode blue-900 `#0a2c4b`) with a yellow bar and a yellow symbol (brand yellow, 8.7 : 1 and 11.5 : 1 to the surface) and white text (10.8 : 1 and 14.2 : 1). Reasons: yellow already means "highlighted" in the system (the marker) and never "warning" (warnings are amber); in light mode the inverted luminance tells this type apart from the four light ones without relying on colour vision; its symbol, the speech bubble of the logo with an exclamation mark, is unique to it. On paper the notice is white with an anthracite bar and symbol. At most one per page; never for advertising or appeals for donations. Alternative: a violet of its own, which would add a hue without a reason in the brand. The notice component (`docs/komponenten/meldung.md`, `packages/css/components/notice.css`) implements this proposal; the tokens are the roles `important` and `important-surface`.
+
+### D-042 The logo on coloured dark surfaces
+
+**Proposal** (answers the question at Review 1 whether science recommends how to show the logo on navy; evidence in `research/review-1-evidence.md`). No study tests logos on navy, but the rules for graphics apply: parts of a graphic that are needed to recognise it need 3 : 1 against their surroundings (WCAG 1.4.11), and size does not make up for missing contrast (Pelli & Bex 2013; Mohammed & Dickinson 2000). On navy, blue 900, anthracite and neutral 900 (the calm band and the notices in dark mode) the blue of the dark-mode logo reaches only 2.1–2.8 : 1, and the foot of the speech bubble, the part that makes the ring a voice, is the thinnest shape. WCAG exempts logos because authors usually have to follow a brand's rules; the association writes those rules itself, so the logo meets the same limits as every other graphic.
+
+- **Rule now** (within the variants approved in D-041): on coloured and grey dark surfaces (navy, blue 900, anthracite, neutral 900) the logo appears in white; the colour version for dark mode stays on near-black, where its blue reaches 3.4 : 1.
+- **Proposal:** a colour version for coloured dark surfaces with the blue lightened to blue 400 `#60a3e6` (4.1–5.3 : 1 on these surfaces, 6.6 : 1 on near-black; `brand/logo/proposals/logo_dark-navy.svg`, `logo-wordmark_dark-navy.svg`). It changes a colour of the logo. To decide: whether this version exists, and if so whether the lightened blue then replaces the logo blue in the dark-mode version everywhere, also on near-black. In print the white logo stays on navy, because only white is light enough on paper.
+
+### D-043 Shade of the blue one-colour logo
+
+**Proposal** (answers the request at Review 1 for a blue variant): the blue one-colour logo (`brand/logo/proposals/logo_blue.svg`, `logo-wordmark_blue.svg`, `logo-stacked_blue.svg`) is drawn in the logo's own blue `#1d71b8`, which reaches 5.1 : 1 on white and 4.5 : 1 on light blue and already has print values (CMYK, Pantone). **Alternative:** blue 700 `#11558e`, 7.7 : 1 on white, with more contrast but no longer the blue of the logo and without print values of its own.
+
+### D-044 Logo versions with effects: "Nachhall" and "Ebenen"
+
+**Proposal** (answers the request at Review 1 for a modern version with gradients, shadows or other effects that keeps the logo's character and shape). Both versions keep the paths and the structure of the logo:
+
+- **Nachhall** (echo): the speech bubble – the foot and the two blue segments – in lightened blue, which fades through the neighbouring segments into the grey, as if the voice echoed in the ring; the yellow keeps its hard edge. For dark surfaces.
+- **Ebenen** (layers): the logo in three layers – the outer ring with the foot behind, the inner ring with dots and stripes in the middle, the person in front – each casting a soft shadow, light from the top left. Light and dark; in video the layers can move separately.
+
+Rules: only for big appearances (stage, video, posters, social media, merchandise), never in letters, reports, the website or apps; the mark at least 300 px wide on screen or 100 mm in print (the versions with the name only on very large surfaces); one logo with effects per view and no other effects beside it. The dark versions use the lightened blue of D-042 and depend on that decision. Open: the "Ebenen" files are about 120 KB; neither version has been tested in Microsoft 365. Rejected during the work: grey-to-yellow gradients on light surfaces, bevel reliefs and shadows that end in the gaps between the segments (`LESSONS.md`). The design critic recommends offering "Nachhall" alone: it grows from the logo's own idea (the speech bubble), whereas soft drop shadows are a generic trait (`research/human-design-vs-ai-slop.md`) and almost vanish on near-black.
+
+### D-045 The gender colon as a real character (would revise D-030)
+
+**Proposal** (from the language research after Review 1, `research/language-review-1.md`). D-030 hides the gender colon from screen readers. The research found that this changes the meaning: screen readers then read "Nutzerinnen" and "jeder", so the inclusive form is heard as the feminine or the masculine one. With a real colon, NVDA in its default settings makes a short pause, which the DBSV and the federal accessibility office (BFIT-Bund) describe as the spoken gender gap; JAWS says "Doppelpunkt". Proposal: write the gender colon as a real character again, so that the manual's build no longer draws it by CSS; the thousands separator stays drawn by CSS, because hiding it does not change the number that is read. Before deciding, the association could ask members who use screen readers which version they prefer. Until the association decides, D-030 applies; the manual explains both (`docs/marke/sprache.md`).
+
+### D-046 Leichte Sprache: open questions
+
+**Proposal** (follows D-032; rules in `docs/marke/sprache.md`, section "Leichte Sprache"). The manual describes what needs Leichte Sprache and how it is written (BMAS rules and DIN SPEC 33429 as summarised by free sources, D-038). Still to decide:
+
+- **Sie or du:** the BMAS and the Netzwerk Leichte Sprache recommend "Sie" for adults; the association's voice is "du".
+- **Who checks the texts:** the rules ask for a test group of at least two people with learning difficulties who have the last word; an own group or an external office.
+- **Link on every page:** a link "Leichte Sprache" at the top of every page, with or without the BMAS sign "Leichte Sprache" (free to use for texts that follow DIN SPEC 33429; listed on the symbols page, `docs/marke/symbole.md`).
+- **German Sign Language:** whether the most important explanations are also offered as DGS videos.
+- **No gender characters** (an exception to D-030): texts in Leichte Sprache use neutral words such as "Menschen" and "Mitglieder" instead of the gender colon, as the BMAS rules ask.
+
+After these decisions the manual gets its own page in Leichte Sprache.
+
+### D-047 Small print on screen: 15 px instead of 14 px
+
+**Proposal** (refines D-037, which allows 0.875 rem for legal footnotes because WCAG 2.2 sets no minimum font size). Since 2026 a note in EN 301 549 (V4.1.1, cited from free secondary sources, D-038) recommends an x-height of at least 8 px for the smallest text. Inter's lowercase letters are 7.6 px high at 14 px and 8.2 px at 15 px. Proposal: raise the token `fine` from 0.875 rem to 0.9375 rem (15 px); it costs hardly any space.
+
+### D-048 Symbols: library, delivery and rules
+
+**Proposal** (answers Review 1: "a page about icons / symbols" and "can we include icons directly into our CSS package, even when an existing library is reused and extended with own icons?"; research in `research/icons.md`, manual page `docs/marke/symbole.md`).
+
+- **Library:** Tabler Icons (MIT), outline style: the same construction as the system's own symbols (24-unit grid, stroke 2, round caps and joins, circles of radius 9), the widest coverage of accessibility subjects among stroke sets, active maintenance and a Vue package. Runner-up: Lucide (fewer accessibility symbols, larger circles, part of the default stack of AI tools).
+- **Delivery:** yes, the symbols are part of the CSS package. One manifest `icons/icons.json` names each symbol by its meaning, never by its shape (one meaning, one symbol: WCAG 3.2.4), with its German name and whether it follows the reading direction. `scripts/build-icons.mjs` checks the construction of every glyph and generates the Tailwind utilities `icon-<meaning>` with SVG data URIs (`packages/css/icons.css`), clean SVGs and metadata for the component library and the apps (`packages/icons/`) and the MIT notices; a test fails when the generated files are out of date. Own symbols live in `icons/own/` and join on Tabler's construction; the five status symbols are the first. Markup: `<span class="icon icon-download" aria-hidden="true"></span>`. Outputs for Jetpack Compose (`ImageVector`) and custom SF Symbols follow later.
+- **Rules:** words first – a symbol stands next to a word that says the same; symbols without a visible word only for close (in the top corner of a dialog, a popover or a notice, where the cross has long been usual), search, print and home, plus play and pause in a media player and, in the top bar of an app, back, share and more as the platforms do – always with a hidden name and a tooltip; delete always keeps its word, because it destroys data; 1.25 em next to labels, 1.5 em for the status symbol of a notice, 1.125 em in running text, never smaller than the text, one stroke weight; native apps use the platform's symbols for platform actions and ours only for our own meanings; accessibility signs of others (the DGS logo of BITV 2.0, the UN accessibility logo, the International Symbol of Access for buildings only, the European Easy-to-Read logo under its conditions, the BMAS sign "Leichte Sprache", free for texts that follow DIN SPEC 33429) are used as their publishers allow; never the slashed ear, the puzzle piece, the wheelchair for accessibility in general or the three dots of the armband as a symbol.
+- **Construction:** no path enters the margin of 2 units, which the build checks; round and straight shapes keep the whole stroke out of it, pointed shapes such as the warning triangle may reach in by half a stroke for optical balance. This is Tabler's own practice: 95 % of its 5,683 outline glyphs keep their paths out of the margin, 64 % their whole stroke (measured with the checker of `scripts/build-icons.mjs`).
+- **"Wichtig":** redrawn after the design review. The first version joined the foot to a smaller circle and let it run below the ring like a descender, so it read as a "p". The foot now hangs on the circle of radius 9 and ends on its bottom line. In the logo the foot stands apart from the ring; at 18–24 px such a gap closes or reads as a loose stroke, so the symbol joins them.
+- **Open:** the licence under which others may use the association's own symbols (and the design system as a whole); which accessibility signs the association uses; a sign-language symbol drawn with Deaf people; a group of members who test new symbols for recognition, starting with "Wichtig" (shown first without its word).
+
+### D-049 Clear space and minimum sizes of the logo
+
+**Proposal** (recorded on 2026-12-18; the manual marked both as open since Milestone 1, `docs/marke/logo.md`). Clear space on every side: ¼ of the width of the logo mark, measured from the visible edge; in very tight places such as an app bar at least the height of the head of the person in the logo (about 1/7 of the width). Minimum sizes: the logo mark alone 24 px on screen and 10 mm in print, the logo with name 120 px and 35 mm (its capitals are then 8 px high); 200 px or more where there is room. To decide: whether ¼ of the width is the rule or the head height; the minimum sizes after test prints.
+
+### D-050 Print colours of the logo and the palette
+
+**Proposal** (recorded on 2026-12-18; open in the manual since Milestone 1, `docs/marke/logo.md` and `docs/marke/farben.md`). The CMYK values were reconstructed for ISO Coated v2 (FOGRA39) and meet the screen colours within ΔE 2 on coated paper; the nearest Pantone colours of the blue are 2175 U and 2383 C. Before they become binding they are compared with the original artwork of the logo's designer and checked with proof prints on the papers the association uses. To decide: whether the association fixes a Pantone spot colour for the blue.
+
+### D-051 Typeface for program code
+
+**Proposal** (recorded on 2026-12-18; open in the manual since Milestone 1, `docs/marke/typografie.md`). **JetBrains Mono** (SIL Open Font License) for program code only, never for data: large lowercase letters, clearly distinct 0/O and 1/l/I; set about 10 % smaller than Inter so that the x-heights match. The token `font.family.mono` already names it; the manual shows code in the system's monospace font until it is embedded. Alternative: Atkinson Hyperlegible Mono.

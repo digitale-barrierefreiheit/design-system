@@ -9,8 +9,9 @@
  * - `.call-to-action`: a link that stands out as the call to action of its section.
  * - `.button-backward` (with any of the above): rounded at the leading end, for actions that go
  *   back, e.g. "Zurück"; on `.call-to-action` the arrow points back and stands first.
- * - `.button-nondirectional` (with any of the above, not the default): rounded at both ends, for
- *   actions without a direction, e.g. filters or toggles.
+ * - `.button-nondirectional` (with a button, not the default): rounded at both ends, for actions
+ *   without a direction, e.g. filters or toggles. Never with `.call-to-action`, which always
+ *   leads somewhere.
  * - `.actions`: a row of buttons and calls to action that wraps on narrow screens.
  * - States: `:hover`, `:active`, `:focus-visible`, `:disabled` / `[aria-disabled="true"]`,
  *   `[aria-busy="true"]` (loading).
@@ -26,9 +27,9 @@
     @apply transition-[background-color,border-color,color] duration-(--dbf-motion-duration-quick) ease-standard;
     @apply print:hidden;
     font-family: inherit;
-    /* Long German compounds wrap inside the button instead of overflowing (1.4.10, 1.4.12). */
+    /* Long German compounds wrap inside the button instead of overflowing (1.4.10, 1.4.12): words
+       stay whole where they fit, and break only where they do not; no automatic hyphens (D-017). */
     overflow-wrap: anywhere;
-    hyphens: auto;
 
     &:hover {
       @apply no-underline;
@@ -93,15 +94,28 @@
   .call-to-action {
     @apply pe-12;
 
+    /*
+     * The symbol "Weiter" (docs/marke/symbole.md): one meaning, one symbol. It mirrors in
+     * right-to-left text by itself; on hover it moves a little further in reading direction.
+     */
     &::after {
-      @apply absolute inset-e-6 top-1/2 size-[0.55em] -translate-y-1/2 rotate-45 rtl:rotate-[225deg];
-      @apply border-t-[0.14em] border-r-[0.14em] border-current;
+      @apply icon-mask icon-forward absolute inset-e-4 top-1/2;
       @apply motion-safe:transition-transform motion-safe:duration-(--dbf-motion-duration-quick);
       content: '';
+      inline-size: calc(var(--dbf-icon-scale-default) * 1em);
+      block-size: calc(var(--dbf-icon-scale-default) * 1em);
+      translate: 0 -50%;
+
+      /* A link: in contrast themes the arrow takes the link color, like the words. */
+      @media (forced-colors: active) {
+        background-color: LinkText;
+      }
     }
 
     &:hover::after {
-      @apply motion-safe:translate-x-1 rtl:motion-safe:-translate-x-1;
+      @media (prefers-reduced-motion: no-preference) {
+        translate: calc(var(--dbf-reading-direction, 1) * var(--spacing)) -50%;
+      }
     }
   }
 
@@ -113,11 +127,13 @@
     @apply pe-6 ps-12;
 
     &::after {
-      @apply inset-e-auto inset-s-6 rotate-[225deg] rtl:rotate-45;
+      @apply icon-back inset-e-auto inset-s-4;
     }
 
     &:hover::after {
-      @apply motion-safe:-translate-x-1 rtl:motion-safe:translate-x-1;
+      @media (prefers-reduced-motion: no-preference) {
+        translate: calc(var(--dbf-reading-direction, 1) * var(--spacing) * -1) -50%;
+      }
     }
   }
 

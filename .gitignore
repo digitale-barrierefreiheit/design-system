@@ -12,3 +12,4 @@ playwright-report/
 .DS_Store
 docs/public/brand/
 packages/css/motifs/
+__pycache__/

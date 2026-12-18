@@ -19,11 +19,16 @@
     @apply page-width flex flex-wrap items-center gap-x-6 gap-y-2 min-h-20 py-3;
   }
 
+  /* Header and footer line up with documentation pages, which grow wider than the start page. */
+  :is(.manual-header-bar, .manual-footer-content).is-documentation {
+    @apply xl:max-w-page-wide;
+  }
+
   .manual-logo {
     @apply flex items-center min-h-11;
 
     & img {
-      @apply block w-48 h-auto;
+      @apply block w-50 h-auto;
     }
   }
 
@@ -31,20 +36,35 @@
     @apply m-0 text-lead font-semibold text-heading sm:ps-6 sm:border-s-2 sm:border-border;
   }
 
+  /*
+   * Columns: chapters | content from 64 rem; chapters | content | in-page navigation from 80 rem,
+   * where the page may grow to 90 rem. The narrower gaps there leave the content 48 rem from a
+   * 1366 px screen on, the width at which the emphasis band shows its ring in the examples.
+   * Source order stays chapters, in-page navigation, content, so that "Zum Inhalt springen" skips
+   * both navigations.
+   */
   .manual-body {
     @apply page-width grid gap-x-16 lg:grid-cols-[15rem_minmax(0,1fr)];
+    @apply xl:grid-cols-[15rem_minmax(0,1fr)_13rem] xl:gap-x-8 xl:max-w-page-wide;
   }
 
   .chapter-navigation {
-    @apply pt-6 lg:pt-12 print:hidden;
+    @apply pt-6 lg:pt-12 lg:row-span-2 print:hidden;
   }
 
-  .chapter-disclosure {
-    @apply lg:sticky lg:top-6;
+  .page-outline {
+    @apply pt-4 lg:col-start-2 lg:pt-10 xl:col-start-3 xl:row-start-1 xl:pt-12 print:hidden;
+  }
 
+  .manual-main {
+    @apply lg:col-start-2 xl:row-start-1;
+  }
+
+  /* Both navigations are disclosures on narrow screens; their summaries look the same. */
+  :is(.chapter-disclosure, .page-outline-disclosure) {
     & > summary {
       @apply flex items-center justify-between gap-4 min-h-12 px-4 border-(length:--dbf-border-control) border-border-control;
-      @apply font-semibold cursor-pointer list-none lg:hidden;
+      @apply font-semibold cursor-pointer list-none;
 
       /* A chevron shows that the list opens and closes. */
       &::after {
@@ -61,6 +81,54 @@
     &[open] > summary::after {
       @apply rotate-[225deg] translate-y-1/4;
     }
+  }
+
+  /*
+   * Beside the content, both navigations stay in view and scroll on their own when they are taller
+   * than the window. A scrolling box clips everything outside its padding, so the padding holds
+   * the bar of the current link, which hangs into the gutter, and the focus indicator (3 px
+   * outline, 6 px halo); the negative margins keep the text on the grid.
+   */
+  .chapter-disclosure {
+    @apply lg:sticky lg:top-4 lg:max-h-[calc(100dvh-2rem)] lg:overflow-y-auto;
+    @apply lg:-my-2 lg:py-2 lg:-ms-6 lg:ps-6 lg:-me-2 lg:pe-2;
+
+    & > summary {
+      @apply lg:hidden;
+    }
+  }
+
+  .page-outline-disclosure {
+    @apply xl:sticky xl:top-4 xl:max-h-[calc(100dvh-2rem)] xl:overflow-y-auto;
+    @apply xl:-my-2 xl:py-2 xl:-ms-6 xl:ps-6 xl:-me-2 xl:pe-2;
+
+    & > summary {
+      @apply xl:hidden;
+    }
+
+    & ul {
+      @apply m-0 mt-2 p-0 list-none;
+    }
+
+    & ul ul {
+      @apply mt-0 ps-4;
+    }
+
+    & a {
+      @apply flex items-center min-h-11 py-1 ps-4 -ms-4 border-s-4 border-transparent text-small no-underline text-text;
+
+      &:hover {
+        @apply underline text-link-hover;
+      }
+
+      &[aria-current='location'] {
+        @apply border-ornament font-semibold text-heading;
+      }
+    }
+  }
+
+  .page-outline-title {
+    @apply hidden xl:block m-0 text-small font-semibold tracking-caps uppercase text-text-muted;
   }
 
   .chapter {
@@ -89,6 +157,11 @@
 
   .manual-main {
     @apply min-w-0 pt-10 pb-24 lg:pt-12 outline-none;
+  }
+
+  /* With the in-page navigation above it, the content needs less space at the top. */
+  .page-outline + .manual-main {
+    @apply pt-8 lg:pt-10 xl:pt-12;
   }
 
   .manual-body.is-home {
@@ -123,32 +196,166 @@
     }
   }
 
+  /* A <figure>: screen readers announce the frame, so that nobody takes a demo for real content. */
   .example {
-    @apply my-8 border border-border;
+    @apply my-8 mx-0 border border-border;
+    /* On paper an example stays on one page together with its caption. */
+    @apply print:break-inside-avoid;
   }
 
   .example-stage {
-    @apply p-8;
+    /* Narrow screens: room for the example itself, so that long German words fit (D-017). */
+    @apply p-4 sm:p-8;
     /* Examples print with their surfaces, so that shapes such as buttons stay recognizable. */
     print-color-adjust: exact;
+  }
+
+  /* A band brings its own gutter: it runs to the frame of the example, so that long words on it
+     keep the width they have on a real page, and the emphasis band has the width it needs for
+     its ring (48 rem). */
+  .example-stage:has(> .band) {
+    @apply p-0;
+  }
+
+  /* A stage with the color roles of dark mode, in light mode too, for examples that belong on its
+     background (the dark version of the logo). Like a swatch it keeps its colors in forced
+     colors; on paper it keeps the print roles and turns white like every surface, and the
+     examples on it switch to their print versions. */
+  .example-stage-dark-mode {
+    @apply bg-background text-text;
+    forced-color-adjust: none;
+
+    @media screen {
+      @apply roles-dark;
+    }
+  }
+
+  /* The counterpart: a stage with the color roles of light mode, also in dark mode, for examples
+     that belong only on light surfaces (the blue version of the logo). Then the example and its
+     alternative text stay the same in every mode, and any text on the stage stays readable. */
+  .example-stage-light-mode {
+    @apply bg-background text-text;
+    forced-color-adjust: none;
+
+    @media screen {
+      @apply roles-light;
+    }
+  }
+
+  /* An example that only works on screens, such as a logo with effects on a dark band: on paper
+     every surface turns white, and the example would show something else than its caption says. */
+  .example-screen-only {
+    @apply print:hidden;
+  }
+
+  /* Short inline code of the manual's Markdown (set by the renderer in config.ts): no break after
+     a hyphen inside `---:` or `icon-close`. */
+  .code-short {
+    @apply whitespace-nowrap;
   }
 
   .example-caption {
     @apply m-0 px-4 py-2 border-t border-border text-small text-text-muted;
   }
 
+  /* The part of a caption that describes the example on paper, where dark surfaces turn white and
+     the logo switches to its light version. */
+  .example-on-paper {
+    @apply hidden print:inline;
+  }
+
+  /* The part of a caption that says what a contrast theme leaves out, such as the arc of the ring:
+     there a caption has to be true as well. */
+  .example-in-contrast-theme {
+    @apply hidden forced:inline;
+  }
+
+  /* Headings in an example of a whole page lie two levels deeper than on a real page, so that the
+     outline of the manual page stays right. They keep the size of their role on the real page:
+     the title of the page and the headings of its sections. */
+  .example-stage .example-page-title {
+    @apply heading-1;
+  }
+
+  .example-stage .example-section-title {
+    @apply heading-2;
+  }
+
+  /* The tables of all symbols share one grid, so that their columns line up from table to table:
+     the meaning with its class (whose longest name, icon-audio-description, needs the first
+     width), the shape, the note. In a region narrower than 36 rem the rows stack (layout.css). */
+  @container (width >= 36rem) {
+    .symbol-table table {
+      @apply table-fixed;
+
+      & :is(th, td):nth-child(1) {
+        @apply w-56;
+      }
+
+      & :is(th, td):nth-child(2) {
+        @apply w-52;
+      }
+    }
+  }
+
+  /* Two versions of the logo side by side, each with its label, e.g. without and with an effect.
+     Each is 320 px wide, the size at which the effects are judged (at least 300 px); where two do
+     not fit, they stand one above the other, and on the narrowest screens a logo takes the whole
+     width. The space between them is a quarter of their width (D-049); the label keeps the height
+     of the head in the logo as its distance. */
+  .logo-comparison {
+    @apply flex flex-wrap items-end gap-x-20 gap-y-12;
+
+    & > * {
+      @apply w-80 max-w-full;
+    }
+
+    & img {
+      @apply block w-full h-auto;
+    }
+
+    & p {
+      @apply mt-12 mb-0 text-small;
+    }
+  }
+
   .swatches {
     @apply grid gap-4 sm:grid-cols-2 xl:grid-cols-3 m-0 p-0 list-none max-w-none;
   }
 
+  /* Seven or eight swatches in rows of four: three columns would leave one alone at the end. */
+  .swatches:has(> .swatch:nth-child(7):last-child, > .swatch:nth-child(8):last-child) {
+    @apply xl:grid-cols-4;
+  }
+
+  /* The steps of a progression stand in one row, so that they read as one way from start to end:
+     from 80 rem on, where the column leaves every card room for the prefix of a token name. */
+  .swatches-steps {
+    @apply xl:grid-cols-4;
+  }
+
+  /* A token name breaks only after its prefix, never inside its parts. */
+  .token-name > span {
+    @apply whitespace-nowrap;
+  }
+
+  /* In a swatch the name always breaks after its prefix, so that the lines of neighbouring cards
+     line up. An inline block, not two blocks: copied, the name stays one word. */
+  .swatch .token-name {
+    @apply inline-block w-min;
+  }
+
   .swatch {
     @apply m-0 border border-border;
+    /* On paper a swatch stays whole: the color and its values on one page. */
+    @apply print:break-inside-avoid;
   }
 
   .swatch-color {
     @apply h-24 border-b border-border forced:border-[CanvasText];
-    /* The swatch shows a real color: keep it in forced colors. */
+    /* The swatch shows a real color: keep it in forced colors and on paper. */
     forced-color-adjust: none;
+    print-color-adjust: exact;
   }
 
   .swatch-text {
@@ -167,10 +374,12 @@
     @apply relative isolate pt-16 sm:pt-24;
 
     /* The ring of the logo in the open space beside the headline, bleeding off the screen edge.
-       It is the only ring of this view: the band below has none (.band-without-ring). */
+       It is the only ring of this view: the band below has none (.band-without-ring). Only from
+       80 rem on is the space wide enough: on narrower screens the ring would run under the
+       headline and the lead. */
     &::after {
-      @apply absolute -z-1 motif-ring-outer text-blue-75 dark:text-neutral-900 print:hidden;
-      @apply hidden lg:block;
+      @apply absolute -z-1 motif-ring-outer text-surface-calm print:hidden;
+      @apply hidden xl:block;
       content: '';
       inline-size: 30rem;
       aspect-ratio: 1;
@@ -185,11 +394,16 @@
     & .lead {
       @apply mt-8;
     }
+
+    /* The call to action keeps the rhythm of the intro: the same gap as above the lead. */
+    & .lead + p {
+      @apply mt-8 mb-0;
+    }
   }
 
   /* Code samples: a quiet surface, scrolling on their own; the language as a small label. */
   .prose [class*='language-'] {
-    @apply relative my-6 border border-border bg-neutral-50 dark:bg-neutral-900 print:bg-transparent;
+    @apply relative my-6 border border-border bg-surface-code;
 
     & > .lang {
       @apply block px-4 pt-3 text-small font-semibold tracking-caps uppercase text-text-muted;
@@ -197,6 +411,7 @@
 
     & pre {
       @apply m-0 px-4 pt-2 pb-4 overflow-x-auto leading-body;
+      @apply print:overflow-visible print:whitespace-pre-wrap print:wrap-break-word;
     }
 
     & code {
@@ -216,15 +431,190 @@
 }
 
 @layer components {
-  /* Class and token names in tables stay on one line; wide tables scroll in .table-scroll. */
-  .prose :is(td, th) code {
+  /* Code in tables: short class and token names stay on one line (.code-short, also on paper);
+     longer code wraps at spaces and after hyphens, so that a table of records fits its column on
+     laptops too. A name longer than its column breaks where it must, never widening the page. */
+  .prose :is(td, th) code:not(.code-short) {
+    @apply wrap-break-word;
+  }
+
+  /*
+   * A symbol before its word stays on the line of the word. A no-break space would not do: CSS
+   * allows a line break before and after an inline block, even next to one.
+   */
+  .prose td:has(> .icon:first-child) {
     @apply whitespace-nowrap;
   }
 }
 
 @layer components {
-  /* Square logo proposals (app icons, avatars) on a white stage get a hairline edge. */
-  .example-stage :is(img[src*='/proposals/app-icon'], img[src*='/proposals/avatar']) {
+  /* Square logo variants (app icons, avatars) on a white stage get a hairline edge. */
+  .example-stage :is(img[src*='/app-icon-'], img[src*='/avatar_']) {
     @apply border border-border;
+  }
+}
+
+/*
+ * Literata, the proposed serif (D-029), for the specimen on the typography page only: the text
+ * design with its optical size fixed at 12 and weights 400 to 700, never Light. The fonts are built
+ * from the variable fonts of google/fonts with research/tools/literata_webfonts.py (SIL OFL 1.1,
+ * see fonts/literata/OFL.txt). Browsers load them only where the specimen uses them.
+ */
+@font-face {
+  font-family: 'Literata Text';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('./fonts/literata/literata-text.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Literata Text';
+  font-style: italic;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('./fonts/literata/literata-text-italic.woff2') format('woff2');
+}
+
+/* The design for very large titles (optical size 72), with the glyphs of the comparison word only. */
+@font-face {
+  font-family: 'Literata Display Sample';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./fonts/literata/literata-display-sample.woff2') format('woff2');
+}
+
+@layer components {
+  /* A book page in Literata: running head and folio in Inter, title and running text in the serif. */
+  .serif-specimen {
+    @apply mx-auto max-w-reading px-6 py-8 sm:px-12 sm:py-12 border border-border;
+    font-family: 'Literata Text', Georgia, serif;
+
+    & p {
+      @apply m-0 text-lead leading-lead text-text;
+    }
+
+    & p + p {
+      @apply mt-4;
+    }
+
+    & .serif-specimen-running-head,
+    & .serif-specimen-folio {
+      @apply font-screen text-small leading-body tracking-caps uppercase text-text-muted;
+    }
+
+    & .serif-specimen-running-head {
+      @apply mb-8;
+    }
+
+    & .serif-specimen-title {
+      @apply mb-6 text-h3 leading-heading font-bold text-heading;
+    }
+
+    & .serif-specimen-folio {
+      @apply mt-10 text-end;
+    }
+  }
+
+  /* One word in two designs of Literata, side by side from 640 px. */
+  .serif-comparison {
+    @apply grid gap-8 sm:grid-cols-2;
+
+    & p {
+      @apply m-0;
+    }
+  }
+
+  /* Fluid like the key figures, so that the word fits at 320 px, also with wider text spacing. */
+  .serif-comparison-word {
+    @apply leading-display text-heading;
+    font-family: 'Literata Text', Georgia, serif;
+    font-size: clamp(var(--dbf-text-size-min-figure), 2rem + 3vw, var(--dbf-text-size-figure));
+  }
+
+  .serif-comparison-word-display {
+    font-family: 'Literata Display Sample', Georgia, serif;
+  }
+}
+
+@layer components {
+  /*
+   * Construction drawings of symbols on their 24-unit grid (docs/marke/symbole.md): a tinted
+   * margin, the grid, keylines, the stroke in the text color and its path as a thin line. Grid,
+   * keylines and path stay one device pixel wide at every size. Contrast themes keep SVG colors,
+   * so they get system colors.
+   */
+  .construction-drawing {
+    /* One drawing per row on narrow screens, so that the grid stays large enough to count. */
+    @apply grid sm:grid-cols-2 gap-x-6 gap-y-4 max-w-xl my-8 mx-0;
+
+    & .construction-drawing-item {
+      @apply max-w-xs sm:max-w-none;
+    }
+
+    & svg {
+      @apply block w-full h-auto overflow-visible text-text;
+    }
+
+    & p {
+      @apply m-0 mt-2 text-small text-text-muted;
+    }
+
+    & figcaption {
+      @apply sm:col-span-2 text-small text-text-muted;
+    }
+  }
+
+  .construction-drawing-margin {
+    @apply fill-surface-calm;
+
+    @media (forced-colors: active) {
+      fill: Canvas;
+    }
+  }
+
+  /* vector-effect is not inherited: it goes on the shapes, also inside the group of the path. */
+  .construction-drawing-grid,
+  .construction-drawing-keyline,
+  .construction-drawing-path,
+  .construction-drawing-path > * {
+    @apply fill-none stroke-1;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .construction-drawing-grid {
+    @apply stroke-border;
+
+    @media (forced-colors: active) {
+      stroke: GrayText;
+    }
+  }
+
+  /* Keylines are dashed, so that they read as guides and differ from the grid without color:
+     in contrast themes, where the grid turns gray, they keep the text color. */
+  .construction-drawing-keyline {
+    @apply stroke-text-muted;
+    stroke-dasharray: var(--spacing) calc(var(--spacing) * 0.75);
+
+    @media (forced-colors: active) {
+      stroke: CanvasText;
+    }
+  }
+
+  .construction-drawing-stroke {
+    @apply stroke-current;
+
+    @media (forced-colors: active) {
+      stroke: CanvasText;
+    }
+  }
+
+  .construction-drawing-path {
+    @apply stroke-background;
+
+    @media (forced-colors: active) {
+      stroke: Canvas;
+    }
   }
 }

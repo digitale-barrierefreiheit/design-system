@@ -2,7 +2,8 @@
  * Accessibility of every page of the manual in light and dark mode, on a wide and on the
  * narrowest supported screen: axe-core with the WCAG 2.2 A/AA rules, best practices and the AAA
  * contrast rule, no horizontal scrolling at 320 CSS px (1.4.10), exactly one main heading and one
- * main landmark, and the German page language. With the text spacing of 1.4.12, nothing scrolls
+ * main landmark, the German page language, and scrolling table regions that are named, reachable
+ * with the keyboard and not nested. With the text spacing of 1.4.12, nothing scrolls
  * sideways at 320 CSS px and no button cuts off its text.
  *
  * @module
@@ -41,6 +42,28 @@ for (const route of ROUTES) {
         await expect(page.locator('h1:not([aria-hidden="true"] h1)')).toHaveCount(1)
         await expect(page.locator('main')).toHaveCount(1)
         await expect(page.locator('html')).toHaveAttribute('lang', 'de-DE')
+
+        // A table region that scrolls is a named region in the tab order; one with nothing to
+        // scroll is neither, so that keyboard users meet no empty stops (Layout.vue). None sits
+        // inside another (the build wraps each table; a second wrapper in Markdown was redundant).
+        await expect(page.locator('.table-scroll .table-scroll')).toHaveCount(0)
+        await expect
+          .poll(() =>
+            page.locator('.table-scroll').evaluateAll((regions) =>
+              regions
+                .filter((region) => {
+                  const scrolls = region.scrollWidth > region.clientWidth + 1
+                  const marked =
+                    region.getAttribute('role') === 'region' &&
+                    region.getAttribute('tabindex') === '0' &&
+                    !!region.getAttribute('aria-label')
+                  const unmarked = !['role', 'tabindex', 'aria-label'].some((name) => region.hasAttribute(name))
+                  return scrolls ? !marked : !unmarked
+                })
+                .map((region) => (region as HTMLElement).dataset.regionName ?? region.getAttribute('aria-label')),
+            ),
+          )
+          .toEqual([])
       })
     }
   }

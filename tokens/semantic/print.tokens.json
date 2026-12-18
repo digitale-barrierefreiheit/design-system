@@ -2,11 +2,14 @@
   "color": {
     "role": {
       "$type": "color",
-      "$description": "Color roles on paper: no colored areas, links in text color.",
+      "$description": "Color roles on paper: no colored areas except the tinted surfaces of notices, whose color carries meaning; links in text color.",
       "background": {
         "$value": "{color.neutral.0}"
       },
       "surface-calm": {
+        "$value": "{color.neutral.0}"
+      },
+      "surface-code": {
         "$value": "{color.neutral.0}"
       },
       "surface-emphasis": {
@@ -51,6 +54,14 @@
       },
       "on-accent": {
         "$value": "{color.brand.anthracite}"
+      },
+      "marker": {
+        "$value": "{color.brand.yellow}",
+        "$description": "Unused by the marker on paper: in print it becomes an underline in the text color. Kept so that the role exists in every mode."
+      },
+      "emphasis-marker": {
+        "$value": "{color.brand.yellow}",
+        "$description": "Unused on paper: the emphasis surface prints white with anthracite text, and the marker becomes an underline."
       },
       "ornament": {
         "$value": "{color.brand.blue}",
@@ -111,6 +122,14 @@
       },
       "info-surface": {
         "$value": "{color.blue.75}"
+      },
+      "important": {
+        "$value": "{color.brand.anthracite}",
+        "$description": "Bar and symbol of an important notice; its word stays in the text color (D-036, color proposed in D-040)."
+      },
+      "important-surface": {
+        "$value": "{color.neutral.0}",
+        "$description": "Surface of an important notice: the emphasis surface; its content takes the emphasis roles."
       }
     }
   }

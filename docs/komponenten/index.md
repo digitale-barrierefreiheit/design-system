@@ -42,7 +42,7 @@ Seit iOS&nbsp;26 zeigt Apple viele Elemente mit „Liquid Glass“, einem durchs
 
 Schrift skaliert mit Dynamic Type, auch in den besonders großen Stufen. Jedes Bedienelement ist mindestens 44&#8239;×&#8239;44&#8239;pt groß.
 
-<p><strong>Vorschlag – noch nicht beschlossen.</strong> Wie sich die Einstellung „Getönt“ ab iOS&nbsp;26.1 und spätere iOS-Versionen auswirken, ist noch nicht geprüft.</p>
+<p><strong>Noch nicht geprüft.</strong> Wie sich die Einstellung „Getönt“ ab iOS&nbsp;26.1 und spätere iOS-Versionen auswirken, ist noch nicht geprüft.</p>
 
 ## Aufbau jeder Komponentenseite
 
@@ -82,11 +82,11 @@ Jede Komponente hat einen Status. Er sagt dir, wie verlässlich die Beschreibung
 | Komponente | Status | Zweck |
 | --- | --- | --- |
 | [Button](/komponenten/button) | Entwurf | Löst eine Aktion aus; als Aufruf führt er zu einer anderen Seite. |
+| [Meldung](/komponenten/meldung) | Entwurf | Meldet einen Fehler, eine Warnung, einen Hinweis, einen Erfolg oder etwas Wichtiges – immer mit Farbe, Symbol und Wort. |
 | Link | geplant | Führt zu einer anderen Seite oder Stelle. |
 | Textfeld | geplant | Nimmt eine kurze Eingabe auf, mit Beschriftung, Hilfetext und Fehlermeldung. |
 | Checkbox | geplant | Zum Auswählen einer oder mehrerer Optionen. |
 | Radiobutton | geplant | Zum Auswählen genau einer Option aus einer kleinen Gruppe. |
-| Meldung | geplant | Meldet einen Fehler, eine Warnung, einen Erfolg oder eine Zusatzinformation, immer mit Symbol, Titel und Text. Die Farben stehen bei den [Statusfarben](/marke/farben#statusfarben). |
 | Karte | geplant | Fasst Inhalte zu einem Thema zusammen und verlinkt darauf. |
 | Navigation | geplant | Führt durch die Bereiche einer Website oder App. Immer eine gegliederte Liste (`<nav>` mit `<ul>`), ohne Untermenüs, die sich beim Darüberfahren oder als Ausklappmenü öffnen. |
 | Dialog | geplant | Fragt etwas nach oder bestätigt eine Aktion, im Vordergrund. |
@@ -97,7 +97,7 @@ Die geplanten Komponenten entstehen in der nächsten Etappe des Design-Systems.
 
 ### Schon festgelegt: Navigation ohne Ausklappmenüs
 
-Die Hauptnavigation hat keine Untermenüs, die sich beim Darüberfahren mit der Maus oder als Ausklappmenü öffnen (Entscheidung D-028). Solche Menüs sind schwer zu treffen, wenn die Hand zittert oder die Feinmotorik eingeschränkt ist. Wer mit starker Bildschirmvergrößerung arbeitet, sieht nur einen Ausschnitt und bemerkt sie oft gar nicht.
+Die Hauptnavigation hat keine Untermenüs, die sich beim Darüberfahren mit der Maus oder als Ausklappmenü öffnen (Entscheidung D&#8209;028). Solche Menüs sind schwer zu treffen, wenn die Hand zittert oder die Feinmotorik eingeschränkt ist. Wer mit starker Bildschirmvergrößerung arbeitet, sieht nur einen Ausschnitt und bemerkt sie oft gar nicht.
 
 Navigationen sind deshalb immer gegliederte Listen: ein `<nav>` mit einem eindeutigen Namen und darin eine `<ul>`. Unterseiten erreichst du auf zwei Wegen:
 
@@ -106,8 +106,8 @@ Navigationen sind deshalb immer gegliederte Listen: ein `<nav>` mit einem eindeu
 
 ## Quellen
 
-- GOV.UK Design System (2026): Components – Aufbau mit „When to use“, „When not to use“, „How it works“ und „Accessibility“. [design-system.service.gov.uk: Components](https://design-system.service.gov.uk/components/)
-- Google (2026): Compose Material 3 – Release Notes. [developer.android.com: Compose Material 3 releases](https://developer.android.com/jetpack/androidx/releases/compose-material3)
-- Apple Developer Forums (2025): Diskussion zur Lesbarkeit von Liquid Glass, Thread 811219. [developer.apple.com: Forum thread 811219](https://developer.apple.com/forums/thread/811219)
-- Apple (2026): `ColorSchemeContrast` – Einstellung „Kontrast erhöhen“ in SwiftUI. [developer.apple.com: ColorSchemeContrast](https://developer.apple.com/documentation/swiftui/colorschemecontrast)
-- W3C (2023): WCAG 2.2, Erfolgskriterium 2.5.5 Zielgröße (erweitert). [w3.org: Understanding Target Size (Enhanced)](https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html)
+- GOV.UK Design System (2026): [Components](https://design-system.service.gov.uk/components/){lang=en} – Aufbau mit „<span lang="en">When to use</span>“, „<span lang="en">When not to use</span>“, „<span lang="en">How it works</span>“ und „<span lang="en">Accessibility</span>“.
+- Google (2026): [Compose Material 3 – Release Notes](https://developer.android.com/jetpack/androidx/releases/compose-material3){lang=en}.
+- Apple Developer Forums (2025): [Diskussion zur Lesbarkeit von Liquid Glass, Thread 811219](https://developer.apple.com/forums/thread/811219).
+- Apple (2026): [`ColorSchemeContrast`](https://developer.apple.com/documentation/swiftui/colorschemecontrast) – Einstellung „Kontrast erhöhen“ in SwiftUI.
+- W3C (2023): WCAG&nbsp;2.2, Erfolgskriterium 2.5.5 [Target Size (Enhanced)](https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html){lang=en}.

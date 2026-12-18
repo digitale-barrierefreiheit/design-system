@@ -9,15 +9,15 @@ description: Die Farben des Vereins – Markenfarben aus dem Logo, Abstufungen, 
 
 ## Die Markenfarben
 
-Alle Farben des Systems gehen von den fünf Farben des Logos aus. Die Kontrastwerte gelten zu Weiß und zu Neutral 950 `#18191b`, dem Hintergrund im dunklen Modus. Für Fließtext verlangen wir mindestens 7&#8239;:&#8239;1.
+Alle Farben des Systems gehen von den fünf Farben des Logos aus. Die Kontrastwerte beziehen sich auf Weiß und auf Neutral 950 `#18191b`, den Hintergrund im dunklen Modus. Für Fließtext verlangen wir mindestens 7&#8239;:&#8239;1.
 
 <ul class="swatches">
   <li class="swatch">
     <div class="swatch-color" style="background: var(--dbf-color-brand-blue)"></div>
     <div class="swatch-text">
       <p><strong>Blau</strong></p>
-      <p><code>#1d71b8</code> · <code>--dbf-color-brand-blue</code></p>
-      <p>Kontrast zu Weiß 5,1&#8239;:&#8239;1, zu Neutral 950 3,4&#8239;:&#8239;1</p>
+      <p><code>#1d71b8</code></p><p><code class="token-name"><span>--dbf-color-</span><span>brand-blue</span></code></p>
+      <p>5,1&#8239;:&#8239;1 zu&nbsp;Weiß</p><p>3,4&#8239;:&#8239;1 zu&nbsp;Neutral&nbsp;950</p>
       <p>Flächen mit weißer Schrift, große Schrift, Symbole. Nie kleine Schrift auf hellem Grund.</p>
     </div>
   </li>
@@ -25,8 +25,8 @@ Alle Farben des Systems gehen von den fünf Farben des Logos aus. Die Kontrastwe
     <div class="swatch-color" style="background: var(--dbf-color-brand-yellow)"></div>
     <div class="swatch-text">
       <p><strong>Gelb</strong></p>
-      <p><code>#fcea10</code> · <code>--dbf-color-brand-yellow</code></p>
-      <p>Kontrast zu Weiß 1,2&#8239;:&#8239;1, zu Neutral 950 14,2&#8239;:&#8239;1</p>
+      <p><code>#fcea10</code></p><p><code class="token-name"><span>--dbf-color-</span><span>brand-yellow</span></code></p>
+      <p>1,2&#8239;:&#8239;1 zu&nbsp;Weiß</p><p>14,2&#8239;:&#8239;1 zu&nbsp;Neutral&nbsp;950</p>
       <p>Kleine Akzente: Punkte, Markierung hinter dunkler Schrift, Fokusrahmen, Details auf dunklen Flächen.</p>
     </div>
   </li>
@@ -34,8 +34,8 @@ Alle Farben des Systems gehen von den fünf Farben des Logos aus. Die Kontrastwe
     <div class="swatch-color" style="background: var(--dbf-color-brand-anthracite)"></div>
     <div class="swatch-text">
       <p><strong>Anthrazit</strong></p>
-      <p><code>#2f3033</code> · <code>--dbf-color-brand-anthracite</code></p>
-      <p>Kontrast zu Weiß 13,2&#8239;:&#8239;1, zu Neutral 950 1,3&#8239;:&#8239;1</p>
+      <p><code>#2f3033</code></p><p><code class="token-name"><span>--dbf-color-</span><span>brand-anthracite</span></code></p>
+      <p>13,2&#8239;:&#8239;1 zu&nbsp;Weiß</p><p>1,3&#8239;:&#8239;1 zu&nbsp;Neutral&nbsp;950</p>
       <p>Fließtext auf hellem Grund, dunkle Flächen.</p>
     </div>
   </li>
@@ -43,8 +43,8 @@ Alle Farben des Systems gehen von den fünf Farben des Logos aus. Die Kontrastwe
     <div class="swatch-color" style="background: var(--dbf-color-brand-gray)"></div>
     <div class="swatch-text">
       <p><strong>Logo-Grau</strong></p>
-      <p><code>#4a4a49</code> · <code>--dbf-color-brand-gray</code></p>
-      <p>Kontrast zu Weiß 8,9&#8239;:&#8239;1, zu Neutral 950 2,0&#8239;:&#8239;1</p>
+      <p><code>#4a4a49</code></p><p><code class="token-name"><span>--dbf-color-</span><span>brand-gray</span></code></p>
+      <p>8,9&#8239;:&#8239;1 zu&nbsp;Weiß</p><p>2,0&#8239;:&#8239;1 zu&nbsp;Neutral&nbsp;950</p>
       <p>Nur im Logo. Für Text und Linien nimmst du die neutrale Skala.</p>
     </div>
   </li>
@@ -52,8 +52,8 @@ Alle Farben des Systems gehen von den fünf Farben des Logos aus. Die Kontrastwe
     <div class="swatch-color" style="background: var(--dbf-color-brand-gray-light)"></div>
     <div class="swatch-text">
       <p><strong>Hellgrau</strong></p>
-      <p><code>#e3e3e3</code> · <code>--dbf-color-brand-gray-light</code></p>
-      <p>Kontrast zu Weiß 1,3&#8239;:&#8239;1, zu Neutral 950 13,7&#8239;:&#8239;1</p>
+      <p><code>#e3e3e3</code></p><p><code class="token-name"><span>--dbf-color-</span><span>brand-gray-light</span></code></p>
+      <p>1,3&#8239;:&#8239;1 zu&nbsp;Weiß</p><p>13,7&#8239;:&#8239;1 zu&nbsp;Neutral&nbsp;950</p>
       <p>Logo auf dunklem Grund, Fließtext im dunklen Modus.</p>
     </div>
   </li>
@@ -74,36 +74,36 @@ Die Farben des Logos sind feste Punkte der Skalen: Blau ist Blau 600, Anthrazit 
 ### Blau
 
 <ul class="swatches">
-  <li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-blue-50)"></div><div class="swatch-text"><p><strong>Blau 50</strong> · <code>#edf7ff</code></p><p>Zu Weiß 1,1&#8239;:&#8239;1 · zu Neutral 950 16,2&#8239;:&#8239;1</p></div></li>
-  <li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-blue-75)"></div><div class="swatch-text"><p><strong>Blau 75</strong> · <code>#e8f3fc</code></p><p>Zu Weiß 1,1&#8239;:&#8239;1 · zu Neutral 950 15,6&#8239;:&#8239;1</p><p>Das ruhige Band der Website</p></div></li>
-  <li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-blue-100)"></div><div class="swatch-text"><p><strong>Blau 100</strong> · <code>#daeeff</code></p><p>Zu Weiß 1,2&#8239;:&#8239;1 · zu Neutral 950 14,8&#8239;:&#8239;1</p></div></li>
-  <li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-blue-200)"></div><div class="swatch-text"><p><strong>Blau 200</strong> · <code>#b8dffe</code></p><p>Zu Weiß 1,4&#8239;:&#8239;1 · zu Neutral 950 12,6&#8239;:&#8239;1</p></div></li>
-  <li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-blue-300)"></div><div class="swatch-text"><p><strong>Blau 300</strong> · <code>#8cc4f0</code></p><p>Zu Weiß 1,9&#8239;:&#8239;1 · zu Neutral 950 9,4&#8239;:&#8239;1</p><p>Links und Buttons im dunklen Modus</p></div></li>
-  <li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-blue-400)"></div><div class="swatch-text"><p><strong>Blau 400</strong> · <code>#60a3e6</code></p><p>Zu Weiß 2,7&#8239;:&#8239;1 · zu Neutral 950 6,6&#8239;:&#8239;1</p></div></li>
-  <li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-blue-500)"></div><div class="swatch-text"><p><strong>Blau 500</strong> · <code>#3887d0</code></p><p>Zu Weiß 3,8&#8239;:&#8239;1 · zu Neutral 950 4,6&#8239;:&#8239;1</p></div></li>
-  <li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-blue-600)"></div><div class="swatch-text"><p><strong>Blau 600</strong> · <code>#1d71b8</code></p><p>Zu Weiß 5,1&#8239;:&#8239;1 · zu Neutral 950 3,4&#8239;:&#8239;1</p><p>Das Blau des Logos</p></div></li>
-  <li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-blue-700)"></div><div class="swatch-text"><p><strong>Blau 700</strong> · <code>#11558e</code></p><p>Zu Weiß 7,7&#8239;:&#8239;1 · zu Neutral 950 2,3&#8239;:&#8239;1</p><p>Links und Buttons auf hellem Grund</p></div></li>
-  <li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-blue-800)"></div><div class="swatch-text"><p><strong>Blau 800</strong> · <code>#0d3f6b</code></p><p>Zu Weiß 10,8&#8239;:&#8239;1 · zu Neutral 950 1,6&#8239;:&#8239;1</p><p>Marineblau: betontes Band, Überschriften</p></div></li>
-  <li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-blue-900)"></div><div class="swatch-text"><p><strong>Blau 900</strong> · <code>#0a2c4b</code></p><p>Zu Weiß 14,2&#8239;:&#8239;1 · zu Neutral 950 1,2&#8239;:&#8239;1</p><p>Betontes Band im dunklen Modus</p></div></li>
-  <li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-blue-950)"></div><div class="swatch-text"><p><strong>Blau 950</strong> · <code>#061c31</code></p><p>Zu Weiß 17,2&#8239;:&#8239;1 · zu Neutral 950 1,0&#8239;:&#8239;1</p></div></li>
+  <li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-blue-50)"></div><div class="swatch-text"><p><strong>Blau 50</strong></p><p><code>#edf7ff</code></p><p>1,1&#8239;:&#8239;1 zu&nbsp;Weiß</p><p>16,2&#8239;:&#8239;1 zu&nbsp;Neutral&nbsp;950</p></div></li>
+  <li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-blue-75)"></div><div class="swatch-text"><p><strong>Blau 75</strong></p><p><code>#e8f3fc</code></p><p>1,1&#8239;:&#8239;1 zu&nbsp;Weiß</p><p>15,6&#8239;:&#8239;1 zu&nbsp;Neutral&nbsp;950</p><p>Das ruhige Band der Website</p></div></li>
+  <li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-blue-100)"></div><div class="swatch-text"><p><strong>Blau 100</strong></p><p><code>#daeeff</code></p><p>1,2&#8239;:&#8239;1 zu&nbsp;Weiß</p><p>14,8&#8239;:&#8239;1 zu&nbsp;Neutral&nbsp;950</p></div></li>
+  <li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-blue-200)"></div><div class="swatch-text"><p><strong>Blau 200</strong></p><p><code>#b8dffe</code></p><p>1,4&#8239;:&#8239;1 zu&nbsp;Weiß</p><p>12,6&#8239;:&#8239;1 zu&nbsp;Neutral&nbsp;950</p></div></li>
+  <li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-blue-300)"></div><div class="swatch-text"><p><strong>Blau 300</strong></p><p><code>#8cc4f0</code></p><p>1,9&#8239;:&#8239;1 zu&nbsp;Weiß</p><p>9,4&#8239;:&#8239;1 zu&nbsp;Neutral&nbsp;950</p><p>Links und Buttons im dunklen Modus</p></div></li>
+  <li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-blue-400)"></div><div class="swatch-text"><p><strong>Blau 400</strong></p><p><code>#60a3e6</code></p><p>2,7&#8239;:&#8239;1 zu&nbsp;Weiß</p><p>6,6&#8239;:&#8239;1 zu&nbsp;Neutral&nbsp;950</p></div></li>
+  <li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-blue-500)"></div><div class="swatch-text"><p><strong>Blau 500</strong></p><p><code>#3887d0</code></p><p>3,8&#8239;:&#8239;1 zu&nbsp;Weiß</p><p>4,6&#8239;:&#8239;1 zu&nbsp;Neutral&nbsp;950</p></div></li>
+  <li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-blue-600)"></div><div class="swatch-text"><p><strong>Blau 600</strong></p><p><code>#1d71b8</code></p><p>5,1&#8239;:&#8239;1 zu&nbsp;Weiß</p><p>3,4&#8239;:&#8239;1 zu&nbsp;Neutral&nbsp;950</p><p>Das Blau des Logos</p></div></li>
+  <li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-blue-700)"></div><div class="swatch-text"><p><strong>Blau 700</strong></p><p><code>#11558e</code></p><p>7,7&#8239;:&#8239;1 zu&nbsp;Weiß</p><p>2,3&#8239;:&#8239;1 zu&nbsp;Neutral&nbsp;950</p><p>Links und Buttons auf hellem Grund</p></div></li>
+  <li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-blue-800)"></div><div class="swatch-text"><p><strong>Blau 800</strong></p><p><code>#0d3f6b</code></p><p>10,8&#8239;:&#8239;1 zu&nbsp;Weiß</p><p>1,6&#8239;:&#8239;1 zu&nbsp;Neutral&nbsp;950</p><p>Marineblau: betontes Band, Überschriften</p></div></li>
+  <li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-blue-900)"></div><div class="swatch-text"><p><strong>Blau 900</strong></p><p><code>#0a2c4b</code></p><p>14,2&#8239;:&#8239;1 zu&nbsp;Weiß</p><p>1,2&#8239;:&#8239;1 zu&nbsp;Neutral&nbsp;950</p><p>Betontes Band im dunklen Modus</p></div></li>
+  <li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-blue-950)"></div><div class="swatch-text"><p><strong>Blau 950</strong></p><p><code>#061c31</code></p><p>17,2&#8239;:&#8239;1 zu&nbsp;Weiß</p><p>1,0&#8239;:&#8239;1 zu&nbsp;Neutral&nbsp;950</p></div></li>
 </ul>
 
 ### Neutral
 
 <ul class="swatches">
-  <li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-neutral-0)"></div><div class="swatch-text"><p><strong>Neutral 0</strong> · <code>#ffffff</code></p><p>Zu Neutral 950 17,6&#8239;:&#8239;1</p><p>Hintergrund im hellen Modus</p></div></li>
-  <li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-neutral-50)"></div><div class="swatch-text"><p><strong>Neutral 50</strong> · <code>#f4f5f7</code></p><p>Zu Weiß 1,1&#8239;:&#8239;1 · zu Neutral 950 16,1&#8239;:&#8239;1</p><p>Überschriften im dunklen Modus</p></div></li>
-  <li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-neutral-100)"></div><div class="swatch-text"><p><strong>Neutral 100</strong> · <code>#eaebed</code></p><p>Zu Weiß 1,2&#8239;:&#8239;1 · zu Neutral 950 14,8&#8239;:&#8239;1</p></div></li>
-  <li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-neutral-200)"></div><div class="swatch-text"><p><strong>Neutral 200</strong> · <code>#d7d9dc</code></p><p>Zu Weiß 1,4&#8239;:&#8239;1 · zu Neutral 950 12,4&#8239;:&#8239;1</p></div></li>
-  <li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-neutral-300)"></div><div class="swatch-text"><p><strong>Neutral 300</strong> · <code>#bcbec1</code></p><p>Zu Weiß 1,9&#8239;:&#8239;1 · zu Neutral 950 9,4&#8239;:&#8239;1</p><p>Trennlinien hell, Nebentext dunkel</p></div></li>
-  <li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-neutral-400)"></div><div class="swatch-text"><p><strong>Neutral 400</strong> · <code>#9d9ea2</code></p><p>Zu Weiß 2,7&#8239;:&#8239;1 · zu Neutral 950 6,6&#8239;:&#8239;1</p><p>Rahmen von Eingabefeldern im dunklen Modus</p></div></li>
-  <li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-neutral-500)"></div><div class="swatch-text"><p><strong>Neutral 500</strong> · <code>#818387</code></p><p>Zu Weiß 3,8&#8239;:&#8239;1 · zu Neutral 950 4,6&#8239;:&#8239;1</p></div></li>
-  <li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-neutral-600)"></div><div class="swatch-text"><p><strong>Neutral 600</strong> · <code>#6c6e71</code></p><p>Zu Weiß 5,1&#8239;:&#8239;1 · zu Neutral 950 3,4&#8239;:&#8239;1</p><p>Rahmen von Eingabefeldern im hellen Modus</p></div></li>
-  <li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-neutral-700)"></div><div class="swatch-text"><p><strong>Neutral 700</strong> · <code>#515356</code></p><p>Zu Weiß 7,7&#8239;:&#8239;1 · zu Neutral 950 2,3&#8239;:&#8239;1</p><p>Nebentext hell, Trennlinien dunkel</p></div></li>
-  <li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-neutral-800)"></div><div class="swatch-text"><p><strong>Neutral 800</strong> · <code>#3c3d41</code></p><p>Zu Weiß 10,9&#8239;:&#8239;1 · zu Neutral 950 1,6&#8239;:&#8239;1</p></div></li>
-  <li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-neutral-850)"></div><div class="swatch-text"><p><strong>Neutral 850</strong> · <code>#2f3033</code></p><p>Zu Weiß 13,2&#8239;:&#8239;1 · zu Neutral 950 1,3&#8239;:&#8239;1</p><p>Das Anthrazit des Logos</p></div></li>
-  <li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-neutral-900)"></div><div class="swatch-text"><p><strong>Neutral 900</strong> · <code>#292b2e</code></p><p>Zu Weiß 14,2&#8239;:&#8239;1 · zu Neutral 950 1,2&#8239;:&#8239;1</p><p>Ruhiges Band im dunklen Modus</p></div></li>
-  <li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-neutral-950)"></div><div class="swatch-text"><p><strong>Neutral 950</strong> · <code>#18191b</code></p><p>Zu Weiß 17,6&#8239;:&#8239;1</p><p>Hintergrund im dunklen Modus, nie reines Schwarz</p></div></li>
+  <li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-neutral-0)"></div><div class="swatch-text"><p><strong>Neutral 0</strong></p><p><code>#ffffff</code></p><p>1,0&#8239;:&#8239;1 zu&nbsp;Weiß</p><p>17,6&#8239;:&#8239;1 zu&nbsp;Neutral&nbsp;950</p><p>Hintergrund im hellen Modus</p></div></li>
+  <li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-neutral-50)"></div><div class="swatch-text"><p><strong>Neutral 50</strong></p><p><code>#f4f5f7</code></p><p>1,1&#8239;:&#8239;1 zu&nbsp;Weiß</p><p>16,1&#8239;:&#8239;1 zu&nbsp;Neutral&nbsp;950</p><p>Überschriften im dunklen Modus</p></div></li>
+  <li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-neutral-100)"></div><div class="swatch-text"><p><strong>Neutral 100</strong></p><p><code>#eaebed</code></p><p>1,2&#8239;:&#8239;1 zu&nbsp;Weiß</p><p>14,7&#8239;:&#8239;1 zu&nbsp;Neutral&nbsp;950</p></div></li>
+  <li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-neutral-200)"></div><div class="swatch-text"><p><strong>Neutral 200</strong></p><p><code>#d7d9dc</code></p><p>1,4&#8239;:&#8239;1 zu&nbsp;Weiß</p><p>12,4&#8239;:&#8239;1 zu&nbsp;Neutral&nbsp;950</p></div></li>
+  <li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-neutral-300)"></div><div class="swatch-text"><p><strong>Neutral 300</strong></p><p><code>#bcbec1</code></p><p>1,9&#8239;:&#8239;1 zu&nbsp;Weiß</p><p>9,4&#8239;:&#8239;1 zu&nbsp;Neutral&nbsp;950</p><p>Trennlinien hell, Nebentext dunkel</p></div></li>
+  <li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-neutral-400)"></div><div class="swatch-text"><p><strong>Neutral 400</strong></p><p><code>#9d9ea2</code></p><p>2,7&#8239;:&#8239;1 zu&nbsp;Weiß</p><p>6,6&#8239;:&#8239;1 zu&nbsp;Neutral&nbsp;950</p><p>Rahmen von Eingabefeldern im dunklen Modus</p></div></li>
+  <li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-neutral-500)"></div><div class="swatch-text"><p><strong>Neutral 500</strong></p><p><code>#818387</code></p><p>3,8&#8239;:&#8239;1 zu&nbsp;Weiß</p><p>4,6&#8239;:&#8239;1 zu&nbsp;Neutral&nbsp;950</p></div></li>
+  <li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-neutral-600)"></div><div class="swatch-text"><p><strong>Neutral 600</strong></p><p><code>#6c6e71</code></p><p>5,1&#8239;:&#8239;1 zu&nbsp;Weiß</p><p>3,4&#8239;:&#8239;1 zu&nbsp;Neutral&nbsp;950</p><p>Rahmen von Eingabefeldern im hellen Modus</p></div></li>
+  <li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-neutral-700)"></div><div class="swatch-text"><p><strong>Neutral 700</strong></p><p><code>#515356</code></p><p>7,7&#8239;:&#8239;1 zu&nbsp;Weiß</p><p>2,3&#8239;:&#8239;1 zu&nbsp;Neutral&nbsp;950</p><p>Nebentext hell, Trennlinien dunkel</p></div></li>
+  <li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-neutral-800)"></div><div class="swatch-text"><p><strong>Neutral 800</strong></p><p><code>#3c3d41</code></p><p>10,8&#8239;:&#8239;1 zu&nbsp;Weiß</p><p>1,6&#8239;:&#8239;1 zu&nbsp;Neutral&nbsp;950</p></div></li>
+  <li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-neutral-850)"></div><div class="swatch-text"><p><strong>Neutral 850</strong></p><p><code>#2f3033</code></p><p>13,2&#8239;:&#8239;1 zu&nbsp;Weiß</p><p>1,3&#8239;:&#8239;1 zu&nbsp;Neutral&nbsp;950</p><p>Das Anthrazit des Logos</p></div></li>
+  <li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-neutral-900)"></div><div class="swatch-text"><p><strong>Neutral 900</strong></p><p><code>#292b2e</code></p><p>14,2&#8239;:&#8239;1 zu&nbsp;Weiß</p><p>1,2&#8239;:&#8239;1 zu&nbsp;Neutral&nbsp;950</p><p>Ruhiges Band im dunklen Modus</p></div></li>
+  <li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-neutral-950)"></div><div class="swatch-text"><p><strong>Neutral 950</strong></p><p><code>#18191b</code></p><p>17,6&#8239;:&#8239;1 zu&nbsp;Weiß</p><p>1,0&#8239;:&#8239;1 zu&nbsp;Neutral&nbsp;950</p><p>Fast-Schwarz: Hintergrund im dunklen Modus, nie reines Schwarz</p></div></li>
 </ul>
 
 Für Warnung, Fehler und Erfolg gibt es außerdem einzelne Stufen in Bernstein, Rot und Grün. Sie stehen weiter unten bei den [Statusfarben](#statusfarben).
@@ -114,63 +114,65 @@ In Gestaltungen und im Code verwendest du keine Farbe direkt, sondern eine Rolle
 
 Im Code heißen die Rollen `--dbf-color-role-…`, also zum Beispiel `--dbf-color-role-text`.
 
-| Rolle | Hell | Dunkel | Druck | Wofür |
-| --- | --- | --- | --- | --- |
-| `background` | Weiß | Neutral 950 | Weiß | Grundfläche der Seite |
-| `surface-calm` | Blau 75 | Neutral 900 | Weiß | Ruhiges Band: Abschnitte, die sich leise absetzen |
-| `surface-emphasis` | Blau 800 | Blau 900 | Weiß | Betontes Band: Abschnitte, die auffallen sollen |
-| `text` | Anthrazit | Hellgrau | Anthrazit | Fließtext |
-| `text-muted` | Neutral 700 | Neutral 300 | Neutral 700 | Nebentext wie Datum, Quelle, Bildunterschrift |
-| `heading` | Blau 800 | Neutral 50 | Anthrazit | Überschriften |
-| `link` | Blau 700 | Blau 300 | Anthrazit | Links, immer unterstrichen |
-| `link-hover` | Blau 800 | Weiß | Anthrazit | Link unter dem Mauszeiger |
-| `border` | Neutral 300 | Neutral 700 | Neutral 300 | Trennlinien zur Gliederung |
-| `border-control` | Neutral 600 | Neutral 400 | Neutral 600 | Rahmen von Eingabefeldern und Bedienelementen (mindestens 3&#8239;:&#8239;1) |
-| `action` | Blau 700 | Blau 300 | Weiß | Fläche des Hauptbuttons |
-| `action-hover` | Blau 800 | Blau 200 | Weiß | Hauptbutton unter dem Mauszeiger |
-| `on-action` | Weiß | Neutral 950 | Anthrazit | Schrift auf dem Hauptbutton |
-| `accent` | Gelb | Gelb | Gelb | Kleine Akzente, Markierung hinter Text |
-| `on-accent` | Anthrazit | Neutral 950 | Anthrazit | Schrift auf gelbem Grund |
-| `focus-inner` | Neutral 950 | Gelb | Neutral 950 | Innerer Ring des Fokusrahmens |
-| `focus-outer` | Gelb | Neutral 950 | Gelb | Äußerer Ring des Fokusrahmens |
+| Rolle | Hell | Dunkel | Druck |
+| --- | --- | --- | --- |
+| `background`<br>Grundfläche der Seite | Weiß | Neutral 950 | Weiß |
+| `surface-calm`<br>Ruhiges Band: Abschnitte, die sich leise absetzen | Blau 75 | Neutral 900 | Weiß |
+| `surface-emphasis`<br>Betontes Band: Abschnitte, die auffallen sollen | Blau 800 | Blau 900 | Weiß |
+| `surface-code`<br>Fläche von Codebeispielen | Neutral 50 | Neutral 900 | Weiß |
+| `text`<br>Fließtext | Anthrazit | Hellgrau | Anthrazit |
+| `text-muted`<br>Nebentext wie Datum, Quelle, Bildunterschrift | Neutral 700 | Neutral 300 | Neutral 700 |
+| `heading`<br>Überschriften | Blau 800 | Neutral 50 | Anthrazit |
+| `link`<br>Links, immer unterstrichen | Blau 700 | Blau 300 | Anthrazit |
+| `link-hover`<br>Link unter dem Mauszeiger | Blau 800 | Weiß | Anthrazit |
+| `border`<br>Trennlinien zur Gliederung | Neutral 300 | Neutral 700 | Neutral 300 |
+| `border-control`<br>Rahmen von Eingabefeldern und Bedienelementen (mindestens 3&#8239;:&#8239;1) | Neutral 600 | Neutral 400 | Neutral 600 |
+| `action`<br>Fläche des Hauptbuttons | Blau 700 | Blau 300 | Weiß |
+| `action-hover`<br>Hauptbutton unter dem Mauszeiger | Blau 800 | Blau 200 | Weiß |
+| `on-action`<br>Schrift auf dem Hauptbutton | Weiß | Neutral 950 | Anthrazit |
+| `accent`<br>Kleine Akzente | Gelb | Gelb | Gelb |
+| `on-accent`<br>Schrift auf gelbem Grund | Anthrazit | Neutral 950 | Anthrazit |
+| `marker`<br>Markierung hinter Text, immer an derselben Stelle | Gelb | Gelb 800 `#5a4600` | Unterstreichung statt Fläche |
+| `focus-inner`<br>Innerer Ring des Fokusrahmens | Neutral 950 | Gelb | Neutral 950 |
+| `focus-outer`<br>Äußerer Ring des Fokusrahmens | Gelb | Neutral 950 | Gelb |
 
-Auf dem betonten Band gelten eigene Rollen (`emphasis-text`, `emphasis-link`, `emphasis-action` und weitere): Schrift und Links sind dort weiß, Buttons Blau 300 mit dunkler Schrift. Das Band setzt diese Rollen selbst. Du schreibst einfach Text hinein.
+Auf dem betonten Band gelten eigene Rollen (`emphasis-text`, `emphasis-link`, `emphasis-action`, `emphasis-marker` und weitere). Schrift und Links sind dort weiß, Buttons Blau 300 mit dunkler Schrift. Die Markierung ist dort Gelb 700 `#6e5600`. Das Band setzt diese Rollen selbst. Du schreibst einfach Text hinein.
 
-Die Spalte „Druck“ gilt, wenn jemand eine Webseite ausdruckt. Dann entfallen farbige Flächen, und Links stehen in Textfarbe. Gestaltete Drucksachen wie Flyer und Berichte verwenden die [Druckfarben](#druckfarben) weiter unten.
+Die Spalte „Druck“ gilt, wenn jemand eine Webseite ausdruckt. Dann entfallen farbige Flächen, und Links stehen in Textfarbe. Nur die [Meldungen](#statusfarben) für Fehler, Warnung, Hinweis und Erfolg behalten ihre getönte Fläche, denn ihre Farbe trägt Bedeutung. „Wichtig“ wird weiß mit Leiste und Symbol in Anthrazit. Gestaltete Drucksachen wie Flyer und Berichte verwenden die [Druckfarben](#druckfarben) weiter unten.
 
 ### Beispiel: Text auf den beiden Bändern
 
-<div class="example">
+<figure class="example">
   <div class="example-stage">
     <div class="band band-emphasis">
       <div class="section page-content stack">
         <p class="kicker">Mitmachen</p>
-        <h4>Werde Mitglied im Verein</h4>
+        <h4 class="example-section-title">Werde Mitglied im Verein</h4>
         <p>Mit deinem Beitrag finanzierst du Prüfungen, Schulungen und unsere Arbeit in der Politik. <a href="/">Mehr über die Mitgliedschaft</a></p>
       </div>
     </div>
     <div class="band band-calm">
       <div class="section page-content stack">
-        <h4>Barrierefreiheit beginnt beim Kontrast</h4>
-        <p>Auf dem ruhigen Band steht Fließtext in Anthrazit. Die gelbe <mark>Markierung</mark> liegt hinter dem Wort, die Schrift bleibt dunkel.</p>
+        <h4 class="example-section-title">Barrierefreiheit beginnt beim Kontrast</h4>
+        <p>Auch auf dem ruhigen Band bleibt Fließtext gut lesbar. Eine <mark>Markierung</mark> hebt ein Wort hervor. Die Schrift behält dabei ihre Farbe.</p>
       </div>
     </div>
   </div>
-  <p class="example-caption">Betontes Band (Marineblau mit weißer Schrift, am Rand ein Segment des Rings aus dem Logo) und ruhiges Band (helles Blau mit Anthrazit). Im dunklen Modus wechseln beide Bänder ihre Farben über die Rollen.</p>
-</div>
+  <figcaption class="example-caption">Dachzeile, Überschrift, Text und Link auf dem betonten Band; Text mit Markierung auf dem ruhigen Band.<span class="example-on-paper"> Auf Papier werden beide Bänder weiß.</span></figcaption>
+</figure>
 
 ```html
 <div class="band band-emphasis">
   <div class="section page-content stack">
     <p class="kicker">Mitmachen</p>
-    <h4>Werde Mitglied im Verein</h4>
+    <h2>Werde Mitglied im Verein</h2>
     <p>Mit deinem Beitrag finanzierst du … <a href="/">Mehr über die Mitgliedschaft</a></p>
   </div>
 </div>
 <div class="band band-calm">
   <div class="section page-content stack">
-    <h4>Barrierefreiheit beginnt beim Kontrast</h4>
-    <p>Auf dem ruhigen Band steht … <mark>Markierung</mark> …</p>
+    <h2>Barrierefreiheit beginnt beim Kontrast</h2>
+    <p>Auch auf dem ruhigen Band bleibt Fließtext gut lesbar. Eine <mark>Markierung</mark> …</p>
   </div>
 </div>
 ```
@@ -179,15 +181,17 @@ Auf dem ruhigen Band erreichten Links in Blau 700 und grauer Nebentext nur 6,9&#
 
 ## Gelb: wenig, aber an der richtigen Stelle
 
-Gelb ist die fröhliche Farbe unserer Marke. In der Forschung wird Gelb über viele Länder hinweg mit Freude verbunden, in Ländern wie Deutschland besonders stark (Jonauskaite und andere, 2019 und 2020). Gelb ist aber auch die hellste und kräftigste Farbe der Palette. Daraus folgen feste Regeln:
+Gelb ist die fröhliche Farbe unserer Marke. In der Forschung wird Gelb über viele Länder hinweg mit Freude verbunden, in Ländern wie Deutschland besonders stark (Jonauskaite und andere 2019 und 2020). Gelb ist aber auch die hellste und kräftigste Farbe der Palette. Daraus folgen feste Regeln:
 
-- Gelb nimmt höchstens 10&#8239;% einer Fläche ein. Große gelbe Flächen, vor allem direkt neben Blau oder Schwarz, empfinden viele Menschen als grell. Streifen und Kanten mit starkem Farbunterschied können Unbehagen auslösen, bei Menschen mit Migräne oder Epilepsie auch Beschwerden (Wilkins und andere, 1984; Haigh und andere, 2013).
+- Gelb nimmt höchstens 10&#8239;% einer Fläche ein. So bleibt es ein Akzent (Entscheidung D&#8209;037).
+- Setze Farben mit starkem Unterschied nicht in dichten Streifen oder vielen kleinen Flächen nebeneinander. Auch die Segmente des Rings werden nie zu einem blau-gelben, gelb-schwarzen oder blau-weißen Streifenmuster. Solche Muster können Unbehagen auslösen (Haigh und andere 2013; Penacchio und andere 2021). Menschen mit häufigen Kopfschmerzen sehen in Streifenmustern öfter Farben, Formen oder Bewegungen, die es nicht gibt. Bei Menschen mit lichtempfindlicher (fotosensitiver) Epilepsie können ähnliche Muster auffällige Hirnströme auslösen (Wilkins und andere 1984).
 - Gelb trägt auf hellem Grund nie Text und nie eine Bedeutung. Auf Weiß erreicht es nur 1,2&#8239;:&#8239;1. Für manche Menschen mit Blau-Gelb-Schwäche, die im Alter häufig wird, ist ein gelbes Element auf Weiß unsichtbar.
 - Gelb ist nie eine Warnfarbe. Warnungen bekommen ein eigenes Bernstein. So bleibt Gelb positiv.
 - Gelb wirkt am besten auf dunklem Grund: auf Marineblau 8,7&#8239;:&#8239;1, auf Anthrazit 10,6&#8239;:&#8239;1. Hier darf Gelb auch Schrift sein.
-- Ring-Segmente aus dem Logo werden nie zu einem dichten gelb-schwarzen oder blau-weißen Streifenmuster.
 
 Gute Orte für Gelb sind die drei Punkte, die Markierung hinter einem Wort, der Fokusrahmen und kleine Details auf dunklen Flächen.
+
+Hinter heller Schrift ist Gelb zu hell. Für die Markierung im dunklen Modus und auf dem betonten Band gibt es deshalb zwei dunkle Stufen im Farbton des Logo-Gelbs. Gelb 700 `#6e5600` erreicht mit weißer Schrift 7,0&#8239;:&#8239;1, Gelb 800 `#5a4600` mit Hellgrau 7,1&#8239;:&#8239;1. Beide wirken wie Gold und sind nur für die Markierung da.
 
 ## Welche Farbe auf welcher Fläche lesbar ist
 
@@ -235,44 +239,44 @@ Paare zwischen 3 und 4,5&#8239;:&#8239;1 reichen nur für Schrift ab 24&#8239;px
 
 ## Statusfarben
 
-Meldungen sagen dir, dass etwas schiefging, Vorsicht nötig ist, etwas geklappt hat oder es eine Zusatzinformation gibt. Für diese vier Arten gibt es je eine eigene Farbe. Wir haben die Farben am Rechner für alle Formen der Farbsehschwäche geprüft. Ergebnis: Keine Farbwahl hält alle vier Arten für alle Menschen auseinander. Darum gilt immer **Farbe + Symbol + Wort**. Die Farbe allein sagt nie, was los ist.
+Meldungen sagen dir, dass etwas schiefging, Vorsicht nötig ist, etwas wissenswert ist oder geklappt hat. Die fünfte Art gehört dem Verein selbst: Sie sagt, dass etwas wichtig ist. Jede Art hat eine eigene Farbe. Wir haben die Farben am Rechner für alle Formen der Farbsehschwäche geprüft. Ergebnis: Keine Farbwahl hält alle Arten für alle Menschen auseinander. Darum gilt immer **Farbe + Symbol + Wort**. Die Farbe allein sagt nie, was los ist.
+
+<figure class="example"><div class="example-stage"><div class="stack"><div class="notice notice-error"><p class="notice-label">Fehler</p><p class="notice-title">Der Antrag wurde nicht gesendet.</p></div><div class="notice notice-warning"><p class="notice-label">Achtung</p><p class="notice-title">Du löschst dein Konto.</p></div><div class="notice notice-info"><p class="notice-label">Hinweis</p><p class="notice-title">Du kannst den Antrag auch auf Papier stellen.</p></div><div class="notice notice-success"><p class="notice-label">Erledigt</p><p class="notice-title">Dein Antrag ist angekommen.</p></div><div class="notice notice-important"><p class="notice-label">Wichtig</p><p class="notice-title">Die Mitgliederversammlung findet online statt.</p></div></div></div><figcaption class="example-caption">Die fünf Arten als Meldungen. Wie Meldungen aufgebaut sind und sich verhalten, steht bei der Komponente <a href="/komponenten/meldung">Meldung</a>.</figcaption></figure>
 
 | Art | Rolle | Symbol und Wort | Hell und Druck: Farbe · Fläche | Dunkel: Farbe · Fläche |
 | --- | --- | --- | --- | --- |
-| Fehler | `error` | Kreuz oder Ausrufezeichen, „Fehler“ | Rot 700 `#a51e24` (7,5&#8239;:&#8239;1) · Rot 100 `#ffedeb` | Rot 300 `#f8a49d` (9,0&#8239;:&#8239;1) · Neutral 900 |
-| Warnung | `warning` | Dreieck, „Achtung“ | Bernstein 700 `#854a00` (7,1&#8239;:&#8239;1) · Bernstein 100 `#fff3d3` | Bernstein 300 `#fec766` (11,4&#8239;:&#8239;1) · Neutral 900 |
-| Hinweis oder Zusatzinformation | `info` | „i“ im Kreis, „Hinweis“ | Blau 700 `#11558e` (7,7&#8239;:&#8239;1) · Blau 75 `#e8f3fc` | Blau 300 `#8cc4f0` (9,4&#8239;:&#8239;1) · Neutral 900 |
-| Erfolg | `success` | Haken, „Erledigt“ oder „Gespeichert“ | Grün 700 `#02684a` (6,8&#8239;:&#8239;1) · Grün 100 `#e2faee` | Grün 300 `#79dbb2` (10,6&#8239;:&#8239;1) · Neutral 900 |
-| Meldung | – | trägt eine der vier Arten | Farbe und Fläche der Art | Farbe und Fläche der Art |
+| Fehler | `error` | Kreuz im Kreis, „Fehler“ | Rot 700 `#a51e24` (7,5&#8239;:&#8239;1) · Rot 100 `#ffedeb` | Rot 300 `#f8a49d` (9,0&#8239;:&#8239;1) · Neutral 900 |
+| Warnung | `warning` | Ausrufezeichen im Dreieck, „Achtung“ | Bernstein 700 `#854a00` (7,1&#8239;:&#8239;1) · Bernstein 100 `#fff3d3` | Bernstein 300 `#fec766` (11,4&#8239;:&#8239;1) · Neutral 900 |
+| Hinweis | `info` | „i“ im Kreis, „Hinweis“ | Blau 700 `#11558e` (7,7&#8239;:&#8239;1) · Blau 75 `#e8f3fc` | Blau 300 `#8cc4f0` (9,4&#8239;:&#8239;1) · Neutral 900 |
+| Erfolg | `success` | Haken im Kreis, „Erledigt“ oder „Gespeichert“ | Grün 700 `#02684a` (6,8&#8239;:&#8239;1) · Grün 100 `#e2faee` | Grün 300 `#79dbb2` (10,6&#8239;:&#8239;1) · Neutral 900 |
+| Wichtig | `important` | Sprechblase aus dem Logo mit Ausrufezeichen, „Wichtig“ | Gelb `#fcea10` (8,7&#8239;:&#8239;1 zur Fläche) · Marineblau `#0d3f6b`; im Druck Anthrazit · Weiß | Gelb (11,5&#8239;:&#8239;1 zur Fläche) · Blau 900 `#0a2c4b` |
 
-Die Rollen heißen im Code `--dbf-color-role-error`, `--dbf-color-role-error-surface` und so weiter. Die Kontraste in Klammern gelten zu Weiß (hell) und zu Neutral 950 (dunkel). Auf ihrer eigenen getönten Fläche erreichen die Farben im hellen Modus nur 6,2 bis 6,9&#8239;:&#8239;1, im dunklen Modus 7,3 bis 9,2&#8239;:&#8239;1. Grün 700 bleibt auch auf Weiß knapp unter 7&#8239;:&#8239;1.
+Die Rollen heißen im Code `--dbf-color-role-error`, `--dbf-color-role-error-surface` und so weiter. Die Kontraste in Klammern beziehen sich auf Weiß (hell) und auf Neutral 950 (dunkel), bei „Wichtig“ auf die eigene Fläche. Auf ihrer eigenen getönten Fläche erreichen die ersten vier Farben im hellen Modus nur 6,2 bis 6,9&#8239;:&#8239;1, im dunklen Modus 7,3 bis 9,2&#8239;:&#8239;1. Grün 700 bleibt auch auf Weiß knapp unter 7&#8239;:&#8239;1.
 
 Daraus folgen diese Regeln:
 
-- Schreib den Text einer Meldung in der normalen Textfarbe (auf jeder Fläche über 11&#8239;:&#8239;1). Die Statusfarbe ist nur für Symbol, Titel und Rahmen da.
-- Eine **Meldung** ist keine fünfte Farbe, sondern der Baustein, der eine der vier Arten zeigt: Symbol, Titel und Text, nie die Farbe allein.
-- Nur dringende Fehler, die sofort Aufmerksamkeit brauchen, bekommen `role="alert"`. Alle anderen Meldungen bekommen `role="status"`, damit Screenreader sie vorlesen, ohne zu unterbrechen.
+- Schreib den Text einer Meldung in der normalen Textfarbe (auf jeder Fläche mindestens 10,8&#8239;:&#8239;1). Die Statusfarbe ist nur für Leiste und Symbol da.
+- Im hellen Modus ist „Wichtig“ die einzige dunkle Art. Die umgekehrte Helligkeit unterscheidet sie auch ohne Farbe von den anderen vier. Im dunklen Modus tragen Symbol und Wort den Unterschied.
+- Gelb ist nie eine Warnfarbe. Warnungen bekommen Bernstein. Bei „Wichtig“ steht Gelb auf Marineblau als Stimme des Vereins, nicht als Warnung. So bleibt Gelb positiv.
 - Fehler in Formularen beschreibst du zusätzlich in Worten direkt am Feld.
-- Gelb ist nie eine Warnfarbe. Warnungen bekommen Bernstein. So bleibt Gelb positiv.
+- Wann ein Screenreader eine Meldung vorliest, steht bei der Komponente [Meldung](/komponenten/meldung#verhalten).
 
-<p><strong>Vorschlag – noch nicht beschlossen.</strong> Ob „Meldung“ eine eigene, fünfte Farbe braucht (etwa für dringende Hinweise), entscheidet der Verein.</p>
+<p><strong>Vorschlag – noch nicht beschlossen.</strong> Farbe und Symbol der fünften Art „Wichtig“ schlagen wir vor (Entscheidung D&#8209;040). Dass es eine fünfte Art gibt, hat der Verein entschieden (Entscheidung D&#8209;036).</p>
 
-<p><strong>Vorschlag – noch nicht beschlossen.</strong> Die Statusfarben sind berechnet, aber noch nicht mit Menschen getestet.</p>
+Die vier Statusfarben hat der Verein beschlossen (Entscheidung D&#8209;019). Sie sind am Rechner berechnet und geprüft, aber noch nicht mit Menschen getestet.
 
 ## Diagrammfarben
 
-<p><strong>Vorschlag – noch nicht beschlossen.</strong> Für Diagramme schlagen wir eine Fassung der Palette von Okabe und Ito vor.</p>
-
-Diese Palette ist für Menschen mit Farbsehschwäche entwickelt. Ihr Blau und ihr Gelb sind fast dieselben Farben wie in unserem Logo. Verwende die Farben in dieser Reihenfolge:
+Für Diagramme nehmen wir eine Fassung der Palette von Okabe und Ito (Entscheidung D&#8209;019). Diese Palette ist für Menschen mit Farbsehschwäche entwickelt. Ihr Blau und ihr Gelb sind fast dieselben Farben wie in unserem Logo. Verwende die Farben in dieser Reihenfolge:
 
 <ul class="swatches">
-  <li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-chart-1)"></div><div class="swatch-text"><p><strong>1 Blau</strong> · <code>#1d71b8</code></p><p>Zu Weiß 5,1&#8239;:&#8239;1</p></div></li>
-  <li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-chart-2)"></div><div class="swatch-text"><p><strong>2 Orange</strong> · <code>#e69f00</code></p><p>Zu Weiß 2,3&#8239;:&#8239;1</p></div></li>
-  <li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-chart-3)"></div><div class="swatch-text"><p><strong>3 Himmelblau</strong> · <code>#56b4e9</code></p><p>Zu Weiß 2,3&#8239;:&#8239;1</p></div></li>
-  <li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-chart-4)"></div><div class="swatch-text"><p><strong>4 Blaugrün</strong> · <code>#009e73</code></p><p>Zu Weiß 3,4&#8239;:&#8239;1</p></div></li>
-  <li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-chart-5)"></div><div class="swatch-text"><p><strong>5 Zinnoberrot</strong> · <code>#d55e00</code></p><p>Zu Weiß 3,9&#8239;:&#8239;1</p></div></li>
-  <li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-chart-6)"></div><div class="swatch-text"><p><strong>6 Rotviolett</strong> · <code>#cc79a7</code></p><p>Zu Weiß 3,1&#8239;:&#8239;1</p></div></li>
-  <li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-chart-7)"></div><div class="swatch-text"><p><strong>7 Anthrazit</strong> · <code>#2f3033</code></p><p>Zu Weiß 13,2&#8239;:&#8239;1</p></div></li>
+  <li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-chart-1)"></div><div class="swatch-text"><p><strong>1 Blau</strong></p><p><code>#1d71b8</code></p><p>5,1&#8239;:&#8239;1 zu&nbsp;Weiß</p></div></li>
+  <li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-chart-2)"></div><div class="swatch-text"><p><strong>2 Orange</strong></p><p><code>#e69f00</code></p><p>2,3&#8239;:&#8239;1 zu&nbsp;Weiß</p></div></li>
+  <li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-chart-3)"></div><div class="swatch-text"><p><strong>3 Himmelblau</strong></p><p><code>#56b4e9</code></p><p>2,3&#8239;:&#8239;1 zu&nbsp;Weiß</p></div></li>
+  <li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-chart-4)"></div><div class="swatch-text"><p><strong>4 Blaugrün</strong></p><p><code>#009e73</code></p><p>3,4&#8239;:&#8239;1 zu&nbsp;Weiß</p></div></li>
+  <li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-chart-5)"></div><div class="swatch-text"><p><strong>5 Zinnoberrot</strong></p><p><code>#d55e00</code></p><p>3,9&#8239;:&#8239;1 zu&nbsp;Weiß</p></div></li>
+  <li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-chart-6)"></div><div class="swatch-text"><p><strong>6 Rotviolett</strong></p><p><code>#cc79a7</code></p><p>3,1&#8239;:&#8239;1 zu&nbsp;Weiß</p></div></li>
+  <li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-chart-7)"></div><div class="swatch-text"><p><strong>7 Anthrazit</strong></p><p><code>#2f3033</code></p><p>13,2&#8239;:&#8239;1 zu&nbsp;Weiß</p></div></li>
 </ul>
 
 - Beschrifte Linien und Balken direkt. Eine Legende allein reicht nicht.
@@ -295,17 +299,17 @@ Websites und Apps folgen der Einstellung des Geräts. Dunkle Schrift auf hellem 
 
 ## Druckfarben
 
-<p><strong>Vorschlag – noch nicht beschlossen.</strong> Die Druckwerte müssen per Andruck geprüft werden.</p>
+<p><strong>Vorschlag – noch nicht beschlossen.</strong> Die Druckwerte sind berechnet. Vor dem ersten Druck prüft eine Druckerei die Werte mit einem Andruck, also einem Probedruck auf dem echten Papier (Entscheidung D&#8209;050).</p>
 
-Für das Logo gibt es bisher keine offiziellen Druckwerte. Wir haben sie aus den Bildschirmfarben zurückgerechnet. Die runden Werte auf dem Standardprofil für gestrichenes Papier (ISO Coated v2, FOGRA39) treffen die Farben fast genau. Das spricht dafür, dass das Logo ursprünglich so angelegt wurde. Prüfe jeden Wert vor dem ersten Druck mit einem Andruck der Druckerei.
+Für das Logo gibt es bisher keine offiziellen Druckwerte. Wir haben sie aus den Bildschirmfarben zurückgerechnet. Die runden Werte auf dem Standardprofil für gestrichenes Papier (ISO Coated v2, FOGRA39) treffen die Farben fast genau. Das spricht dafür, dass das Logo ursprünglich so angelegt wurde. Bei Pantone steht C für gestrichenes und U für ungestrichenes Papier.
 
-| Farbe | CMYK | Pantone gestrichen | Pantone ungestrichen | RAL |
+| Farbe | CMYK | Pantone&nbsp;C | Pantone&nbsp;U | RAL |
 | --- | --- | --- | --- | --- |
 | Blau `#1d71b8` | C88 M50 Y0 K0 | 2383 C | 2175 U | 5015 Himmelblau |
 | Gelb `#fcea10` | C5 M0 Y100 K0 | 3945 C | 3965 U | 1016 Schwefelgelb |
 | Anthrazit `#2f3033` | C60 M50 Y40 K80 | 426 C | keine passende | 7021 Schwarzgrau |
 | Logo-Grau `#4a4a49` | K85 | 2336 C | 419 U | 7024 Graphitgrau |
-| Hellgrau `#e3e3e3` | K15 | Cool Gray 1 C | Cool Gray 1 U | 7047 Telegrau 4 |
+| Hellgrau `#e3e3e3` | K15 | Cool Gray&nbsp;1&nbsp;C | Cool Gray&nbsp;1&nbsp;U | 7047 Telegrau&nbsp;4 |
 | Marineblau `#0d3f6b` | C100 M60 Y0 K50 | 654 C | 295 U | 5010 Enzianblau |
 
 - Auf ungestrichenem Papier lassen sich Blau, Marineblau und Anthrazit in CMYK nicht genau drucken. Für Briefpapier oder Werbeartikel auf Naturpapier kommt deshalb ein Pantone-Blau als Sonderfarbe infrage.
@@ -323,12 +327,12 @@ Für das Logo gibt es bisher keine offiziellen Druckwerte. Wir haben sie aus den
 
 ## Erzwungene Farben und hoher Kontrast
 
-Manche Menschen stellen in Windows einen Kontrastmodus ein. Dann ersetzt der Browser unsere Farben durch die Systemfarben der Person. Hintergrundfarben und Schatten verschwinden. Unsere Gestaltung muss trotzdem verständlich bleiben:
+Manche Menschen stellen in Windows einen Kontrastmodus ein, in Windows 11 heißt er „Kontrastdesigns“. Dann ersetzt der Browser unsere Farben durch die Systemfarben der Person. Hintergrundfarben und Schatten verschwinden. Unsere Gestaltung muss trotzdem verständlich bleiben:
 
 - Jedes Bedienelement hat einen echten Rahmen, notfalls einen durchsichtigen. Im Kontrastmodus wird er sichtbar.
 - Der Fokusrahmen ist eine 3&#8239;px breite Linie in Neutral 950 mit gelbem Saum, im dunklen Modus umgekehrt (gelbe Linie, dunkler Saum). Die Linie ist eine Kontur (`outline`), kein Schatten. Schatten entfernt der Browser.
 - Keine Information steckt nur in einer Hintergrundfarbe. Die gelbe Markierung wird im Kontrastmodus zu einer Unterstreichung.
-- Nur Logo und Farbmuster dürfen ihre eigenen Farben behalten (`forced-color-adjust: none`). Motive wie der Bogen des Rings sind Schmuck und werden im Kontrastmodus ausgeblendet.
+- Nur Logo und Farbmuster behalten ihre eigenen Farben (`forced-color-adjust: none`). Symbole erscheinen in der Systemfarbe des Worts daneben. Auch die Streifen vor Dachzeilen und unter Kennzahlen nehmen die Farbe der Schrift an, ebenso die Linie neben Zitaten. Motive wie der Bogen des Rings sind Schmuck und verschwinden im Kontrastmodus.
 
 Auch „Kontrast erhöhen“ in macOS, iOS und Android gehört dazu. Eine eigene Farbfassung mit noch höherem Kontrast für diese Einstellung fehlt bisher. Die Forschung empfiehlt sie.
 
@@ -340,18 +344,19 @@ Diesen Punkt muss der Verein noch entscheiden:
 
 ## Quellen
 
-- [W3C (2023, aktualisiert 2024): Web Content Accessibility Guidelines (WCAG) 2.2](https://www.w3.org/TR/WCAG22/)
-- [Wilkins, A. und andere (1984), Brain 107(4)](https://doi.org/10.1093/brain/107.4.989)
-- Haigh, S. und andere (2013), Vision Research 89.
-- [Jonauskaite, D. und andere (2019), Journal of Environmental Psychology 66](https://doi.org/10.1016/j.jenvp.2019.101350)
-- [Jonauskaite, D. und andere (2020), Psychological Science 31(10)](https://doi.org/10.1177/0956797620948810)
-- [Machado, G., Oliveira, M. und Fernandes, L. (2009), IEEE Transactions on Visualization and Computer Graphics](https://doi.org/10.1109/TVCG.2009.113)
-- [Pokorny, J., Smith, V. und Lutze, M. (1987), Applied Optics 26(8)](https://doi.org/10.1364/AO.26.001437)
-- [Piepenbrock, C., Mayr, S., Mund, I. und Buchner, A. (2013), Ergonomics 56(7)](https://doi.org/10.1080/00140139.2013.790485)
-- [Legge, G., Rubin, G., Pelli, D. und Schleske, M. (1985), Vision Research 25(2)](https://doi.org/10.1016/0042-6989(85)90118-X)
-- [Okabe, M. und Ito, K. (2008): Color Universal Design](https://jfly.uni-koeln.de/color/)
-- [Crameri, F., Shephard, G. und Heron, P. (2020), Nature Communications 11](https://doi.org/10.1038/s41467-020-19160-7)
-- DBSV (2016): Kontrastreiche Gestaltung öffentlich zugänglicher Gebäude (zu DIN 32975).
-- [European Color Initiative: ICC-Profile für den Druck](https://www.eci.org/en/downloads)
-- [UKAAF: Clear-Print-Richtlinien](https://www.ukaaf.org/)
-- [W3C: CSS Color Adjustment Module Level 1](https://www.w3.org/TR/css-color-adjust-1/)
+- W3C (2023): [WCAG&nbsp;2.2](https://www.w3.org/TR/WCAG22/).
+- Wilkins und andere (1984): [A neurological basis for visual discomfort](https://doi.org/10.1093/brain/107.4.989){lang=en}. <span lang="en">Brain</span> 107(4), 989–1017.
+- Haigh und andere (2013): [Discomfort and the cortical haemodynamic response to coloured gratings](https://doi.org/10.1016/j.visres.2013.07.003){lang=en}. <span lang="en">Vision Research</span> 89, 47–53.
+- Penacchio und andere (2021): [Visual discomfort and variations in chromaticity in art and nature](https://doi.org/10.3389/fnins.2021.711064){lang=en}. <span lang="en">Frontiers in Neuroscience</span> 15, 711064.
+- Jonauskaite und andere (2019): [The sun is no fun without rain: Physical environments affect how we feel about yellow across 55 countries](https://doi.org/10.1016/j.jenvp.2019.101350){lang=en}. <span lang="en">Journal of Environmental Psychology</span> 66.
+- Jonauskaite und andere (2020): [Universal patterns in color-emotion associations are further shaped by linguistic and geographic proximity](https://doi.org/10.1177/0956797620948810){lang=en}. <span lang="en">Psychological Science</span> 31(10), 1245–1260.
+- Machado, Oliveira und Fernandes (2009): [A physiologically-based model for simulation of color vision deficiency](https://doi.org/10.1109/TVCG.2009.113){lang=en}. <span lang="en">IEEE Transactions on Visualization and Computer Graphics</span> 15(6).
+- Pokorny, Smith und Lutze (1987): [Aging of the human lens](https://doi.org/10.1364/AO.26.001437){lang=en}. <span lang="en">Applied Optics</span> 26(8).
+- Piepenbrock, Mayr, Mund und Buchner (2013): [Positive display polarity is advantageous for both younger and older adults](https://doi.org/10.1080/00140139.2013.790485){lang=en}. <span lang="en">Ergonomics</span> 56(7).
+- Legge, Rubin, Pelli und Schleske (1985): [Psychophysics of reading – II. Low vision](https://doi.org/10.1016/0042-6989(85)90118-X){lang=en}. <span lang="en">Vision Research</span> 25(2).
+- Okabe und Ito (2008): [Color Universal Design (CUD): How to make figures and presentations that are friendly to colorblind people](https://jfly.uni-koeln.de/color/){lang=en}.
+- Crameri, Shephard und Heron (2020): [The misuse of colour in science communication](https://doi.org/10.1038/s41467-020-19160-7){lang=en}. <span lang="en">Nature Communications</span> 11.
+- DBSV (2016): [Kontrastreiche Gestaltung öffentlich zugänglicher Gebäude <span class="file-link-details">(PDF, 4,2&#8239;MB)</span>](https://www.diearchitekten.org/fileadmin/news/user_upload/2016_05_30_Broschuere_kontrastreiche_gestaltung.pdf){.file-link}, zu DIN 32975.
+- European Color Initiative: [ICC-Profile für den Druck](https://www.eci.org/en/downloads).
+- <span lang="en">UK Association for Accessible Formats</span> (UKAAF): [Creating clear print and large print documents](https://www.ukaaf.org/standards/creating-clear-print-and-large-print-documents/){lang=en}, Leitfaden G003.
+- W3C: [CSS Color Adjustment Module Level 1](https://www.w3.org/TR/css-color-adjust-1/){lang=en}.

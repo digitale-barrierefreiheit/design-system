@@ -1,5 +1,6 @@
 /*
- * Base styles of plain HTML elements: typography, links, lists, tables and the focus indicator.
+ * Base styles of plain HTML elements: typography, links, lists, tables, the focus indicator and the
+ * reading direction.
  * Colors come only from the color roles, so that surfaces can override them for their content.
  */
 @layer base {
@@ -10,6 +11,20 @@
     @media print {
       color-scheme: light;
     }
+  }
+
+  /*
+   * Reading direction as a number, for symbols that point the way (docs/marke/symbole.md): they
+   * scale by it, so they mirror in right-to-left text, also on ::before and ::after. Set by the
+   * dir attribute, which documents in right-to-left languages need anyway.
+   */
+  :root,
+  [dir='ltr'] {
+    --dbf-reading-direction: 1;
+  }
+
+  [dir='rtl'] {
+    --dbf-reading-direction: -1;
   }
 
   body {
@@ -30,20 +45,20 @@
   h3,
   h4 {
     @apply text-heading font-bold leading-heading text-balance;
+    /* On paper a heading stays with the text it introduces, never alone at the foot of a page. */
+    @apply print:break-after-avoid;
   }
 
   h1 {
-    font-size: clamp(var(--dbf-text-size-min-h1), 1.4rem + 3.6vw, var(--dbf-text-size-h1));
-    @apply tracking-display;
+    @apply heading-1;
   }
 
   h2 {
-    font-size: clamp(var(--dbf-text-size-min-h2), 1.3rem + 2vw, var(--dbf-text-size-h2));
-    @apply tracking-display;
+    @apply heading-2;
   }
 
   h3 {
-    font-size: clamp(var(--dbf-text-size-min-h3), 1.1rem + 1vw, var(--dbf-text-size-h3));
+    @apply heading-3;
   }
 
   h4 {
@@ -72,7 +87,7 @@
   }
 
   mark {
-    @apply marker dark:marker-underline;
+    @apply marker;
   }
 
   code,
@@ -83,13 +98,17 @@
     font-size: max(0.9em, 1rem);
   }
 
+  /* Code blocks scroll on screens; on paper nothing scrolls, so long lines wrap. */
   pre {
     @apply max-w-full overflow-x-auto;
+    @apply print:overflow-visible print:whitespace-pre-wrap print:wrap-break-word;
   }
 
   table {
     @apply w-full border-collapse;
-    font-variant-numeric: tabular-nums lining-nums;
+    /* Proportional figures: Inter's tabular figures also widen the hyphen and the colon, which
+       tears words such as "Fast-Schwarz" apart. Columns of numbers use .numeric (content.css). */
+    font-variant-numeric: lining-nums;
   }
 
   th,
@@ -99,6 +118,26 @@
 
   th {
     @apply font-semibold;
+  }
+
+  /* The text of the outer columns lines up with the text around the table. */
+  :is(th, td):first-child {
+    @apply ps-0;
+  }
+
+  :is(th, td):last-child {
+    @apply pe-0;
+  }
+
+  /* On paper a row stays on one page: a split row goes on under the repeated header row with
+     empty cells. */
+  tr {
+    @apply print:break-inside-avoid;
+  }
+
+  /* On paper a figure stays whole: the picture or quotation and its caption on one page. */
+  figure {
+    @apply print:break-inside-avoid;
   }
 
   hr {

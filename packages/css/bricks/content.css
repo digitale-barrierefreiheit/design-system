@@ -6,12 +6,26 @@
  * - `.prose`: running text with spacing, lists and headings; lists keep their semantics.
  * - `.key-figures` / `.key-figure`: a few sourced figures; the number is set large in tabular
  *   figures above a stripe that steps from blue to yellow, and the source is always stated.
+ *   Number, label and source line up with those of the figure beside them.
  * - `.quotation`: a quotation as a speech bubble: the bar along its starting edge runs on past
  *   the text like the foot of the logo, towards the person who speaks.
  * - `.steps`: an ordered list of real steps, numbered in large figures.
  * - `.entry-list`: an index of links with a short description each (a `<dl>` whose groups are
  *   `<div>`s), in two columns on wide screens (three entries: one row of three), divided by
  *   hairlines instead of boxed as cards.
+ * - `.numeric`: a cell (`<th>`, `<td>`) of a column of numbers: figures of equal width, aligned
+ *   at the end, so that digits line up. In the manual's Markdown, a column aligned right (`---:`)
+ *   gets the class.
+ * - `.identifier`: a code, an IBAN or a membership number: a slashed zero that differs from the
+ *   letter O, and figures of equal width (the token `--dbf-font-feature-screen-data`). On paper
+ *   too in Inter, the screen typeface, which may replace Facit in print (D-025).
+ * - `.icon`: a symbol next to a word, with the class of its meaning, e.g. `icon icon-download`.
+ * - `.file-link` with `.file-link-details`: a link to a file that says what the file holds, then its
+ *   format and size, followed by the download symbol, e.g. „Satzung (PDF, 300 KB)“.
+ * - `.visually-hidden`: text for screen readers only, e.g. the name of a button with a symbol only.
+ * - `.gender-colon`, `.thousands-separator`: optical separators drawn by CSS and hidden from
+ *   assistive technology (the association's convention from its website, D-030), e.g.
+ *   `Nutzer<span class="gender-colon"></span>innen` and `10<span class="thousands-separator"></span>670`.
  */
 @layer components {
   .kicker {
@@ -19,7 +33,7 @@
     font-feature-settings: var(--dbf-font-feature-screen-text), 'case' 1;
 
     &::before {
-      @apply block h-[0.55em] w-8 shrink-0 rounded-s-stripe bg-ornament;
+      @apply block h-[0.55em] w-8 shrink-0 rounded-s-stripe bg-ornament ornament-fill;
       /* Centred on the first line of the kicker, also when it wraps. */
       margin-block-start: calc((1lh - 0.55em) / 2);
       content: '';
@@ -68,19 +82,29 @@
   /* Brand emphasis of a key phrase in a heading or display text: the yellow marker stripe without
      the meaning of <mark> (which screen readers announce as "markiert"). */
   .key-phrase {
-    @apply marker dark:marker-underline;
+    @apply marker;
   }
 
-  .band-emphasis .key-phrase {
-    @apply marker-underline;
+  /* Only cells of number columns get tabular figures: in words, Inter's tabular hyphen and colon
+     would stand apart from the letters (base.css). */
+  .numeric {
+    @apply text-end;
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  .identifier {
+    @apply print:font-screen;
+    font-feature-settings: var(--dbf-font-feature-screen-data);
   }
 
   .key-figures {
     @apply grid gap-x-12 gap-y-10 sm:grid-cols-2 m-0 p-0 list-none;
   }
 
+  /* Each figure spans three rows of the list: number, label and source. The rows are shared, so
+     that labels and sources start at the same height in neighbouring figures. */
   .key-figure {
-    @apply flex flex-col gap-3 m-0;
+    @apply grid row-span-3 grid-rows-subgrid gap-3 m-0;
   }
 
   .key-figure-value {
@@ -98,11 +122,13 @@
         var(--dbf-color-blue-300) 50% 75%,
         var(--dbf-color-brand-yellow) 75% 100%
       );
+      /* After the gradient, which it replaces with one color in contrast themes. */
+      @apply ornament-fill;
     }
   }
 
   .key-figure-label {
-    @apply m-0 font-semibold max-w-label;
+    @apply m-0 max-w-label;
   }
 
   .key-figure-source {
@@ -114,7 +140,7 @@
 
     /* One continuous line from the quote down to its source, like the foot of the speech bubble. */
     &::before {
-      @apply absolute inset-s-0 inset-y-0 w-1 bg-ornament;
+      @apply absolute inset-s-0 inset-y-0 w-1 bg-ornament ornament-fill;
       content: '';
     }
 
@@ -180,5 +206,93 @@
     & dt a {
       @apply inline-flex items-center min-h-11;
     }
+  }
+
+  /*
+   * A symbol next to a word (docs/marke/symbole.md): `<span class="icon icon-download"
+   * aria-hidden="true"></span>`. Sized in em, so it grows with the text; the word carries the
+   * meaning. In a flex row (buttons, labels) the row aligns it; in running text it sits on the
+   * middle of the lowercase letters.
+   */
+  .icon {
+    @apply icon-mask;
+    inline-size: calc(var(--dbf-icon-scale-default) * 1em);
+    block-size: calc(var(--dbf-icon-scale-default) * 1em);
+    vertical-align: middle;
+
+    /*
+     * Contrast themes: the symbol takes the system color of the words next to it, whatever the
+     * context – text, link, visited link, button, disabled control, mark or selection. `.icon`
+     * sets no color of its own, so it can take its parent's forced color. Symbols that components
+     * draw on ::before or ::after set their own color and choose a system color instead.
+     */
+    @media (forced-colors: active) {
+      forced-color-adjust: preserve-parent-color;
+      background-color: currentColor;
+    }
+  }
+
+  /*
+   * In running text the letters are Regular, not SemiBold as in buttons and labels: a slightly
+   * smaller symbol keeps its strokes in balance with them. Links with a class of their own (buttons,
+   * navigation) keep the default size.
+   */
+  :where(p, li, dd, td, figcaption) > .icon,
+  :where(p, li, dd, td, figcaption) > :where(a:not([class])) > .icon {
+    inline-size: calc(var(--dbf-icon-scale-inline) * 1em);
+    block-size: calc(var(--dbf-icon-scale-inline) * 1em);
+  }
+
+  /*
+   * A link to a file: `<a class="file-link" href="…">Satzung <span class="file-link-details">(PDF,
+   * 300 KB)</span></a>`. People decide before they open a file: the text says what it holds, the
+   * details give format and size. Details and download symbol stay together on one line. The
+   * symbol keeps its distance through a margin, not a space, so the underline ends with the text.
+   * It is drawn by CSS: screen readers read the text with format and size, which says enough.
+   * On paper, where nothing downloads, it is left out.
+   */
+  .file-link-details {
+    @apply whitespace-nowrap;
+  }
+
+  .file-link-details::after {
+    @apply icon-mask icon-download ms-1 print:hidden;
+    inline-size: calc(var(--dbf-icon-scale-inline) * 1em);
+    block-size: calc(var(--dbf-icon-scale-inline) * 1em);
+    vertical-align: middle;
+    content: '';
+  }
+
+  /* Contrast themes: the symbol takes the system color of the link (icon-mask sets CanvasText). */
+  @media (forced-colors: active) {
+    .file-link .file-link-details::after {
+      background-color: LinkText;
+    }
+
+    .file-link:visited .file-link-details::after {
+      background-color: VisitedText;
+    }
+  }
+
+  /* Text for screen readers only, e.g. the name of a button that shows only a symbol. */
+  .visually-hidden {
+    @apply sr-only;
+  }
+
+  /*
+   * Optical separators: the gender colon and the thousands separator are drawn by CSS, so that
+   * screen readers read "Nutzerinnen" and "10670" without announcing a punctuation mark. The
+   * text after the slash is the alternative text of the generated character: empty, so it is not
+   * exposed to assistive technology. Browsers without that syntax keep the first declaration and
+   * show (and expose) the character as before. Text browsers ignore CSS and show neither.
+   */
+  .gender-colon::before {
+    content: ':';
+    content: ':' / '';
+  }
+
+  .thousands-separator::before {
+    content: '.';
+    content: '.' / '';
   }
 }

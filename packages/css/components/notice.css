@@ -1,0 +1,112 @@
+/*
+ * Notices ("Meldungen") tell people that something went wrong (error), needs care (warning), is
+ * worth knowing (info) or worked (success). The association's own important messages are the
+ * fifth type (important, D-036; colors proposed in D-040). A notice names its type three times –
+ * by color, by symbol and by word (WCAG 1.4.1) – and stands apart like a quotation: a bar runs
+ * along its starting edge.
+ *
+ * - `.notice` together with one type: `.notice-error`, `.notice-warning`, `.notice-info`,
+ *   `.notice-success` or `.notice-important`.
+ * - `.notice-label`: the type in words, e.g. "Fehler"; the symbol of the type stands before it.
+ * - `.notice-title`: optional; what happened, in one sentence. May be a heading element (h2–h4);
+ *   it keeps the size of the notice. A heading holds the label, so that the list of headings
+ *   names the type too: `<h2 class="notice-title"><span class="notice-label">Wichtig<span
+ *   class="visually-hidden">:</span></span> Die Versammlung findet online statt.</h2>`.
+ * - Further content: paragraphs, lists, links and `.actions`.
+ *
+ * Text stays in the text color (at least 10.8 : 1 on every notice surface). On their own tinted
+ * surfaces the status colors reach only 6.2 to 6.9 : 1 in light mode, so they mark only the bar
+ * and the symbol. Each type sets the color roles of
+ * its surface (`roles-notice-*`), so that links, buttons and the focus indicator inside keep
+ * their contrast. Notices never close or disappear by themselves.
+ */
+@layer components {
+  .notice {
+    @apply flex flex-col gap-2 py-5 pe-4 ps-4 sm:py-6 sm:pe-8 sm:ps-7;
+    @apply border-s-(length:--dbf-border-accent) bg-background text-text;
+    /* Surface, bar and symbol carry meaning on paper too. */
+    print-color-adjust: exact;
+    break-inside: avoid;
+
+    & > * {
+      @apply m-0 max-w-reading;
+    }
+
+    & > .actions {
+      @apply mt-2;
+    }
+
+  }
+
+  /* Built like the kicker: the symbol takes the place of the stripe. */
+  .notice-label {
+    @apply flex items-center gap-2 text-small font-semibold tracking-caps uppercase text-text;
+    font-feature-settings: var(--dbf-font-feature-screen-text), 'case' 1;
+
+    &::before {
+      @apply icon-mask;
+      content: '';
+      inline-size: calc(var(--dbf-icon-scale-status) * 1em);
+      block-size: calc(var(--dbf-icon-scale-status) * 1em);
+    }
+  }
+
+  /* In the text color: a notice shows two colors only, its status color and the text. */
+  .notice-title {
+    @apply text-body leading-heading font-semibold tracking-normal text-text;
+
+    /* The label inside a heading keeps the gap it has as a paragraph of its own. */
+    & > .notice-label {
+      @apply mb-2;
+    }
+  }
+
+  .notice-error {
+    @apply roles-notice-error border-error;
+
+    & .notice-label::before {
+      @apply icon-status-error text-error;
+    }
+  }
+
+  .notice-warning {
+    @apply roles-notice-warning border-warning;
+
+    & .notice-label::before {
+      @apply icon-status-warning text-warning;
+    }
+  }
+
+  .notice-info {
+    @apply roles-notice-info border-info;
+
+    & .notice-label::before {
+      @apply icon-status-info text-info;
+    }
+  }
+
+  .notice-success {
+    @apply roles-notice-success border-success;
+
+    & .notice-label::before {
+      @apply icon-status-success text-success;
+    }
+  }
+
+  .notice-important {
+    @apply roles-notice-important border-important;
+
+    & .notice-label::before {
+      @apply icon-status-important text-important;
+    }
+  }
+
+  /* Contrast themes drop the surface: a frame in the system text color keeps the notice together.
+     After the types, which set the color of the bar. */
+  .notice {
+    @variant forced {
+      border: var(--dbf-border-hairline) solid CanvasText;
+      border-inline-start-width: var(--dbf-border-accent);
+    }
+  }
+}

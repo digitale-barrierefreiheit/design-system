@@ -22,7 +22,8 @@
     "section-narrow": { "$value": { "value": 3.5, "unit": "rem" } },
     "card": { "$value": { "value": 2, "unit": "rem" }, "$description": "Inside cards and tiles; 1.5 rem on narrow screens." },
     "card-narrow": { "$value": { "value": 1.5, "unit": "rem" } },
-    "page-max": { "$value": { "value": 80, "unit": "rem" }, "$description": "Maximum width of the page content (1280 px)." }
+    "page-max": { "$value": { "value": 80, "unit": "rem" }, "$description": "Maximum width of the page content (1280 px)." },
+    "page-max-wide": { "$value": { "value": 90, "unit": "rem" }, "$description": "Maximum width of documentation pages with navigation on both sides (1440 px)." }
   },
   "target": {
     "$type": "dimension",

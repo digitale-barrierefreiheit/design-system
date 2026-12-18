@@ -39,6 +39,8 @@ object DbfTokens {
         val neutral850 = Color(0xFF2F3033)
         val neutral900 = Color(0xFF292B2E)
         val neutral950 = Color(0xFF18191B)
+        val yellow700 = Color(0xFF6E5600)
+        val yellow800 = Color(0xFF5A4600)
         val amber100 = Color(0xFFFFF3D3)
         val amber300 = Color(0xFFFEC766)
         val amber700 = Color(0xFF854A00)
@@ -63,6 +65,7 @@ object DbfTokens {
     object LightRoles {
         val background = Color(0xFFFFFFFF)
         val surfaceCalm = Color(0xFFE8F3FC)
+        val surfaceCode = Color(0xFFF4F5F7)
         val surfaceEmphasis = Color(0xFF0D3F6B)
         val text = Color(0xFF2F3033)
         val textMuted = Color(0xFF515356)
@@ -77,6 +80,8 @@ object DbfTokens {
         val onAction = Color(0xFFFFFFFF)
         val accent = Color(0xFFFCEA10)
         val onAccent = Color(0xFF2F3033)
+        val marker = Color(0xFFFCEA10)
+        val emphasisMarker = Color(0xFF6E5600)
         val ornament = Color(0xFF1D71B8)
         val ornamentText = Color(0xFF11558E)
         val emphasisOrnament = Color(0xFFFCEA10)
@@ -96,12 +101,15 @@ object DbfTokens {
         val successSurface = Color(0xFFE2FAEE)
         val info = Color(0xFF11558E)
         val infoSurface = Color(0xFFE8F3FC)
+        val important = Color(0xFFFCEA10)
+        val importantSurface = Color(0xFF0D3F6B)
     }
 
     /** Color roles in dark mode. */
     object DarkRoles {
         val background = Color(0xFF18191B)
         val surfaceCalm = Color(0xFF292B2E)
+        val surfaceCode = Color(0xFF292B2E)
         val surfaceEmphasis = Color(0xFF0A2C4B)
         val text = Color(0xFFE3E3E3)
         val textMuted = Color(0xFFBCBEC1)
@@ -116,6 +124,8 @@ object DbfTokens {
         val onAction = Color(0xFF18191B)
         val accent = Color(0xFFFCEA10)
         val onAccent = Color(0xFF18191B)
+        val marker = Color(0xFF5A4600)
+        val emphasisMarker = Color(0xFF6E5600)
         val ornament = Color(0xFF8CC4F0)
         val ornamentText = Color(0xFF8CC4F0)
         val emphasisOrnament = Color(0xFFFCEA10)
@@ -135,6 +145,8 @@ object DbfTokens {
         val successSurface = Color(0xFF292B2E)
         val info = Color(0xFF8CC4F0)
         val infoSurface = Color(0xFF292B2E)
+        val important = Color(0xFFFCEA10)
+        val importantSurface = Color(0xFF0A2C4B)
     }
 
     /** Sizes: spacing, targets, radii in dp; text sizes in sp. */
@@ -164,12 +176,14 @@ object DbfTokens {
         val layoutCard = 32.dp
         val layoutCardNarrow = 24.dp
         val layoutPageMax = 1280.dp
+        val layoutPageMaxWide = 1440.dp
         val targetWeb = 44.dp
         val targetAndroid = 48.dp
         val targetIos = 44.dp
         val textSizeFine = 14.sp
         val textSizeSmall = 16.sp
         val textSizeBody = 18.sp
+        val textSizeEasyLanguage = 20.sp
         val textSizeLead = 22.sp
         val textSizeH3 = 28.sp
         val textSizeH2 = 44.sp
@@ -182,5 +196,12 @@ object DbfTokens {
         val textSizeMinH1 = 38.sp
         val textSizeMinDisplay = 44.sp
         val textSizeMinFigure = 44.sp
+    }
+
+    /** Symbols next to text: size as a multiple of the font size of that text, so in sp. */
+    object Icon {
+        const val scaleDefault = 1.25f
+        const val scaleInline = 1.125f
+        const val scaleStatus = 1.5f
     }
 }

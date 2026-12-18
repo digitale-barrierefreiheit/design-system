@@ -1,6 +1,8 @@
 ---
 title: Bausteine für Seiten
 description: Die CSS-Klassen des Design-Systems, aus denen Websites und Web-Anwendungen zusammengesetzt werden – mit Zweck, Beispiel und Markup.
+# The bricks are third-level headings, so the in-page navigation lists them too.
+outline: [2, 3]
 ---
 
 # Bausteine für Seiten
@@ -42,12 +44,13 @@ Braucht dein Projekt etwas, das es hier nicht gibt, schreibst du eine eigene Kla
 @layer components {
   .event-date {
     @apply m-0 text-small font-semibold text-text-muted;
-    font-variant-numeric: tabular-nums;
   }
 }
 ```
 
 Farben nimmst du immer über die Farbrollen, also `text-text`, `text-text-muted`, `bg-background`, `bg-action` oder `border-border`. Dann folgt deine Klasse automatisch dem dunklen Modus, dem Druck und den Flächen, auf denen sie steht. Feste Farbwerte oder Pixelmaße schreibst du nie ins CSS – sie kommen aus den [Design-Tokens](/digital/tokens).
+
+Zeichnest du einen Streifen der Marke als Hintergrund, wie den Streifen vor einer Dachzeile, ergänzt du `ornament-fill`. Denn Browser drucken Hintergründe in der Grundeinstellung nicht, und im Kontrastmodus verschwinden sie. Mit `ornament-fill` erscheint der Streifen auch auf Papier, und im Kontrastmodus nimmt er die Farbe der Schrift daneben an.
 
 ### In Vue-Komponenten mit `@reference`
 
@@ -73,6 +76,8 @@ Jeder solche Block ist ein eigener Durchlauf von Tailwind und kostet Bauzeit. F�
 
 Layout-Bausteine teilen eine Seite in Abschnitte, Flächen und Spalten. Sie lassen sich verschachteln: Ein Band enthält einen Abschnitt, der Abschnitt enthält Spalten.
 
+Die Beispiele auf dieser Seite setzen Überschriften als h4, damit die Gliederung dieser Seite stimmt. Im Code darunter steht die Ebene, die eine echte Seite verwenden würde.
+
 ### Seitenbreite: `.page-content`
 
 Begrenzt den Inhalt auf die Seitenbreite von höchstens 80&#8239;rem (1280&#8239;px) und hält seitlich Abstand zum Bildschirmrand. Auf schmalen Bildschirmen ist der Rand 1,25&#8239;rem breit, ab 40&#8239;rem Breite 2,25&#8239;rem. So bleibt Text nie am Rand kleben, auch nicht auf einem Smartphone mit 320&#8239;px.
@@ -95,20 +100,19 @@ Gibt einem Abschnitt der Seite den Abstand nach oben und unten: 6&#8239;rem auf 
 </section>
 ```
 
-### Band: `.band`, `.band-calm`, `.band-emphasis`, `.band-ring-start`, `.band-without-ring`
+### Band: `.band`, `.band-calm`, `.band-emphasis`, `.band-without-ring`
 
 Ein Band ist eine Fläche über die ganze Breite der Seite. Es trennt Abschnitte stärker als ein Abstand. Ein Band setzt die Farbrollen für seinen Inhalt neu. Text, Links, Überschriften und Buttons im Band passen sich deshalb von selbst an.
 
-- `.band-calm` ist das ruhige, hellblaue Band. Es hebt einen Abschnitt leicht ab, etwa ein Zitat oder einen Kasten mit Kontaktdaten.
-- `.band-emphasis` ist das marineblaue Band mit heller Schrift. Am Rand scheint ein Ausschnitt aus dem Ring des Logos durch. Nimm es sparsam, höchstens einmal pro Seite – für das, worum es auf der Seite eigentlich geht.
-- `.band-ring-start` setzt den Ring an den Anfang des Bandes, unten links statt oben rechts. So zeigen zwei Bänder auf einer langen Seite den Ring abwechselnd links und rechts.
-- `.band-without-ring` lässt den Ring weg. Nimm die Klasse, wenn im Band schon ein Ring steht, etwa das Logo – zwei Ringe in einer Ansicht konkurrieren.
+- `.band-calm` ist das ruhige Band, hellblau im hellen und dunkelgrau im dunklen Modus. Es setzt einen Abschnitt leicht ab, etwa ein Zitat oder die Kontaktdaten.
+- `.band-emphasis` ist das betonte Band mit heller Schrift, im hellen Modus Marineblau, im dunklen Blau 900. Oben rechts scheint ein Bogen des Rings aus dem Logo durch. Nimm es sparsam, höchstens einmal pro Seite – für das, worum es auf der Seite eigentlich geht.
+- `.band-without-ring` lässt den Bogen weg. Nimm die Klasse, wenn im Band schon ein Ring steht, etwa im Logo – zwei Ringe in einer Ansicht konkurrieren.
 
-Auf schmalen Bildschirmen zeigt das betonte Band keinen Ring, weil er dort quer durch den Text laufen würde.
+Ist das betonte Band schmaler als 48&#8239;rem, zeigt es keinen Bogen, weil er dort quer durch den Text laufen würde. Den Inhalt eines Bandes setzt du in ein Element mit `.page-content`, das direkt im Band steht. Dann beginnt er auf derselben Linie wie der übrige Inhalt der Seite. Im betonten Band endet er vor dem Bogen, auch bei einer langen Überschrift.
 
-Im Druck werden alle Bänder weiß, und der Ring entfällt. Das spart Toner und hält Text auf Papier lesbar.
+Im Druck werden alle Bänder weiß, und der Bogen entfällt. Das spart Toner und hält Text auf Papier lesbar. Im Kontrastmodus entfallen die Flächen und der Bogen.
 
-<div class="example"><div class="example-stage"><section class="band band-emphasis"><div class="section page-content stack"><p class="kicker">Mitglied werden</p><h2>Gemeinsam bauen wir Barrieren ab.</h2><p>Mitglieder bestimmen mit, wofür sich der Verein einsetzt.</p><p><a class="call-to-action" href="#mitglied-werden">Mitgliedsantrag ansehen</a></p></div></section></div><p class="example-caption">Band mit Betonung: Die Farbrollen kehren sich um, der Ring aus dem Logo scheint am Rand durch.</p></div>
+<figure class="example"><div class="example-stage"><section class="band band-emphasis"><div class="section page-content stack"><p class="kicker">Mitglied werden</p><h4 class="example-section-title">Gemeinsam bauen wir Barrieren ab.</h4><p>Mitglieder bestimmen mit, wofür sich der Verein einsetzt.</p><p><a class="call-to-action" href="#eine-ganze-seite">Mitgliedsantrag ansehen</a></p></div></section></div><figcaption class="example-caption">Betontes Band mit eigenen Farbrollen. Ist es breit genug, scheint oben rechts ein Bogen des Rings durch.<span class="example-in-contrast-theme"> Im Kontrastmodus entfallen Fläche und Bogen.</span><span class="example-on-paper"> Auf Papier wird das Band weiß, ohne Bogen.</span></figcaption></figure>
 
 ```html
 <section class="band band-emphasis">
@@ -121,7 +125,7 @@ Im Druck werden alle Bänder weiß, und der Ring entfällt. Das spart Toner und 
 </section>
 ```
 
-<div class="example"><div class="example-stage"><section class="band band-calm"><div class="section page-content stack"><h2>Kontakt</h2><p>Schreib uns, wenn du eine Barriere gefunden hast. Wir antworten innerhalb einer Woche.</p></div></section></div><p class="example-caption">Ruhiges Band: ein helles Band, das einen Abschnitt abhebt, ohne laut zu werden.</p></div>
+<figure class="example"><div class="example-stage"><section class="band band-calm"><div class="section page-content stack"><h4 class="example-section-title">Kontakt</h4><p>Schreib uns, wenn du eine Barriere gefunden hast. Wir antworten innerhalb einer Woche.</p></div></section></div><figcaption class="example-caption">Ruhiges Band. Es setzt einen Abschnitt ab, ohne ihn zu betonen.<span class="example-in-contrast-theme"> Im Kontrastmodus entfällt die Fläche.</span><span class="example-on-paper"> Auf Papier wird das Band weiß.</span></figcaption></figure>
 
 ```html
 <section class="band band-calm">
@@ -146,7 +150,7 @@ Teilt einen Bereich in zwei Spalten im Verhältnis 2&#8239;:&#8239;3. Die zweite
 
 `.split-reverse` stellt auf breiten Bildschirmen die erste Spalte nach rechts. Die Reihenfolge im Markup bleibt gleich. Screenreader und Tastatur folgen also immer dem Markup – schreib das Wichtigere deshalb zuerst.
 
-<div class="example"><div class="example-stage"><div class="split"><h2>Unsere Arbeit</h2><div class="stack"><p>Wir beraten Vereine, Verwaltungen und Unternehmen dazu, wie ihre Websites und Apps für alle nutzbar werden.</p><p>Wir halten Vorträge und schulen Teams, die digitale Angebote planen und bauen.</p></div></div></div><p class="example-caption">Zwei Spalten im Verhältnis 2&#8239;:&#8239;3; auf schmalen Bildschirmen untereinander.</p></div>
+<figure class="example"><div class="example-stage"><div class="split"><h4>Unsere Arbeit</h4><div class="stack"><p>Wir beraten Vereine, Verwaltungen und Unternehmen dazu, wie ihre Websites und Apps für alle nutzbar werden.</p><p>Wir halten Vorträge und schulen Teams, die digitale Angebote planen und bauen.</p></div></div></div><figcaption class="example-caption">Zwei Spalten im Verhältnis 2&#8239;:&#8239;3; auf schmalen Bildschirmen untereinander.</figcaption></figure>
 
 ```html
 <div class="split">
@@ -178,7 +182,7 @@ Inhalts-Bausteine sind wiederkehrende Elemente von Texten. Einige greifen eine F
 
 Eine kurze Zeile über einer Überschrift, die das Thema oder die Rubrik nennt. Vor ihr steht ein Streifen aus dem Logo, auf dem betonten Band in Gelb. Die Dachzeile ist ein Absatz, keine Überschrift. Sie gehört deshalb vor die Überschrift, nicht in sie.
 
-<div class="example"><div class="example-stage"><div class="stack"><p class="kicker">Veranstaltung</p><h3>Barrierefreie PDFs in der Praxis</h3></div></div><p class="example-caption">Dachzeile mit dem Streifen aus dem Logo über einer Überschrift.</p></div>
+<figure class="example"><div class="example-stage"><div class="stack"><p class="kicker">Veranstaltung</p><h4>Barrierefreie PDFs in der Praxis</h4></div></div><figcaption class="example-caption">Dachzeile mit dem Streifen aus dem Logo über einer Überschrift.</figcaption></figure>
 
 ```html
 <p class="kicker">Veranstaltung</p>
@@ -189,10 +193,10 @@ Eine kurze Zeile über einer Überschrift, die das Thema oder die Rubrik nennt. 
 
 Der erste Absatz einer Seite oder eines Abschnitts, größer gesetzt. Er sagt in ein bis zwei Sätzen, worum es geht. Wer nur den Vorspann liest, soll entscheiden können, ob sich das Weiterlesen lohnt.
 
-<div class="example"><div class="example-stage"><p class="lead">Seit dem 28.&nbsp;Juni 2025 gilt das Barrierefreiheitsstärkungsgesetz. Wir erklären, welche Angebote es betrifft und was jetzt zu tun ist.</p></div><p class="example-caption">Vorspann in größerer Schrift, auf Lesebreite begrenzt.</p></div>
+<figure class="example"><div class="example-stage"><p class="lead">Seit dem 28.&nbsp;Juni 2025 gilt das Barrierefreiheits&shy;stärkungs&shy;gesetz. Wir erklären, welche Angebote es betrifft und was jetzt zu tun ist.</p></div><figcaption class="example-caption">Vorspann in größerer Schrift, auf Lesebreite begrenzt.</figcaption></figure>
 
 ```html
-<p class="lead">Seit dem 28.&nbsp;Juni 2025 gilt das Barrierefreiheitsstärkungsgesetz. …</p>
+<p class="lead">Seit dem 28.&nbsp;Juni 2025 gilt das Barrierefreiheits&shy;stärkungs&shy;gesetz. …</p>
 ```
 
 ### Fließtext: `.prose`
@@ -215,14 +219,14 @@ Wenige Zahlen, groß gesetzt, jede mit Beschriftung und Quelle. Unter jeder Zahl
 
 Die Quelle ist Pflicht. Eine Zahl ohne Quelle ist eine Behauptung, und für einen Verein, der für Glaubwürdigkeit steht, reicht das nicht. Zeig höchstens vier Zahlen. Mehr Zahlen gehören in eine Tabelle.
 
-<div class="example"><div class="example-stage"><ul class="key-figures"><li class="key-figure"><p class="key-figure-value">123</p><p class="key-figure-label">Beispielwert: Was die Zahl zählt</p><p class="key-figure-source">Quelle: Herausgeber, Titel, Jahr</p></li><li class="key-figure"><p class="key-figure-value">45&#8239;%</p><p class="key-figure-label">Beispielwert: Anteil an einer genannten Gruppe</p><p class="key-figure-source">Quelle: Herausgeber, Titel, Jahr</p></li></ul></div><p class="example-caption">Zwei Kennzahlen mit Beschriftung und Quelle. Die Werte sind Platzhalter, keine echten Daten.</p></div>
+<figure class="example"><div class="example-stage"><ul class="key-figures"><li class="key-figure"><p class="key-figure-value">7,8</p><p class="key-figure-label">Millionen Menschen in Deutschland haben eine amtlich anerkannte schwere Behinderung.</p><p class="key-figure-source">Stand: Ende 2025. Quelle: Statistisches Bundesamt, Pressemitteilung Nr.&nbsp;246, 2026</p></li><li class="key-figure"><p class="key-figure-value">12,1&#8239;%</p><p class="key-figure-label">der Erwachsenen in Deutschland können nur eingeschränkt lesen und schreiben.</p><p class="key-figure-source">Erwachsene von 18&nbsp;bis&nbsp;64 Jahren, die Deutsch sprechen. Quelle: LEO-Studie, Universität Hamburg, 2018</p></li></ul></div><figcaption class="example-caption">Zwei Kennzahlen mit Beschriftung und Quelle.</figcaption></figure>
 
 ```html
 <ul class="key-figures">
   <li class="key-figure">
-    <p class="key-figure-value">123</p>
-    <p class="key-figure-label">Was die Zahl zählt</p>
-    <p class="key-figure-source">Quelle: Herausgeber, Titel, Jahr</p>
+    <p class="key-figure-value">7,8</p>
+    <p class="key-figure-label">Millionen Menschen in Deutschland haben eine amtlich anerkannte schwere Behinderung.</p>
+    <p class="key-figure-source">Stand: Ende 2025. Quelle: Statistisches Bundesamt, Pressemitteilung Nr.&nbsp;246, 2026</p>
   </li>
   …
 </ul>
@@ -232,7 +236,7 @@ Die Quelle ist Pflicht. Eine Zahl ohne Quelle ist eine Behauptung, und für eine
 
 Ein Zitat in Form einer Sprechblase: Die Linie am Anfang des Zitats läuft unter dem Zitat weiter bis zum Namen der Person – wie der Fuß der Sprechblase im Logo. Zitiere nur, was eine Person wirklich gesagt oder geschrieben hat, und nenne sie. Erfundene Stimmen schaden dem Vertrauen.
 
-<div class="example"><div class="example-stage"><figure class="quotation"><blockquote><p>Wir geben digitaler Inklusion eine Stimme.</p></blockquote><figcaption>Aussage unseres Logos</figcaption></figure></div><p class="example-caption">Zitat mit Herkunftsangabe; die Linie verbindet Zitat und Quelle.</p></div>
+<figure class="example"><div class="example-stage"><figure class="quotation"><blockquote><p>Wir geben digitaler Inklusion eine Stimme.</p></blockquote><figcaption>Aussage unseres Logos</figcaption></figure></div><figcaption class="example-caption">Zitat mit Herkunftsangabe; die Linie verbindet Zitat und Quelle.</figcaption></figure>
 
 ```html
 <figure class="quotation">
@@ -247,7 +251,7 @@ Eine nummerierte Liste echter Schritte, die nacheinander passieren. Die Ziffern 
 
 Schreib `role="list"` an jedes `<ol class="steps">`. Die Liste zeigt keine normalen Listenzeichen, und Safari mit VoiceOver sagt solche Listen sonst nicht als Liste an.
 
-<div class="example"><div class="example-stage"><ol class="steps" role="list"><li><p class="step-title">Antrag ausfüllen</p><p class="step-text">Das Formular hat eine Seite und fragt nur, was wir wirklich brauchen.</p></li><li><p class="step-title">Antrag abschicken</p><p class="step-text">Per E-Mail oder per Post an die Geschäftsstelle.</p></li><li><p class="step-title">Bestätigung abwarten</p><p class="step-text">Der Vorstand entscheidet in seiner nächsten Sitzung und schreibt dir.</p></li></ol></div><p class="example-caption">Drei Schritte in fester Reihenfolge, mit großen Ziffern.</p></div>
+<figure class="example"><div class="example-stage"><ol class="steps" role="list"><li><p class="step-title">Antrag ausfüllen</p><p class="step-text">Das Formular hat eine Seite und fragt nur, was wir wirklich brauchen.</p></li><li><p class="step-title">Antrag abschicken</p><p class="step-text">Per E-Mail oder per Post an die Geschäftsstelle.</p></li><li><p class="step-title">Bestätigung abwarten</p><p class="step-text">Der Vorstand entscheidet in seiner nächsten Sitzung und schreibt dir.</p></li></ol></div><figcaption class="example-caption">Drei Schritte in fester Reihenfolge, mit großen Ziffern.</figcaption></figure>
 
 ```html
 <ol class="steps" role="list">
@@ -265,7 +269,7 @@ Ein Verzeichnis von Links, jeder mit einer kurzen Beschreibung. Auf breiten Bild
 
 Technisch ist es eine Beschreibungsliste (`<dl>`), deren Paare in `<div>` stehen. Die Links sind mindestens 44&#8239;px hoch, damit man sie gut trifft.
 
-<div class="example"><div class="example-stage"><dl class="entry-list"><div><dt><a href="/digital/tokens">Design-Tokens</a></dt><dd>Die gespeicherten Werte für Farben, Schriften und Abstände.</dd></div><div><dt><a href="/komponenten/">Komponenten</a></dt><dd>Bedienelemente für Web, Android und iOS.</dd></div></dl></div><p class="example-caption">Verzeichnis mit zwei Einträgen, getrennt durch feine Linien.</p></div>
+<figure class="example"><div class="example-stage"><dl class="entry-list"><div><dt><a href="/digital/tokens">Design-Tokens</a></dt><dd>Die gespeicherten Werte für Farben, Schriften und Abstände.</dd></div><div><dt><a href="/komponenten/">Komponenten</a></dt><dd>Bedienelemente für Web, Android und iOS.</dd></div></dl></div><figcaption class="example-caption">Verzeichnis mit zwei Einträgen, getrennt durch feine Linien.</figcaption></figure>
 
 ```html
 <dl class="entry-list">
@@ -279,37 +283,97 @@ Technisch ist es eine Beschreibungsliste (`<dl>`), deren Paare in `<div>` stehen
 
 ### Markierung: `<mark>` und `.key-phrase` {#markierung}
 
-Die Markierung legt den gelben Streifen aus dem Logo hinter den unteren Teil des Textes. Seine Ränder sind leicht weich, so dass er wie ein echter Textmarker in den Hintergrund übergeht. Der Text behält seine Farbe und bleibt so lesbar. Markiere höchstens eine Wortgruppe pro Absatz, wenige pro Seite, sonst verliert die Markierung ihre Wirkung.
+Die Markierung legt den gelben Streifen aus dem Logo hinter den unteren Teil des Textes. Seine Ränder sind leicht weich, sodass er wie ein echter Textmarker in den Hintergrund übergeht. Der Text behält seine Farbe und bleibt so lesbar. Markiere höchstens eine Wortgruppe pro Absatz, wenige pro Seite, sonst verliert die Markierung ihre Wirkung.
 
 Es gibt zwei Arten, mit demselben Aussehen:
 
-- **`<mark>`** hebt eine Stelle hervor, die für den Inhalt wichtig ist. Manche Screenreader sagen dabei „markiert“ an. Nimm `<mark>` deshalb nur für Stellen, die wirklich relevant sind, etwa die entscheidende Frist in einem Text.
-- **`<span class="key-phrase">`** betont ein Schlüsselwort der Marke in einer Überschrift oder einem großen Satz. Screenreader sagen nichts an, denn die Betonung ist hier Gestaltung, keine Information.
+- `<mark>` hebt eine Stelle hervor, die für den Inhalt wichtig ist. Manche Screenreader sagen dabei „markiert“ an. Nimm `<mark>` deshalb nur für Stellen, die wirklich relevant sind, etwa die entscheidende Frist in einem Text.
+- `<span class="key-phrase">` betont ein Schlüsselwort der Marke in einer Überschrift oder einem großen Satz. Screenreader sagen nichts an, denn die Betonung ist hier Gestaltung, keine Information.
 
-Im dunklen Modus und auf dem betonten Band wird die Markierung zur dicken gelben Unterstreichung, weil helle Schrift auf Gelb nicht lesbar wäre. Auf dem betonten Band darfst du sie also verwenden. Im Druck und in Kontrastmodi wird sie zur Unterstreichung.
+Form und Lage der Markierung sind in jedem Modus gleich. Hinter dunkler Schrift ist sie gelb. Hinter heller Schrift, also im dunklen Modus und auf dem betonten Band, ist sie ein tiefes Gold, denn helle Schrift auf Gelb wäre nicht lesbar. Die Farbe kommt aus der Farbrolle `marker`; die Schrift erreicht auf ihr mindestens 7&#8239;:&#8239;1. Du darfst die Markierung also auch auf dem betonten Band verwenden. Im Druck und in Kontrastmodi wird sie zur Unterstreichung.
 
-<div class="example"><div class="example-stage"><div class="stack"><h3>Inklusion beginnt <span class="key-phrase">online</span></h3><p>Barrierefreiheit ist <mark>keine Kür, sondern Pflicht</mark> für viele digitale Angebote.</p></div></div><p class="example-caption">Oben die Betonung eines Schlüsselworts in einer Überschrift (<code>.key-phrase</code>), unten eine wichtige Stelle im Text (<code>&lt;mark&gt;</code>).</p></div>
+<figure class="example"><div class="example-stage"><div class="stack"><h4>Inklusion beginnt <span class="key-phrase">online</span></h4><p><mark>Seit dem 28.&nbsp;Juni 2025</mark> müssen viele Onlineshops, Bank-Apps und E-Books barrierefrei sein.</p></div></div><figcaption class="example-caption">Oben die Betonung eines Schlüsselworts in einer Überschrift (<code>.key-phrase</code>), unten eine wichtige Stelle im Text (<code>&lt;mark&gt;</code>).</figcaption></figure>
 
 ```html
 <h2>Inklusion beginnt <span class="key-phrase">online</span></h2>
-<p>Barrierefreiheit ist <mark>keine Kür, sondern Pflicht</mark> für viele digitale Angebote.</p>
+<p><mark>Seit dem 28.&nbsp;Juni 2025</mark> müssen viele Onlineshops, Bank-Apps und E-Books barrierefrei sein.</p>
+```
+
+### Zahlen und Kennungen: `.numeric`, `.identifier`
+
+In einer Tabellenspalte mit Zahlen bekommt jede Zelle die Klasse `.numeric`. Dann sind alle Ziffern gleich breit und stehen rechtsbündig untereinander. So lassen sich Zahlen leicht vergleichen. In den Markdown-Tabellen dieses Handbuchs bekommen die Zellen einer rechtsbündigen Spalte (`---:`) die Klasse von selbst.
+
+Kennungen wie eine IBAN, eine Mitgliedsnummer oder ein Aktenzeichen bekommen `.identifier`. Dort hat die Null einen Schrägstrich, und alle Ziffern sind gleich breit. So kann man die Kennung sicher abschreiben. Das kleine „l“ und das große „I“ unterscheiden sich am Bildschirm ohnehin in jedem Text. Auch auf Papier stehen Kennungen in Inter, nicht in Facit, damit diese Formen erhalten bleiben. Warum Fließtext keine gleich breiten Ziffern bekommt, steht bei der [Typografie](/marke/typografie).
+
+<figure class="example"><div class="example-stage"><div class="stack"><div class="reading"><table><thead><tr><th scope="col">Farbe</th><th scope="col" class="numeric">Kontrast zu Weiß</th></tr></thead><tbody><tr><td>Blau</td><td class="numeric">5,1&#8239;:&#8239;1</td></tr><tr><td>Blau 700</td><td class="numeric">7,7&#8239;:&#8239;1</td></tr><tr><td>Marineblau (Blau 800)</td><td class="numeric">10,8&#8239;:&#8239;1</td></tr><tr><td>Anthrazit</td><td class="numeric">13,2&#8239;:&#8239;1</td></tr></tbody></table></div><p>IBAN<br><span class="identifier">DE00 1234 5678 9012 3456 78</span></p></div></div><figcaption class="example-caption">Oben eine Spalte mit Zahlen (<code>.numeric</code>), unten eine erfundene, ungültige IBAN (<code>.identifier</code>). Die Kontrastwerte stammen von der Seite <a href="/marke/farben">Farben</a>.</figcaption></figure>
+
+```html
+<td class="numeric">48,50&#8239;€</td>
+<p>IBAN<br><span class="identifier">DE00 1234 5678 9012 3456 78</span></p>
+```
+
+### Symbole: `.icon`
+
+Ein Symbol steht neben einem Wort und trägt die Klasse seiner Bedeutung. Es nimmt die Farbe der Schrift daneben an und wächst mit ihr. Für Screenreader ist es verborgen, denn das Wort sagt schon alles. Welche Symbole es gibt und wann eines ohne Wort stehen darf, steht bei den [Symbolen](/marke/symbole). Über die Symbole entscheidet der Verein noch (Entscheidung D&#8209;048).
+
+<figure class="example"><div class="example-stage"><p><button type="button" class="button-secondary"><span class="icon icon-print" aria-hidden="true"></span>Seite drucken</button></p></div><figcaption class="example-caption">Ein Symbol neben seinem Wort, in der Farbe der Beschriftung.</figcaption></figure>
+
+```html
+<button type="button" class="button-secondary">
+  <span class="icon icon-print" aria-hidden="true"></span>
+  Seite drucken
+</button>
+```
+
+### Links auf Dateien: `.file-link`
+
+Wer eine Datei öffnet, will vorher wissen, was kommt. Ein Link auf eine Datei sagt deshalb, was sie enthält, und nennt Format und Größe in Klammern (siehe [Links auf Dateien](/marke/sprache#links-auf-dateien)). Format und Größe stehen in `.file-link-details`. Sie bleiben mit dem Symbol „Herunterladen“ in einer Zeile. Das CSS setzt das Symbol mit etwas Abstand, sodass die Unterstreichung mit dem Text endet. Screenreader lesen den Linktext mit Format und Größe vor, das Symbol nicht. Mehrere Dateien stehen in einer Liste, eine Datei pro Eintrag.
+
+<figure class="example"><div class="example-stage"><ul><li><a class="file-link" href="/brand/logo/logo-wordmark_light.svg">Logo mit Namen für helle Flächen <span class="file-link-details">(SVG, 16&#8239;KB)</span></a></li><li><a class="file-link" href="/brand/logo/logo_light.svg">Bildmarke für helle Flächen <span class="file-link-details">(SVG, 5&#8239;KB)</span></a></li></ul></div><figcaption class="example-caption">Zwei Links auf Dateien in einer Liste, eine Datei pro Eintrag.</figcaption></figure>
+
+```html
+<ul>
+  <li>
+    <a class="file-link" href="/dokumente/satzung.pdf">
+      Satzung <span class="file-link-details">(PDF, 300&#8239;KB)</span>
+    </a>
+  </li>
+</ul>
 ```
 
 ### Breite Tabellen: `.table-scroll`
 
-Eine Tabelle, die breiter ist als der Bildschirm, darf die Seite nicht seitlich verschieben. Leg sie in `.table-scroll`: Dann scrollt nur die Tabelle. Damit auch Tastaturnutzer:innen sie scrollen können, bekommt der Bereich `tabindex="0"`, die Rolle `region` und einen eindeutigen Namen. Im Handbuch geschieht das bei jeder Tabelle von selbst.
+Eine Tabelle, die breiter ist als der Bildschirm, darf die Seite nicht seitlich verschieben. Leg sie in `.table-scroll`: Dann scrollt nur die Tabelle, und eine Linie am Rand zeigt, dass dort noch Spalten folgen. Damit auch Tastaturnutzer:innen sie scrollen können, bekommt der Bereich `tabindex="0"`, die Rolle `region` und einen eindeutigen Namen. Im Handbuch geschieht das bei jeder Tabelle von selbst.
+
+Die meisten Tabellen listen Einträge auf, etwa Klassen mit ihrer Wirkung. Auf schmalen Bildschirmen wird so eine Tabelle besser gestapelt als gescrollt: Jede Zeile wird ein Block, und über jedem Wert steht der Name seiner Spalte. Dafür bekommt jede Zelle den Namen ihrer Spalte in `data-label`. Weil Browser einer Tabelle, deren Darstellung sich ändert, ihre Bedeutung nehmen können (Roselli 2018), trägt jedes Element seine Rolle selbst. Ist der Bereich um die Tabelle schmaler als 36&#8239;rem, stapelt das CSS die Zeilen von selbst.
 
 ```html
-<div class="table-scroll" role="region" aria-label="Tabelle: Beiträge" tabindex="0">
-  <table>…</table>
+<div class="table-scroll" role="region" tabindex="0"
+     aria-label="Tabelle: Beiträge">
+  <table role="table">
+    <thead role="rowgroup">
+      <tr role="row">
+        <th role="columnheader">Mitgliedschaft</th>
+        <th role="columnheader" class="numeric">Beitrag im Jahr</th>
+      </tr>
+    </thead>
+    <tbody role="rowgroup">
+      <tr role="row">
+        <td role="cell" data-label="Mitgliedschaft">…</td>
+        <td role="cell" data-label="Beitrag im Jahr" class="numeric">…</td>
+      </tr>
+    </tbody>
+  </table>
 </div>
 ```
 
+Eine Matrix vergleicht kurze Werte derselben Art in beide Richtungen, etwa die Kontraste der Logofarben auf verschiedenen Flächen. Sie funktioniert nur als Raster: Ihre Zellen bekommen keine Namen, und passt sie nicht in den Bereich, scrollt sie. Stehen in den Zellen Sätze oder gemischte Angaben, ist die Tabelle keine Matrix, auch wenn sie viele Spalten hat. In den Markdown-Tabellen dieses Handbuchs setzt das Programm, das aus ihnen die Seiten erzeugt, Namen und Rollen von selbst. Eine Matrix markierst du mit `{.table-matrix}` in einer eigenen Zeile unter der Tabelle, nach einer Leerzeile.
+
 ## Eine ganze Seite
 
-So setzen sich die Bausteine zu einer kurzen Seite zusammen: Einstieg mit Dachzeile und Vorspann, ein Abschnitt in zwei Spalten mit Schritten und am Ende ein betontes Band mit einem Aufruf.
+So setzen sich die Bausteine zu einer kurzen Seite zusammen: Einstieg mit Dachzeile und Vorspann, ein Abschnitt in zwei Spalten mit Schritten und am Ende ein betontes Band mit einem Aufruf. Im Markup unten steht alles in `<main>`, und die Überschriften beginnen mit h1. Im Beispiel liegen sie zwei Ebenen tiefer, denn diese Handbuchseite hat schon eine h1, ein `<main>` und diesen Abschnitt. Ihre Größe folgt trotzdem ihrer Rolle auf einer echten Seite.
 
-<div class="example"><div class="example-stage"><section class="section page-content stack"><p class="kicker">Mitmachen</p><h2>Werde Mitglied im Verein</h2><p class="lead">Mitglieder bestimmen mit, wofür sich der Verein einsetzt. Der Beitrag finanziert Beratung und Schulungen.</p></section><section class="band band-calm"><div class="section page-content split"><h3>So wirst du Mitglied</h3><ol class="steps" role="list"><li><p class="step-title">Antrag ausfüllen</p><p class="step-text">Das Formular hat eine Seite.</p></li><li><p class="step-title">Antrag abschicken</p><p class="step-text">Per E-Mail oder per Post.</p></li></ol></div></section><section class="band band-emphasis band-ring-start"><div class="section page-content stack"><h3>Fragen zur Mitgliedschaft?</h3><p>Die Geschäftsstelle hilft dir gern weiter.</p><p><a class="call-to-action" href="#kontakt">Geschäftsstelle kontaktieren</a></p></div></section></div><p class="example-caption">Eine kurze Seite aus Abschnitt, ruhigem Band mit Schritten und betontem Band mit Aufruf. Im Markup unten steht alles in <code>&lt;main&gt;</code>, und die Überschriften beginnen mit h1. Im Beispiel liegen sie eine Ebene tiefer, weil diese Handbuchseite schon eine h1 und ein <code>&lt;main&gt;</code> hat.</p></div>
+<figure class="example"><div class="example-stage"><section class="section page-content stack"><p class="kicker">Mitmachen</p><h3 class="example-page-title">Werde Mitglied im Verein</h3><p class="lead">Mitglieder bestimmen mit, wofür sich der Verein einsetzt. Der Beitrag finanziert Beratung und Schulungen.</p></section><section class="band band-calm"><div class="section page-content split"><h4 class="example-section-title">So wirst du Mitglied</h4><ol class="steps" role="list"><li><p class="step-title">Antrag ausfüllen</p><p class="step-text">Das Formular hat eine Seite.</p></li><li><p class="step-title">Antrag abschicken</p><p class="step-text">Per E-Mail oder per Post.</p></li></ol></div></section><section class="band band-emphasis"><div class="section page-content stack"><h4 class="example-section-title">Fragen zur Mitgliedschaft?</h4><p>Die Geschäftsstelle hilft dir gern weiter.</p><p><a class="call-to-action" href="https://digitale-barrierefreiheit.org/legal-notice">Geschäftsstelle kontaktieren</a></p></div></section></div><figcaption class="example-caption">Eine kurze Seite aus Abschnitt, ruhigem Band mit Schritten und betontem Band mit Aufruf.</figcaption></figure>
 
 ```html
 <main>
@@ -335,7 +399,7 @@ So setzen sich die Bausteine zu einer kurzen Seite zusammen: Einstieg mit Dachze
     </div>
   </section>
 
-  <section class="band band-emphasis band-ring-start">
+  <section class="band band-emphasis">
     <div class="section page-content stack">
       <h2>Fragen zur Mitgliedschaft?</h2>
       <p>Die Geschäftsstelle hilft dir gern weiter.</p>
@@ -347,9 +411,13 @@ So setzen sich die Bausteine zu einer kurzen Seite zusammen: Einstieg mit Dachze
 
 ## Quellen
 
-- Tailwind Labs (2026): Functions and directives – `@apply`, `@reference`, `@layer`. [tailwindcss.com: Functions and directives](https://tailwindcss.com/docs/functions-and-directives)
-- Tailwind Labs (2026): Compatibility – Empfehlung, in Komponenten-Styles CSS-Variablen statt `@apply` zu nutzen. [tailwindcss.com: Compatibility](https://tailwindcss.com/docs/compatibility)
-- W3C (2023): WCAG 2.2, Erfolgskriterium 1.4.8 Visuelle Darstellung (Zeilenlänge) und 1.4.10 Umbruch bei 320&#8239;px. [w3.org: WCAG 2.2](https://www.w3.org/TR/WCAG22/)
-- W3C (2023): WCAG 2.2, Erfolgskriterium 2.5.5 Zielgröße (erweitert). [w3.org: Understanding Target Size (Enhanced)](https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html)
-- Pernice, K. (2019): Text Scanning Patterns. Nielsen Norman Group. [nngroup.com: Text Scanning Patterns](https://www.nngroup.com/articles/text-scanning-patterns-eyetracking/)
-- Krebs, A. (2026): Scoring Show HN submissions for AI design patterns – gleiche Kacheln mit Symbolen und Zahlenbanner als typische Muster. [adriankrebs.ch: Scoring Show HN submissions](https://www.adriankrebs.ch/blog/design-slop/)
+- Tailwind Labs (2026): [Functions and directives](https://tailwindcss.com/docs/functions-and-directives){lang=en} – `@apply`, `@reference`, `@layer`.
+- Tailwind Labs (2026): [Compatibility](https://tailwindcss.com/docs/compatibility){lang=en} – Empfehlung, in Komponenten-Styles CSS-Variablen statt `@apply` zu nutzen.
+- W3C (2023): [WCAG&nbsp;2.2](https://www.w3.org/TR/WCAG22/), Erfolgskriterien 1.4.8 (Zeilenlänge) und 1.4.10 (Umbruch bei 320&#8239;px).
+- W3C (2023): WCAG&nbsp;2.2, Erfolgskriterium 2.5.5 [Target Size (Enhanced)](https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html){lang=en}.
+- Pernice (2019): [Text Scanning Patterns](https://www.nngroup.com/articles/text-scanning-patterns-eyetracking/){lang=en}. <span lang="en">Nielsen Norman Group</span>.
+- Krebs (2026): [Scoring Show HN submissions for AI design patterns](https://www.adriankrebs.ch/blog/design-slop/){lang=en} – gleiche Kacheln mit Symbolen und Zahlenbanner als typische Muster.
+- Statistisches Bundesamt (2026): [7,8 Millionen schwerbehinderte Menschen leben in Deutschland](https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/07/PD26_246_227.html). Pressemitteilung Nr.&nbsp;246 vom 13.&nbsp;Juli 2026.
+- Grotlüschen und andere (2019): [LEO 2018 – Leben mit geringer Literalität, Pressebroschüre <span class="file-link-details">(PDF, 2,6&#8239;MB)</span>](https://leo.blogs.uni-hamburg.de/wp-content/uploads/2022/09/LEO2018-Presseheft.pdf){.file-link}. Universität Hamburg.
+- Bundesministerium der Justiz: Barrierefreiheits&shy;stärkungs&shy;gesetz, [BFSG §&#8239;1](https://www.gesetze-im-internet.de/bfsg/__1.html), Absatz&nbsp;3.
+- Roselli (2018): [Tables, CSS Display Properties, and ARIA](https://adrianroselli.com/2018/02/tables-css-display-properties-and-aria.html){lang=en}.

@@ -17,21 +17,19 @@ Als Vorbild für dieses Kapitel dient die Marke der britischen Regierung (GOV.UK
 
 Die Motive sind aus den Originalpfaden des Logos ausgeschnitten, nicht nachgezeichnet. Du findest sie als einfarbige SVG-Dateien im Ordner `/brand/motifs/`. Sie übernehmen die Farbe des umgebenden Textes.
 
-<p><strong>Vorschlag – noch nicht beschlossen.</strong> Die fünf Motive, ihre Aufgaben und Regeln werden bei der Abnahme der ersten Etappe mit dem Verein abgestimmt.</p>
-
 ## Regeln für alle Motive
 
 Diese Regeln gelten für jedes der fünf Motive.
 
 - Ein Motiv ist Blickfang einer Ansicht, nicht mehr. Auf einer Seite, einer Folie oder einem Beitrag steht höchstens ein großes Motiv. Der Streifen vor einer Dachzeile und die Markierung im Text gehören zur Schrift und zählen nicht als Blickfang.
 - Motive sind flach. Kein Verlauf, kein Leuchten, keine Unschärfe, kein Schatten, keine Kontur. (Nur die Markierung hat einen leicht weichen Rand wie ein echter Textmarker.)
-- Motive sind Schmuck. In Kontrastmodi (erzwungene Farben) blendet der Browser sie aus; nichts geht dabei verloren.
+- Motive sind Schmuck. In [Kontrastmodi](/marke/farben#erzwungene-farben-und-hoher-kontrast) verschwinden sie; dabei geht keine Information verloren. Was zur Schrift gehört, bleibt: Die Markierung wird zur Unterstreichung. Die Streifen vor Dachzeilen und unter Kennzahlen nehmen die Farbe der Schrift an, ebenso die Linie neben Zitaten.
 - Verzerre kein Motiv. Ändere Breite und Höhe nur gemeinsam.
 - Schneide ein Motiv nur so weit an, dass man es noch erkennt. Ein Ring bleibt als Bogen lesbar, nicht als zufällige Kurve.
-- Reihe ein Motiv nicht zu einem dichten Muster. Viele Streifen oder Segmente mit hohem Kontrast flimmern vor den Augen. Für Menschen mit Migräne oder Epilepsie können sie Beschwerden auslösen.
+- Reihe ein Motiv nicht zu einem dichten Muster. Viele Streifen oder Segmente mit hohem Kontrast flimmern vor den Augen und können Unbehagen auslösen. Menschen mit häufigen Kopfschmerzen sehen in Streifenmustern öfter Farben, Formen oder Bewegungen, die es nicht gibt. Bei Menschen mit lichtempfindlicher (fotosensitiver) Epilepsie können ähnliche Muster auffällige Hirnströme auslösen.
 - Ein Motiv ist nie selbst ein Bedienelement und trägt nie allein eine Information. Was es zeigt, steht auch im Text.
-- Bewegung nur, wenn das Betriebssystem keine reduzierte Bewegung verlangt (`prefers-reduced-motion`). Nichts blinkt, nichts bewegt sich länger als 5 Sekunden.
-- Gelb bleibt klein. Große gelbe Flächen neben Blau oder Schwarz blenden.
+- Bewegung nur, wenn im System nicht „Bewegung reduzieren“ eingestellt ist (`prefers-reduced-motion`). Nichts blinkt, nichts bewegt sich länger als fünf Sekunden.
+- Gelb bleibt ein kleiner Akzent: höchstens 10&#8239;% einer Fläche (Entscheidung D&#8209;037).
 
 ## Segmentierter Ring
 
@@ -53,18 +51,21 @@ Diese Regeln gelten für jedes der fünf Motive.
 <path d="M379.0722,234.9961h-17.6604c-2.2765,20.7464-10.2422,41.3005-22.6415,61.705l13.3585,11.2076c12.574-17.9942,21.807-41.856,26.9434-72.9125Z"/>
 <path d="M224.7703,57.5056v16.4785c32.507-1.7981,67.3308,15.2798,104.5283,51.6981h20.5283c-28.9218-39.2983-69.644-63.2746-125.0566-68.1766Z"/>
 </svg>
-<figcaption>Der Doppelring aus dem Logo: neun Segmente außen, sechs innen. Datei: <a href="/brand/motifs/ring.svg">ring.svg</a>, nur der äußere Ring: <a href="/brand/motifs/ring-outer.svg">ring-outer.svg</a>.</figcaption>
+<figcaption>Der Doppelring aus dem Logo: neun Segmente außen, sechs innen.</figcaption>
 </figure>
+
+- [Doppelring <span class="file-link-details">(SVG, 2&#8239;KB)</span>](/brand/motifs/ring.svg){.file-link}
+- [Äußerer Ring allein <span class="file-link-details">(SVG, 2&#8239;KB)</span>](/brand/motifs/ring-outer.svg){.file-link}
 
 Der Ring ist das größte und bekannteste Motiv. Seine Aufgabe ist Rahmen und Hervorhebung: Er markiert eine Fläche als besonders, ohne sie zu füllen.
 
 Im System steckt er schon an drei Stellen:
 
-- Auf dem betonten Band (`.band-emphasis`) ragt ein großer Bogen des äußeren Rings aus einer Ecke herein. Er ist nur wenig heller als das Band. Mit `.band-ring-start` wechselt er in die gegenüberliegende Ecke.
-- Auf der Startseite dieses Handbuchs liegt ein blasser Bogen hinter dem Vorspann.
-- Ein Button, der gerade arbeitet (`.button[aria-busy="true"]`), zeigt den äußeren Ring als Ladezeichen. Er dreht sich höchstens 5 Sekunden lang und nur, wenn keine reduzierte Bewegung eingestellt ist. Mehr dazu beim [Button](/komponenten/button).
+- Auf dem betonten Band (`.band-emphasis`) ragt oben rechts ein großer Bogen des äußeren Rings herein. Er ist nur wenig heller als das Band. Sichtbar wird er erst, wenn das Band mindestens 48&#8239;rem breit ist, bei normaler Schriftgröße also 768&#8239;px. Der Text im Band endet dann vor dem Bogen; der Bogen liegt nie hinter Schrift.
+- Auf der Startseite dieses Handbuchs steht auf breiten Bildschirmen ein blasser Ring neben der Überschrift, angeschnitten vom Rand des Fensters.
+- Ein Button, der gerade arbeitet (`.button[aria-busy="true"]`), zeigt den äußeren Ring als Ladezeichen. Er dreht sich höchstens fünf Sekunden lang und nur, wenn im System nicht „Bewegung reduzieren“ eingestellt ist. Mehr dazu beim [Button](/komponenten/button).
 
-<div class="example"><div class="example-stage"><div class="band band-emphasis"><div class="section page-content stack"><p class="kicker">Mitmachen</p><p class="lead">Werde Mitglied und hilf mit, digitale Barrieren abzubauen.</p></div></div></div><p class="example-caption">Betontes Band mit dem Bogen des Rings in der Ecke. Der Bogen ist Hintergrund und wird von Screenreadern nicht vorgelesen.</p></div>
+<figure class="example"><div class="example-stage"><div class="band band-emphasis"><div class="section page-content stack"><p class="kicker">Mitmachen</p><p class="lead">Werde Mitglied und hilf mit, digitale Barrieren abzubauen.</p></div></div></div><figcaption class="example-caption">Betontes Band. Ist es breit genug, ragt ein Bogen des Rings als Schmuck in die Ecke.<span class="example-in-contrast-theme"> Im Kontrastmodus entfallen Fläche und Bogen.</span><span class="example-on-paper"> Auf Papier wird das Band weiß, ohne Bogen.</span></figcaption></figure>
 
 ```html
 <section class="band band-emphasis">
@@ -99,14 +100,16 @@ Tu das nicht:
 <path d="M364.6387,319.9867l22.8396,20.8868c25.1554-28.3532,37.4066-64.2439,39.9717-105.7924l-33.5944-.0849c-.0124,27.9353-9.4201,56.252-29.217,84.9906Z"/>
 <path d="M4.016,422.0218h22.641l-.6684-75.3585c-10.53-10.8346-20.5966-24.4124-21.6157-28.5456l-.3569,103.9041Z"/>
 </svg>
-<figcaption>Der äußere Ring mit dem Fuß unten links: Aus dem Ring wird eine Sprechblase. Datei: <a href="/brand/motifs/speech-bubble.svg">speech-bubble.svg</a>.</figcaption>
+<figcaption>Der äußere Ring mit dem Fuß unten links: Aus dem Ring wird eine Sprechblase.</figcaption>
 </figure>
+
+- [Sprechblase <span class="file-link-details">(SVG, 2&#8239;KB)</span>](/brand/motifs/speech-bubble.svg){.file-link}
 
 Der Fuß macht aus dem Ring eine Sprechblase. Er steht für unsere Kernaussage: Wir geben digitaler Inklusion eine Stimme. Seine Aufgabe ist deshalb die Stimme – er zeigt, dass hier jemand spricht.
 
 Im System trägt das Zitat (`.quotation`) diesen Fuß. Die blaue Linie am Anfang des Zitats läuft unter dem Text weiter bis zur Angabe, wer spricht. So zeigt sie wie der Fuß im Logo auf die sprechende Person.
 
-<div class="example"><div class="example-stage"><figure class="quotation"><blockquote><p>Inklusion beginnt online.</p></blockquote><figcaption>Leitsatz von Digitale Barrierefreiheit e.V.</figcaption></figure></div><p class="example-caption">Zitat mit dem Fuß der Sprechblase: Die Linie reicht bis zur Quelle.</p></div>
+<figure class="example"><div class="example-stage"><figure class="quotation"><blockquote><p>Inklusion beginnt online.</p></blockquote><figcaption>Leitsatz von Digitale Barrierefreiheit e.V.</figcaption></figure></div><figcaption class="example-caption">Zitat mit dem Fuß der Sprechblase: Die Linie reicht bis zur Quelle.</figcaption></figure>
 
 ```html
 <figure class="quotation">
@@ -117,6 +120,8 @@ Im System trägt das Zitat (`.quotation`) diesen Fuß. Die blaue Linie am Anfang
 
 Nimm den Fuß nur dort, wo wirklich jemand spricht: Zitate, Stimmen von Mitgliedern, Kommentare, Chat. Als bloße Verzierung verliert er seine Bedeutung. Die Sprechblase zeigt immer nach unten links, wie im Logo. Erfinde nie ein Zitat, um sie zeigen zu können.
 
+<p><strong>Vorschlag – noch nicht beschlossen.</strong> Für die <a href="/komponenten/meldung">Meldung</a> „Wichtig“ schlagen wir ein Symbol aus der Sprechblase vor. In dieser Meldung spricht der Verein selbst. Das Symbol ist vereinfacht nachgezeichnet, damit es auch klein erkennbar bleibt, und zeigt ein Ausrufezeichen. Anders als ein Motiv trägt es Bedeutung und bleibt deshalb auch im Kontrastmodus sichtbar. Es gibt dieses Symbol nur in dieser Meldung; überall sonst bleibt der Fuß ein Motiv für Stimmen. Darüber entscheidet der Verein (Entscheidungen D&#8209;040 und D&#8209;048). Mehr dazu bei den <a href="/marke/symbole">Symbolen</a>.</p>
+
 ## Drei Punkte der Armbinde
 
 <figure>
@@ -125,20 +130,30 @@ Nimm den Fuß nur dort, wo wirklich jemand spricht: Zitate, Stimmen von Mitglied
 <circle cx="202.0722" cy="304.0596" r="12.4528"/>
 <circle cx="237.1665" cy="293.1916" r="12.4528"/>
 </svg>
-<figcaption>Die drei Punkte von der Armbinde der Person im Logo. Eine Datei zum Herunterladen geben wir erst frei, wenn der Verein entschieden hat.</figcaption>
+<figcaption>Die drei Punkte von der Armbinde der Person im Logo, so gedreht wie dort.</figcaption>
 </figure>
 
-Die gelbe Armbinde mit drei schwarzen Punkten ist in Deutschland das Verkehrsschutzzeichen blinder Menschen. Sie ist kein Schmuck, sondern ein Zeichen, auf das sich Menschen im Straßenverkehr verlassen. Wir gehen mit diesem Motiv deshalb besonders vorsichtig um.
+- [Drei Punkte <span class="file-link-details">(SVG, 1&#8239;KB)</span>](/brand/motifs/three-dots.svg){.file-link}
 
-Im System kommen die drei Punkte bisher nicht vor. Wir schlagen vor, sie nur dort zu verwenden, wo sie etwas bedeuten:
+Die gelbe Armbinde mit drei schwarzen Punkten ist in Deutschland ein Verkehrsschutzzeichen. Menschen mit einer körperlichen Behinderung dürfen sich mit ihr im Straßenverkehr kenntlich machen. Bekannt ist sie vor allem als Zeichen blinder und sehbehinderter Menschen. Wer sie trägt, verlässt sich darauf, dass andere sie erkennen und Rücksicht nehmen. Sie ist also kein Schmuck, sondern ein Zeichen mit Gewicht. Die Person in unserem Logo trägt diese Armbinde. Die drei Punkte stehen dort gedreht. So bleibt das Zeichen erkennbar, und doch ist unser Motiv nicht das Zeichen selbst.
+
+Wir verwenden die drei Punkte – immer mit Respekt vor den Menschen, für die das Zeichen steht. Frag dich vor jedem Einsatz: Fände eine blinde Person, die die Armbinde im Alltag trägt, diesen Einsatz angemessen?
+
+Passende Einsätze:
 
 - als Schrittanzeige, wenn ein Ablauf genau drei Schritte hat
-- als Seitenanzeige in Folien und Bildstrecken
-- im Abspann von Videos, wo sich die drei Punkte zum Logo zusammenfügen
+- als Abschluss eines Videos, wenn sich die drei Punkte zur Armbinde im Logo fügen
+- als ruhiges Zeichen am Rand von Titelseiten, Plakaten und Folien, die sich mit Sehen und Blindheit befassen
 
-Die Punkte sind dann schwarz auf Gelb, wie auf der echten Armbinde. Sie werden nie verspielt, nie als Gesicht, nie als Ersatz für „…“ und nie als Symbol für ein Menü mit weiteren Befehlen eingesetzt.
+Die Punkte stehen dunkel auf Gelb wie auf der echten Armbinde oder einfarbig in der Farbe des Textes. Sie behalten immer die Anordnung aus dem Logo.
 
-<p><strong>Vorschlag – noch nicht beschlossen.</strong> Ob und wo wir das Zeichen blinder Menschen als Motiv verwenden, entscheiden wir nicht allein. Wir fragen blinde Mitglieder und den Deutschen Blinden- und Sehbehindertenverband (DBSV), bevor die drei Punkte irgendwo auftauchen.</p>
+Tu das nicht:
+
+- die Punkte verspielt einsetzen, etwa als Gesicht, hüpfend oder als Figur
+- die Punkte als Auslassungspunkte „…“ oder als Symbol für ein Menü mit weiteren Befehlen verwenden
+- Menschen mit dem Zeichen markieren, etwa in Fotos, Grafiken oder Listen
+- das Zeichen mit Mitleid, Gefahr oder Spendendruck verbinden
+- gelbe Armbinden, Anstecker, Taschen, Kleidung oder Aufkleber mit drei schwarzen Punkten herstellen, auch solche für Fahrräder oder Autos. Im Straßenverkehr dürfen nur Menschen mit einer körperlichen Behinderung das Zeichen tragen, und an Fahrzeugen ist es ganz verboten.
 
 ## Abgerundete Streifen
 
@@ -152,18 +167,22 @@ Die Punkte sind dann schwarz auf Gelb, wie auf der echten Armbinde. Sie werden n
 <path d="M345.0722,190.286c-8.8679,0-8.3774-19.4717,0-19.4717l83.9622,1.2076c.9767,5.7469,1.3378,11.9062,1.4021,18.2642h-85.3643Z"/>
 <path d="M311.0344,156.3992c-6.4151,0-7.6226-17.6981,0-18.3396l112.9811.6415c3.1448,7.8131,4.2342,13.1445,4.6793,17.6981h-117.6604Z"/>
 </svg>
-<figcaption>Punkte und abgerundete Streifen aus dem Logo, wie eine Liste. Datei: <a href="/brand/motifs/dots-and-stripes.svg">dots-and-stripes.svg</a>.</figcaption>
+<figcaption>Punkte und abgerundete Streifen aus dem Logo, wie eine Liste.</figcaption>
 </figure>
+
+- [Punkte und Streifen <span class="file-link-details">(SVG, 1&#8239;KB)</span>](/brand/motifs/dots-and-stripes.svg){.file-link}
 
 Oben rechts im Logo stehen Punkte und Streifen wie Zeilen einer Liste. Die Streifen sind an einem Ende abgerundet. Ihre Aufgabe ist Rhythmus und Betonung: Sie ordnen und heben einzelne Wörter hervor.
 
-Im System stecken sie an drei Stellen:
+Die Punkte aus dem Logo sind trotzdem keine Aufzählungszeichen und kein Symbol für „Mehr“ oder ein Menü. Listen behalten die einfachen runden Punkte der Schrift, bei uns in Blau.
 
-- Die Markierung legt einen gelben Streifen hinter das untere Drittel der Wörter. Seine Ränder sind leicht weich, so dass er wie ein echter Textmarker in den Hintergrund übergeht. Der Text behält seine Farbe und bleibt gut lesbar. Im dunklen Modus und auf dem betonten Band wird daraus eine dicke gelbe Unterstreichung, im Druck und in Kontrastmodi eine Unterstreichung.
+Die Streifen stecken im System an drei Stellen:
+
+- Die Markierung legt einen gelben Streifen hinter das untere Drittel der Wörter. Seine Ränder sind leicht weich, sodass er wie ein echter Textmarker in den Hintergrund übergeht. Der Text behält seine Farbe und bleibt gut lesbar. Hinter heller Schrift – im dunklen Modus und auf dem betonten Band – ist der Streifen ein tiefes Gold an derselben Stelle. Im Druck und in Kontrastmodi wird er zur Unterstreichung.
 - Die Dachzeile (`.kicker`) beginnt mit einem kurzen Streifen in Blau, auf dem betonten Band in Gelb.
 - Unter Kennzahlen (`.key-figure-value`) liegt ein Streifen in vier Stufen von Blau nach Gelb (siehe unten).
 
-<div class="example"><div class="example-stage"><div class="stack"><p class="kicker">Unser Logo sagt</p><p class="lead">Wir geben <span class="key-phrase">digitaler Inklusion eine Stimme</span>.</p></div></div><p class="example-caption">Dachzeile mit Streifen und eine Markierung als Betonung der Marke (<code>.key-phrase</code>).</p></div>
+<figure class="example"><div class="example-stage"><div class="stack"><p class="kicker">Unser Logo sagt</p><p class="lead">Wir geben <span class="key-phrase">digitaler Inklusion eine Stimme</span>.</p></div></div><figcaption class="example-caption">Dachzeile mit Streifen und eine Markierung als Betonung der Marke (<code>.key-phrase</code>).</figcaption></figure>
 
 ```html
 <p class="kicker">Unser Logo sagt</p>
@@ -172,17 +191,17 @@ Im System stecken sie an drei Stellen:
 
 Markiere höchstens eine Wortgruppe pro Absatz, wenige pro Seite. Wer alles hervorhebt, hebt nichts hervor. Manche Screenreader sagen bei `<mark>` „markiert“ an. Nimm `<mark>` deshalb nur für Stellen, die für den Inhalt wichtig sind. Für die Betonung eines Schlüsselworts in einer Überschrift oder einem großen Satz nimmst du `<span class="key-phrase">`: Er sieht gleich aus, wird aber nicht angesagt. Mehr dazu bei den [Bausteinen](/digital/bausteine#markierung).
 
-Auf dem betonten Band ist der Text weiß, und weißer Text auf Gelb wäre nicht lesbar. Die Markierung darf dort trotzdem stehen: Sie wird automatisch zu einer dicken gelben Unterstreichung. Lege Streifen auch nicht als gestreiftes Muster über eine Fläche. Gleichmäßige Streifen mit starkem Kontrast sind genau das, was Sehbeschwerden auslöst.
+Du darfst die Markierung auch auf dem betonten Band verwenden. Weil der Text dort weiß ist, wird sie tiefgolden, an derselben Stelle und in derselben Form. Lege aber kein Streifenmuster über eine Fläche (siehe [Regeln für alle Motive](#regeln-fur-alle-motive)).
 
 ## Von Blau nach Gelb
 
-<ul class="swatches"><li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-brand-blue)"></div><div class="swatch-text"><p><strong>Stufe 1: Blau</strong></p><p><code>#1d71b8</code> · <code>--dbf-color-brand-blue</code></p></div></li><li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-blue-500)"></div><div class="swatch-text"><p><strong>Stufe 2: Blau 500</strong></p><p><code>#3887d0</code> · <code>--dbf-color-blue-500</code></p></div></li><li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-blue-300)"></div><div class="swatch-text"><p><strong>Stufe 3: Blau 300</strong></p><p><code>#8cc4f0</code> · <code>--dbf-color-blue-300</code></p></div></li><li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-brand-yellow)"></div><div class="swatch-text"><p><strong>Stufe 4: Gelb</strong></p><p><code>#fcea10</code> · <code>--dbf-color-brand-yellow</code></p></div></li></ul>
+<ul class="swatches swatches-steps"><li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-brand-blue)"></div><div class="swatch-text"><p>Stufe 1</p><p><strong>Blau</strong></p><p><code>#1d71b8</code></p><p><code class="token-name"><span>--dbf-color-</span><span>brand-blue</span></code></p></div></li><li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-blue-500)"></div><div class="swatch-text"><p>Stufe 2</p><p><strong>Blau 500</strong></p><p><code>#3887d0</code></p><p><code class="token-name"><span>--dbf-color-</span><span>blue-500</span></code></p></div></li><li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-blue-300)"></div><div class="swatch-text"><p>Stufe 3</p><p><strong>Blau 300</strong></p><p><code>#8cc4f0</code></p><p><code class="token-name"><span>--dbf-color-</span><span>blue-300</span></code></p></div></li><li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-brand-yellow)"></div><div class="swatch-text"><p>Stufe 4</p><p><strong>Gelb</strong></p><p><code>#fcea10</code></p><p><code class="token-name"><span>--dbf-color-</span><span>brand-yellow</span></code></p></div></li></ul>
 
 Im Logo führt der Ring vom blauen Fuß unten links über Grau zum gelben Segment rechts. Dieser Weg steht für Veränderung: vom Ausgangspunkt zum Ziel. Wir zeigen ihn immer in klaren Stufen, nie als weichen Verlauf. Stufen kann man zählen und benennen, einen Verlauf nicht. Weiche Verläufe sind außerdem eines der häufigsten Merkmale beliebiger, generierter Gestaltung.
 
 Im System zeigt der Streifen unter Kennzahlen diese vier Stufen.
 
-<div class="example"><div class="example-stage"><ul class="key-figures"><li class="key-figure"><p class="key-figure-value">9</p><p class="key-figure-label">Segmente im äußeren Ring des Logos</p><p class="key-figure-source">Quelle: Logo-Datei logo_light.svg</p></li><li class="key-figure"><p class="key-figure-value">3</p><p class="key-figure-label">Punkte auf der Armbinde</p><p class="key-figure-source">Quelle: Logo-Datei logo_light.svg</p></li></ul></div><p class="example-caption">Kennzahlen mit dem Streifen in vier Stufen. Jede Zahl nennt ihre Quelle.</p></div>
+<figure class="example"><div class="example-stage"><ul class="key-figures"><li class="key-figure"><p class="key-figure-value">9</p><p class="key-figure-label">Segmente im äußeren Ring des Logos</p><p class="key-figure-source">Quelle: Logo-Datei logo_light.svg</p></li><li class="key-figure"><p class="key-figure-value">3</p><p class="key-figure-label">Punkte auf der Armbinde</p><p class="key-figure-source">Quelle: Logo-Datei logo_light.svg</p></li></ul></div><figcaption class="example-caption">Kennzahlen mit dem Streifen in vier Stufen. Jede Zahl nennt ihre Quelle.</figcaption></figure>
 
 ```html
 <ul class="key-figures">
@@ -201,10 +220,11 @@ Gelb auf Weiß erreicht nur 1,24&#8239;:&#8239;1. Die gelbe Stufe trägt deshalb
 
 ## Quellen
 
-- GOV.UK (2025): Brand guidelines, Kapitel zum Punkt („dot“). [brand.design-system.service.gov.uk](https://brand.design-system.service.gov.uk/)
-- Forschungsbericht „Human design vs. AI slop“ dieses Design-Systems (2026), Abschnitt 4, `research/human-design-vs-ai-slop.md`.
-- Forschungsbericht „Color, contrast and accessibility“ dieses Design-Systems (2026), Abschnitte 2.5 und 3.1, `research/color-contrast.md`.
-- Wilkins und andere (1984): A neurological basis for visual discomfort. Brain 107(4). [doi.org/10.1093/brain/107.4.989](https://doi.org/10.1093/brain/107.4.989)
-- Haigh und andere (2013): Discomfort and the cortical haemodynamic response to coloured gratings. Vision Research 89.
-- W3C (2023): WCAG&nbsp;2.2, Erfolgskriterien 1.4.1, 1.4.11, 2.2.2 und 2.3.3. [w3.org](https://www.w3.org/TR/WCAG22/)
-- Bundesministerium der Justiz: Fahrerlaubnis-Verordnung, § 2 (Abzeichen blinder Verkehrsteilnehmer). [gesetze-im-internet.de](https://www.gesetze-im-internet.de/fev_2010/__2.html)
+- GOV.UK (2025): [Brand guidelines](https://brand.design-system.service.gov.uk/){lang=en}, Kapitel zum Punkt („<span lang="en">dot</span>“).
+- Forschungsbericht „<span lang="en">Human design vs. AI slop</span>“ dieses Design-Systems (2026): Abschnitt 4, `research/human-design-vs-ai-slop.md`.
+- Forschungsbericht „<span lang="en">Color, contrast and accessibility</span>“ dieses Design-Systems (2026): Abschnitte 2.5 und 3.1, `research/color-contrast.md`.
+- Wilkins und andere (1984): [A neurological basis for visual discomfort](https://doi.org/10.1093/brain/107.4.989){lang=en}. <span lang="en">Brain</span> 107(4), 989–1017.
+- Haigh und andere (2013): [Discomfort and the cortical haemodynamic response to coloured gratings](https://doi.org/10.1016/j.visres.2013.07.003){lang=en}. <span lang="en">Vision Research</span> 89, 47–53.
+- Penacchio und andere (2021): [Visual discomfort and variations in chromaticity in art and nature](https://doi.org/10.3389/fnins.2021.711064){lang=en}. <span lang="en">Frontiers in Neuroscience</span> 15, 711064.
+- W3C (2023): [WCAG&nbsp;2.2](https://www.w3.org/TR/WCAG22/), Erfolgskriterien 1.4.1, 1.4.11, 2.2.2 und 2.3.3.
+- Bundesministerium der Justiz: [Fahrerlaubnis-Verordnung, §&#8239;2 Eingeschränkte Zulassung](https://www.gesetze-im-internet.de/fev_2010/__2.html), Absatz 2 und 3.

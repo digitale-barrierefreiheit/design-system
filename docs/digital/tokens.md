@@ -25,11 +25,12 @@ Im Ordner `tokens/primitive/` stehen die Grundwerte, nach Art getrennt:
 
 | Datei | Inhalt |
 | --- | --- |
-| `color.tokens.json` | Markenfarben, Farbskalen von 50 bis 950 für Blau und Grau, Statusfarben, Diagrammfarben |
+| `color.tokens.json` | Markenfarben, Farbskalen für Blau (50 bis 950) und Neutral (0 bis 950), Gelb 700 und 800 für die Markierung, Statusfarben, Diagrammfarben |
 | `typography.tokens.json` | Schriftfamilien, Schriftstärken, Schriftgrößen, Zeilenabstände |
 | `space.tokens.json` | Abstände auf einem 4-px-Raster, Seitenränder, Mindestgrößen für Bedienelemente |
 | `shape.tokens.json` | Ecken, Linienstärken, Fokusrahmen |
 | `motion.tokens.json` | Dauer und Kurven von Bewegungen |
+| `icon.tokens.json` | Größe der [Symbole](/marke/symbole) im Verhältnis zur Schrift daneben |
 
 Ein Grundwert sieht so aus:
 
@@ -52,9 +53,9 @@ Im Ordner `tokens/semantic/` stehen die Farbrollen, eine Datei pro Modus: `light
 "link": { "$value": "{color.blue.700}" }
 ```
 
-Im dunklen Modus verweist dieselbe Rolle auf `{color.blue.300}`, im Druck auf Anthrazit. Die Rollen sind die eigentliche Schnittstelle: Text, Fläche, Link, Rahmen, Aktion, Fokus und die Statusfarben für Fehler, Warnung, Erfolg und Hinweis.
+Im dunklen Modus verweist dieselbe Rolle auf `{color.blue.300}`, im Druck auf Anthrazit. Die Rollen sind die eigentliche Schnittstelle: Text, Fläche, Link, Rahmen, Aktion, Fokus und die Statusfarben für Fehler, Warnung, Hinweis, Erfolg und „Wichtig“.
 
-<ul class="swatches"><li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-role-action)"></div><div class="swatch-text"><p><strong>Aktion</strong></p><p><code>--dbf-color-role-action</code></p><p>Hell: <code>blue-700</code> · dunkel: <code>blue-300</code></p></div></li><li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-role-surface-calm)"></div><div class="swatch-text"><p><strong>Ruhiges Band</strong></p><p><code>--dbf-color-role-surface-calm</code></p><p>Hell: <code>blue-75</code> · dunkel: <code>neutral-900</code></p></div></li><li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-role-surface-emphasis)"></div><div class="swatch-text"><p><strong>Betontes Band</strong></p><p><code>--dbf-color-role-surface-emphasis</code></p><p>Hell: <code>blue-800</code> · dunkel: <code>blue-900</code></p></div></li></ul>
+<ul class="swatches"><li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-role-action)"></div><div class="swatch-text"><p><strong>Aktion</strong></p><p><code class="token-name"><span>--dbf-color-role-</span><span>action</span></code></p><p>Hell: <code>blue-700</code></p><p>Dunkel: <code>blue-300</code></p></div></li><li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-role-surface-calm)"></div><div class="swatch-text"><p><strong>Ruhiges Band</strong></p><p><code class="token-name"><span>--dbf-color-role-</span><span>surface-calm</span></code></p><p>Hell: <code>blue-75</code></p><p>Dunkel: <code>neutral-900</code></p></div></li><li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-role-surface-emphasis)"></div><div class="swatch-text"><p><strong>Betontes Band</strong></p><p><code class="token-name"><span>--dbf-color-role-</span><span>surface-emphasis</span></code></p><p>Hell: <code>blue-800</code></p><p>Dunkel: <code>blue-900</code></p></div></li></ul>
 
 Diese Felder zeigen die Rollen im aktuellen Modus deines Geräts. Stellst du dein Gerät auf den dunklen Modus um, ändern sich die Farben.
 
@@ -171,14 +172,22 @@ public enum DbfTokens {
 
 ## Flächen setzen Rollen neu
 
-Eine Fläche mit eigener Hintergrundfarbe bestimmt die Farbrollen für alles, was auf ihr steht. Das betonte Band `.band-emphasis` ist marineblau. Es setzt deshalb die Rolle für Text auf Weiß, die Rolle für Aktionen auf ein helles Blau und die Rolle für Schrift auf Aktionen auf Neutral 950:
+Eine Fläche mit eigener Hintergrundfarbe bestimmt die Farbrollen für alles, was auf ihr steht. Das betonte Band `.band-emphasis` ist im hellen Modus Marineblau, im dunklen Modus Blau 900. Es setzt die Rollen deshalb neu, unter anderem so: `text` verweist auf Weiß, `action` auf ein helles Blau und `on-action` auf Neutral 950. Alle Rollen, die das Band ändert, stehen gesammelt in der <span lang="en">Utility</span>-Klasse `roles-emphasis`. Sie gehört nicht ins Markup: Das Band bindet sie mit `@apply` ein, ebenso die Meldung „Wichtig“:
 
 ```css
-.band-emphasis {
+/* packages/css/reference.css, Auszug */
+@utility roles-emphasis {
   --dbf-color-role-background: var(--dbf-color-role-surface-emphasis);
   --dbf-color-role-text: var(--dbf-color-role-emphasis-text);
   --dbf-color-role-action: var(--dbf-color-role-emphasis-action);
   --dbf-color-role-on-action: var(--dbf-color-role-emphasis-on-action);
+  /* … dazu Überschrift, Nebentext, Links und ihre Farbe unter dem Mauszeiger,
+     die Farbe von Aktionen unter dem Mauszeiger, Rahmen, Ornamente und Markierung */
+}
+
+/* packages/css/bricks/layout.css, Auszug */
+.band-emphasis {
+  @apply roles-emphasis bg-surface-emphasis;
 }
 ```
 
@@ -196,8 +205,8 @@ Ein Button, ein Link oder eine Überschrift im Band muss davon nichts wissen. Je
 
 ## Quellen
 
-- W3C Design Tokens Community Group (2025): Design Tokens Format Module 2025.10. [w3.org: Design Tokens Format Module 2025.10](https://www.w3.org/community/reports/design-tokens/CG-FINAL-format-20251028/)
-- W3C Design Tokens Community Group (2025): Design tokens specification reaches first stable version. [w3.org: Design tokens specification reaches first stable version](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/)
-- Tailwind Labs (2026): Theme variables – `@theme` und `inline`. [tailwindcss.com: Theme variables](https://tailwindcss.com/docs/theme)
-- W3C (2023): WCAG 2.2, Erfolgskriterien 1.4.6 Kontrast (erweitert), 1.4.11 Nicht-Text-Kontrast und 2.4.13 Fokus-Darstellung. [w3.org: WCAG 2.2](https://www.w3.org/TR/WCAG22/)
-- Google (2026): Compose Material 3 – Release Notes. [developer.android.com: Compose Material 3 releases](https://developer.android.com/jetpack/androidx/releases/compose-material3)
+- W3C <span lang="en">Design Tokens Community Group</span> (2025): [Design Tokens Format Module 2025.10](https://www.w3.org/community/reports/design-tokens/CG-FINAL-format-20251028/){lang=en}.
+- W3C <span lang="en">Design Tokens Community Group</span> (2025): [Design tokens specification reaches first stable version](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/){lang=en}.
+- Tailwind Labs (2026): [Theme variables](https://tailwindcss.com/docs/theme){lang=en} – `@theme` und `inline`.
+- W3C (2023): [WCAG&nbsp;2.2](https://www.w3.org/TR/WCAG22/), Erfolgskriterien 1.4.6, 1.4.11 und 2.4.13.
+- Google (2026): [Compose Material 3 – Release Notes](https://developer.android.com/jetpack/androidx/releases/compose-material3){lang=en}.

@@ -4,6 +4,7 @@
  * e.g. `<style scoped>` blocks of Vue components.
  */
 @import './theme.css';
+@import './icons.css';
 
 @custom-variant dark (@media screen and (prefers-color-scheme: dark));
 @custom-variant forced (@media (forced-colors: active));
@@ -17,27 +18,19 @@
 }
 
 /*
- * Text marker in the shape of the logo's stripes: a yellow stripe with round ends, drawn behind
- * the lower part of the text, line by line. Its edges are slightly soft, so it flows into the
- * background like a real text marker (D-027). The text keeps its color, which also meets the
- * contrast requirements on the yellow. No inline padding: the text stays flush with the grid.
+ * Text marker in the shape of the logo's stripes: a stripe with round ends, drawn behind the lower
+ * part of the text, line by line. Its edges are slightly soft, so it flows into the background
+ * like a real text marker (D-027). Same shape and position in every mode (Review 1): the role
+ * `marker` is the brand yellow behind dark text and a deep gold behind light text (dark mode,
+ * emphasis band), so the text keeps its color and at least 7 : 1. No inline padding: the text
+ * stays flush with the grid. Print and contrast themes underline instead.
  */
-/* Marker as a thick yellow underline: used where light text would sit on the yellow stripe. */
-@utility marker-underline {
-  background-image: none;
-  text-decoration-line: underline;
-  text-decoration-color: var(--dbf-color-role-accent);
-  text-decoration-thickness: 0.14em;
-  text-underline-offset: 0.18em;
-  text-decoration-skip-ink: none;
-}
-
 @utility marker {
   --marker-height: 0.42em;
   background-image:
-    radial-gradient(closest-side, var(--dbf-color-role-accent) 55%, transparent),
-    radial-gradient(closest-side, var(--dbf-color-role-accent) 55%, transparent),
-    linear-gradient(transparent, var(--dbf-color-role-accent) 28% 72%, transparent);
+    radial-gradient(closest-side, var(--dbf-color-role-marker) 55%, transparent),
+    radial-gradient(closest-side, var(--dbf-color-role-marker) 55%, transparent),
+    linear-gradient(transparent, var(--dbf-color-role-marker) 28% 72%, transparent);
   background-repeat: no-repeat;
   background-size:
     var(--marker-height) var(--marker-height),
@@ -60,6 +53,24 @@
   @media (forced-colors: active) {
     background-image: none;
     text-decoration: underline 0.12em;
+    /* The words keep the colour of their text: browsers would otherwise give `mark` the system
+       colour MarkText, black also on the black page of a dark theme, where the words vanish. */
+    forced-color-adjust: preserve-parent-color;
+  }
+}
+
+/*
+ * A stripe or bar of the brand drawn as a background, such as the stripe before a kicker. Browsers
+ * leave out backgrounds on paper and in contrast themes, which would leave its space empty: on
+ * paper it prints in the color the print roles give it, and in contrast themes it takes the color
+ * of the text beside it. Plain declarations only, because components apply it to ::before.
+ */
+@utility ornament-fill {
+  print-color-adjust: exact;
+
+  @media (forced-colors: active) {
+    forced-color-adjust: preserve-parent-color;
+    background: currentColor;
   }
 }
 
@@ -94,6 +105,16 @@
   }
 }
 
+@utility motif-three-dots {
+  background-color: currentColor;
+  mask: url('./motifs/three-dots.svg') no-repeat center / contain;
+
+  /* Decorative: contrast themes show no motifs. */
+  @media (forced-colors: active) {
+    display: none;
+  }
+}
+
 @utility motif-dots-and-stripes {
   background-color: currentColor;
   mask: url('./motifs/dots-and-stripes.svg') no-repeat center / contain;
@@ -104,7 +125,112 @@
   }
 }
 
+/*
+ * Symbols (docs/marke/symbole.md) in the current text color, drawn through a mask, so that they
+ * follow every color role and mode. Unlike motifs, symbols carry meaning: they are printed, and
+ * contrast themes show them in the system color of their context – text, link, button or disabled
+ * control. The shapes are the utilities `icon-<name>` in icons.css, generated from icons/icons.json.
+ */
+@utility icon-mask {
+  display: inline-block;
+  flex-shrink: 0;
+  background-color: currentColor;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+  print-color-adjust: exact;
+
+  /*
+   * Contrast themes force backgrounds to the canvas color: paint the symbol in a system color.
+   * The color of the context (links, buttons, disabled controls) is set by `.icon` and by
+   * components that draw a symbol on ::before or ::after: nested context selectors such as
+   * `:any-link &` compile to an empty `:is()` on pseudo-elements.
+   */
+  @media (forced-colors: active) {
+    forced-color-adjust: none;
+    background-color: CanvasText;
+  }
+}
+
+/*
+ * Color roles of the surfaces for the content on them. A surface overrides every role it changes
+ * (tests/unit/contrast.spec.ts reads these blocks and follows `@apply`). Used by the bands and by
+ * the notices.
+ */
+@utility roles-calm {
+  --dbf-color-role-background: var(--dbf-color-role-surface-calm);
+  --dbf-color-role-link: var(--dbf-color-role-calm-link);
+  /* Muted text reaches only 6.9 : 1 on the calm surface; text keeps AAA there. */
+  --dbf-color-role-text-muted: var(--dbf-color-role-text);
+}
+
+@utility roles-emphasis {
+  --dbf-color-role-background: var(--dbf-color-role-surface-emphasis);
+  --dbf-color-role-text: var(--dbf-color-role-emphasis-text);
+  --dbf-color-role-heading: var(--dbf-color-role-emphasis-text);
+  --dbf-color-role-link: var(--dbf-color-role-emphasis-link);
+  --dbf-color-role-link-hover: var(--dbf-color-role-emphasis-link);
+  --dbf-color-role-action: var(--dbf-color-role-emphasis-action);
+  --dbf-color-role-action-hover: var(--dbf-color-role-emphasis-action-hover);
+  --dbf-color-role-on-action: var(--dbf-color-role-emphasis-on-action);
+  --dbf-color-role-border: color-mix(in oklab, var(--dbf-color-role-emphasis-text) 35%, transparent);
+  --dbf-color-role-text-muted: var(--dbf-color-role-emphasis-text);
+  --dbf-color-role-border-control: var(--dbf-color-role-emphasis-link);
+  --dbf-color-role-ornament: var(--dbf-color-role-emphasis-ornament);
+  --dbf-color-role-ornament-text: var(--dbf-color-role-emphasis-ornament);
+  /* Yellow behind white text would be unreadable: the marker turns deep gold (7 : 1). */
+  --dbf-color-role-marker: var(--dbf-color-role-emphasis-marker);
+}
+
+/*
+ * Notices: the four status types sit on the tinted surface of their type and keep the calm roles
+ * (dark links, muted text as text); the important notice is a small emphasis surface.
+ */
+@utility roles-notice-error {
+  @apply roles-calm;
+  --dbf-color-role-background: var(--dbf-color-role-error-surface);
+}
+
+@utility roles-notice-warning {
+  @apply roles-calm;
+  --dbf-color-role-background: var(--dbf-color-role-warning-surface);
+}
+
+@utility roles-notice-info {
+  @apply roles-calm;
+  --dbf-color-role-background: var(--dbf-color-role-info-surface);
+}
+
+@utility roles-notice-success {
+  @apply roles-calm;
+  --dbf-color-role-background: var(--dbf-color-role-success-surface);
+}
+
+@utility roles-notice-important {
+  @apply roles-emphasis;
+  --dbf-color-role-background: var(--dbf-color-role-important-surface);
+}
+
 /* Full width of the page content with the side gutter. */
+/*
+ * Fluid sizes of the headings, from the narrowest to the widest screen. The elements h1 to h3 take
+ * them (base.css); a heading whose level differs from its role, such as the title of a page shown
+ * as an example, takes the size of its role.
+ */
+@utility heading-1 {
+  @apply tracking-display;
+  font-size: clamp(var(--dbf-text-size-min-h1), 1.4rem + 3.6vw, var(--dbf-text-size-h1));
+}
+
+@utility heading-2 {
+  @apply tracking-display;
+  font-size: clamp(var(--dbf-text-size-min-h2), 1.3rem + 2vw, var(--dbf-text-size-h2));
+}
+
+@utility heading-3 {
+  font-size: clamp(var(--dbf-text-size-min-h3), 1.1rem + 1vw, var(--dbf-text-size-h3));
+}
+
 @utility page-width {
   margin-inline: auto;
   max-width: var(--container-page);

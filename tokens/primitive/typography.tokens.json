@@ -92,6 +92,13 @@
         },
         "$description": "Running text (18 px)."
       },
+      "easy-language": {
+        "$value": {
+          "value": 1.25,
+          "unit": "rem"
+        },
+        "$description": "Running text of pages in Leichte Sprache: above the 1.2 em of BITV 2.0 (19.2 px)."
+      },
       "lead": {
         "$value": {
           "value": 1.375,
@@ -234,10 +241,10 @@
       },
       "label": {
         "$value": {
-          "value": 12,
+          "value": 18,
           "unit": "em"
         },
-        "$description": "Labels under key figures."
+        "$description": "Labels under key figures: room for a short sentence in three lines at most."
       }
     }
   },
