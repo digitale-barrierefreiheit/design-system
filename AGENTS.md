@@ -23,7 +23,7 @@ Audience of the association: German-speaking persons with disabilities, politics
   - Manual in **German**, repository in **English** (D-005).
   - Office suite: **Microsoft 365** (D-011).
   - Wording: **„Menschen mit Einschränkungen“**; „Behinderung“ mainly for the legal status (D-012).
-  - Publication: public GitHub repository `digitale-barrierefreiheit/design-system`, manual as a GitHub Page on `design.digitale-barrierefreiheit.org` (D-022), published since Review 1b by the workflow `.github/workflows/pages.yml` (D-055); until the domain points there, at `https://digitale-barrierefreiheit.github.io/design-system/`. Push only when the association asks.
+  - Publication: public GitHub repository `digitale-barrierefreiheit/design-system`, manual as a GitHub Page on `design.digitale-barrierefreiheit.org` (D-022), published since Review 1b by the workflow `.github/workflows/pages.yml` at `https://design.digitale-barrierefreiheit.org/` (D-055). The workflow takes the base path from the Pages site when it builds: after a change of the custom domain, run it again. Push only when the association asks.
   - Abbreviation **DBF**, technical prefix `dbf`/`Dbf`; namespace `org.digitale-barrierefreiheit` (Java-like: `org.digitale_barrierefreiheit`) or `digitale-barrierefreiheit.org` (D-023).
   - Buttons are rounded at the end they point to: the trailing end by default, the leading end for backward actions, both ends for non-directional ones (D-026).
   - Navigation: no hover or dropdown submenus; navigations are structured lists (D-028).

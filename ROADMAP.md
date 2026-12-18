@@ -59,7 +59,7 @@ Review 1 asks for: direction of look and feel, motifs, color and type decisions,
 - ☑ Start page: „Kommunikation beginnt mit Haltung und Prinzipien“
 - ☑ Publication pulled forward from M4 (D-055): public repository, GitHub Pages workflow with tests and link check, base path for the project page
 - ☑ Calls to action to other websites show the symbol „Externer Link“ instead of their arrow; rounded ends of wrapped buttons no longer cut letters off (`radius-button-end`)
-- ☐ Association: confirm the pale „Wichtig“ and choose how it stands apart from „Hinweis“ and „Achtung“ (D-040, open point); decide D-056 – D-058; send the designer's original logo artwork (D-050); set the DNS record for `design.digitale-barrierefreiheit.org`
+- ☐ Association: confirm the pale „Wichtig“ and choose how it stands apart from „Hinweis“ and „Achtung“ (D-040, open point); decide D-056 – D-058; send the designer's original logo artwork (D-050)
 
 ## M2 – Complete UI component library and digital media ☐ → Review 2
 
@@ -95,6 +95,7 @@ Review 1 asks for: direction of look and feel, motifs, color and type decisions,
 - Legal pages links, final accessibility audit, including the colour of visited links in the Windows contrast themes, checked by hand (headless browsers keep no history)
 - A weekly check of the links to other websites that reports dead sources without blocking a deployment
 - ☑ Public GitHub repository `digitale-barrierefreiheit/design-system` and GitHub Pages workflow (D-022), pulled forward at Review 1b (D-055)
-- Custom domain `design.digitale-barrierefreiheit.org` once the association has set the DNS record; an accessibility statement of the manual itself
+- ☑ Custom domain `design.digitale-barrierefreiheit.org`, live since the first deployment on 2026-12-18 (D-055)
+- An accessibility statement of the manual itself
 - Licences (D-057)
 - Handover to the component-library project and the website, with the findings about the website collected since Review 1 (D-039)

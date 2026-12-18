@@ -40,6 +40,8 @@ jobs:
     permissions:
       contents: read
       pages: read
+    outputs:
+      base_path: ${{ steps.pages.outputs.base_path }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -79,3 +81,19 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v5
+
+      # A build for another base path passes every check of the build but leaves the published page
+      # without its stylesheet, e.g. when the custom domain changes between build and deployment
+      # (D-055). After a change of the custom domain, run the workflow again.
+      - name: Check that the manual was built for the published address
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+          BUILT_FOR: ${{ needs.build.outputs.base_path }}
+        run: |
+          served=$(printf '%s' "$PAGE_URL" | sed -E 's|^https?://[^/]+||; s|/+$||')
+          built=$(printf '%s' "$BUILT_FOR" | sed -E 's|/+$||')
+          if [ "$served" != "$built" ]; then
+            echo "The manual was built for the path '${built:-/}' but is published at $PAGE_URL. Run the workflow again." >&2
+            exit 1
+          fi
+          echo "The manual was built for the path of $PAGE_URL."

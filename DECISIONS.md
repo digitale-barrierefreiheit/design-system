@@ -306,6 +306,8 @@ Decided by the association at Review 1b on 2026-12-18, as a requirement. Besides
 
 Decided by the association at Review 1b on 2026-12-18 ("Please also commit and push your drafts to GitHub so they are available as GitHub page"). This carries out D-022 before Milestone 4: the repository `digitale-barrierefreiheit/design-system` is public, and a GitHub Actions workflow (`.github/workflows/pages.yml`) tests the manual on every push to `main` and publishes it on GitHub Pages. Until the domain `design.digitale-barrierefreiheit.org` points to GitHub Pages (a CNAME record that the association sets), the manual is served at `https://digitale-barrierefreiheit.github.io/design-system/`; the workflow takes the base path from `actions/configure-pages`. The manual keeps marking what is not decided ("Vorschlag – noch nicht beschlossen", "Vorläufig"). Commits carry no co-author lines.
 
+**Custom domain since 2026-12-18.** Right after the first deployment, the custom domain was entered in the repository's Pages settings; its DNS record already pointed to GitHub Pages. The first build, made for the base path `/design-system/` of the project page, was built again for the root of the domain. The manual is served at `https://design.digitale-barrierefreiheit.org/`; the project page redirects there. The deploy job fails when the path of the published address differs from the path the manual was built for; after a change of the custom domain, the workflow runs again.
+
 ## Proposed
 
 Proposals wait for the association's decision at the next milestone review.

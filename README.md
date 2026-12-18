@@ -4,7 +4,7 @@ This repository is the design DNA of **Digitale Barrierefreiheit e.V.**: everyth
 
 The manual itself is written in German; this repository's documents are in English.
 
-**Read the manual:** [digitale-barrierefreiheit.github.io/design-system](https://digitale-barrierefreiheit.github.io/design-system/) – later at `design.digitale-barrierefreiheit.org`. It is a draft: what the association has not decided yet is marked as „Vorschlag – noch nicht beschlossen“.
+**Read the manual:** [design.digitale-barrierefreiheit.org](https://design.digitale-barrierefreiheit.org/). It is a draft: what the association has not decided yet is marked as „Vorschlag – noch nicht beschlossen“.
 
 ## What you find here
 
