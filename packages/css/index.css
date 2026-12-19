@@ -1,7 +1,8 @@
 /*! Design system of Digitale Barrierefreiheit e.V. Copyright (c) 2026 Digitale Barrierefreiheit e.V.
  * MIT License: https://github.com/digitale-barrierefreiheit/design-system/blob/main/LICENSE
- * Not covered: the logo, the word mark, the name and the motifs taken from the logo (./motifs/),
- * which keep all rights reserved. */
+ * Not covered: the logo, the word mark, the name and the motifs taken from the logo, which keep
+ * all rights reserved. The ring files in ./motifs/ may be used and passed on unchanged as part of
+ * this package, in the components that show them (D-063). */
 
 /*
  * Design system of Digitale Barrierefreiheit e.V. for Tailwind CSS v4.

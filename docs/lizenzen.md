@@ -23,7 +23,7 @@ Du darfst diese Teile verwenden, verändern und weitergeben, auch in Produkten, 
 
 ## Texte und Bilder: <span lang="en">CC&nbsp;BY</span>&nbsp;4.0 {#texte-und-bilder}
 
-Die Texte und Bilder dieses Handbuchs stehen unter der Lizenz [Creative Commons Namensnennung&nbsp;4.0 International](https://creativecommons.org/licenses/by/4.0/deed.de) (<span lang="en">CC&nbsp;BY</span>&nbsp;4.0), soweit diese Seite nichts anderes sagt. Du darfst sie verwenden, bearbeiten und weitergeben, auch in Produkten, die Geld kosten. Nenne dabei die Quelle, zum Beispiel so:
+Die Texte und Bilder dieses Handbuchs stehen unter der Lizenz [Creative Commons Namensnennung&nbsp;4.0 International](https://creativecommons.org/licenses/by/4.0/deed.de) (<span lang="en">CC&nbsp;BY</span>&nbsp;4.0), soweit diese Seite nichts anderes sagt. Das gilt auch für unsere englischen Texte im Repository, etwa die Forschungsberichte und das Protokoll unserer Entscheidungen. Du darfst alle diese Texte und Bilder verwenden, bearbeiten und weitergeben, auch in Produkten, die Geld kosten. Nenne dabei die Quelle, zum Beispiel so:
 
 <figure class="example"><div class="example-stage">
 <p>Design-System von Digitale Barrierefreiheit e.V.<br>
@@ -32,7 +32,7 @@ Lizenz: <span lang="en">CC&nbsp;BY</span>&nbsp;4.0<br>
 creativecommons.org/<wbr>licenses/<wbr>by/<wbr>4.0/<wbr>deed.de</p>
 </div><figcaption class="example-caption">Beispiel für eine Quellenangabe: Titel, Adresse, Lizenz und Adresse der Lizenz.</figcaption></figure>
 
-Online kannst du „<span lang="en">CC&nbsp;BY</span>&nbsp;4.0“ stattdessen mit der Lizenz verlinken. Hast du etwas verändert, schreib das dazu, zum Beispiel „gekürzt“ oder „bearbeitet“.
+Für einen Text aus dem Repository nenne die Adresse des Repositorys statt der Adresse des Handbuchs. Online kannst du „<span lang="en">CC&nbsp;BY</span>&nbsp;4.0“ mit der Lizenz verlinken, statt ihre Adresse auszuschreiben. Hast du etwas verändert, schreib das dazu, zum Beispiel „gekürzt“ oder „bearbeitet“.
 
 ## Ausgenommen: Logo, Name und Motive
 
@@ -46,7 +46,7 @@ Logo, Name und Motive zeigen, dass etwas vom Verein kommt. Wer für den Verein g
 
 Das Symbol „Wichtig“ ist nach der Sprechblase gezeichnet, aber ein Symbol wie die anderen. Es steht unter der <span lang="en">MIT-</span>Lizenz.
 
-Zwei Bausteine des CSS-Pakets zeigen den Ring aus dem Logo: das betonte Band (`.band-emphasis`) und der Button, während er lädt (`aria-busy`). Die Dateien der Motive gehören nicht zur <span lang="en">MIT-</span>Lizenz. Nutzt du das Paket nicht für den Verein, ersetze sie durch eigene Formen oder frag den Verein.
+Das CSS-Paket zeigt den Ring aus dem Logo an zwei Stellen: im betonten Band (`.band-emphasis`) und im Button, während er lädt (`aria-busy`). Die Dateien dieses Rings stehen nicht unter der <span lang="en">MIT-</span>Lizenz. Du darfst sie trotzdem als Teil des Pakets verwenden und weitergeben, auch wenn du nicht für den Verein gestaltest. Dabei müssen sie unverändert bleiben, und der Ring darf nur an diesen beiden Stellen erscheinen (Entscheidung D&#8209;063). Außerhalb des Pakets bleibt der Ring dem Verein vorbehalten wie alle Motive.
 
 ## Was von anderen stammt
 

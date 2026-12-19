@@ -22,7 +22,7 @@ Dein Projekt bindet Tailwind CSS selbst ein, und zwar genau einmal. In die zentr
 
 Danach stehen Schriften, Farben, Abstände, Fokusrahmen und alle Bausteine bereit. Heller und dunkler Modus, Druck und Kontrastmodi von Windows sind schon eingebaut.
 
-Das Paket steht unter der <span lang="en">MIT-</span>Lizenz, einer kurzen, weit verbreiteten Lizenz für Software. Du darfst es auch für eigene Projekte verwenden. Nur die Motive aus dem Logo, etwa den Ring im betonten Band, ersetzt du dann durch eigene Formen oder fragst den Verein. Was sonst gilt, auch für die Schriften, steht unter [Lizenzen](/lizenzen).
+Das Paket steht unter der <span lang="en">MIT-</span>Lizenz, einer kurzen, weit verbreiteten Lizenz für Software. Du darfst es auch für eigene Projekte verwenden. Eine Ausnahme ist der Ring aus dem Logo im betonten Band und im Ladezeichen des Buttons: Er steht nicht unter dieser Lizenz. Du darfst ihn trotzdem als Teil des Pakets verwenden und weitergeben, aber nur unverändert und nur dort, wo das Paket ihn zeigt. Was sonst gilt, etwa für die Schriften, steht unter [Lizenzen](/lizenzen).
 
 ### Im Markup nur sprechende Klassen
 

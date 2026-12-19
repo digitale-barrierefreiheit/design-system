@@ -114,17 +114,19 @@ function brokenWordsInCallsToAction(page: Page): Promise<string[]> {
   })
 }
 
-/* On a phone at 200 % text size or 200 % zoom, the call to action of the start page breaks
-   between its words only. Below 13 rem of width its label gets more room (button.css), enough for
-   a word of ten letters such as „Prinzipien“ on a phone of 360 px. Zoom is the same as a page of
-   half the width in CSS px at normal text size. The widths around the threshold are checked too:
-   415 and 416 px at 200 % text, 207 and 208 CSS px at 200 % zoom. 320 px at 200 % is as narrow as
-   160 px at normal size, below the reflow rule, and is left out. */
+/* On a phone at 200 % text size or 200 % zoom, a call to action as wide as the text column breaks
+   between its words only. Below 13 rem of width its label gets more room (button.css), enough for a
+   word as wide as „Prinzipien“ on a phone of 360 px. The test gives the call to action of the start
+   page such a label, „Haltung und Prinzipien lesen“, because its own label („Wofür wir stehen“,
+   D-062) has only short words. Zoom is the same as a page of half the width in CSS px at normal
+   text size. The widths around the threshold are checked too: 415 and 416 px at 200 % text, 207
+   and 208 CSS px at 200 % zoom. 320 px at 200 % is as narrow as 160 px at normal size, below the
+   reflow rule, and is left out. */
 for (const [setting, size, widths] of [
   ['200 % text size', 32, [360, 375, 384, 389, 390, 412, 415, 416, 430]],
   ['200 % zoom', 16, [180, 187, 195, 196, 206, 207, 208, 215]],
 ] as const) {
-  test(`at ${setting} on phones, the call to action of the start page keeps its words whole`, async ({
+  test(`at ${setting} on phones, a call to action as wide as the column keeps its words whole`, async ({
     page,
   }) => {
     await setTextSize(page, size)
@@ -133,6 +135,9 @@ for (const [setting, size, widths] of [
       await page.setViewportSize({ width, height: 900 })
       await page.goto('/')
       await page.evaluate(() => document.fonts.ready)
+      await page.locator('.home-intro .call-to-action').evaluate((link) => {
+        link.textContent = 'Haltung und Prinzipien lesen'
+      })
       broken.push(...(await brokenWordsInCallsToAction(page)).map((word) => `${width} px: ${word}`))
     }
     expect(broken).toEqual([])

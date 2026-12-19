@@ -16,8 +16,8 @@ Log of the decisions that shape the design system. Each entry states the decisio
 | D-056 | 2026-12-18 | proposed by the agent after Review 1b |
 | D-057, D-058 | 2026-12-18 | proposed by the agent after Review 1b; decided by the association on 2026-12-18, as proposed |
 | D-059, D-060 | 2026-12-18 | decided by the association (the open questions of the typography page; D-060 as the agent recommended) |
-| D-061 | 2026-12-19 | proposed by the agent (the open question of the colours page) |
-| D-062 | 2026-12-19 | proposed by the agent (a finding of the design critic on a decided label) |
+| D-061, D-062 | 2026-12-19 | proposed by the agent; decided by the association on 2026-12-19 (D-061 as proposed; D-062 with the association's own wording of the label) |
+| D-063 | 2026-12-19 | decided by the association (the licence questions left open by D-057) |
 
 ## Decided
 
@@ -366,6 +366,27 @@ Decided by the association on 2026-12-18 ("18px"), answering an open question of
 
 Decided by the association on 2026-12-18 ("as you recommend"), answering the other open question of the typography page since Milestone 1: whether Facit's alternate `l.alt`, the l with a tail, which Facit offers only through `aalt` and the glyph panel, replaces the plain `l` in the whole document or only in body text and forms. The agent recommended the whole document: in every text set in Facit – headings, body text, tables, captions and forms – `l` becomes `l.alt`. Reasons: Inter carries its l with a tail (`cv05`, D-015) in every text on screens, so paper and screen look alike; headings, names and short labels are where letters have the least context around them; and one saved query for the whole document is simpler and safer than a choice by paragraph style. The query runs again before every PDF export, because new text gets the plain `l`. Word cannot reach `l.alt` (Facit has no stylistic set for it); which typeface the Word templates use is settled with the templates in Milestone 3.
 
+### D-061 Paper tone of long reports and eBooks: pure white
+
+**Proposal** (answers the open question of the colours page since Milestone 1: pure white, or a very slightly warm white such as `#fbfaf7` for long reports and eBooks). The agent proposes pure white. The evidence for a warm tone is weak: a single online study found slightly better reading on warm backgrounds than on cool ones, for readers with and without dyslexia (Rello and Bigham 2017, n = 341; `research/color-contrast.md`, background tints and open question 5); it compared tints, not white against a nearly white tone, and the contrast lost is negligible either way. Against a tone of the association's own: on paper the stock decides the tone, and a printed tint costs an extra colour or turns into a raster; eBook readers set their own background and override a tone in the document; a second white is one more value to keep in step across Word, InDesign and the screen. If a special print wants a warm tone, the print shop chooses a warm paper; the file stays white.
+
+**Decided by the association on 2026-12-19** ("Pure white"), as proposed: long reports and eBooks get no paper tone of their own; the file stays pure white, and a warm effect in print comes from the paper. Applied on the colours page (section „Papier“), whose open question is closed.
+
+### D-062 Label of the start page's call to action
+
+**Proposal** (a finding of the design critic on the decision of 2026-12-18 to introduce the call to action with the sentence „Kommunikation beginnt mit Haltung und Prinzipien.“ and to give it the short label „Haltung und Prinzipien lesen“). On the most common phone widths, from 340 to 400 px, the sentence breaks before „Haltung und Prinzipien.“, which then stands directly above the button's „Haltung und Prinzipien lesen“: the same words twice in a row, made by the line break rather than by the design. On wide screens and on paper the repetition reads as intended, a statement followed by the action. No spacing, line break or no-break space removes it. Options: (a) keep the label and accept the repetition on phones; (b) the label „Lesen, wofür wir stehen“, the start page's own description of the target page in „Wo du anfängst“. With (b) the sentence still names „Haltung“, as the association asked at Review 1b; the label fits on one line from 360 px, and at 200 % text its words stay whole even at 320 px. The agent recommends (b). Until the association decides, the start page keeps the decided label.
+
+**Decided by the association on 2026-12-19** ("As you recommended "Wofür wir stehen""): option (b), in the association's own wording. The label is „Wofür wir stehen“, without the „Lesen,“ that the agent had proposed; a call to action already shows by its arrow and its rounded end that it leads somewhere (D-026). The sentence „Kommunikation beginnt mit Haltung und Prinzipien.“ stays above it. The test of the narrow call to action no longer relies on the label of the start page: it sets a label with a wide word itself.
+
+### D-063 Licences of the research, the repository's documents and the ring in the CSS package
+
+Decided by the association on 2026-12-19 ("Yes"), answering the two questions that the application of D-057 left open:
+
+- **Research and documents: CC BY 4.0.** The research digests (`research/`, without its tools, which are code under MIT) and the documents of the repository – `README.md`, `AGENTS.md`, `DECISIONS.md`, `LESSONS.md`, `ROADMAP.md` – are under CC BY 4.0 like the texts of the manual. The agent counted the definitions of the critic agents and of the review skill in `.claude/` as documents of the repository too, and the workflows in `.github/` and the configuration files as code under D-057.
+- **The ring in the CSS package.** Others may use the CSS package with the ring of the logo that two of its components show: the emphasis band (`.band-emphasis`) and the loading button (`.button[aria-busy]`). Applied narrowly, because MIT would let anyone take the ring out and use it anywhere, against the exclusion of the brand in D-057: the motif files in `packages/css/motifs/` may be used and passed on unchanged as part of the package, in the components that show them, also in products that are not the association's. Taken out of the package, the ring stays reserved like every motif. No use may look as if it came from the association or as if the association endorsed it.
+
+The logo, the word mark, the name, the other motifs and the Microsoft 365 templates in `brand/office/`, which carry the logo, stay excluded as decided in D-057. Applied in `README.md`, on the page „Lizenzen“, in the first comment of `packages/css/index.css`, on the pages on the CSS package and on the motifs, and in `AGENTS.md`.
+
 ## Proposed
 
 Proposals wait for the association's decision at the next milestone review.
@@ -381,11 +402,3 @@ Proposals wait for the association's decision at the next milestone review.
 - **Partnerships:** in the long run, paid partnerships with self-advocacy organisations of people with disabilities, which also check images (D-033) and test new symbols (D-048).
 
 After these decisions the manual gets its own page in Leichte Sprache.
-
-### D-061 Paper tone of long reports and eBooks: pure white
-
-**Proposal** (answers the open question of the colours page since Milestone 1: pure white, or a very slightly warm white such as `#fbfaf7` for long reports and eBooks). The agent proposes pure white. The evidence for a warm tone is weak: a single online study found slightly better reading on warm backgrounds than on cool ones, for readers with and without dyslexia (Rello and Bigham 2017, n = 341; `research/color-contrast.md`, background tints and open question 5); it compared tints, not white against a nearly white tone, and the contrast lost is negligible either way. Against a tone of the association's own: on paper the stock decides the tone, and a printed tint costs an extra colour or turns into a raster; eBook readers set their own background and override a tone in the document; a second white is one more value to keep in step across Word, InDesign and the screen. If a special print wants a warm tone, the print shop chooses a warm paper; the file stays white.
-
-### D-062 Label of the start page's call to action
-
-**Proposal** (a finding of the design critic on the decision of 2026-12-18 to introduce the call to action with the sentence „Kommunikation beginnt mit Haltung und Prinzipien.“ and to give it the short label „Haltung und Prinzipien lesen“). On the most common phone widths, from 340 to 400 px, the sentence breaks before „Haltung und Prinzipien.“, which then stands directly above the button's „Haltung und Prinzipien lesen“: the same words twice in a row, made by the line break rather than by the design. On wide screens and on paper the repetition reads as intended, a statement followed by the action. No spacing, line break or no-break space removes it. Options: (a) keep the label and accept the repetition on phones; (b) the label „Lesen, wofür wir stehen“, the start page's own description of the target page in „Wo du anfängst“. With (b) the sentence still names „Haltung“, as the association asked at Review 1b; the label fits on one line from 360 px, and at 200 % text its words stay whole even at 320 px. The agent recommends (b). Until the association decides, the start page keeps the decided label.

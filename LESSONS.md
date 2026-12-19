@@ -2,6 +2,12 @@
 
 Findings of reviews that could recur, and the rules derived from them. Newest first. When a rule proves general, move it into `AGENTS.md`, a checklist or a test and note that here.
 
+## 2026-12-19 – Decisions D-061 to D-063
+
+- **An inserted sentence moves a pronoun** (german-editor). On „Lizenzen“, the new sentence „Sie sind auf Englisch.“ came between the manual's texts and „Du darfst sie verwenden …“, and the permission then read as if it covered only the English texts of the repository; the next paragraph's „stattdessen“ would have changed its reference the same way. Rule: after inserting a sentence, reread the sentence after it; a permission names what it covers („alle diese Texte und Bilder“).
+- **A decision repeated on several pages carries all of its conditions on each** (german-editor). Three pages put the exception of D-063 for the ring in three ways: one dropped „unverändert“, one counted the button among the bricks, and one began, right after „Das Paket steht unter der MIT-Lizenz“, with „Das gilt auch für den Ring“, which reads as if the ring were under MIT. Rule: every page that repeats a decision names its places and all of its conditions in the same words; when the wording changes, search the manual for the decision's number and change every page together. The button is a component, not a brick (`bausteine.md`).
+- **A short rule invites the generic masculine** (german-editor). „… darf jeder mit dem Paket verwenden“ was the only generic masculine of the manual. Rule: „alle“ or „alle, die …“ (`sprache.md`); the pronouns „jeder“ and „keiner“ are a finding.
+
 ## 2026-12-18 – Decisions after Review 1b (end of M1)
 
 - **A shorter label is not yet room** (measurement). The start page's call to action was shortened to „Haltung und Prinzipien lesen“ so that its words would stay whole at 200 % text; measured, „Prinzipien“ needed 162 px but the label had 151 px at 375 px, because the padding and the arrow took 144 px of the button. Rule: before promising that a label fits, measure its longest word against the room inside the component at 200 % text; the call to action now gives its words more room where fewer than 13 rem fit across the screen (`button.css`). The first threshold, 12 rem, was set from measurements at 375 and 390 px only, and turned off at 384 px, where the word still broke (design-critic). Measure a threshold at every width around it, not only at the widths of common phones, and test the widths on both sides of it (`tests/e2e/textsize.e2e.spec.ts`).

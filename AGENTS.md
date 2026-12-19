@@ -36,7 +36,7 @@ Audience of the association: German-speaking persons with disabilities, politics
   - Logo: the dark version uses Blau 400 `#60a3e6` on every dark surface (D-042); blue one-colour version in `#1d71b8` (D-043); two versions with effects for big appearances (D-044).
   - Links open in the same tab; links to other websites carry the symbol and the hidden text „(externer Link)“ (D-052). File sizes in KB and MB with 1 KB = 1,024 bytes (D-053).
   - Besides components, the system specifies layouts – app frames, slides, print – each with the reasons for its layout (D-054).
-  - Licences (D-057, details in `README.md`): MIT for code – CSS, tokens and the outputs generated from tokens and symbols, the symbol manifest and the association's own symbols (also „Wichtig“), the manual's build code and code samples, scripts and tests (`LICENSE`); CC BY 4.0 for the manual's texts and images; the logo, the word mark, the name and the motifs taken from the logo keep all rights reserved, also where the CSS package shows them. Research digests and repository documents are not licensed until the association decides. Material of others keeps its licence; Facit never leaves the computers that hold its licence (D-058).
+  - Licences (D-057, details in `README.md`): MIT for code – CSS, tokens and the outputs generated from tokens and symbols, the symbol manifest and the association's own symbols (also „Wichtig“), the manual's build code and code samples, scripts and tests (`LICENSE`); CC BY 4.0 for the manual's texts and images, the research digests and the repository's documents (D-063); the logo, the word mark, the name and the motifs taken from the logo keep all rights reserved – only the ring files of the CSS package may be used unchanged as part of the package (D-063). Material of others keeps its licence; Facit never leaves the computers that hold its licence (D-058).
 - `LESSONS.md` collects what reviews found and the rules derived from them. Read it before designing; extend it after every review round (see "Improving the system").
 
 ## Design quality
@@ -109,8 +109,8 @@ tests/               Unit tests: contrast of all color roles, symbols up to date
                      or scroll by a column, motifs never behind text, typography, word breaks
                      at 320 px and at 640 px with 200 % text, dashes, links to other websites
                      marked; at 200 % text size (browser setting) no text off the screen at 2560,
-                     1280 and 640 px, and whole words in the start page's call to action on phones,
-                     also at 200 % zoom (e2e/)
+                     1280 and 640 px, and whole words in a call to action as wide as the column
+                     on phones, also at 200 % zoom (e2e/)
 scripts/             Build and review helpers: build-tokens.mjs, build-icons.mjs,
                      sync-docs-assets.mjs, extract-motifs.mjs, screenshots.mjs, check-links.mjs
 .claude/agents/      Critic agents: design-critic, a11y-auditor, brand-guardian, german-editor

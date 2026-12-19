@@ -322,6 +322,7 @@ Für das Logo gibt es bisher keine offiziellen Druckwerte. Wir haben sie aus den
 - Mindestens 100&#8239;g/m² für Textseiten, damit nichts durchscheint. Umschläge und Karten 250 bis 300&#8239;g/m².
 - Kein Dünndruckpapier und kein graues Recyclingpapier.
 - Vor jeder neuen Papiersorte gibt es einen Andruck.
+- Lange Berichte und E-Books bekommen keinen eigenen Papierton: Ihre Dateien bleiben reinweiß (Entscheidung D&#8209;061). Soll ein Druck wärmer wirken, wählt die Druckerei ein warmes Papier.
 
 ## Erzwungene Farben und hoher Kontrast
 
@@ -333,12 +334,6 @@ Manche Menschen stellen in Windows einen Kontrastmodus ein, in Windows 11 heißt
 - Nur Logo und Farbmuster behalten ihre eigenen Farben (`forced-color-adjust: none`). Symbole erscheinen in der Systemfarbe des Worts daneben. Auch die Streifen vor Dachzeilen und unter Kennzahlen nehmen die Farbe der Schrift an, ebenso die Linie neben Zitaten. Motive wie der Bogen des Rings sind Schmuck und verschwinden im Kontrastmodus.
 
 Auch „Kontrast erhöhen“ in macOS, iOS und Android gehört dazu. Eine eigene Farbfassung mit noch höherem Kontrast für diese Einstellung fehlt bisher. Die Forschung empfiehlt sie.
-
-## Offene Fragen
-
-Diesen Punkt muss der Verein noch entscheiden:
-
-- Sollen lange Berichte und E-Books auf Reinweiß stehen oder auf einem ganz leicht warmen Weiß? Die Studienlage ist dünn, es ist eher eine Geschmacksfrage. Wir schlagen Reinweiß vor (Entscheidung D&#8209;061).
 
 ## Quellen
 

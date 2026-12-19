@@ -55,17 +55,17 @@ Review 1 asks for: direction of look and feel, motifs, color and type decisions,
 - ☑ JetBrains Mono embedded in the CSS package, ligatures off
 - ☑ Links to other websites marked by symbol and hidden text; same tab everywhere (D-052); file sizes in KB (D-053)
 - ☑ Leichte Sprache: rules attributed to their sources (BMAS, Netzwerk, DIN draft); recommendations without an own test group (D-056)
-- ☑ Licences: MIT for code and own symbols, CC BY 4.0 for the manual's texts and images, the brand excluded – `LICENSE`, the README and the page „Lizenzen“, linked from the footer (D-057), applied to the letter of the decision; Facit never on servers (D-058)
-- ☑ Start page: the sentence „Kommunikation beginnt mit Haltung und Prinzipien.“ introduces the call to action „Haltung und Prinzipien lesen“, whose words stay whole at 200 % text from 360 px on; the repetition of the phrase on phones is proposed for a decision (D-062)
+- ☑ Licences: MIT for code and own symbols, CC BY 4.0 for the manual's texts and images, the brand excluded – `LICENSE`, the README and the page „Lizenzen“, linked from the footer (D-057), applied to the letter of the decision; research digests and repository documents also CC BY 4.0, the ring files usable as part of the CSS package (D-063); Facit never on servers (D-058)
+- ☑ Start page: the sentence „Kommunikation beginnt mit Haltung und Prinzipien.“ introduces the call to action „Wofür wir stehen“ (D-062); calls to action keep their words whole from 360 px on, at 200 % text and at 200 % zoom
 - ☑ Publication pulled forward from M4 (D-055): public repository, GitHub Pages workflow with tests and link check, base path for the project page
 - ☑ Calls to action to other websites show the symbol „Externer Link“ instead of their arrow; rounded ends of wrapped buttons no longer cut letters off (`radius-button-end`)
 - ☑ Typography: body text stays at 18 px on screens (D-059); Facit's l with a tail in every text set in Facit (D-060)
 - ☑ HTTPS enforced for `design.digitale-barrierefreiheit.org`
-- ☑ Association (2026-12-18): pale „Wichtig“ confirmed (D-040), „du“ kept in Leichte Sprache (D-046), D-057 – D-060 decided
+- ☑ Association (2026-12-18): pale „Wichtig“ confirmed (D-040), „du“ kept in Leichte Sprache (D-046), D-057 – D-060 decided; (2026-12-19) D-061 – D-063 decided
 
 ## M2 – Complete UI component library and digital media ☐ → Review 2
 
-- ☐ Open decisions of the association: D-056 before the Leichte Sprache page; D-061 (paper tone), D-062 (label of the start page's call to action); whether the research digests and the repository's documents get a licence (D-057)
+- ☐ Open decision of the association: D-056 before the Leichte Sprache page
 - Core components from M1: link, text field, checkbox/radio, card
 - Layouts (D-054): app frames (app shells) for the website, web apps and the Android and iOS apps – header, navigation, content, footer, the order in which assistive technology reads them, their behaviour at 320 CSS px and 200 % text – each with the reasons for its layout
 - Remaining components (navigation, tabs, dialog, accordion, table, pagination, forms complete, error summary, toast/snackbar, progress, badges, …)
@@ -92,7 +92,7 @@ Review 1 asks for: direction of look and feel, motifs, color and type decisions,
 - Logo: compare the print values with the designer's original artwork, which the association sends, choose the Pantone spot colour with proof prints, fix the minimum sizes (D-049, D-050)
 - Production specifications (CMYK, Pantone, paper, PDF/X, accessible PDF); check that Facit's `l.alt` is still read as „l“ in a tagged PDF (copying, screen reader, PAC)
 - Typeface of the Word templates: Word cannot set Facit's l with a tail, so either way the association decides anew – Facit with its plain l would be an exception to D-060, Inter for everyone would go beyond D-025, which allows Inter in print where there is no licence for Facit
-- Paper tone of long reports and eBooks: pure white, if the association decides D-061
+- Long reports and eBooks on pure white, without a paper tone of their own (D-061)
 - Printed links: on paper, where the symbol „Externer Link“ is left out, a link to another website shows its address (for example its host after the link text), so that a printed source can still be found
 
 ## M4 – Polish and publication readiness ☐ → Review 4

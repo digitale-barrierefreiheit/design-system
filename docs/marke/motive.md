@@ -30,7 +30,7 @@ Diese Regeln gelten für jedes der fünf Motive.
 - Ein Motiv ist nie selbst ein Bedienelement und trägt nie allein eine Information. Was es zeigt, steht auch im Text.
 - Bewegung nur, wenn im System nicht „Bewegung reduzieren“ eingestellt ist (`prefers-reduced-motion`). Nichts blinkt, nichts bewegt sich länger als fünf Sekunden.
 - Gelb bleibt ein kleiner Akzent: höchstens 10&#8239;% einer Fläche (Entscheidung D&#8209;037).
-- Die Motive gehören zum Auftritt des Vereins, auch dort, wo das CSS-Paket sie zeigt. Alle Rechte an ihnen behält der Verein. Wer nicht für den Verein gestaltet, fragt den Verein vorher. Mehr dazu unter [Lizenzen](/lizenzen#ausgenommen-logo-name-und-motive).
+- Die Motive gehören zum Auftritt des Vereins. Alle Rechte an ihnen behält der Verein. Wer nicht für den Verein gestaltet, fragt den Verein vorher. Eine Ausnahme ist der Ring im betonten Band und im Ladezeichen des Buttons: Als Teil des CSS-Pakets dürfen ihn alle unverändert verwenden. Mehr dazu unter [Lizenzen](/lizenzen#ausgenommen-logo-name-und-motive).
 
 ## Segmentierter Ring
 
