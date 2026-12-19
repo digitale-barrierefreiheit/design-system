@@ -9,8 +9,18 @@
       "surface-calm": {
         "$value": "{color.neutral.900}"
       },
+      "surface-disabled": {
+        "$value": "{color.neutral.900}"
+      },
+      "surface-raised": {
+        "$value": "{color.neutral.900}"
+      },
       "surface-code": {
         "$value": "{color.neutral.900}"
+      },
+      "code-keyword": {
+        "$value": "{color.blue.300}",
+        "$description": "Keywords and the names of elements and properties in code samples. Values keep the color of text: yellow never carries text on light surfaces and stays a small accent in dark mode, as in the focus indicator; amber belongs to warnings."
       },
       "surface-emphasis": {
         "$value": "{color.blue.900}"
@@ -30,12 +40,28 @@
       "link-hover": {
         "$value": "{color.neutral.0}"
       },
+      "link-visited": {
+        "$value": "{color.blue-muted.300}"
+      },
       "calm-link": {
         "$value": "{color.blue.300}",
         "$description": "Links on the calm surface (navy in light mode: 7:1 on pale blue)."
       },
+      "calm-link-hover": {
+        "$value": "{color.neutral.0}",
+        "$description": "Links on the calm surface and in notices under a pointer: one step darker than calm-link in light mode, as link-hover is than link; white in dark mode."
+      },
+      "calm-link-visited": {
+        "$value": "{color.blue-muted.300}"
+      },
       "border": {
         "$value": "{color.neutral.700}"
+      },
+      "emphasis-shadow": {
+        "$value": "{color.blue.800}"
+      },
+      "shadow": {
+        "$value": "{color.neutral.800}"
       },
       "border-control": {
         "$value": "{color.neutral.400}"
@@ -81,6 +107,12 @@
       "focus-outer": {
         "$value": "{color.neutral.950}"
       },
+      "focus-fill": {
+        "$value": "{color.brand.yellow}"
+      },
+      "focus-fill-text": {
+        "$value": "{color.neutral.950}"
+      },
       "emphasis-text": {
         "$value": "{color.neutral.0}"
       },
@@ -94,6 +126,12 @@
         "$value": "{color.blue.200}"
       },
       "emphasis-on-action": {
+        "$value": "{color.neutral.950}"
+      },
+      "emphasis-focus-fill": {
+        "$value": "{color.brand.yellow}"
+      },
+      "emphasis-focus-fill-text": {
         "$value": "{color.neutral.950}"
       },
       "error": {

@@ -11,7 +11,7 @@ platforms: [web, vue, compose, swiftui]
 
 Status: Entwurf. Aussehen und Schnittstelle können sich bis zur Prüfung durch den Verein noch ändern.
 
-<figure class="example"><div class="example-stage"><div class="notice notice-error"><p class="notice-label">Fehler</p><p class="notice-title">Der Antrag wurde nicht gesendet.</p><p>Die Verbindung zum Server ist abgebrochen. Deine Eingaben bleiben erhalten. Versuch es in ein paar Minuten noch einmal.</p></div></div><figcaption class="example-caption">Eine Fehlermeldung mit Art, Titel und Text.</figcaption></figure>
+<figure class="example"><div class="example-stage"><div class="notice notice-error"><p class="notice-label">Fehler</p><p class="notice-title">Der Antrag wurde nicht gesendet.</p><p>Die Verbindung ist abgebrochen. Deine Eingaben bleiben erhalten. Versuch es in ein paar Minuten noch einmal.</p></div></div><figcaption class="example-caption">Eine Meldung der Art „Fehler“ mit Titel und Text.</figcaption></figure>
 
 ## Wann verwenden
 
@@ -24,7 +24,7 @@ Nimm eine Meldung, wenn eine Person etwas wissen muss, das über den normalen In
 
 ## Wann nicht verwenden
 
-- Für Fehler in einem einzelnen Formularfeld: Die Fehlermeldung steht direkt am Feld. Eine Meldung oben im Formular fasst die Fehler nur zusammen. Textfeld und Fehlerübersicht sind noch in Planung.
+- Für Fehler in einem einzelnen Formularfeld: Die Fehlermeldung steht direkt am Feld, wie beim [Textfeld](/komponenten/textfeld). Eine Meldung oben im Formular fasst die Fehler nur zusammen. Diese Fehlerübersicht ist noch in Planung.
 - Für Werbung, Spendenaufrufe oder Einladungen: Dafür gibt es das betonte Band mit einem Aufruf. Eine Meldung ist kein Werbeplatz. Wer sie zu oft sieht, übersieht sie, wenn es darauf ankommt.
 - Für Zitate und hervorgehobene Sätze: Dafür gibt es das Zitat und die Markierung in den [Bausteinen](/digital/bausteine).
 - Für kurze Einblendungen am Rand des Bildschirms, sogenannte Toasts: Sie folgen in einer späteren Etappe. Auch sie verschwinden nie von selbst.
@@ -33,17 +33,15 @@ Nimm eine Meldung, wenn eine Person etwas wissen muss, das über den normalen In
 
 ## Anatomie
 
-<figure class="example"><div class="example-stage"><div class="notice notice-error"><p class="notice-label">Fehler</p><p class="notice-title">Der Antrag wurde nicht gesendet.</p><p>Die Verbindung zum Server ist abgebrochen. Deine Eingaben bleiben erhalten.</p><div class="actions"><button type="button" class="button-secondary">Noch einmal senden</button></div></div></div><figcaption class="example-caption">Eine Meldung mit allen Teilen: Leiste, Fläche, Symbol, Art, Titel, Text und Aktion.</figcaption></figure>
+<figure class="example"><div class="example-stage"><div class="notice notice-error"><p class="notice-label">Fehler</p><p class="notice-title">Der Antrag wurde nicht gesendet.</p><p>Die Verbindung ist abgebrochen. Deine Eingaben bleiben erhalten.</p><div class="actions"><button type="button" class="button-secondary">Noch einmal senden</button></div></div></div><figcaption class="example-caption">Eine Meldung mit allen Teilen: Leiste, Fläche, Symbol, Art, Titel, Text und Aktion.</figcaption></figure>
 
-1. Leiste (bar): 4&#8239;px breit, am Anfang der Meldung, in der Farbe der Art. Wie beim Zitat hebt die Leiste die Meldung vom übrigen Text ab.
-2. Fläche (surface): leicht getönt in der Farbe der Art, bei „Wichtig“ Neutral 50, ein sehr helles Grau. Im dunklen Modus ist sie bei allen Arten Neutral 900.
-3. Symbol (icon): steht vor der Art, in der Farbe der Art.
-4. Art (label): das Wort „Fehler“, „Achtung“, „Hinweis“, „Erledigt“ oder „Wichtig“. Es ist gebaut wie eine Dachzeile: klein, in Semibold und in Großbuchstaben. Wo eine Dachzeile ihren Streifen hat, steht hier das Symbol. Ist der Titel eine Überschrift, steht das Wort in ihr (siehe [Verhalten](#verhalten)).
-5. Titel (title), optional: was passiert ist, in einem Satz.
-6. Text (content): was jetzt zu tun ist. Er darf Links und Listen enthalten.
-7. Aktionen (actions), optional: Buttons oder Links unter dem Text, etwa „Noch einmal senden“.
-
-Die englischen Namen in Klammern sind die Namen in allen Schnittstellen.
+1. Leiste (<span lang="en">bar</span>): 4&#8239;px breit, am Anfang der Meldung, in der Farbe der Art. Wie beim Zitat hebt die Leiste die Meldung vom übrigen Text ab.
+2. Fläche (<span lang="en">surface</span>): leicht getönt in der Farbe der Art, bei „Wichtig“ Neutral 50, ein sehr helles Grau. Im dunklen Modus ist sie bei allen Arten Neutral 900.
+3. Symbol (<span lang="en">icon</span>): steht vor der Art, in der Farbe der Art.
+4. Art (<span lang="en">label</span>): das Wort „Fehler“, „Achtung“, „Hinweis“, „Erledigt“ oder „Wichtig“. Es ist gebaut wie eine Dachzeile: klein, in Semibold und in Großbuchstaben. Wo eine Dachzeile ihren Streifen hat, steht hier das Symbol. Ist der Titel eine Überschrift, steht das Wort in ihr (siehe [Verhalten](#verhalten)).
+5. Titel (<span lang="en">title</span>), optional: was passiert ist, in einem Satz.
+6. Text (<span lang="en">content</span>): was jetzt zu tun ist. Er darf Links und Listen enthalten.
+7. Aktionen (<span lang="en">actions</span>), optional: Buttons oder Links unter dem Text, etwa „Noch einmal senden“.
 
 ## Varianten
 
@@ -57,7 +55,7 @@ Es gibt fünf Arten. Jede hat eine Farbe, ein Symbol und ein Wort. Farbe und Fl�
 | Erfolg<br>`.notice-success` | Haken im Kreis | „Erledigt“ | Eine Aktion hat geklappt. |
 | Wichtig<br>`.notice-important` | Sprechblase aus dem Logo mit Ausrufezeichen | „Wichtig“ | Eine Botschaft des Vereins, die alle sehen sollen. Höchstens eine pro Seite. |
 
-<figure class="example"><div class="example-stage"><div class="stack"><div class="notice notice-error"><p class="notice-label">Fehler</p><p class="notice-title">Der Antrag wurde nicht gesendet.</p><p>Die Verbindung zum Server ist abgebrochen. Deine Eingaben bleiben erhalten.</p></div><div class="notice notice-warning"><p class="notice-label">Achtung</p><p class="notice-title">Du löschst dein Konto.</p><p>Deine Anmeldungen zu Veranstaltungen werden ebenfalls gelöscht. Das lässt sich nicht rückgängig machen.</p></div><div class="notice notice-info"><p class="notice-label">Hinweis</p><p class="notice-title">Du kannst den Antrag auch auf Papier stellen.</p><p>Lade den <a class="file-link" href="#varianten">Mitgliedsantrag <span class="file-link-details">(PDF, 120&#8239;KB)</span></a> herunter und schick ihn per Post an die Geschäftsstelle.</p></div><div class="notice notice-success"><p class="notice-label">Erledigt</p><p class="notice-title">Dein Antrag ist angekommen.</p><p>Du bekommst in den nächsten Tagen eine Bestätigung per E-Mail.</p></div><div class="notice notice-important"><p class="notice-label">Wichtig</p><p class="notice-title">Die Mitgliederversammlung findet online statt.</p><p>Am 14.&nbsp;März um 18&nbsp;Uhr. Den Link zur Teilnahme bekommst du eine Woche vorher per E-Mail. <a href="#varianten">Tagesordnung ansehen</a></p></div></div></div><figcaption class="example-caption">Die fünf Arten untereinander: Fehler, Warnung, Hinweis, Erfolg und Wichtig.</figcaption></figure>
+<figure class="example"><div class="example-stage"><div class="stack"><div class="notice notice-error"><p class="notice-label">Fehler</p><p class="notice-title">Der Antrag wurde nicht gesendet.</p><p>Die Verbindung ist abgebrochen. Deine Eingaben bleiben erhalten.</p></div><div class="notice notice-warning"><p class="notice-label">Achtung</p><p class="notice-title">Du löschst dein Konto.</p><p>Deine Anmeldungen zu Veranstaltungen werden ebenfalls gelöscht. Das lässt sich nicht rückgängig machen.</p></div><div class="notice notice-info"><p class="notice-label">Hinweis</p><p class="notice-title">Du kannst den Antrag auch auf Papier stellen.</p><p>Lade den <a class="file-link" href="https://digitale-barrierefreiheit.org/files/mitgliedsantrag.pdf">Mitgliedsantrag <span class="file-link-details">(PDF, 96&#8239;KB)</span></a> herunter und schick ihn unterschrieben an den Vorstand.</p></div><div class="notice notice-success"><p class="notice-label">Erledigt</p><p class="notice-title">Dein Antrag ist angekommen.</p><p>Der Vorstand entscheidet darüber.</p></div><div class="notice notice-important"><p class="notice-label">Wichtig</p><p class="notice-title">Die Mitgliederversammlung ist verlegt.</p><p>Sie findet am 18.&nbsp;März um 18&nbsp;Uhr statt. Die neue Einladung mit der Tagesordnung bekommst du spätestens zwei Wochen vorher.</p></div></div></div><figcaption class="example-caption">Die fünf Arten untereinander: Fehler, Warnung, Hinweis, Erfolg und Wichtig.</figcaption></figure>
 
 ### Die Farben von „Wichtig“
 
@@ -75,9 +73,9 @@ Das Symbol ist 24&#8239;px groß und wächst mit der Schrift. Eine Meldung hat k
 
 ## Zustände
 
-Eine Meldung selbst hat keine Zustände wie „Zeiger darüber“ oder „gedrückt“. Links und Buttons in ihr haben ihre eigenen Zustände und passen sich der Fläche an. Links sind auf allen fünf Flächen marineblau, im dunklen Modus Blau 300.
+Eine Meldung selbst hat keine Zustände wie „Zeiger darüber“ oder „gedrückt“, und weder „nicht verfügbar“ noch „schreibgeschützt“: Sie ist Text, den man nur liest. Links und Buttons in ihr haben ihre eigenen Zustände und passen sich der Fläche an. Links sind auf allen fünf Flächen marineblau (Blau 800), im dunklen Modus Blau 300. Unter dem Mauszeiger werden sie dunkler (Blau 900), im dunklen Modus weiß, und ihre Unterstreichung wird stärker.
 
-Eine Meldung bleibt stehen, bis ihr Anlass vorbei ist. Eine Fehlermeldung verschwindet, wenn der Fehler behoben ist. Ein Button zum Schließen für Hinweise und Erfolgsmeldungen folgt in der nächsten Etappe, zusammen mit dem Tooltip für Buttons, die nur ein Symbol zeigen.
+Eine Meldung bleibt stehen, bis ihr Anlass vorbei ist. Eine Meldung der Art „Fehler“ verschwindet, wenn der Fehler behoben ist. Ein Button zum Schließen für Hinweise und Erfolgsmeldungen folgt in der nächsten Etappe, zusammen mit dem Tooltip für Buttons, die nur ein Symbol zeigen.
 
 ### Dunkler Modus, Kontrastmodi und Druck
 
@@ -127,26 +125,28 @@ Text, Art und Titel stehen in der normalen Textfarbe. Auf ihrer eigenen getönte
 
 | Paarung | Modus | Kontrast | Anforderung |
 | --- | --- | --- | --- |
-| Text (Anthrazit) auf den fünf Flächen | hell | 11,7 bis 12,1&#8239;:&#8239;1 | 7&#8239;:&#8239;1 (AAA) |
-| Links (Marineblau) auf den fünf Flächen | hell | 9,6 bis 9,9&#8239;:&#8239;1 | 7&#8239;:&#8239;1 (AAA) |
-| Leiste und Symbol auf ihrer Fläche (Rot, Bernstein, Blau, Grün 700) | hell | 6,2 bis 6,9&#8239;:&#8239;1 | 3&#8239;:&#8239;1 |
-| Leiste und Symbol von „Wichtig“ (Marineblau) auf Neutral 50 | hell | 9,9&#8239;:&#8239;1 | 3&#8239;:&#8239;1 |
-| Text (Hellgrau) auf Neutral 900 | dunkel | 11,1&#8239;:&#8239;1 | 7&#8239;:&#8239;1 (AAA) |
-| Links (Blau 300) auf Neutral 900 | dunkel | 7,6&#8239;:&#8239;1 | 7&#8239;:&#8239;1 (AAA) |
-| Leiste und Symbol auf Neutral 900 (Rot, Bernstein, Blau, Grün 300) | dunkel | 7,3 bis 9,2&#8239;:&#8239;1 | 3&#8239;:&#8239;1 |
-| Leiste und Symbol von „Wichtig“ (Gelb) auf Neutral 900 | dunkel | 11,4&#8239;:&#8239;1 | 3&#8239;:&#8239;1 |
+| Text `anthracite` auf den fünf Flächen | hell | 11,7 bis 12,1&#8239;:&#8239;1 | 7&#8239;:&#8239;1 (AAA) |
+| Links `blue-800` auf den fünf Flächen | hell | 9,6 bis 9,9&#8239;:&#8239;1 | 7&#8239;:&#8239;1 (AAA) |
+| Links unter dem Mauszeiger `blue-900` auf den fünf Flächen | hell | 12,6 bis 13,1&#8239;:&#8239;1 | 7&#8239;:&#8239;1 (AAA) |
+| Leiste und Symbol auf ihrer Fläche (`red-700`, `amber-700`, `blue-700`, `green-700`) | hell | 6,2 bis 6,9&#8239;:&#8239;1 | 3&#8239;:&#8239;1 |
+| Leiste und Symbol von „Wichtig“ `blue-800` auf `neutral-50` | hell | 9,9&#8239;:&#8239;1 | 3&#8239;:&#8239;1 |
+| Text `gray-light` auf `neutral-900` | dunkel | 11,1&#8239;:&#8239;1 | 7&#8239;:&#8239;1 (AAA) |
+| Links `blue-300` auf `neutral-900` | dunkel | 7,6&#8239;:&#8239;1 | 7&#8239;:&#8239;1 (AAA) |
+| Links unter dem Mauszeiger `neutral-0` auf `neutral-900` | dunkel | 14,2&#8239;:&#8239;1 | 7&#8239;:&#8239;1 (AAA) |
+| Leiste und Symbol (`red-300`, `amber-300`, `blue-300`, `green-300`) auf `neutral-900` | dunkel | 7,3 bis 9,2&#8239;:&#8239;1 | 3&#8239;:&#8239;1 |
+| Leiste und Symbol von „Wichtig“ `yellow` auf `neutral-900` | dunkel | 11,4&#8239;:&#8239;1 | 3&#8239;:&#8239;1 |
 
 Diese Werte prüfen die automatischen Tests bei jeder Änderung, für alle fünf Flächen, auch für Links, Buttons und Fokusrahmen in der Meldung.
 
 ### Angestrebte Erfolgskriterien
 
-WCAG&nbsp;2.2: 1.3.1 Info und Beziehungen, 1.4.1 Benutzung von Farbe, 1.4.6 Kontrast (erweitert), 1.4.11 Nicht-Text-Kontrast, 2.2.1 Zeiteinteilung anpassbar, 2.2.4 Unterbrechungen, 3.3.1 Fehlererkennung, 3.3.3 Fehlerempfehlung, 4.1.3 Statusmeldungen.
+WCAG&nbsp;2.2: 1.3.1 Info und Beziehungen, 1.4.1 Benutzung von Farbe, 1.4.6 Kontrast (erhöht), 1.4.11 Nicht-Text-Kontrast, 2.2.1 Zeiteinteilung anpassbar, 2.2.4 Unterbrechungen, 3.3.1 Fehlererkennung, 3.3.3 Fehlerempfehlung, 4.1.3 Statusmeldungen.
 
 ## Inhaltliche Richtlinien
 
 - Der Titel sagt, was passiert ist, in einem Satz: „Der Antrag wurde nicht gesendet.“
 - Der Text sagt, was die Person jetzt tun kann: „Versuch es in ein paar Minuten noch einmal.“ Wenn es nichts zu tun gibt, sag auch das.
-- Fehler sind Sache des Systems, nicht der Person (Prinzip 8). Also nicht „Du hast eine ungültige Eingabe gemacht“, sondern „Die Postleitzahl hat fünf Ziffern. Bitte prüfe sie.“
+- Fehler sind Sache des Systems, nicht der Person (Prinzip 8). Also nicht „Du hast eine ungültige Eingabe gemacht“, sondern „Gib die E-Mail-Adresse mit @ ein, etwa name@example.org.“
 - Ruhig bleiben: kein „Ups!“, keine Witze, keine Ausrufezeichen. Wer gerade einen Fehler erlebt, will eine Lösung, keine Unterhaltung.
 - Kurz bleiben: Titel und ein bis zwei Sätze. Was länger ist, gehört auf eine eigene Seite, auf die die Meldung verlinkt.
 - Nimm die festen Wörter für die Art. Bei Erfolg darf das Wort genauer sein, etwa „Gespeichert“ oder „Gesendet“.
@@ -162,7 +162,7 @@ WCAG&nbsp;2.2: 1.3.1 Info und Beziehungen, 1.4.1 Benutzung von Farbe, 1.4.6 Kont
 | Ein leerer Bereich mit `role="status"` steht im HTML, das Skript füllt ihn | Das Skript fügt den Bereich samt Meldung ein |
 | `role="alert"` nur für dringende Fehler | `role="alert"` für jede Erfolgsmeldung |
 | „Wichtig“ für eine verlegte Mitgliederversammlung | „Wichtig“ für einen Spendenaufruf |
-| „Die Postleitzahl hat fünf Ziffern.“ | „Ungültige Eingabe!“ |
+| „Gib die E-Mail-Adresse mit @ ein, etwa name@example.org.“ | „Ungültige Eingabe!“ |
 
 ## Schnittstelle: CSS-Klassen
 
@@ -181,13 +181,19 @@ Die Klassen liegen im Paket `@digitale-barrierefreiheit/css`.
 <!-- Steht beim Laden auf der Seite -->
 <div class="notice notice-important">
   <h2 class="notice-title">
-    <span class="notice-label">Wichtig<span class="visually-hidden">:</span></span>
-    Die Mitgliederversammlung findet online statt.
+    <span class="notice-label">Wichtig<span
+      class="visually-hidden">:</span></span>
+    Die Mitgliederversammlung ist verlegt.
   </h2>
-  <p>Am 14.&nbsp;März um 18&nbsp;Uhr. <a href="/mitgliederversammlung">Tagesordnung ansehen</a></p>
+  <p>
+    Sie findet am 18.&nbsp;März um 18&nbsp;Uhr statt.
+    Die neue Einladung mit der Tagesordnung bekommst
+    du spätestens zwei Wochen vorher.
+  </p>
 </div>
 
-<!-- Erscheint nach einer Aktion: Der Bereich steht leer im HTML … -->
+<!-- Erscheint nach einer Aktion:
+     Der Bereich steht leer im HTML … -->
 <div role="status" id="meldungen"></div>
 
 <!-- … und das Skript schreibt die Meldung hinein. -->
@@ -195,7 +201,7 @@ Die Klassen liegen im Paket `@digitale-barrierefreiheit/css`.
   <div class="notice notice-success">
     <p class="notice-label">Erledigt</p>
     <p class="notice-title">Dein Antrag ist angekommen.</p>
-    <p>Du bekommst in den nächsten Tagen eine Bestätigung per E-Mail.</p>
+    <p>Der Vorstand entscheidet darüber.</p>
   </div>
 </div>
 
@@ -203,10 +209,17 @@ Die Klassen liegen im Paket `@digitale-barrierefreiheit/css`.
 <div role="alert" id="fehler">
   <div class="notice notice-error">
     <p class="notice-label">Fehler</p>
-    <p class="notice-title">Der Antrag wurde nicht gesendet.</p>
-    <p>Die Verbindung zum Server ist abgebrochen. Deine Eingaben bleiben erhalten.</p>
+    <p class="notice-title">
+      Der Antrag wurde nicht gesendet.
+    </p>
+    <p>
+      Die Verbindung ist abgebrochen.
+      Deine Eingaben bleiben erhalten.
+    </p>
     <div class="actions">
-      <button type="button" class="button-secondary">Noch einmal senden</button>
+      <button type="button" class="button-secondary">
+        Noch einmal senden
+      </button>
     </div>
   </div>
 </div>
@@ -220,12 +233,18 @@ Die folgenden Beispiele beschreiben die Schnittstelle. Die Umsetzung entsteht in
 
 ### `DbfNotice`
 
-```vue
-<DbfNotice v-model:open="sendFailed" type="error" live="assertive"
+```vue-html
+<DbfNotice
+  v-model:open="sendFailed"
+  type="error"
+  live="assertive"
   title="Der Antrag wurde nicht gesendet.">
-  Die Verbindung zum Server ist abgebrochen. Deine Eingaben bleiben erhalten.
+  Die Verbindung ist abgebrochen.
+  Deine Eingaben bleiben erhalten.
   <template #actions>
-    <DbfButton variant="secondary" @click="send">Noch einmal senden</DbfButton>
+    <DbfButton variant="secondary" @click="send">
+      Noch einmal senden
+    </DbfButton>
   </template>
 </DbfNotice>
 ```
@@ -238,7 +257,8 @@ const {
   headingLevel,
   live = 'off',
 } = defineProps<{
-  type: 'error' | 'warning' | 'info' | 'success' | 'important'
+  type:
+    'error' | 'warning' | 'info' | 'success' | 'important'
   title?: string
   label?: string
   headingLevel?: 2 | 3 | 4
@@ -273,7 +293,13 @@ Einen Timer, der die Meldung schließt, gibt es bewusst nicht.
 Die folgenden Beispiele beschreiben die Schnittstelle. Die Umsetzung entsteht in der Komponentenbibliothek.
 
 ```kotlin
-enum class DbfNoticeType { Error, Warning, Info, Success, Important }
+enum class DbfNoticeType {
+    Error,
+    Warning,
+    Info,
+    Success,
+    Important,
+}
 
 @Composable
 fun DbfNotice(
@@ -293,12 +319,15 @@ DbfNotice(
     title = "Der Antrag wurde nicht gesendet.",
     liveRegion = LiveRegionMode.Assertive,
     actions = {
-        DbfButton(onClick = { viewModel.send() }, variant = DbfButtonVariant.Secondary) {
+        DbfButton(
+            onClick = { viewModel.send() },
+            variant = DbfButtonVariant.Secondary,
+        ) {
             Text("Noch einmal senden")
         }
     },
 ) {
-    Text("Die Verbindung zum Server ist abgebrochen. Deine Eingaben bleiben erhalten.")
+    Text("Die Verbindung ist abgebrochen. Deine Eingaben bleiben erhalten.")
 }
 ```
 
@@ -306,7 +335,7 @@ DbfNotice(
 - Die Leiste ist 4&#8239;dp breit (`DbfTokens.Sizes.borderAccent`) und steht am Anfang. `Start` folgt der Leserichtung.
 - `liveRegion` lässt TalkBack Änderungen vorlesen: `Polite` für die meisten Meldungen, `Assertive` nur für dringende Fehler.
 - Wort der Art und Titel bilden zusammen die Überschrift: ein Element um beide mit `Modifier.semantics(mergeDescendants = true) { heading() }`. Das Symbol hat `contentDescription = null`, denn das Wort der Art steht im Text.
-- Das Symbol ist 1,5-mal so groß wie die Schrift der Art (`DbfTokens.Icon.scaleStatus`), also in `sp`, damit es mit der Schrift wächst. Es kommt als `ImageVector` aus denselben SVG-Dateien wie im Web.
+- Das Symbol ist 1,5&#8209;mal so groß wie die Schrift der Art (`DbfTokens.Icon.scaleStatus`), also in `sp`, damit es mit der Schrift wächst. Es kommt als `ImageVector` aus denselben SVG-Dateien wie im Web.
 - Die Schrift ist in `sp` gesetzt und wächst bis 200&#8239;%. Die Meldung hat keine feste Höhe.
 
 ## Schnittstelle: SwiftUI
@@ -314,22 +343,36 @@ DbfNotice(
 Die folgenden Beispiele beschreiben die Schnittstelle. Die Umsetzung entsteht in der Komponentenbibliothek.
 
 ```swift
-DbfNotice(.error, title: "Der Antrag wurde nicht gesendet.") {
-    Text("Die Verbindung zum Server ist abgebrochen. Deine Eingaben bleiben erhalten.")
+DbfNotice(
+    .error,
+    title: "Der Antrag wurde nicht gesendet."
+) {
+    Text("Die Verbindung ist abgebrochen. Deine Eingaben bleiben erhalten.")
 } actions: {
-    DbfButton("Noch einmal senden", variant: .secondary) { model.send() }
+    DbfButton("Noch einmal senden", variant: .secondary) {
+        model.send()
+    }
 }
 ```
 
 ```swift
-public enum DbfNoticeType { case error, warning, info, success, important }
+public enum DbfNoticeType {
+    case error, warning, info, success, important
+}
 
-public struct DbfNotice<Content: View, Actions: View>: View {
-    public init(_ type: DbfNoticeType,
-                title: LocalizedStringKey? = nil,
-                label: LocalizedStringKey? = nil,
-                @ViewBuilder content: () -> Content,
-                @ViewBuilder actions: () -> Actions = { EmptyView() })
+public struct DbfNotice<
+    Content: View,
+    Actions: View
+>: View {
+    public init(
+        _ type: DbfNoticeType,
+        title: LocalizedStringKey? = nil,
+        label: LocalizedStringKey? = nil,
+        @ViewBuilder content: () -> Content,
+        @ViewBuilder actions: () -> Actions = {
+            EmptyView()
+        }
+    )
 }
 ```
 
@@ -337,7 +380,7 @@ public struct DbfNotice<Content: View, Actions: View>: View {
 - Die Leiste liegt mit `.overlay(alignment: .leading)` am Anfang. `Leading` folgt der Leserichtung.
 - Wort der Art und Titel bilden zusammen die Überschrift: `.accessibilityElement(children: .combine)` und `.accessibilityAddTraits(.isHeader)` um beide. Das Symbol bekommt `.accessibilityHidden(true)`.
 - Erscheint eine Meldung nach einer Aktion, liest VoiceOver sie über `AccessibilityNotification.Announcement` vor, mit dem Wort der Art am Anfang: „Fehler: Der Antrag wurde nicht gesendet.“ Dringende Fehler bekommen dabei die hohe Priorität (`accessibilitySpeechAnnouncementPriority = .high`).
-- Schrift und Symbol wachsen mit Dynamic Type, das Symbol über `@ScaledMetric(relativeTo: .body)`.
+- Schrift und Symbol wachsen mit <span lang="en">Dynamic Type</span>, das Symbol über `@ScaledMetric(relativeTo: .body)`.
 
 ## Verwendete Design-Tokens
 
@@ -346,11 +389,11 @@ public struct DbfNotice<Content: View, Actions: View>: View {
 | `--dbf-color-role-error`, `-warning`, `-info`, `-success`, `-important` | Leiste und Symbol |
 | `--dbf-color-role-error-surface`, `-warning-surface`, `-info-surface`, `-success-surface`, `-important-surface` | Fläche |
 | `--dbf-color-role-text` | Art, Titel und Text |
-| `--dbf-color-role-calm-link` | Links auf den Flächen aller fünf Arten |
+| `--dbf-color-role-calm-link`, `--dbf-color-role-calm-link-hover` | Links auf den Flächen aller fünf Arten, auch unter dem Mauszeiger |
 | `--dbf-border-accent` | Leiste, 4&#8239;px |
 | `--dbf-border-hairline` | Rahmen in den Kontrastmodi |
 | `--dbf-text-size-small`, `--dbf-text-tracking-caps` | Wort der Art |
-| `--dbf-icon-scale-status`, `icon-status-error` bis `icon-status-important` | Größe und Form des Symbols, 1,5-mal so groß wie das Wort der Art |
+| `--dbf-icon-scale-status`, `icon-status-error` bis `icon-status-important` | Größe und Form des Symbols, 1,5&#8209;mal so groß wie das Wort der Art |
 | `--dbf-text-measure-reading` | Lesebreite des Textes |
 
 Mehr zu Tokens und Farbrollen auf der Seite [Design-Tokens](/digital/tokens) und bei den [Statusfarben](/marke/farben#statusfarben).
@@ -359,11 +402,11 @@ Mehr zu Tokens und Farbrollen auf der Seite [Design-Tokens](/digital/tokens) und
 
 - [Button](/komponenten/button) – für Aktionen in einer Meldung
 - [Symbole](/marke/symbole) – die fünf Symbole der Arten
-- Textfeld – zeigt Fehler direkt am Feld (geplant)
+- [Textfeld](/komponenten/textfeld) – zeigt Fehler direkt am Feld
 - Fehlerübersicht – fasst die Fehler eines Formulars zusammen (geplant)
 - Toast – kurze Rückmeldung am Bildschirmrand (geplant)
 - [Bausteine für Seiten](/digital/bausteine) – das Zitat, dessen Leiste die Meldung aufgreift, und das betonte Band für Aufrufe
-- [Alle Komponenten](/komponenten/)
+- [Alle Komponenten](/komponenten/) – Übersicht mit dem Status jeder Komponente
 
 ## Quellen
 

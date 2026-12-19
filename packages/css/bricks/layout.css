@@ -95,8 +95,16 @@
    * wraps instead (base.css).
    */
   .table-scroll {
-    @apply max-w-full overflow-x-auto;
+    @apply overflow-x-auto;
     container-type: inline-size;
+    /* A link at the edge of a table keeps its whole focus indicator, which the region would cut
+       off: the region reaches into the margins as far as the indicator reaches out of a link –
+       its halo, drawn from the edge of the link under the outline, or in contrast themes the
+       outline beyond its gap – and its padding keeps the table in line with the text. */
+    --dbf-table-scroll-room: max(var(--dbf-focus-halo), var(--dbf-focus-outline) + var(--dbf-focus-gap));
+    max-width: calc(100% + 2 * var(--dbf-table-scroll-room));
+    margin-inline: calc(-1 * var(--dbf-table-scroll-room));
+    padding-inline: var(--dbf-table-scroll-room);
     --dbf-scroll-edge: linear-gradient(var(--dbf-color-role-border-control), var(--dbf-color-role-border-control));
     --dbf-scroll-cover: linear-gradient(var(--dbf-color-role-background), var(--dbf-color-role-background));
     background:
@@ -106,14 +114,20 @@
       var(--dbf-scroll-edge) right / var(--dbf-border-control) 100% no-repeat scroll;
 
     @media print {
+      @apply max-w-full;
       background: none;
       overflow: visible;
+      margin-inline: 0;
+      padding-inline: 0;
     }
 
-    /* The frame keeps its distance from the text, which reaches the edges of the table. */
+    /* Contrast themes draw a frame around the region. It keeps to the column of the text, like
+       the frames of figures and code samples, and its padding still leaves room for the outline
+       of the focus indicator there (outline and gap). */
     @media (forced-colors: active) {
-      @apply px-2;
       border: var(--dbf-border-hairline) solid CanvasText;
+      margin-inline: 0;
+      max-width: 100%;
     }
   }
 
@@ -158,6 +172,15 @@
 
     .table-scroll table:not(:has(td[data-label])) :is(th, td) {
       @apply px-1.5;
+    }
+  }
+
+  /* In contrast themes the frame ends the table: the last row draws no line of its own beside it.
+     After the stacked rows, whose own line this replaces. */
+  @media (forced-colors: active) {
+    .table-scroll table tbody tr:last-child,
+    .table-scroll table tbody tr:last-child > :is(th, td) {
+      border-block-end-width: 0;
     }
   }
 

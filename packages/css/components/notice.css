@@ -52,8 +52,9 @@
   }
 
   /* In the text color: a notice shows two colors only, its status color and the text. */
+  /* Balanced like a heading, so that a title of two lines leaves no word alone on the second. */
   .notice-title {
-    @apply text-body leading-heading font-semibold tracking-normal text-text;
+    @apply text-body leading-heading font-semibold tracking-normal text-text text-balance;
 
     /* The label inside a heading keeps the gap it has as a paragraph of its own. */
     & > .notice-label {

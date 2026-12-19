@@ -10,18 +10,8 @@
  * @module
  */
 import { expect, test, type Page } from '@playwright/test'
+import { setTextSize } from './reader-settings'
 import { ROUTES } from './routes'
-
-/**
- * Sets the browser's text size, as a reader does in the settings.
- *
- * @param page - The page whose browser gets the setting.
- * @param standard - Size of proportional text in px; 16 is the default, 32 is 200 %.
- */
-async function setTextSize(page: Page, standard: number): Promise<void> {
-  const cdp = await page.context().newCDPSession(page)
-  await cdp.send('Page.setFontSizes', { fontSizes: { standard, fixed: (standard * 13) / 16 } })
-}
 
 for (const width of [2560, 1280, 640]) {
   test(`at 200 % text size and ${width} px, no text runs out of the screen`, async ({ page }) => {
@@ -83,15 +73,15 @@ for (const width of [2560, 1280, 640]) {
 }
 
 /**
- * Lists the words of the calls to action on the page that break across lines.
+ * Lists the words of the calls to action and the buttons on the page that break across lines.
  *
  * @param page - A page of the manual.
  * @returns The broken words.
  */
-function brokenWordsInCallsToAction(page: Page): Promise<string[]> {
+function brokenWordsInActions(page: Page): Promise<string[]> {
   return page.evaluate(() => {
     const found: string[] = []
-    for (const link of document.querySelectorAll('main .call-to-action')) {
+    for (const link of document.querySelectorAll('main :is(.call-to-action, .button, .button-secondary)')) {
       const walker = document.createTreeWalker(link, NodeFilter.SHOW_TEXT)
       for (let node = walker.nextNode(); node; node = walker.nextNode()) {
         const text = node.textContent ?? ''
@@ -118,15 +108,18 @@ function brokenWordsInCallsToAction(page: Page): Promise<string[]> {
    between its words only. Below 13 rem of width its label gets more room (button.css), enough for a
    word as wide as „Prinzipien“ on a phone of 360 px. The test gives the call to action of the start
    page such a label, „Haltung und Prinzipien lesen“, because its own label („Wofür wir stehen“,
-   D-062) has only short words. Zoom is the same as a page of half the width in CSS px at normal
-   text size. The widths around the threshold are checked too: 415 and 416 px at 200 % text, 207
-   and 208 CSS px at 200 % zoom. 320 px at 200 % is as narrow as 160 px at normal size, below the
-   reflow rule, and is left out. */
+   D-062) has only short words. The same label is checked with the two symbols of a call to action
+   into a protected area on another website (D-070), which follow the words instead of taking room
+   at the end, and on a secondary button, which takes the narrow padding at both ends (button.css).
+   Zoom is the same as a page of half the width in CSS px at normal text size. The
+   widths around the threshold are checked too: 415 and 416 px at 200 % text, 207 and 208 CSS px at
+   200 % zoom. 320 px at 200 % is as narrow as 160 px at normal size, below the reflow rule, and is
+   left out. */
 for (const [setting, size, widths] of [
   ['200 % text size', 32, [360, 375, 384, 389, 390, 412, 415, 416, 430]],
   ['200 % zoom', 16, [180, 187, 195, 196, 206, 207, 208, 215]],
 ] as const) {
-  test(`at ${setting} on phones, a call to action as wide as the column keeps its words whole`, async ({
+  test(`at ${setting} on phones, a call to action or a button as wide as the column keeps its words whole`, async ({
     page,
   }) => {
     await setTextSize(page, size)
@@ -135,10 +128,17 @@ for (const [setting, size, widths] of [
       await page.setViewportSize({ width, height: 900 })
       await page.goto('/')
       await page.evaluate(() => document.fonts.ready)
-      await page.locator('.home-intro .call-to-action').evaluate((link) => {
-        link.textContent = 'Haltung und Prinzipien lesen'
+      const link = page.locator('.home-intro .call-to-action')
+      await link.evaluate((element) => {
+        element.textContent = 'Haltung und Prinzipien lesen'
       })
-      broken.push(...(await brokenWordsInCallsToAction(page)).map((word) => `${width} px: ${word}`))
+      broken.push(...(await brokenWordsInActions(page)).map((word) => `${width} px: ${word}`))
+      await link.evaluate((element) => element.classList.add('link-external', 'link-protected'))
+      broken.push(...(await brokenWordsInActions(page)).map((word) => `${width} px, two symbols: ${word}`))
+      await link.evaluate((element) => {
+        element.className = 'button-secondary'
+      })
+      broken.push(...(await brokenWordsInActions(page)).map((word) => `${width} px, button: ${word}`))
     }
     expect(broken).toEqual([])
   })

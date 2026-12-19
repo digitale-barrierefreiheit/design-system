@@ -7,6 +7,7 @@
     { "name": "back", "source": "tabler:chevron-left", "mirror": true, "de": "Zurück" },
     { "name": "forward", "source": "tabler:chevron-right", "mirror": true, "de": "Weiter" },
     { "name": "external", "source": "tabler:external-link", "mirror": true, "de": "Externer Link" },
+    { "name": "protected", "source": "tabler:lock", "de": "Geschützter Bereich" },
     { "name": "download", "source": "tabler:download", "de": "Herunterladen" },
     { "name": "print", "source": "tabler:printer", "de": "Drucken" },
     { "name": "home", "source": "tabler:home", "de": "Startseite" },

@@ -153,7 +153,7 @@ Wiedererkennung entsteht durch wenige eigene Elemente, die über Jahre gleich ei
   </div>
   <div>
     <dt>Punkte und runde Streifen</dt>
-    <dd>Sie erinnern an eine Liste oder an Brailleschrift. Die gelbe Markierung hinter einem Schlüsselwort ist unsere Art, etwas hervorzuheben. Ihr Rand ist leicht weich wie bei einem echten Textmarker. Auch unsere Buttons sind wie diese Streifen an einem Ende abgerundet, und zwar dort, wohin sie führen: meist rechts in Leserichtung, beim Zurückgehen links. Eine Form, die auf einer Seite rund ist, scheint dorthin zu zeigen.</dd>
+    <dd>Sie erinnern an eine Liste oder an Brailleschrift. Die gelbe Markierung hinter einem Schlüsselwort ist unsere Art, etwas hervorzuheben. Ihr Rand ist leicht weich wie bei einem echten Textmarker. Auch unsere Buttons sind wie diese Streifen an einem Ende abgerundet, und zwar dort, wohin sie führen: meist rechts in Leserichtung, beim Zurückgehen links. Eine Form, die auf einer Seite rund ist, scheint dorthin zu zeigen. Rund ist im Design-System nur, was auch im Logo rund ist: Buttons wie die Streifen, Radiobuttons wie die Punkte. Textfelder und Checkboxen haben gerade Ecken (Entscheidung D&#8209;069).</dd>
   </div>
   <div>
     <dt>Von Blau zu Gelb</dt>
@@ -172,7 +172,10 @@ So sieht die Markierung aus:
 </div><figcaption class="example-caption">Die Markierung hebt ein Schlüsselwort hervor. Markiere höchstens eine Wortgruppe pro Absatz, wenige pro Seite.</figcaption></figure>
 
 ```html
-<p class="lead">Teilhabe darf nicht an einem <span class="key-phrase">Bildschirm scheitern</span>.</p>
+<p class="lead">
+  Teilhabe darf nicht an einem
+  <span class="key-phrase">Bildschirm scheitern</span>.
+</p>
 ```
 
 Hier betont die Markierung eine Kernaussage der Marke, deshalb steht sie auf einem `<span class="key-phrase">`. Für wichtige Stellen im Inhalt nimmst du `<mark>`. Mehr dazu bei den [Bausteinen](/digital/bausteine#markierung).
@@ -221,7 +224,7 @@ Zu den beliebigen Merkmalen gehören zum Beispiel Farbverläufe auf Buttons, Leu
 - Budiu (2014): [Memory Recognition and Recall in User Interfaces](https://www.nngroup.com/articles/recognition-and-recall/){lang=en}. <span lang="en">Nielsen Norman Group</span>.
 - W3C (2021): [Making Content Usable for People with Cognitive and Learning Disabilities](https://www.w3.org/TR/coga-usable/){lang=en}.
 - Grotlüschen und andere (2019): [LEO 2018 – Leben mit geringer Literalität, Pressebroschüre <span class="file-link-details">(PDF, 2,6&#8239;MB)</span>](https://leo.blogs.uni-hamburg.de/wp-content/uploads/2022/09/LEO2018-Presseheft.pdf){.file-link}. Universität Hamburg.
-- GOV.UK Design System: [Validation](https://design-system.service.gov.uk/patterns/validation/){lang=en}.
+- GOV.UK Design System (2026): [Recover from validation errors](https://design-system.service.gov.uk/patterns/validation/){lang=en}.
 - Agrawal und andere (2009): [Disorders of Balance and Vestibular Function in US Adults: Data From the National Health and Nutrition Examination Survey, 2001–2004](https://doi.org/10.1001/archinternmed.2009.66){lang=en}. <span lang="en">Archives of Internal Medicine</span> 169(10), 938–944.
 - W3C (2023): WCAG&nbsp;2.2, Erfolgskriterium 2.3.1 [Three Flashes or Below Threshold](https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html){lang=en}.
 - Leidmedien (Sozialhelden): [Begriffe A–Z](https://leidmedien.de/begriffe/).

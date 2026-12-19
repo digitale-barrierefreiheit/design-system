@@ -1,12 +1,14 @@
 <script setup lang="ts">
 /**
- * Frame of every page of the manual: a skip link, the header with the logo, the chapter
- * navigation, the in-page navigation ("Auf dieser Seite"), the content of the page and the footer
- * with the legal links. Both navigations are native disclosures on narrow screens and plain lists
+ * Frame of every page of the manual: a skip link, the header with the logo and the switch for
+ * light and dark mode, the chapter navigation, the in-page navigation ("Auf dieser Seite"), the
+ * content of the page and the footer with the legal links. Both navigations are native disclosures on narrow screens and plain lists
  * beside the content on wide screens, so that they work without JavaScript.
  */
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { Content, useData, useRoute, withBase } from 'vitepress'
+import ColorSchemeSwitch from './components/ColorSchemeSwitch.vue'
+import { clearStatus, copyAsPlainCode, copyCode } from './code-copy'
 
 /** A link of the chapter navigation. */
 interface ChapterLink {
@@ -55,10 +57,39 @@ onMounted(() => {
   const update = (): void => {
     // On wide screens the summary is hidden, so the navigation must always be open there.
     if (navigation.value) navigation.value.open = !narrow.matches
+    revealCurrentPage()
   }
   update()
   narrow.addEventListener('change', update)
 })
+
+/**
+ * Keeps the link of the current page in view where the chapter navigation stands beside the
+ * content (from 64 rem on) and is taller than the window, so that it scrolls on its own. Moves
+ * only the navigation, never the page or the focus, and without animation.
+ *
+ * At the top of a page the navigation begins below the header and reaches below the window by as
+ * much as it begins lower than where it sticks, so that its last links could not scroll into the
+ * window: that much room at the end of its list lets them. The link is placed where the window
+ * shows it at the top of the page, which it also shows once the page has scrolled and the
+ * navigation sticks. The place is measured from the column of the navigation, which does not
+ * stick, so that it holds whether or not the page has scrolled yet after a move to another page.
+ */
+function revealCurrentPage(): void {
+  const box = navigation.value
+  const column = box?.parentElement
+  const link = box?.querySelector('[aria-current="page"]')
+  if (!box || !column || !link || !window.matchMedia('(min-width: 64rem)').matches) return
+  const start = column.getBoundingClientRect().top + window.scrollY + parseFloat(getComputedStyle(column).paddingTop)
+  const overhang = Math.max(0, start - parseFloat(getComputedStyle(box).top))
+  box.style.setProperty('--dbf-chapter-room', `${overhang}px`)
+  const shown = Math.min(box.clientHeight, window.innerHeight - start)
+  const item = link.getBoundingClientRect()
+  const itemStart = item.top - box.getBoundingClientRect().top + box.scrollTop
+  // One more line of room, so that the next entry shows that the list goes on.
+  if (itemStart + 2 * item.height > box.scrollTop + shown) box.scrollTop = itemStart + 2 * item.height - shown
+  else if (itemStart - item.height < box.scrollTop) box.scrollTop = Math.max(0, itemStart - item.height)
+}
 
 /**
  * Builds the id of a chapter title from its name.
@@ -177,11 +208,14 @@ function placeOutline(): void {
 }
 
 /**
- * A table region is a tab stop and a landmark only while its table is wider than the region. A
- * region with nothing to scroll would be an empty stop for keyboard users and a needless landmark
- * (Review 1b). The HTML marks every region, so that each one works without JavaScript; its name
- * waits in `data-region-name` while the region does not scroll.
+ * A table region is a tab stop and a landmark only while its table is wider than the region; code
+ * wraps and never scrolls (D-065). A region with nothing to scroll would be an empty stop for keyboard users and a
+ * needless landmark (Review 1b). The HTML marks every region, so that each one works without
+ * JavaScript; its name waits in `data-region-name` while the region does not scroll. A region
+ * that has the focus keeps role, name and tab stop until the focus leaves it: taking them away
+ * would drop the focus to the page (2.4.3, 2.4.7), e.g. when a phone turns or the text gets smaller.
  */
+const REGIONS = '.table-scroll'
 let regionObserver: ResizeObserver | undefined
 function updateRegion(region: HTMLElement): void {
   region.dataset.regionName ??= region.getAttribute('aria-label') ?? ''
@@ -189,29 +223,62 @@ function updateRegion(region: HTMLElement): void {
     region.setAttribute('role', 'region')
     region.setAttribute('aria-label', region.dataset.regionName)
     region.tabIndex = 0
+  } else if (region === document.activeElement) {
+    region.addEventListener('focusout', updateRegionLater, { once: true })
   } else {
     region.removeAttribute('role')
     region.removeAttribute('aria-label')
     region.removeAttribute('tabindex')
   }
 }
+/** Checks a region again once the focus has moved on, after the event that announced it. */
+function updateRegionLater(event: FocusEvent): void {
+  const region = event.currentTarget as HTMLElement
+  setTimeout(() => updateRegion(region))
+}
 function watchRegions(): void {
   regionObserver?.disconnect()
   regionObserver = new ResizeObserver((entries) => {
     for (const { target } of entries) {
-      const region = target.closest<HTMLElement>('.table-scroll')
+      const region = target.closest<HTMLElement>(REGIONS)
       if (region) updateRegion(region)
     }
   })
-  for (const region of document.querySelectorAll<HTMLElement>('.table-scroll')) {
+  for (const region of document.querySelectorAll<HTMLElement>(REGIONS)) {
     // The table changes its width without the region when fonts load or text is zoomed.
     regionObserver.observe(region)
-    const table = region.querySelector('table')
-    if (table) regionObserver.observe(table)
+    const content = region.querySelector(':scope > table')
+    if (content) regionObserver.observe(content)
   }
 }
 
+/**
+ * A checkbox of an example that frees a field (`data-enables` with the id of the field), as the
+ * form it shows would: checked, the field is available and reports `aria-invalid="false"` like
+ * every field until a check; unchecked, it is disabled again and carries no such state (D-071).
+ * Without JavaScript the field stays unavailable.
+ *
+ * @param event - A change anywhere on the page.
+ */
+function enableField(event: Event): void {
+  const box = event.target
+  if (!(box instanceof HTMLInputElement) || !box.dataset.enables) return
+  const field = document.getElementById(box.dataset.enables)
+  if (!(field instanceof HTMLInputElement)) return
+  field.disabled = !box.checked
+  if (box.checked) field.setAttribute('aria-invalid', 'false')
+  else field.removeAttribute('aria-invalid')
+}
+
 onMounted(() => {
+  // The buttons „Code kopieren“ appear only where the browser offers a clipboard.
+  if (navigator.clipboard?.writeText) {
+    document.documentElement.dataset.codeCopy = 'ready'
+    document.addEventListener('click', copyCode)
+  }
+  // A selection of code copies as the code it shows, in every browser.
+  document.addEventListener('copy', copyAsPlainCode)
+  document.addEventListener('change', enableField)
   wideScreen = window.matchMedia('(min-width: 80rem)')
   wideScreen.addEventListener('change', placeOutline)
   window.addEventListener('scroll', onScroll, { passive: true })
@@ -220,6 +287,9 @@ onMounted(() => {
   watchRegions()
 })
 onUnmounted(() => {
+  document.removeEventListener('click', copyCode)
+  document.removeEventListener('copy', copyAsPlainCode)
+  document.removeEventListener('change', enableField)
   wideScreen?.removeEventListener('change', placeOutline)
   window.removeEventListener('scroll', onScroll)
   regionObserver?.disconnect()
@@ -228,9 +298,11 @@ watch(
   () => route.path,
   () =>
     nextTick(() => {
+      clearStatus()
       placeOutline()
       findCurrentSection()
       watchRegions()
+      revealCurrentPage()
     }),
 )
 
@@ -279,7 +351,10 @@ function isCurrent(link: string): boolean {
           />
         </picture>
       </a>
-      <p class="manual-name">Design-System</p>
+      <div class="manual-name-and-settings">
+        <p class="manual-name">Design-System</p>
+        <ColorSchemeSwitch />
+      </div>
     </div>
   </header>
 
@@ -331,9 +406,8 @@ function isCurrent(link: string): boolean {
   <footer class="manual-footer">
     <div class="manual-footer-content" :class="{ 'is-documentation': !isHome }">
       <p>
-        <strong>Digitale Barrierefreiheit e.V.</strong>
-        <span class="manual-footer-separator">&middot;</span>
-        Design-System
+        <!-- One line: Vue drops spaces between elements that a line break follows. -->
+        <strong>Digitale Barrierefreiheit e.V.</strong> <span class="manual-footer-separator">&middot;</span> Design-System
       </p>
       <nav aria-label="Rechtliches">
         <ul>
@@ -351,4 +425,6 @@ function isCurrent(link: string): boolean {
       </nav>
     </div>
   </footer>
+  <!-- Status line of the page: screen readers read out what the manual confirms, e.g. a copy. -->
+  <p id="manual-status" class="visually-hidden" role="status"></p>
 </template>

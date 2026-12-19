@@ -9,8 +9,18 @@
       "surface-calm": {
         "$value": "{color.neutral.0}"
       },
+      "surface-disabled": {
+        "$value": "{color.neutral.0}"
+      },
+      "surface-raised": {
+        "$value": "{color.neutral.0}"
+      },
       "surface-code": {
         "$value": "{color.neutral.0}"
+      },
+      "code-keyword": {
+        "$value": "{color.brand.anthracite}",
+        "$description": "On paper, keywords and names in code samples take the color of text; only comments stay gray."
       },
       "surface-emphasis": {
         "$value": "{color.neutral.0}"
@@ -30,12 +40,28 @@
       "link-hover": {
         "$value": "{color.brand.anthracite}"
       },
+      "link-visited": {
+        "$value": "{color.brand.anthracite}"
+      },
       "calm-link": {
         "$value": "{color.brand.anthracite}",
         "$description": "Links on the calm surface (navy in light mode: 7:1 on pale blue)."
       },
+      "calm-link-hover": {
+        "$value": "{color.brand.anthracite}",
+        "$description": "Links on the calm surface and in notices under a pointer: one step darker than calm-link in light mode, as link-hover is than link; white in dark mode."
+      },
+      "calm-link-visited": {
+        "$value": "{color.brand.anthracite}"
+      },
       "border": {
         "$value": "{color.neutral.300}"
+      },
+      "emphasis-shadow": {
+        "$value": "{color.neutral.200}"
+      },
+      "shadow": {
+        "$value": "{color.neutral.200}"
       },
       "border-control": {
         "$value": "{color.neutral.600}"
@@ -84,6 +110,12 @@
       "focus-outer": {
         "$value": "{color.brand.yellow}"
       },
+      "focus-fill": {
+        "$value": "{color.neutral.950}"
+      },
+      "focus-fill-text": {
+        "$value": "{color.brand.yellow}"
+      },
       "emphasis-text": {
         "$value": "{color.brand.anthracite}"
       },
@@ -98,6 +130,12 @@
       },
       "emphasis-on-action": {
         "$value": "{color.brand.anthracite}"
+      },
+      "emphasis-focus-fill": {
+        "$value": "{color.brand.yellow}"
+      },
+      "emphasis-focus-fill-text": {
+        "$value": "{color.neutral.950}"
       },
       "error": {
         "$value": "{color.red.700}"

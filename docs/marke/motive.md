@@ -30,7 +30,7 @@ Diese Regeln gelten für jedes der fünf Motive.
 - Ein Motiv ist nie selbst ein Bedienelement und trägt nie allein eine Information. Was es zeigt, steht auch im Text.
 - Bewegung nur, wenn im System nicht „Bewegung reduzieren“ eingestellt ist (`prefers-reduced-motion`). Nichts blinkt, nichts bewegt sich länger als fünf Sekunden.
 - Gelb bleibt ein kleiner Akzent: höchstens 10&#8239;% einer Fläche (Entscheidung D&#8209;037).
-- Die Motive gehören zum Auftritt des Vereins. Alle Rechte an ihnen behält der Verein. Wer nicht für den Verein gestaltet, fragt den Verein vorher. Eine Ausnahme ist der Ring im betonten Band und im Ladezeichen des Buttons: Als Teil des CSS-Pakets dürfen ihn alle unverändert verwenden. Mehr dazu unter [Lizenzen](/lizenzen#ausgenommen-logo-name-und-motive).
+- Die Motive gehören zum Auftritt des Vereins. Alle Rechte an ihnen behält der Verein. Wer nicht für den Verein gestaltet, fragt den Verein vorher. Eine Ausnahme ist der Ring im betonten Band und im Ladezeichen des Buttons: Als Teil des CSS-Pakets dürfen ihn alle unverändert verwenden. Mehr dazu steht auf der Seite Lizenzen unter [Logo, Name und Motive](/lizenzen#ausgenommen-logo-name-und-motive).
 
 ## Segmentierter Ring
 
@@ -72,10 +72,15 @@ Im System steckt er schon an drei Stellen:
 <section class="band band-emphasis">
   <div class="section page-content">
     <p class="kicker">Mitmachen</p>
-    <p class="lead">Werde Mitglied und hilf mit, digitale Barrieren abzubauen.</p>
+    <p class="lead">
+      Werde Mitglied und hilf mit,
+      digitale Barrieren abzubauen.
+    </p>
   </div>
 </section>
 ```
+
+Die verbundenen [betonten Karten](/komponenten/karte#betonte-karten) borgen sich vom Ring nur sein Prinzip: Teile, getrennt durch schmale Fugen, bilden ein Ganzes. Den Ring selbst zeigen sie nicht, und sie zählen nicht als Motiv (Entscheidung D&#8209;072).
 
 Später kann der Ring auch einen Fortschritt zeigen, etwa „3 von 5 Segmenten gefüllt“ bei einem Spendenziel. Die Zahl steht dann immer auch als Text daneben.
 
@@ -115,7 +120,9 @@ Im System trägt das Zitat (`.quotation`) diesen Fuß. Die blaue Linie am Anfang
 ```html
 <figure class="quotation">
   <blockquote><p>Inklusion beginnt online.</p></blockquote>
-  <figcaption>Leitsatz von Digitale Barrierefreiheit e.V.</figcaption>
+  <figcaption>
+    Leitsatz von Digitale Barrierefreiheit e.V.
+  </figcaption>
 </figure>
 ```
 
@@ -187,7 +194,10 @@ Die Streifen stecken im System an drei Stellen:
 
 ```html
 <p class="kicker">Unser Logo sagt</p>
-<p class="lead">Wir geben <span class="key-phrase">digitaler Inklusion eine Stimme</span>.</p>
+<p class="lead">
+  Wir geben <span class="key-phrase">digitaler Inklusion
+  eine Stimme</span>.
+</p>
 ```
 
 Markiere höchstens eine Wortgruppe pro Absatz, wenige pro Seite. Wer alles hervorhebt, hebt nichts hervor. Manche Screenreader sagen bei `<mark>` „markiert“ an. Nimm `<mark>` deshalb nur für Stellen, die für den Inhalt wichtig sind. Für die Betonung eines Schlüsselworts in einer Überschrift oder einem großen Satz nimmst du `<span class="key-phrase">`: Er sieht gleich aus, wird aber nicht angesagt. Mehr dazu bei den [Bausteinen](/digital/bausteine#markierung).
@@ -208,8 +218,12 @@ Im System zeigt der Streifen unter Kennzahlen diese vier Stufen.
 <ul class="key-figures">
   <li class="key-figure">
     <p class="key-figure-value">9</p>
-    <p class="key-figure-label">Segmente im äußeren Ring des Logos</p>
-    <p class="key-figure-source">Quelle: Logo-Datei logo_light.svg</p>
+    <p class="key-figure-label">
+      Segmente im äußeren Ring des Logos
+    </p>
+    <p class="key-figure-source">
+      Quelle: Logo-Datei logo_light.svg
+    </p>
   </li>
   …
 </ul>
@@ -227,5 +241,5 @@ Gelb auf Weiß erreicht nur 1,24&#8239;:&#8239;1. Die gelbe Stufe trägt deshalb
 - Wilkins und andere (1984): [A neurological basis for visual discomfort](https://doi.org/10.1093/brain/107.4.989){lang=en}. <span lang="en">Brain</span> 107(4), 989–1017.
 - Haigh und andere (2013): [Discomfort and the cortical haemodynamic response to coloured gratings](https://doi.org/10.1016/j.visres.2013.07.003){lang=en}. <span lang="en">Vision Research</span> 89, 47–53.
 - Penacchio und andere (2021): [Visual discomfort and variations in chromaticity in art and nature](https://doi.org/10.3389/fnins.2021.711064){lang=en}. <span lang="en">Frontiers in Neuroscience</span> 15, 711064.
-- W3C (2023): [WCAG&nbsp;2.2](https://www.w3.org/TR/WCAG22/), Erfolgskriterien 1.4.1, 1.4.11, 2.2.2 und 2.3.3.
+- W3C (2023): [WCAG 2.2](https://www.w3.org/TR/WCAG22/), Erfolgskriterien 1.4.1, 1.4.11, 2.2.2 und 2.3.3.
 - Bundesministerium der Justiz: [Fahrerlaubnis-Verordnung, §&#8239;2 Eingeschränkte Zulassung](https://www.gesetze-im-internet.de/fev_2010/__2.html), Absatz 2 und 3.

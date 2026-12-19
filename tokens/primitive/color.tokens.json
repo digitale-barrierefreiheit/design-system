@@ -23,6 +23,12 @@
       "900": { "$value": "#0a2c4b" },
       "950": { "$value": "#061c31" }
     },
+    "blue-muted": {
+      "$description": "Washed-out twins of the link blues for visited links (D-066): the hue and lightness of their twin with less than half of its chroma (OKLCH), so that a visited link keeps the contrast of a new one and cannot be taken for gray, secondary or unavailable text.",
+      "300": { "$value": "#aac0d3", "$description": "Visited links in dark mode (9.4:1 on Neutral 950, 7.6:1 on Neutral 900)." },
+      "700": { "$value": "#3f556b", "$description": "Visited links on light backgrounds (7.7:1 on white)." },
+      "800": { "$value": "#2b3f54", "$description": "Visited links on the calm surface and in notices (9.6:1 on Blau 75)." }
+    },
     "neutral": {
       "0": { "$value": "#ffffff" },
       "50": { "$value": "#f4f5f7" },

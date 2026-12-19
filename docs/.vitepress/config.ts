@@ -6,6 +6,7 @@
  */
 import { defineConfig } from 'vitepress'
 import tailwindcss from '@tailwindcss/vite'
+import { adaptMediaQuery, showStoredColorSchemeEarly } from './theme/color-scheme.ts'
 
 /**
  * Path under which the manual is served: "/" on its own domain, "/design-system/" on the project
@@ -74,7 +75,12 @@ const sidebar = [
     items: [
       { text: 'Übersicht', link: '/komponenten/' },
       { text: 'Button', link: '/komponenten/button' },
+      { text: 'Link', link: '/komponenten/link' },
       { text: 'Meldung', link: '/komponenten/meldung' },
+      { text: 'Textfeld', link: '/komponenten/textfeld' },
+      { text: 'Checkbox', link: '/komponenten/checkbox' },
+      { text: 'Radiobutton', link: '/komponenten/radiobutton' },
+      { text: 'Karte', link: '/komponenten/karte' },
     ],
   },
 ]
@@ -108,6 +114,216 @@ function splitSeparators(text: string): { html: boolean; content: string }[] {
     if (index % 2 === 1) return [{ html: true, content: SEPARATORS[piece as keyof typeof SEPARATORS].markup }]
     return piece ? [{ html: false, content: piece }] : []
   })
+}
+
+/**
+ * Colors of code samples: Shiki writes the color role of each token into the page, so that the
+ * colors follow light and dark mode, print and the reader's choice like every other color, and
+ * reach 7 : 1 on the surface of code (tests/unit/contrast.spec.ts). Keywords and the names of
+ * elements and properties take `code-keyword`, comments `text-muted`; everything else keeps the
+ * color of text, values and punctuation too: yellow never carries text on light surfaces and
+ * stays a small accent in dark mode, as in the focus indicator; amber belongs to warnings
+ * (docs/marke/farben.md). The colors structure the code; they carry nothing that the code does not
+ * show. In a Vue template, a component is an element like any other and takes its color. Calls in
+ * Kotlin and Swift keep the color of text: their grammars give a component, any other function
+ * and, in Swift, an argument label the same scope, so blue there would mark labels that HTML and
+ * Vue leave plain (design-critic, round 2).
+ */
+const CODE_THEME = {
+  name: 'dbf-color-roles',
+  type: 'light' as const,
+  colors: {
+    'editor.foreground': 'var(--dbf-color-role-text)',
+    'editor.background': 'var(--dbf-color-role-surface-code)',
+  },
+  tokenColors: [
+    { settings: { foreground: 'var(--dbf-color-role-text)' } },
+    {
+      scope: ['comment', 'punctuation.definition.comment'],
+      settings: { foreground: 'var(--dbf-color-role-text-muted)' },
+    },
+    {
+      scope: ['keyword', 'storage', 'entity.name.tag', 'support.class.component', 'support.type.property-name', 'keyword.control.at-rule'],
+      settings: { foreground: 'var(--dbf-color-role-code-keyword)' },
+    },
+    // Operators, units and arrows keep the color of text, although their scopes start like
+    // those of keywords. Punctuation inside a colored token takes its color: the `@` of `@apply`.
+    {
+      scope: ['keyword.operator', 'keyword.other.unit', 'storage.type.function.arrow'],
+      settings: { foreground: 'var(--dbf-color-role-text)' },
+    },
+  ],
+}
+
+/** Names of the languages of code samples, as the bar above a sample shows them. */
+const CODE_LANGUAGES: Record<string, string> = {
+  css: 'CSS',
+  html: 'HTML',
+  js: 'JavaScript',
+  json: 'JSON',
+  kotlin: 'Kotlin',
+  swift: 'Swift',
+  ts: 'TypeScript',
+  vue: 'Vue',
+  // A template on its own: its grammar colors the elements inside a component as well.
+  'vue-html': 'Vue',
+}
+
+/** A node of the highlighter's syntax tree, as far as its text and its elements go. */
+interface TextNode {
+  type: string
+  value?: string
+  tagName?: string
+  properties?: Record<string, unknown>
+  children?: TextNode[]
+}
+
+/**
+ * Reads the text of a node of the highlighter's syntax tree, such as a line of code.
+ *
+ * @param node - An element or a text node.
+ * @returns Its text, as written.
+ */
+function textOf(node: TextNode): string {
+  return node.type === 'text' ? (node.value ?? '') : (node.children ?? []).map(textOf).join('')
+}
+
+/**
+ * Keeps the indentation of a line of code with the first word of its code (D-065). A line may
+ * break after any space, also right after its indentation: where its first word does not fit
+ * beside the indentation, as on a phone at 200 % text, the row would hold the indentation alone and
+ * look like an empty line. In an element of their own, which the manual's CSS does not let break
+ * between them, the first row always holds code; inside its tokens the word breaks where any word
+ * breaks, after a hyphen, and between letters only where it is longer than a row. The element
+ * holds the whole word, up to the first space, also where the highlighter has split it into tokens
+ * of different colors, as `<` and `a` in `<a`: a row could otherwise start inside the word. The indentation gets an element of its own
+ * too, whose spaces the manual's CSS sets without width: the padding of the line draws the
+ * indentation, in steps that the reader's text spacing cannot widen (1.4.12). The spaces stay in
+ * the text, so that copying keeps them, and no token is cut inside a word, so that screen readers
+ * read it whole.
+ *
+ * @param line - A line of the highlighter's syntax tree: tokens, each an element with its text.
+ * @param indentation - The spaces the line starts with.
+ */
+function keepIndentationWithCode(line: TextNode, indentation: string): void {
+  const tokens = line.children ?? []
+  // Tokens of spaces alone before the code, where the highlighter keeps them apart.
+  let index = 0
+  let spaces = ''
+  while (index < tokens.length && /^[ \t]*$/.test(textOf(tokens[index]))) {
+    spaces += textOf(tokens[index])
+    index += 1
+  }
+  // The tokens of the first word, the first without its spaces, the last up to the first space;
+  // the rest of that token stays in the line.
+  const word: TextNode[] = []
+  let rest: TextNode | undefined
+  for (; index < tokens.length && !rest; index += 1) {
+    const token = tokens[index]
+    const [text] = token.children ?? []
+    if (token.type !== 'element' || token.children!.length !== 1 || text.type !== 'text') return
+    let value = text.value ?? ''
+    if (!word.length) {
+      const leading = /^[ \t]*/.exec(value)![0]
+      if (spaces + leading !== indentation) return
+      value = value.slice(leading.length)
+    }
+    const end = value.search(/\s/)
+    const part = (from: number, to?: number): TextNode => ({
+      ...token,
+      properties: { ...token.properties },
+      children: [{ type: 'text', value: value.slice(from, to) }],
+    })
+    if (end !== 0) word.push(part(0, end < 0 ? undefined : end))
+    if (end >= 0) rest = part(end)
+  }
+  if (!word.length) return
+  const indent: TextNode = { type: 'element', tagName: 'span', properties: { class: 'code-indent' }, children: [{ type: 'text', value: indentation }] }
+  line.children = [
+    { type: 'element', tagName: 'span', properties: { class: 'code-start' }, children: [indent, ...word] },
+    ...(rest ? [rest] : []),
+    ...tokens.slice(index),
+  ]
+}
+
+/**
+ * Symbols of several characters that browsers would break after a hyphen: the arrow of a function
+ * type (`() -> Unit`), the delimiters of an HTML comment and the prefix of a custom property
+ * (`--dbf-`). A row would end with „-“ and the next start with „>“, which reads as another
+ * operator (design-critic). Kept whole like the same prefix in inline code (`code_inline`).
+ */
+const WHOLE_SYMBOLS = /<!--|-->|->|--[a-z]+-/g
+
+/**
+ * Keeps the symbols of several characters in a line of code whole (`WHOLE_SYMBOLS`): each one gets
+ * an element that does not break, inside its token, so that its color and its text stay as they
+ * are and copying is unchanged.
+ *
+ * @param node - A line of the highlighter's syntax tree, or an element in it.
+ */
+function keepSymbolsWhole(node: TextNode): void {
+  node.children = (node.children ?? []).flatMap((child): TextNode[] => {
+    if (child.type === 'element') {
+      keepSymbolsWhole(child)
+      return [child]
+    }
+    const value = child.type === 'text' ? (child.value ?? '') : ''
+    if (!value.match(WHOLE_SYMBOLS)) return [child]
+    const parts: TextNode[] = []
+    let last = 0
+    for (const match of value.matchAll(WHOLE_SYMBOLS)) {
+      if (match.index > last) parts.push({ type: 'text', value: value.slice(last, match.index) })
+      const kind = match[0].startsWith('--') && match[0] !== '-->' ? 'code-prefix' : 'code-operator'
+      parts.push({ type: 'element', tagName: 'span', properties: { class: kind }, children: [{ type: 'text', value: match[0] }] })
+      last = match.index + match[0].length
+    }
+    if (last < value.length) parts.push({ type: 'text', value: value.slice(last) })
+    return parts
+  })
+}
+
+/** Ordinal words for a region that repeats in a section, from the second on; later ones take figures. */
+const ORDINALS = ['Zweite', 'Dritte', 'Vierte', 'Fünfte', 'Sechste', 'Siebte', 'Achte', 'Neunte', 'Zehnte', 'Elfte', 'Zwölfte']
+
+/**
+ * Names a part of a page after the section it stands in, such as the region of a wide table:
+ * „Tabelle, Abschnitt „Varianten““. A part that repeats in a section starts with an ordinal word,
+ * as in „Zweite Tabelle, Abschnitt „Kontraste““: a figure in parentheses after the name sounds like
+ * a version, and a second colon blurs which part belongs to which (german-editor). The buttons
+ * „Code kopieren“ use the same words in their names (fence rule).
+ *
+ * @param kind - What the part is, such as „Tabelle“.
+ * @param section - Plain text of the heading above, or an empty string.
+ * @param seen - How often this kind has appeared in this section, this part included.
+ * @param ending - The ending of the ordinal word for the gender of the kind: none for „Tabelle“.
+ * @returns The name of the part.
+ */
+function regionName(kind: string, section: string, seen: number, ending = ''): string {
+  const ordinal = ordinalWord(seen, ending)
+  return `${ordinal ? `${ordinal} ` : ''}${kind}${inSection(section)}`
+}
+
+/**
+ * The ordinal word of a part that repeats in a section, from the second on: „Zweite“ with the
+ * ending of its case and gender, later ones as figures („13.“).
+ *
+ * @param seen - How often the kind has appeared in the section, this part included.
+ * @param ending - The ending of the ordinal word, such as „s“ or „n“.
+ * @returns The ordinal word, or an empty string for the first part.
+ */
+function ordinalWord(seen: number, ending: string): string {
+  return seen < 2 ? '' : seen - 2 < ORDINALS.length ? `${ORDINALS[seen - 2]}${ending}` : `${seen}.`
+}
+
+/**
+ * Names the section of a part after its heading: „, Abschnitt „Kontraste““. Quotation marks inside
+ * the heading become single ones inside the double pair: ‚…‘.
+ *
+ * @param section - Plain text of the heading above, or an empty string.
+ * @returns The words that follow the name of the part, or an empty string.
+ */
+function inSection(section: string): string {
+  return section ? `, Abschnitt „${section.replaceAll('„', '‚').replaceAll('“', '‘')}“` : ''
 }
 
 /** The parts of a markdown-it token that the table renderer reads and writes. */
@@ -190,8 +406,9 @@ interface PageHeader {
  * Keeps together what German typography never separates at the end of a line: a spaced en dash
  * stays with the word before it („Wort – Wort“), a range of numbers stays whole („2001–2004“), a
  * color stays with its step („Neutral 700“), a CMYK value with its parts („C100 M60 Y0 K50“), a
- * standard with its number („DIN 32975“, „DIN SPEC 33429“, „DIN 5008:2020-03“) and a code with
- * the word before it („Leitfaden G003“).
+ * standard with its number („DIN 32975“, „DIN SPEC 33429“, „DIN 5008:2020-03“), a code with
+ * the word before it („Leitfaden G003“), and a single capital with its hyphen stays with the word
+ * after it („E-Mail“): a lone letter at the end of a line is poor typesetting.
  *
  * @param text - Plain text.
  * @returns The text with no-break spaces.
@@ -206,6 +423,7 @@ function keepTogether(text: string): string {
     .replace(/(?<=\b(?:DIN|EN|ISO|IEC|SPEC)) (?=\d)/g, '\u00a0')
     .replace(/(?<=\d)-(?=\d)/g, '-\u2060')
     .replace(/(?<=\p{L}) (?=\p{Lu}\d{3}\b)/gu, '\u00a0')
+    .replace(/(?<=(?<![\p{L}\p{N}])\p{Lu})-(?=\p{L})/gu, '-\u2060')
 }
 
 /**
@@ -258,6 +476,24 @@ function labelTable(tokens: TableToken[], start: number): void {
   }
 }
 
+/**
+ * Tells whether the content of a list item is one link and nothing else, such as a download of
+ * the logo: then the link stands on its own, not in a sentence.
+ *
+ * @param children - Inline tokens of the item's paragraph.
+ * @returns True if a link opens first, closes last and holds everything in between.
+ */
+function isOneLink(children: TableToken[]): boolean {
+  const parts = children.filter((token) => token.type !== 'text' || token.content.trim() !== '')
+  if (parts[0]?.type !== 'link_open' || parts.at(-1)?.type !== 'link_close') return false
+  let depth = 0
+  return parts.every((token, index) => {
+    if (token.type === 'link_open') depth++
+    if (token.type === 'link_close') depth--
+    return depth > 0 || index === parts.length - 1
+  })
+}
+
 export default defineConfig({
   lang: 'de-DE',
   title: 'Design-System',
@@ -270,9 +506,41 @@ export default defineConfig({
   appearance: false,
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: `${base}brand/logo/favicon.svg` }],
+    // The reader's choice of light or dark mode, shown before anything is drawn (D-064). Both
+    // functions stand alone, so that their text runs in the page.
+    ['script', {}, `(${showStoredColorSchemeEarly.toString()})(${adaptMediaQuery.toString()})`],
   ],
   markdown: {
     anchor: { permalink: undefined },
+    theme: CODE_THEME,
+    // VitePress highlights after the fence rule has run, so the code block itself is finished by
+    // a transformer of the highlighter.
+    codeTransformers: [
+      {
+        name: 'dbf-code-sample',
+        pre(node) {
+          // The block's inline colors would cover the surface of the sample, which the manual's
+          // CSS sets; the colors of the tokens come from the theme.
+          delete node.properties.style
+          // Code wraps at every width and never scrolls (D-065), so no block is a region or a tab
+          // stop; the highlighter would make each one a tab stop.
+          delete node.properties.tabindex
+          // Code stays as written when a browser translates the page, so that the button
+          // „Code kopieren“ copies what the sample shows.
+          node.properties.translate = 'no'
+        },
+        line(node) {
+          // A line that wraps continues two characters further in than its own start (D-065): the
+          // manual's CSS reads the indentation of the line, in characters, from this property.
+          const indentation = /^[ \t]*/.exec(textOf(node))![0]
+          if (indentation) {
+            node.properties.style = `--dbf-code-indent: ${indentation.replaceAll('\t', '    ').length}`
+            keepIndentationWithCode(node, indentation)
+          }
+          keepSymbolsWhole(node)
+        },
+      },
+    ],
     // External links open in the same tab, like every other link: a new tab without warning
     // disorients people who use a screen reader or a magnifier and breaks the Back button
     // (3.2.5 Change on Request, technique G201). VitePress would set target="_blank".
@@ -283,11 +551,60 @@ export default defineConfig({
     config(md) {
       decodeEntities = md.utils.unescapeAll
 
-      // The custom theme has no copy function: drop VitePress's empty, English copy button, which
-      // would be an invisible tab stop (2.4.7, 4.1.2).
+      // A bare email address stays text: the manual quotes addresses in examples of messages, such
+      // as „etwa name@example.org“. A real address is written as a link of its own.
+      md.linkify.set({ fuzzyEmail: false })
+
+      // Code samples get a bar that names the language and holds the button „Code kopieren“
+      // (code-copy.ts) instead of VitePress's empty, English copy button. The confirmation
+      // „Kopiert“ stands beside the button, or below it. Every button of a page shows the same
+      // words, so its name goes on to say which sample it copies, after its language and the
+      // section above it: „Code kopieren aus dem Beispiel in Kotlin, Abschnitt „…““, with an
+      // ordinal word where a language repeats in a section, from „ersten“ on. Lists of buttons in screen readers
+      // show names, not descriptions (a11y-auditor). The visible words stand first (2.5.3); the
+      // rest is hidden, so that it is heard with the button only.
       const fence = md.renderer.rules.fence!
-      md.renderer.rules.fence = (...args) =>
-        fence(...args).replace(/<button[^>]*class="copy"[^>]*><\/button>/, '')
+      md.renderer.rules.fence = (tokens, index, options, env, self) => {
+        const token = tokens[index]
+        const language = /^[\w-]+/.exec(token.info.trim())?.[0] ?? ''
+        const languageName = CODE_LANGUAGES[language] ?? language
+        let heading = ''
+        for (let i = index - 1; i >= 0; i--) {
+          if (tokens[i].type === 'heading_open') {
+            heading = plainText(tokens[i + 1], 'spoken')
+            break
+          }
+        }
+        env.codeCount = (env.codeCount ?? 0) + 1
+        env.codeLabels ??= new Map()
+        const key = `${heading}\u0000${languageName}`
+        const seen = (env.codeLabels.get(key) ?? 0) + 1
+        env.codeLabels.set(key, seen)
+        const id = `code-sample-${env.codeCount}`
+        // „aus dem Beispiel“ says that there is one: the first of several samples of a language in a
+        // section is „aus dem ersten Beispiel“ (german-editor).
+        let total = seen
+        for (let i = index + 1; i < tokens.length && tokens[i].type !== 'heading_open'; i++) {
+          const other = /^[\w-]+/.exec(tokens[i].info.trim())?.[0] ?? ''
+          if (tokens[i].type === 'fence' && (CODE_LANGUAGES[other] ?? other) === languageName) total += 1
+        }
+        const ordinal = total > 1 && seen === 1 ? 'ersten' : ordinalWord(seen, 'n').toLowerCase()
+        const context = `aus dem ${ordinal ? `${ordinal} ` : ''}Beispiel in ${languageName}${inSection(heading)}`
+        const html = fence(tokens, index, options, env, self)
+        const bar =
+          '<div class="code-sample-bar">' +
+          `<span class="code-sample-language">${languageName}</span>` +
+          '<span class="code-copy">' +
+          '<span class="code-copy-done" aria-hidden="true"><span class="icon icon-status-success" aria-hidden="true"></span>Kopiert</span>' +
+          `<button type="button" id="${id}-copy" class="code-copy-button button-quiet button-nondirectional" aria-labelledby="${id}-copy ${id}">Code kopieren</button>` +
+          `<span id="${id}" hidden>${md.utils.escapeHtml(context)}</span>` +
+          '</span>' +
+          '</div>'
+        return html
+          .replace(/<button[^>]*class="copy"[^>]*><\/button>/, '')
+          .replace(/^<div class="language-/, '<div class="code-sample language-')
+          .replace(/<span class="lang">[^<]*<\/span>/, bar)
+      }
 
       // Wide tables scroll inside their own region instead of widening the page (reflow at 320 px).
       // Each region is named after the heading above the table, so that every name is unique.
@@ -301,24 +618,27 @@ export default defineConfig({
         }
         env.tableCount = (env.tableCount ?? 0) + 1
         env.tableLabels ??= new Map()
-        const base = heading ? `Tabelle: ${heading}` : 'Tabelle'
-        const seen = (env.tableLabels.get(base) ?? 0) + 1
-        env.tableLabels.set(base, seen)
-        const label = seen > 1 ? `${base} (${seen})` : base
+        const seen = (env.tableLabels.get(heading) ?? 0) + 1
+        env.tableLabels.set(heading, seen)
+        const label = regionName('Tabelle', heading, seen)
         labelTable(tokens, index)
         return `<div class="table-scroll" role="region" aria-label="${md.utils.escapeHtml(label)}" tabindex="0"><table${self.renderAttrs(tokens[index])}>\n`
       }
       md.renderer.rules.table_close = () => '</table></div>\n'
 
       // Short inline code stays on one line: browsers break after a hyphen, and `---:` or
-      // `icon-close` would leave a lone piece at the end of a line. Longer code may still wrap,
+      // `icon-close` would leave a lone piece at the end of a line. Up to 18 characters, as many
+      // as the longest class name of a component (`.file-link-details`). Longer code may still wrap,
       // so that it never widens the page at 320 px; a path or a qualified name breaks after a slash
       // or a dot between names, and a long name between the words of its camel case, rather than
       // inside a word (`packages/tokens/compose/DbfTokens.kt`, `AccessibilityNotification.Announcement`).
+      // A custom property keeps its prefix whole: `--dbf-` never breaks between its hyphens. The
+      // name of an ARIA attribute before its value stays whole too, so that „aria-“ never ends a
+      // line; a line may break before its value (`aria-required="true"`).
       const codeInline = md.renderer.rules.code_inline!
       md.renderer.rules.code_inline = (tokens, index, options, env, self) => {
         const { content } = tokens[index]
-        if (content.length <= 16 && !/\s/.test(content)) {
+        if (content.length <= 18 && !/\s/.test(content)) {
           tokens[index].attrJoin('class', 'code-short')
           return codeInline(tokens, index, options, env, self)
         }
@@ -330,6 +650,8 @@ export default defineConfig({
           .replace(/\//g, '/<wbr>')
           .replace(/(?<=\w)\.(?=[A-Za-z])/g, '.<wbr>')
           .replace(/(?<=[a-z])(?=[A-Z])/g, '<wbr>')
+          .replace(/^--[a-z]+-/, (prefix) => `<span class="code-prefix">${prefix}</span>`)
+          .replace(/^aria-[a-z]+(?==)/, (name) => `<span class="code-prefix">${name}</span><wbr>`)
         return html.slice(0, start) + breakable + html.slice(end)
       }
 
@@ -387,6 +709,26 @@ export default defineConfig({
             }
           }
         }
+      })
+
+      // A list whose items are each one link, such as the downloads of the logo, is a list of
+      // links that stand on their own (.link-list in bricks/content.css): outside a sentence, each
+      // link is a target of at least 44 × 44 CSS px (2.5.5). A list with a class keeps it; lists
+      // of raw HTML set the class themselves.
+      md.core.ruler.push('link-lists', (state) => {
+        const tokens = state.tokens
+        tokens.forEach((open, start) => {
+          if (open.type !== 'bullet_list_open' || open.attrGet('class')) return
+          for (let index = start + 1; tokens[index].level > open.level; index++) {
+            const token = tokens[index]
+            const depth = token.level - open.level
+            if (depth === 1 && token.type.startsWith('list_item_')) continue
+            if (depth === 2 && token.type.startsWith('paragraph_')) continue
+            if (depth === 3 && token.type === 'inline' && isOneLink(token.children ?? [])) continue
+            return
+          }
+          open.attrJoin('class', 'link-list')
+        })
       })
 
       // Root-relative links of raw HTML get the base path, as Markdown links do (D-055).

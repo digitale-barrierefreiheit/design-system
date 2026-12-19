@@ -1,0 +1,194 @@
+/*
+ * Text fields (docs/komponenten/textfeld.md): one line that people type, such as a name, an email
+ * address or a postcode. Label, hint and error message stand above the input, in the order in
+ * which people need them and screen readers read them: what belongs in the field, how to write
+ * it, what went wrong (GOV.UK Design System). A field never shows a placeholder, which vanishes
+ * while people type and is not read by every screen reader.
+ *
+ * - `.form`: the fields of a form, one below the other, 2 rem apart: at least twice the space
+ *   within a field, so that each field reads as one unit (research/ux-psychology.md, section 4,
+ *   principle 3). A form stands on the background of the page, with at least 1.25 rem of room at
+ *   its start for the bar of an error: never on a band or in a notice, where the color of errors
+ *   does not reach 7 : 1, and never in a container that clips its overflow.
+ * - `.form-section`: a section of a longer form, a `<fieldset>` whose `<legend>` in
+ *   `.form-section-title` is the heading of its fields and says whether they are required or
+ *   optional, as in the association's membership application (D-068 (d)). Screen readers
+ *   announce the legend when the focus enters the group (WCAG technique H71); a heading outside
+ *   the fieldset is not heard by people who move from field to field. Sections keep twice the room
+ *   between fields from each other, and the heading stands closer to its first field than that.
+ * - `.field`: one label, an optional hint and error message, and one input.
+ * - `.field-label`: the visible label, a `<label for="…">`. `.field-optional` inside it marks an
+ *   optional field in regular weight (D-068).
+ * - `.field-hint`: one short sentence that helps, referenced by the input's `aria-describedby`.
+ * - `.field-error`: the error message after a check, also referenced by `aria-describedby`; it
+ *   begins with the word „Fehler:“, and the symbol „Fehler“ stands before it. Its input gets
+ *   `aria-invalid="true"`: then a bar in the color of errors marks the whole field, as the bar
+ *   of a notice marks the notice. It hangs in the margin, so that the label keeps the line of the
+ *   other labels. Unlike the text of a notice, the message stands in the color of errors: it is
+ *   short, and on the background of the page that color reaches 7 : 1.
+ * - `.field-input`: the input. As wide as the reading measure, or as wide as the expected answer:
+ *   the HTML attribute `size` gives its length in characters, e.g. `size="5"` for a postcode.
+ *   With `.identifier` it shows a membership number or an IBAN in figures of equal width.
+ *
+ * Two states keep people from typing (D-071):
+ *
+ * - Read-only (`readonly`): a value that people may read and copy but not change here, such as a
+ *   membership number. It looks like text – no frame, no surface, the value under its label where
+ *   the label starts – so that nobody tries to type, and it keeps the full contrast of text, which
+ *   WCAG asks of it as of any text. It stays in the order of the Tab key and is sent with the form.
+ *   The hint says why the value cannot be changed here; screen readers announce the state
+ *   differently, VoiceOver on the Mac not at all (Roselli 2024).
+ * - Not available (`disabled`): a field that waits for another answer. A pale gray surface, the
+ *   lighter border of separators and the value in muted text (6.5 : 1 in light mode, 7.6 : 1 in
+ *   dark mode), with the reason in the hint. The Tab key skips it, and it is not sent.
+ */
+@layer components {
+  .form {
+    @apply flex flex-col gap-8;
+  }
+
+  .form-section {
+    @apply flex flex-col gap-8 m-0 p-0 border-0 min-w-0;
+  }
+
+  /* 32 px of the form and 32 px more: 64 px between sections. */
+  .form > .form-section:not(:first-child) {
+    @apply mt-8;
+  }
+
+  /* The size of a heading of the third level, where a section of a page stands. */
+  .form-section-title {
+    @apply p-0 mb-6 heading-3 font-bold leading-heading text-heading text-balance;
+  }
+
+  .field {
+    @apply relative flex flex-col items-start gap-1 max-w-reading;
+    /* Items keep their own width, so that an input with `size` is not stretched. A long word of a
+       label, hint or message breaks where a line is too narrow for it, as at 200 % text on a
+       phone, instead of running out of the screen: an item no narrower than its longest word
+       would. */
+    overflow-wrap: anywhere;
+  }
+
+  /* A label that wraps keeps more than one word on its last line. */
+  .field-label {
+    @apply font-semibold text-text text-pretty;
+  }
+
+  .field-optional {
+    @apply font-normal;
+  }
+
+  .field-hint {
+    @apply text-text-muted;
+  }
+
+  /* Semibold sets the message apart from the hint without color: the gray of the hint and the red
+     of the message are almost equally light (1.03 : 1 in light mode, 1.04 : 1 in dark mode). */
+  .field-error {
+    @apply mt-1 font-semibold text-error;
+
+    /*
+     * The symbol stands at the start of the first line, as large as the symbols of buttons and
+     * centered on that line, and the text runs on below it. An inline block: the line may break
+     * after it, so that the word „Fehler:“ moves to the next line whole where a line is narrow, as
+     * at 320 px with 200 % text. In a column of its own beside the text, the word would break in
+     * the middle there.
+     */
+    &::before {
+      @apply icon-mask icon-status-error me-2 align-top;
+      content: '';
+      inline-size: calc(var(--dbf-icon-scale-default) * 1em);
+      block-size: calc(var(--dbf-icon-scale-default) * 1em);
+      margin-block-start: calc((1lh - var(--dbf-icon-scale-default) * 1em) / 2);
+    }
+  }
+
+  /*
+   * The bar hangs in the margin, outside the box of the field, by its width and its gap: the
+   * field keeps its width, so its input ends where the inputs around it end, and its label stays
+   * in line with the other labels. The gap is 0.5 rem on narrow screens, where the side margin of
+   * the page is only 1.25 rem, and 0.75 rem from 40 rem on. Both stay wider than the 6 px that
+   * the focus indicator reaches out of the input. A border, not a background: it prints, and it
+   * stays in contrast themes. A container that clips its overflow, such as `.table-scroll`, would
+   * cut it off. A group of checkboxes or radio buttons (choice.css) gets the same bar while it shows
+   * an error message, in two parts: browsers draw the legend outside the box of the fieldset's
+   * content, which places the bar of the fieldset, so the legend carries the part beside it.
+   */
+  .field:has(> .field-input[aria-invalid='true'])::before,
+  .field-group:has(> .field-error)::before,
+  .field-group:has(> .field-error) > .field-legend::before {
+    --dbf-field-bar-gap: calc(var(--spacing) * 2);
+    @apply absolute border-s-(length:--dbf-border-accent) border-error;
+    content: '';
+    inset-block: 0;
+    inset-inline-start: calc(-1 * (var(--dbf-border-accent) + var(--dbf-field-bar-gap)));
+
+    @variant sm {
+      --dbf-field-bar-gap: calc(var(--spacing) * 3);
+    }
+  }
+
+  .field-input {
+    /* The padding at the sides, which the width of a field with `size` counts too (below). */
+    --dbf-field-padding-inline: calc(var(--spacing) * 3);
+    @apply block w-full max-w-full min-h-12 mt-1 px-(--dbf-field-padding-inline) py-2 bg-background text-text;
+    @apply border-(length:--dbf-border-control) border-border-control rounded-control;
+
+    /* Placeholders are not used. If a page shows one anyway, it keeps the contrast of muted text. */
+    &::placeholder {
+      @apply text-text-muted opacity-100;
+    }
+
+    &[aria-invalid='true'] {
+      @apply border-error;
+    }
+
+    &:disabled {
+      @apply bg-surface-disabled border-border text-text-muted cursor-not-allowed opacity-100;
+      /* Safari paints the value of a disabled input in a color of its own. */
+      -webkit-text-fill-color: currentColor;
+
+      @variant forced {
+        color: GrayText;
+        border-color: GrayText;
+      }
+    }
+  }
+
+  /* Read-only: the value stands exactly where the words of the label start; padding and the
+     transparent border move out to the start, and a little padding keeps the focus indicator off
+     its letters. It takes the focus and a click, so it stays a target of 44 px (2.5.5), with the
+     value in its middle. Contrast themes would draw the transparent border as a frame: there it
+     takes the color of the canvas. */
+  .field-input[readonly]:not(:disabled) {
+    --dbf-field-padding-inline: var(--spacing);
+    @apply min-h-11 py-0.5 bg-transparent border-transparent cursor-default;
+    margin-inline-start: calc(-1 * (var(--dbf-field-padding-inline) + var(--dbf-border-control)));
+
+    @variant forced {
+      border-color: Canvas;
+    }
+  }
+
+  /* The input takes the type of the text around it. Without weight in the cascade, so that
+     `.identifier` still sets its figures in a field for a membership number. */
+  :where(.field-input) {
+    font: inherit;
+  }
+
+  /*
+   * As wide as the expected answer: `size` characters and one more, measured in the width of the
+   * digit 0, which in Inter is wider than most letters, plus padding and border. The one more
+   * holds the caret and the letter spacing that some people set (1.4.12): with it, five digits
+   * fill 65.8 of 66 px. Capitals are wider than digits: give answers in capitals a larger `size`.
+   * 20 is the width that HTML assumes without `size`. Browsers that cannot yet read a number from
+   * an attribute in CSS drop the second declaration and size the input from `size` themselves.
+   */
+  .field-input[size] {
+    inline-size: auto;
+    inline-size: calc(
+      (attr(size type(<number>), 20) + 1) * 1ch + 2 * (var(--dbf-field-padding-inline) + var(--dbf-border-control))
+    );
+  }
+}

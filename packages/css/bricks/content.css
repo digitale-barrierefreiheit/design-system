@@ -21,9 +21,13 @@
  *   too in Inter, the screen typeface, which may replace Facit in print (D-025).
  * - `.icon`: a symbol next to a word, with the class of its meaning, e.g. `icon icon-download`.
  * - `.file-link` with `.file-link-details`: a link to a file that says what the file holds, then its
- *   format and size, followed by the download symbol, e.g. „Satzung (PDF, 300 KB)“.
+ *   format and size, followed by the download symbol, e.g. „Satzung (PDF, 388 KB)“.
  * - `.link-external`: a link to a website that does not belong to the association, marked by the
  *   symbol "Externer Link" and a hidden text (D-052).
+ * - `.link-protected`: a link into an area that opens only after signing in, marked by a lock and
+ *   a hidden text, after "Externer Link" when the area is on another website (D-070).
+ * - `.link-list`: links that stand on their own, one per list item, e.g. documents of other
+ *   providers; each link is a target of at least 44 × 44 CSS px.
  * - `.visually-hidden`: text for screen readers only, e.g. the name of a button with a symbol only.
  * - `.gender-colon`, `.thousands-separator`: optical separators drawn by CSS and hidden from
  *   assistive technology (the association's convention from its website, D-030), e.g.
@@ -78,6 +82,13 @@
 
     & :is(ul, ol):not([class]) > li::marker {
       @apply text-ornament;
+    }
+
+    /* The links of a link list stand 52 px apart, as targets need: the block after the list
+       keeps more distance than that, so that the list reads as one group. A heading keeps its
+       own, larger distance. */
+    & > .link-list + :not(h2, h3, h4) {
+      @apply mt-8;
     }
   }
 
@@ -205,8 +216,13 @@
       @apply m-0 max-w-caption;
     }
 
+    /* The title link is a target of 44 px (2.5.5): a box like a link in a link list, not a flex
+       row, so that file details and the symbol of another website stay with its last word. Its
+       padding at the sides keeps the focus indicator off the letters; a negative margin keeps the
+       words in line with the description below. */
     & dt a {
-      @apply inline-flex items-center min-h-11;
+      @apply block w-fit px-1 -ms-1;
+      padding-block: max(0px, (var(--dbf-target-web) - 1lh) / 2);
     }
   }
 
@@ -247,32 +263,35 @@
 
   /*
    * A link to a file: `<a class="file-link" href="…">Satzung <span class="file-link-details">(PDF,
-   * 300 KB)</span></a>`. People decide before they open a file: the text says what it holds, the
+   * 388 KB)</span></a>`. People decide before they open a file: the text says what it holds, the
    * details give format and size. Details and download symbol stay together on one line. The
    * symbol keeps its distance through a margin, not a space, so the underline ends with the text.
-   * It is drawn by CSS: screen readers read the text with format and size, which says enough.
-   * On paper, where nothing downloads, it is left out.
+   * Like the symbol of `.link-external`, it is an inline box around a word joiner, not an inline
+   * block: a punctuation mark after the link stays on its line instead of wrapping alone. It is
+   * drawn by CSS: screen readers read the text with format and size, which says enough. On paper,
+   * where nothing downloads, it is left out.
    */
   .file-link-details {
     @apply whitespace-nowrap;
   }
 
   .file-link-details::after {
-    @apply icon-mask icon-download ms-1 print:hidden;
-    inline-size: calc(var(--dbf-icon-scale-inline) * 1em);
-    block-size: calc(var(--dbf-icon-scale-inline) * 1em);
-    vertical-align: middle;
+    @apply icon-download ms-1 print:hidden;
+    /* Browsers that know no alternative text for generated content (Safari before 17.4, Firefox
+       before 128) drop the second declaration and keep an empty box. */
     content: '';
-  }
+    content: '\2060' / '';
+    padding-inline-start: calc(var(--dbf-icon-scale-inline) * 1em);
+    background-color: currentColor;
+    mask-repeat: no-repeat;
+    mask-position: center;
+    mask-size: calc(var(--dbf-icon-scale-inline) * 1em);
+    print-color-adjust: exact;
 
-  /* Contrast themes: the symbol takes the system color of the link (icon-mask sets CanvasText). */
-  @media (forced-colors: active) {
-    .file-link .file-link-details::after {
-      background-color: LinkText;
-    }
-
-    .file-link:visited .file-link-details::after {
-      background-color: VisitedText;
+    /* Contrast themes: the symbol takes the system color of the link, also of a visited one. */
+    @media (forced-colors: active) {
+      forced-color-adjust: preserve-parent-color;
+      background-color: currentColor;
     }
   }
 
@@ -281,8 +300,12 @@
    * class="visually-hidden"> (externer Link)</span></a>`. It opens in the same tab like every link;
    * the symbol "Externer Link" after its text says that it leaves the association's websites, and
    * the hidden text says the same to screen readers, also in their list of links. The symbol is an
-   * empty inline box, not an inline block: an inline block may wrap alone to the next line, this
-   * box stays with the last word, and the underline ends with the text. An inline box cannot be
+   * inline box, not an inline block: an inline block may wrap alone to the next line, this box
+   * stays with the last word, and the underline ends with the text. It holds a word joiner
+   * (U+2060), whose alternative text is empty, so that screen readers hear nothing of it: browsers
+   * then count the symbol as part of the last word. An empty box is left out of that count, and
+   * where the words just fit a line, the symbol hangs over its end, out of a card on a phone at
+   * 200 % text, instead of moving the last word to the next line (Chromium). An inline box cannot be
    * mirrored, so the symbol keeps pointing to the end of a left-to-right line. In a link laid out
    * as flex, such as an entry of `.entry-list`, the box becomes a flex item: there it takes its
    * height from `block-size` and never shrinks; inline, both properties do nothing. A call to
@@ -291,7 +314,10 @@
    */
   .link-external::after {
     @apply icon-external ms-1 shrink-0 print:hidden;
+    /* Browsers that know no alternative text for generated content (Safari before 17.4, Firefox
+       before 128) drop the second declaration and keep an empty box. */
     content: '';
+    content: '\2060' / '';
     padding-inline-start: calc(var(--dbf-icon-scale-inline) * 1em);
     block-size: calc(var(--dbf-icon-scale-inline) * 1em);
     background-color: currentColor;
@@ -306,8 +332,96 @@
     }
   }
 
-  /* A file on another website shows one symbol: the external link replaces the download symbol. */
-  .file-link.link-external .file-link-details::after {
+  /*
+   * A link into a protected area, which people open only after signing in, such as the members'
+   * area (D-070): `<a class="link-protected" href="…">Protokolle<span class="visually-hidden">
+   * (Anmeldung nötig)</span></a>`. The symbol "Geschützter Bereich", a lock, after its text says
+   * before the click that a sign-in follows; the hidden text says the same to screen readers. Built
+   * like the symbol of `.link-external`. A link into a protected area on another website, such as
+   * the members' area at Microsoft 365, shows both symbols, "Externer Link" first, because people
+   * then sign in on a website that is not the association's; its hidden text names both („(externer
+   * Link, Anmeldung nötig)“). On a link to a file the lock replaces "Herunterladen", as "Externer
+   * Link" does: format and size already say that a file follows. On paper it is left out.
+   */
+  .link-protected::after {
+    @apply icon-protected ms-1 shrink-0 print:hidden;
+    /* Browsers that know no alternative text for generated content (Safari before 17.4, Firefox
+       before 128) drop the second declaration and keep an empty box. */
+    content: '';
+    content: '\2060' / '';
+    padding-inline-start: calc(var(--dbf-icon-scale-inline) * 1em);
+    block-size: calc(var(--dbf-icon-scale-inline) * 1em);
+    background-color: currentColor;
+    mask-repeat: no-repeat;
+    mask-position: center;
+    mask-size: calc(var(--dbf-icon-scale-inline) * 1em);
+
+    /* Contrast themes: the symbol takes the system color of the link, also of a visited one. */
+    @media (forced-colors: active) {
+      forced-color-adjust: preserve-parent-color;
+      background-color: currentColor;
+    }
+  }
+
+  /* Both symbols in one box, as two layers of its mask: "Externer Link" at the start, the lock at
+     the end. An inline box cannot be mirrored, so the layers take their places from the reading
+     direction: in right-to-left text "Externer Link" stands at the right, where that text starts,
+     and the lock at the left; the symbols themselves keep pointing as in left-to-right text. */
+  .link-external.link-protected::after {
+    @apply icon-external icon-protected;
+    mask-image: var(--dbf-icon-external), var(--dbf-icon-protected);
+    mask-position:
+      calc(50% - var(--dbf-reading-direction, 1) * 50%) center,
+      calc(50% + var(--dbf-reading-direction, 1) * 50%) center;
+    padding-inline-start: calc(var(--dbf-icon-scale-inline) * 2.125em);
+  }
+
+  /*
+   * Links that stand on their own, one per item of a list (docs/komponenten/link.md), as on the
+   * association's website: outside a sentence, WCAG asks for targets of at least 44 × 44 CSS px
+   * (2.5.5), which inline links are exempt from. A link is a box as wide as its words, so that its
+   * focus indicator encloses the whole link when it wraps, and padding above and below makes a
+   * line of text as tall as a target. A little padding at the sides keeps the focus indicator off
+   * the first and the last letter; the link reaches that much back into the indent of the list,
+   * so that words and markers stand where they stand in every other list. Neighbouring targets
+   * stay 8 px apart, for hands that tremble
+   * (research/ux-psychology.md); the focus indicator never reaches the words of the next link.
+   * Inside, the words flow as in a sentence: file details keep their space, and the symbols of
+   * files and other websites stay with the last word – a link laid out as flex would make both
+   * items of their own. The list keeps its markers, on the first line of each link, and the
+   * reading measure of running text. On paper nothing is a target: the padding goes, and the
+   * items keep the spacing of other lists. In the manual's Markdown, the build gives the class to
+   * every list whose items are each one link.
+   */
+  .link-list {
+    @apply list-disc ps-6 space-y-2 max-w-reading;
+
+    & > li::marker {
+      @apply text-ornament;
+    }
+  }
+
+  .link-list a {
+    @apply block w-fit min-w-(--dbf-target-web) px-1 -ms-1;
+    padding-block: max(0px, (var(--dbf-target-web) - 1lh) / 2);
+
+    /* A visited link of a list takes the washed-out blue of visited links in running text (D-066). */
+    &:visited {
+      @apply text-link-visited;
+    }
+
+    &:visited:hover {
+      @apply text-link-hover;
+    }
+
+    @media print {
+      padding-block: 0;
+    }
+  }
+
+  /* A file on another website or in a protected area shows one symbol: "Externer Link" or the lock
+     replaces the download symbol. */
+  .file-link:is(.link-external, .link-protected) .file-link-details::after {
     @apply hidden;
   }
 

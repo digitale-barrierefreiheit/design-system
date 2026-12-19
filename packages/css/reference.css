@@ -6,15 +6,100 @@
 @import './theme.css';
 @import './icons.css';
 
-@custom-variant dark (@media screen and (prefers-color-scheme: dark));
+/*
+ * Dark mode, on screens only, as the color roles switch (tokens.css): by the system setting, unless
+ * the root element sets data-dbf-color-scheme="light"; always where it sets data-dbf-color-scheme="dark"
+ * (D-064); and in contrast themes by the theme alone. Prefer color roles, which follow by
+ * themselves. The variant adds a selector on the root, which is invalid after a pseudo-element:
+ * write `dark:before:…`, never `before:dark:…`, and no `dark:` inside rules for ::before and
+ * ::after (tests/e2e/symbols.e2e.spec.ts checks the built manual).
+ */
+@custom-variant dark {
+  @media screen and (forced-colors: none) and (prefers-color-scheme: dark) {
+    &:where(:root:not([data-dbf-color-scheme='light']), :root:not([data-dbf-color-scheme='light']) *) {
+      @slot;
+    }
+  }
+
+  @media screen and (forced-colors: none) {
+    &:where(:root[data-dbf-color-scheme='dark'], :root[data-dbf-color-scheme='dark'] *) {
+      @slot;
+    }
+  }
+
+  @media screen and (forced-colors: active) and (prefers-color-scheme: dark) {
+    @slot;
+  }
+}
 @custom-variant forced (@media (forced-colors: active));
 @custom-variant more-contrast (@media (prefers-contrast: more));
 
-/* Focus indicator (WCAG 2.4.13): an outline that survives forced colors, plus a halo. */
+/*
+ * A link in running text (D-073): in a paragraph, a list item, a description, a table cell, a
+ * caption or a quotation. A link that stands alone – in a link list, a navigation, the title of a
+ * card – and a call to action or a button are not running text. Adds no specificity.
+ */
+@custom-variant in-running-text (&:where(:where(p, li, dd, td, th, figcaption, blockquote) *):not(:where(.link-list a, nav a, .card-title a, .call-to-action, .button, .button-secondary, .button-quiet)));
+
+/*
+ * Focus indicator (WCAG 2.4.13, D-021): an outline that survives forced colors, plus a halo.
+ * Contrast themes draw no halo; the outline takes the system's highlight color there, with a gap,
+ * also on elements that keep their own colors (forced-color-adjust: none), where it would
+ * otherwise keep the colors of the brand, and beside a highlighted control (D-067).
+ */
 @utility focus-ring {
   outline: var(--dbf-focus-outline) solid var(--dbf-color-role-focus-inner);
   outline-offset: 0;
   box-shadow: 0 0 0 var(--dbf-focus-halo) var(--dbf-color-role-focus-outer);
+
+  @media (forced-colors: active) {
+    outline-color: Highlight;
+    outline-offset: var(--dbf-focus-gap);
+    box-shadow: none;
+  }
+}
+
+/*
+ * The focus of a link in running text (D-073): a fill instead of the ring of D-021. The ring reaches
+ * 6 px beyond its link and covers punctuation right before and after it; the fill stays within the
+ * link. It turns the box of the link from the color of its surface to Neutral 950 with yellow text,
+ * or to yellow with Neutral 950 text on dark surfaces (14.2 : 1), so that it meets 2.4.13 as the
+ * ring does; underline and symbols take the color of the text. A link that wraps gets a fill on
+ * every line. Contrast themes drop fills: there the outline of D-067 marks the link, 2 px away from
+ * it, in the system color of selection. Only the base styles apply it (base.css).
+ */
+@utility focus-fill {
+  outline: none;
+  box-shadow: none;
+  background-color: var(--dbf-color-role-focus-fill);
+  color: var(--dbf-color-role-focus-fill-text);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  /* A demonstration of the focus prints with its fill: yellow text on white paper would vanish. */
+  print-color-adjust: exact;
+
+  @media (forced-colors: active) {
+    outline: var(--dbf-focus-outline) solid Highlight;
+    outline-offset: var(--dbf-focus-gap);
+  }
+}
+
+/*
+ * The underline of links and quiet buttons (docs/komponenten/link.md): thin and a little below the
+ * letters, so that it does not cut into the words; thicker under a pointer. Its thickness is set in
+ * rem, so that it grows with the text size a reader chooses. It stays in every mode and on paper:
+ * color alone does not tell a link from text (1.4.1). Under a pointer the line is set again, so
+ * that it stays where a rule takes it away on hover, as the shared rule of buttons does.
+ */
+@utility link-underline {
+  text-decoration-line: underline;
+  text-decoration-thickness: var(--dbf-link-underline);
+  text-underline-offset: calc(var(--dbf-link-underline-offset) * 1em);
+}
+
+@utility link-underline-hover {
+  text-decoration-line: underline;
+  text-decoration-thickness: var(--dbf-link-underline-hover);
 }
 
 /*
@@ -160,6 +245,8 @@
 @utility roles-calm {
   --dbf-color-role-background: var(--dbf-color-role-surface-calm);
   --dbf-color-role-link: var(--dbf-color-role-calm-link);
+  --dbf-color-role-link-hover: var(--dbf-color-role-calm-link-hover);
+  --dbf-color-role-link-visited: var(--dbf-color-role-calm-link-visited);
   /* Muted text reaches only 6.9 : 1 on the calm surface; text keeps AAA there. */
   --dbf-color-role-text-muted: var(--dbf-color-role-text);
 }
@@ -170,6 +257,8 @@
   --dbf-color-role-heading: var(--dbf-color-role-emphasis-text);
   --dbf-color-role-link: var(--dbf-color-role-emphasis-link);
   --dbf-color-role-link-hover: var(--dbf-color-role-emphasis-link);
+  /* Links stay white on the emphasis surface, also visited ones: only the underline grows. */
+  --dbf-color-role-link-visited: var(--dbf-color-role-emphasis-link);
   --dbf-color-role-action: var(--dbf-color-role-emphasis-action);
   --dbf-color-role-action-hover: var(--dbf-color-role-emphasis-action-hover);
   --dbf-color-role-on-action: var(--dbf-color-role-emphasis-on-action);
@@ -180,6 +269,22 @@
   --dbf-color-role-ornament-text: var(--dbf-color-role-emphasis-ornament);
   /* Yellow behind white text would be unreadable: the marker turns deep gold (7 : 1). */
   --dbf-color-role-marker: var(--dbf-color-role-emphasis-marker);
+  /* The surface is dark in both modes: a link in its text shows its focus as a yellow fill. */
+  --dbf-color-role-focus-fill: var(--dbf-color-role-emphasis-focus-fill);
+  --dbf-color-role-focus-fill-text: var(--dbf-color-role-emphasis-focus-fill-text);
+  /* The shadow of an emphasis card that stands apart: in dark mode a lighter edge of the navy layer
+     in its own hue, Blue 800, where a gray edge would look like a plate out of register (D-072). */
+  --dbf-color-role-shadow: var(--dbf-color-role-emphasis-shadow);
+}
+
+/*
+ * A card with a shadow (D-072): in light mode and on paper its surface is the page's,
+ * in dark mode a step lighter (Neutral 900), on which the roles of the page keep their contrast.
+ * Only the background changes, so that what draws in it – the halo of the focus indicator, the
+ * covers of a table region – takes the card's surface.
+ */
+@utility roles-raised {
+  --dbf-color-role-background: var(--dbf-color-role-surface-raised);
 }
 
 /*

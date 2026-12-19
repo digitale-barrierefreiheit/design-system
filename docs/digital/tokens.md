@@ -28,17 +28,19 @@ Im Ordner `tokens/primitive/` stehen die Grundwerte, nach Art getrennt:
 | `color.tokens.json` | Markenfarben, Farbskalen für Blau (50 bis 950) und Neutral (0 bis 950), Gelb 700 und 800 für die Markierung, Statusfarben, Diagrammfarben |
 | `typography.tokens.json` | Schriftfamilien, Schriftstärken, Schriftgrößen, Zeilenabstände |
 | `space.tokens.json` | Abstände auf einem 4-px-Raster, Seitenränder, Mindestgrößen für Bedienelemente |
-| `shape.tokens.json` | Ecken, Linienstärken, Fokusrahmen |
+| `shape.tokens.json` | Ecken, Linienstärken, Fokusrahmen, Unterstreichung von Links, Schatten von Karten |
 | `motion.tokens.json` | Dauer und Kurven von Bewegungen |
 | `icon.tokens.json` | Größe der [Symbole](/marke/symbole) im Verhältnis zur Schrift daneben |
 
 Ein Grundwert sieht so aus:
 
 ```json
-"brand": {
-  "blue": {
-    "$value": "#1d71b8",
-    "$description": "Logo blue (blue-600). Surfaces with white text (5.1:1), large type, icons. Never small text on light backgrounds."
+{
+  "brand": {
+    "blue": {
+      "$value": "#1d71b8",
+      "$description": "Logo blue (blue-600). Surfaces with white text (5.1:1), large type, icons. Never small text on light backgrounds."
+    }
   }
 }
 ```
@@ -50,18 +52,20 @@ Grundwerte verwendest du in Produkten nicht direkt. Sie sind der Vorrat, aus dem
 Im Ordner `tokens/semantic/` stehen die Farbrollen, eine Datei pro Modus: `light.tokens.json` für den hellen Modus, `dark.tokens.json` für den dunklen und `print.tokens.json` für den Druck. Jede Rolle verweist mit geschweiften Klammern auf einen Grundwert:
 
 ```json
-"link": { "$value": "{color.blue.700}" }
+{
+  "link": { "$value": "{color.blue.700}" }
+}
 ```
 
-Im dunklen Modus verweist dieselbe Rolle auf `{color.blue.300}`, im Druck auf Anthrazit. Die Rollen sind die eigentliche Schnittstelle: Text, Fläche, Link, Rahmen, Aktion, Fokus und die Statusfarben für Fehler, Warnung, Hinweis, Erfolg und „Wichtig“.
+Im dunklen Modus verweist dieselbe Rolle auf `{color.blue.300}`, im Druck auf Anthrazit. Die Rollen sind die eigentliche Schnittstelle: Text, Fläche, Link, Rahmen, Aktion, Fokus, Code und die Statusfarben für Fehler, Warnung, Hinweis, Erfolg und „Wichtig“.
 
 <ul class="swatches"><li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-role-action)"></div><div class="swatch-text"><p><strong>Aktion</strong></p><p><code class="token-name"><span>--dbf-color-role-</span><span>action</span></code></p><p>Hell: <code>blue-700</code></p><p>Dunkel: <code>blue-300</code></p></div></li><li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-role-surface-calm)"></div><div class="swatch-text"><p><strong>Ruhiges Band</strong></p><p><code class="token-name"><span>--dbf-color-role-</span><span>surface-calm</span></code></p><p>Hell: <code>blue-75</code></p><p>Dunkel: <code>neutral-900</code></p></div></li><li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-role-surface-emphasis)"></div><div class="swatch-text"><p><strong>Betontes Band</strong></p><p><code class="token-name"><span>--dbf-color-role-</span><span>surface-emphasis</span></code></p><p>Hell: <code>blue-800</code></p><p>Dunkel: <code>blue-900</code></p></div></li></ul>
 
-Diese Felder zeigen die Rollen im aktuellen Modus deines Geräts. Stellst du dein Gerät auf den dunklen Modus um, ändern sich die Farben.
+Diese Felder zeigen die Rollen im Modus, in dem du diese Seite gerade siehst. Wählst du oben auf der Seite unter „Darstellung“ einen anderen Modus (Entscheidung D&#8209;064), ändern sich auch die Farben der Felder. Ohne JavaScript folgen sie der Einstellung deines Geräts. Auf Papier sind alle drei weiß.
 
 ## Der Generator
 
-Das Skript `scripts/build-tokens.mjs` liest alle Dateien in `tokens/`, löst die Verweise auf und schreibt die Tokens für jede Plattform in eine eigene Datei. Die erzeugten Dateien tragen oben den Hinweis „do not edit“. Wer sie von Hand ändert, verliert die Änderung beim nächsten Lauf.
+Das Skript `scripts/build-tokens.mjs` liest alle Dateien in `tokens/`, löst die Verweise auf und schreibt die Tokens für jede Plattform in eine eigene Datei. Die erzeugten Dateien tragen oben den Vermerk „<span lang="en">do not edit</span>“. Wer sie von Hand ändert, verliert die Änderung beim nächsten Lauf.
 
 | Ausgabe | Für wen |
 | --- | --- |
@@ -86,7 +90,21 @@ Jedes Token wird zu einer CSS-Variable mit dem Präfix `--dbf-` und dem Pfad des
   --dbf-color-role-link: var(--dbf-color-blue-700);
 }
 
-@media screen and (prefers-color-scheme: dark) {
+@media screen and (forced-colors: none)
+  and (prefers-color-scheme: dark) {
+  :root:where(:not([data-dbf-color-scheme='light'])) {
+    --dbf-color-role-link: var(--dbf-color-blue-300);
+  }
+}
+
+@media screen and (forced-colors: none) {
+  :root:where([data-dbf-color-scheme='dark']) {
+    --dbf-color-role-link: var(--dbf-color-blue-300);
+  }
+}
+
+@media screen and (forced-colors: active)
+  and (prefers-color-scheme: dark) {
   :root {
     --dbf-color-role-link: var(--dbf-color-blue-300);
   }
@@ -94,12 +112,15 @@ Jedes Token wird zu einer CSS-Variable mit dem Präfix `--dbf-` und dem Pfad des
 
 @media print {
   :root {
-    --dbf-color-role-link: var(--dbf-color-brand-anthracite);
+    --dbf-color-role-link:
+      var(--dbf-color-brand-anthracite);
   }
 }
 ```
 
-Der dunkle Modus gilt nur für Bildschirme. Ein Ausdruck ist deshalb immer hell, auch wenn das Gerät gerade dunkel eingestellt ist.
+Der dunkle Modus gilt nur für Bildschirme. Ein Ausdruck ist deshalb immer hell, auch wenn das Gerät oder die Seite gerade dunkel eingestellt ist.
+
+Ein Schalter auf deiner Website kann das Attribut `data-dbf-color-scheme` am Element `html` setzen (Entscheidung D&#8209;064). Mit `light` oder `dark` gilt dann dieser Modus statt der Einstellung des Geräts (siehe [Schalter für den hellen und dunklen Modus](/marke/farben#schalter-fur-den-hellen-und-dunklen-modus)). Ersetzt ein [Kontrastmodus](/marke/farben#erzwungene-farben-und-hoher-kontrast) die Farben, etwa ein Kontrastdesign von Windows, entscheidet er allein zwischen hell und dunkel.
 
 ### Tailwind-Theme
 
@@ -146,10 +167,20 @@ Für iOS entsteht ein Swift-Enum mit `Color`-Werten und Größen in Punkt. Schri
 ```swift
 public enum DbfTokens {
     public enum Colors {
-        public static let brandBlue = Color(.sRGB, red: 0.1137, green: 0.4431, blue: 0.7216)
+        public static let brandBlue = Color(
+            .sRGB,
+            red: 0.1137,
+            green: 0.4431,
+            blue: 0.7216
+        )
     }
     public enum LightRoles {
-        public static let action = Color(.sRGB, red: 0.0667, green: 0.3333, blue: 0.5569)
+        public static let action = Color(
+            .sRGB,
+            red: 0.0667,
+            green: 0.3333,
+            blue: 0.5569
+        )
     }
     public enum Sizes {
         public static let focusOutline: CGFloat = 3
@@ -165,7 +196,10 @@ public enum DbfTokens {
 {
   "primitive": { "color.brand.blue": "#1d71b8", "…": "…" },
   "roles": {
-    "light": { "color.role.background": "#ffffff", "color.role.surface-emphasis": "#0d3f6b" },
+    "light": {
+      "color.role.background": "#ffffff",
+      "color.role.surface-emphasis": "#0d3f6b"
+    },
     "dark": { "…": "…" },
     "print": { "…": "…" }
   }
@@ -174,17 +208,24 @@ public enum DbfTokens {
 
 ## Flächen setzen Rollen neu
 
-Eine Fläche mit eigener Hintergrundfarbe bestimmt die Farbrollen für alles, was auf ihr steht. Das betonte Band `.band-emphasis` ist im hellen Modus Marineblau, im dunklen Modus Blau 900. Es setzt die Rollen deshalb neu, unter anderem so: `text` verweist auf Weiß, `action` auf ein helles Blau und `on-action` auf Neutral 950. Alle Rollen, die das Band ändert, stehen gesammelt in der <span lang="en">Utility</span>-Klasse `roles-emphasis`. Sie gehört nicht ins Markup: Das Band bindet sie mit `@apply` ein, ebenso die Meldung „Wichtig“:
+Eine Fläche mit eigener Hintergrundfarbe bestimmt die Farbrollen für alles, was auf ihr steht. Das betonte Band `.band-emphasis` ist im hellen Modus Marineblau, im dunklen Modus Blau 900. Es setzt die Rollen deshalb neu, unter anderem so: `text` verweist auf Weiß, `action` auf ein helles Blau und `on-action` auf Neutral 950. Alle Rollen, die das Band ändert, stehen gesammelt in der <span lang="en">Utility-</span>Klasse `roles-emphasis`. Sie gehört nicht ins Markup: Das Band bindet sie mit `@apply` ein:
 
 ```css
 /* packages/css/reference.css, Auszug */
 @utility roles-emphasis {
-  --dbf-color-role-background: var(--dbf-color-role-surface-emphasis);
-  --dbf-color-role-text: var(--dbf-color-role-emphasis-text);
-  --dbf-color-role-action: var(--dbf-color-role-emphasis-action);
-  --dbf-color-role-on-action: var(--dbf-color-role-emphasis-on-action);
-  /* … dazu Überschrift, Nebentext, Links und ihre Farbe unter dem Mauszeiger,
-     die Farbe von Aktionen unter dem Mauszeiger, Rahmen, Ornamente und Markierung */
+  --dbf-color-role-background:
+    var(--dbf-color-role-surface-emphasis);
+  --dbf-color-role-text:
+    var(--dbf-color-role-emphasis-text);
+  --dbf-color-role-action:
+    var(--dbf-color-role-emphasis-action);
+  --dbf-color-role-on-action:
+    var(--dbf-color-role-emphasis-on-action);
+  /* … dazu Überschrift, Nebentext,
+     Links, auch unter dem Mauszeiger und besucht,
+     die Farbe von Aktionen unter dem Mauszeiger,
+     Rahmen, Ornamente, Markierung,
+     die Fläche des Fokus und den Schatten */
 }
 
 /* packages/css/bricks/layout.css, Auszug */
@@ -193,15 +234,18 @@ Eine Fläche mit eigener Hintergrundfarbe bestimmt die Farbrollen für alles, wa
 }
 ```
 
+Ebenso setzt das ruhige Band seine Rollen mit `roles-calm`. Jede Meldung setzt ihre Rollen mit der <span lang="en">Utility-</span>Klasse ihrer Art, etwa `roles-notice-error`. Das gilt auch für die Meldung „Wichtig“ (Entscheidung D&#8209;040). Die [Karte mit Schatten](/komponenten/karte#karten-mit-schatten) setzt mit `roles-raised` nur ihre Fläche neu: Im dunklen Modus ist sie eine Stufe heller als die Seite (Entscheidung D&#8209;072).
+
 Ein Button, ein Link oder eine Überschrift im Band muss davon nichts wissen. Jedes Element fragt nur nach seiner Rolle und bekommt die passende Farbe. Deshalb gilt: Komponenten verwenden immer Rollen, nie Grundwerte. Sonst steht eines Tages blaue Schrift auf blauem Grund. Mehr dazu auf der Seite [Bausteine für Seiten](/digital/bausteine).
 
 ## Ein Token ändern
 
 1. Ändere den Wert in der JSON-Datei unter `tokens/`. Ein neuer Grundwert gehört nach `tokens/primitive/`, eine neue Rolle in alle drei Dateien unter `tokens/semantic/`.
 2. Schreib in `$description` auf Englisch, wofür der Wert da ist und wofür nicht.
-3. Erzeuge die Ausgaben neu mit `npm run tokens:build`. Der Befehl kopiert auch die Logos und Motive für das Handbuch.
-4. Führe die Tests aus. Die Kontrasttests rechnen für jede Paarung aus Schrift und Fläche das Kontrastverhältnis nach WCAG aus – im hellen und dunklen Modus und im Druck. Fließtext braucht 7&#8239;:&#8239;1, große Schrift 4,5&#8239;:&#8239;1, Rahmen, Symbole und der Fokusrahmen 3&#8239;:&#8239;1.
-5. Sieh dir die Änderung im Handbuch an, im hellen und dunklen Modus und in der Druckansicht.
+3. Gilt ein Wert nur für Websites, schreib unter `$extensions` dazu: `"org.digitale-barrierefreiheit": { "platforms": ["web"] }`. Dann fehlt er in den Dateien für Compose und SwiftUI. So ist es beim Abstand des Fokusrahmens im Kontrastmodus (`focus.gap`, Entscheidung D&#8209;067), denn Apps kennen keinen Kontrastmodus, der Farben ersetzt. Ebenso ist es bei der Unterstreichung von Links (`link.underline*`): Apps zeichnen die Unterstreichung ihres Systems.
+4. Erzeuge die Ausgaben neu mit `npm run tokens:build`. Der Befehl kopiert auch die Logos und Motive für das Handbuch.
+5. Führe die Tests aus. Die Kontrasttests rechnen für jede Paarung aus Schrift und Fläche das Kontrastverhältnis nach WCAG aus – im hellen und dunklen Modus und im Druck. Fließtext braucht 7&#8239;:&#8239;1, große Schrift 4,5&#8239;:&#8239;1, Rahmen, Symbole und der Fokusrahmen 3&#8239;:&#8239;1.
+6. Sieh dir die Änderung im Handbuch an, im hellen und dunklen Modus und in der Druckansicht.
 
 Ändert sich ein Markenwert, etwa eine Farbe des Logos, entscheidet darüber der Verein. Schreib einen Vorschlag in `DECISIONS.md` und warte auf die Entscheidung.
 
@@ -210,5 +254,5 @@ Ein Button, ein Link oder eine Überschrift im Band muss davon nichts wissen. Je
 - W3C <span lang="en">Design Tokens Community Group</span> (2025): [Design Tokens Format Module 2025.10](https://www.w3.org/community/reports/design-tokens/CG-FINAL-format-20251028/){lang=en}.
 - W3C <span lang="en">Design Tokens Community Group</span> (2025): [Design tokens specification reaches first stable version](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/){lang=en}.
 - Tailwind Labs (2026): [Theme variables](https://tailwindcss.com/docs/theme){lang=en} – `@theme` und `inline`.
-- W3C (2023): [WCAG&nbsp;2.2](https://www.w3.org/TR/WCAG22/), Erfolgskriterien 1.4.6, 1.4.11 und 2.4.13.
+- W3C (2023): [WCAG 2.2](https://www.w3.org/TR/WCAG22/), Erfolgskriterien 1.4.6, 1.4.11 und 2.4.13.
 - Google (2026): [Compose Material 3 – Release Notes](https://developer.android.com/jetpack/androidx/releases/compose-material3){lang=en}.

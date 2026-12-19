@@ -32,7 +32,7 @@ Es gibt vier Hauptdateien im Format SVG. SVG ist ein Vektorformat: Du kannst es 
 
 In den Fassungen für dunkle Flächen ist das Blau aufgehellt, damit es auf jeder dunklen Fläche genug Kontrast hat (siehe [Dunkle Fassung mit aufgehelltem Blau](#dunkle-fassung-mit-aufgehelltem-blau)).
 
-Die Dateien sind für alle, die für den Verein gestalten. Alle Rechte am Logo behält der Verein. Willst du es für etwas anderes verwenden, frag den Verein vorher. Mehr dazu unter [Lizenzen](/lizenzen#ausgenommen-logo-name-und-motive).
+Die Dateien sind für alle, die für den Verein gestalten. Alle Rechte am Logo behält der Verein. Willst du es für etwas anderes verwenden, frag den Verein vorher. Mehr dazu steht auf der Seite Lizenzen unter [Logo, Name und Motive](/lizenzen#ausgenommen-logo-name-und-motive).
 
 Nimm das Logo mit Namen, wenn der Name des Vereins nicht ohnehin danebensteht. Das ist der Normalfall: Briefbogen, Website, Plakat, Folie. Die Bildmarke allein passt dort, wo nur ein Quadrat Platz hat und der Name in der Nähe steht, etwa als Profilbild neben dem Kontonamen.
 
@@ -56,7 +56,7 @@ Für besondere Fälle gibt es weitere Fassungen: einfarbig, mit dem Namen unter 
 
 Im hellen Modus ist die Grundfläche weiß und das ruhige Band hellblau. Im dunklen Modus zeigen beide Beispiele die dunkle Fassung: oben auf Fast-Schwarz, unten auf dem ruhigen Band, das dann Neutral 900 wird. Auf Papier sind beide Flächen weiß.
 
-Die Bedingung `screen and …` sorgt dafür, dass beim Drucken immer die helle Fassung kommt.
+Die Bedingung `screen and …` sorgt dafür, dass beim Drucken immer die helle Fassung kommt. Hat deine Website einen Schalter für den hellen und dunklen Modus (Entscheidung D&#8209;064), folgt diese Bedingung trotzdem nur der Einstellung des Geräts. Dann kann die falsche Fassung erscheinen, etwa die helle Fassung auf einer dunklen Fläche. Wie du das löst, steht unter [Schalter für den hellen und dunklen Modus](/marke/farben#schalter-fur-den-hellen-und-dunklen-modus).
 
 ### Auf dunklen Flächen
 
@@ -68,10 +68,14 @@ Am Bildschirm gehört die dunkle Fassung auf jede dunkle Fläche: auf Fast-Schwa
 
 ```html
 <picture>
-  <source srcset="/brand/logo/logo-wordmark_light.svg" media="print">
-  <img src="/brand/logo/logo-wordmark_dark.svg"
-       alt="Logo des Vereins Digitale Barrierefreiheit e.V."
-       width="320" height="72">
+  <source
+    srcset="/brand/logo/logo-wordmark_light.svg"
+    media="print">
+  <img
+    src="/brand/logo/logo-wordmark_dark.svg"
+    alt="Logo des Vereins Digitale Barrierefreiheit e.V."
+    width="320"
+    height="72">
 </picture>
 ```
 
@@ -107,11 +111,11 @@ Daraus folgen diese Regeln:
 
 Eine Studie zum Kontrast von Logos haben wir nicht gefunden. Die beste Grundlage ist, was für Grafiken gilt:
 
-- WCAG&nbsp;2.2 verlangt mindestens 3&#8239;:&#8239;1 für die Teile einer Grafik, die man zum Verstehen braucht (Erfolgskriterium 1.4.11). Diesen Wert empfehlen Normen für Menschen ohne Seheinschränkung.
-- Menschen mit leichter Seheinschränkung brauchen etwa anderthalbmal so viel Kontrast. Deshalb verlangt WCAG für Text 4,5&#8239;:&#8239;1. Für unser Logo heißt das: 3&#8239;:&#8239;1 ist die Untergrenze, mehr ist besser.
+- Die WCAG&nbsp;2.2 verlangen mindestens 3&#8239;:&#8239;1 für die Teile einer Grafik, die man zum Verstehen braucht (Erfolgskriterium 1.4.11). Diesen Wert empfehlen Normen für Menschen ohne Seheinschränkung.
+- Menschen mit leichter Seheinschränkung brauchen etwa anderthalbmal so viel Kontrast. Deshalb verlangen die WCAG für Text 4,5&#8239;:&#8239;1. Für unser Logo heißt das: 3&#8239;:&#8239;1 ist die Untergrenze, mehr ist besser.
 - Größe ersetzt keinen Kontrast. Über einer gewissen Größe sinkt der nötige Kontrast nicht weiter (Pelli und Bex 2013). Und eine Lupe hilft nicht, wenn der Kontrast zu knapp ist (Mohammed und Dickinson 2000). Außerdem ist der Fuß schmal: Im Logo mit Namen, 320&#8239;px breit, ist er nicht einmal 3&#8239;px breit.
 
-WCAG nimmt Logos von den Kontrastregeln aus. Der Grund: Wer eine Website baut, muss sich meist an die Vorgaben einer Marke halten. Zugleich ermuntert WCAG dazu, eine Fassung mit genug Kontrast zu nehmen, wenn die Marke Varianten erlaubt. Wer selbst einen schwachen Kontrast wählt, ist nicht ausgenommen. Unsere Marke schreibt ihre Regeln selbst. Darum gelten für unser Logo dieselben Grenzen wie für jede andere Grafik.
+Die WCAG nehmen Logos von den Kontrastregeln aus. Der Grund: Wer eine Website baut, muss sich meist an die Vorgaben einer Marke halten. Zugleich ermuntern die WCAG dazu, eine Fassung mit genug Kontrast zu nehmen, wenn die Marke Varianten erlaubt. Wer selbst einen schwachen Kontrast wählt, ist nicht ausgenommen. Unsere Marke schreibt ihre Regeln selbst. Darum gelten für unser Logo dieselben Grenzen wie für jede andere Grafik.
 
 Deshalb ist das Blau der dunklen Fassung aufgehellt (siehe [Dunkle Fassung mit aufgehelltem Blau](#dunkle-fassung-mit-aufgehelltem-blau)).
 
@@ -208,7 +212,7 @@ Das App-Symbol ist ein Quadrat mit 1024&#8239;×&#8239;1024&#8239;Pixeln. Es zei
 - [App-Symbol für iOS auf dunklem Grund <span class="file-link-details">(SVG, 6&#8239;KB)</span>](/brand/logo/app-icon-ios_dark.svg){.file-link}
 - [App-Symbol für Android auf Weiß <span class="file-link-details">(SVG, 6&#8239;KB)</span>](/brand/logo/app-icon-android_light.svg){.file-link}
 - [App-Symbol für Android auf dunklem Grund <span class="file-link-details">(SVG, 6&#8239;KB)</span>](/brand/logo/app-icon-android_dark.svg){.file-link}
-- [Vordergrund des App-Symbols für Android, ohne Fläche <span class="file-link-details">(SVG, 6&#8239;KB)</span>](/brand/logo/app-icon-android_foreground.svg){.file-link}
+- [Vordergrund des App-Symbols für Android, ohne&nbsp;Fläche <span class="file-link-details">(SVG, 6&#8239;KB)</span>](/brand/logo/app-icon-android_foreground.svg){.file-link}
 
 Die Fassung auf Weiß ist der Normalfall. Die dunkle Fassung ist für Apps, die überwiegend dunkel sind, und für das dunkle Symbol, das iOS anbietet.
 
@@ -292,7 +296,7 @@ Für die Fassungen mit Effekten gilt:
 - Zeige in einer Ansicht nur ein Logo mit Effekt, und daneben keine weiteren Effekte.
 - Die Dateien von „Ebenen“ sind gut 120&#8239;KB groß. In Microsoft&nbsp;365 testen wir beide Fassungen noch, bevor sie in Vorlagen kommen.
 - In Videos dürfen sich die Ebenen einzeln bewegen: höchstens fünf Sekunden lang, ohne Blinken, und am Ende steht das Logo still und unverändert. Auf Websites und in Apps bewegt sich nichts, wenn jemand im System „Bewegung reduzieren“ eingestellt hat.
-- Verlauf und Schatten gibt es nur in diesen Fassungen des Logos. [Motive](/marke/motive) bleiben flach und zeigen den Weg von Blau nach Gelb in klaren Stufen.
+- Verlauf und Schatten gibt es nur in diesen Fassungen des Logos. Ausnahmen sind der weiche Rand der [Markierung](/digital/bausteine#markierung) (Entscheidung D&#8209;027) und der scharfe Schatten von [Karten, die mit Abstand stehen](/komponenten/karte#varianten) (Entscheidung D&#8209;072). [Motive](/marke/motive) bleiben flach und zeigen den Weg von Blau nach Gelb in klaren Stufen.
 
 Die Dateien:
 
@@ -343,7 +347,7 @@ Druckfertige Dateien in CMYK gibt es noch nicht. Bis dahin wandelt die Druckerei
 
 - Forschungsbericht „<span lang="en">Color, contrast and accessibility</span>“ dieses Design-Systems (2026): Kontrastmatrix (Abschnitt 3.1) und CMYK-Rekonstruktion (Abschnitt 2.10), `research/color-contrast.md`.
 - Prüfbericht „<span lang="en">Evidence check for Review 1</span>“ dieses Design-Systems (2026): Das Logo auf Marineblau (Abschnitt 3) und das Verkehrsschutzzeichen (Abschnitt 1), `research/review-1-evidence.md`.
-- W3C (2023): [WCAG&nbsp;2.2](https://www.w3.org/TR/WCAG22/), Erfolgskriterien 1.4.3 und 1.4.11.
+- W3C (2023): [WCAG 2.2](https://www.w3.org/TR/WCAG22/), Erfolgskriterien 1.4.3 und 1.4.11.
 - W3C (2023): WCAG&nbsp;2.2, Erfolgskriterium 1.4.11 [Non-text Contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html){lang=en}, Abschnitt zu Logos.
 - Pelli und Bex (2013): [Measuring contrast sensitivity](https://doi.org/10.1016/j.visres.2013.04.015){lang=en}. <span lang="en">Vision Research</span> 90, 10–14.
 - Mohammed und Dickinson (2000): [The inter-relationship between magnification, field of view and contrast reserve: the effect on reading performance](https://doi.org/10.1046/j.1475-1313.2000.00580.x){lang=en}. <span lang="en">Ophthalmic and Physiological Optics</span> 20(6), 464–472.

@@ -11,7 +11,9 @@
  * - `.button-quiet`: actions of low weight, looking like a link but keeping the target size.
  * - `.call-to-action`: a link that stands out as the call to action of its section. With
  *   `.link-external` it leads to another website and shows the symbol "Externer Link" instead of
- *   its arrow (D-052).
+ *   its arrow (D-052); with `.link-protected` it leads into a protected area and shows the lock
+ *   (D-070), after "Externer Link" when the area is on another website; with `.file-link` and
+ *   `.file-link-details` it leads to a file and shows the symbol "Herunterladen".
  * - `.button-backward` (with any of the above): rounded at the leading end, for actions that go
  *   back, e.g. "Zurück"; on `.call-to-action` the arrow points back and stands first.
  * - `.button-nondirectional` (with a button, not the default): rounded at both ends, for actions
@@ -19,7 +21,9 @@
  *   leads somewhere.
  * - `.actions`: a row of buttons and calls to action that wraps on narrow screens.
  * - States: `:hover`, `:active`, `:focus-visible`, `:disabled` / `[aria-disabled="true"]`,
- *   `[aria-busy="true"]` (loading).
+ *   `[aria-busy="true"]` (loading). A button that is not available keeps the look of its variant
+ *   in gray and does not answer a pointer: no hover color, no sinking when pressed. Calls to action
+ *   are links and are never unavailable.
  */
 @layer components {
   .button,
@@ -43,11 +47,6 @@
     &:disabled,
     &[aria-disabled='true'] {
       @apply cursor-not-allowed;
-
-      @variant forced {
-        color: GrayText;
-        border-color: GrayText;
-      }
     }
   }
 
@@ -61,13 +60,14 @@
       @apply bg-action-hover text-on-action;
     }
 
-    &:active {
+    &:active:not(:disabled, [aria-disabled='true']) {
       @apply motion-safe:translate-y-px;
     }
 
+    /* Not available: the pale surface and the frame of a disabled field, with muted words. */
     &:disabled,
     &[aria-disabled='true'] {
-      @apply bg-border text-text-muted;
+      @apply bg-surface-disabled border-border text-text-muted;
     }
 
     @variant forced {
@@ -84,15 +84,21 @@
 
     &:disabled,
     &[aria-disabled='true'] {
-      @apply text-text-muted border-border;
+      @apply bg-transparent text-text-muted border-border;
     }
   }
 
   .button-quiet {
-    @apply bg-transparent text-link px-3 underline decoration-1 underline-offset-[0.2em];
+    @apply bg-transparent text-link px-3 link-underline;
 
     &:hover {
-      @apply text-link-hover underline decoration-2;
+      @apply text-link-hover link-underline-hover;
+    }
+
+    /* Gray like the words of the other variants; the underline stays, thin, in the same gray. */
+    &:disabled,
+    &[aria-disabled='true'] {
+      @apply text-text-muted link-underline;
     }
   }
 
@@ -129,10 +135,92 @@
     }
   }
 
+  /*
+   * To a file: one symbol per link, as on a file link in running text, so "Herunterladen" replaces
+   * the arrow, and the details of the file lose the symbol of their own. On hover the symbol moves a
+   * little down, the way it points. The details stand in regular weight, as on the association's
+   * website; when the call to action is too narrow for both, they move below the label as a whole.
+   * Where a line is too narrow even for them, they wrap: at 200 % text on phones below about 390 px
+   * (measured on 2026-12-19), on the narrowest even inside the details, as long words of the label
+   * do. They carry no symbol here that would have to stay with them. A file on another website
+   * shows "Externer Link" (below).
+   */
+  .call-to-action.file-link {
+    @apply flex-wrap gap-y-0;
+
+    & .file-link-details {
+      @apply font-normal whitespace-normal;
+    }
+
+    & .file-link-details::after {
+      @apply hidden;
+    }
+  }
+
+  .call-to-action.file-link:not(.link-external, .link-protected) {
+    &::after {
+      @apply icon-download;
+    }
+
+    &:hover::after {
+      @media (prefers-reduced-motion: no-preference) {
+        translate: 0 calc(-50% + var(--spacing));
+      }
+    }
+  }
+
   /* To another website (D-052): one symbol per link, as on a file link on another website, so
-     "Externer Link" replaces the arrow. It mirrors in right-to-left text and moves like the arrow. */
-  .call-to-action.link-external::after {
-    @apply icon-external ms-0 p-0;
+     "Externer Link" replaces the arrow. It mirrors in right-to-left text and, like the arrow, moves
+     a little the way it points on hover: forward and up. */
+  .call-to-action.link-external {
+    &::after {
+      @apply icon-external ms-0 p-0;
+    }
+
+    &:hover::after {
+      @media (prefers-reduced-motion: no-preference) {
+        translate: calc(var(--dbf-reading-direction, 1) * var(--spacing)) calc(-50% - var(--spacing));
+      }
+    }
+  }
+
+  /* Into a protected area (D-070): the lock replaces the arrow, also on a link to a file. On a
+     link to another website it follows the symbol "Externer Link", in one box with two layers of
+     its mask (as in running text, content.css), and the label keeps its distance from both. A lock
+     points nowhere, so the symbols stay where they are under a pointer. */
+  .call-to-action.link-protected {
+    &::after {
+      @apply icon-protected ms-0 p-0;
+    }
+
+    &:hover::after {
+      translate: 0 -50%;
+    }
+  }
+
+  /*
+   * Two symbols need more room than the arrow, and room kept free for them at the end would take it
+   * from the words. So they follow the last word in the flow of the text, as an inline block: beside
+   * that word where the line has room, otherwise alone on the next line, never across the edge.
+   * The words keep the whole width of the call to action, also at 200 % text on a phone, where a
+   * word such as „Mitgliederbereich“ fills the line. The call to action is a block of text for this,
+   * centered in its height as the others are. The symbols keep the size of the arrow and stand an
+   * eighth of a symbol apart, which the margins inside the glyphs widen to 6 px.
+   */
+  .call-to-action.link-external.link-protected {
+    @apply inline-block content-center pe-6;
+
+    &::after {
+      @apply static icon-external icon-protected ms-2 align-middle;
+      mask-image: var(--dbf-icon-external), var(--dbf-icon-protected);
+      mask-position: left center, right center;
+      inline-size: calc(var(--dbf-icon-scale-default) * 2.125em);
+      translate: none;
+    }
+
+    &:hover::after {
+      translate: none;
+    }
   }
 
   .button-backward {
@@ -162,9 +250,16 @@
    * then keeps such a word whole from 350 px on at 200 % text, and from 178 CSS px on at 200 %
    * zoom, which covers phones of 360 px. Media queries count rem from the text size set in the
    * browser, so this happens only when the text is enlarged or the page is zoomed: with 200 % text,
-   * from 415 px down.
+   * from 415 px down. A button keeps no room for a symbol at its end: its words move closer to both
+   * ends, 0.75 rem from each, which keeps a word such as „speichern“ whole even in the narrower
+   * room of a notice or an example.
    */
   @media (width < 13rem) {
+    .button,
+    .button-secondary {
+      @apply px-3;
+    }
+
     .call-to-action {
       @apply ps-3 pe-10;
 
@@ -178,6 +273,16 @@
 
       &::after {
         @apply inset-e-auto inset-s-2;
+      }
+    }
+
+    /* The two symbols would not fit beside a word here: they stand on a line of their own below
+       the words, where the words start. */
+    .call-to-action.link-external.link-protected {
+      @apply pe-3;
+
+      &::after {
+        @apply block ms-0 mt-1;
       }
     }
   }
@@ -198,6 +303,21 @@
       /* Turns for at most 5 seconds, then stands still; the status text carries the information. */
       animation-iteration-count: 5;
       content: '';
+    }
+  }
+
+  /*
+   * In contrast themes a button that is not available takes the system color for what is
+   * disabled, in its words, its frame and the underline of the quiet button. The browser replaces
+   * every other color of the page there, but keeps a system color that the page sets. This rule
+   * stands last: the gray of each variant above has the same specificity and would otherwise win,
+   * and the browser would then draw the button like one that is available.
+   */
+  @media (forced-colors: active) {
+    :is(.button, .button-secondary, .button-quiet):is(:disabled, [aria-disabled='true']) {
+      color: GrayText;
+      border-color: GrayText;
+      text-decoration-color: GrayText;
     }
   }
 }

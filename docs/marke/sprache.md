@@ -178,8 +178,15 @@ Den Punkt in großen Zahlen zeichnet auf Websites das CSS (Entscheidung D&#8209;
 <ul class="key-figures">
   <li class="key-figure">
     <p class="key-figure-value">6,2</p>
-    <p class="key-figure-label">Millionen Erwachsene in Deutschland können nur eingeschränkt lesen und schreiben.</p>
-    <p class="key-figure-source">Erwachsene von 18&nbsp;bis&nbsp;64 Jahren, die Deutsch sprechen. Quelle: LEO-Studie, Universität Hamburg, 2018</p>
+    <p class="key-figure-label">
+      Millionen Erwachsene in Deutschland
+      können nur eingeschränkt lesen und schreiben.
+    </p>
+    <p class="key-figure-source">
+      Erwachsene von 18&nbsp;bis&nbsp;64 Jahren,
+      die Deutsch sprechen.
+      Quelle: LEO-Studie, Universität Hamburg, 2018
+    </p>
   </li>
 </ul>
 ```
@@ -203,7 +210,7 @@ Manche Wörter klingen nach Werbung oder nach Texten aus einem Sprachmodell. Sie
 | „ein Zeugnis für …“ | <span lang="en">a testament to …</span> | Den Beleg selbst nennen |
 | „Jetzt starten“ | <span lang="en">Get started</span> | Die Aktion nennen: „Mitgliedsantrag ausfüllen“ |
 | „Lass uns gemeinsam …“ | <span lang="en">Let's … together</span> | Sagen, wer was bis wann tut |
-| „Ungültige Eingabe“ | <span lang="en">Invalid input</span> | Feld, Problem und Lösung nennen: „Die Postleitzahl hat fünf Ziffern.“ |
+| „Ungültige Eingabe“ | <span lang="en">Invalid input</span> | Feld, Problem und Lösung nennen: „Gib die E-Mail-Adresse mit @ ein, etwa name@example.org.“ |
 | „Nein danke, Inklusion ist mir egal“ | <span lang="en">confirmshaming</span> | Neutral: „Nein, danke“ |
 
 Auch diese Muster vermeiden wir:
@@ -238,7 +245,7 @@ Ein Link sagt, wohin er führt – auch ohne den Satz drumherum. Menschen, die e
 
 | Statt | Besser |
 | --- | --- |
-| „Mehr erfahren“ | „Mehr über unsere Beratung“ |
+| „Mehr erfahren“ | „Beratung zur Barrierefreiheit“ |
 | „Hier klicken“ | „Mitglied werden“ |
 | „Zum Artikel“ | „Barrierefreie PDFs in Word erstellen“ |
 | `https://www.example.org/…` | „Website der Initiative Transparente Zivilgesellschaft“ |
@@ -247,7 +254,7 @@ In sozialen Medien steht vor jeder Adresse ein klarer Text, der das Ziel nennt. 
 
 ### Links auf Dateien
 
-Wer eine Datei öffnet, will vorher wissen, was kommt. Ein PDF öffnet sich anders als eine Webseite, und eine große Datei kostet Zeit und Datenvolumen. Links auf Dateien nennen deshalb Format und Größe in Klammern, zum Beispiel „Mitgliedsantrag (PDF, 120&#8239;KB)“. Ändert sich die Datei, ändern wir auch die Größe im Linktext.
+Wer eine Datei öffnet, will vorher wissen, was kommt. Ein PDF öffnet sich anders als eine Webseite, und eine große Datei kostet Zeit und Datenvolumen. Links auf Dateien nennen deshalb Format und Größe in Klammern, zum Beispiel „Mitgliedsantrag (PDF, 96&#8239;KB)“. Ändert sich die Datei, ändern wir auch die Größe im Linktext.
 
 ### Links auf andere Websites
 
@@ -255,13 +262,18 @@ Jeder Link öffnet sich im selben Tab, auch ein Link auf eine andere Website (En
 
 Ein Link auf eine andere Website zeigt, dass er von unseren Websites wegführt. Am Bildschirm steht nach dem Linktext das Symbol „Externer Link“. Screenreader lesen dazu „externer Link“ vor. Links auf unsere eigenen Adressen bekommen kein Symbol: auf digitale-barrierefreiheit.org und auf alle Adressen, die darauf enden, zum Beispiel design.digitale-barrierefreiheit.org.
 
+Führt ein Link zu einem Text in einer anderen Sprache, nennt der Linktext die Sprache, etwa „WCAG&nbsp;2.2 (englisch)“. In Quellenangaben genügt der Titel in seiner Sprache.
+
 <figure class="example"><div class="example-stage">
-<p>Die Regeln stehen in den <a class="link-external" href="https://www.w3.org/TR/WCAG22/">WCAG&nbsp;2.2<span class="visually-hidden"> (externer Link)</span></a>.</p>
-</div><figcaption class="example-caption">Ein Link auf eine andere Website. Am Bildschirm folgt ihm das Symbol „Externer Link“, auf Papier fehlt es.</figcaption></figure>
+<p>Die Regeln stehen in den <a class="link-external" href="https://www.w3.org/TR/WCAG22/" hreflang="en">WCAG&nbsp;2.2 (englisch)<span class="visually-hidden"> (externer Link)</span></a>.</p>
+</div><figcaption class="example-caption">Ein Link zu einem englischen Text auf einer anderen Website. Am Bildschirm folgt ihm das Symbol „Externer Link“, auf Papier fehlt es.</figcaption></figure>
 
 ```html
-<a class="link-external" href="https://www.w3.org/TR/WCAG22/">WCAG 2.2<span
-  class="visually-hidden"> (externer Link)</span></a>
+<a
+  class="link-external"
+  href="https://www.w3.org/TR/WCAG22/"
+  hreflang="en">WCAG 2.2 (englisch)<span
+    class="visually-hidden"> (externer Link)</span></a>
 ```
 
 Liegt eine Datei auf einer anderen Website, zeigt ihr Link das Symbol „Externer Link“ statt „Herunterladen“. In diesem Handbuch setzt das Programm, das das Handbuch erzeugt, Klasse und Text bei Links in Markdown selbst. Schreibst du einen Link in HTML, setzt du beides selbst.
@@ -278,7 +290,7 @@ Liegt eine Datei auf einer anderen Website, zeigt ihr Link das Symbol „Externe
 - Netzwerk Leichte Sprache (2022): [Information zur Verwendung von Worttrennzeichen <span class="file-link-details">(PDF, 174&#8239;KB)</span>](https://netzwerk-leichte-sprache.de/fileadmin/content/documents/regeln/Information-zur-Worttrennung_Alltagssprache.pdf){.file-link}.
 - Bundesministerium für Arbeit und Soziales (2025): [Ratgeber Leichte Sprache, Heft 1: Regeln <span class="file-link-details">(PDF, 2,8&#8239;MB)</span>](https://www.bmas.de/SharedDocs/Downloads/DE/Publikationen/a752l-1-ratgeber-zu-den-regeln-von-leichter-sprache.pdf?__blob=publicationFile&v=3){.file-link}.
 - Bundesministerium für Arbeit und Soziales (2025): [Ratgeber Leichte Sprache, Heft 2: Arbeit mit Leichter Sprache <span class="file-link-details">(PDF, 3,2&#8239;MB)</span>](https://www.bmas.de/SharedDocs/Downloads/DE/Publikationen/a752l-2-ratgeber-zur-arbeit-mit-leichter-sprache.pdf?__blob=publicationFile&v=3){.file-link}.
-- Bundesministerium der Justiz: [Barrierefreie-Informationstechnik-Verordnung (BITV&nbsp;2.0)](https://www.gesetze-im-internet.de/bitv_2_0/), §&#8239;4 und Anlage&nbsp;2.
+- Bundesministerium der Justiz: [Barrierefreie-Informationstechnik-Verordnung (BITV 2.0)](https://www.gesetze-im-internet.de/bitv_2_0/), §&#8239;4 und Anlage&nbsp;2.
 - <span lang="en">World Federation of the Deaf</span> (WFD) und <span lang="en">World Association of Sign Language Interpreters</span> (WASLI) (2018): [<span lang="en">Statement on Use of Signing Avatars</span> <span class="file-link-details">(PDF, 236&#8239;KB)</span>](https://wfdeaf.org/wp-content/uploads/WFD-and-WASLI-Statement-on-Avatar-FINAL-14032018-Updated-14042018.pdf){.file-link}.
 - Leidmedien (Sozialhelden): [Begriffe A–Z](https://leidmedien.de/begriffe/).
 - Kenny und andere (2016): [Which terms should be used to describe autism? Perspectives from the UK autism community](https://doi.org/10.1177/1362361315588200){lang=en}. <span lang="en">Autism</span> 20(4), 442–462.

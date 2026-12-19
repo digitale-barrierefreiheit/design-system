@@ -20,7 +20,7 @@
     "gutter-narrow": { "$value": { "value": 1.25, "unit": "rem" } },
     "section": { "$value": { "value": 6, "unit": "rem" }, "$description": "Between sections; 3.5 rem on narrow screens." },
     "section-narrow": { "$value": { "value": 3.5, "unit": "rem" } },
-    "card": { "$value": { "value": 2, "unit": "rem" }, "$description": "Inside cards and tiles; 1.5 rem on narrow screens." },
+    "card": { "$value": { "value": 2, "unit": "rem" }, "$description": "Inside cards from a list width of 38 rem; below, a card takes card-narrow, below 20 rem space.4 and below 10 rem space.2 (packages/css/components/card.css)." },
     "card-narrow": { "$value": { "value": 1.5, "unit": "rem" } },
     "page-max": { "$value": { "value": 80, "unit": "rem" }, "$description": "Maximum width of the page content (1280 px)." },
     "page-max-wide": { "$value": { "value": 90, "unit": "rem" }, "$description": "Maximum width of documentation pages with navigation on both sides (1440 px)." }

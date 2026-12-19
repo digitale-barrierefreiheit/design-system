@@ -22,3 +22,6 @@
 @import './bricks/content.css';
 @import './components/button.css';
 @import './components/notice.css';
+@import './components/field.css';
+@import './components/choice.css';
+@import './components/card.css';

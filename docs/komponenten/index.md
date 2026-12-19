@@ -5,7 +5,7 @@ description: Wie die Bedienelemente des Vereins aussehen und sich verhalten – 
 
 # Komponenten
 
-<p class="lead">Komponenten sind die Bedienelemente unserer Websites und Apps: Buttons, Eingabefelder, Hinweise, Dialoge. Jede Seite in diesem Kapitel beschreibt, wie eine Komponente aussieht, wie sie sich verhält und wie sie in jeder Technik heißt.</p>
+<p class="lead">Komponenten sind die Bedienelemente unserer Websites und Apps: Buttons, Eingabefelder, Meldungen, Dialoge. Jede Seite in diesem Kapitel beschreibt, wie eine Komponente aussieht, wie sie sich verhält und wie sie in jeder Technik heißt.</p>
 
 ## Was hier steht – und was nicht
 
@@ -13,7 +13,7 @@ Diese Seiten sind Spezifikationen. Sie legen fest, wie eine Komponente aussieht,
 
 Für das Web gibt es eine Ausnahme: Die CSS-Klassen der Komponenten sind Teil des Design-Systems. Du kannst sie sofort verwenden, wie die [Bausteine für Seiten](/digital/bausteine).
 
-Die Codebeispiele zu Vue, Jetpack Compose und SwiftUI zeigen deshalb nur, wie eine Komponente aufgerufen wird und welche Parameter sie hat. Sie sind ein Vertrag zwischen Gestaltung und Entwicklung, keine Vorlage zum Kopieren.
+Die Codebeispiele zu Vue, Jetpack Compose und SwiftUI zeigen deshalb nur, wie eine Komponente aufgerufen wird und welche Parameter sie hat. Sie sind ein Vertrag zwischen Gestaltung und Entwicklung, keine fertige Umsetzung.
 
 ## Plattformen
 
@@ -53,7 +53,7 @@ Jede Komponentenseite hat denselben Aufbau. So findest du dich schnell zurecht, 
 3. Anatomie: die Teile der Komponente und ihre Namen
 4. Varianten
 5. Größen und Abstände
-6. Zustände: normal, Zeiger darüber, gedrückt, Fokus, nicht verfügbar, lädt, Fehler, ausgewählt – auch im dunklen Modus, in Kontrastmodi und im Druck
+6. Zustände: normal, Zeiger darüber, gedrückt, Fokus, nicht verfügbar, schreibgeschützt, lädt, Fehler, ausgewählt – auch im dunklen Modus, in Kontrastmodi und im Druck
 7. Verhalten: Tastatur, Bedienung mit dem Finger, schmale Bildschirme, Bewegung
 8. Barrierefreiheit: Rolle, Name, Tastatur, Ansage im Screenreader, Kontraste, Zielgrößen
 9. Inhaltliche Richtlinien: Wortwahl und Länge
@@ -65,7 +65,12 @@ Jede Komponentenseite hat denselben Aufbau. So findest du dich schnell zurecht, 
 15. Verwendete Design-Tokens
 16. Verwandte Komponenten und Quellen
 
-Die Teile aus der Anatomie heißen in allen Schnittstellen gleich. Eine „Beschriftung“ (englisch „label“) ist im CSS, in Vue, in Compose und in SwiftUI dasselbe.
+Jeder Teil der Anatomie hat in Klammern einen englischen Namen. Benennen Klassen oder Schnittstellen einen Teil, tragen sie diesen Namen, etwa `.notice-title` und der Prop `title` der Meldung. Es gibt vier Ausnahmen:
+
+- Den Hauptinhalt einer Komponente, etwa den Text eines Buttons, eines Links oder einer Meldung, übergibt Vue im Slot `default`. Compose nennt ihn wie Material `content` oder `text`, SwiftUI bei Buttons und Links wie Apple `title`.
+- Klassen, die viele Komponenten teilen, behalten ihren Namen, etwa `.visually-hidden` für den versteckten Text. Ebenso beginnen die Klassen aller Formularfelder mit `.field`, beim Textfeld etwa `.field-label` und `.field-input`.
+- Der Parameter `file` von Link und Aufruf heißt nach der Datei, nicht nach dem Teil „Angaben zur Datei“. Er enthält Format und Größe in Byte, und die Komponente bildet daraus die Angaben in `.file-link-details`.
+- Parameter, die nur ja oder nein kennen, beginnen in SwiftUI mit `is`, wie Apple es vorsieht: Der Zusatz „(freiwillig)“ heißt dort `isOptional`, in Vue und Compose `optional`.
 
 ## Status
 
@@ -82,15 +87,17 @@ Jede Komponente hat einen Status. Er sagt dir, wie verlässlich die Beschreibung
 | Komponente | Status | Zweck |
 | --- | --- | --- |
 | [Button](/komponenten/button) | Entwurf | Löst eine Aktion aus; als Aufruf führt er zu einer anderen Seite. |
+| [Link](/komponenten/link) | Entwurf | Führt zu einer anderen Seite, zu einer Stelle auf derselben Seite, zu einer Datei, zu einer anderen Website oder in einen geschützten Bereich. |
 | [Meldung](/komponenten/meldung) | Entwurf | Meldet einen Fehler, eine Warnung, einen Hinweis, einen Erfolg oder etwas Wichtiges – immer mit Farbe, Symbol und Wort. |
-| Link | geplant | Führt zu einer anderen Seite oder Stelle. |
-| Textfeld | geplant | Nimmt eine kurze Eingabe auf, mit Beschriftung, Hilfetext und Fehlermeldung. |
-| Checkbox | geplant | Zum Auswählen einer oder mehrerer Optionen. |
-| Radiobutton | geplant | Zum Auswählen genau einer Option aus einer kleinen Gruppe. |
-| Karte | geplant | Fasst Inhalte zu einem Thema zusammen und verlinkt darauf. |
+| [Textfeld](/komponenten/textfeld) | Entwurf | Nimmt eine Zeile Text auf, mit Beschriftung, Hilfetext und Fehlermeldung. |
+| [Checkbox](/komponenten/checkbox) | Entwurf | Lässt aus wenigen Möglichkeiten alle wählen, die zutreffen. Einzeln steht sie für eine freiwillige Wahl oder eine Einwilligung. |
+| [Radiobutton](/komponenten/radiobutton) | Entwurf | Lässt aus einer kleinen Gruppe genau eine Möglichkeit wählen. |
+| [Karte](/komponenten/karte) | Entwurf | Steht mit weiteren Karten in einer Liste von zwei bis sechs. Zeigt einen Inhalt direkt auf der Seite oder führt mit ihrer ganzen Fläche zu einer anderen Seite. |
+| Fehlerübersicht | geplant | Nennt oben im Formular alle Fehler und verlinkt auf ihre Felder. |
+| Mehrzeiliges Textfeld | geplant | Nimmt längere Texte auf, etwa eine Nachricht. |
 | Navigation | geplant | Führt durch die Bereiche einer Website oder App. Immer eine gegliederte Liste (`<nav>` mit `<ul>`), ohne Untermenüs, die sich beim Darüberfahren oder als Ausklappmenü öffnen. |
 | Dialog | geplant | Fragt etwas nach oder bestätigt eine Aktion, im Vordergrund. |
-| Auswahlliste | geplant | Zum Auswählen einer Option aus einer längeren Liste. |
+| Auswahlliste | geplant | Zum Auswählen einer Möglichkeit aus einer längeren Liste. |
 | Ausklappbereich | geplant | Zeigt Zusatzinformationen auf Wunsch. |
 
 Die geplanten Komponenten entstehen in der nächsten Etappe des Design-Systems.

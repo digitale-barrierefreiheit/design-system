@@ -28,7 +28,7 @@
 
 | SC | Level | Requirement (short) | Implication for us |
 |---|---|---|---|
-| 1.4.1 Use of Color | A | Color is not the only means of conveying information. Links inside body text need a non-color cue, or 3:1 against the surrounding text plus a cue on hover/focus. | Underline links in running text (the website already does this). Status always needs an icon plus a word. Charts need labels or patterns. |
+| 1.4.1 Use of Color | A | Color is not the only means of conveying information. Links inside body text need a non-color cue, or 3:1 lightness contrast against the surrounding text (technique G183 as updated on 27 July 2026, which no longer asks for an extra cue on hover and focus). | Underline links in running text (the website already does this). Status always needs an icon plus a word. Charts need labels or patterns. |
 | 1.4.3 Contrast (Minimum) | AA | Text 4.5:1. Large text 3:1 (≥ 24 px, or ≥ 18.66 px bold). | Floor for everything. |
 | 1.4.6 Contrast (Enhanced) | AAA | Text 7:1. Large text 4.5:1. | Our target for body text. |
 | 1.4.11 Non-text Contrast | AA | 3:1 for UI component boundaries/states and for graphics needed for understanding. | Input borders, icons, chart marks, focus rings. |

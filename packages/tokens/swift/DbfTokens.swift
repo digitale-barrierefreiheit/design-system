@@ -22,6 +22,9 @@ public enum DbfTokens {
         public static let blue800 = Color(.sRGB, red: 0.0510, green: 0.2471, blue: 0.4196)
         public static let blue900 = Color(.sRGB, red: 0.0392, green: 0.1725, blue: 0.2941)
         public static let blue950 = Color(.sRGB, red: 0.0235, green: 0.1098, blue: 0.1922)
+        public static let blueMuted300 = Color(.sRGB, red: 0.6667, green: 0.7529, blue: 0.8275)
+        public static let blueMuted700 = Color(.sRGB, red: 0.2471, green: 0.3333, blue: 0.4196)
+        public static let blueMuted800 = Color(.sRGB, red: 0.1686, green: 0.2471, blue: 0.3294)
         public static let neutral0 = Color(.sRGB, red: 1.0000, green: 1.0000, blue: 1.0000)
         public static let neutral50 = Color(.sRGB, red: 0.9569, green: 0.9608, blue: 0.9686)
         public static let neutral100 = Color(.sRGB, red: 0.9176, green: 0.9216, blue: 0.9294)
@@ -61,15 +64,23 @@ public enum DbfTokens {
     public enum LightRoles {
             public static let background = Color(.sRGB, red: 1.0000, green: 1.0000, blue: 1.0000)
             public static let surfaceCalm = Color(.sRGB, red: 0.9098, green: 0.9529, blue: 0.9882)
+            public static let surfaceDisabled = Color(.sRGB, red: 0.9176, green: 0.9216, blue: 0.9294)
+            public static let surfaceRaised = Color(.sRGB, red: 1.0000, green: 1.0000, blue: 1.0000)
             public static let surfaceCode = Color(.sRGB, red: 0.9569, green: 0.9608, blue: 0.9686)
+            public static let codeKeyword = Color(.sRGB, red: 0.0667, green: 0.3333, blue: 0.5569)
             public static let surfaceEmphasis = Color(.sRGB, red: 0.0510, green: 0.2471, blue: 0.4196)
             public static let text = Color(.sRGB, red: 0.1843, green: 0.1882, blue: 0.2000)
             public static let textMuted = Color(.sRGB, red: 0.3176, green: 0.3255, blue: 0.3373)
             public static let heading = Color(.sRGB, red: 0.0510, green: 0.2471, blue: 0.4196)
             public static let link = Color(.sRGB, red: 0.0667, green: 0.3333, blue: 0.5569)
             public static let linkHover = Color(.sRGB, red: 0.0510, green: 0.2471, blue: 0.4196)
+            public static let linkVisited = Color(.sRGB, red: 0.2471, green: 0.3333, blue: 0.4196)
             public static let calmLink = Color(.sRGB, red: 0.0510, green: 0.2471, blue: 0.4196)
+            public static let calmLinkHover = Color(.sRGB, red: 0.0392, green: 0.1725, blue: 0.2941)
+            public static let calmLinkVisited = Color(.sRGB, red: 0.1686, green: 0.2471, blue: 0.3294)
             public static let border = Color(.sRGB, red: 0.7373, green: 0.7451, blue: 0.7569)
+            public static let emphasisShadow = Color(.sRGB, red: 0.8431, green: 0.8510, blue: 0.8627)
+            public static let shadow = Color(.sRGB, red: 0.8431, green: 0.8510, blue: 0.8627)
             public static let borderControl = Color(.sRGB, red: 0.4235, green: 0.4314, blue: 0.4431)
             public static let action = Color(.sRGB, red: 0.0667, green: 0.3333, blue: 0.5569)
             public static let actionHover = Color(.sRGB, red: 0.0510, green: 0.2471, blue: 0.4196)
@@ -84,11 +95,15 @@ public enum DbfTokens {
             public static let emphasisRing = Color(.sRGB, red: 0.0667, green: 0.3333, blue: 0.5569)
             public static let focusInner = Color(.sRGB, red: 0.0941, green: 0.0980, blue: 0.1059)
             public static let focusOuter = Color(.sRGB, red: 0.9882, green: 0.9176, blue: 0.0627)
+            public static let focusFill = Color(.sRGB, red: 0.0941, green: 0.0980, blue: 0.1059)
+            public static let focusFillText = Color(.sRGB, red: 0.9882, green: 0.9176, blue: 0.0627)
             public static let emphasisText = Color(.sRGB, red: 1.0000, green: 1.0000, blue: 1.0000)
             public static let emphasisLink = Color(.sRGB, red: 1.0000, green: 1.0000, blue: 1.0000)
             public static let emphasisAction = Color(.sRGB, red: 0.5490, green: 0.7686, blue: 0.9412)
             public static let emphasisActionHover = Color(.sRGB, red: 0.7216, green: 0.8745, blue: 0.9961)
             public static let emphasisOnAction = Color(.sRGB, red: 0.0941, green: 0.0980, blue: 0.1059)
+            public static let emphasisFocusFill = Color(.sRGB, red: 0.9882, green: 0.9176, blue: 0.0627)
+            public static let emphasisFocusFillText = Color(.sRGB, red: 0.0941, green: 0.0980, blue: 0.1059)
             public static let error = Color(.sRGB, red: 0.6471, green: 0.1176, blue: 0.1412)
             public static let errorSurface = Color(.sRGB, red: 1.0000, green: 0.9294, blue: 0.9216)
             public static let warning = Color(.sRGB, red: 0.5216, green: 0.2902, blue: 0.0000)
@@ -105,15 +120,23 @@ public enum DbfTokens {
     public enum DarkRoles {
             public static let background = Color(.sRGB, red: 0.0941, green: 0.0980, blue: 0.1059)
             public static let surfaceCalm = Color(.sRGB, red: 0.1608, green: 0.1686, blue: 0.1804)
+            public static let surfaceDisabled = Color(.sRGB, red: 0.1608, green: 0.1686, blue: 0.1804)
+            public static let surfaceRaised = Color(.sRGB, red: 0.1608, green: 0.1686, blue: 0.1804)
             public static let surfaceCode = Color(.sRGB, red: 0.1608, green: 0.1686, blue: 0.1804)
+            public static let codeKeyword = Color(.sRGB, red: 0.5490, green: 0.7686, blue: 0.9412)
             public static let surfaceEmphasis = Color(.sRGB, red: 0.0392, green: 0.1725, blue: 0.2941)
             public static let text = Color(.sRGB, red: 0.8902, green: 0.8902, blue: 0.8902)
             public static let textMuted = Color(.sRGB, red: 0.7373, green: 0.7451, blue: 0.7569)
             public static let heading = Color(.sRGB, red: 0.9569, green: 0.9608, blue: 0.9686)
             public static let link = Color(.sRGB, red: 0.5490, green: 0.7686, blue: 0.9412)
             public static let linkHover = Color(.sRGB, red: 1.0000, green: 1.0000, blue: 1.0000)
+            public static let linkVisited = Color(.sRGB, red: 0.6667, green: 0.7529, blue: 0.8275)
             public static let calmLink = Color(.sRGB, red: 0.5490, green: 0.7686, blue: 0.9412)
+            public static let calmLinkHover = Color(.sRGB, red: 1.0000, green: 1.0000, blue: 1.0000)
+            public static let calmLinkVisited = Color(.sRGB, red: 0.6667, green: 0.7529, blue: 0.8275)
             public static let border = Color(.sRGB, red: 0.3176, green: 0.3255, blue: 0.3373)
+            public static let emphasisShadow = Color(.sRGB, red: 0.0510, green: 0.2471, blue: 0.4196)
+            public static let shadow = Color(.sRGB, red: 0.2353, green: 0.2392, blue: 0.2549)
             public static let borderControl = Color(.sRGB, red: 0.6157, green: 0.6196, blue: 0.6353)
             public static let action = Color(.sRGB, red: 0.5490, green: 0.7686, blue: 0.9412)
             public static let actionHover = Color(.sRGB, red: 0.7216, green: 0.8745, blue: 0.9961)
@@ -128,11 +151,15 @@ public enum DbfTokens {
             public static let emphasisRing = Color(.sRGB, red: 0.0510, green: 0.2471, blue: 0.4196)
             public static let focusInner = Color(.sRGB, red: 0.9882, green: 0.9176, blue: 0.0627)
             public static let focusOuter = Color(.sRGB, red: 0.0941, green: 0.0980, blue: 0.1059)
+            public static let focusFill = Color(.sRGB, red: 0.9882, green: 0.9176, blue: 0.0627)
+            public static let focusFillText = Color(.sRGB, red: 0.0941, green: 0.0980, blue: 0.1059)
             public static let emphasisText = Color(.sRGB, red: 1.0000, green: 1.0000, blue: 1.0000)
             public static let emphasisLink = Color(.sRGB, red: 1.0000, green: 1.0000, blue: 1.0000)
             public static let emphasisAction = Color(.sRGB, red: 0.5490, green: 0.7686, blue: 0.9412)
             public static let emphasisActionHover = Color(.sRGB, red: 0.7216, green: 0.8745, blue: 0.9961)
             public static let emphasisOnAction = Color(.sRGB, red: 0.0941, green: 0.0980, blue: 0.1059)
+            public static let emphasisFocusFill = Color(.sRGB, red: 0.9882, green: 0.9176, blue: 0.0627)
+            public static let emphasisFocusFillText = Color(.sRGB, red: 0.0941, green: 0.0980, blue: 0.1059)
             public static let error = Color(.sRGB, red: 0.9725, green: 0.6431, blue: 0.6157)
             public static let errorSurface = Color(.sRGB, red: 0.1608, green: 0.1686, blue: 0.1804)
             public static let warning = Color(.sRGB, red: 0.9961, green: 0.7804, blue: 0.4000)
@@ -148,12 +175,15 @@ public enum DbfTokens {
     /// Sizes in points. Text sizes are base sizes that scale with Dynamic Type.
     public enum Sizes {
         public static let radiusNone: CGFloat = 0
-        public static let radiusControl: CGFloat = 4
+        public static let radiusControl: CGFloat = 0
+        public static let radiusDot: CGFloat = 999
         public static let radiusStripe: CGFloat = 999
         public static let radiusButtonEnd: CGFloat = 24
         public static let borderHairline: CGFloat = 1
         public static let borderControl: CGFloat = 2
         public static let borderAccent: CGFloat = 4
+        public static let shadowOffset: CGFloat = 4
+        public static let shadowOffsetHover: CGFloat = 8
         public static let focusOutline: CGFloat = 3
         public static let focusHalo: CGFloat = 6
         public static let space1: CGFloat = 4

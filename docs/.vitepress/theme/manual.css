@@ -15,8 +15,22 @@
     @apply border-b border-border;
   }
 
+  /*
+   * The header's items share a band as tall as a target and stand at its start: when the switch
+   * opens, its row grows downward and nothing in it moves (a minimum height of the bar would center
+   * a lone row and move it up). Name and switch wrap together, so that the header has three
+   * arrangements, and fewer rows as the window widens: logo, name and button in three rows below
+   * 357 px, the logo above name and button below 573 px, one row from 573 px on. Against a header
+   * without the button, it costs a row of 48 px below 357 px and from 414 to 572 px. The separator
+   * and the wide gaps come only where the row still fits with them.
+   */
   .manual-header-bar {
-    @apply page-width flex flex-wrap items-center gap-x-6 gap-y-2 min-h-20 py-3;
+    @apply page-width flex flex-wrap items-start gap-x-4 gap-y-1 py-4.5 md:gap-x-6;
+  }
+
+  /* As wide as name and button together, so that it moves below the logo as a whole. */
+  .manual-name-and-settings {
+    @apply grow flex flex-wrap items-start gap-x-4 gap-y-1 md:gap-x-6;
   }
 
   /* Header and footer line up with documentation pages, which grow wider than the start page. */
@@ -25,7 +39,7 @@
   }
 
   .manual-logo {
-    @apply flex items-center min-h-11;
+    @apply flex items-center min-h-(--dbf-target-web);
 
     & img {
       @apply block w-50 h-auto;
@@ -33,7 +47,80 @@
   }
 
   .manual-name {
-    @apply m-0 text-lead font-semibold text-heading sm:ps-6 sm:border-s-2 sm:border-border;
+    @apply flex items-center min-h-(--dbf-target-web) m-0 text-lead font-semibold text-heading;
+    @apply sm:ps-4 sm:border-s-2 sm:border-border md:ps-6;
+  }
+
+  /*
+   * Switch for light and dark mode (D-064): a disclosure button at the end of the header,
+   * at every width, with three radio buttons below it in the same column, so that their circles
+   * start where the button starts. The closed options keep their width in that column, so that
+   * the button keeps its width and place when they open. The button looks like the summaries of
+   * the navigations (see below), square like them: disclosures are no buttons of D-026, which
+   * rounds buttons that point nowhere at both ends (D-064, item 7). In
+   * the header it takes a compact form – small text, narrower padding, the height of a target – so
+   * that it fits beside the name from 357 px on and stays quieter than the name; its chevron keeps
+   * the summaries' distance from the border. The switch needs JavaScript: the button stays
+   * invisible until the switch works, and the switch is missing without JavaScript, on paper and
+   * in contrast themes, which decide between light and dark.
+   */
+  .color-scheme {
+    @apply ms-auto grid print:hidden forced:hidden;
+
+    @media (scripting: none) {
+      display: none;
+    }
+  }
+
+  /*
+   * At 200 % text with increased text spacing on a phone, word and chevron no longer fit side by
+   * side: the chevron moves below the word, to the end, where the chevrons of the summaries stand,
+   * and the page does not scroll sideways.
+   */
+  .color-scheme-disclosure {
+    @apply flex-wrap gap-2 min-h-(--dbf-target-web) py-1.5 ps-3 pe-4 text-small;
+
+    &::after {
+      @apply ms-auto;
+    }
+
+    &:not(.is-ready) {
+      visibility: hidden;
+    }
+  }
+
+  /* Closed, the options take no height and cannot be seen, read or reached, but keep their width. */
+  .color-scheme-group {
+    @apply invisible min-w-0 m-0 p-0 border-0;
+    block-size: 0;
+    overflow: clip;
+
+    @media screen {
+      .color-scheme-disclosure[aria-expanded='true'] + & {
+        @apply visible mt-2;
+        block-size: auto;
+        overflow: visible;
+      }
+    }
+
+    /* The button shows the name of the group. */
+    & legend {
+      @apply sr-only;
+    }
+  }
+
+  /*
+   * The options are radio buttons of the component (packages/css/components/choice.css,
+   * docs/komponenten/radiobutton.md): `.field-choices` and `.field-choice` around `.field-radio`.
+   * In the header they keep the small text of the button above them. The checked option is the
+   * setting that applies, and choosing it again changes nothing.
+   */
+  .color-scheme-option {
+    @apply text-small;
+
+    &:has(> input:checked) {
+      @apply cursor-default;
+    }
   }
 
   /*
@@ -60,41 +147,77 @@
     @apply lg:col-start-2 xl:row-start-1;
   }
 
-  /* Both navigations are disclosures on narrow screens; their summaries look the same. */
-  :is(.chapter-disclosure, .page-outline-disclosure) {
-    & > summary {
-      @apply flex items-center justify-between gap-4 min-h-12 px-4 border-(length:--dbf-border-control) border-border-control;
-      @apply font-semibold cursor-pointer list-none;
+  /*
+   * The disclosures of the manual look the same: the summaries of both navigations on narrow
+   * screens and the button of the switch for light and dark mode. A chevron shows that they open
+   * and close. Its borders follow the reading direction, and so does its turn, so that it points
+   * down, and up when open, in both directions. No specificity of their own (:where), so that each
+   * disclosure can hide itself where it is not needed.
+   */
+  :where(.chapter-disclosure > summary, .page-outline-disclosure > summary, .color-scheme-disclosure) {
+    @apply flex items-center justify-between gap-4 min-h-12 px-4 border-(length:--dbf-border-control) border-border-control;
+    @apply font-semibold cursor-pointer list-none;
 
-      /* A chevron shows that the list opens and closes. */
-      &::after {
-        @apply size-[0.6em] border-e-2 border-b-2 border-current rotate-45 -translate-y-1/4;
-        @apply motion-safe:transition-transform motion-safe:duration-(--dbf-motion-duration-quick);
-        content: '';
-      }
-
-      &::-webkit-details-marker {
-        display: none;
-      }
+    &:hover {
+      @apply border-text;
     }
 
-    &[open] > summary::after {
-      @apply rotate-[225deg] translate-y-1/4;
+    &::after {
+      @apply size-[0.6em] border-e-2 border-b-2 border-current -translate-y-1/4;
+      @apply motion-safe:transition-transform motion-safe:duration-(--dbf-motion-duration-quick);
+      rotate: calc(45deg * var(--dbf-reading-direction));
+      content: '';
     }
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+  }
+
+  :where(
+      .chapter-disclosure[open] > summary,
+      .page-outline-disclosure[open] > summary,
+      .color-scheme-disclosure[aria-expanded='true']
+    )::after {
+    @apply translate-y-1/4;
+    rotate: calc(225deg * var(--dbf-reading-direction));
   }
 
   /*
    * Beside the content, both navigations stay in view and scroll on their own when they are taller
    * than the window. A scrolling box clips everything outside its padding, so the padding holds
    * the bar of the current link, which hangs into the gutter, and the focus indicator (3 px
-   * outline, 6 px halo); the negative margins keep the text on the grid.
+   * outline, 6 px halo); the negative margins keep the text on the grid. A line at the top or
+   * the bottom of the chapter navigation shows that more entries follow there, as at the edge of
+   * a table that scrolls (layout.css): it lies on the edge where the box clips its entries, so
+   * that an entry cut there ends at the line and is never crossed by it. Covers in the background
+   * color move with the entries and hide a line once its end is reached; the cover at the bottom
+   * also spans the room after the last entry, so that no line promises entries where only that
+   * room follows. Layout.vue scrolls the link of the current page into view.
    */
   .chapter-disclosure {
     @apply lg:sticky lg:top-4 lg:max-h-[calc(100dvh-2rem)] lg:overflow-y-auto;
     @apply lg:-my-2 lg:py-2 lg:-ms-6 lg:ps-6 lg:-me-2 lg:pe-2;
 
+    @variant lg {
+      --dbf-scroll-edge: linear-gradient(var(--dbf-color-role-border-control), var(--dbf-color-role-border-control));
+      --dbf-scroll-cover: linear-gradient(var(--dbf-color-role-background), var(--dbf-color-role-background));
+      background:
+        var(--dbf-scroll-cover) top / 100% calc(var(--spacing) * 2) no-repeat local,
+        var(--dbf-scroll-cover) bottom / 100% calc(var(--spacing) * 2 + var(--dbf-chapter-room, 0px)) no-repeat local,
+        var(--dbf-scroll-edge) top / 100% var(--dbf-border-control) no-repeat scroll,
+        var(--dbf-scroll-edge) bottom / 100% var(--dbf-border-control) no-repeat scroll;
+      background-origin: padding-box;
+    }
+
     & > summary {
       @apply lg:hidden;
+    }
+
+    /* Room at the end of the list, as much as the navigation reaches below the window at the top
+       of a page; Layout.vue measures it. */
+    & > .chapter:last-child {
+      @apply lg:pb-(--dbf-chapter-room);
     }
   }
 
@@ -115,7 +238,7 @@
     }
 
     & a {
-      @apply flex items-center min-h-11 py-1 ps-4 -ms-4 border-s-4 border-transparent text-small no-underline text-text;
+      @apply flex items-center min-h-(--dbf-target-web) py-1 ps-4 -ms-4 border-s-4 border-transparent text-small no-underline text-text;
 
       &:hover {
         @apply underline text-link-hover;
@@ -149,7 +272,7 @@
     }
 
     & a {
-      @apply flex items-center min-h-11 py-1 ps-4 -ms-4 border-s-4 border-transparent no-underline text-text;
+      @apply flex items-center min-h-(--dbf-target-web) py-1 ps-4 -ms-4 border-s-4 border-transparent no-underline text-text;
 
       &:hover {
         @apply underline text-link-hover;
@@ -219,7 +342,7 @@
     }
 
     & a {
-      @apply inline-flex items-center min-h-11;
+      @apply inline-flex items-center min-h-(--dbf-target-web);
 
       &[aria-current='page'] {
         @apply font-semibold text-heading no-underline;
@@ -240,6 +363,15 @@
   .proposal {
     @apply my-6 ps-4 sm:ps-6 border-s-2 border-dashed border-border-control;
 
+    /* Its text flows like the running text around it, whose spacing reaches direct children only. */
+    & > :is(p, ul, ol) {
+      @apply max-w-reading;
+    }
+
+    & > * + * {
+      @apply mt-5;
+    }
+
     & > :first-child {
       @apply mt-0;
     }
@@ -257,10 +389,26 @@
   }
 
   .example-stage {
-    /* Narrow screens: room for the example itself, so that long German words fit (D-017). */
-    @apply p-4 sm:p-8;
+    /* Narrow screens: room for the example itself, so that long German words fit (D-017). A screen
+       narrower than 20 rem, which happens only with enlarged text, such as a phone at 200 % text,
+       keeps 0.5 rem, as cards and code samples do: 1 rem on each side would take a fifth of the
+       column. */
+    @apply p-4 sm:p-8 max-[20rem]:p-2;
     /* Examples print with their surfaces, so that shapes such as buttons stay recognizable. */
     print-color-adjust: exact;
+
+    /* Cards cast their shadow to the end and below, 0.5 rem deep under a pointer: there the stage
+       keeps room for it, so that the shadow never runs into the frame of the stage. */
+    &:has(.card-list) {
+      @apply max-[20rem]:pe-3 max-[20rem]:pb-3;
+    }
+  }
+
+  /* A form keeps at its start the room that the bar of an error needs (field.css, choice.css): on
+     narrow screens the bar stands 12 px inside the frame and 8 px from the text, so that it reads
+     as part of the field, not as a second frame. */
+  .example-stage:has(:is(.field, .field-group)) {
+    @apply ps-6 sm:ps-8;
   }
 
   /* A band brings its own gutter: it runs to the frame of the example, so that long words on it
@@ -312,6 +460,21 @@
   /* Short inline code of the manual's Markdown (set by the renderer in config.ts): no break after
      a hyphen inside `---:` or `icon-close`. */
   .code-short {
+    @apply whitespace-nowrap;
+  }
+
+  /* The prefix of a custom property in longer code, such as `--dbf-`, and the name of an ARIA
+     attribute before its value, such as `aria-required`: neither breaks at its hyphens (set by the
+     renderer in config.ts; in code samples only the prefix, since a long name would not fit a row
+     on a phone at 200 % text). */
+  .code-prefix {
+    @apply whitespace-nowrap;
+  }
+
+  /* An operator of several characters in a code sample, such as the arrow `->` or the delimiters of
+     an HTML comment: browsers would break after its hyphen, and „-“ at the end of a row and „>“ at
+     the start of the next would read as other operators (config.ts). */
+  .code-operator {
     @apply whitespace-nowrap;
   }
 
@@ -469,21 +632,172 @@
     }
   }
 
-  /* Code samples: a quiet surface, scrolling on their own; the language as a small label. */
-  .prose [class*='language-'] {
+  /*
+   * Code samples: a quiet surface below a bar with the language and the button „Code kopieren“.
+   * Code wraps at every width and never scrolls (D-065): a line that does not fit continues on the
+   * next, two characters further in than its own start (in a narrow sample two narrower steps), so
+   * that nothing is hidden and a sample looks the same on screen and on paper. After a copy,
+   * „Kopiert“ stands by the button until the next copy (code-copy.ts); it keeps its room while
+   * hidden, so that showing it moves nothing. The button needs JavaScript and a clipboard: it stays
+   * invisible until the script works and is missing without JavaScript and on paper. The sample is
+   * a container, so that its bar, its padding and its steps of indentation can follow
+   * its own width.
+   */
+  .code-sample {
     @apply relative my-6 border border-border bg-surface-code;
-
-    & > .lang {
-      @apply block px-4 pt-3 text-small font-semibold tracking-caps uppercase text-text-muted;
-    }
+    container: code-sample / inline-size;
 
     & pre {
-      @apply m-0 px-4 pt-2 pb-4 overflow-x-auto leading-body;
-      @apply print:overflow-visible print:whitespace-pre-wrap print:wrap-break-word;
+      @apply m-0 px-4 pt-2 pb-4 leading-body;
     }
 
     & code {
       @apply text-text;
+    }
+
+    /* Each line is a box as wide as the code, in which it wraps. Its padding draws its indentation:
+       the build writes the indentation of the line, in characters, into `--dbf-code-indent`
+       (config.ts), and its first row starts that many steps in, its continuations two steps
+       further. The spaces of the indentation stay in the text, without width, so that copying keeps
+       them and the reader's text spacing (1.4.12) cannot push the code past its continuations.
+       Between the boxes stand the line breaks of the code, so that copying keeps the lines as
+       written; a wrap adds none. An empty line keeps the height of a line.
+       A step is a character wide; in a sample less than 25 characters wide, as on a phone at
+       200 % text, a 25th of the sample; and in a deep line at most what keeps its continuations
+       within half the sample, so that they always start right of its code. */
+    & .line {
+      --dbf-code-step: min(1ch, 4cqi, calc(50cqi / (var(--dbf-code-indent, 0) + 2)));
+      --dbf-code-hang: calc((var(--dbf-code-indent, 0) + 2) * var(--dbf-code-step));
+      @apply relative inline-block w-full whitespace-pre-wrap wrap-break-word;
+      padding-inline-start: var(--dbf-code-hang);
+      text-indent: calc(-2 * var(--dbf-code-step));
+
+      /* The rows that continue a line carry a hairline one step before them, so that they never
+         pass for lines of their own: in code indented by two spaces, the hang of two steps is
+         exactly where the next level starts, and the hairline alone tells a continued row from the
+         next level. So it takes the role of lines that must be seen, `border-control`, at least
+         3 : 1 (1.4.11). From the second row of the line to its end, and of
+         no height where the line takes one row: it starts a hairline below the first row, because
+         the box of a line of one row can be a fraction of a pixel higher than the row, which would
+         leave a dot. Not part of the text: copying leaves it out. */
+      &::before {
+        @apply absolute border-s-(length:--dbf-border-hairline) border-border-control;
+        content: '';
+        inset-block: calc(1lh + var(--dbf-border-hairline)) 0;
+        inset-inline-start: calc(var(--dbf-code-hang) - var(--dbf-code-step));
+      }
+    }
+
+    /* The indentation and the first word of a line, with all tokens of the highlighter that it
+       holds (config.ts): no row breaks between them, so that the first row always holds code and
+       never the indentation alone, which would look like an empty line. The spaces stay as they are
+       written. Inside its tokens the word breaks where any word breaks – after a hyphen, and
+       between letters only where it is longer than a row (D-065). */
+    & .code-start {
+      @apply whitespace-pre;
+
+      & > :not(.code-indent) {
+        @apply whitespace-pre-wrap;
+      }
+    }
+
+    /* The spaces of the indentation take no width, also with the reader's letter and word spacing,
+       which are set in em: the padding of the line draws the indentation. */
+    & .code-indent {
+      font-size: 0;
+    }
+
+    /* A failed copy shows a notice of the type „Fehler“ between bar and code (code-copy.ts). Its
+       bar stands on the line where language and code start, and it ends where the button ends.
+       Paper shows no button, so it shows no failure either. */
+    & > .code-copy-failed {
+      @apply ms-4 me-3 mt-2 print:hidden;
+    }
+
+    /* Narrower than 10 rem, which happens only with enlarged text, code, language and notice start
+       0.5 rem from the frame, as the words of a card do: at 200 % text, 1 rem on each side would
+       take a fifth of a sample on a phone. */
+    @container code-sample (width < 10rem) {
+      & pre {
+        @apply px-2;
+      }
+
+      & .code-sample-language {
+        @apply ps-2;
+      }
+
+      & > .code-copy-failed {
+        @apply ms-2;
+      }
+    }
+  }
+
+  /* The button keeps its focus indicator inside the sample, as far from the frame as the halo is
+     wide. Language and button share a row as long as both fit; only then does the button move
+     below the language, at the end. The language stands on the baseline of the button's words,
+     also when the confirmation takes a row below the button. */
+  .code-sample-bar {
+    @apply flex flex-wrap items-baseline gap-x-4 pe-3 pt-3;
+  }
+
+  /* The name of a language keeps its own spelling: capitals could make screen readers spell out a
+     short name such as „Vue“ (docs/marke/typografie.md). */
+  .code-sample-language {
+    @apply ps-4 text-small font-semibold text-text-muted;
+  }
+
+  /*
+   * Button and confirmation: „Kopiert“ keeps its place below the button, at the end, and moves
+   * beside it where the sample is at least 28 rem wide. That holds the longest name in the list of
+   * languages (config.ts), „TypeScript“, with confirmation and button on one row, also with the
+   * text spacing of 1.4.12 (27.4 rem) and at 200 % text. Every sample of a page switches at the
+   * same width, so their bars keep one height; and the room that the hidden confirmation keeps
+   * never pushes the button off the row of the language. A failed copy gives that room to the
+   * notice below the bar.
+   */
+  .code-copy {
+    @apply ms-auto grid items-center justify-items-end gap-x-1 print:hidden;
+    grid-template-areas: 'button' 'done';
+
+    @container code-sample (width >= 28rem) {
+      grid-template-areas: 'done button';
+    }
+
+    :root:not([data-code-copy]) & {
+      visibility: hidden;
+    }
+
+    @media (scripting: none) {
+      display: none;
+    }
+  }
+
+  /* A quiet button needs less of its padding here: its words then end about as far from the frame
+     as the language starts. Only the button takes part in baseline alignment, so that its words,
+     not the symbol of the confirmation, give the bar the line the language stands on. */
+  .code-copy > .code-copy-button {
+    @apply px-2 self-baseline justify-end text-end;
+    grid-area: button;
+  }
+
+  /* The symbol and the word of a success, both in the color of text: a quiet confirmation, unlike
+     a notice, whose symbol takes the color of its status (docs/marke/symbole.md). Its word ends as
+     far before the end of its box as the button's words end before the button's end (padding and
+     border), so that both end in one line when the confirmation stands below the button; side by
+     side, the two paddings and the gap part them. */
+  .code-copy-done {
+    @apply invisible inline-flex items-center gap-2 text-small font-semibold text-text;
+    grid-area: done;
+    padding-inline-end: calc(--spacing(2) + var(--dbf-border-control));
+
+    @media screen {
+      .code-sample[data-copy='done'] & {
+        @apply visible;
+      }
+    }
+
+    .code-sample[data-copy='failed'] & {
+      @apply hidden;
     }
   }
 
@@ -492,9 +806,62 @@
     @apply print:inline-flex;
   }
 
-  /* Shows the focus indicator statically, so that screenshots and print show the focus state. */
+  /* Shows the focus indicator statically, so that screenshots and print show the focus state. The
+     stage around it is inert: a ring that does not change when the element gets the focus would
+     hide where the focus really is. */
   .demo-focus {
     @apply focus-ring;
+  }
+
+  /* A link in running text shows the fill instead (D-073). */
+  a.demo-focus {
+    @apply in-running-text:focus-fill;
+  }
+
+  /* Shows a link as it looks visited, and keeps a link new where the reader has visited its target:
+     browsers keep the history to themselves, so a real link shows either state (D-066). Colors
+     only, as on real links; contrast themes and paper replace both. */
+  a.demo-visited,
+  a.demo-visited:visited {
+    @apply text-link-visited;
+  }
+
+  a.demo-new:visited {
+    @apply text-link;
+  }
+
+  /* Shows a card with a link as it looks under a pointer – the deeper shadow and the frame in the
+     color of links – and with the focus on its title, where the frame also grows to 2 px
+     (packages/css/components/card.css). In an inert stage too. */
+  .card-raised:is(.demo-pointer, :has(.demo-focus)) {
+    --dbf-card-shadow-depth: var(--dbf-shadow-offset-hover);
+    border-color: var(--dbf-color-role-link);
+  }
+
+  .card-raised:has(.demo-focus) {
+    outline: var(--dbf-border-control) solid var(--dbf-color-role-link);
+    outline-offset: calc(-1 * var(--dbf-border-control));
+  }
+
+  .card-raised.demo-pointer .card-title a {
+    @apply text-link-hover link-underline-hover;
+  }
+
+  /* Contrast themes drop the shadow: there the frame takes the system color of selection, 2 px wide
+     under a pointer and with the focus, as on a real card (tests/e2e/cards.e2e.spec.ts compares
+     both). */
+  @media (forced-colors: active) {
+    .card-raised:is(.demo-pointer, :has(.demo-focus)) {
+      border-color: Highlight;
+      outline: var(--dbf-border-control) solid Highlight;
+      outline-offset: calc(-1 * var(--dbf-border-control));
+    }
+  }
+
+  /* A heading that an in-page link leads to stops below the top edge of the window, with room for
+     the focus indicator that it shows when the link was followed with the keyboard. */
+  .prose :is(h2, h3, h4, h5, h6)[id] {
+    scroll-margin-block-start: --spacing(4);
   }
 }
 

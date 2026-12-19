@@ -88,6 +88,16 @@ Die Farben des Logos sind feste Punkte der Skalen: Blau ist Blau 600, Anthrazit 
   <li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-blue-950)"></div><div class="swatch-text"><p><strong>Blau 950</strong></p><p><code>#061c31</code></p><p>17,2&#8239;:&#8239;1 zu&nbsp;Weiß</p><p>1,0&#8239;:&#8239;1 zu&nbsp;Neutral&nbsp;950</p></div></li>
 </ul>
 
+### Gedämpftes Blau für besuchte Links
+
+Ein besuchter Link nimmt einen gedämpften Zwilling seines Blaus an: gleich hell, aber mit weniger als der Hälfte der Farbigkeit. So behält er den Kontrast eines neuen Links und sieht doch nicht grau aus wie Nebentext oder ein Bedienelement, das nicht verfügbar ist (Entscheidung D&#8209;066).
+
+<ul class="swatches">
+  <li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-blue-muted-300)"></div><div class="swatch-text"><p><strong>Blau 300 gedämpft</strong></p><p><code>#aac0d3</code></p><p>1,9&#8239;:&#8239;1 zu&nbsp;Weiß</p><p>9,4&#8239;:&#8239;1 zu&nbsp;Neutral&nbsp;950</p><p>Besuchte Links im dunklen Modus</p></div></li>
+  <li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-blue-muted-700)"></div><div class="swatch-text"><p><strong>Blau 700 gedämpft</strong></p><p><code>#3f556b</code></p><p>7,7&#8239;:&#8239;1 zu&nbsp;Weiß</p><p>2,3&#8239;:&#8239;1 zu&nbsp;Neutral&nbsp;950</p><p>Besuchte Links auf hellem Grund</p></div></li>
+  <li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-blue-muted-800)"></div><div class="swatch-text"><p><strong>Blau 800 gedämpft</strong></p><p><code>#2b3f54</code></p><p>10,8&#8239;:&#8239;1 zu&nbsp;Weiß</p><p>1,6&#8239;:&#8239;1 zu&nbsp;Neutral&nbsp;950</p><p>Besuchte Links auf dem ruhigen Band und in Meldungen</p></div></li>
+</ul>
+
 ### Neutral
 
 <ul class="swatches">
@@ -118,25 +128,33 @@ Im Code heißen die Rollen `--dbf-color-role-…`, also zum Beispiel `--dbf-colo
 | --- | --- | --- | --- |
 | `background`<br>Grundfläche der Seite | Weiß | Neutral 950 | Weiß |
 | `surface-calm`<br>Ruhiges Band: Abschnitte, die sich leise absetzen | Blau 75 | Neutral 900 | Weiß |
-| `surface-emphasis`<br>Betontes Band: Abschnitte, die auffallen sollen | Blau 800 | Blau 900 | Weiß |
+| `surface-emphasis`<br>Betontes Band und [betonte Karten](/komponenten/karte#betonte-karten): Flächen, die auffallen sollen | Blau 800 | Blau 900 | Weiß |
+| `surface-disabled`<br>Fläche nicht verfügbarer Textfelder, Checkboxen, Radiobuttons und Hauptbuttons (siehe [nicht verfügbares Textfeld](/komponenten/textfeld#nicht-verfügbar)) | Neutral 100 | Neutral 900 | Weiß |
 | `surface-code`<br>Fläche von Codebeispielen | Neutral 50 | Neutral 900 | Weiß |
+| `surface-raised`<br>Fläche einer [Karte mit Schatten](/komponenten/karte#karten-mit-schatten), im dunklen Modus eine Stufe heller als die Seite (Entscheidung D&#8209;072) | Weiß | Neutral 900 | Weiß |
+| `shadow`<br>Scharfer Schatten einer [Karte mit Schatten](/komponenten/karte#karten-mit-schatten), eine Stufe näher an der Farbe der Seite als die Trennlinien; im dunklen Modus heller als die Karte. Betonte Karten mit Abstand nehmen `emphasis-shadow` (Entscheidung D&#8209;072) | Neutral 200 | Neutral 800 | kein Schatten |
+| `emphasis-shadow`<br>Scharfer Schatten einer [betonten Karte](/komponenten/karte#betonte-karten), die mit Abstand steht; im dunklen Modus eine Stufe heller als die Karte, in ihrem eigenen Blau (Entscheidung D&#8209;072) | Neutral 200 | Blau 800 | kein Schatten |
+| `code-keyword`<br>Schlüsselwörter und die Namen von Elementen und Eigenschaften in Codebeispielen (siehe [Farben für Code](/marke/typografie#schrift-und-farben-fur-code)) | Blau 700 | Blau 300 | Anthrazit |
 | `text`<br>Fließtext | Anthrazit | Hellgrau | Anthrazit |
-| `text-muted`<br>Nebentext wie Datum, Quelle, Bildunterschrift | Neutral 700 | Neutral 300 | Neutral 700 |
+| `text-muted`<br>Nebentext wie Datum, Quelle, Bildunterschrift und Kommentare in Codebeispielen, Schrift nicht verfügbarer Bedienelemente | Neutral 700 | Neutral 300 | Neutral 700 |
 | `heading`<br>Überschriften | Blau 800 | Neutral 50 | Anthrazit |
-| `link`<br>Links, immer unterstrichen | Blau 700 | Blau 300 | Anthrazit |
+| `link`<br>Links im Text und in Linklisten, immer unterstrichen | Blau 700 | Blau 300 | Anthrazit |
 | `link-hover`<br>Link unter dem Mauszeiger | Blau 800 | Weiß | Anthrazit |
-| `border`<br>Trennlinien zur Gliederung | Neutral 300 | Neutral 700 | Neutral 300 |
-| `border-control`<br>Rahmen von Eingabefeldern und Bedienelementen (mindestens 3&#8239;:&#8239;1) | Neutral 600 | Neutral 400 | Neutral 600 |
-| `action`<br>Fläche des Hauptbuttons | Blau 700 | Blau 300 | Weiß |
-| `action-hover`<br>Hauptbutton unter dem Mauszeiger | Blau 800 | Blau 200 | Weiß |
-| `on-action`<br>Schrift auf dem Hauptbutton | Weiß | Neutral 950 | Anthrazit |
+| `link-visited`<br>Besuchter Link im Text und in Linklisten (Entscheidung D&#8209;066) | Blau 700 gedämpft | Blau 300 gedämpft | Anthrazit |
+| `border`<br>Trennlinien zur Gliederung, Rahmen nicht verfügbarer Bedienelemente und der Karten mit Schatten | Neutral 300 | Neutral 700 | Neutral 300 |
+| `border-control`<br>Rahmen und Linien, die man sehen muss (mindestens 3&#8239;:&#8239;1): an Eingabefeldern, Bedienelementen und umbrochenen Codezeilen, bei mehr Kontrast im System auch an Karten | Neutral 600 | Neutral 400 | Neutral 600 |
+| `action`<br>Fläche des Hauptbuttons, ausgewählte Checkboxen und Radiobuttons | Blau 700 | Blau 300 | Weiß |
+| `action-hover`<br>Hauptbutton, ausgewählte Checkboxen und Radiobuttons unter dem Mauszeiger | Blau 800 | Blau 200 | Weiß |
+| `on-action`<br>Schrift auf dem Hauptbutton, Häkchen einer ausgewählten Checkbox | Weiß | Neutral 950 | Anthrazit |
 | `accent`<br>Kleine Akzente | Gelb | Gelb | Gelb |
 | `on-accent`<br>Schrift auf gelbem Grund | Anthrazit | Neutral 950 | Anthrazit |
 | `marker`<br>Markierung hinter Text, immer an derselben Stelle | Gelb | Gelb 800 `#5a4600` | Unterstreichung statt Fläche |
 | `focus-inner`<br>Innerer Ring des Fokusrahmens | Neutral 950 | Gelb | Neutral 950 |
 | `focus-outer`<br>Äußerer Ring des Fokusrahmens | Gelb | Neutral 950 | Gelb |
+| `focus-fill`<br>Fläche eines Links im Text mit dem Fokus (Entscheidung D&#8209;073) | Neutral 950 | Gelb | Neutral 950 |
+| `focus-fill-text`<br>Schrift eines Links im Text mit dem Fokus | Gelb | Neutral 950 | Gelb |
 
-Auf dem betonten Band gelten eigene Rollen (`emphasis-text`, `emphasis-link`, `emphasis-action`, `emphasis-marker` und weitere). Schrift und Links sind dort weiß, Buttons Blau 300 mit dunkler Schrift. Die Markierung ist dort Gelb 700 `#6e5600`. Das Band setzt diese Rollen selbst. Du schreibst einfach Text hinein.
+Auf dem betonten Band gelten eigene Rollen (`emphasis-text`, `emphasis-link`, `emphasis-action`, `emphasis-marker` und weitere). Schrift und Links sind dort weiß, Buttons Blau 300 mit dunkler Schrift. Die Markierung ist dort Gelb 700 `#6e5600`. Ein Link im Text zeigt dort den Fokus als gelbe Fläche mit dunkler Schrift, auch im hellen Modus (`emphasis-focus-fill`). Das Band setzt diese Rollen selbst. Du schreibst einfach Text hinein.
 
 Die Spalte „Druck“ gilt, wenn jemand eine Webseite ausdruckt. Dann entfallen farbige Flächen, und Links stehen in Textfarbe. Nur die [Meldungen](#statusfarben) behalten ihre blasse Fläche, denn ihre Farbe trägt Bedeutung. Gestaltete Drucksachen wie Flyer und Berichte verwenden die [Druckfarben](#druckfarben) weiter unten.
 
@@ -148,17 +166,17 @@ Die Spalte „Druck“ gilt, wenn jemand eine Webseite ausdruckt. Dann entfallen
       <div class="section page-content stack">
         <p class="kicker">Mitmachen</p>
         <h4 class="example-section-title">Werde Mitglied im Verein</h4>
-        <p>Mit deinem Beitrag finanzierst du Prüfungen, Schulungen und unsere Arbeit in der Politik. <a href="/">Mehr über die Mitgliedschaft</a></p>
+        <p>Jeder Beitrag stärkt unsere Arbeit für digitale Inklusion in Deutschland. Den <a class="file-link" href="https://digitale-barrierefreiheit.org/files/mitgliedsantrag.pdf">Mitgliedsantrag <span class="file-link-details">(PDF, 96&#8239;KB)</span></a> schickst du unterschrieben an den Vorstand.</p>
       </div>
     </div>
     <div class="band band-calm">
       <div class="section page-content stack">
         <h4 class="example-section-title">Barrierefreiheit beginnt beim Kontrast</h4>
-        <p>Auch auf dem ruhigen Band bleibt Fließtext gut lesbar. Eine <mark>Markierung</mark> hebt ein Wort hervor. Die Schrift behält dabei ihre Farbe.</p>
+        <p>Auch auf dem ruhigen Band bleibt Fließtext gut lesbar. Eine <mark>Markierung</mark> hebt ein Wort hervor. Die Schrift behält dabei ihre Farbe. Die Kontraste aller Farben stehen unter <a href="#welche-farbe-auf-welcher-flache-lesbar-ist">Welche Farbe auf welcher Fläche lesbar ist</a>.</p>
       </div>
     </div>
   </div>
-  <figcaption class="example-caption">Dachzeile, Überschrift, Text und Link auf dem betonten Band; Text mit Markierung auf dem ruhigen Band.<span class="example-on-paper"> Auf Papier werden beide Bänder weiß.</span></figcaption>
+  <figcaption class="example-caption">Betontes Band mit Dachzeile, Überschrift, Text und Link auf eine Datei; ruhiges Band mit Markierung und Link.<span class="example-on-paper"> Auf Papier werden beide Bänder weiß.</span></figcaption>
 </figure>
 
 ```html
@@ -166,18 +184,31 @@ Die Spalte „Druck“ gilt, wenn jemand eine Webseite ausdruckt. Dann entfallen
   <div class="section page-content stack">
     <p class="kicker">Mitmachen</p>
     <h2>Werde Mitglied im Verein</h2>
-    <p>Mit deinem Beitrag finanzierst du … <a href="/">Mehr über die Mitgliedschaft</a></p>
+    <p>
+      Jeder Beitrag stärkt unsere Arbeit …
+      Den <a
+        class="file-link"
+        href="/files/mitgliedsantrag.pdf">Mitgliedsantrag
+        <span class="file-link-details">(PDF, 96&#8239;KB)</span></a>
+      schickst du unterschrieben an den Vorstand.
+    </p>
   </div>
 </div>
 <div class="band band-calm">
   <div class="section page-content stack">
     <h2>Barrierefreiheit beginnt beim Kontrast</h2>
-    <p>Auch auf dem ruhigen Band bleibt Fließtext gut lesbar. Eine <mark>Markierung</mark> …</p>
+    <p>
+      Auch auf dem ruhigen Band bleibt Fließtext gut lesbar.
+      Eine <mark>Markierung</mark> … Die Kontraste
+      aller Farben stehen unter <a
+        href="#welche-farbe-auf-welcher-flache-lesbar-ist">Welche
+        Farbe auf welcher Fläche lesbar ist</a>.
+    </p>
   </div>
 </div>
 ```
 
-Auf dem ruhigen Band erreichten Links in Blau 700 und grauer Nebentext nur 6,9&#8239;:&#8239;1. Das Band setzt deshalb eigene Rollen: Links in Blau 800 (9,6&#8239;:&#8239;1) und Nebentext in Anthrazit (11,7&#8239;:&#8239;1).
+Im hellen Modus würden Links in Blau 700 und grauer Nebentext auf dem ruhigen Band nur 6,9&#8239;:&#8239;1 erreichen. Das Band setzt deshalb eigene Rollen: Links in Blau 800 (9,6&#8239;:&#8239;1), unter dem Mauszeiger in Blau 900 (12,7&#8239;:&#8239;1), besuchte Links in Blau 800 gedämpft (9,6&#8239;:&#8239;1) und Nebentext in Anthrazit (11,7&#8239;:&#8239;1).
 
 ## Gelb: wenig, aber an der richtigen Stelle
 
@@ -185,7 +216,7 @@ Gelb ist die fröhliche Farbe unserer Marke. In der Forschung wird Gelb über vi
 
 - Gelb nimmt höchstens 10&#8239;% einer Fläche ein. So bleibt es ein Akzent (Entscheidung D&#8209;037).
 - Setze Farben mit starkem Unterschied nicht in dichten Streifen oder vielen kleinen Flächen nebeneinander. Auch die Segmente des Rings werden nie zu einem blau-gelben, gelb-schwarzen oder blau-weißen Streifenmuster. Solche Muster können Unbehagen auslösen (Haigh und andere 2013; Penacchio und andere 2021). Menschen mit häufigen Kopfschmerzen sehen in Streifenmustern öfter Farben, Formen oder Bewegungen, die es nicht gibt. Bei Menschen mit lichtempfindlicher (fotosensitiver) Epilepsie können ähnliche Muster auffällige Hirnströme auslösen (Wilkins und andere 1984).
-- Gelb trägt auf hellem Grund nie Text und nie eine Bedeutung. Auf Weiß erreicht es nur 1,2&#8239;:&#8239;1. Für manche Menschen mit Blau-Gelb-Schwäche, die im Alter häufig wird, ist ein gelbes Element auf Weiß unsichtbar.
+- Gelb trägt auf hellem Grund nie Schrift und nie eine Bedeutung. Auf Weiß erreicht es nur 1,2&#8239;:&#8239;1. Für manche Menschen mit Blau-Gelb-Schwäche, die im Alter häufig wird, ist ein gelbes Element auf Weiß unsichtbar.
 - Gelb ist nie eine Warnfarbe. Warnungen bekommen ein eigenes Bernstein. So bleibt Gelb positiv.
 - Gelb wirkt am besten auf dunklem Grund: auf Marineblau 8,7&#8239;:&#8239;1, auf Anthrazit 10,6&#8239;:&#8239;1. Hier darf Gelb auch Schrift sein.
 
@@ -258,8 +289,8 @@ Daraus folgen diese Regeln:
 - Schreib den Text einer Meldung in der normalen Textfarbe (auf jeder Fläche mindestens 11,1&#8239;:&#8239;1). Die Statusfarbe ist nur für Leiste und Symbol da.
 - Im hellen Modus und auf Papier ist „Wichtig“ so blass wie die anderen Arten, aber grau statt getönt. Leiste und Symbol tragen Farben der Marke: Marineblau, im dunklen Modus das Gelb aus dem Logo.
 - Gelb ist nie eine Warnfarbe. Warnungen bekommen Bernstein. Bei „Wichtig“ steht Gelb im dunklen Modus für die Stimme des Vereins, nicht für eine Warnung. So bleibt Gelb positiv.
-- Fehler in Formularen beschreibst du zusätzlich in Worten direkt am Feld.
-- Wann ein Screenreader eine Meldung vorliest, steht bei der Komponente [Meldung](/komponenten/meldung#verhalten).
+- Fehler in Formularen beschreibst du zusätzlich in Worten direkt am Feld. Nur diese kurze Fehlermeldung steht mit ihrem Symbol in der Statusfarbe. Formulare stehen dafür auf dem Hintergrund der Seite: Dort hat die Fehlermeldung einen Kontrast von 7,5&#8239;:&#8239;1 (Rot 700), im dunklen Modus von 9,0&#8239;:&#8239;1 (Rot 300). Mehr dazu auf der Seite [Textfeld](/komponenten/textfeld).
+- Wann ein Screenreader eine Meldung vorliest, steht unter [Verhalten der Meldung](/komponenten/meldung#verhalten).
 
 Die vier Statusfarben hat der Verein beschlossen (Entscheidung D&#8209;019), ebenso die Farben der fünften Art „Wichtig“ (Entscheidung D&#8209;040). Das Symbol von „Wichtig“ hat er mit den anderen Symbolen angenommen (Entscheidung D&#8209;048). Alle Statusfarben sind am Rechner berechnet und geprüft, aber noch nicht mit Menschen getestet.
 
@@ -286,7 +317,7 @@ Für Diagramme nehmen wir eine Fassung der Palette von Okabe und Ito (Entscheidu
 
 ## Dunkler Modus
 
-Websites und Apps folgen der Einstellung des Geräts. Dunkle Schrift auf hellem Grund liest sich für die meisten Menschen besser, besonders bei kleiner Schrift und im Alter. Manche Menschen mit Seheinschränkungen, etwa bei grauem Star, lesen hell auf dunkel besser. Darum bieten wir beide Modi an, und der helle Modus ist der Normalfall.
+Websites und Apps folgen der Einstellung des Geräts. Außerdem kannst du mit einem [Schalter](#schalter-fur-den-hellen-und-dunklen-modus) zwischen beiden Modi wählen (Entscheidung D&#8209;064). Dunkle Schrift auf hellem Grund liest sich für die meisten Menschen besser, besonders bei kleiner Schrift und im Alter. Manche Menschen mit Seheinschränkungen, etwa bei grauem Star, lesen hell auf dunkel besser. Darum bieten wir beide Modi an, und der helle Modus ist der Normalfall.
 
 - Der Hintergrund ist Neutral 950 `#18191b`, nie reines Schwarz. Text ist Hellgrau `#e3e3e3` (13,7&#8239;:&#8239;1), nie reines Weiß auf Schwarz. Bei zu hartem Kontrast kann helle Schrift überstrahlen, besonders für Menschen mit Hornhautverkrümmung.
 - Flächen, die sich absetzen, sind etwas heller als der Hintergrund. Schatten allein zeigen im Dunkeln keine Ebene.
@@ -294,6 +325,26 @@ Websites und Apps folgen der Einstellung des Geräts. Dunkle Schrift auf hellem 
 - Gelb darf im dunklen Modus Text und Details tragen, bleibt aber ein kleiner Akzent.
 - Marineblau und Neutral 950 sehen sich ähnlich (1,6&#8239;:&#8239;1). Unterscheide damit nie zwei Dinge.
 - Auf Papier gibt es keinen dunklen Modus. Beim Drucken gilt immer die helle Fassung.
+
+### Schalter für den hellen und dunklen Modus
+
+Der Verein wünscht sich, dass du zwischen hellem und dunklem Modus wählen kannst. Dafür gibt es diesen Schalter (Entscheidung D&#8209;064).
+
+Oben auf jeder Seite steht der Button „Darstellung“. Er klappt drei Möglichkeiten auf: „Wie dein Gerät“, „Hell“ und „Dunkel“. „Wie dein Gerät“ ist voreingestellt und folgt der Einstellung deines Geräts. Wechselt dein Gerät abends von selbst in den dunklen Modus, wechselt das Handbuch mit. „Hell“ und „Dunkel“ gelten, auch wenn dein Gerät anders eingestellt ist. So kannst du zum Beispiel beide Modi vergleichen.
+
+Dein Browser merkt sich deine Wahl ohne Cookie, wenn er Website-Daten speichern darf. Sie verlässt dein Gerät nicht. Ohne JavaScript fehlt der Schalter. Dann gilt die Einstellung deines Geräts. Ein [Kontrastmodus](#erzwungene-farben-und-hoher-kontrast), der die Farben der Seite ersetzt, geht vor, etwa ein Kontrastdesign von Windows: Solange er eingeschaltet ist, gelten seine Farben. Der Schalter fehlt dann, denn er würde nichts ändern.
+
+Auch deine Website kann einen Schalter wie diesen anbieten. Das CSS-Paket enthält keinen fertigen Schalter, liest aber das Attribut `data-dbf-color-scheme` am Element `html`. Mit `dark` ist die Seite auf Bildschirmen dunkel, mit `light` hell – ganz gleich, ob das Gerät hell oder dunkel eingestellt ist. Fehlt das Attribut, folgt die Seite der Einstellung des Geräts. Auf Papier ist sie immer hell. Ersetzt ein Kontrastmodus die Farben, entscheidet er allein zwischen hell und dunkel. Für einen solchen Schalter gilt:
+
+- Die drei Möglichkeiten sind [Radiobuttons](/komponenten/radiobutton) in einer Gruppe mit einem Namen wie „Darstellung“. In HTML ist das ein `fieldset` mit der Rolle `radiogroup` und einer `legend`, ohne `aria-required`: Eine Einstellung hat immer einen Wert (siehe die Variante [Einstellung](/komponenten/radiobutton#einstellung)).
+- Mit den Pfeiltasten gehst du von Möglichkeit zu Möglichkeit, und der Browser wählt jede sofort aus. Die Seite wechselt ihre Farben aber erst, wenn du die Pfeiltaste losgelassen hast und 0,3&nbsp;Sekunden lang keine weitere drückst. Sonst würde die ganze Seite flackern, solange eine Pfeiltaste gedrückt bleibt (WCAG&nbsp;2.2, Erfolgskriterium 2.3.1). Auch würde eine dunkle Seite kurz hell aufblitzen, wenn du auf dem Weg zu „Dunkel“ über „Hell“ gehst. Klickst oder tippst du auf eine Möglichkeit, wechselt die Seite ihre Farben sofort. Zwischen zwei Wechseln liegt aber immer mindestens eine halbe Sekunde.
+- Die gespeicherte Wahl gilt, bevor die Seite erscheint. Ein kurzes Skript im Element `head` setzt das Attribut, damit die Seite nicht erst im anderen Modus aufblitzt.
+- Der Schalter erscheint erst, wenn sein Skript läuft. Vorher kennt er die gespeicherte Wahl nicht und zeigt vielleicht „Wie dein Gerät“, obwohl die Seite schon dunkel ist. Auf Papier fehlt er.
+- Bilder in einem Element `picture` wählen ihre dunkle Fassung nach der Einstellung des Geräts und sehen das Attribut nicht. Ein Skript passt deshalb die Bedingung im Attribut `media` des Elements `source` an die Wahl an. So macht es auch dieses Handbuch.
+- Ersetzt ein Kontrastmodus die Farben, fehlt der Schalter, und die Bilder bekommen ihre ursprüngliche Bedingung zurück. Sonst zeigt ein helles Kontrastdesign zum Beispiel das Logo für dunkle Flächen, das darauf kaum zu sehen ist. Darauf achtet das Skript auch, wenn jemand den Kontrastmodus erst einschaltet, während die Seite offen ist.
+- Der Browser speichert die Wahl für jede Website getrennt. Eine Wahl im Handbuch gilt deshalb nicht auf der Website des Vereins.
+
+Apps folgen der Einstellung des Geräts. Android-Apps können die Wahl auch selbst anbieten. Google empfiehlt dafür dieselben drei Möglichkeiten. Voreingestellt ist wie bei uns die Einstellung des Geräts ([Implement dark theme](https://developer.android.com/develop/ui/views/theming/darktheme){lang=en}). Apple rät iOS-Apps von einem eigenen Schalter ab ([Dark Mode](https://developer.apple.com/design/human-interface-guidelines/dark-mode){lang=en}). Wir folgen beiden Empfehlungen: Android-Apps bieten die drei Möglichkeiten in ihren Einstellungen an, iOS-Apps keine.
 
 ## Druckfarben
 
@@ -329,15 +380,15 @@ Für das Logo gibt es bisher keine offiziellen Druckwerte. Wir haben sie aus den
 Manche Menschen stellen in Windows einen Kontrastmodus ein, in Windows 11 heißt er „Kontrastdesigns“. Dann ersetzt der Browser unsere Farben durch die Systemfarben der Person. Hintergrundfarben und Schatten verschwinden. Unsere Gestaltung muss trotzdem verständlich bleiben:
 
 - Jedes Bedienelement hat einen echten Rahmen, notfalls einen durchsichtigen. Im Kontrastmodus wird er sichtbar.
-- Der Fokusrahmen ist eine 3&#8239;px breite Linie in Neutral 950 mit gelbem Saum, im dunklen Modus umgekehrt (gelbe Linie, dunkler Saum). Die Linie ist eine Kontur (`outline`), kein Schatten. Schatten entfernt der Browser.
+- Der Fokusrahmen ist eine 3&#8239;px breite Linie in Neutral 950 mit gelbem Saum, im dunklen Modus umgekehrt (gelbe Linie, dunkler Saum). Die Linie ist eine Kontur (`outline`), der Saum ein Schatten. Im Kontrastmodus entfernt der Browser alle Schatten, also auch den Saum. Die Linie nimmt dort die Hervorhebungsfarbe des Systems an und steht 2&#8239;px vom Element ab (Entscheidung D&#8209;067). So bleibt sie auch an einem Bedienelement in derselben Farbe sichtbar.
 - Keine Information steckt nur in einer Hintergrundfarbe. Die gelbe Markierung wird im Kontrastmodus zu einer Unterstreichung.
 - Nur Logo und Farbmuster behalten ihre eigenen Farben (`forced-color-adjust: none`). Symbole erscheinen in der Systemfarbe des Worts daneben. Auch die Streifen vor Dachzeilen und unter Kennzahlen nehmen die Farbe der Schrift an, ebenso die Linie neben Zitaten. Motive wie der Bogen des Rings sind Schmuck und verschwinden im Kontrastmodus.
 
-Auch „Kontrast erhöhen“ in macOS, iOS und Android gehört dazu. Eine eigene Farbfassung mit noch höherem Kontrast für diese Einstellung fehlt bisher. Die Forschung empfiehlt sie.
+„Kontrast erhöhen“ in macOS und iOS und die Kontrasteinstellungen von Android ersetzen die Farben einer Website dagegen nicht. Mit ihnen bleibt der [Schalter für den hellen und dunklen Modus](#schalter-fur-den-hellen-und-dunklen-modus) (Entscheidung D&#8209;064), und deine Wahl gilt. Eine eigene Farbfassung mit noch höherem Kontrast für diese Einstellungen fehlt bisher. Unser Forschungsbericht zu Farbe und Kontrast empfiehlt sie.
 
 ## Quellen
 
-- W3C (2023): [WCAG&nbsp;2.2](https://www.w3.org/TR/WCAG22/).
+- W3C (2023): [WCAG 2.2](https://www.w3.org/TR/WCAG22/).
 - Wilkins und andere (1984): [A neurological basis for visual discomfort](https://doi.org/10.1093/brain/107.4.989){lang=en}. <span lang="en">Brain</span> 107(4), 989–1017.
 - Haigh und andere (2013): [Discomfort and the cortical haemodynamic response to coloured gratings](https://doi.org/10.1016/j.visres.2013.07.003){lang=en}. <span lang="en">Vision Research</span> 89, 47–53.
 - Penacchio und andere (2021): [Visual discomfort and variations in chromaticity in art and nature](https://doi.org/10.3389/fnins.2021.711064){lang=en}. <span lang="en">Frontiers in Neuroscience</span> 15, 711064.
@@ -347,6 +398,9 @@ Auch „Kontrast erhöhen“ in macOS, iOS und Android gehört dazu. Eine eigene
 - Pokorny, Smith und Lutze (1987): [Aging of the human lens](https://doi.org/10.1364/AO.26.001437){lang=en}. <span lang="en">Applied Optics</span> 26(8).
 - Piepenbrock, Mayr, Mund und Buchner (2013): [Positive display polarity is advantageous for both younger and older adults](https://doi.org/10.1080/00140139.2013.790485){lang=en}. <span lang="en">Ergonomics</span> 56(7).
 - Legge, Rubin, Pelli und Schleske (1985): [Psychophysics of reading – II. Low vision](https://doi.org/10.1016/0042-6989(85)90118-X){lang=en}. <span lang="en">Vision Research</span> 25(2).
+- Forschungsbericht „<span lang="en">Color, contrast and accessibility</span>“ dieses Design-Systems (2026): Abschnitt 2.6 „<span lang="en">Forced colors, increase contrast, OS settings</span>“, `research/color-contrast.md`.
+- Google (2026): [Implement dark theme](https://developer.android.com/develop/ui/views/theming/darktheme){lang=en}. <span lang="en">Android Developers</span>, Abschnitt <span lang="en">Change themes in-app</span>.
+- Apple (2026): [Dark Mode](https://developer.apple.com/design/human-interface-guidelines/dark-mode){lang=en}. <span lang="en">Human Interface Guidelines</span>, Abschnitt <span lang="en">Best practices</span>.
 - Okabe und Ito (2008): [Color Universal Design (CUD): How to make figures and presentations that are friendly to colorblind people](https://jfly.uni-koeln.de/color/){lang=en}.
 - Crameri, Shephard und Heron (2020): [The misuse of colour in science communication](https://doi.org/10.1038/s41467-020-19160-7){lang=en}. <span lang="en">Nature Communications</span> 11.
 - DBSV (2016): [Kontrastreiche Gestaltung öffentlich zugänglicher Gebäude <span class="file-link-details">(PDF, 4,2&#8239;MB)</span>](https://www.diearchitekten.org/fileadmin/news/user_upload/2016_05_30_Broschuere_kontrastreiche_gestaltung.pdf){.file-link}, zu DIN 32975.

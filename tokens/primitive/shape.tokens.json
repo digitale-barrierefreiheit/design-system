@@ -3,7 +3,8 @@
     "$type": "dimension",
     "$description": "Corners. Most surfaces are crisp; roundness is reserved for things that are round in the logo (dots, stripe ends).",
     "none": { "$value": { "value": 0, "unit": "rem" } },
-    "control": { "$value": { "value": 0.25, "unit": "rem" }, "$description": "Inputs, checkboxes." },
+    "control": { "$value": { "value": 0, "unit": "rem" }, "$description": "Text fields and checkboxes: crisp, like most surfaces (D-069)." },
+    "dot": { "$value": { "value": 999, "unit": "px" }, "$description": "Circles like the dots beside the stripes of the logo: radio buttons and their dot (D-069)." },
     "stripe": { "$value": { "value": 999, "unit": "px" }, "$description": "The rounded end of the logo's stripes: a half circle at any height. The stripes of the kicker and of key figures round their leading end." },
     "button-end": { "$value": { "value": 1.5, "unit": "rem" }, "$description": "The rounded end of buttons and calls to action, half their minimum height (3 rem): on one line a half circle like the end of a stripe, on several lines rounded corners that leave the words whole. Buttons round the end they point to (D-026): the trailing end by default, the leading end for backward actions, both ends for actions without a direction." }
   },
@@ -13,10 +14,23 @@
     "control": { "$value": { "value": 2, "unit": "px" }, "$description": "Borders of inputs and secondary buttons (≥ 3:1 contrast)." },
     "accent": { "$value": { "value": 4, "unit": "px" } }
   },
+  "shadow": {
+    "$type": "dimension",
+    "$description": "Crisp shadow of every card that stands apart, a decoration (D-072): a copy of the card in the quiet color role `shadow`, without blur, offset toward the bottom right: the card lies on the page as a layer, lit from the top left like the layers of the logo version Ebenen (D-044). In dark mode the offset is lighter than page and card and reads as a lighter edge of the layer, since a darker shadow would vanish on Neutral 950. Soft shadows stay with the big appearances of the logo: on small surfaces they blur the edge, and in dark mode they vanish.",
+    "offset": { "$value": { "value": 0.25, "unit": "rem" }, "$description": "Depth of the shadow at rest: 4 px at the default text size." },
+    "offset-hover": { "$value": { "value": 0.5, "unit": "rem" }, "$description": "Depth of a card with a link under a pointer, while pressed and with the focus: twice as deep, while the card itself stays where it is." }
+  },
   "focus": {
     "$type": "dimension",
-    "$description": "Focus indicator (WCAG 2.4.13): neutral-950 outline with a yellow halo (swapped in dark mode), visible on every surface.",
+    "$description": "Focus indicator (WCAG 2.4.13, D-021): neutral-950 outline with a yellow halo (swapped in dark mode), visible on every surface. Contrast themes remove the halo: there the outline takes the system's highlight color and stands off the element by the gap (D-067).",
     "outline": { "$value": { "value": 3, "unit": "px" } },
-    "halo": { "$value": { "value": 6, "unit": "px" } }
+    "halo": { "$value": { "value": 6, "unit": "px" } },
+    "gap": { "$value": { "value": 2, "unit": "px" }, "$description": "Gap between a control and its outline in contrast themes, which draw no halo: the outline takes the system's highlight color there and must not touch a control of the same color (D-067). Web only: apps have no forced colors.", "$extensions": { "org.digitale-barrierefreiheit": { "platforms": ["web"] } } }
+  },
+  "link": {
+    "$description": "Links in running text and in link lists (docs/komponenten/link.md) are always underlined, so that color is not the only sign of a link (WCAG 1.4.1). The thickness is in rem: it grows with the text size a reader chooses. Web only: the apps draw the underline of their system text (TextDecoration.Underline in Compose, the attribute underlineStyle in SwiftUI).",
+    "underline": { "$type": "dimension", "$value": { "value": 0.0625, "unit": "rem" }, "$description": "Underline of a link and of a quiet button: 1 px at the default text size.", "$extensions": { "org.digitale-barrierefreiheit": { "platforms": ["web"] } } },
+    "underline-hover": { "$type": "dimension", "$value": { "value": 0.125, "unit": "rem" }, "$description": "Underline under a pointer: 2 px at the default text size, thicker, so that the change does not rest on color alone.", "$extensions": { "org.digitale-barrierefreiheit": { "platforms": ["web"] } } },
+    "underline-offset": { "$type": "number", "$value": 0.2, "$description": "Distance of the underline below the baseline, as a multiple of the font size: it grows with the text and leaves the letters free above it.", "$extensions": { "org.digitale-barrierefreiheit": { "platforms": ["web"] } } }
   }
 }

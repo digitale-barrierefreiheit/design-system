@@ -23,21 +23,20 @@ Die Unterscheidung betrifft die Bedienung. Screenreader sagen Buttons und Links 
 
 ## Wann nicht verwenden
 
-- Für Verweise mitten im Fließtext nimmst du einen normalen Link. Ein Button würde den Lesefluss unterbrechen.
+- Für Verweise mitten im Fließtext nimmst du einen [Link](/komponenten/link). Ein Button würde den Lesefluss unterbrechen.
 - Für die Navigation einer Website nimmst du die Navigation, keine Reihe von Buttons.
-- Für eine Auswahl zwischen Optionen nimmst du Radiobuttons oder Checkboxen. Diese Komponenten sind noch in Planung.
+- Für eine Auswahl aus wenigen Möglichkeiten nimmst du [Radiobuttons](/komponenten/radiobutton) oder [Checkboxen](/komponenten/checkbox).
 - Pro Ansicht gibt es nur einen Hauptbutton. Entscheide, was die wichtigste Aktion ist. Alle anderen werden Nebenbuttons.
 
 ## Anatomie
 
-<figure class="example"><div class="example-stage"><p><a class="call-to-action" href="#anatomie">Mitgliedsantrag ansehen</a></p></div><figcaption class="example-caption">Ein Aufruf mit allen Teilen: Fläche, Beschriftung und Pfeil.</figcaption></figure>
+<figure class="example"><div class="example-stage"><p><a class="call-to-action" href="/komponenten/">Alle Komponenten ansehen</a></p></div><figcaption class="example-caption">Ein Aufruf mit Fläche, Beschriftung und Pfeil.</figcaption></figure>
 
-1. Fläche (container): trägt die Farbe der Aktion. Sie ist am Anfang gerade und am Ende abgerundet: auf einer Zeile als Halbkreis, auf mehreren Zeilen mit runden Ecken. Eine Form, die auf einer Seite rund ist, wirkt, als zeige sie dorthin. Darum liegt die Rundung am Ende, in Leserichtung (im Deutschen rechts) und passend zum Pfeil des Aufrufs. Die Form mit einer geraden und einer runden Seite stammt von den Streifen im Logo.
-2. Beschriftung (label): sagt, was passiert. Immer Text und immer sichtbar – außer bei Schließen, Suchen und Drucken, die als Symbol allein stehen dürfen (siehe [Name und Rolle](#name-und-rolle)).
-3. Symbol (icon), optional: steht vor der Beschriftung und unterstützt sie. Nur „Weiter“ und „Externer Link“ stehen hinter ihr, denn sie zeigen, wohin es geht.
-4. Pfeil (arrow), nur beim Aufruf: Er rückt beim Darüberfahren mit dem Mauszeiger ein Stück nach vorn, wenn Bewegung erlaubt ist. Führt der Aufruf auf eine andere Website, steht statt des Pfeils das Symbol „Externer Link“.
-
-Die englischen Namen in Klammern sind die Namen in allen Schnittstellen.
+1. Fläche (<span lang="en">container</span>): trägt die Farbe der Aktion. Sie ist am Anfang gerade und am Ende abgerundet: auf einer Zeile als Halbkreis, auf mehreren Zeilen mit runden Ecken. Eine Form, die auf einer Seite rund ist, wirkt, als zeige sie dorthin. Darum liegt die Rundung am Ende, in Leserichtung (im Deutschen rechts) und passend zum Pfeil des Aufrufs. Die Form mit einer geraden und einer runden Seite stammt von den Streifen im Logo.
+2. Beschriftung (<span lang="en">label</span>): sagt, was passiert. Immer Text und immer sichtbar – außer bei Schließen, Suchen und Drucken, die als Symbol allein stehen dürfen (siehe [Name und Rolle](#name-und-rolle)).
+3. Symbol (<span lang="en">icon</span>), optional: steht vor der Beschriftung und unterstützt sie. Hinter ihr stehen nur Symbole, die zeigen, wohin es geht (siehe [Mit Symbol](#mit-symbol)).
+4. Pfeil (<span lang="en">arrow</span>), nur beim Aufruf: Er rückt beim Darüberfahren mit dem Mauszeiger ein Stück nach vorn, wenn Bewegung erlaubt ist. Führt der Aufruf zu einer Datei, steht statt des Pfeils das Symbol „Herunterladen“. Führt er auf eine andere Website, steht dort das Symbol „Externer Link“, auch bei einer Datei. Führt er in einen geschützten Bereich, steht dort das Schloss, auf einer anderen Website nach „Externer Link“. „Herunterladen“ rückt beim Darüberfahren ein Stück nach unten, „Externer Link“ nach vorn und oben. Das Schloss bleibt stehen, und mit ihm „Externer Link“ davor.
+5. Angaben zur Datei (<span lang="en">file details</span>), nur beim Aufruf zu einer Datei: Format und Größe in Klammern hinter der Beschriftung, in Regular.
 
 ## Varianten
 
@@ -50,11 +49,11 @@ Die englischen Namen in Klammern sind die Namen in allen Schnittstellen.
 
 Warum nur ein Hauptbutton? Ein Hauptbutton zieht den Blick auf sich. Stehen zwei davon nebeneinander, muss man erst überlegen, welcher gemeint ist. Eine klare Rangfolge hilft allen, besonders Menschen mit kognitiven Einschränkungen.
 
-<figure class="example"><div class="example-stage"><div class="stack"><div class="actions"><button type="button" class="button">Antrag absenden</button><button type="button" class="button-secondary">Entwurf speichern</button><button type="button" class="button-quiet">Eingaben löschen</button></div><p><a class="call-to-action" href="#varianten">Mitgliedsantrag ansehen</a></p></div></div><figcaption class="example-caption">Hauptbutton, Nebenbutton, leiser Button und Aufruf auf der normalen Seitenfläche.</figcaption></figure>
+<figure class="example"><div class="example-stage"><div class="stack"><div class="actions"><button type="button" class="button">Antrag absenden</button><button type="button" class="button-secondary">Entwurf speichern</button><button type="button" class="button-quiet">Eingaben löschen</button></div><p><a class="call-to-action" href="/komponenten/">Alle Komponenten ansehen</a></p></div></div><figcaption class="example-caption">Hauptbutton, Nebenbutton, leiser Button und Aufruf auf der normalen Seitenfläche.</figcaption></figure>
 
 Das betonte Band setzt die Farbrollen neu. Der Hauptbutton wird hellblau mit dunkler Schrift, der Nebenbutton und der leise Button werden weiß. Du musst dafür nichts tun.
 
-<figure class="example"><div class="example-stage"><section class="band band-emphasis"><div class="section page-content stack"><h3>Mitglied werden</h3><p><a class="call-to-action" href="#varianten">Mitgliedsantrag ansehen</a></p><div class="actions"><button type="button" class="button">Antrag absenden</button><button type="button" class="button-secondary">Entwurf speichern</button><button type="button" class="button-quiet">Eingaben löschen</button></div></div></section></div><figcaption class="example-caption">Alle Varianten auf dem betonten Band: Die Farben folgen den Rollen des Bandes.</figcaption></figure>
+<figure class="example"><div class="example-stage"><div class="band band-emphasis"><div class="section page-content stack"><div class="actions"><button type="button" class="button">Antrag absenden</button><button type="button" class="button-secondary">Entwurf speichern</button><button type="button" class="button-quiet">Eingaben löschen</button></div><p><a class="call-to-action" href="/komponenten/">Alle Komponenten ansehen</a></p></div></div></div><figcaption class="example-caption">Alle Varianten auf dem betonten Band: Die Farben folgen den Rollen des Bandes.<span class="example-on-paper"> Auf Papier wird das Band weiß.</span><span class="example-in-contrast-theme"> Im Kontrastmodus entfällt seine Fläche.</span></figcaption></figure>
 
 ### Richtung
 
@@ -63,16 +62,52 @@ Die Rundung zeigt, wohin eine Aktion führt. Für die meisten Aktionen ist das v
 | Richtung | Zusatzklasse | Form | Wofür |
 | --- | --- | --- | --- |
 | Vorwärts (Standard) | – | Am Ende abgerundet | Fast alle Aktionen: absenden, speichern, weiter |
-| Zurück | `.button-backward` | Am Anfang abgerundet; beim Aufruf zeigt der Pfeil zurück und steht vor dem Text | „Zurück“, „Vorheriger Schritt“ |
+| Zurück | `.button-backward` | Am Anfang abgerundet; beim Aufruf zeigt der Pfeil zurück und steht vor dem Text | Schritte zurück, etwa „Zurück zu deinen Angaben“ |
 | Ohne Richtung | `.button-nondirectional` | An beiden Enden abgerundet | Aktionen ohne Richtung, etwa Filter, Umschalter oder „Alle auswählen“. Nicht der Standard. |
 
-<figure class="example"><div class="example-stage"><div class="stack"><div class="actions"><button type="button" class="button-secondary button-backward">Vorheriger Schritt</button><button type="button" class="button">Nächster Schritt</button></div><p><a class="call-to-action button-backward" href="#richtung">Zurück zur Übersicht</a></p><div class="actions"><button type="button" class="button-secondary button-nondirectional">Alle auswählen</button><button type="button" class="button-quiet button-nondirectional">Filter zurücksetzen</button></div></div></div><figcaption class="example-caption">Oben ein Schritt zurück und ein Schritt vor, in der Mitte ein Aufruf zurück mit Pfeil vor dem Text, unten zwei Buttons ohne Richtung.</figcaption></figure>
+<figure class="example"><div class="example-stage"><div class="stack"><div class="actions"><button type="button" class="button-secondary button-backward">Zurück zu deinen Angaben</button><button type="button" class="button">Weiter zur Übersicht</button></div><p><a class="call-to-action button-backward" href="/komponenten/">Zurück zu allen Komponenten</a></p><div class="actions"><button type="button" class="button-secondary button-nondirectional">Alle auswählen</button><button type="button" class="button-quiet button-nondirectional">Filter zurücksetzen</button></div></div></div><figcaption class="example-caption">Oben ein Schritt zurück und ein Schritt vor, in der Mitte ein Aufruf zurück mit Pfeil vor dem Text, unten zwei Buttons ohne Richtung.</figcaption></figure>
+
+### Mit Symbol
+
+Ein Symbol steht neben der Beschriftung, nicht an ihrer Stelle. Es hilft, einen Button schneller zu finden, wenn seine Bedeutung allen vertraut ist. Ein Button trägt höchstens ein Symbol, und es kommt aus der [Liste aller Symbole](/marke/symbole#alle-symbole). Nur ein Aufruf in einen geschützten Bereich auf einer anderen Website zeigt zwei (siehe [In einen geschützten Bereich](#in-einen-geschützten-bereich)). Das Symbol hat die Farbe der Beschriftung und wächst mit der Schrift.
+
+| Art | Wo das Symbol steht | Wofür |
+| --- | --- | --- |
+| Symbol und Beschriftung | vor der Beschriftung | eine vertraute Aktion, etwa „Seite drucken“ mit dem Drucker |
+| Schritt vor oder zurück | „Weiter“ hinter der Beschriftung, „Zurück“ davor | Buttons, die in einem Formular mit mehreren Schritten vor- oder zurückführen. Rundung und Symbol zeigen in dieselbe Richtung. |
+| Aufruf mit Ziel | hinter der Beschriftung, an der Stelle des Pfeils | „Externer Link“, „Geschützter Bereich“ oder „Herunterladen“, je nach Ziel (siehe die Abschnitte darunter) |
+| Nur Symbol | allein, mit verstecktem Namen | nur Schließen, Suchen und Drucken, in Playern auch Abspielen und Pause (siehe [Name und Rolle](#name-und-rolle)) |
+
+<figure class="example"><div class="example-stage"><div class="actions"><button type="button" class="button-secondary"><span class="icon icon-print" aria-hidden="true"></span>Seite drucken</button><button type="button" class="button-quiet"><span class="icon icon-close" aria-hidden="true"></span><span class="visually-hidden">Schließen</span></button></div></div><figcaption class="example-caption">Ein Nebenbutton mit Symbol vor der Beschriftung und ein Button „Schließen“ nur mit Symbol.</figcaption></figure>
+
+<figure class="example"><div class="example-stage"><div class="actions"><button type="button" class="button-secondary button-backward"><span class="icon icon-back" aria-hidden="true"></span>Zurück zu deinen Angaben</button><button type="button" class="button">Weiter zur Übersicht<span class="icon icon-forward" aria-hidden="true"></span></button></div></div><figcaption class="example-caption">Zwei Schritte eines Formulars: zurück mit dem Symbol davor, weiter mit dem Symbol dahinter.</figcaption></figure>
+
+- Das Symbol bekommt `aria-hidden="true"`. Den Namen gibt die Beschriftung, Screenreader lesen das Symbol nicht vor.
+- Zwischen Symbol und Beschriftung liegen 8&#8239;px. Das Symbol ist 1,25&#8209;mal so groß wie die Schrift.
+- Kein Symbol als Schmuck und kein Symbol für eine andere Bedeutung als die der Beschriftung.
+- Ein Button für den nächsten Schritt sagt, wohin es geht: „Weiter zur Übersicht“, nicht nur „Weiter“.
 
 ### Zu einer anderen Website
 
-Führt ein Aufruf auf eine andere Website, bekommt er die Klasse `.link-external` und am Ende den versteckten Text „(externer Link)“ (Entscheidung D&#8209;052). Statt des Pfeils zeigt er dann das Symbol „Externer Link“. Ein Link trägt nie zwei Symbole. Er öffnet sich im selben Tab.
+Führt ein Aufruf auf eine andere Website, bekommt er die Klasse `.link-external` und am Ende den versteckten Text „(externer Link)“ (Entscheidung D&#8209;052). Statt des Pfeils zeigt er dann das Symbol „Externer Link“. Beim Darüberfahren rückt es ein Stück nach vorn und oben, wenn Bewegung erlaubt ist. Bei einer Datei auf einer anderen Website ersetzt es auch „Herunterladen“. Der Aufruf öffnet sich im selben Tab.
 
-<figure class="example"><div class="example-stage"><p><a class="call-to-action link-external" href="https://www.w3.org/TR/WCAG22/">WCAG&nbsp;2.2 lesen<span class="visually-hidden"> (externer Link)</span></a></p></div><figcaption class="example-caption">Ein Aufruf zu einer anderen Website: An der Stelle des Pfeils steht das Symbol „Externer Link“.</figcaption></figure>
+<figure class="example"><div class="example-stage"><p><a class="call-to-action link-external" href="https://www.gesetze-im-internet.de/bitv_2_0/">BITV&nbsp;2.0 lesen<span class="visually-hidden"> (externer Link)</span></a></p></div><figcaption class="example-caption">Ein Aufruf zu einer anderen Website: An der Stelle des Pfeils steht das Symbol „Externer Link“.</figcaption></figure>
+
+### In einen geschützten Bereich
+
+Führt ein Aufruf in einen Bereich, für den man sich anmelden muss, bekommt er die Klasse `.link-protected` und am Ende den versteckten Text „(Anmeldung nötig)“ (Entscheidung D&#8209;070). Statt des Pfeils zeigt er das Schloss. Es bewegt sich beim Darüberfahren nicht, denn ein Schloss zeigt nirgendwohin. Liegt der Bereich auf einer anderen Website, steht vor dem Schloss das Symbol „Externer Link“, und der versteckte Text lautet „(externer Link, Anmeldung nötig)“. Man meldet sich dann auf einer Website an, die nicht dem Verein gehört, und das soll man vorher sehen. Die beiden Symbole sind so groß wie der Pfeil. Sie folgen dem letzten Wort, wenn die Zeile Platz hat, sonst stehen sie in einer eigenen Zeile darunter. So behält die Beschriftung die ganze Breite des Aufrufs, auch bei 200&#8239;% Text auf dem Smartphone.
+
+<figure class="example"><div class="example-stage"><p><a class="call-to-action link-external link-protected" href="https://digitalebarrierefreiheit.sharepoint.com/">Mitgliederbereich öffnen<span class="visually-hidden"> (externer Link, Anmeldung nötig)</span></a></p></div><figcaption class="example-caption">Ein Aufruf in den Mitgliederbereich des Vereins bei Microsoft&nbsp;365: Hinter der Beschriftung stehen „Externer Link“ und das Schloss.</figcaption></figure>
+
+### Zu einer Datei
+
+Führt ein Aufruf zu einer Datei, die schon bereitliegt, bekommt er wie jeder [Link auf eine Datei](/komponenten/link#link-auf-eine-datei) die Klasse `.file-link`. Hinter der Beschriftung stehen Format und Größe in `.file-link-details`, in Regular statt in Semibold. Ist dafür kein Platz, rücken beide gemeinsam in die nächste Zeile. Bei 200&#8239;% Textgröße reicht unter etwa 390&#8239;px Bildschirmbreite auch diese Zeile nicht. Dann brechen Format und Größe um, auf den schmalsten Bildschirmen sogar mitten in einer Angabe.
+
+Statt des Pfeils zeigt der Aufruf das Symbol „Herunterladen“. Beim Darüberfahren rückt es ein Stück nach unten, wenn Bewegung erlaubt ist. Liegt die Datei auf einer anderen Website, zeigt der Aufruf nur das Symbol „Externer Link“.
+
+Erzeugt die Seite die Datei erst, etwa aus den Eingaben in einem Formular, nimm einen Button. Wann eine Datei einen Link und wann einen Button bekommt, steht unter [Datei: Link oder Button?](/komponenten/link#datei-link-oder-button)
+
+<figure class="example"><div class="example-stage"><p><a class="call-to-action file-link" href="https://digitale-barrierefreiheit.org/files/mitgliedsantrag.pdf">Mitgliedsantrag herunterladen <span class="file-link-details">(PDF, 96&#8239;KB)</span></a></p></div><figcaption class="example-caption">Ein Aufruf zu einer Datei: An der Stelle des Pfeils steht das Symbol „Herunterladen“.</figcaption></figure>
 
 ## Größen und Abstände
 
@@ -86,11 +121,11 @@ Es gibt eine Größe. Ein Button ist mindestens 48&#8239;px (3&#8239;rem) hoch u
 
 Große Trefferflächen helfen allen, die zittern, ein Smartphone mit einer Hand bedienen oder eine Maus schwer führen können. Die Höhe wächst mit der Schrift: Bei 200&#8239;% Textgröße wird der Button höher und bricht bei Bedarf um. Feste Höhen gibt es nicht. Die Rundung bleibt dabei so groß wie auf einer Zeile, nämlich die halbe Mindesthöhe. Aus dem Halbkreis werden so runde Ecken, und kein Buchstabe ragt über die Fläche hinaus.
 
-Passen nur wenige Zeichen in eine Zeile, bekommt die Beschriftung eines Aufrufs mehr Platz. Das ist der Fall, wenn der Bildschirm schmaler als 13&#8239;rem ist, etwa bei 200&#8239;% Textgröße oder 200&#8239;% Zoom auf einem Smartphone. Der Abstand am Anfang schrumpft dann von 1,5 auf 0,75&#8239;rem, der Platz am Ende von 3 auf 2,5&#8239;rem. Der Pfeil steht 0,5 statt 1&#8239;rem vor dem Rand, und sein Abstand zur Beschriftung bleibt gleich. Beim Aufruf zurück tauschen Anfang und Ende die Werte, denn dort steht der Pfeil am Anfang.
+Passen nur wenige Zeichen in eine Zeile, bekommt die Beschriftung mehr Platz. Das ist der Fall, wenn der Bildschirm schmaler als 13&#8239;rem ist, etwa bei 200&#8239;% Textgröße oder 200&#8239;% Zoom auf einem Smartphone. Beim Button schrumpfen dann beide Abstände von 1,5 auf 0,75&#8239;rem. Beim Aufruf schrumpft der Abstand am Anfang von 1,5 auf 0,75&#8239;rem, der Platz am Ende von 3 auf 2,5&#8239;rem. Der Pfeil steht 0,5 statt 1&#8239;rem vor dem Rand, und sein Abstand zur Beschriftung bleibt gleich. Beim Aufruf zurück tauschen Anfang und Ende die Werte, denn dort steht der Pfeil am Anfang. Beim Aufruf mit zwei Symbolen schrumpfen beide Abstände auf 0,75&#8239;rem, und die Symbole stehen in einer eigenen Zeile unter der Beschriftung.
 
-So bleibt ab 360&#8239;px Bildschirmbreite auch ein Wort wie „Prinzipien“ ungeteilt, wenn der Aufruf so breit werden kann wie die Textspalte. „Mitmachen“ hat nur neun Buchstaben, ist aber breiter und braucht mehr Platz. Wo der Aufruf weniger Platz hat, etwa in einer Meldung, kann der Browser lange Wörter noch auf zwei Zeilen verteilen. Das lösen wir in der nächsten Etappe, zusammen mit den übrigen Komponenten.
+So bleibt ab 360&#8239;px Bildschirmbreite auch ein Wort wie „Prinzipien“ ungeteilt, wenn der Aufruf so breit werden kann wie die Textspalte. „Mitmachen“ hat nur neun Buchstaben, ist aber breiter und braucht mehr Platz. Wo ein Button oder Aufruf weniger Platz hat, etwa in einer Meldung, kann der Browser lange Wörter noch auf zwei Zeilen verteilen. Ganz vermeiden ließe sich das nur mit automatischer Silbentrennung, und die setzen wir am Bildschirm nicht ein (Entscheidung D&#8209;017).
 
-Stehen mehrere Buttons nebeneinander, halte mindestens 8&#8239;px Abstand. Auf schmalen Bildschirmen dürfen sie untereinander rutschen. Der Hauptbutton steht dann oben.
+Stehen mehrere Buttons nebeneinander, halte mindestens 8&#8239;px Abstand. Auf schmalen Bildschirmen dürfen sie untereinander rutschen. Der Hauptbutton steht dann oben, denn er steht auch im Code zuerst. Nur in den Schritten eines Formulars steht „Zurück“ zuerst, im Code wie auf dem Bildschirm: Er zeigt nach hinten, und die Tabulatortaste und Screenreader folgen der Richtung. Tausch die Reihenfolge nie nur im Aussehen, denn dann springt der Fokus anders, als man liest.
 
 ## Zustände
 
@@ -99,15 +134,16 @@ Stehen mehrere Buttons nebeneinander, halte mindestens 8&#8239;px Abstand. Auf s
 | Normal | Fläche in der Aktionsfarbe (`blue-700` hell, `blue-300` dunkel), Beschriftung in der Gegenfarbe |
 | Zeiger darüber | Fläche eine Stufe dunkler (hell) oder heller (dunkel). Nur bei Geräten mit Maus. |
 | Gedrückt | Der Button sinkt um einen Pixel nach unten, nur wenn Bewegung erlaubt ist |
-| Fokus | Zweifarbiger Fokusrahmen: 3&#8239;px breite Linie in Neutral 950 mit gelbem Saum, im dunklen Modus umgekehrt (gelbe Linie, dunkler Saum) |
-| Nicht verfügbar | Graue Fläche, gedämpfte Schrift, Mauszeiger „nicht erlaubt“, mit sichtbarer Begründung |
+| Fokus | Zweifarbiger Fokusrahmen: 3&#8239;px breite Linie in Neutral 950 mit gelbem Saum, im dunklen Modus umgekehrt (gelbe Linie, dunkler Saum). In den Kontrastmodi von Windows eine Linie in der Hervorhebungsfarbe des Systems, 2&#8239;px vom Button entfernt (Entscheidung D&#8209;067). |
+| Nicht verfügbar | Grau statt in der Aktionsfarbe, ohne Wirkung unter dem Mauszeiger, Mauszeiger „nicht erlaubt“, mit sichtbarer Begründung. Ein Aufruf ist ein Link und hat diesen Zustand nicht. |
+| Schreibgeschützt | Gibt es nicht. Ein Button hat keinen Wert, den man lesen, aber nicht ändern könnte. |
 | Lädt | Der Ring aus dem Logo dreht sich vor der Beschriftung, höchstens 5 Sekunden lang; der Button reagiert nicht erneut |
 
 ### Fokus
 
-Den Fokusrahmen siehst du, wenn du mit der Tabulatortaste auf einen Button gehst. Er besteht aus einer 3&#8239;px breiten dunklen Linie (Neutral 950) und einem gelben Saum darum. Im dunklen Modus ist es umgekehrt: gelbe Linie, dunkler Saum. Damit hebt er sich auf jeder Fläche ab: auf Weiß durch die dunkle Linie, auf Marineblau durch den gelben Saum. Komponenten verändern den Fokusrahmen nie.
+Den Fokusrahmen siehst du, wenn du mit der Tabulatortaste auf einen Button gehst. Er besteht aus einer 3&#8239;px breiten dunklen Linie (Neutral 950) und einem gelben Saum darum. Im dunklen Modus ist es umgekehrt: gelbe Linie, dunkler Saum. Damit hebt er sich auf jeder Fläche ab: auf Weiß durch die dunkle Linie, auf Marineblau durch den gelben Saum. Im Kontrastmodus von Windows entfernt der Browser den Saum. Dann bleibt nur die Linie: Sie nimmt die Hervorhebungsfarbe des Systems an und steht 2&#8239;px vom Button ab (Entscheidung D&#8209;067). So bleibt sie getrennt vom Rahmen, den der Browser um einen Nebenbutton oder einen leisen Button im Fokus in derselben Farbe zeichnet. Komponenten verändern den Fokusrahmen nie. Nur ein Link im Text zeigt den Fokus als Fläche ([Fokus bei Links](/komponenten/link#fokus), Entscheidung D&#8209;073).
 
-<figure class="example"><div class="example-stage"><div class="stack"><div class="actions"><button type="button" class="button demo-focus">Antrag absenden</button><button type="button" class="button-secondary">Entwurf speichern</button></div></div></div><figcaption class="example-caption">Der erste Button zeigt den Fokusrahmen dauerhaft, damit man ihn auch im Druck sieht. Mit der Tabulatortaste siehst du ihn live.</figcaption></figure>
+<figure class="example"><div class="example-stage" inert><div class="stack"><div class="actions"><button type="button" class="button demo-focus">Antrag absenden</button><button type="button" class="button-secondary">Entwurf speichern</button></div></div></div><figcaption class="example-caption">Der erste Button zeigt den Fokusrahmen dauerhaft, auch im Druck. Mit der Tabulatortaste siehst du ihn an den Buttons der anderen Beispiele.</figcaption></figure>
 
 ### Nicht verfügbar
 
@@ -116,9 +152,13 @@ Ein Button, der gerade nicht funktioniert, sagt, warum. Ein grauer Button ohne E
 - Nimm lieber `aria-disabled="true"` als `disabled`. Der Button bleibt dann mit der Tastatur erreichbar, und Screenreader lesen ihn und seine Begründung vor. Mit `disabled` überspringt die Tastatur den Button, und die Begründung geht verloren.
 - Schreib die Begründung sichtbar neben den Button und verknüpfe sie mit `aria-describedby`.
 - Mit `aria-disabled` muss das Skript die Aktion selbst verhindern. Das Attribut allein blockiert nichts.
-- Oft ist es besser, den Button aktiv zu lassen und beim Absenden zu erklären, was fehlt. Das ist bei Formularen der Normalfall.
+- Oft ist es besser, den Button aktiv zu lassen und beim Absenden zu erklären, was fehlt. Das ist bei Formularen der Normalfall. Nicht verfügbar ist ein Button nur, solange etwas fehlt, das die Person nicht selbst ändern kann, etwa die Verbindung zum Internet.
 
-<figure class="example"><div class="example-stage"><div class="stack"><p><button type="button" class="button" aria-disabled="true" aria-describedby="button-grund-beispiel">Antrag absenden</button></p><p id="button-grund-beispiel">Du kannst den Antrag absenden, sobald du die Satzung bestätigt hast.</p></div></div><figcaption class="example-caption">Nicht verfügbar mit sichtbarer Begründung, die mit dem Button verknüpft ist.</figcaption></figure>
+<figure class="example"><div class="example-stage"><div class="stack"><p><button type="button" class="button" aria-disabled="true" aria-describedby="button-grund-beispiel">Nachricht senden</button></p><p id="button-grund-beispiel">Gerade gibt es keine Verbindung zum Internet. Sobald sie wieder steht, kannst du die Nachricht senden.</p></div></div><figcaption class="example-caption">Nicht verfügbar mit sichtbarer Begründung, die mit dem Button verknüpft ist.</figcaption></figure>
+
+Alle drei Arten von Buttons werden grau, wenn sie nicht verfügbar sind. Der Hauptbutton bekommt die hellgraue Fläche und den grauen Rahmen eines nicht verfügbaren Textfelds. Nebenbutton und leiser Button bekommen graue Schrift und einen grauen Rahmen oder eine graue Unterstreichung. Die Form bleibt, damit man den Button wiedererkennt.
+
+<figure class="example"><div class="example-stage" inert><div class="actions"><button type="button" class="button" aria-disabled="true">Nachricht senden</button><button type="button" class="button-secondary" aria-disabled="true">Entwurf speichern</button><button type="button" class="button-quiet" aria-disabled="true">Anhang entfernen</button></div></div><figcaption class="example-caption">Hauptbutton, Nebenbutton und leiser Button, wenn sie nicht verfügbar sind. Das Beispiel ist nur zum Ansehen, die Tabulatortaste überspringt es.</figcaption></figure>
 
 ### Lädt
 
@@ -130,7 +170,7 @@ Die eigentliche Information trägt der Statustext, nicht der Ring: Ein Statusber
 
 ### Dunkler Modus, Kontrastmodi und Druck
 
-Im dunklen Modus wird der Hauptbutton hellblau mit fast schwarzer Schrift. In den Kontrastmodi von Windows bekommt jeder Button einen Rahmen in der Systemfarbe für Buttons, weil die Flächenfarbe dort entfällt. Ein nicht verfügbarer Button erscheint dort in der Systemfarbe für deaktivierten Text (`GrayText`). Im Druck werden Buttons und Aufrufe ausgeblendet, denn auf Papier kann man nichts anklicken. Nur die Beispiele in diesem Handbuch zeigen sie auch gedruckt, als Umriss. Steht auf einer Seite, die gedruckt werden soll, ein wichtiger Aufruf, schreib die Adresse zusätzlich in den Text.
+Im dunklen Modus wird der Hauptbutton hellblau mit fast schwarzer Schrift. In den Kontrastmodi von Windows bekommt jeder Button einen Rahmen in der Systemfarbe für Buttons, weil die Flächenfarbe dort entfällt. Ein nicht verfügbarer Button erscheint dort in der Systemfarbe für nicht verfügbaren Text (`GrayText`), in Schrift, Rahmen und Unterstreichung. Im Druck werden Buttons und Aufrufe ausgeblendet, denn auf Papier kann man nichts anklicken. Nur die Beispiele in diesem Handbuch zeigen sie auch gedruckt, als Umriss. Steht auf einer Seite, die gedruckt werden soll, ein wichtiger Aufruf, schreib die Adresse zusätzlich in den Text.
 
 ## Verhalten
 
@@ -144,15 +184,15 @@ Ein Button löst seine Aktion beim Loslassen aus, nicht beim Drücken. Wer verse
 
 Auf Touchgeräten gibt es keinen Zustand „Zeiger darüber“. Ein Button darf deshalb nie Informationen erst beim Darüberfahren zeigen.
 
-Bewegung gibt es nur, wenn die Person sie zulässt: das kurze Absinken beim Drücken, der Pfeil des Aufrufs und der drehende Ring. Farbwechsel dauern 120&#8239;ms.
+Bewegung gibt es nur, wenn die Person sie zulässt. Das gilt für das kurze Absinken beim Drücken, für den drehenden Ring und für den Pfeil des Aufrufs oder das Symbol an seiner Stelle. Farbwechsel dauern 120&#8239;ms.
 
 ## Barrierefreiheit
 
 ### Name und Rolle
 
-Der zugängliche Name eines Buttons ist seine Beschriftung. Screenreader sagen den Namen und die Rolle an – je nach Programm „Schalter“, „Taste“ oder „Schaltfläche“. Ein Aufruf wird als „Link“ angesagt. Führt er auf eine andere Website, endet sein Name mit „(externer Link)“.
+Der zugängliche Name eines Buttons ist seine Beschriftung. Screenreader sagen den Namen und die Rolle an – je nach Programm „Schalter“, „Taste“ oder „Schaltfläche“. Ein Aufruf wird als „Link“ angesagt. Führt er auf eine andere Website, endet sein Name mit „(externer Link)“. Führt er zu einer Datei, nennt sein Name auch Format und Größe, etwa „(PDF,&nbsp;96&#8239;KB)“.
 
-Ein Button nur mit Symbol braucht einen Namen. Schreib ihn als Text mit der Klasse `.visually-hidden` in den Button: Screenreader lesen ihn vor, und Übersetzungsprogramme im Browser übersetzen ihn mit. Ein `aria-label` erfüllt WCAG auch, wird aber nicht immer übersetzt. Das Symbol selbst bekommt `aria-hidden="true"`. Reine Symbolbuttons sind die Ausnahme: nur Schließen, Suchen und Drucken, in Playern auch Abspielen und Pause. Sie zeigen ihren Namen zusätzlich als Tooltip, also als kleines Schild am Symbol (siehe [Symbole](/marke/symbole#symbole-ohne-wort)). Die Startseite ist ein Link (`<a>`), kein Button. Auch er darf nur das Symbol zeigen.
+Ein Button nur mit Symbol braucht einen Namen. Schreib ihn als Text mit der Klasse `.visually-hidden` in den Button: Screenreader lesen ihn vor, und Übersetzungsprogramme im Browser übersetzen ihn mit. Ein `aria-label` erfüllt die WCAG auch, wird aber nicht immer übersetzt. Das Symbol selbst bekommt `aria-hidden="true"`. Reine Symbolbuttons sind die Ausnahme: nur Schließen, Suchen und Drucken, in Playern auch Abspielen und Pause. Sie zeigen ihren Namen zusätzlich als Tooltip, also als kleines Schild am Symbol (siehe [Symbole ohne Wort](/marke/symbole#symbole-ohne-wort)). Der Link zur Startseite ist ein `<a>`, kein Button. Auch er darf nur das Symbol zeigen.
 
 Steht die Beschriftung sichtbar da, schreibst du kein abweichendes `aria-label`. Wer per Sprache steuert, spricht die sichtbare Beschriftung aus. Ein anderer Name im Code würde das verhindern.
 
@@ -168,12 +208,16 @@ Steht die Beschriftung sichtbar da, schreibst du kein abweichendes `aria-label`.
 | Rahmen des Nebenbuttons (`neutral-400`) auf `neutral-950` | dunkel | 6,6&#8239;:&#8239;1 | 3&#8239;:&#8239;1 |
 | Fokuslinie `neutral-950` auf Weiß | hell | 17,6&#8239;:&#8239;1 | 3&#8239;:&#8239;1 |
 | Gelber Fokussaum auf `blue-800` (betontes Band) | hell | 8,7&#8239;:&#8239;1 | 3&#8239;:&#8239;1 |
+| Schrift nicht verfügbarer Hauptbuttons (`neutral-700`) auf `neutral-100` | hell | 6,5&#8239;:&#8239;1 | keine (ausgenommen) |
+| Schrift nicht verfügbarer Hauptbuttons (`neutral-300`) auf `neutral-900` | dunkel | 7,6&#8239;:&#8239;1 | keine (ausgenommen) |
+| Schrift nicht verfügbarer Nebenbuttons und leiser Buttons (`neutral-700`) auf Weiß `neutral-0` | hell | 7,7&#8239;:&#8239;1 | keine (ausgenommen) |
+| Schrift nicht verfügbarer Nebenbuttons und leiser Buttons (`neutral-300`) auf `neutral-950` | dunkel | 9,4&#8239;:&#8239;1 | keine (ausgenommen) |
 
-Ein nicht verfügbarer Button ist von den Kontrastanforderungen ausgenommen. Seine Schrift erreicht trotzdem etwa 4,1&#8239;:&#8239;1, damit man ihn noch lesen kann.
+Ein nicht verfügbarer Button ist von den Kontrastanforderungen ausgenommen. Seine Schrift erreicht trotzdem mindestens 6,5&#8239;:&#8239;1, damit man ihn noch lesen kann.
 
 ### Angestrebte Erfolgskriterien
 
-WCAG&nbsp;2.2: 1.4.6 Kontrast (erweitert), 1.4.11 Nicht-Text-Kontrast, 2.1.1 Tastatur, 2.4.7 und 2.4.13 Sichtbarer Fokus und Fokus-Darstellung, 2.5.3 Beschriftung im Namen, 2.5.5 Zielgröße (erweitert), 4.1.2 Name, Rolle, Wert. Für Bewegung gilt außerdem 2.3.3 Animation durch Interaktionen.
+WCAG&nbsp;2.2: 1.4.6 Kontrast (erhöht), 1.4.11 Nicht-Text-Kontrast, 2.1.1 Tastatur, 2.4.7 Fokus sichtbar, 2.4.13 Fokus-Darstellung, 2.5.3 Beschriftung im Namen, 2.5.5 Zielgröße (erweitert), 4.1.2 Name, Rolle, Wert. Für Bewegung gilt außerdem 2.3.3 Animation durch Interaktionen.
 
 ## Inhaltliche Richtlinien
 
@@ -182,7 +226,7 @@ WCAG&nbsp;2.2: 1.4.6 Kontrast (erweitert), 1.4.11 Nicht-Text-Kontrast, 2.1.1 Tas
 - Kein „Hier klicken“, kein „Mehr“, kein „Weiter“ ohne Ziel. Screenreader bieten Listen aller Buttons und Links an – dort muss jede Beschriftung allein verständlich sein.
 - Schreib nach deutscher Rechtschreibung: nur das erste Wort und Substantive groß. Also „Antrag herunterladen“, nicht „Antrag Herunterladen“.
 - Kurz bleiben: zwei bis vier Wörter. Kein Punkt am Ende.
-- Bei Dateien nennst du Format und Größe: „Jahresbericht herunterladen (PDF, 2&#8239;MB)“.
+- Bei Dateien nennst du Format und Größe: „Mitgliedsantrag herunterladen (PDF,&nbsp;96&#8239;KB)“.
 - Duzen wie im ganzen Auftritt: „Mitglied werden“, nicht „Werden Sie Mitglied“.
 
 ## So und nicht so
@@ -190,9 +234,11 @@ WCAG&nbsp;2.2: 1.4.6 Kontrast (erweitert), 1.4.11 Nicht-Text-Kontrast, 2.1.1 Tas
 | So | Nicht so |
 | --- | --- |
 | Ein Hauptbutton „Antrag absenden“, daneben ein Nebenbutton „Entwurf speichern“ | Zwei Hauptbuttons nebeneinander |
-| „Satzung herunterladen (PDF, 300&#8239;KB)“ | „Hier klicken“ |
+| „Satzung herunterladen (PDF,&nbsp;388&#8239;KB)“ | „Hier klicken“ |
 | `<a class="call-to-action" href="/mitglied-werden">` für einen Seitenwechsel | `<button>` mit Skript, das die Seite wechselt |
 | Nicht verfügbar mit `aria-disabled` und sichtbarer Begründung | `disabled` ohne Erklärung |
+| „Seite drucken“ mit dem Drucker davor | Ein Symbol vor jedem Button einer Reihe, nur als Schmuck |
+| „Weiter zur Übersicht“ mit dem Symbol „Weiter“ dahinter | „Weiter“ allein, ohne Ziel |
 | Einfarbige Fläche in der Aktionsfarbe | Verläufe, Schatten oder Leuchteffekte am Button |
 | Rundung am Ende bei „Weiter“, am Anfang bei „Zurück“ (`.button-backward`) | Rundung am Anfang bei „Antrag absenden“ – der Button scheint zurückzuzeigen |
 | `.button-nondirectional` für Filter und Umschalter | Beidseitig runde Buttons als Standard für alle Aktionen |
@@ -209,44 +255,102 @@ Die Klassen liegen im Paket `@digitale-barrierefreiheit/css`. Sie funktionieren 
 | `.button-quiet` | Leiser Button, unterstrichen |
 | `.call-to-action` | Aufruf: Link mit Pfeil |
 | `.link-external` | Zusatz für Aufrufe zu einer anderen Website: Symbol „Externer Link“ statt des Pfeils. Immer mit dem versteckten Text „(externer Link)“. |
+| `.link-protected` | Zusatz für Aufrufe in einen geschützten Bereich: das Schloss statt des Pfeils, zusammen mit `.link-external` nach „Externer Link“. Immer mit dem versteckten Text „(Anmeldung nötig)“ oder „(externer Link, Anmeldung nötig)“. |
+| `.file-link` mit `.file-link-details` | Zusatz für Aufrufe zu einer Datei: Symbol „Herunterladen“ statt des Pfeils, Format und Größe in Regular |
 | `.button-backward` | Zusatz: am Anfang abgerundet, für Aktionen zurück; beim Aufruf zeigt der Pfeil zurück und steht vor dem Text |
 | `.button-nondirectional` | Zusatz für Buttons: an beiden Enden abgerundet, für Aktionen ohne Richtung (nicht der Standard). Nie beim Aufruf, denn er führt immer irgendwohin. |
 | `.actions` | Reihe aus Buttons und Aufrufen, bricht auf schmalen Bildschirmen um |
 | `aria-disabled="true"` | Nicht verfügbar (bevorzugt), mit `aria-describedby` auf die Begründung |
-| `disabled` | Nicht verfügbar, nur wenn keine Begründung möglich ist |
+| `disabled` | Nur wo `aria-disabled` nicht geht, etwa in einem `<fieldset disabled>`: Die Tabulatortaste überspringt den Button dann. Die Begründung steht trotzdem sichtbar daneben (Entscheidung D&#8209;071). |
 | `aria-busy="true"` | Lädt: Ring vor der Beschriftung (nur `.button`) |
 
 ```html
 <!-- Hauptbutton: Aktion -->
-<button type="submit" class="button">Antrag absenden</button>
+<button type="submit" class="button">
+  Antrag absenden
+</button>
 
 <!-- Nebenbutton und leiser Button in einer Reihe -->
 <div class="actions">
-  <button type="button" class="button-secondary">Entwurf speichern</button>
-  <button type="reset" class="button-quiet">Eingaben löschen</button>
+  <button type="button" class="button-secondary">
+    Entwurf speichern
+  </button>
+  <button type="reset" class="button-quiet">
+    Eingaben löschen
+  </button>
 </div>
 
 <!-- Aufruf: führt zu einer anderen Seite -->
-<a class="call-to-action" href="/mitglied-werden">Mitgliedsantrag ansehen</a>
+<a
+  class="call-to-action"
+  href="/mitglied-werden">Mitgliedsantrag ansehen</a>
 
-<!-- Aufruf zu einer anderen Website: kein Leerzeichen vor </a> -->
-<a class="call-to-action link-external" href="https://www.w3.org/TR/WCAG22/">WCAG 2.2 lesen<span
-  class="visually-hidden"> (externer Link)</span></a>
+<!-- Aufruf zu einer anderen Website:
+     kein Leerzeichen vor </a> -->
+<a
+  class="call-to-action link-external"
+  href="https://www.gesetze-im-internet.de/bitv_2_0/">BITV 2.0 lesen<span
+    class="visually-hidden"> (externer Link)</span></a>
+
+<!-- Aufruf in einen geschützten Bereich auf einer
+     anderen Website -->
+<a
+  class="call-to-action link-external link-protected"
+  href="https://digitalebarrierefreiheit.sharepoint.com/">Mitgliederbereich öffnen<span
+    class="visually-hidden"> (externer Link, Anmeldung nötig)</span></a>
+
+<!-- Aufruf zu einer Datei -->
+<a
+  class="call-to-action file-link"
+  href="/files/mitgliedsantrag.pdf">Mitgliedsantrag herunterladen
+  <span class="file-link-details">(PDF, 96&#8239;KB)</span></a>
 
 <!-- Richtung: zurück und ohne Richtung -->
-<button type="button" class="button-secondary button-backward">Vorheriger Schritt</button>
-<a class="call-to-action button-backward" href="/uebersicht">Zurück zur Übersicht</a>
-<button type="button" class="button-secondary button-nondirectional">Alle auswählen</button>
+<button
+  type="button"
+  class="button-secondary button-backward">
+  Zurück zu deinen Angaben
+</button>
+<a
+  class="call-to-action button-backward"
+  href="/komponenten/">Zurück zu allen Komponenten</a>
+<button
+  type="button"
+  class="button-secondary button-nondirectional">
+  Alle auswählen
+</button>
 
 <!-- Nicht verfügbar, mit Begründung -->
-<button type="submit" class="button" aria-disabled="true" aria-describedby="grund">
-  Antrag absenden
+<button
+  type="button"
+  class="button"
+  aria-disabled="true"
+  aria-describedby="grund">
+  Nachricht senden
 </button>
-<p id="grund">Du kannst den Antrag absenden, sobald du die Satzung bestätigt hast.</p>
+<p id="grund">
+  Gerade gibt es keine Verbindung zum Internet.
+  Sobald sie wieder steht, kannst du die
+  Nachricht senden.
+</p>
 
 <!-- Lädt -->
-<button type="submit" class="button" aria-busy="true">Antrag absenden</button>
+<button type="submit" class="button" aria-busy="true">
+  Antrag absenden
+</button>
 <p role="status">Der Antrag wird gesendet.</p>
+
+<!-- Symbol vor der Beschriftung -->
+<button type="button" class="button-secondary">
+  <span class="icon icon-print" aria-hidden="true"></span>
+  Seite drucken
+</button>
+
+<!-- Schritt vor: Symbol hinter der Beschriftung -->
+<button type="submit" class="button">
+  Weiter zur Übersicht
+  <span class="icon icon-forward" aria-hidden="true"></span>
+</button>
 
 <!-- Nur Symbol -->
 <button type="button" class="button-quiet">
@@ -263,11 +367,18 @@ Die folgenden Beispiele beschreiben die Schnittstelle. Die Umsetzung entsteht in
 
 ### `DbfButton`
 
-```vue
-<DbfButton variant="primary" type="submit" :loading="isSending" loading-label="Der Antrag wird gesendet."
-  :disabled-reason="accepted ? undefined : 'Du kannst den Antrag absenden, sobald du die Satzung bestätigt hast.'"
+```vue-html
+<DbfButton
+  variant="primary"
+  :loading="isSending"
+  loading-label="Die Nachricht wird gesendet."
+  :disabled-reason="isOnline
+    ? undefined
+    : 'Gerade gibt es keine Verbindung zum Internet. '
+      + 'Sobald sie wieder steht, kannst du die '
+      + 'Nachricht senden.'"
   @click="send">
-  Antrag absenden
+  Nachricht senden
 </DbfButton>
 ```
 
@@ -310,20 +421,35 @@ defineSlots<{
 | `click` | Event | `[event: MouseEvent]` | – | Wird nicht ausgelöst, solange `loading` oder `disabledReason` gesetzt ist |
 | `default` | Slot | – | – | Die Beschriftung |
 | `icon` | Slot | – | – | Optionales Symbol vor der Beschriftung, wird mit `aria-hidden` versehen |
-| `trailingIcon` | Slot | – | – | Optionales Symbol hinter der Beschriftung, nur „Weiter“ und „Externer Link“; wird mit `aria-hidden` versehen |
+| `trailingIcon` | Slot | – | – | Optionales Symbol hinter der Beschriftung, nur „Weiter“ für den nächsten Schritt; wird mit `aria-hidden` versehen. Ziele wie andere Websites, geschützte Bereiche und Dateien erreicht ein Aufruf, kein Button. |
 
 Einen Prop `disabled` ohne Begründung gibt es bewusst nicht. Wer einen Button auf „nicht verfügbar“ setzt, muss sagen, warum.
 
 ### `DbfCallToAction`
 
-```vue
-<DbfCallToAction href="/mitglied-werden">Mitgliedsantrag ansehen</DbfCallToAction>
+```vue-html
+<DbfCallToAction to="/mitglied-werden">
+  Mitgliedsantrag ansehen
+</DbfCallToAction>
+
+<DbfCallToAction
+  to="/files/satzung.pdf"
+  :file="{ format: 'PDF', bytes: 396900 }">
+  Satzung herunterladen
+</DbfCallToAction>
 ```
 
 ```ts
-const { href, direction = 'forward' } = defineProps<{
-  href: string
+const {
+  to,
+  file,
+  direction = 'forward',
+  signInRequired = false,
+} = defineProps<{
+  to: string
+  file?: { format: string; bytes: number }
   direction?: 'forward' | 'backward'
+  signInRequired?: boolean
 }>()
 
 defineSlots<{
@@ -331,12 +457,15 @@ defineSlots<{
 }>()
 ```
 
-`DbfCallToAction` rendert ein `<NuxtLink :to="href" class="call-to-action">`. Ziele in der App öffnen sich so ohne Neuladen, alle anderen als normaler Link im selben Tab. Bei einem Ziel auf einer anderen Website setzt die Komponente selbst `.link-external` und den versteckten Text „(externer Link)“. `direction` wirkt wie beim `DbfButton`; bei `backward` zeigt der Pfeil zurück und steht vor dem Text. Eine Richtung `none` gibt es beim Aufruf nicht, denn er führt immer irgendwohin. Ein Aufruf hat keinen Ladezustand und keinen Zustand „nicht verfügbar“: Ein Link, der nirgendwohin führt, gehört nicht auf die Seite.
+`DbfCallToAction` rendert ein `<NuxtLink :to="to" class="call-to-action">`, wie `DbfLink`. Ziele in der App öffnen sich so ohne Neuladen, alle anderen als normaler Link im selben Tab. Bei einem Ziel auf einer anderen Website setzt die Komponente selbst `.link-external` und den versteckten Text „(externer Link)“. Mit `signInRequired` setzt sie `.link-protected` und den versteckten Text „(Anmeldung nötig)“, auf einer anderen Website „(externer Link, Anmeldung nötig)“, wie `DbfLink`. Führt der Aufruf zu einer Datei, gibst du mit `file` ihr Format und ihre Größe in Byte an. Die Komponente setzt dann wie `DbfLink` die Klasse `.file-link` und schreibt Format und Größe in KB oder MB in `.file-link-details`. Außerdem setzt sie `external`, damit der Browser die Datei lädt, statt dass die App sie als eigene Seite sucht. `file` gilt nur mit der Richtung `forward`, denn das Symbol „Herunterladen“ steht immer hinter dem Text. `direction` wirkt wie beim `DbfButton`; bei `backward` zeigt der Pfeil zurück und steht vor dem Text. Eine Richtung `none` gibt es beim Aufruf nicht, denn er führt immer irgendwohin. Ein Aufruf hat keinen Ladezustand und keinen Zustand „nicht verfügbar“: Ein Link, der nirgendwohin führt, gehört nicht auf die Seite.
 
 ### `DbfIconButton`
 
-```vue
-<DbfIconButton icon="close" label="Schließen" @click="close" />
+```vue-html
+<DbfIconButton
+  icon="close"
+  label="Schließen"
+  @click="close" />
 ```
 
 ```ts
@@ -351,7 +480,7 @@ const emit = defineEmits<{
 }>()
 ```
 
-`DbfIconButton` ist der Button, der nur ein Symbol zeigt. `icon` lässt nur die drei Symbole zu, die als Button ohne Wort stehen dürfen. `label` ist Pflicht: Die Komponente schreibt den Namen als versteckten Text (`.visually-hidden`) in den Button und zeigt ihn als Tooltip, sobald es die Komponente Tooltip gibt. Die Startseite ist ein Link und gehört zur Navigation, nicht zu dieser Komponente.
+`DbfIconButton` ist der Button, der nur ein Symbol zeigt. `icon` lässt nur die drei Symbole zu, die als Button ohne Wort stehen dürfen. `label` ist Pflicht: Die Komponente schreibt den Namen als versteckten Text (`.visually-hidden`) in den Button und zeigt ihn als Tooltip, sobald es die Komponente Tooltip gibt. Der Link zur Startseite gehört zur Navigation, nicht zu dieser Komponente.
 
 ## Schnittstelle: Jetpack Compose
 
@@ -366,15 +495,19 @@ fun DbfButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     variant: DbfButtonVariant = DbfButtonVariant.Primary,
-    direction: DbfButtonDirection = DbfButtonDirection.Forward,
-    enabled: Boolean = true,
+    direction: DbfButtonDirection =
+        DbfButtonDirection.Forward,
+    disabledReason: String? = null,
     loading: Boolean = false,
     content: @Composable RowScope.() -> Unit,
 )
 ```
 
 ```kotlin
-DbfButton(onClick = { viewModel.send() }, loading = state.isSending) {
+DbfButton(
+    onClick = { viewModel.send() },
+    loading = state.isSending,
+) {
     Text("Antrag absenden")
 }
 ```
@@ -384,7 +517,8 @@ DbfButton(onClick = { viewModel.send() }, loading = state.isSending) {
 - Die Mindesthöhe ist 48&#8239;dp (`DbfTokens.Sizes.targetAndroid`); `minimumInteractiveComponentSize()` sichert die Trefferfläche.
 - Die Beschriftung verwendet einen Textstil in `sp` und darf umbrechen. Der Button wächst mit der Schriftgröße bis 200&#8239;%.
 - `loading = true` zeigt den Ring aus dem Logo und setzt `Modifier.semantics { stateDescription = "Wird geladen" }`. Klicks werden ignoriert. Der Ring dreht sich höchstens 5 Sekunden lang; ist „Animationen entfernen“ in den Bedienungshilfen aktiv, steht er von Anfang an still. Was passiert, meldet ein Statustext mit `liveRegion = LiveRegionMode.Polite`.
-- `enabled = false` nur zusammen mit einem sichtbaren Text, der erklärt, warum.
+- `disabledReason` macht den Button nicht verfügbar und zeigt die Begründung sichtbar unter ihm, wie `disabledReason` in Vue. Einen Parameter `enabled` gibt es bewusst nicht. Der Button bleibt fokussierbar, nimmt keine Klicks an und bekommt `Modifier.semantics { disabled() }` und die Farben `surfaceDisabled`, `border` und `textMuted`. Die Begründung folgt ihm in der Lesereihenfolge. Wie TalkBack beides ansagt, ist auf einem Gerät noch zu prüfen.
+- Ein Symbol neben der Beschriftung steht in `content`: ein `Icon` mit `contentDescription = null` vor dem `Text`, für den nächsten Schritt dahinter, 8&#8239;dp entfernt. Es ist 1,25&#8209;mal so groß wie die Schrift, also in `sp` gemessen, und wächst mit ihr.
 
 ```kotlin
 enum class DbfIconButtonSymbol { Close, Search, Print }
@@ -416,15 +550,22 @@ Button("Antrag absenden") { model.send() }
 ```
 
 ```swift
-public enum DbfButtonVariant { case primary, secondary, quiet }
-public enum DbfButtonDirection { case forward, backward, none }
+public enum DbfButtonVariant {
+    case primary, secondary, quiet
+}
+public enum DbfButtonDirection {
+    case forward, backward, none
+}
 
 public struct DbfButton: View {
-    public init(_ title: LocalizedStringKey,
-                variant: DbfButtonVariant = .primary,
-                direction: DbfButtonDirection = .forward,
-                isLoading: Bool = false,
-                action: @escaping () -> Void)
+    public init(
+        _ title: LocalizedStringKey,
+        variant: DbfButtonVariant = .primary,
+        direction: DbfButtonDirection = .forward,
+        disabledReason: LocalizedStringKey? = nil,
+        isLoading: Bool = false,
+        action: @escaping () -> Void
+    )
 }
 
 extension ButtonStyle where Self == DbfButtonStyle {
@@ -435,11 +576,13 @@ extension ButtonStyle where Self == DbfButtonStyle {
 ```
 
 - Die Fläche ist für `.forward` `UnevenRoundedRectangle(topLeadingRadius: 0, bottomLeadingRadius: 0, bottomTrailingRadius: r, topTrailingRadius: r)` mit `r` gleich `DbfTokens.Sizes.radiusButtonEnd`, höchstens der halben Höhe, für `.backward` gespiegelt (`Leading` gerundet) und für `.none` `RoundedRectangle(cornerRadius: r)`. `Leading` und `Trailing` folgen der Leserichtung.
-- Die Schrift ist `Font.custom("Inter", size: DbfTokens.Sizes.textSizeBody, relativeTo: .body)` und wächst mit Dynamic Type, auch in den großen Stufen. Abstände wachsen mit `@ScaledMetric(relativeTo: .body)`.
+- Die Schrift ist `Font.custom("Inter", size: DbfTokens.Sizes.textSizeBody, relativeTo: .body)` und wächst mit <span lang="en">Dynamic Type</span>, auch in den großen Stufen. Abstände wachsen mit `@ScaledMetric(relativeTo: .body)`.
 - Die Mindesthöhe ist 44&#8239;pt (`DbfTokens.Sizes.targetIos`). Bei großen Schriftstufen darf die Beschriftung umbrechen; stehen zwei Buttons nebeneinander, wechseln sie mit `ViewThatFits` untereinander.
 - Die Fläche ist immer deckend, nie Liquid Glass.
+- `disabledReason` macht den Button nicht verfügbar (`.disabled(true)`) und zeigt die Begründung sichtbar unter ihm, wie `disabledReason` in Vue. VoiceOver erreicht den Button weiter und sagt an, dass er gedimmt ist. Die Begründung bekommt er als `.accessibilityHint`. Ob VoiceOver sie dort vorliest, ist auf einem Gerät noch zu prüfen. Ein Systembutton mit `.buttonStyle(.dbfPrimary)` und `.disabled(true)` bekommt dieselben Farben, seine Begründung schreibst du selbst daneben.
 - `isLoading` zeigt den Ring aus dem Logo und setzt `.accessibilityValue("Wird geladen")`. Der Ring dreht sich höchstens 5 Sekunden lang; bei `accessibilityReduceMotion` steht er von Anfang an still. Was passiert, meldet ein Statustext, den VoiceOver mit `AccessibilityNotification.Announcement` vorliest.
 - Ist „Fetter Text“ aktiv (`legibilityWeight == .bold`), wird die Beschriftung eine Stufe kräftiger.
+- Ein Symbol neben der Beschriftung kommt als `Label` in den Button, etwa `Label("Seite drucken", systemImage: "printer")`. VoiceOver liest nur den Text. Für den nächsten Schritt steht das Symbol hinter dem Text (`chevron.forward`, das der Leserichtung folgt).
 
 ```swift
 DbfIconButton(.close, label: "Schließen") { dismiss() }
@@ -456,34 +599,35 @@ DbfIconButton(.close, label: "Schließen") { dismiss() }
 | `--dbf-color-role-action-hover` | Fläche beim Darüberfahren |
 | `--dbf-color-role-on-action` | Beschriftung auf der Fläche |
 | `--dbf-color-role-link`, `--dbf-color-role-link-hover` | Beschriftung des Neben- und des leisen Buttons |
+| `--dbf-link-underline`, `--dbf-link-underline-hover`, `--dbf-link-underline-offset` (über `link-underline` und `link-underline-hover`) | Unterstreichung des leisen Buttons: Stärke, Stärke beim Darüberfahren und Abstand zur Grundlinie |
 | `--dbf-color-role-border-control` | Rahmen des Nebenbuttons |
-| `--dbf-color-role-border`, `--dbf-color-role-text-muted` | Nicht verfügbar |
+| `--dbf-color-role-surface-disabled`, `--dbf-color-role-border`, `--dbf-color-role-text-muted` | Nicht verfügbar: Fläche des Hauptbuttons, Rahmen, Schrift |
 | `--dbf-color-role-focus-inner`, `--dbf-color-role-focus-outer` | Fokusrahmen |
 | `--dbf-radius-button-end` | Rundung am Ende (beziehungsweise am Anfang oder an beiden Enden): die halbe Mindesthöhe |
 | `--dbf-border-control` (über `border-control`) | Rahmenstärke 2&#8239;px |
-| `--dbf-focus-outline`, `--dbf-focus-halo` | Stärke von Fokuslinie und Fokussaum |
-| `--dbf-target-web`, `--dbf-target-android`, `--dbf-target-ios` | Mindestgröße der Trefferfläche |
+| `--dbf-focus-outline`, `--dbf-focus-halo`, `--dbf-focus-gap` | Stärke von Fokuslinie und Fokussaum, Abstand der Linie im Kontrastmodus |
+| `--dbf-target-web`; in Compose `DbfTokens.Sizes.targetAndroid` (48&#8239;dp), in SwiftUI `DbfTokens.Sizes.targetIos` (44&#8239;pt) | Mindestgröße der Trefferfläche |
 | `--dbf-motion-duration-quick`, `--dbf-motion-easing-standard` (über `ease-standard`) | Dauer und Kurve der Farbwechsel |
-| `--dbf-icon-scale-default`, `icon-forward`, `icon-back`, `icon-external` | Größe und Form des Pfeils im Aufruf, des Symbols „Externer Link“ und der Symbole in Buttons |
+| `--dbf-icon-scale-default`, `icon-forward`, `icon-back`, `icon-external`, `icon-protected`, `icon-download` | Größe und Form des Pfeils im Aufruf, der Symbole „Externer Link“, „Geschützter Bereich“ und „Herunterladen“ an seiner Stelle und der Symbole in Buttons |
 | `--dbf-reading-direction` | Spiegelt den Pfeil des Aufrufs in Sprachen mit Schrift von rechts nach links |
 
 Mehr zu Tokens und Farbrollen auf der Seite [Design-Tokens](/digital/tokens).
 
 ## Verwandte Komponenten
 
-- Link – für Verweise im Text (geplant)
+- [Link](/komponenten/link) – für Verweise im Text und in Linklisten
 - Dialog – öffnet sich oft über einen Button (geplant)
 - [Bausteine für Seiten](/digital/bausteine) – das betonte Band, auf dem Aufrufe oft stehen
-- [Alle Komponenten](/komponenten/)
+- [Alle Komponenten](/komponenten/) – Übersicht mit dem Status jeder Komponente
 
 ## Quellen
 
-- W3C (2023): [WCAG&nbsp;2.2](https://www.w3.org/TR/WCAG22/).
+- W3C (2023): [WCAG 2.2](https://www.w3.org/TR/WCAG22/).
 - W3C (2023): WCAG&nbsp;2.2, Erfolgskriterium 2.4.13 [Focus Appearance](https://www.w3.org/WAI/WCAG22/Understanding/focus-appearance.html){lang=en}.
 - W3C (2023): WCAG&nbsp;2.2, Erfolgskriterium 2.5.5 [Target Size (Enhanced)](https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html){lang=en}.
 - W3C (2023): WCAG&nbsp;2.2, Erfolgskriterium 2.3.3 [Animation from Interactions](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html){lang=en}.
 - W3C (2023): [WAI-ARIA 1.2](https://www.w3.org/TR/wai-aria-1.2/), `aria-disabled` und `aria-busy`.
-- Mozilla (2026): [`forced-colors`](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/forced-colors) – Kontrastmodi von Windows.
+- Mozilla (2026): [forced-colors CSS media feature](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/forced-colors){lang=en} – Kontrastmodi von Windows.
 - Fitts (1954): [The information capacity of the human motor system in controlling the amplitude of movement](https://doi.org/10.1037/h0055392){lang=en}. <span lang="en">Journal of Experimental Psychology</span> 47(6), 381–391.
 - Nielsen (2009): [First 2 Words: A Signal for the Scanning Eye](https://www.nngroup.com/articles/first-2-words-a-signal-for-scanning/){lang=en}. <span lang="en">Nielsen Norman Group</span>.
 - W3C (2021): [Making Content Usable for People with Cognitive and Learning Disabilities](https://www.w3.org/TR/coga-usable/){lang=en}.

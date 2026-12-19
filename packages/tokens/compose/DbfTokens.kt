@@ -26,6 +26,9 @@ object DbfTokens {
         val blue800 = Color(0xFF0D3F6B)
         val blue900 = Color(0xFF0A2C4B)
         val blue950 = Color(0xFF061C31)
+        val blueMuted300 = Color(0xFFAAC0D3)
+        val blueMuted700 = Color(0xFF3F556B)
+        val blueMuted800 = Color(0xFF2B3F54)
         val neutral0 = Color(0xFFFFFFFF)
         val neutral50 = Color(0xFFF4F5F7)
         val neutral100 = Color(0xFFEAEBED)
@@ -65,15 +68,23 @@ object DbfTokens {
     object LightRoles {
         val background = Color(0xFFFFFFFF)
         val surfaceCalm = Color(0xFFE8F3FC)
+        val surfaceDisabled = Color(0xFFEAEBED)
+        val surfaceRaised = Color(0xFFFFFFFF)
         val surfaceCode = Color(0xFFF4F5F7)
+        val codeKeyword = Color(0xFF11558E)
         val surfaceEmphasis = Color(0xFF0D3F6B)
         val text = Color(0xFF2F3033)
         val textMuted = Color(0xFF515356)
         val heading = Color(0xFF0D3F6B)
         val link = Color(0xFF11558E)
         val linkHover = Color(0xFF0D3F6B)
+        val linkVisited = Color(0xFF3F556B)
         val calmLink = Color(0xFF0D3F6B)
+        val calmLinkHover = Color(0xFF0A2C4B)
+        val calmLinkVisited = Color(0xFF2B3F54)
         val border = Color(0xFFBCBEC1)
+        val emphasisShadow = Color(0xFFD7D9DC)
+        val shadow = Color(0xFFD7D9DC)
         val borderControl = Color(0xFF6C6E71)
         val action = Color(0xFF11558E)
         val actionHover = Color(0xFF0D3F6B)
@@ -88,11 +99,15 @@ object DbfTokens {
         val emphasisRing = Color(0xFF11558E)
         val focusInner = Color(0xFF18191B)
         val focusOuter = Color(0xFFFCEA10)
+        val focusFill = Color(0xFF18191B)
+        val focusFillText = Color(0xFFFCEA10)
         val emphasisText = Color(0xFFFFFFFF)
         val emphasisLink = Color(0xFFFFFFFF)
         val emphasisAction = Color(0xFF8CC4F0)
         val emphasisActionHover = Color(0xFFB8DFFE)
         val emphasisOnAction = Color(0xFF18191B)
+        val emphasisFocusFill = Color(0xFFFCEA10)
+        val emphasisFocusFillText = Color(0xFF18191B)
         val error = Color(0xFFA51E24)
         val errorSurface = Color(0xFFFFEDEB)
         val warning = Color(0xFF854A00)
@@ -109,15 +124,23 @@ object DbfTokens {
     object DarkRoles {
         val background = Color(0xFF18191B)
         val surfaceCalm = Color(0xFF292B2E)
+        val surfaceDisabled = Color(0xFF292B2E)
+        val surfaceRaised = Color(0xFF292B2E)
         val surfaceCode = Color(0xFF292B2E)
+        val codeKeyword = Color(0xFF8CC4F0)
         val surfaceEmphasis = Color(0xFF0A2C4B)
         val text = Color(0xFFE3E3E3)
         val textMuted = Color(0xFFBCBEC1)
         val heading = Color(0xFFF4F5F7)
         val link = Color(0xFF8CC4F0)
         val linkHover = Color(0xFFFFFFFF)
+        val linkVisited = Color(0xFFAAC0D3)
         val calmLink = Color(0xFF8CC4F0)
+        val calmLinkHover = Color(0xFFFFFFFF)
+        val calmLinkVisited = Color(0xFFAAC0D3)
         val border = Color(0xFF515356)
+        val emphasisShadow = Color(0xFF0D3F6B)
+        val shadow = Color(0xFF3C3D41)
         val borderControl = Color(0xFF9D9EA2)
         val action = Color(0xFF8CC4F0)
         val actionHover = Color(0xFFB8DFFE)
@@ -132,11 +155,15 @@ object DbfTokens {
         val emphasisRing = Color(0xFF0D3F6B)
         val focusInner = Color(0xFFFCEA10)
         val focusOuter = Color(0xFF18191B)
+        val focusFill = Color(0xFFFCEA10)
+        val focusFillText = Color(0xFF18191B)
         val emphasisText = Color(0xFFFFFFFF)
         val emphasisLink = Color(0xFFFFFFFF)
         val emphasisAction = Color(0xFF8CC4F0)
         val emphasisActionHover = Color(0xFFB8DFFE)
         val emphasisOnAction = Color(0xFF18191B)
+        val emphasisFocusFill = Color(0xFFFCEA10)
+        val emphasisFocusFillText = Color(0xFF18191B)
         val error = Color(0xFFF8A49D)
         val errorSurface = Color(0xFF292B2E)
         val warning = Color(0xFFFEC766)
@@ -152,12 +179,15 @@ object DbfTokens {
     /** Sizes: spacing, targets, radii in dp; text sizes in sp. */
     object Sizes {
         val radiusNone = 0.dp
-        val radiusControl = 4.dp
+        val radiusControl = 0.dp
+        val radiusDot = 999.dp
         val radiusStripe = 999.dp
         val radiusButtonEnd = 24.dp
         val borderHairline = 1.dp
         val borderControl = 2.dp
         val borderAccent = 4.dp
+        val shadowOffset = 4.dp
+        val shadowOffsetHover = 8.dp
         val focusOutline = 3.dp
         val focusHalo = 6.dp
         val space1 = 4.dp

@@ -21,7 +21,7 @@ Vertraute Symbole helfen Menschen mit kognitiven Einschränkungen, wenn die Symb
 
 - Stell ein Symbol neben ein Wort: bei Buttons und Links, in Meldungen, bei Kontaktangaben und Terminen, bei Dateien und bei Angaben zur Barrierefreiheit.
 - Nimm für eine Bedeutung immer dasselbe Symbol, überall: auf der Website, in Apps, auf Papier und in Leichter Sprache.
-- Lass das Symbol in der Farbe des Worts daneben. Statusfarben bekommen nur Symbole, die einen Status zeigen.
+- Lass das Symbol in der Farbe des Worts daneben. Nur in Meldungen bekommt es eine eigene Statusfarbe.
 - Zeig, was es gibt, nicht was fehlt: „Untertitel“, „Gebärdensprache“, „stufenloser Zugang“.
 - Prüf neue Symbole mit Menschen, die sie später nutzen (siehe [Ein neues Symbol aufnehmen](#ein-neues-symbol-aufnehmen)).
 
@@ -50,7 +50,7 @@ Alle anderen Symbole bekommen ein Wort, auch Teilen, Einstellungen, Merken, Filt
 
 Auch ein Symbol ohne Wort hat einen Namen:
 
-- Schreib den Namen als Text in das Bedienelement und versteck ihn mit der Klasse `.visually-hidden`. Screenreader lesen ihn vor, Übersetzungsprogramme im Browser übersetzen ihn mit, und ohne CSS erscheint er als Text. Ein `aria-label` erfüllt WCAG auch, wird aber nicht immer übersetzt (Roselli 2025).
+- Schreib den Namen als Text in das Bedienelement und versteck ihn mit der Klasse `.visually-hidden`. Screenreader lesen ihn vor, Übersetzungsprogramme im Browser übersetzen ihn mit, und ohne CSS erscheint er als Text. Ein `aria-label` erfüllt die WCAG auch, wird aber nicht immer übersetzt (Roselli 2025).
 - Benenn die Aktion, nicht die Form: „Schließen“, nicht „X“.
 - Zeig denselben Namen als Tooltip, also als kleines Schild am Symbol, wenn jemand mit der Maus darüberfährt oder das Element mit der Tastatur erreicht. Die Komponente dafür folgt in der nächsten Etappe.
 - Der Tooltip bleibt stehen, bis Maus oder Fokus das Element verlassen, auch wenn der Mauszeiger auf den Tooltip wandert. Mit <kbd>Esc</kbd> schließt du nur ihn, nicht etwa den Dialog, in dem er steht (WCAG&nbsp;2.2, Erfolgskriterium 1.4.13). Screenreader lesen den Namen nur einmal vor: Der Tooltip ist für sie verborgen, denn der Name steht schon im Bedienelement.
@@ -67,7 +67,7 @@ Unter jeder Bedeutung steht ihre Klasse. Die Spalte „Form“ beschreibt, was d
 
 <div class="symbol-table">
 
-| Bedeutung | Form | Hinweis |
+| Bedeutung | Form | Verwendung |
 | --- | --- | --- |
 | <span class="icon icon-close" aria-hidden="true"></span> Schließen<br>`icon-close` | schräges Kreuz (`x`) | ohne Wort nur oben in der Ecke eines Dialogs, einer Einblendung oder einer Meldung |
 | <span class="icon icon-search" aria-hidden="true"></span> Suchen<br>`icon-search` | Lupe (`search`) | darf ohne Wort stehen |
@@ -77,6 +77,7 @@ Unter jeder Bedeutung steht ihre Klasse. Die Spalte „Form“ beschreibt, was d
 | <span class="icon icon-back" aria-hidden="true"></span> Zurück<br>`icon-back` | Winkel nach links (`chevron-left`) | folgt der Leserichtung, steht vor dem Wort |
 | <span class="icon icon-forward" aria-hidden="true"></span> Weiter<br>`icon-forward` | Winkel nach rechts (`chevron-right`) | folgt der Leserichtung, steht hinter dem Wort; auch der Pfeil des Aufrufs |
 | <span class="icon icon-external" aria-hidden="true"></span> Externer Link<br>`icon-external` | Pfeil nach rechts oben aus einem Kasten (`external-link`) | folgt der Leserichtung, steht hinter dem Linktext. Ausnahme: Hinter einem Link im Fließtext zeigt es immer nach rechts oben, auch in Arabisch oder Hebräisch |
+| <span class="icon icon-protected" aria-hidden="true"></span> Geschützter Bereich<br>`icon-protected` | geschlossenes Schloss (`lock`) | steht hinter dem Linktext eines Links in einen Bereich, für den man sich anmelden muss, auf einer anderen Website nach „Externer Link“. Bei einer Datei steht es an der Stelle von „Herunterladen“ (Entscheidung D&#8209;070) |
 | <span class="icon icon-download" aria-hidden="true"></span> Herunterladen<br>`icon-download` | Pfeil nach unten in eine Schale (`download`) | Format und Größe stehen im Linktext |
 
 </div>
@@ -85,7 +86,7 @@ Unter jeder Bedeutung steht ihre Klasse. Die Spalte „Form“ beschreibt, was d
 
 <div class="symbol-table">
 
-| Bedeutung | Form | Hinweis |
+| Bedeutung | Form | Verwendung |
 | --- | --- | --- |
 | <span class="icon icon-mail" aria-hidden="true"></span> E-Mail<br>`icon-mail` | Briefumschlag (`mail`) | vor der E-Mail-Adresse |
 | <span class="icon icon-phone" aria-hidden="true"></span> Telefon<br>`icon-phone` | Telefonhörer (`phone`) | vor der Telefonnummer |
@@ -98,7 +99,7 @@ Unter jeder Bedeutung steht ihre Klasse. Die Spalte „Form“ beschreibt, was d
 
 <div class="symbol-table">
 
-| Bedeutung | Form | Hinweis |
+| Bedeutung | Form | Verwendung |
 | --- | --- | --- |
 | <span class="icon icon-accessibility" aria-hidden="true"></span> Barrierefreiheit<br>`icon-accessibility` | Figur mit ausgebreiteten Armen im Kreis (`accessible`) | Einstellungen und Angaben zur Barrierefreiheit |
 | <span class="icon icon-braille" aria-hidden="true"></span> Brailleschrift<br>`icon-braille` | sechs Punkte in zwei Spalten, drei davon groß (`braille`) | Angebote in Brailleschrift |
@@ -116,12 +117,12 @@ Die fünf Symbole für Status zeichnen wir selbst. Sie unterscheiden sich in der
 
 <div class="symbol-table">
 
-| Bedeutung | Form | Hinweis |
+| Bedeutung | Form | Verwendung |
 | --- | --- | --- |
-| <span class="icon icon-status-error" aria-hidden="true"></span> Fehler<br>`icon-status-error` | Kreuz im Kreis (eigenes) | Meldungen der Art „Fehler“ |
+| <span class="icon icon-status-error" aria-hidden="true"></span> Fehler<br>`icon-status-error` | Kreuz im Kreis (eigenes) | Meldungen der Art „Fehler“ und Fehlermeldungen am [Textfeld](/komponenten/textfeld) |
 | <span class="icon icon-status-warning" aria-hidden="true"></span> Achtung<br>`icon-status-warning` | Ausrufezeichen im Dreieck (eigenes) | Meldungen der Art „Achtung“ |
 | <span class="icon icon-status-info" aria-hidden="true"></span> Hinweis<br>`icon-status-info` | „i“ im Kreis (eigenes) | Meldungen der Art „Hinweis“ |
-| <span class="icon icon-status-success" aria-hidden="true"></span> Erledigt<br>`icon-status-success` | Haken im Kreis (eigenes) | Meldungen der Art „Erledigt“, auch für einen erledigten Stand in Tabellen |
+| <span class="icon icon-status-success" aria-hidden="true"></span> Erledigt<br>`icon-status-success` | Haken im Kreis (eigenes) | Meldungen der Art „Erledigt“, auch für einen erledigten Stand in Tabellen und für Bestätigungen wie „Kopiert“ |
 | <span class="icon icon-status-important" aria-hidden="true"></span> Wichtig<br>`icon-status-important` | Ausrufezeichen in der Sprechblase aus dem Logo (eigenes) | Meldungen der Art „Wichtig“, nur für Botschaften des Vereins |
 
 </div>
@@ -134,32 +135,36 @@ Symbole wachsen mit der Schrift. Ihre Größe hängt darum an der Schriftgröße
 
 | Wo | Größe | Beispiel |
 | --- | --- | --- |
-| Neben Beschriftungen: Buttons, Navigation | 1,25&#8239;em | 22,5&#8239;px neben 18&#8239;px Schrift |
+| Neben Beschriftungen: Buttons, Navigation, Fehlermeldungen an Feldern | 1,25&#8239;em | 22,5&#8239;px neben 18&#8239;px Schrift |
 | In Meldungen vor dem Wort, das die Art nennt | 1,5&#8239;em | 24&#8239;px neben 16&#8239;px Schrift |
 | Im Fließtext, etwa in einem Link | 1,125&#8239;em | 20,25&#8239;px in 18&#8239;px Schrift |
 
 - Alle Symbole haben dieselbe Strichstärke: 2 von 24 Einheiten. Bei 1,25&#8239;em ist ihr Strich so dick wie der Grundstrich von Inter Medium. Weil Symbole aus langen, geschlossenen Linien bestehen, wirken sie kräftiger und passen so zu Beschriftungen in Semibold.
 - Im Fließtext steht die Schrift in Regular, nicht in Semibold. Dort ist das Symbol etwas kleiner, damit es nicht schwerer wirkt als die Buchstaben. Das CSS regelt das selbst.
 - Kein Symbol ist kleiner als die Schrift daneben (1&#8239;em).
-- In Buttons und Beschriftungen steht das Symbol vor dem Wort. Symbole, die zeigen, wohin es geht, stehen hinter dem Wort: „Weiter“ und „Externer Link“. Im Fließtext steht das Symbol am Ende des Links, damit es den Satz nicht unterbricht.
+- In Buttons und Beschriftungen steht das Symbol vor dem Wort. Symbole, die zeigen, wohin es geht, stehen hinter dem Wort: „Weiter“, „Externer Link“ und beim Aufruf zu einer Datei „Herunterladen“. Im Fließtext steht das Symbol am Ende des Links, damit es den Satz nicht unterbricht.
 
-Ein Symbol übernimmt die Farbe des Worts daneben: im Link die Linkfarbe, im Button die Farbe der Beschriftung. Nur die Symbole für Status haben eigene Farben. WCAG verlangt für Grafiken, die man zum Verstehen oder Bedienen braucht, einen Kontrast von 3&#8239;:&#8239;1 (Erfolgskriterium 1.4.11). Symbole in der Textfarbe erreichen mindestens 7&#8239;:&#8239;1, die Symbole der Meldungen auf ihren Flächen mindestens 6,2&#8239;:&#8239;1. Die Tests des Systems prüfen das für jede Farbrolle.
+Ein Symbol übernimmt die Farbe des Worts daneben: im Link die Linkfarbe, im Button die Farbe der Beschriftung. Nur in Meldungen haben die Symbole für Status eigene Farben. In Tabellen und in Bestätigungen wie „Kopiert“ stehen auch sie in der Textfarbe. Die WCAG verlangen für Grafiken, die man zum Verstehen oder Bedienen braucht, einen Kontrast von 3&#8239;:&#8239;1 (Erfolgskriterium 1.4.11). Symbole in der Textfarbe erreichen mindestens 7&#8239;:&#8239;1, die Symbole der Meldungen auf ihren Flächen mindestens 6,2&#8239;:&#8239;1. Die Tests des Systems prüfen das für jede Farbrolle.
 
 ## Im Web
 
 Die Symbole stecken im CSS-Paket. Du brauchst keine Bilddateien und kein JavaScript.
 
 ```html
-<!-- Symbol neben einem Wort: Das Wort trägt die Bedeutung. -->
+<!-- Symbol neben einem Wort:
+     Das Wort trägt die Bedeutung. -->
 <button type="button" class="button-secondary">
   <span class="icon icon-print" aria-hidden="true"></span>
   Seite drucken
 </button>
 
-<!-- Link auf eine Datei: Format und Größe stehen im Linktext, das Symbol setzt das CSS. -->
-<a class="file-link" href="/dokumente/mitgliedsantrag.pdf">
-  Mitgliedsantrag <span class="file-link-details">(PDF, 120&#8239;KB)</span>
-</a>
+<!-- Link auf eine Datei:
+     Format und Größe stehen im Linktext,
+     das Symbol setzt das CSS. -->
+<a
+  class="file-link"
+  href="/files/mitgliedsantrag.pdf">Mitgliedsantrag <span
+    class="file-link-details">(PDF, 96&#8239;KB)</span></a>
 
 <!-- Nur Symbol: Der Name steht unsichtbar im Button. -->
 <button type="button" class="button-quiet">
@@ -167,8 +172,12 @@ Die Symbole stecken im CSS-Paket. Du brauchst keine Bilddateien und kein JavaScr
   <span class="visually-hidden">Schließen</span>
 </button>
 
-<!-- Selten: Das Symbol sagt selbst etwas, etwa in einer Tabellenspalte „Stand“. -->
-<span class="icon icon-status-success" role="img" aria-label="Erledigt"></span>
+<!-- Selten: Das Symbol sagt selbst etwas,
+     etwa in einer Tabellenspalte „Stand“. -->
+<span
+  class="icon icon-status-success"
+  role="img"
+  aria-label="Erledigt"></span>
 ```
 
 - `icon` macht ein leeres Element zum Symbol, `icon-<Bedeutung>` gibt ihm die Form.
@@ -203,9 +212,11 @@ Für Aktionen, die es in jeder App gibt, nehmen Apps die Symbole des Systems: SF
 | Teilen | `share` | `square.and.arrow.up` |
 | Mehr | `more_vert` | `ellipsis` |
 | Löschen | `delete` | `trash` |
+| Im Browser öffnen | `open_in_new` | `arrow.up.right.square` |
 
 - Auch in Apps steht das Wort daneben, wo Platz ist. In der oberen Leiste einer App dürfen außer Schließen, Suchen und Drucken auch Zurück, Teilen und Mehr ohne Wort stehen, so wie es die Systeme vorsehen. Jedes hat dann einen Namen: `contentDescription` in Jetpack Compose, `Label` mit `.labelStyle(.iconOnly)` in SwiftUI.
 - Löschen steht immer mit Wort, denn es vernichtet Daten.
+- Das Symbol „Im Browser öffnen“ steht nach einem Link, der die App verlässt. Das gilt für jeden Link ins Web, auch für Links auf die Websites des Vereins, denn wichtig ist, dass man die App verlässt (Entscheidung D&#8209;066).
 - Symbole neben Text wachsen mit der Schriftgröße. In SwiftUI tun SF Symbols das von selbst. In Jetpack Compose bekommt ein solches Symbol seine Größe in `sp` statt in `dp`.
 - Unsere eigenen Symbole liegen bis auf Weiteres als SVG in `packages/icons/svg/`. Dateien für Jetpack Compose (`ImageVector`) und eigene SF Symbols erzeugt das System in einer späteren Etappe.
 
@@ -315,8 +326,8 @@ Unsere eigenen Symbole stehen unter der <span lang="en">MIT-</span>Lizenz, wie d
 - Isherwood, McDougall und Curry (2007): [Icon identification in context: the changing role of icon characteristics with user experience](https://doi.org/10.1518/001872007X200102){lang=en}. <span lang="en">Human Factors</span> 49(3), 465–476.
 - Harley (2014): [Icon Usability](https://www.nngroup.com/articles/icon-usability/){lang=en}. <span lang="en">Nielsen Norman Group</span>.
 - W3C (2021): [Making Content Usable for People with Cognitive and Learning Disabilities](https://www.w3.org/TR/coga-usable/){lang=en}.
-- W3C (2023): [WCAG&nbsp;2.2](https://www.w3.org/TR/WCAG22/), Erfolgskriterien 1.1.1, 1.4.11, 1.4.13, 2.5.3, 2.5.5 und 3.2.4.
-- Bundesministerium der Justiz: [Barrierefreie-Informationstechnik-Verordnung (BITV&nbsp;2.0), Anlage&nbsp;2](https://www.gesetze-im-internet.de/bitv_2_0/anlage_2.html).
+- W3C (2023): [WCAG 2.2](https://www.w3.org/TR/WCAG22/), Erfolgskriterien 1.1.1, 1.4.11, 1.4.13, 2.5.3, 2.5.5 und 3.2.4.
+- Bundesministerium der Justiz: [Barrierefreie-Informationstechnik-Verordnung (BITV 2.0), Anlage 2](https://www.gesetze-im-internet.de/bitv_2_0/anlage_2.html).
 - Roselli (2019, aktualisiert 2025): [aria-label Does Not Translate](https://adrianroselli.com/2019/11/aria-label-does-not-translate.html){lang=en}.
 - Gernsbacher und andere (2018): [Do puzzle pieces and autism puzzle piece logos evoke negative associations?](https://doi.org/10.1177/1362361317727125){lang=en} <span lang="en">Autism</span> 22(2), 118–125.
 - <span lang="en">Canadian Association of the Deaf</span> (2015): [Universal Symbols of Access](https://web.archive.org/web/2024/https://cad.ca/issues-positions/universal-symbols-of-access/){lang=en}, archivierte Fassung.

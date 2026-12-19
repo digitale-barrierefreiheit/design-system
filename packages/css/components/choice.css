@@ -1,0 +1,219 @@
+/*
+ * Checkboxes and radio buttons (docs/komponenten/checkbox.md, docs/komponenten/radiobutton.md):
+ * people choose one or more possibilities with checkboxes and exactly one with radio buttons. A
+ * group of them is a fieldset whose legend asks the question; hint and error message follow it, as
+ * in a text field (field.css), and the possibilities follow them.
+ *
+ * - `.field-group`: a `<fieldset>` with its question in `.field-legend`, an optional `.field-hint`
+ *   and `.field-error`, and the possibilities in `.field-choices`. Like a text field it stands in a
+ *   `.form` on the background of the page; with an error message it gets the bar of an error
+ *   (field.css). Which element names hint and error message in its `aria-describedby` differs
+ *   for checkboxes and radio buttons (see the two pages).
+ * - `.field-legend`: the question, a `<legend>`, in the weight of a label. `.field-optional` inside
+ *   it marks an optional group (D-068).
+ * - `.field-choices`: the possibilities, one below the other.
+ * - `.field-choice`: one possibility, a `<label>` around its input and its words. The whole row is
+ *   the target, at least 44 × 44 CSS px and 8 px from the next (2.5.5), and only as wide as its
+ *   words, so that a click beside them chooses nothing.
+ * - `.field-choice-hint`: a sentence about one possibility, right after its label, referenced by
+ *   the input's `aria-describedby`.
+ * - `.field-checkbox`: an `<input type="checkbox">`, a square of 1.5 rem. Checked, it is filled in
+ *   the color of actions and shows a check mark.
+ * - `.field-radio`: an `<input type="radio">`, a circle of 1.5 rem. Checked, its ring takes the
+ *   color of actions and a dot appears in it.
+ *
+ * Both show their state by a shape, not by color alone: the check mark and the dot. Both are drawn
+ * with borders, which print and which contrast themes draw in their colors; they exist only in the
+ * checked state, so that no contrast theme can show a mark that is not there. On paper a checked
+ * control takes the color of text for its box or ring and its mark; an unchecked one keeps the
+ * border of controls. Square boxes and round radio buttons follow the rule that only what is
+ * round in the logo is round (D-069).
+ *
+ * A possibility that cannot be chosen for now, for example after a deadline, is `disabled` and
+ * says why in its hint (D-071): its control stands on the pale gray surface of disabled fields
+ * with the lighter border of separators, a checked one shows its mark in muted text, and its
+ * words turn muted. Browsers know no read-only checkbox or radio button: an answer that cannot be
+ * changed is shown as text.
+ */
+@layer components {
+  .field-group {
+    @apply relative m-0 p-0 border-0 min-w-0 max-w-reading;
+    /* As in a text field: a long word breaks where a line is too narrow for it. */
+    overflow-wrap: anywhere;
+  }
+
+  /*
+   * In a form, a group keeps twice the room from its neighbors that its possibilities keep from each
+   * other (24 px between their words, as targets 8 px apart): 48 px instead of the 32 px between text
+   * fields, so that each group reads as one unit. Below a group, its last possibility adds the room
+   * of a target, so a group that follows a group needs no margin of its own. In a section, the
+   * legend of the section comes first.
+   */
+  :is(.form, .form-section) > :not(legend, .field-group) + .field-group {
+    @apply mt-4;
+  }
+
+  :is(.form, .form-section) > .field-group:not(:last-child) {
+    @apply mb-2;
+  }
+
+  /* Before a section, and at the end of one, a group gives back the room of its last target, so
+     that sections stay 64 px apart from the words above them, as after a text field. */
+  .form > .field-group:has(+ .form-section),
+  .form-section > .field-group:last-child {
+    margin-block-end: calc(var(--spacing) * -2);
+  }
+
+  /* The legend is drawn outside the box of the fieldset's content: the bar of an error (field.css)
+     has a part of its own on it, which is placed from the legend. */
+  /* A question that wraps shares its words evenly between its lines, like a heading. */
+  .field-legend {
+    @apply relative p-0 font-semibold text-text text-balance;
+  }
+
+  /* Hint and error message stand below the question with the spacing of a text field. */
+  .field-group > .field-hint {
+    @apply mt-1;
+  }
+
+  .field-group > .field-error {
+    @apply mt-2;
+  }
+
+  /* In a group, the first possibility keeps from the question or the hint the room that the
+     possibilities keep from each other (24 px between words), and 32 px from an error message, so
+     that the symbol of the message does not read as a first possibility. */
+  .field-group > .field-choices {
+    @apply mt-4;
+  }
+
+  .field-group > .field-error + .field-choices {
+    @apply mt-6;
+  }
+
+  .field-choices {
+    @apply flex flex-col gap-2 mt-1;
+  }
+
+  /* Words that wrap keep more than one word on their last line. */
+  .field-choice {
+    @apply flex items-start gap-3 w-fit max-w-full min-h-(--dbf-target-web) py-2 text-text text-pretty cursor-pointer;
+  }
+
+  /* Below its possibility and in line with its words: it cancels the gap of the list and begins
+     where the label ends, as close to the words as their padding, without covering any part of
+     the target. The gap to the next possibility follows the hint. */
+  .field-choice-hint {
+    @apply -mt-2 text-text-muted;
+    padding-inline-start: calc(var(--spacing) * 6 + var(--spacing) * 3);
+  }
+
+  .field-checkbox,
+  .field-radio {
+    /* The size of the control, from which its marks take their proportions. */
+    --dbf-choice-size: calc(var(--spacing) * 6);
+    @apply appearance-none shrink-0 grid place-content-center m-0 bg-background cursor-[inherit];
+    @apply border-(length:--dbf-border-control) border-border-control;
+    inline-size: var(--dbf-choice-size);
+    block-size: var(--dbf-choice-size);
+    /* The input takes the type of its words, so that 1lh is the height of their first line: the
+       control stands beside the first line, also when the words wrap. */
+    font: inherit;
+    margin-block-start: calc((1lh - var(--dbf-choice-size)) / 2);
+  }
+
+  /* On paper the color of actions is white: a checked control keeps the border of text there. */
+  .field-checkbox {
+    @apply rounded-control;
+
+    &:checked {
+      @apply bg-action border-action print:border-text;
+    }
+
+    /* The check mark: two borders of a box half as wide and a quarter as high as the control,
+       turned like the chevron of a disclosure, in the color on actions; an eighth of the control
+       thick, and moved up by a 24th, so that the turned mark stands in the middle. Turned back in
+       right-to-left text, so that it never shows mirrored. */
+    &:checked::before {
+      content: '';
+      inline-size: calc(var(--dbf-choice-size) / 2);
+      block-size: calc(var(--dbf-choice-size) / 4);
+      border-block-end: calc(var(--dbf-choice-size) / 8) solid var(--dbf-color-role-on-action);
+      border-inline-start: calc(var(--dbf-choice-size) / 8) solid var(--dbf-color-role-on-action);
+      translate: 0 calc(var(--dbf-choice-size) / -24);
+      rotate: -45deg;
+      scale: var(--dbf-reading-direction) 1;
+    }
+  }
+
+  .field-radio {
+    @apply rounded-dot;
+
+    &:checked {
+      @apply border-action print:border-text;
+    }
+
+    /* The dot: a circle half as wide as the control, drawn as a border, so that it prints. */
+    &:checked::before {
+      content: '';
+      border: calc(var(--dbf-choice-size) / 4) solid var(--dbf-color-role-action);
+      border-radius: var(--dbf-radius-dot);
+
+      @media print {
+        border-color: var(--dbf-color-role-text);
+      }
+    }
+  }
+
+  /* Not available: gray like a disabled button. Checked or not, the control keeps the pale surface
+     of disabled fields; a checked one shows its mark, the check mark or the dot, in muted text, at
+     6.5 : 1 in light mode and 7.6 : 1 in dark mode. On paper it stays gray. */
+  .field-choice:has(> :disabled) {
+    @apply text-text-muted cursor-not-allowed;
+  }
+
+  .field-checkbox:disabled,
+  .field-radio:disabled {
+    @apply bg-surface-disabled border-border;
+  }
+
+  .field-checkbox:disabled:checked::before,
+  .field-radio:disabled:checked::before {
+    border-color: var(--dbf-color-role-text-muted);
+  }
+
+  /* Contrast themes draw what is not available in the system color for it. */
+  @media (forced-colors: active) {
+    .field-choice:has(> :disabled) {
+      color: GrayText;
+    }
+
+    .field-checkbox:disabled,
+    .field-radio:disabled,
+    :is(.field-checkbox, .field-radio):disabled:checked::before {
+      border-color: GrayText;
+    }
+  }
+
+  /* Under a pointer the border takes the color of text, and a checked control the darker color of
+     actions; a possibility that is not available stays as it is. Only on screens: a pointer that
+     rests on a checked possibility while the page prints would otherwise draw its border and dot in
+     the color of actions under a pointer, which is white on paper. */
+  @media screen {
+    .field-choice:hover > :is(.field-checkbox, .field-radio):not(:disabled) {
+      @apply border-text;
+
+      &:checked {
+        @apply border-action-hover;
+      }
+    }
+
+    .field-choice:hover > .field-checkbox:checked:not(:disabled) {
+      @apply bg-action-hover;
+    }
+
+    .field-choice:hover > .field-radio:checked:not(:disabled)::before {
+      border-color: var(--dbf-color-role-action-hover);
+    }
+  }
+}

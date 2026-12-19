@@ -3,8 +3,9 @@
  * color roles per mode) and writes them for every platform:
  *
  * - packages/tokens/css/tokens.css: CSS custom properties `--dbf-*`, roles for light mode in
- *   `:root`, dark mode in `@media screen and (prefers-color-scheme: dark)` and print in
- *   `@media print`
+ *   `:root`, dark mode on screens by the system setting (`prefers-color-scheme`) or by the
+ *   attribute `data-dbf-color-scheme` of the root element, which a switch of the page sets (D-064)
+ *   and which contrast themes overrule, and print in `@media print`
  * - packages/css/theme.css: the Tailwind CSS `@theme inline` block that maps the variables to
  *   utilities, so that semantic classes can `@apply` them
  * - packages/tokens/compose/DbfTokens.kt: Jetpack Compose values
@@ -27,9 +28,9 @@ const MODES = ['light', 'dark', 'print']
 const PX_PER_REM = 16
 
 /**
- * A flattened token: its path, type, value and description.
+ * A flattened token: its path, type, value, description and extensions.
  *
- * @typedef {{ path: string[], type: string, value: unknown, description?: string }} Token
+ * @typedef {{ path: string[], type: string, value: unknown, description?: string, extensions?: Record<string, any> }} Token
  */
 
 /**
@@ -58,7 +59,7 @@ function readTree(folder) {
 function flatten(node, path = [], inheritedType = undefined) {
   const type = node.$type ?? inheritedType
   if ('$value' in node) {
-    return [{ path, type, value: node.$value, description: node.$description }]
+    return [{ path, type, value: node.$value, description: node.$description, extensions: node.$extensions }]
   }
   return Object.entries(node)
     .filter(([key]) => !key.startsWith('$'))
@@ -209,7 +210,26 @@ ${declarations(webPrimitives, '  ')}
 ${declarations(roles.light, '  ')}
 }
 
-@media screen and (prefers-color-scheme: dark) {
+/*
+ * Dark mode, on screens only. A switch of the page may set data-dbf-color-scheme on the root element
+ * (D-064): "light" or "dark" replaces the system setting, without the attribute the system setting
+ * applies. A contrast theme of the system decides alone: it reports itself as light or dark, and a
+ * choice of the page would put the colors of the other mode beside the theme's, in logos and
+ * examples that keep their colors. The selectors stay as specific as :root.
+ */
+@media screen and (forced-colors: none) and (prefers-color-scheme: dark) {
+  :root:where(:not([data-dbf-color-scheme='light'])) {
+${declarations(roles.dark, '    ')}
+  }
+}
+
+@media screen and (forced-colors: none) {
+  :root:where([data-dbf-color-scheme='dark']) {
+${declarations(roles.dark, '    ')}
+  }
+}
+
+@media screen and (forced-colors: active) and (prefers-color-scheme: dark) {
   :root {
 ${declarations(roles.dark, '    ')}
   }
@@ -306,15 +326,31 @@ function swiftColor(hex) {
   return `Color(.sRGB, red: ${r}, green: ${g}, blue: ${b})`
 }
 
-const dimensionTokens = primitives.filter(
+/**
+ * Tells whether a token is meant for websites only, such as the gap of the focus indicator in
+ * contrast themes, which apps do not have: `$extensions` names its platforms.
+ *
+ * @param {Token} token - A token.
+ * @returns {boolean} True when the apps leave it out.
+ */
+function webOnly(token) {
+  const platforms = token.extensions?.['org.digitale-barrierefreiheit']?.platforms
+  return Array.isArray(platforms) && !platforms.some((platform) => platform !== 'web')
+}
+
+/** The tokens of Compose and SwiftUI: every primitive that is not meant for websites only. */
+const appPrimitives = primitives.filter((token) => !webOnly(token))
+
+const dimensionTokens = appPrimitives.filter(
   (token) => token.type === 'dimension' && appUnits(token.value) !== undefined && token.path[0] !== 'print',
 )
 
 /** Symbol sizes as multiples of the font size of their text (`icon.scale.*`). */
-const iconScales = primitives.filter((token) => token.type === 'number' && token.path[0] === 'icon')
+const iconScales = appPrimitives.filter((token) => token.type === 'number' && token.path[0] === 'icon')
 
 const roleObject = (mode, format) =>
   colorTokens(roles[mode])
+    .filter((token) => !webOnly(token))
     .map((token) => `        ${format(identifier(token.path.slice(2)), resolve(token.value, primitiveIndex))}`)
     .join('\n')
 
@@ -331,7 +367,7 @@ import androidx.compose.ui.unit.sp
 object DbfTokens {
     /** Brand and neutral colors. */
     object Colors {
-${colorTokens(primitives).map((t) => `        val ${identifier(t.path.slice(1))} = ${kotlinColor(resolve(t.value, primitiveIndex))}`).join('\n')}
+${colorTokens(appPrimitives).map((t) => `        val ${identifier(t.path.slice(1))} = ${kotlinColor(resolve(t.value, primitiveIndex))}`).join('\n')}
     }
 
     /** Color roles in light mode. */
@@ -366,7 +402,7 @@ import SwiftUI
 public enum DbfTokens {
     /// Brand and neutral colors.
     public enum Colors {
-${colorTokens(primitives).map((t) => `        public static let ${identifier(t.path.slice(1))} = ${swiftColor(resolve(t.value, primitiveIndex))}`).join('\n')}
+${colorTokens(appPrimitives).map((t) => `        public static let ${identifier(t.path.slice(1))} = ${swiftColor(resolve(t.value, primitiveIndex))}`).join('\n')}
     }
 
     /// Color roles in light mode.

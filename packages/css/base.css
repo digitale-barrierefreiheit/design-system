@@ -8,6 +8,19 @@
     color-scheme: light dark;
     -webkit-text-size-adjust: 100%;
 
+    /* A switch of the page overrides the system setting on screens (D-064): form controls and
+       scroll bars follow it like the color roles. Contrast themes decide alone, as for the roles.
+       `only light` keeps browsers from darkening a page that its reader chose to see light. */
+    @media screen and (forced-colors: none) {
+      &[data-dbf-color-scheme='light'] {
+        color-scheme: only light;
+      }
+
+      &[data-dbf-color-scheme='dark'] {
+        color-scheme: dark;
+      }
+    }
+
     @media print {
       color-scheme: light;
     }
@@ -72,15 +85,43 @@
   }
 
   a {
-    @apply text-link underline decoration-1 underline-offset-[0.2em];
+    @apply text-link link-underline;
+
+    /* A visited link in running text takes a washed-out twin of the link color at its lightness,
+       so that people see where they have been (D-066); link lists do the same (content.css).
+       Navigation, calls to action, buttons and the titles of cards keep no visited state. Only
+       colors may change here: browsers keep every other difference of :visited from pages. Before
+       the hover, which wins. */
+    &:visited {
+      @apply in-running-text:text-link-visited;
+    }
 
     &:hover {
-      @apply text-link-hover decoration-2;
+      @apply text-link-hover link-underline-hover;
     }
   }
 
-  :focus-visible {
-    @apply focus-ring;
+  /* The focus shows on screens only: on paper, the element that had the focus when someone printed
+     would carry a ring or a fill that means nothing there. Demonstrations of the focus in the manual
+     apply the utilities themselves and print. */
+  @media screen {
+    :focus-visible {
+      @apply focus-ring;
+    }
+
+    /* A link in running text shows its focus as a fill, which leaves punctuation next to it readable
+       (D-073); a link that stands alone, a call to action and a button keep the ring of every other
+       element. After the hover of links, whose color the fill replaces. */
+    a:focus-visible {
+      @apply in-running-text:focus-fill;
+    }
+  }
+
+  /* On paper not even the browser's own outline. */
+  @media print {
+    :focus-visible {
+      outline: none;
+    }
   }
 
   strong,
@@ -104,10 +145,11 @@
     font-variant-ligatures: none;
   }
 
-  /* Code blocks scroll on screens; on paper nothing scrolls, so long lines wrap. */
+  /* Code blocks wrap at every width, on screens as on paper, and never scroll (D-065): nothing is
+     hidden, and no block has to be a tab stop. A hanging indent needs every line in an element of
+     its own, as the manual's code samples have them (docs/.vitepress/theme/manual.css). */
   pre {
-    @apply max-w-full overflow-x-auto;
-    @apply print:overflow-visible print:whitespace-pre-wrap print:wrap-break-word;
+    @apply max-w-full whitespace-pre-wrap wrap-break-word;
   }
 
   table {

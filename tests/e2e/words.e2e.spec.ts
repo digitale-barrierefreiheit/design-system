@@ -3,11 +3,13 @@
  * calls to action, headings, links, lead paragraphs and captions wrap between words, after a
  * hyphen or at a soft hyphen, never in the middle of a word (D-017: no automatic hyphenation) –
  * at 320 px, and at 640 px with 200 % text, which is as many rem wide. A spaced en dash never
- * starts a line.
+ * starts a line, the name of a custom property never breaks between its leading hyphens, and a
+ * punctuation mark after a link with a symbol stays on the line of the link wherever it fits there.
  *
  * @module
  */
 import { expect, test, type Page } from '@playwright/test'
+import { setTextSize } from './reader-settings'
 import { ROUTES } from './routes'
 
 /**
@@ -91,3 +93,182 @@ test('a spaced en dash never starts a line', async ({ page }) => {
     expect(loose, `${route}: en dashes after a plain space`).toEqual([])
   }
 })
+
+for (const [width, textSize] of [
+  [320, 16],
+  [640, 32],
+] as const) {
+  test(`at ${width} px and ${textSize === 16 ? '100' : '200'} % text, a custom property never breaks between its leading hyphens, nor an ARIA attribute before its value`, async ({
+    page,
+  }) => {
+    // Browsers may break after a hyphen: in a table at 320 px, `--dbf-color-role-emphasis-link`
+    // broke into „-“ and „-dbf-…“ (german-editor, 2026-12-19). The renderer keeps the prefix whole.
+    await page.setViewportSize({ width, height: 900 })
+    await setTextSize(page, textSize)
+    let names = 0
+    for (const route of ROUTES) {
+      await page.goto(route)
+      await page.evaluate(() => document.fonts.ready)
+      const found = await page.evaluate(() =>
+        [...document.querySelectorAll('main :not(pre) > code')].flatMap((code) => {
+          const text = code.textContent ?? ''
+          // The leading hyphens of a custom property, or the whole name of an ARIA attribute
+          // before its value, such as `aria-required` in `aria-required="true"`.
+          const length = text.startsWith('--') ? 3 : (/^aria-[a-z]+(?==)/.exec(text)?.[0].length ?? 0)
+          if (length === 0) return []
+          const walker = document.createTreeWalker(code, NodeFilter.SHOW_TEXT)
+          const tops: number[] = []
+          for (let node = walker.nextNode(); node && tops.length < length; node = walker.nextNode()) {
+            for (let index = 0; index < (node.textContent ?? '').length && tops.length < length; index++) {
+              const range = document.createRange()
+              range.setStart(node, index)
+              range.setEnd(node, index + 1)
+              tops.push(Math.round(range.getClientRects()[0]?.top ?? -1))
+            }
+          }
+          return [{ name: text, whole: tops.length === length && new Set(tops).size === 1 }]
+        }),
+      )
+      for (const { name, whole } of found) expect(whole, `${route}: ${name}`).toBe(true)
+      names += found.length
+    }
+    expect(names).toBeGreaterThan(20)
+  })
+}
+
+/*
+ * At 200 % text on a phone, the last word of a link and its symbol can be wider than the line, as
+ * „(PDF, 96 KB)“ plus the download symbol at 320 px: then the browser lets the punctuation mark go
+ * to the next line, because the line has no other place to break, and no style prevents that
+ * without the link running out of its column. Wherever the last word, the symbol and the mark fit
+ * the line together, the mark stays: an inline block for the symbol or the details of a file
+ * would let it go there too (LESSONS.md, „An inline block lets go of its punctuation“).
+ */
+test('a punctuation mark after a link with a symbol stays on the line of the link wherever it fits there, also at 200 % text', async ({
+  page,
+}) => {
+  await setTextSize(page, 32)
+  let checked = 0
+  for (const route of ROUTES) {
+    await page.goto(route)
+    for (const width of [320, 344, 360, 375, 390, 400, 418, 1280]) {
+      await page.setViewportSize({ width, height: 900 })
+      const marks = await page.evaluate(() => {
+        const found: { link: string; alone: boolean }[] = []
+        for (const link of document.querySelectorAll('main :is(p, li, td, figcaption) > a:is(.file-link, .link-external)')) {
+          const next = link.nextSibling
+          if (!(next instanceof Text) || !/^[.,;:!?)“]/.test(next.data)) continue
+          const range = document.createRange()
+          range.setStart(next, 0)
+          range.setEnd(next, 1)
+          const mark = range.getBoundingClientRect()
+          const lines = link.getClientRects()
+          const last = lines[lines.length - 1]
+          if (mark.top < last.bottom - 1) {
+            found.push({ link: `${(link.textContent ?? '').trim()}${next.data[0]}`, alone: false })
+            continue
+          }
+          // The unit that must fit the line: the details of a file, which never break, or else
+          // the last word of the visible text after its last space (a no-break space joins),
+          // with the symbol and the mark.
+          let start: number
+          const details = link.querySelector('.file-link-details')
+          if (details) start = details.getBoundingClientRect().left
+          else {
+            let text: Text | undefined
+            const walker = document.createTreeWalker(link, NodeFilter.SHOW_TEXT)
+            for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+              if (!node.parentElement?.closest('.visually-hidden') && (node.textContent ?? '').trim()) text = node as Text
+            }
+            if (!text) continue
+            const data = text.data.trimEnd()
+            const word = document.createRange()
+            word.setStart(text, data.lastIndexOf(' ') + 1)
+            word.setEnd(text, data.length)
+            start = word.getBoundingClientRect().left
+          }
+          const column = link.parentElement!
+          const style = getComputedStyle(column)
+          const room = column.clientWidth - parseFloat(style.paddingInlineStart) - parseFloat(style.paddingInlineEnd)
+          found.push({
+            link: `${(link.textContent ?? '').trim()}${next.data[0]}`,
+            alone: last.right - start + mark.width <= room,
+          })
+        }
+        return found
+      })
+      checked += marks.length
+      for (const { link, alone } of marks) expect(alone, `${route} at ${width} px: „${link}“`).toBe(false)
+    }
+  }
+  expect(checked).toBeGreaterThan(0)
+})
+
+/*
+ * The symbol of a link to a file, to another website or into a protected area follows the last
+ * word of the link, joined to it by a word joiner in its box (content.css). Wherever that word and
+ * the symbol fit a line together, the symbol stays inside the line: an empty box would hang over
+ * its end where the words alone just fit, as „BITV 2.0“ did out of a card at 390 px with 200 % text
+ * (LESSONS.md, „An empty inline box is not measured with its word“). Where the word and the
+ * symbol are wider than the line, as the details of a file at 320 px with 200 % text, nothing can
+ * keep the symbol inside (ROADMAP.md, M4).
+ */
+for (const { textSize, widths } of [
+  { textSize: 16, widths: [320, 1280] },
+  { textSize: 32, widths: [320, 360, 375, 390, 414, 430] },
+]) {
+  test(`at ${textSize * 6.25} % text, the symbol of a link stays inside the line of its last word wherever both fit there`, async ({
+    page,
+  }) => {
+    if (textSize !== 16) await setTextSize(page, textSize)
+    let checked = 0
+    for (const route of ROUTES) {
+      await page.goto(route)
+      for (const width of widths) {
+        await page.setViewportSize({ width, height: 900 })
+        const links = await page.evaluate(() => {
+          const found: { link: string; over: number }[] = []
+          for (const link of document.querySelectorAll<HTMLElement>('main a:is(.file-link, .link-external, .link-protected)')) {
+            // Links laid out as boxes, such as a call to action, keep their symbol in their own box.
+            if (getComputedStyle(link).display !== 'inline') continue
+            const lines = link.getClientRects()
+            if (!lines.length) continue
+            const last = lines[lines.length - 1]
+            let column = link.parentElement!
+            while (/^(inline|contents)/.test(getComputedStyle(column).display)) column = column.parentElement!
+            const style = getComputedStyle(column)
+            const box = column.getBoundingClientRect()
+            const end = box.right - parseFloat(style.borderRightWidth) - parseFloat(style.paddingRight)
+            const room = end - (box.left + parseFloat(style.borderLeftWidth) + parseFloat(style.paddingLeft))
+            // The unit that the symbol follows: the details of a file, which never break, or the
+            // last piece of the last word of the visible text.
+            let start: number
+            const details = link.querySelector('.file-link-details')
+            if (details) start = [...details.getClientRects()].at(-1)!.left
+            else {
+              let text: Text | undefined
+              const walker = document.createTreeWalker(link, NodeFilter.SHOW_TEXT)
+              for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+                if (!node.parentElement?.closest('.visually-hidden') && (node.textContent ?? '').trim()) text = node as Text
+              }
+              if (!text) continue
+              const data = text.data.trimEnd()
+              const word = document.createRange()
+              word.setStart(text, Math.max(data.lastIndexOf(' '), data.lastIndexOf('\u00a0')) + 1)
+              word.setEnd(text, data.length)
+              start = [...word.getClientRects()].at(-1)!.left
+            }
+            if (last.right - start > room) continue
+            found.push({ link: (link.textContent ?? '').trim(), over: last.right - end })
+          }
+          return found
+        })
+        checked += links.length
+        for (const { link, over } of links) {
+          expect(over, `${route} at ${width} px: „${link}“ runs over the end of its line`).toBeLessThanOrEqual(0.5)
+        }
+      }
+    }
+    expect(checked).toBeGreaterThan(0)
+  })
+}

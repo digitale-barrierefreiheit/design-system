@@ -1,0 +1,273 @@
+/*
+ * Cards ("Karten", docs/komponenten/karte.md; D-072, partly decided) stand in a list of two to six,
+ * on the page background. Each card stands apart and casts a quiet, crisp shadow, or emphasis cards
+ * join into one whole and cast none, as the author of a page chooses (the association, 2026-12-19).
+ * A card with a shadow informs, or it leads to another page as a whole:
+ *
+ * - `.card-list`: the list (`<ul>`) of two to six cards of one variant, in as many columns as its
+ *   own width allows, so that the cards of a row are equally wide and high and no card stands alone
+ *   in a row: two, four and six cards in pairs from 38 rem, three, five and six in threes from
+ *   58 rem, four in a row from 72 rem. Its cards stand 1.5 rem apart, each with its shadow.
+ *   The list has one column of its own; the cards open the others by their place in it. A grid of
+ *   twelve columns would keep its eleven gaps also where the cards stand one below the other:
+ *   16.5 rem, wider than the column of a phone at 200 % text.
+ * - `.card-list-joined`: a list of emphasis cards that join into one surface, separated by seams of
+ *   0.25 rem in the color of the page, on the principle of the segments of the logo's ring. Joined
+ *   cards cast no shadow: they are parts of one whole, not layers on the page.
+ * - `.card` with exactly one variant:
+ *   - `.card-emphasis` („betonte Karte“): navy with white text, the association's card from its
+ *     website, such as the four ways of its vision. Never a link as a whole.
+ *   - `.card-raised` („Karte mit Schatten“; its name is still open in D-072): white with a gray
+ *     frame. It informs, or it leads to another page as a whole: then its title is its one link and
+ *     reaches over the whole card, so that a click anywhere on it follows the link. Under a pointer,
+ *     while pressed and with the focus on the title, the shadow grows twice as deep while the card
+ *     stays where it is, and the frame takes the color of links, so that people with low vision see
+ *     which card they are about to open. While pressed and with the focus the frame also grows to
+ *     2 px inside the card: the card with the focus stays the stronger one when the pointer rests on
+ *     another (D-072 (f), built for the association's review). On screens only: a card under the
+ *     pointer or with the focus when someone prints keeps the frame of every other card.
+ * - `.card-title`: the heading of a card (`<h2>` to `<h4>`, one level below the heading above the
+ *   list), in the size and weight of a heading of level 4 at every level, so that it fits the card,
+ *   and with the line height of a lead: the underline of a title that wraps keeps clear of its next
+ *   line.
+ *
+ * The shadow is a decoration and stays subtle and shy (the association, 2026-12-19): the frame takes
+ * the color of separators (`border`), the shadow a step quieter (`shadow`: Neutral 200 on white,
+ * Neutral 800 on the dark page; an emphasis card's in dark mode Blue 800, a lighter edge of the
+ * navy layer in its own hue), and the title stays the strongest part of the card. It is a copy
+ * of the card without blur, offset toward the bottom right: the card lies on the page as a layer,
+ * lit from the top left like the layers of the logo version "Ebenen" (D-044), which keeps its light
+ * in every reading direction, and so does the card. Soft shadows stay with the big appearances of
+ * the logo: on a small surface they blur its edge, and in dark mode they vanish. In dark mode the
+ * card takes a surface a step lighter than the page, and the offset is lighter than both: there it
+ * reads as a lighter edge of the layer rather than a shadow, and the light of „Ebenen“ does not
+ * apply: a darker shadow would vanish on Neutral 950. The shadow no longer says
+ * that a card can be clicked; the link of a card is known by the underline of its title. People who
+ * ask their system for more contrast get a frame in the color of a text field's frame on the page
+ * (`border-control`), as narrow as before, around every card: in dark mode also around emphasis
+ * cards, whose navy differs from the page by only 1.24 : 1, as the seams of joined cards do. In
+ * light mode their navy stands out from the page by 10.8 : 1 on its own, and a gray frame would
+ * only blur that edge: there it takes the card's own surface.
+ *
+ * Cards stand on the page background only, never on a band or in a notice: a navy card would
+ * vanish on the emphasis band, and a shadow needs the page to fall on. On paper, where surfaces turn
+ * white and nothing is lifted, every card is a block with a gray line, and joined emphasis cards one
+ * block divided by lines; contrast themes drop surfaces and shadows and draw the same lines in the
+ * system text color.
+ */
+@layer components {
+  .card-list {
+    @apply grid grid-cols-1 auto-cols-fr gap-(--dbf-space-6) m-0 p-0 list-none;
+    /* The columns follow the width of the list, not the screen's: also in narrow columns. */
+    container-type: inline-size;
+    /* The color of a text field's frame on the page, for the frame of an emphasis card with more
+       contrast in dark mode: the card's own roles would turn it white. Resolved here, on the page,
+       and inherited as a color. */
+    --dbf-card-frame-more-contrast: var(--dbf-color-role-border-control);
+  }
+
+  /* Joined emphasis cards are the parts of one whole: they join like the segments of the ring. */
+  .card-list-joined {
+    @apply gap-(--dbf-space-1);
+  }
+
+  .card {
+    --dbf-card-shadow-depth: var(--dbf-shadow-offset);
+    @apply relative flex flex-col gap-(--dbf-space-3) m-0 p-(--dbf-layout-card-narrow) text-text;
+    @apply print:border-(length:--dbf-border-hairline) print:border-border;
+    /* On paper a card stays on one page. */
+    break-inside: avoid;
+
+    & > * {
+      @apply m-0 max-w-reading;
+    }
+  }
+
+  .card-title {
+    @apply text-lead leading-lead font-semibold tracking-normal text-heading text-balance;
+  }
+
+  /* Every card that stands apart casts the quiet shadow, also an emphasis card, whose roles turn
+     `shadow` into `emphasis-shadow`: in dark mode an edge in the card's own hue. */
+  .card-list:not(.card-list-joined) > .card {
+    box-shadow: var(--dbf-card-shadow-depth) var(--dbf-card-shadow-depth) 0 0 var(--dbf-color-role-shadow);
+    @apply motion-safe:transition-[box-shadow] motion-safe:duration-(--dbf-motion-duration-quick) motion-safe:ease-standard;
+
+    /* After the shadow, which it removes: on paper nothing is lifted. */
+    @media print {
+      box-shadow: none;
+    }
+  }
+
+  .card-emphasis {
+    @apply roles-emphasis bg-surface-emphasis;
+    /* More contrast, where the system asks for it: in dark mode, where the navy differs from the
+       page by only 1.24 : 1, a frame in the color of a text field's frame on the page (6.6 : 1),
+       around every card and so along every seam of joined cards. In light mode the navy differs
+       from the page by 10.8 : 1, and a gray frame of 5.1 : 1 would blur its edge and double the
+       seams: there the frame takes the card's own surface, so that the card keeps its shape and
+       light and dark mode differ in color only. */
+    @apply more-contrast:border-(length:--dbf-border-hairline) more-contrast:border-surface-emphasis;
+    @apply dark:more-contrast:border-(--dbf-card-frame-more-contrast);
+  }
+
+  .card-raised {
+    @apply roles-raised bg-surface-raised border-(length:--dbf-border-hairline) border-border;
+    /* More contrast, where the system asks for it: the color of a text field's frame (5 : 1). */
+    @apply more-contrast:border-border-control;
+
+    /* A card that leads to another page: under a pointer anywhere on it, while a finger or a button
+       presses it, and with the focus on its title, the shadow grows and the frame takes the color
+       of links (D-072 (f), for review). The title takes the color of links under a pointer, and
+       keeps its own otherwise. On screens only: on paper a card has no states. */
+    @media screen {
+      &:has(.card-title a:is(:hover, :active, :focus-visible)) {
+        --dbf-card-shadow-depth: var(--dbf-shadow-offset-hover);
+        border-color: var(--dbf-color-role-link);
+      }
+
+      /* While pressed and with the focus the frame grows to 2 px inside the card, where it moves
+         nothing: the card with the focus stays stronger than one under the pointer. */
+      &:has(.card-title a:is(:active, :focus-visible)) {
+        outline: var(--dbf-border-control) solid var(--dbf-color-role-link);
+        outline-offset: calc(-1 * var(--dbf-border-control));
+      }
+
+      /* With more contrast the frame at rest is already dark (`border-control`), and the color of
+         links differs from it by only 1.5 : 1: there the frame grows to 2 px under a pointer too.
+         The ring around the title keeps the focus the stronger state. */
+      @media (prefers-contrast: more) {
+        &:has(.card-title a:hover) {
+          outline: var(--dbf-border-control) solid var(--dbf-color-role-link);
+          outline-offset: calc(-1 * var(--dbf-border-control));
+        }
+      }
+    }
+
+    /* The title reaches over the whole card. On ::before: a link to another website or into a
+       protected area draws its symbol on ::after. */
+    & .card-title a::before {
+      @apply absolute inset-0;
+      content: '';
+    }
+  }
+
+  /* On paper emphasis cards print white: one block divided by gray lines keeps joined cards one
+     whole, where seams in the color of the paper would leave four boxes. The list draws the lines at
+     its top and its start, every card those at its end and its bottom. */
+  @media print {
+    .card-list-joined {
+      /* The roles of its cards, so that its lines take the color of theirs; named in the
+         shorthand, which would otherwise draw them in the color of the text. */
+      @apply gap-0 roles-emphasis;
+      border-block-start: var(--dbf-border-hairline) solid var(--dbf-color-role-border);
+      border-inline-start: var(--dbf-border-hairline) solid var(--dbf-color-role-border);
+
+      & > .card {
+        border-width: 0;
+        border-block-end-width: var(--dbf-border-hairline);
+        border-inline-end-width: var(--dbf-border-hairline);
+      }
+    }
+  }
+
+  /* A list narrower than 20 rem – a phone of 320 px, or one of 640 px at 200 % text – leaves a
+     title little room: the card moves its words 1 rem from its edges, so that a word such as
+     „Anbietervergleich“ keeps one line where it can. Narrower than 10 rem, which happens only with
+     enlarged text, the words move 0.5 rem from the edges: at 200 % text 1 rem of padding would take
+     a quarter of the list. */
+  @container (width < 20rem) {
+    .card {
+      @apply p-(--dbf-space-4);
+    }
+  }
+
+  @container (width < 10rem) {
+    .card {
+      @apply p-(--dbf-space-2);
+    }
+  }
+
+  /* From the width of two cards side by side, the cards get the room of the website's cards. A card
+     that takes a column after the first opens it; the next card that takes the first starts a row. */
+  @container (width >= 38rem) {
+    .card {
+      @apply p-card;
+    }
+
+    .card-list:is(
+        :has(> :nth-child(2):last-child),
+        :has(> :nth-child(4):last-child),
+        :has(> :nth-child(6):last-child)
+      )
+      > .card {
+      &:nth-child(odd) {
+        @apply col-start-1;
+      }
+      &:nth-child(even) {
+        @apply col-start-2;
+      }
+    }
+  }
+
+  @container (width >= 58rem) {
+    .card-list:is(
+        :has(> :nth-child(3):last-child),
+        :has(> :nth-child(5):last-child),
+        :has(> :nth-child(6):last-child)
+      )
+      > .card {
+      &:nth-child(3n + 1) {
+        @apply col-start-1;
+      }
+      &:nth-child(3n + 2) {
+        @apply col-start-2;
+      }
+      &:nth-child(3n) {
+        @apply col-start-3;
+      }
+    }
+  }
+
+  @container (width >= 72rem) {
+    .card-list:has(> :nth-child(4):last-child) > .card {
+      &:nth-child(3) {
+        @apply col-start-3;
+      }
+      &:nth-child(4) {
+        @apply col-start-4;
+      }
+    }
+  }
+
+  /* Contrast themes drop surfaces and shadows: frames in the system text color keep every card
+     together, and joined emphasis cards one block divided by lines, as on paper. Under a pointer, while
+     pressed and with the focus, the frame of a card with a link takes the system color of
+     selection, as buttons and fields do (D-067), and grows to 2 px inside the card, where the shadow
+     cannot grow: a new hue alone, CanvasText to Highlight, differs by as little as 1.4 : 1. The focus
+     stays the stronger state through the ring around the title. At the end of the layer, after
+     every rule that sets the frame of a card. */
+  @media (forced-colors: active) {
+    .card {
+      border: var(--dbf-border-hairline) solid CanvasText;
+    }
+
+    .card-list-joined {
+      @apply gap-0;
+      border-block-start: var(--dbf-border-hairline) solid CanvasText;
+      border-inline-start: var(--dbf-border-hairline) solid CanvasText;
+
+      & > .card {
+        border-width: 0;
+        border-block-end-width: var(--dbf-border-hairline);
+        border-inline-end-width: var(--dbf-border-hairline);
+      }
+    }
+
+    .card-raised:has(.card-title a:is(:hover, :active, :focus-visible)) {
+      border-color: Highlight;
+      outline: var(--dbf-border-control) solid Highlight;
+      outline-offset: calc(-1 * var(--dbf-border-control));
+    }
+  }
+}

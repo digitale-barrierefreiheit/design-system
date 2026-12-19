@@ -40,7 +40,9 @@ Inter hat dafür eingebaute Varianten. Am Bildschirm schalten wir überall zwei 
 
 ```css
 body {
-  font-feature-settings: var(--dbf-font-feature-screen-text); /* "cv05" 1, "cv08" 1 */
+  /* "cv05" 1, "cv08" 1 */
+  font-feature-settings:
+    var(--dbf-font-feature-screen-text);
 }
 ```
 
@@ -76,7 +78,7 @@ Große Überschriften wachsen mit der Breite des Bildschirms. Wer im Browser die
 | `small` | 16&#8239;px | 1,55 | Bildunterschriften, Quellen, Beschriftungen |
 | `fine` | 15&#8239;px | 1,55 | Nur rechtliche Fußnoten, nie an Bedienelementen |
 
-WCAG schreibt keine kleinste Schriftgröße vor. Die europäische Norm EN&nbsp;301&nbsp;549 empfiehlt seit 2026 in einer Anmerkung, dass die Kleinbuchstaben auch im kleinsten Text mindestens 8&#8239;px hoch sind. In Inter sind sie bei 15&#8239;px 8,2&#8239;px hoch, bei 14&#8239;px nur 7,6&#8239;px. Darum sind rechtliche Fußnoten 15&#8239;px groß, das sind 0,9375&#8239;rem (Entscheidung D&#8209;047).
+Die WCAG schreiben keine kleinste Schriftgröße vor. Die europäische Norm EN&nbsp;301&nbsp;549 empfiehlt seit 2026 in einer Anmerkung, dass die Kleinbuchstaben auch im kleinsten Text mindestens 8&#8239;px hoch sind. In Inter sind sie bei 15&#8239;px 8,2&#8239;px hoch, bei 14&#8239;px nur 7,6&#8239;px. Darum sind rechtliche Fußnoten 15&#8239;px groß, das sind 0,9375&#8239;rem (Entscheidung D&#8209;047).
 
 Inter passt ihre Formen von selbst der Größe an. Ab 32&#8239;px zeigt sie die Formen für große Größen (Inter Display): Die Buchstaben stehen etwas enger und wirken ruhiger.
 
@@ -108,18 +110,18 @@ Inter passt ihre Formen von selbst der Größe an. Ab 32&#8239;px zeigt sie die 
 
 ## Zeilen und Absätze
 
-- Eine Textzeile ist höchstens 34&#8239;em breit. Das sind in Inter etwa 70 Zeichen. WCAG erlaubt höchstens 80. Die Einheit `ch` taugt dafür nicht: In Inter ergeben `65ch` rund 84 Zeichen.
+- Eine Textzeile ist höchstens 34&#8239;em breit. Das sind in Inter etwa 70 Zeichen. Die WCAG erlauben höchstens 80. Die Einheit `ch` taugt dafür nicht: In Inter ergeben `65ch` rund 84 Zeichen.
 - Die Zeilenhöhe im Fließtext ist 1,55, in Überschriften 1,15. Im Druck sind es 1,4 und mehr.
 - Text ist immer linksbündig mit freiem rechtem Rand. Blocksatz verwenden wir nie, auch nicht im Druck. Er reißt ungleiche Lücken zwischen die Wörter, die besonders Menschen mit Legasthenie stören.
 - Zentriert stehen höchstens drei kurze Zeilen, etwa ein Titel auf einem Umschlag.
-- Jeder Text muss es aushalten, wenn Menschen Zeilenhöhe, Buchstaben- und Wortabstände selbst vergrößern (WCAG 1.4.12). Textfelder haben deshalb keine feste Höhe.
+- Jeder Text muss es aushalten, wenn Menschen Zeilenhöhe, Buchstaben- und Wortabstände selbst vergrößern (WCAG 1.4.12). Was Text enthält, hat deshalb keine feste Höhe.
 
 ## Hervorheben
 
 - Wichtige Wörter setzt du in **Semibold**. Fett ist die Hervorhebung, die die British Dyslexia Association empfiehlt.
 - Kursiv ist keine Hervorhebung. Kursive Schrift ist für Menschen mit Legasthenie schwerer zu lesen (Rello und Baeza-Yates 2013). Wir verwenden sie nur für Werktitel und fremdsprachige Begriffe, höchstens einen Satz lang.
 - Großbuchstaben gibt es nur für kurze Beschriftungen mit höchstens drei Wörtern, mit etwas mehr Buchstabenabstand. Ganze Sätze in Großbuchstaben liest man langsamer, weil die Wortbilder fehlen. Schreib den Text normal und lass die Großbuchstaben per CSS (`text-transform`) entstehen. Dann bleibt er für Suche und Übersetzung normal geschrieben, und eine andere Gestaltung braucht keinen neuen Text. Manche Browser geben die Großbuchstaben trotzdem an Screenreader weiter. Darum steht dort immer ein ganzes Wort, nie eine Abkürzung.
-- Unterstrichen sind nur Links. Eine Unterstreichung zur Betonung hält jeder für einen Link.
+- Unterstrichen ist nur, was man anklicken kann: Links und leise Buttons. Eine Unterstreichung zur Betonung halten viele für einen Link. Die einzige Ausnahme ist die [Markierung](/digital/bausteine#markierung) auf Papier und in den Kontrastmodi: Dort fehlt ihre Farbfläche, und eine kräftige Linie unter den Wörtern tritt an ihre Stelle.
 
 ## Facit auf Papier
 
@@ -199,11 +201,37 @@ Auf Websites und in Apps bleibt es bei Inter (Entscheidung D&#8209;002). Nur die
 
 Belege: Richardson (2022) fasst die Forschung zu Schriften mit und ohne Serifen zusammen. Arditi und Cho (2005) haben Schriften verglichen, die sich nur in den Serifen unterscheiden. Minakata und andere (2023) haben Serifen und Strichkontrast bei Menschen untersucht, die schlecht sehen. Dazu kommen die Empfehlungen des DBSV zur Strichstärke und eigene Messungen im Forschungsbericht „<span lang="en">Serif typeface</span>“. Alle Angaben stehen bei den [Quellen](#quellen).
 
-## Schrift für Code
+## Schrift und Farben für Code
 
 Für Programmcode nehmen wir **JetBrains Mono** (Entscheidung D&#8209;051). Sie steht unter einer freien Lizenz, hat große Kleinbuchstaben und unterscheidet „0“ und „O“ sowie „1“, „l“ und „I“ deutlich.
 
 Die Schrift ist nur für Programmcode da, nicht für Tabellen. Zahlen in Tabellen stehen in Inter mit gleich breiten Ziffern (siehe oben). Neben Inter setzt du Code etwa 10&#8239;% kleiner, denn die Zeichen von JetBrains Mono sind breiter als die von Inter. So braucht Code etwa so viel Platz wie die Wörter daneben. Kleiner als 16&#8239;px wird er nie. Das CSS-Paket bringt die Schrift mit. Es schaltet ihre verbundenen Zeichen ab, die etwa aus `->` einen einzigen Pfeil machen: Code zeigt jedes Zeichen so, wie es getippt wird.
+
+Codebeispiele färben wir sparsam ein. Dafür nehmen wir drei [Farbrollen](/marke/farben#farbrollen-farben-nach-ihrer-aufgabe):
+
+- Schlüsselwörter stehen in Blau (`code-keyword`). In HTML, Vue, CSS und JSON gilt das auch für die Namen von Elementen und Eigenschaften.
+- Kommentare stehen in Grau (`text-muted`).
+- Alles andere steht in der Farbe des Fließtexts (`text`), auch Texte und Zahlen.
+
+Diese Regel aus dem CSS-Paket zeigt alle drei Farben. Sie gilt für Zellen mit Zahlen:
+
+```css
+/* Gleich breite Ziffern, rechtsbündig */
+.numeric {
+  @apply text-end;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+```
+
+Werte wie Texte und Zahlen bekommen keine eigene Farbe. Gelb kommt dafür nicht infrage: Es trägt auf hellem Grund nie Schrift und bleibt im dunklen Modus ein kleiner Akzent, etwa im Fokusrahmen. Bernstein gehört den Warnungen.
+
+Jede der drei Farben erreicht auf der Fläche von Codebeispielen mindestens 7&#8239;:&#8239;1, im hellen und im dunklen Modus. Auf Papier bleiben nur die Kommentare grau, alles andere steht in Anthrazit. In einem Kontrastmodus, der die Farben ersetzt, steht der ganze Code in einer Farbe. Die Farben gliedern den Code. Wer sie nicht sieht, verpasst nichts: Was sie zeigen, steht auch im Code selbst.
+
+In diesem Handbuch steht oben in jedem Codebeispiel die Sprache des Codes, etwa HTML oder CSS. Am Bildschirm steht dort auch der Button „Code kopieren“. Er kopiert den ganzen Code als reinen Text, ohne Farben. Danach steht „Kopiert“ neben dem Button, in schmalen Beispielen darunter. Das Wort bleibt, bis du wieder Code kopierst. Screenreader lesen „Code kopiert“ vor. Bei jedem Button nennen sie die Sprache und den Abschnitt seines Beispiels, etwa „Code kopieren aus dem Beispiel in HTML, Abschnitt ‚Schriftgrößen am Bildschirm‘“. So unterscheidest du die Buttons einer Seite, auch in der Liste aller Buttons, die Screenreader anbieten.
+
+Klappt das Kopieren nicht, erscheint unter dem Button eine Meldung: Der Code ist dann schon markiert, und die Meldung sagt dir, wie du ihn selbst kopierst. Ohne JavaScript und in Browsern, die Websites nicht in die Zwischenablage schreiben lassen, fehlt der Button. Dann markierst du den Code und kopierst ihn selbst. Auf Papier fehlt der Button ebenfalls.
+
+Passt eine Zeile nicht in das Beispiel, bricht sie um, am Bildschirm wie auf Papier (Entscheidung D&#8209;065). Sie geht in der nächsten Zeile weiter, zwei Zeichen weiter eingerückt als ihr eigener Anfang. Eine feine Linie vor solchen Zeilen zeigt, dass sie zur Zeile darüber gehören. So siehst du, wo eine Zeile weitergeht, und nichts bleibt verborgen. Du musst nie waagerecht scrollen, auch nicht auf einem Smartphone oder mit vergrößerter Schrift. In sehr schmalen Beispielen, etwa auf einem Smartphone bei 200&#8239;% Textgröße, sind die Zeilen weniger weit eingerückt. So bleibt dem Code auch in tief eingerückten Zeilen fast die Hälfte der Breite des Beispiels. Der Umbruch fügt keinen Zeilenwechsel ein. Kopierst du den Code mit dem Button oder von Hand, bekommst du die Zeilen so, wie sie geschrieben sind, mit allen Einrückungen.
 
 ## Quellen
 

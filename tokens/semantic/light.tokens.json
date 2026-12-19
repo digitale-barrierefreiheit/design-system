@@ -9,9 +9,21 @@
       "surface-calm": {
         "$value": "{color.blue.75}"
       },
+      "surface-disabled": {
+        "$value": "{color.neutral.100}",
+        "$description": "Surface of text fields, checkboxes, radio buttons and primary buttons that are not available (disabled, D-071): a pale gray, on which muted text keeps 6.5 : 1 in light mode and 7.6 : 1 in dark mode, although WCAG exempts disabled controls. Read-only fields have no surface; they look like text."
+      },
+      "surface-raised": {
+        "$value": "{color.neutral.0}",
+        "$description": "Surface of a card with a shadow (D-072): the page background in light mode and on paper; Neutral 900 in dark mode, a step lighter than the page (1.24 : 1); its frame (`border`) carries the edge."
+      },
       "surface-code": {
         "$value": "{color.neutral.50}",
         "$description": "Background of code examples."
+      },
+      "code-keyword": {
+        "$value": "{color.blue.700}",
+        "$description": "Keywords and the names of elements and properties in code samples. Values keep the color of text: yellow never carries text on light surfaces and stays a small accent in dark mode, as in the focus indicator; amber belongs to warnings."
       },
       "surface-emphasis": {
         "$value": "{color.blue.800}"
@@ -31,12 +43,32 @@
       "link-hover": {
         "$value": "{color.blue.800}"
       },
+      "link-visited": {
+        "$value": "{color.blue-muted.700}",
+        "$description": "Visited links in running text and in link lists (D-066): a washed-out twin of `link` at its lightness, 7.7:1 on white. Navigation, calls to action, buttons and the titles of cards keep no visited state. Surfaces set it with their other link roles."
+      },
       "calm-link": {
         "$value": "{color.blue.800}",
         "$description": "Links on the calm surface (navy in light mode: 7:1 on pale blue)."
       },
+      "calm-link-hover": {
+        "$value": "{color.blue.900}",
+        "$description": "Links on the calm surface and in notices under a pointer: one step darker than calm-link in light mode, as link-hover is than link; white in dark mode."
+      },
+      "calm-link-visited": {
+        "$value": "{color.blue-muted.800}",
+        "$description": "Visited links on the calm surface and in notices: the washed-out twin of `calm-link` (9.6:1 on Blau 75); in dark mode the one of Blau 300."
+      },
       "border": {
         "$value": "{color.neutral.300}"
+      },
+      "emphasis-shadow": {
+        "$value": "{color.neutral.200}",
+        "$description": "Crisp shadow of an emphasis card that stands apart (D-072), which `roles-emphasis` hands to the card as its `shadow`: in light mode the gray of every other card's shadow, in dark mode Blue 800, a step lighter than the card's Blue 900. There the offset reads as a lighter edge of the navy layer in its own hue, not as a shadow cast by the light of „Ebenen“; a gray edge behind navy looked like a plate out of register (design-critic, 2026-12-19). In dark mode it differs from the page by 1.6 : 1, as the shadow of other cards does, and from the card by 1.3 : 1; in light mode it is the shadow of other cards. Paper shows no shadow."
+      },
+      "shadow": {
+        "$value": "{color.neutral.200}",
+        "$description": "Crisp shadow of every card that stands apart, a decoration (D-072): a step closer to the page than the separators (`border`), which frame a card with a shadow, so that the shadow stays subtle and shy (the association, 2026-12-19); the link of a card is known by the underline of its title, not by the shadow. Neutral 200 in light mode; Neutral 800 in dark mode, lighter than the card, where it reads as a lighter edge of the layer, because a darker shadow would vanish on Neutral 950. Paper shows no shadow."
       },
       "border-control": {
         "$value": "{color.neutral.600}"
@@ -86,6 +118,14 @@
       "focus-outer": {
         "$value": "{color.brand.yellow}"
       },
+      "focus-fill": {
+        "$value": "{color.neutral.950}",
+        "$description": "Focus of a link in running text (D-073): a fill behind the link instead of the ring of D-021, which covered punctuation right before and after the link. Neutral 950 on light surfaces, yellow in dark mode and on the emphasis surface (`emphasis-focus-fill`). Contrast themes drop fills; there the outline of D-067 marks the link."
+      },
+      "focus-fill-text": {
+        "$value": "{color.brand.yellow}",
+        "$description": "Text, underline and symbols of a link in running text with the focus, on `focus-fill` (14.2 : 1)."
+      },
       "emphasis-text": {
         "$value": "{color.neutral.0}"
       },
@@ -100,6 +140,14 @@
       },
       "emphasis-on-action": {
         "$value": "{color.neutral.950}"
+      },
+      "emphasis-focus-fill": {
+        "$value": "{color.brand.yellow}",
+        "$description": "Focus of a link in running text on the emphasis surface (D-073): yellow in both modes, since the surface is dark in both."
+      },
+      "emphasis-focus-fill-text": {
+        "$value": "{color.neutral.950}",
+        "$description": "Text, underline and symbols of a link with the focus on `emphasis-focus-fill` (14.2 : 1)."
       },
       "error": {
         "$value": "{color.red.700}"
