@@ -1,5 +1,5 @@
 /**
- * Text fields (docs/komponenten/textfeld.md): every field is named by its visible label and
+ * Text fields (docs/komponenten/text-field.md): every field is named by its visible label and
  * described by its hint and error message, in this order; it is required unless its label says
  * „(freiwillig)“; it is invalid in the accessibility tree only after an error, not while people
  * type an address that is not complete yet; no field lets the browser check it, because Firefox
@@ -175,7 +175,7 @@ async function readUnchangeable(page: Page) {
 }
 
 test('a read-only field looks like text and keeps the focus; a disabled one is gray and skipped', async ({ page }) => {
-  await page.goto('/komponenten/textfeld')
+  await page.goto('/komponenten/text-field')
   const fields = await readUnchangeable(page)
   const transparent = 'rgba(0, 0, 0, 0)'
   // Read-only: no frame, no surface, the value in the color of text, where the words of the label
@@ -194,7 +194,7 @@ test('a read-only field looks like text and keeps the focus; a disabled one is g
 })
 
 test('the checkbox of the example frees the field that waits for it, and takes it back', async ({ page }) => {
-  await page.goto('/komponenten/textfeld')
+  await page.goto('/komponenten/text-field')
   const box = page.locator('main input[data-enables="textfeld-gdb"]')
   const field = page.locator('#textfeld-gdb')
   await expect(field).toBeDisabled()
@@ -209,13 +209,28 @@ test('the checkbox of the example frees the field that waits for it, and takes i
   await expect(field).not.toHaveAttribute('aria-invalid')
 })
 
+test('after „Zurück“, the field of the example is available below the checkbox that the browser restores', async ({
+  page,
+}) => {
+  await page.goto('/komponenten/text-field')
+  const box = page.locator('main input[data-enables="textfeld-gdb"]')
+  await box.check()
+  await expect(page.locator('#textfeld-gdb')).toBeEnabled()
+  await page.goto('/lizenzen')
+  await page.goBack()
+  // The browser restores the check without an event that the page could hear.
+  await expect(box).toBeChecked()
+  await expect(page.locator('#textfeld-gdb')).toBeEnabled()
+  await expect(page.locator('#textfeld-gdb')).toHaveAttribute('aria-invalid', 'false')
+})
+
 for (const colorScheme of ['light', 'dark'] as const) {
   test(`in a ${colorScheme} contrast theme, a disabled field takes the system color for what is disabled`, async ({
     browser,
   }) => {
     const context = await browser.newContext({ colorScheme, forcedColors: 'active' })
     const page = await context.newPage()
-    await page.goto('/komponenten/textfeld')
+    await page.goto('/komponenten/text-field')
     const colors = await page.locator('main .field-input:disabled').first().evaluate((input) => {
       const probe = document.createElement('span')
       probe.style.forcedColorAdjust = 'none'
@@ -233,7 +248,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
 }
 
 test('a field for an email address is not invalid while people type it, in no browser', async ({ page }) => {
-  await page.goto('/komponenten/textfeld')
+  await page.goto('/komponenten/text-field')
   const input = page.locator('#textfeld-email')
   for (const text of ['a', 'anna@', 'anna@digitale-barrierefreiheit.', 'anna@digitale-barrierefreiheit.org']) {
     await input.fill(text)
@@ -267,7 +282,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
   }) => {
     const context = await browser.newContext({ colorScheme, forcedColors: 'active' })
     const page = await context.newPage()
-    await page.goto('/komponenten/textfeld')
+    await page.goto('/komponenten/text-field')
     const system = (name: string) =>
       page.evaluate((color) => {
         const probe = document.createElement('div')
@@ -293,7 +308,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
 test('text fields keep the size of body text, are 48 px high, and a field with a size is as wide as its answer', async ({
   page,
 }) => {
-  await page.goto('/komponenten/textfeld')
+  await page.goto('/komponenten/text-field')
   const fields = await page.locator('main .field-input').evaluateAll((inputs) =>
     inputs.map((input) => {
       const style = getComputedStyle(input)
@@ -334,7 +349,7 @@ test('text fields keep the size of body text, are 48 px high, and a field with a
 })
 
 test('inputs without a size end on one edge, with or without an error, from 320 to 1440 px', async ({ page }) => {
-  await page.goto('/komponenten/textfeld')
+  await page.goto('/komponenten/text-field')
   for (let width = 320; width <= 1440; width += 40) {
     await page.setViewportSize({ width, height: 900 })
     const inputs = await page.locator('main .field-input:not([size])').evaluateAll((elements) =>
@@ -352,7 +367,7 @@ test('inputs without a size end on one edge, with or without an error, from 320 
 })
 
 test('an input for a membership number keeps the figures of an identifier', async ({ page }) => {
-  await page.goto('/komponenten/textfeld')
+  await page.goto('/komponenten/text-field')
   const features = await page.evaluate(() => {
     const field = document.querySelector('main .field')!
     const input = document.createElement('input')
@@ -388,7 +403,7 @@ for (const setting of BAR_SETTINGS) {
     const page = await context.newPage()
     if ('textSize' in setting) await setTextSize(page, setting.textSize)
     if ('print' in setting) await page.emulateMedia({ media: 'print' })
-    await page.goto('/komponenten/textfeld')
+    await page.goto('/komponenten/text-field')
     if ('spacing' in setting) await page.addStyleTag({ content: TEXT_SPACING })
     const bars = await page.locator('main .field:has(> .field-input[aria-invalid="true"])').evaluateAll((fields) =>
       fields.map((field) => {

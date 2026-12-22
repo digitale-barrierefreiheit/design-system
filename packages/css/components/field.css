@@ -1,5 +1,5 @@
 /*
- * Text fields (docs/komponenten/textfeld.md): one line that people type, such as a name, an email
+ * Text fields (docs/komponenten/text-field.md): one line that people type, such as a name, an email
  * address or a postcode. Label, hint and error message stand above the input, in the order in
  * which people need them and screen readers read them: what belongs in the field, how to write
  * it, what went wrong (GOV.UK Design System). A field never shows a placeholder, which vanishes
@@ -127,6 +127,12 @@
     @variant sm {
       --dbf-field-bar-gap: calc(var(--spacing) * 3);
     }
+  }
+
+  /* The part beside the legend reaches over the start of the other: at a scaling such as 125 %,
+     where they meet between two pixels, a pale line would run through the bar. */
+  .field-group:has(> .field-error) > .field-legend::before {
+    inset-block-end: calc(-1 * var(--dbf-border-hairline));
   }
 
   .field-input {

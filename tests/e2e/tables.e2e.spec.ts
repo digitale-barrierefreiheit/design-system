@@ -1,6 +1,8 @@
 /**
  * Tables: a table of records fits its column from tablets on and stacks on phones; only a matrix
- * scrolls, and then by at least one column (bricks/layout.css, Review 1b).
+ * scrolls, and then by at least one column (bricks/layout.css, Review 1b); no word of a cell comes
+ * close to the next column; a table that does not scroll shows nothing of the lines that mark
+ * hidden columns.
  *
  * @module
  */
@@ -21,6 +23,41 @@ test('tables of records fit their column on tablets and laptops', async ({ page 
           .map((region) => `"${(region as HTMLElement).dataset.regionName ?? region.getAttribute('aria-label')}": ${region.scrollWidth} px in ${region.clientWidth} px`),
       )
       expect(overflowing, `${route} at ${width} px`).toEqual([])
+    }
+  }
+})
+
+test('the words of a cell keep 8 px from the next column, on screens and on paper', async ({ page }) => {
+  // In a table of fixed columns a name that is too long for its column runs into the next one, and
+  // no other test notices: nothing overflows. The name of a symbol did (design-critic, 2026-12-22).
+  for (const { width, media } of [
+    { width: 1440, media: 'screen' },
+    { width: 1024, media: 'screen' },
+    { width: 800, media: 'screen' },
+    { width: 718, media: 'print' },
+  ] as const) {
+    await page.setViewportSize({ width, height: 900 })
+    await page.emulateMedia({ media })
+    for (const route of ROUTES) {
+      await page.goto(route)
+      await page.evaluate(() => document.fonts.ready)
+      const close = await page.locator('main :is(td, th)').evaluateAll((cells) =>
+        cells.flatMap((cell) => {
+          const next = cell.nextElementSibling
+          if (!next || getComputedStyle(cell).display !== 'table-cell') return []
+          const start = next.getBoundingClientRect().left + parseFloat(getComputedStyle(next).paddingLeft)
+          const walker = document.createTreeWalker(cell, NodeFilter.SHOW_TEXT)
+          for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+            if (node.parentElement!.closest('.visually-hidden')) continue
+            const range = document.createRange()
+            range.selectNodeContents(node)
+            const end = Math.max(...[...range.getClientRects()].filter((rect) => rect.width > 1).map((rect) => rect.right))
+            if (start - end < 8) return [`„${node.textContent!.trim()}“ ${(start - end).toFixed(1)} px before the next column`]
+          }
+          return []
+        }),
+      )
+      expect(close, `${route} at ${width} px, ${media}`).toEqual([])
     }
   }
 })
@@ -46,3 +83,68 @@ test('a matrix scrolls by at least one column', async ({ page }) => {
     }
   }
 })
+
+// The scalings of screens that people often choose, each in an even and an odd window width: in an
+// odd one a centered column starts at half a pixel. Browsers place edges between two pixels there.
+for (const scale of [1, 1.25, 1.5, 2]) {
+  test(`a table that does not scroll shows nothing of the lines that mark hidden columns, at a scaling of ${scale * 100} %`, async ({
+    browser,
+  }) => {
+    test.slow() // many screenshots, which take longer on a busy computer
+    // Where an edge of a table falls between two pixels, the browser rounds a line and its cover
+    // differently: a small stroke then shows beside the first or the last row, or a faint line along
+    // a whole side. So each side is looked at from above the first row to below the last one.
+    const between = { rows: 0, sides: 0 }
+    const isBetween = (edge: number) => Math.abs(edge * scale - Math.round(edge * scale)) > 0.05
+    for (const width of [1440, 1441]) {
+      const context = await browser.newContext({
+        viewport: { width, height: 900 },
+        deviceScaleFactor: scale,
+      })
+      const page = await context.newPage()
+      for (const route of ['/komponenten/', '/marke/farben', '/komponenten/toggle-button']) {
+        await page.goto(route)
+        await page.evaluate(() => document.fonts.ready)
+        const regions = await page.locator('.table-scroll').evaluateAll((elements) =>
+          elements
+            .filter((region) => region.scrollWidth <= region.clientWidth)
+            .map((region) => {
+              const { left, right, top, bottom } = region.getBoundingClientRect()
+              const name = region.getAttribute('aria-label')
+              return { name, left, right, top: top + scrollY, bottom: bottom + scrollY }
+            }),
+        )
+        expect(regions.length, `${route}: tables that do not scroll`).toBeGreaterThan(0)
+        for (const { name, left, right, top, bottom } of regions) {
+          between.rows += [top, bottom].filter(isBetween).length
+          between.sides += [left, right].filter(isBetween).length
+          for (const [side, x] of [
+            ['start', left - 1],
+            ['end', right - 4],
+          ] as const) {
+            const strip = await page.screenshot({
+              fullPage: true,
+              clip: { x, y: top - 4, width: 5, height: bottom - top + 8 },
+            })
+            const colors = await page.evaluate(async (data) => {
+              const picture = await fetch(`data:image/png;base64,${data}`)
+              const bitmap = await createImageBitmap(await picture.blob())
+              const drawing = new OffscreenCanvas(bitmap.width, bitmap.height).getContext('2d')!
+              drawing.drawImage(bitmap, 0, 0)
+              const { data: pixels } = drawing.getImageData(0, 0, bitmap.width, bitmap.height)
+              const found = new Set<string>()
+              for (let at = 0; at < pixels.length; at += 4)
+                found.add(pixels.slice(at, at + 3).join(','))
+              return [...found]
+            }, strip.toString('base64'))
+            expect(colors, `${route}: ${name}, its ${side} at ${width} px`).toHaveLength(1)
+          }
+        }
+      }
+      await context.close()
+    }
+    expect(between.rows, 'first and last rows between two pixels').toBeGreaterThan(0)
+    // At 200 % the half pixel of an odd window width is a whole pixel of the screen.
+    if (scale !== 2) expect(between.sides, 'sides between two pixels').toBeGreaterThan(0)
+  })
+}

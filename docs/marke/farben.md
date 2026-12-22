@@ -95,7 +95,7 @@ Ein besuchter Link nimmt einen gedämpften Zwilling seines Blaus an: gleich hell
 <ul class="swatches">
   <li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-blue-muted-300)"></div><div class="swatch-text"><p><strong>Blau 300 gedämpft</strong></p><p><code>#aac0d3</code></p><p>1,9&#8239;:&#8239;1 zu&nbsp;Weiß</p><p>9,4&#8239;:&#8239;1 zu&nbsp;Neutral&nbsp;950</p><p>Besuchte Links im dunklen Modus</p></div></li>
   <li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-blue-muted-700)"></div><div class="swatch-text"><p><strong>Blau 700 gedämpft</strong></p><p><code>#3f556b</code></p><p>7,7&#8239;:&#8239;1 zu&nbsp;Weiß</p><p>2,3&#8239;:&#8239;1 zu&nbsp;Neutral&nbsp;950</p><p>Besuchte Links auf hellem Grund</p></div></li>
-  <li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-blue-muted-800)"></div><div class="swatch-text"><p><strong>Blau 800 gedämpft</strong></p><p><code>#2b3f54</code></p><p>10,8&#8239;:&#8239;1 zu&nbsp;Weiß</p><p>1,6&#8239;:&#8239;1 zu&nbsp;Neutral&nbsp;950</p><p>Besuchte Links auf dem ruhigen Band und in Meldungen</p></div></li>
+  <li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-blue-muted-800)"></div><div class="swatch-text"><p><strong>Blau 800 gedämpft</strong></p><p><code>#2b3f54</code></p><p>10,8&#8239;:&#8239;1 zu&nbsp;Weiß</p><p>1,6&#8239;:&#8239;1 zu&nbsp;Neutral&nbsp;950</p><p>Besuchte Links auf dem ruhigen Band und in Notices</p></div></li>
 </ul>
 
 ### Neutral
@@ -116,7 +116,7 @@ Ein besuchter Link nimmt einen gedämpften Zwilling seines Blaus an: gleich hell
   <li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-neutral-950)"></div><div class="swatch-text"><p><strong>Neutral 950</strong></p><p><code>#18191b</code></p><p>17,6&#8239;:&#8239;1 zu&nbsp;Weiß</p><p>1,0&#8239;:&#8239;1 zu&nbsp;Neutral&nbsp;950</p><p>Fast-Schwarz: Hintergrund im dunklen Modus, nie reines Schwarz</p></div></li>
 </ul>
 
-Für Warnung, Fehler und Erfolg gibt es außerdem einzelne Stufen in Bernstein, Rot und Grün. Sie stehen weiter unten bei den [Statusfarben](#statusfarben).
+Für Warnung, Fehler und Erfolg gibt es außerdem einzelne Stufen in Bernstein, Rot und Grün. Sie stehen weiter unten bei den [Statusfarben](#statusfarben). Violett, Himbeerrot, Braun und Moosgrün gibt es nur in Codebeispielen (siehe [Farben für Code](/marke/typografie#schrift-und-farben-fur-code)).
 
 ## Farbrollen: Farben nach ihrer Aufgabe
 
@@ -128,35 +128,44 @@ Im Code heißen die Rollen `--dbf-color-role-…`, also zum Beispiel `--dbf-colo
 | --- | --- | --- | --- |
 | `background`<br>Grundfläche der Seite | Weiß | Neutral 950 | Weiß |
 | `surface-calm`<br>Ruhiges Band: Abschnitte, die sich leise absetzen | Blau 75 | Neutral 900 | Weiß |
-| `surface-emphasis`<br>Betontes Band und [betonte Karten](/komponenten/karte#betonte-karten): Flächen, die auffallen sollen | Blau 800 | Blau 900 | Weiß |
-| `surface-disabled`<br>Fläche nicht verfügbarer Textfelder, Checkboxen, Radiobuttons und Hauptbuttons (siehe [nicht verfügbares Textfeld](/komponenten/textfeld#nicht-verfügbar)) | Neutral 100 | Neutral 900 | Weiß |
+| `surface-emphasis`<br>Betontes Band und [betonte Cards](/komponenten/card#betonte-karten): Flächen, die auffallen sollen | Blau 800 | Blau 900 | Weiß |
+| `surface-disabled`<br>Fläche von Bedienelementen, die nicht verfügbar sind: Text Fields, leere Checkboxen, Radio Buttons, Hauptbuttons, ausgeschaltete Toggle Buttons und nicht gewählte Segmente (siehe [nicht verfügbares Text Field](/komponenten/text-field#nicht-verfügbar)) | Neutral 100 | Neutral 900 | Weiß |
 | `surface-code`<br>Fläche von Codebeispielen | Neutral 50 | Neutral 900 | Weiß |
-| `surface-raised`<br>Fläche einer [Karte mit Schatten](/komponenten/karte#karten-mit-schatten), im dunklen Modus eine Stufe heller als die Seite (Entscheidung D&#8209;072) | Weiß | Neutral 900 | Weiß |
-| `shadow`<br>Scharfer Schatten einer [Karte mit Schatten](/komponenten/karte#karten-mit-schatten), eine Stufe näher an der Farbe der Seite als die Trennlinien; im dunklen Modus heller als die Karte. Betonte Karten mit Abstand nehmen `emphasis-shadow` (Entscheidung D&#8209;072) | Neutral 200 | Neutral 800 | kein Schatten |
-| `emphasis-shadow`<br>Scharfer Schatten einer [betonten Karte](/komponenten/karte#betonte-karten), die mit Abstand steht; im dunklen Modus eine Stufe heller als die Karte, in ihrem eigenen Blau (Entscheidung D&#8209;072) | Neutral 200 | Blau 800 | kein Schatten |
-| `code-keyword`<br>Schlüsselwörter und die Namen von Elementen und Eigenschaften in Codebeispielen (siehe [Farben für Code](/marke/typografie#schrift-und-farben-fur-code)) | Blau 700 | Blau 300 | Anthrazit |
+| `surface-raised`<br>Fläche einer [schlichten Card](/komponenten/card#karten-mit-schatten), im dunklen Modus eine Stufe heller als die Seite (Entscheidung D&#8209;072) | Weiß | Neutral 900 | Weiß |
+| `shadow`<br>Scharfer Schatten einer [schlichten Card](/komponenten/card#karten-mit-schatten), eine Stufe näher an der Farbe der Seite als die Trennlinien; im dunklen Modus heller als die Card. Betonte Cards mit Abstand nehmen `emphasis-shadow` (Entscheidung D&#8209;072) | Neutral 200 | Neutral 800 | kein Schatten |
+| `emphasis-shadow`<br>Scharfer Schatten einer [betonten Card](/komponenten/card#betonte-karten), die mit Abstand steht; im dunklen Modus eine Stufe heller als die Card, in ihrem eigenen Blau (Entscheidung D&#8209;072) | Neutral 200 | Blau 800 | kein Schatten |
+| `code-own-name`<br>Namen aus unserem Design-System in Codebeispielen, zusätzlich in Semibold (siehe [Farben für Code](/marke/typografie#schrift-und-farben-fur-code)) | Blau 700 | Blau 300 | Anthrazit |
+| `code-keyword`<br>Schlüsselwörter in Codebeispielen | Violett 700 | Violett 300 | Anthrazit |
+| `code-name`<br>Elemente, Typen und Funktionen in Codebeispielen | Himbeerrot 700 | Himbeerrot 300 | Anthrazit |
+| `code-attribute`<br>Attribute, Eigenschaften und Parameter in Codebeispielen | Braun 700 | Braun 300 | Anthrazit |
+| `code-value`<br>Texte und Zahlen in Codebeispielen | Moosgrün 700 | Moosgrün 300 | Anthrazit |
 | `text`<br>Fließtext | Anthrazit | Hellgrau | Anthrazit |
 | `text-muted`<br>Nebentext wie Datum, Quelle, Bildunterschrift und Kommentare in Codebeispielen, Schrift nicht verfügbarer Bedienelemente | Neutral 700 | Neutral 300 | Neutral 700 |
 | `heading`<br>Überschriften | Blau 800 | Neutral 50 | Anthrazit |
 | `link`<br>Links im Text und in Linklisten, immer unterstrichen | Blau 700 | Blau 300 | Anthrazit |
 | `link-hover`<br>Link unter dem Mauszeiger | Blau 800 | Weiß | Anthrazit |
 | `link-visited`<br>Besuchter Link im Text und in Linklisten (Entscheidung D&#8209;066) | Blau 700 gedämpft | Blau 300 gedämpft | Anthrazit |
-| `border`<br>Trennlinien zur Gliederung, Rahmen nicht verfügbarer Bedienelemente und der Karten mit Schatten | Neutral 300 | Neutral 700 | Neutral 300 |
-| `border-control`<br>Rahmen und Linien, die man sehen muss (mindestens 3&#8239;:&#8239;1): an Eingabefeldern, Bedienelementen und umbrochenen Codezeilen, bei mehr Kontrast im System auch an Karten | Neutral 600 | Neutral 400 | Neutral 600 |
-| `action`<br>Fläche des Hauptbuttons, ausgewählte Checkboxen und Radiobuttons | Blau 700 | Blau 300 | Weiß |
-| `action-hover`<br>Hauptbutton, ausgewählte Checkboxen und Radiobuttons unter dem Mauszeiger | Blau 800 | Blau 200 | Weiß |
+| `border`<br>Trennlinien zur Gliederung, Rahmen nicht verfügbarer Bedienelemente und schlichter Cards | Neutral 300 | Neutral 700 | Neutral 300 |
+| `border-control`<br>Rahmen und Linien, die man sehen muss (mindestens 3&#8239;:&#8239;1): an Eingabefeldern, Bedienelementen und umbrochenen Codezeilen, bei mehr Kontrast im System auch an Cards | Neutral 600 | Neutral 400 | Neutral 600 |
+| `action`<br>Fläche des Hauptbuttons, ausgewählte Checkboxen und Radio Buttons | Blau 700 | Blau 300 | Weiß |
+| `action-hover`<br>Hauptbutton, ausgewählte Checkboxen und Radio Buttons unter dem Mauszeiger | Blau 800 | Blau 200 | Weiß |
 | `on-action`<br>Schrift auf dem Hauptbutton, Häkchen einer ausgewählten Checkbox | Weiß | Neutral 950 | Anthrazit |
+| `selected`<br>Fläche eines eingeschalteten [Toggle Buttons](/komponenten/toggle-button#zustande) und des gewählten Segments eines [Segmented Buttons](/komponenten/segmented-button#zustande), im Blau der Buttons. Anders als die des Hauptbuttons bleibt sie auf Papier (Entscheidung D&#8209;074) | Blau 700 | Blau 300 | Blau 700 |
+| `selected-hover`<br>Fläche eines eingeschalteten Toggle Buttons unter dem Mauszeiger | Blau 800 | Blau 200 | Blau 700 |
+| `on-selected`<br>Schrift, Symbol und Häkchen auf der Fläche `selected` | Weiß | Neutral 950 | Weiß |
+| `selected-disabled`<br>Graue Fläche für eingeschaltete Toggle Buttons, gewählte Segmente und ausgewählte Checkboxen, die nicht verfügbar sind (Entscheidung D&#8209;078). Auf Papier haben Checkboxen keine Fläche. | Neutral 600 | Neutral 500 | Neutral 600 |
+| `on-selected-disabled`<br>Schrift, Symbol und Häkchen auf der Fläche `selected-disabled` | Weiß | Neutral 950 | Weiß |
 | `accent`<br>Kleine Akzente | Gelb | Gelb | Gelb |
 | `on-accent`<br>Schrift auf gelbem Grund | Anthrazit | Neutral 950 | Anthrazit |
 | `marker`<br>Markierung hinter Text, immer an derselben Stelle | Gelb | Gelb 800 `#5a4600` | Unterstreichung statt Fläche |
-| `focus-inner`<br>Innerer Ring des Fokusrahmens | Neutral 950 | Gelb | Neutral 950 |
-| `focus-outer`<br>Äußerer Ring des Fokusrahmens | Gelb | Neutral 950 | Gelb |
-| `focus-fill`<br>Fläche eines Links im Text mit dem Fokus (Entscheidung D&#8209;073) | Neutral 950 | Gelb | Neutral 950 |
-| `focus-fill-text`<br>Schrift eines Links im Text mit dem Fokus | Gelb | Neutral 950 | Gelb |
+| `focus-inner`<br>Linie des Fokusrahmens | Neutral 950 | Gelb | Neutral 950 |
+| `focus-outer`<br>Saum des Fokusrahmens | Gelb | Neutral 950 | Gelb |
+| `focus-in-text`<br>Link im Text mit dem Fokus: auf Websites die Linie um ihn (Entscheidung D&#8209;077), in Android-Apps seine Fläche (Entscheidung D&#8209;073) | Neutral 950 | Gelb | Neutral 950 |
+| `on-focus-in-text`<br>Link im Text mit dem Fokus: auf Websites der Saum um die Linie (Entscheidung D&#8209;077), in Android-Apps seine Schrift (Entscheidung D&#8209;073) | Gelb | Neutral 950 | Gelb |
 
-Auf dem betonten Band gelten eigene Rollen (`emphasis-text`, `emphasis-link`, `emphasis-action`, `emphasis-marker` und weitere). Schrift und Links sind dort weiß, Buttons Blau 300 mit dunkler Schrift. Die Markierung ist dort Gelb 700 `#6e5600`. Ein Link im Text zeigt dort den Fokus als gelbe Fläche mit dunkler Schrift, auch im hellen Modus (`emphasis-focus-fill`). Das Band setzt diese Rollen selbst. Du schreibst einfach Text hinein.
+Auf dem betonten Band gelten eigene Rollen (`emphasis-text`, `emphasis-link`, `emphasis-action`, `emphasis-marker` und weitere). Schrift und Links sind dort weiß, Buttons Blau 300 mit dunkler Schrift. Die Markierung ist dort Gelb 700 `#6e5600`. Hat ein Link im Text den Fokus, umgibt ihn dort auch im hellen Modus eine gelbe Linie mit dunklem Saum (`emphasis-focus-in-text`, Entscheidung D&#8209;077). In Android-Apps bekommt er eine gelbe Fläche mit dunkler Schrift (Entscheidung D&#8209;073). Das Band setzt diese Rollen selbst, eine betonte Card ebenso. Du schreibst einfach Text hinein.
 
-Die Spalte „Druck“ gilt, wenn jemand eine Webseite ausdruckt. Dann entfallen farbige Flächen, und Links stehen in Textfarbe. Nur die [Meldungen](#statusfarben) behalten ihre blasse Fläche, denn ihre Farbe trägt Bedeutung. Gestaltete Drucksachen wie Flyer und Berichte verwenden die [Druckfarben](#druckfarben) weiter unten.
+Die Spalte „Druck“ gilt, wenn jemand eine Webseite ausdruckt. Dann entfallen farbige Flächen, und Links stehen in Textfarbe. Die Notices behalten ihre blasse Fläche, denn ihre Farbe trägt Bedeutung (siehe [Statusfarben](#statusfarben)). Ebenso bleiben eingeschaltete Toggle Buttons und gewählte Segmente blau, wo sie gedruckt werden: Die Fläche zeigt, was an ist (Entscheidung D&#8209;074). Gestaltete Drucksachen wie Flyer und Berichte verwenden die [Druckfarben](#druckfarben) weiter unten.
 
 ### Beispiel: Text auf den beiden Bändern
 
@@ -270,9 +279,9 @@ Paare zwischen 3 und 4,5&#8239;:&#8239;1 reichen nur für Schrift ab 24&#8239;px
 
 ## Statusfarben
 
-Meldungen sagen dir, dass etwas schiefging, Vorsicht nötig ist, etwas wissenswert ist oder geklappt hat. Die fünfte Art gehört dem Verein selbst: Sie sagt, dass etwas wichtig ist. Jede Art hat eine eigene Farbe. Wir haben die Farben am Rechner für alle Formen der Farbsehschwäche geprüft. Ergebnis: Keine Farbwahl hält alle Arten für alle Menschen auseinander. Darum gilt immer **Farbe + Symbol + Wort**. Die Farbe allein sagt nie, was los ist.
+[Notices](/komponenten/notice) sagen dir, dass etwas schiefging, Vorsicht nötig ist, etwas wissenswert ist oder geklappt hat. Die fünfte Art gehört dem Verein selbst: Sie sagt, dass etwas wichtig ist. Jede Art hat eine eigene Farbe. Wir haben die Farben am Rechner für alle Formen der Farbsehschwäche geprüft. Ergebnis: Keine Farbwahl hält alle Arten für alle Menschen auseinander. Darum gilt immer **Farbe + Symbol + Wort**. Die Farbe allein sagt nie, was los ist.
 
-<figure class="example"><div class="example-stage"><div class="stack"><div class="notice notice-error"><p class="notice-label">Fehler</p><p class="notice-title">Der Antrag wurde nicht gesendet.</p></div><div class="notice notice-warning"><p class="notice-label">Achtung</p><p class="notice-title">Du löschst dein Konto.</p></div><div class="notice notice-info"><p class="notice-label">Hinweis</p><p class="notice-title">Du kannst den Antrag auch auf Papier stellen.</p></div><div class="notice notice-success"><p class="notice-label">Erledigt</p><p class="notice-title">Dein Antrag ist angekommen.</p></div><div class="notice notice-important"><p class="notice-label">Wichtig</p><p class="notice-title">Die Mitgliederversammlung findet online statt.</p></div></div></div><figcaption class="example-caption">Die fünf Arten als Meldungen. Wie Meldungen aufgebaut sind und sich verhalten, steht bei der Komponente <a href="/komponenten/meldung">Meldung</a>.</figcaption></figure>
+<figure class="example"><div class="example-stage"><div class="stack"><div class="notice notice-error"><p class="notice-label">Fehler</p><p class="notice-title">Der Antrag wurde nicht gesendet.</p></div><div class="notice notice-warning"><p class="notice-label">Achtung</p><p class="notice-title">Du löschst dein Konto.</p></div><div class="notice notice-info"><p class="notice-label">Hinweis</p><p class="notice-title">Du kannst den Antrag auch auf Papier stellen.</p></div><div class="notice notice-success"><p class="notice-label">Erledigt</p><p class="notice-title">Dein Antrag ist angekommen.</p></div><div class="notice notice-important"><p class="notice-label">Wichtig</p><p class="notice-title">Die Mitgliederversammlung findet online statt.</p></div></div></div><figcaption class="example-caption">Die fünf Arten als Notices. Wie Notices aufgebaut sind und sich verhalten, steht auf der Seite <a href="/komponenten/notice">Notice</a>.</figcaption></figure>
 
 | Art | Symbol und Wort | Hell und Druck | Dunkel |
 | --- | --- | --- | --- |
@@ -286,11 +295,11 @@ Die Rollen heißen im Code `--dbf-color-role-error`, `--dbf-color-role-error-sur
 
 Daraus folgen diese Regeln:
 
-- Schreib den Text einer Meldung in der normalen Textfarbe (auf jeder Fläche mindestens 11,1&#8239;:&#8239;1). Die Statusfarbe ist nur für Leiste und Symbol da.
+- Schreib den Text einer Notice in der normalen Textfarbe (auf jeder Fläche mindestens 11,1&#8239;:&#8239;1). Die Statusfarbe ist nur für Leiste und Symbol da.
 - Im hellen Modus und auf Papier ist „Wichtig“ so blass wie die anderen Arten, aber grau statt getönt. Leiste und Symbol tragen Farben der Marke: Marineblau, im dunklen Modus das Gelb aus dem Logo.
 - Gelb ist nie eine Warnfarbe. Warnungen bekommen Bernstein. Bei „Wichtig“ steht Gelb im dunklen Modus für die Stimme des Vereins, nicht für eine Warnung. So bleibt Gelb positiv.
-- Fehler in Formularen beschreibst du zusätzlich in Worten direkt am Feld. Nur diese kurze Fehlermeldung steht mit ihrem Symbol in der Statusfarbe. Formulare stehen dafür auf dem Hintergrund der Seite: Dort hat die Fehlermeldung einen Kontrast von 7,5&#8239;:&#8239;1 (Rot 700), im dunklen Modus von 9,0&#8239;:&#8239;1 (Rot 300). Mehr dazu auf der Seite [Textfeld](/komponenten/textfeld).
-- Wann ein Screenreader eine Meldung vorliest, steht unter [Verhalten der Meldung](/komponenten/meldung#verhalten).
+- Fehler in Formularen beschreibst du zusätzlich in Worten direkt am Feld. Nur diese kurze Fehlermeldung steht mit ihrem Symbol in der Statusfarbe. Formulare stehen dafür auf dem Hintergrund der Seite: Dort hat die Fehlermeldung einen Kontrast von 7,5&#8239;:&#8239;1 (Rot 700), im dunklen Modus von 9,0&#8239;:&#8239;1 (Rot 300). Mehr dazu auf der Seite [Text Field](/komponenten/text-field).
+- Wann ein Screenreader eine Notice vorliest, steht unter [Verhalten der Notice](/komponenten/notice#verhalten).
 
 Die vier Statusfarben hat der Verein beschlossen (Entscheidung D&#8209;019), ebenso die Farben der fünften Art „Wichtig“ (Entscheidung D&#8209;040). Das Symbol von „Wichtig“ hat er mit den anderen Symbolen angenommen (Entscheidung D&#8209;048). Alle Statusfarben sind am Rechner berechnet und geprüft, aber noch nicht mit Menschen getestet.
 
@@ -317,7 +326,7 @@ Für Diagramme nehmen wir eine Fassung der Palette von Okabe und Ito (Entscheidu
 
 ## Dunkler Modus
 
-Websites und Apps folgen der Einstellung des Geräts. Außerdem kannst du mit einem [Schalter](#schalter-fur-den-hellen-und-dunklen-modus) zwischen beiden Modi wählen (Entscheidung D&#8209;064). Dunkle Schrift auf hellem Grund liest sich für die meisten Menschen besser, besonders bei kleiner Schrift und im Alter. Manche Menschen mit Seheinschränkungen, etwa bei grauem Star, lesen hell auf dunkel besser. Darum bieten wir beide Modi an, und der helle Modus ist der Normalfall.
+Websites und Apps folgen der Einstellung des Geräts. Außerdem kannst du mit dem [Umschalter für den hellen und dunklen Modus](#schalter-fur-den-hellen-und-dunklen-modus) zwischen beiden wählen (Entscheidung D&#8209;064). Dunkle Schrift auf hellem Grund liest sich für die meisten Menschen besser, besonders bei kleiner Schrift und im Alter. Manche Menschen mit Seheinschränkungen, etwa bei grauem Star, lesen hell auf dunkel besser. Darum bieten wir beide Modi an, und der helle Modus ist der Normalfall.
 
 - Der Hintergrund ist Neutral 950 `#18191b`, nie reines Schwarz. Text ist Hellgrau `#e3e3e3` (13,7&#8239;:&#8239;1), nie reines Weiß auf Schwarz. Bei zu hartem Kontrast kann helle Schrift überstrahlen, besonders für Menschen mit Hornhautverkrümmung.
 - Flächen, die sich absetzen, sind etwas heller als der Hintergrund. Schatten allein zeigen im Dunkeln keine Ebene.
@@ -326,25 +335,44 @@ Websites und Apps folgen der Einstellung des Geräts. Außerdem kannst du mit ei
 - Marineblau und Neutral 950 sehen sich ähnlich (1,6&#8239;:&#8239;1). Unterscheide damit nie zwei Dinge.
 - Auf Papier gibt es keinen dunklen Modus. Beim Drucken gilt immer die helle Fassung.
 
-### Schalter für den hellen und dunklen Modus
+### Umschalter für den hellen und dunklen Modus {#schalter-fur-den-hellen-und-dunklen-modus}
 
-Der Verein wünscht sich, dass du zwischen hellem und dunklem Modus wählen kannst. Dafür gibt es diesen Schalter (Entscheidung D&#8209;064).
+Oben auf jeder Seite wählst du, ob das Handbuch hell oder dunkel erscheint (Entscheidungen D&#8209;064 und D&#8209;075). Der Umschalter ist ein [Segmented Button mit drei Symbolen](/komponenten/segmented-button#nur-symbole):
 
-Oben auf jeder Seite steht der Button „Darstellung“. Er klappt drei Möglichkeiten auf: „Wie dein Gerät“, „Hell“ und „Dunkel“. „Wie dein Gerät“ ist voreingestellt und folgt der Einstellung deines Geräts. Wechselt dein Gerät abends von selbst in den dunklen Modus, wechselt das Handbuch mit. „Hell“ und „Dunkel“ gelten, auch wenn dein Gerät anders eingestellt ist. So kannst du zum Beispiel beide Modi vergleichen.
+- Die Sonne steht für „Hell“.
+- Der Bildschirm steht für „Wie dein Gerät“. Das ist voreingestellt: Das Handbuch folgt der Einstellung deines Geräts. Wechselt dein Gerät abends von selbst in den dunklen Modus, wechselt das Handbuch mit.
+- Der Mond steht für „Dunkel“.
 
-Dein Browser merkt sich deine Wahl ohne Cookie, wenn er Website-Daten speichern darf. Sie verlässt dein Gerät nicht. Ohne JavaScript fehlt der Schalter. Dann gilt die Einstellung deines Geräts. Ein [Kontrastmodus](#erzwungene-farben-und-hoher-kontrast), der die Farben der Seite ersetzt, geht vor, etwa ein Kontrastdesign von Windows: Solange er eingeschaltet ist, gelten seine Farben. Der Schalter fehlt dann, denn er würde nichts ändern.
+„Hell“ und „Dunkel“ gelten, auch wenn dein Gerät anders eingestellt ist. So kannst du zum Beispiel beide Modi vergleichen.
 
-Auch deine Website kann einen Schalter wie diesen anbieten. Das CSS-Paket enthält keinen fertigen Schalter, liest aber das Attribut `data-dbf-color-scheme` am Element `html`. Mit `dark` ist die Seite auf Bildschirmen dunkel, mit `light` hell – ganz gleich, ob das Gerät hell oder dunkel eingestellt ist. Fehlt das Attribut, folgt die Seite der Einstellung des Geräts. Auf Papier ist sie immer hell. Ersetzt ein Kontrastmodus die Farben, entscheidet er allein zwischen hell und dunkel. Für einen solchen Schalter gilt:
+<figure class="example"><div class="example-stage" inert><fieldset class="segmented-button color-scheme is-ready" role="radiogroup"><legend class="visually-hidden">Darstellung</legend><label class="segment"><input class="segment-control" type="radio" name="darstellung-bild" value="hell"><span class="icon icon-color-scheme-light" aria-hidden="true"></span><span class="visually-hidden">Hell</span></label><span class="color-scheme-sign" aria-hidden="true">Hell</span><label class="segment is-shown"><input class="segment-control" type="radio" name="darstellung-bild" value="geraet" checked><span class="icon icon-color-scheme-device" aria-hidden="true"></span><span class="visually-hidden">Wie dein Gerät</span></label><span class="color-scheme-sign" aria-hidden="true">Wie dein Gerät</span><label class="segment"><input class="segment-control" type="radio" name="darstellung-bild" value="dunkel"><span class="icon icon-color-scheme-dark" aria-hidden="true"></span><span class="visually-hidden">Dunkel</span></label><span class="color-scheme-sign" aria-hidden="true">Dunkel</span></fieldset><p class="color-scheme-missing">Hier steht sonst ein Bild des Umschalters mit dem Tooltip „Wie dein Gerät“.</p></div><figcaption class="example-caption">So erscheint der Tooltip, wenn der Zeiger auf „Wie dein Gerät“ ruht oder der Fokus dort liegt. Auf Touchscreens zeigt ihn nur dieses Bild.</figcaption></figure>
 
-- Die drei Möglichkeiten sind [Radiobuttons](/komponenten/radiobutton) in einer Gruppe mit einem Namen wie „Darstellung“. In HTML ist das ein `fieldset` mit der Rolle `radiogroup` und einer `legend`, ohne `aria-required`: Eine Einstellung hat immer einen Wert (siehe die Variante [Einstellung](/komponenten/radiobutton#einstellung)).
+Dass hier Symbole ohne Wort stehen, ist eine Ausnahme von Entscheidung D&#8209;048 (siehe [Symbole ohne Wort](/marke/symbole#symbole-ohne-wort)). Ihre Namen stehen als versteckter Text im Code, Screenreader lesen sie vor. Am Bildschirm erscheinen die Namen in einem Tooltip, einem kleinen Schild unter dem Symbol. Mit <kbd>Esc</kbd> blendest du es aus. Auf Touchscreens erscheint kein Tooltip. Ob alle die drei Symbole verstehen, haben wir noch nicht mit Menschen getestet. Nimm den Umschalter deshalb nicht als Vorbild für andere Bedienelemente: Dort steht das Wort neben dem Symbol.
+
+Dein Browser merkt sich deine Wahl ohne Cookie, wenn er Website-Daten speichern darf. Sie verlässt dein Gerät nicht. Ohne JavaScript fehlt der Umschalter. Dann gilt die Einstellung deines Geräts. Ein [Kontrastmodus](#erzwungene-farben-und-hoher-kontrast), der die Farben der Seite ersetzt, geht vor, etwa ein Kontrastdesign von Windows: Solange er eingeschaltet ist, gelten seine Farben. Der Umschalter fehlt dann, denn er würde nichts ändern.
+
+Jede Website des Vereins, die beide Modi hat, bekommt denselben Umschalter, auch dort mit den drei Symbolen ohne Wort (Entscheidung D&#8209;078). Wer ihn einmal kennt, findet ihn überall wieder. Das CSS-Paket enthält dafür den Segmented Button und die drei Symbole, aber weder das Skript noch den Tooltip. Nimm dafür den Umschalter dieses Handbuchs als Vorlage. Sein Code liegt im Repository unter `docs/.vitepress/`:
+
+- `theme/color-scheme.ts`, `theme/color-scheme-choice.ts` und `theme/components/ColorSchemeSwitch.vue`: sein Verhalten
+- `theme/manual.css`: das Aussehen der Tooltips, in den Klassen `color-scheme` und `color-scheme-sign`
+- `config.ts`: das kurze Skript für das Element `head`
+
+Das CSS-Paket liest das Attribut `data-dbf-color-scheme` am Element `html`. Mit `dark` erscheint auf Bildschirmen alles dunkel, was unsere Farbrollen nutzt, mit `light` hell – ganz gleich, ob das Gerät hell oder dunkel eingestellt ist. Fehlt das Attribut, folgt die Seite der Einstellung des Geräts. Auf Papier ist sie immer hell. Ersetzt ein Kontrastmodus die Farben, entscheidet er allein zwischen hell und dunkel.
+
+Für den Umschalter gilt:
+
+- Er steht am Ende des Seitenkopfs (Vorschlag), wie in diesem Handbuch.
+- Die drei Möglichkeiten sind [Radio Buttons](/komponenten/radio-button) in einer Gruppe mit dem Namen „Darstellung“. In HTML ist das ein `fieldset` mit der Rolle `radiogroup` und einer `legend`, ohne `aria-required`: Eine Einstellung hat immer einen Wert (siehe die Variante [Einstellung](/komponenten/radio-button#einstellung)).
+- Auf Touchscreens fehlt der Tooltip. Darum erklärt jede Website die drei Symbole auch in Worten (Vorschlag), etwa in ihrer Erklärung zur Barrierefreiheit.
 - Mit den Pfeiltasten gehst du von Möglichkeit zu Möglichkeit, und der Browser wählt jede sofort aus. Die Seite wechselt ihre Farben aber erst, wenn du die Pfeiltaste losgelassen hast und 0,3&nbsp;Sekunden lang keine weitere drückst. Sonst würde die ganze Seite flackern, solange eine Pfeiltaste gedrückt bleibt (WCAG&nbsp;2.2, Erfolgskriterium 2.3.1). Auch würde eine dunkle Seite kurz hell aufblitzen, wenn du auf dem Weg zu „Dunkel“ über „Hell“ gehst. Klickst oder tippst du auf eine Möglichkeit, wechselt die Seite ihre Farben sofort. Zwischen zwei Wechseln liegt aber immer mindestens eine halbe Sekunde.
 - Die gespeicherte Wahl gilt, bevor die Seite erscheint. Ein kurzes Skript im Element `head` setzt das Attribut, damit die Seite nicht erst im anderen Modus aufblitzt.
-- Der Schalter erscheint erst, wenn sein Skript läuft. Vorher kennt er die gespeicherte Wahl nicht und zeigt vielleicht „Wie dein Gerät“, obwohl die Seite schon dunkel ist. Auf Papier fehlt er.
+- Der Umschalter erscheint erst, wenn sein Skript läuft. Vorher kennt er die gespeicherte Wahl nicht und würde vielleicht „Wie dein Gerät“ zeigen, obwohl die Seite schon dunkel ist. Auf Papier fehlt er.
+- Eigene Regeln im CSS und eigene Skripte fragen nie selbst die Einstellung des Geräts ab (`prefers-color-scheme`), denn dabei übersehen sie die Wahl. Nimm die Farbrollen oder die Variante `dark:` (siehe [Eigene Klassen](/digital/bausteine#eigene-klassen-schreibst-du-mit-apply)).
 - Bilder in einem Element `picture` wählen ihre dunkle Fassung nach der Einstellung des Geräts und sehen das Attribut nicht. Ein Skript passt deshalb die Bedingung im Attribut `media` des Elements `source` an die Wahl an. So macht es auch dieses Handbuch.
-- Ersetzt ein Kontrastmodus die Farben, fehlt der Schalter, und die Bilder bekommen ihre ursprüngliche Bedingung zurück. Sonst zeigt ein helles Kontrastdesign zum Beispiel das Logo für dunkle Flächen, das darauf kaum zu sehen ist. Darauf achtet das Skript auch, wenn jemand den Kontrastmodus erst einschaltet, während die Seite offen ist.
-- Der Browser speichert die Wahl für jede Website getrennt. Eine Wahl im Handbuch gilt deshalb nicht auf der Website des Vereins.
+- Ersetzt ein Kontrastmodus die Farben, fehlt der Umschalter, und die Bilder bekommen ihre ursprüngliche Bedingung zurück. Sonst stünde zum Beispiel das Logo für dunkle Flächen auf dem hellen Grund eines Kontrastdesigns und wäre kaum zu sehen. Das Skript achtet auch darauf, ob jemand den Kontrastmodus erst einschaltet, während die Seite offen ist.
+- Das Skript speichert die Wahl im Browser, nicht in einem Cookie. Der Browser speichert sie für jede Website getrennt: Eine Wahl im Handbuch gilt deshalb nicht auf der Website des Vereins.
 
-Apps folgen der Einstellung des Geräts. Android-Apps können die Wahl auch selbst anbieten. Google empfiehlt dafür dieselben drei Möglichkeiten. Voreingestellt ist wie bei uns die Einstellung des Geräts ([Implement dark theme](https://developer.android.com/develop/ui/views/theming/darktheme){lang=en}). Apple rät iOS-Apps von einem eigenen Schalter ab ([Dark Mode](https://developer.apple.com/design/human-interface-guidelines/dark-mode){lang=en}). Wir folgen beiden Empfehlungen: Android-Apps bieten die drei Möglichkeiten in ihren Einstellungen an, iOS-Apps keine.
+Apps folgen der Einstellung des Geräts. Android-Apps können die Wahl auch selbst anbieten. Google empfiehlt dafür dieselben drei Möglichkeiten. Voreingestellt ist wie bei uns die Einstellung des Geräts (siehe [Implement dark theme](https://developer.android.com/develop/ui/views/theming/darktheme){lang=en}). Apple rät iOS-Apps von einem eigenen Umschalter ab (siehe [Dark Mode](https://developer.apple.com/design/human-interface-guidelines/dark-mode){lang=en}). Wir folgen beiden Empfehlungen: Android-Apps bieten die drei Möglichkeiten in ihren Einstellungen an, iOS-Apps keine.
 
 ## Druckfarben
 
@@ -380,11 +408,11 @@ Für das Logo gibt es bisher keine offiziellen Druckwerte. Wir haben sie aus den
 Manche Menschen stellen in Windows einen Kontrastmodus ein, in Windows 11 heißt er „Kontrastdesigns“. Dann ersetzt der Browser unsere Farben durch die Systemfarben der Person. Hintergrundfarben und Schatten verschwinden. Unsere Gestaltung muss trotzdem verständlich bleiben:
 
 - Jedes Bedienelement hat einen echten Rahmen, notfalls einen durchsichtigen. Im Kontrastmodus wird er sichtbar.
-- Der Fokusrahmen ist eine 3&#8239;px breite Linie in Neutral 950 mit gelbem Saum, im dunklen Modus umgekehrt (gelbe Linie, dunkler Saum). Die Linie ist eine Kontur (`outline`), der Saum ein Schatten. Im Kontrastmodus entfernt der Browser alle Schatten, also auch den Saum. Die Linie nimmt dort die Hervorhebungsfarbe des Systems an und steht 2&#8239;px vom Element ab (Entscheidung D&#8209;067). So bleibt sie auch an einem Bedienelement in derselben Farbe sichtbar.
-- Keine Information steckt nur in einer Hintergrundfarbe. Die gelbe Markierung wird im Kontrastmodus zu einer Unterstreichung.
+- Der Fokusrahmen ist eine 3&#8239;px breite Linie in Neutral 950 mit gelbem Saum, im dunklen Modus umgekehrt (gelbe Linie, dunkler Saum). Die Linie ist eine Kontur (`outline`), der Saum ein Schatten. Im Kontrastmodus entfernt der Browser alle Schatten, also auch den Saum. Die Linie nimmt dort die Hervorhebungsfarbe des Systems an und steht 2&#8239;px vom Element ab (Entscheidung D&#8209;067). So bleibt sie auch an einem Bedienelement in derselben Farbe sichtbar. Um einen Link im Text ist auch die Linie ein Schatten. Damit sie im Kontrastmodus bleibt, zeichnet das CSS sie dort selbst in der Hervorhebungsfarbe des Systems (Entscheidung D&#8209;077).
+- Keine Information steckt nur in einer Hintergrundfarbe, die der Kontrastmodus entfernt. Die gelbe Markierung wird dort zu einer Unterstreichung. Eingeschaltete Toggle Buttons und gewählte Segmente behalten eine Fläche, und zwar in der Hervorhebungsfarbe des Systems (Entscheidung D&#8209;074).
 - Nur Logo und Farbmuster behalten ihre eigenen Farben (`forced-color-adjust: none`). Symbole erscheinen in der Systemfarbe des Worts daneben. Auch die Streifen vor Dachzeilen und unter Kennzahlen nehmen die Farbe der Schrift an, ebenso die Linie neben Zitaten. Motive wie der Bogen des Rings sind Schmuck und verschwinden im Kontrastmodus.
 
-„Kontrast erhöhen“ in macOS und iOS und die Kontrasteinstellungen von Android ersetzen die Farben einer Website dagegen nicht. Mit ihnen bleibt der [Schalter für den hellen und dunklen Modus](#schalter-fur-den-hellen-und-dunklen-modus) (Entscheidung D&#8209;064), und deine Wahl gilt. Eine eigene Farbfassung mit noch höherem Kontrast für diese Einstellungen fehlt bisher. Unser Forschungsbericht zu Farbe und Kontrast empfiehlt sie.
+„Kontrast erhöhen“ in macOS und iOS und die Kontrasteinstellungen von Android ersetzen die Farben einer Website dagegen nicht. Mit ihnen bleibt der [Umschalter für den hellen und dunklen Modus](#schalter-fur-den-hellen-und-dunklen-modus) (Entscheidung D&#8209;064), und deine Wahl gilt. Eine eigene Farbfassung mit noch höherem Kontrast für diese Einstellungen fehlt bisher. Unser Forschungsbericht zu Farbe und Kontrast empfiehlt sie.
 
 ## Quellen
 

@@ -92,13 +92,13 @@ Prüfe: Muss sich niemand etwas zwischen zwei Schritten merken? Füllt der Brows
 
 In Deutschland können rund 6,2 Millionen Erwachsene nur eingeschränkt lesen und schreiben. Kurze Sätze und bekannte Wörter helfen ihnen und allen anderen. Mehr dazu steht auf der Seite [Sprache und Ton](/marke/sprache).
 
-Prüfe: Haben Sätze im Schnitt höchstens 20 Wörter? Ist jeder Fachbegriff beim ersten Vorkommen erklärt? Gibt es die wichtigsten Seiten auch in Leichter Sprache?
+Prüfe: Haben Sätze im Schnitt höchstens 20 Wörter? Ist jeder Fachbegriff beim ersten Vorkommen erklärt? Gibt es die wichtigsten Seiten auch in Leichter Sprache (neue Texte zurzeit zurückgestellt, Entscheidung D&#8209;056)?
 
 ### 8. Fehler sind Sache des Systems
 
 Wenn jemand ein Formular falsch ausfüllt, hat meist das Formular versagt. Eine gute Fehlermeldung sagt, wo das Problem liegt, was falsch ist und wie man es behebt. Sie macht niemandem Vorwürfe.
 
-Prüfe: Nennt jede Fehlermeldung das Feld, das Problem und die Lösung? Funktionieren die Fehlerübersicht und der Sprung zum Feld mit einem Screenreader?
+Prüfe: Nennt jede Fehlermeldung das Feld, das Problem und die Lösung? Funktionieren die Übersicht der Fehler und der Sprung zum Feld mit einem Screenreader?
 
 ### 9. Standardmäßig ruhig
 
@@ -108,19 +108,26 @@ Prüfe: Verschwindet jede nicht nötige Bewegung, wenn im System „Bewegung red
 
 ### 10. Echte Menschen zuerst
 
-Wir zeigen Menschen mit Einschränkungen als Fachleute, Handelnde und Teil des Alltags. Mitleid und Heldengeschichten lehnen wir ab. Fotos echter Menschen haben bei uns Vorrang: Sie zeigen echte Situationen und echte Hilfsmittel, und sie schaffen Vertrauen.
+Wir zeigen Menschen mit Einschränkungen als Fachleute, Handelnde und Teil des Alltags. Mitleid und Heldengeschichten lehnen wir ab. Wir stellen auch keine Einschränkung zur Schau (Entscheidung D&#8209;080): Unsere Bilder zeigen, was jemand tut, zum Beispiel arbeiten, lesen oder sich mit anderen unterhalten.
 
-Nicht für jedes Thema können wir Fotos machen lassen. Dann verwenden wir auch Bilder aus KI-Generatoren – mit Sorgfalt. Solche Generatoren zeigen Menschen mit Einschränkungen oft nach Klischee: im Rollstuhl, traurig oder hilflos, mit falsch gezeichneten Hilfsmitteln (Mack und andere 2024). Darum gilt für jedes KI-Bild:
+Fotos echter Menschen haben bei uns Vorrang: Sie zeigen echte Situationen und echte Hilfsmittel, und sie schaffen Vertrauen. Viele Menschen möchten aber nicht, dass ein Foto ihre Einschränkung zur Schau stellt. Das achten wir. Solange wir keine eigenen Fotos haben, zeichnen wir neue Bilder oder lassen sie von einem KI-Programm erzeugen. Zeichnungen und KI-Bilder dürfen Menschen mit Einschränkungen zeigen (Entscheidung D&#8209;080).
 
-- Es ist auf den ersten Blick gekennzeichnet. In der Bildunterschrift steht „KI-generiertes Bild“. Wo es keine Bildunterschrift gibt, etwa in sozialen Medien, beginnt der Alternativtext mit „KI-generiertes Bild:“, und auch der Text des Beitrags sagt es. Ein unsichtbares Kennzeichen in der Datei genügt nicht. Für Bilder, die echt wirken, verlangt die KI-Verordnung der EU seit August 2026 einen deutlichen Hinweis (Artikel 50).
+Fehlt ein Foto, ist eine Zeichnung die erste Wahl (Vorschlag). Niemand hält sie für ein Foto, und sie passt zu unserem Logo. Außerdem bestimmen wir selbst, wie Menschen und ihre Hilfsmittel aussehen. Ein KI-Bild nehmen wir nur, wenn eine Szene wie ein Foto wirken muss (Vorschlag).
+
+KI-Programme zeigen Menschen mit Einschränkungen oft nach Klischee: meist im Rollstuhl, traurig oder hilflos, mit falsch gezeichneten Hilfsmitteln (Mack und andere 2024).
+
+Für jedes KI-Bild gilt:
+
+- Es ist auf den ersten Blick gekennzeichnet. In der Bildunterschrift steht „KI-generiertes Bild“. Auch Plakate und Folien bekommen dafür eine Bildunterschrift (Vorschlag). Wo es keine Bildunterschrift gibt, etwa in sozialen Medien, beginnt der Alternativtext mit „KI-generiertes Bild:“, und auch der Text des Beitrags sagt es. Ein unsichtbares Kennzeichen in der Datei genügt nicht. Für Bilder, die echt wirken, verlangt die KI-Verordnung der EU seit August 2026 einen deutlichen Hinweis (Artikel 50).
 - Es zeigt keine echte, erkennbare Person. Es gibt sich nie als Foto eines echten Ereignisses, Projekts oder Mitglieds aus.
-- Zeigt es Menschen mit Einschränkungen, prüft es vor der Veröffentlichung jemand, der selbst mit dieser Einschränkung lebt.
+- Zeigt es Menschen mit Einschränkungen, prüft es vor der Veröffentlichung jemand, der selbst mit dieser Einschränkung lebt. Finden wir niemanden, prüfen wir anhand echter Fotos, ob jedes Hilfsmittel stimmt und richtig benutzt wird (Entscheidung D&#8209;080), etwa anhand von Fotos des Herstellers. Typische Fehler sind ein Langstock, der nicht bis zum Boden reicht, ein Blindenführhund an lockerer Leine oder ein Rollstuhl ohne Fußstützen (Toolbox Barrierefreie Digitalisierung).
+- Es zeigt Gebärden und Brailleschrift nur, wenn jemand sie geprüft hat, der sie beherrscht (Vorschlag).
 - Wir lassen mehrere Fassungen erzeugen und wählen die Fassung, die am wenigsten dem Klischee folgt.
 - Wir halten fest, mit welchem Werkzeug es wann entstanden ist und wer es geprüft hat.
 
 Korrigierst du an einem Foto mit KI-Werkzeugen nur Farbe, Licht oder Bildrauschen, braucht das Foto kein Kennzeichen. Ändert ein KI-Werkzeug, wer zu sehen ist oder was geschehen ist, braucht das Foto eines.
 
-Prüfe: Haben alle Menschen auf Fotos eingewilligt? Steht bei jedem KI-Bild „KI-generiertes Bild“ in der Bildunterschrift oder am Anfang des Alternativtexts? Sagt es in sozialen Medien auch der Text des Beitrags? Stimmen Hilfsmittel wie Langstock, Rollstuhl oder Hörgerät? Hat jemand mit eigener Erfahrung jedes KI-Bild von Menschen mit Einschränkungen geprüft?
+Prüfe: Haben alle Menschen auf Fotos eingewilligt? Steht bei jedem KI-Bild „KI-generiertes Bild“ in der Bildunterschrift oder am Anfang des Alternativtexts? Sagt es in sozialen Medien auch der Text des Beitrags? Stellt kein Bild eine Einschränkung zur Schau? Stimmen Hilfsmittel wie Langstock, Rollstuhl oder Hörgerät? Hat jemand mit eigener Erfahrung jedes KI-Bild von Menschen mit Einschränkungen geprüft, oder haben wir es mit echten Fotos verglichen?
 
 ### 11. Mit Wahrheit überzeugen
 
@@ -153,7 +160,7 @@ Wiedererkennung entsteht durch wenige eigene Elemente, die über Jahre gleich ei
   </div>
   <div>
     <dt>Punkte und runde Streifen</dt>
-    <dd>Sie erinnern an eine Liste oder an Brailleschrift. Die gelbe Markierung hinter einem Schlüsselwort ist unsere Art, etwas hervorzuheben. Ihr Rand ist leicht weich wie bei einem echten Textmarker. Auch unsere Buttons sind wie diese Streifen an einem Ende abgerundet, und zwar dort, wohin sie führen: meist rechts in Leserichtung, beim Zurückgehen links. Eine Form, die auf einer Seite rund ist, scheint dorthin zu zeigen. Rund ist im Design-System nur, was auch im Logo rund ist: Buttons wie die Streifen, Radiobuttons wie die Punkte. Textfelder und Checkboxen haben gerade Ecken (Entscheidung D&#8209;069).</dd>
+    <dd>Sie erinnern an eine Liste oder an Brailleschrift. Die gelbe Markierung hinter einem Schlüsselwort ist unsere Art, etwas hervorzuheben. Ihr Rand ist leicht weich wie bei einem echten Textmarker. Auch unsere Buttons sind wie diese Streifen an einem Ende abgerundet, und zwar dort, wohin sie führen: meist rechts in Leserichtung, beim Zurückgehen links. Eine Form, die auf einer Seite rund ist, scheint dorthin zu zeigen. Rund ist im Design-System nur, was auch im Logo rund ist: Buttons wie die Streifen, Radio Buttons wie die Punkte. Text Fields und Checkboxen haben gerade Ecken (Entscheidung D&#8209;069). Toggle Buttons und Segmented Buttons zeigen in keine Richtung. Darum sind sie an beiden Enden abgerundet (Entscheidung D&#8209;074).</dd>
   </div>
   <div>
     <dt>Von Blau zu Gelb</dt>
@@ -209,7 +216,7 @@ Ein Entwurf ist erst fertig, wenn er geprüft ist. Jede Gestaltung durchläuft d
 
 Ein einzelnes Merkmal ist noch kein Urteil. Erst eine Häufung zeigt, dass ein Entwurf dem Durchschnitt folgt. Am Ende jeder Prüfung stehen drei Fragen: Merkt man, woher dieser Entwurf kommt? Hat er eine eigene Stimme? Würde ihn jemand vermissen, wenn es ihn nicht gäbe?
 
-Zu den beliebigen Merkmalen gehören zum Beispiel Farbverläufe auf Buttons, Leuchteffekte, eine Reihe gleicher Karten mit Symbol, zentrierte Startbereiche und Zahlen ohne Quelle. Zu den handwerklichen Merkmalen gehören ein sichtbares Raster, starke Größenunterschiede in der Schrift, echte Fotos und Zahlen mit Quelle.
+Zu den beliebigen Merkmalen gehören zum Beispiel Farbverläufe auf Buttons, Leuchteffekte, eine Reihe gleicher Cards mit Symbol, zentrierte Startbereiche und Zahlen ohne Quelle. Zu den handwerklichen Merkmalen gehören ein sichtbares Raster, starke Größenunterschiede in der Schrift, echte Fotos oder eigene Zeichnungen und Zahlen mit Quelle.
 
 ## Quellen
 

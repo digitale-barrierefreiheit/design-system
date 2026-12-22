@@ -22,20 +22,37 @@ const AAA_TEXT = 7
 const AA_TEXT = 4.5
 const NON_TEXT = 3
 
+/** Colors of the words in code samples (D-079); comments and everything else take those of text. */
+const CODE_PAIRS: Pair[] = ['code-own-name', 'code-keyword', 'code-name', 'code-attribute', 'code-value'].map((role) => [
+  role,
+  'surface-code',
+  AAA_TEXT,
+])
+
+/** A toggle button or a segment that is on, or a checked checkbox, while it is not available (D-078). */
+const DISABLED_SELECTED_PAIRS: Pair[] = [
+  ['on-selected-disabled', 'selected-disabled', AA_TEXT],
+  ['selected-disabled', 'background', NON_TEXT],
+  ['selected-disabled', 'surface-disabled', NON_TEXT],
+]
+
 /** Pairs that must hold on screens (light and dark mode). */
 const SCREEN_PAIRS: Pair[] = [
   ['text', 'background', AAA_TEXT],
-  ['focus-fill-text', 'focus-fill', AAA_TEXT],
-  ['focus-fill', 'background', NON_TEXT],
-  ['focus-fill', 'surface-calm', NON_TEXT],
-  ['emphasis-focus-fill-text', 'emphasis-focus-fill', AAA_TEXT],
-  ['emphasis-focus-fill', 'surface-emphasis', NON_TEXT],
+  ['on-focus-in-text', 'focus-in-text', AAA_TEXT],
+  ['focus-in-text', 'background', NON_TEXT],
+  ['focus-in-text', 'surface-calm', NON_TEXT],
+  ['emphasis-on-focus-in-text', 'emphasis-focus-in-text', AAA_TEXT],
+  ['emphasis-focus-in-text', 'surface-emphasis', NON_TEXT],
+  // On websites the text after such a link may stand on the outer line of its ring (D-077).
+  ['text', 'on-focus-in-text', AAA_TEXT],
+  ['emphasis-text', 'emphasis-on-focus-in-text', AAA_TEXT],
   ['text', 'surface-calm', AAA_TEXT],
   ['heading', 'background', AAA_TEXT],
   ['heading', 'surface-calm', AAA_TEXT],
   ['text', 'surface-code', AAA_TEXT],
   ['text-muted', 'surface-code', AAA_TEXT],
-  ['code-keyword', 'surface-code', AAA_TEXT],
+  ...CODE_PAIRS,
   ['link', 'surface-code', AAA_TEXT],
   ['link-hover', 'surface-code', AAA_TEXT],
   ['text-muted', 'background', AAA_TEXT],
@@ -48,6 +65,15 @@ const SCREEN_PAIRS: Pair[] = [
   ['link-hover', 'background', AAA_TEXT],
   ['on-action', 'action', AAA_TEXT],
   ['on-action', 'action-hover', AAA_TEXT],
+  // A toggle button that is on and the chosen segment (toggle-button.css, D-074): the words on the
+  // fill, also under a pointer, and the fill against the page beside it and against the segments
+  // beside it, which show the page.
+  ['on-selected', 'selected', AAA_TEXT],
+  ['on-selected', 'selected-hover', AAA_TEXT],
+  ['selected', 'background', NON_TEXT],
+  // Not available while it is on (D-078): the gray fill stands out from the page and from
+  // the surface of one that is off, or nobody could tell what it is set to.
+  ...DISABLED_SELECTED_PAIRS,
   ['emphasis-text', 'surface-emphasis', AAA_TEXT],
   ['emphasis-link', 'surface-emphasis', AAA_TEXT],
   ['emphasis-on-action', 'emphasis-action', AAA_TEXT],
@@ -83,6 +109,7 @@ const SCREEN_PAIRS: Pair[] = [
   ['action', 'background', NON_TEXT],
   ['emphasis-action', 'surface-emphasis', NON_TEXT],
   ['accent', 'surface-emphasis', NON_TEXT],
+  // Ornaments, and the bars that mark the current page in the navigations.
   ['ornament', 'background', NON_TEXT],
   ['ornament', 'surface-calm', NON_TEXT],
   ['ornament-text', 'background', AAA_TEXT],
@@ -97,10 +124,15 @@ const PRINT_PAIRS: Pair[] = [
   ['text-muted', 'background', AAA_TEXT],
   ['text', 'surface-code', AAA_TEXT],
   ['text-muted', 'surface-code', AAA_TEXT],
-  ['code-keyword', 'surface-code', AAA_TEXT],
+  ...CODE_PAIRS,
   ['emphasis-text', 'surface-emphasis', AAA_TEXT],
   ['ornament-text', 'background', AAA_TEXT],
   ['emphasis-ornament', 'background', AAA_TEXT],
+  // A toggle button or segment that is on keeps its fill and its words on paper, as on screens,
+  // because one with a symbol shows its state in no other way.
+  ['on-selected', 'selected', AAA_TEXT],
+  ['selected', 'background', NON_TEXT],
+  ...DISABLED_SELECTED_PAIRS,
   ['text', 'important-surface', AAA_TEXT],
   ['important', 'important-surface', NON_TEXT],
 ]
@@ -153,10 +185,12 @@ const SURFACE_PAIRS: Pair[] = [
   ['ornament-text', 'background', AA_TEXT],
   ['text', 'marker', AAA_TEXT],
   ['heading', 'marker', AAA_TEXT],
-  // The focus of a link in running text (D-073): its text on the fill, and the fill against the
-  // surface that it replaces, as 2.4.13 asks of the change of a focus indicator.
-  ['focus-fill-text', 'focus-fill', AAA_TEXT],
-  ['focus-fill', 'background', NON_TEXT],
+  // The focus of a link in running text: in apps its text on the fill (D-073); on websites the inner
+  // line of its ring against the surface, as 2.4.13 asks of the change of a focus indicator, and the
+  // text after the link on the outer line (D-077).
+  ['on-focus-in-text', 'focus-in-text', AAA_TEXT],
+  ['focus-in-text', 'background', NON_TEXT],
+  ['text', 'on-focus-in-text', AAA_TEXT],
 ]
 
 const SURFACES = [
@@ -206,9 +240,16 @@ for (const [mode, pairs] of [
             minimum,
           )
         })
+
+        // Both lines of the ring turn pixels of the surface into their color; one of them must differ
+        // from it by 3 : 1, as 2.4.13 asks of the change.
+        it(`with ${surface}: a line of the focus ring stands out`, () => {
+          const lines = ['focus-inner', 'focus-outer'].map((role) => wcagContrast(effective(role), effective('background')))
+          expect(Math.max(...lines)).toBeGreaterThanOrEqual(NON_TEXT)
+        })
       }
 
-      // A card with a shadow (D-072): frame and shadow decorate, and the link of a card is known
+      // A plain card (D-072): frame and shadow decorate, and the link of a card is known
       // by the underline of its title, so 1.4.11 asks no contrast of them. The frame takes
       // the color of separators, and the shadow stays a step quieter, subtle and shy (the
       // association, 2026-12-19), yet differs from the page it falls on.

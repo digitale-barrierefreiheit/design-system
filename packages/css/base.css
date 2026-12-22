@@ -47,6 +47,11 @@
     overflow-wrap: break-word;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
+    /* In a window narrower than 20 rem, such as a phone at 200 % text size, many German words are
+       wider than their line. They break there in flexible rows and grids too, which otherwise stay
+       as wide as their longest word (`break-word` does not make them narrower) and let the page
+       scroll sideways. */
+    @apply max-narrow:wrap-anywhere;
 
     @media print {
       @apply font-print;
@@ -78,9 +83,10 @@
     @apply text-lead font-semibold;
   }
 
-  /* No single word on the last line of a paragraph or a list item. */
+  /* No single word on the last line of a paragraph, a list item or a caption. */
   p,
-  li {
+  li,
+  figcaption {
     text-wrap: pretty;
   }
 
@@ -102,18 +108,20 @@
   }
 
   /* The focus shows on screens only: on paper, the element that had the focus when someone printed
-     would carry a ring or a fill that means nothing there. Demonstrations of the focus in the manual
-     apply the utilities themselves and print. */
+     would carry a ring that means nothing there. Demonstrations of the focus in the manual apply
+     the utilities themselves and print. */
   @media screen {
+    /* Browsers scroll to the box of an element that takes the focus, not to the ring around it: the
+       margin keeps the ring inside the window, too. */
     :focus-visible {
-      @apply focus-ring;
+      @apply focus-ring scroll-m-2;
     }
 
-    /* A link in running text shows its focus as a fill, which leaves punctuation next to it readable
-       (D-073); a link that stands alone, a call to action and a button keep the ring of every other
-       element. After the hover of links, whose color the fill replaces. */
+    /* A link in running text shows the ring at the size of text, which leaves the punctuation
+       after it readable (D-077); a link that stands alone, a call to action and a button
+       keep the ring of every other element. After the hover of links, whose underline it replaces. */
     a:focus-visible {
-      @apply in-running-text:focus-fill;
+      @apply in-running-text:focus-ring-in-text;
     }
   }
 
@@ -154,6 +162,9 @@
 
   table {
     @apply w-full border-collapse;
+    /* The columns of a table stay as wide as their longest word in every window: a matrix scrolls
+       instead of breaking its words into letters. */
+    @apply wrap-break-word;
     /* Proportional figures: Inter's tabular figures also widen the hyphen and the colon, which
        tears words such as "Fast-Schwarz" apart. Columns of numbers use .numeric (content.css). */
     font-variant-numeric: lining-nums;

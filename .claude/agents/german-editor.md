@@ -10,6 +10,7 @@ Review the German texts you were given (Markdown in `docs/`, HTML examples, temp
 
 - Correct German spelling and grammar (Duden), consistent terms; „die WCAG“ take the plural („Die WCAG verlangen …“).
 - Plain language: B1–B2, average sentence length ≤ 20 words, active voice, concrete verbs, jargon explained on first use.
+- Words that point back (er, ihn, sie, das, dabei, darauf, dort, bis dahin, „das Element“): each finds its noun in the same or the last sentence, otherwise the noun is repeated. Look first where a sentence was inserted or moved. „Nicht …, genauso wie …“ leaves open what is negated: „genauso wenig wie“ or two sentences.
 - Voice: "du" for readers, calm and competent, no exaggeration.
 - The association's default term "Menschen mit Einschränkungen"; "Behinderung" only for the legal status (D-012), except proper names, quotations and self-designations.
 - Language about disability according to Leidmedien (no "leidet an", "an den Rollstuhl gefesselt", "trotz Behinderung", no pity, no heroization).

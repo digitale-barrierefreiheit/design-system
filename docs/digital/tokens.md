@@ -25,10 +25,10 @@ Im Ordner `tokens/primitive/` stehen die Grundwerte, nach Art getrennt:
 
 | Datei | Inhalt |
 | --- | --- |
-| `color.tokens.json` | Markenfarben, Farbskalen für Blau (50 bis 950) und Neutral (0 bis 950), Gelb 700 und 800 für die Markierung, Statusfarben, Diagrammfarben |
+| `color.tokens.json` | Markenfarben, Farbskalen für Blau (50 bis 950) und Neutral (0 bis 950), gedämpftes Blau für besuchte Links, Gelb 700 und 800 für die Markierung, Statusfarben, vier Farbtöne für Codebeispiele, Diagrammfarben, die Deckkraft der Tönung unter dem Mauszeiger |
 | `typography.tokens.json` | Schriftfamilien, Schriftstärken, Schriftgrößen, Zeilenabstände |
-| `space.tokens.json` | Abstände auf einem 4-px-Raster, Seitenränder, Mindestgrößen für Bedienelemente |
-| `shape.tokens.json` | Ecken, Linienstärken, Fokusrahmen, Unterstreichung von Links, Schatten von Karten |
+| `space.tokens.json` | Abstände auf einem 4-px-Raster, Seitenränder, Breiten, bei denen Komponenten ihr Layout ändern, die Größe von Checkbox und Radio Button, Mindestgrößen für Bedienelemente |
+| `shape.tokens.json` | Ecken, Linienstärken, Fokusrahmen, Unterstreichung von Links, Schatten von Cards |
 | `motion.tokens.json` | Dauer und Kurven von Bewegungen |
 | `icon.tokens.json` | Größe der [Symbole](/marke/symbole) im Verhältnis zur Schrift daneben |
 
@@ -61,7 +61,7 @@ Im dunklen Modus verweist dieselbe Rolle auf `{color.blue.300}`, im Druck auf An
 
 <ul class="swatches"><li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-role-action)"></div><div class="swatch-text"><p><strong>Aktion</strong></p><p><code class="token-name"><span>--dbf-color-role-</span><span>action</span></code></p><p>Hell: <code>blue-700</code></p><p>Dunkel: <code>blue-300</code></p></div></li><li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-role-surface-calm)"></div><div class="swatch-text"><p><strong>Ruhiges Band</strong></p><p><code class="token-name"><span>--dbf-color-role-</span><span>surface-calm</span></code></p><p>Hell: <code>blue-75</code></p><p>Dunkel: <code>neutral-900</code></p></div></li><li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-role-surface-emphasis)"></div><div class="swatch-text"><p><strong>Betontes Band</strong></p><p><code class="token-name"><span>--dbf-color-role-</span><span>surface-emphasis</span></code></p><p>Hell: <code>blue-800</code></p><p>Dunkel: <code>blue-900</code></p></div></li></ul>
 
-Diese Felder zeigen die Rollen im Modus, in dem du diese Seite gerade siehst. Wählst du oben auf der Seite unter „Darstellung“ einen anderen Modus (Entscheidung D&#8209;064), ändern sich auch die Farben der Felder. Ohne JavaScript folgen sie der Einstellung deines Geräts. Auf Papier sind alle drei weiß.
+Diese Felder zeigen die Rollen im Modus, in dem du diese Seite gerade siehst. Wählst du oben auf der Seite einen anderen Modus (Entscheidung D&#8209;064), ändern sich auch die Farben der Felder. Ohne JavaScript folgen sie der Einstellung deines Geräts. Auf Papier sind alle drei weiß.
 
 ## Der Generator
 
@@ -120,7 +120,7 @@ Jedes Token wird zu einer CSS-Variable mit dem Präfix `--dbf-` und dem Pfad des
 
 Der dunkle Modus gilt nur für Bildschirme. Ein Ausdruck ist deshalb immer hell, auch wenn das Gerät oder die Seite gerade dunkel eingestellt ist.
 
-Ein Schalter auf deiner Website kann das Attribut `data-dbf-color-scheme` am Element `html` setzen (Entscheidung D&#8209;064). Mit `light` oder `dark` gilt dann dieser Modus statt der Einstellung des Geräts (siehe [Schalter für den hellen und dunklen Modus](/marke/farben#schalter-fur-den-hellen-und-dunklen-modus)). Ersetzt ein [Kontrastmodus](/marke/farben#erzwungene-farben-und-hoher-kontrast) die Farben, etwa ein Kontrastdesign von Windows, entscheidet er allein zwischen hell und dunkel.
+Ein Umschalter auf deiner Website kann das Attribut `data-dbf-color-scheme` am Element `html` setzen (Entscheidung D&#8209;064). Mit `light` oder `dark` gilt dann dieser Modus statt der Einstellung des Geräts (siehe [Umschalter für den hellen und dunklen Modus](/marke/farben#schalter-fur-den-hellen-und-dunklen-modus)). Ersetzt ein [Kontrastmodus](/marke/farben#erzwungene-farben-und-hoher-kontrast) die Farben, etwa ein Kontrastdesign von Windows, entscheidet er allein zwischen hell und dunkel.
 
 ### Tailwind-Theme
 
@@ -224,8 +224,9 @@ Eine Fläche mit eigener Hintergrundfarbe bestimmt die Farbrollen für alles, wa
   /* … dazu Überschrift, Nebentext,
      Links, auch unter dem Mauszeiger und besucht,
      die Farbe von Aktionen unter dem Mauszeiger,
-     Rahmen, Ornamente, Markierung,
-     die Fläche des Fokus und den Schatten */
+     den Fokus eines Links im Text,
+     Rahmen, Ornamente, Markierung
+     und den Schatten */
 }
 
 /* packages/css/bricks/layout.css, Auszug */
@@ -234,7 +235,7 @@ Eine Fläche mit eigener Hintergrundfarbe bestimmt die Farbrollen für alles, wa
 }
 ```
 
-Ebenso setzt das ruhige Band seine Rollen mit `roles-calm`. Jede Meldung setzt ihre Rollen mit der <span lang="en">Utility-</span>Klasse ihrer Art, etwa `roles-notice-error`. Das gilt auch für die Meldung „Wichtig“ (Entscheidung D&#8209;040). Die [Karte mit Schatten](/komponenten/karte#karten-mit-schatten) setzt mit `roles-raised` nur ihre Fläche neu: Im dunklen Modus ist sie eine Stufe heller als die Seite (Entscheidung D&#8209;072).
+Ebenso setzt das ruhige Band seine Rollen mit `roles-calm`. Jede [Notice](/komponenten/notice) setzt ihre Rollen mit der <span lang="en">Utility-</span>Klasse ihrer Art, etwa `roles-notice-error`. Das gilt auch für die Notice „Wichtig“ (Entscheidung D&#8209;040). Die [schlichte Card](/komponenten/card#karten-mit-schatten) setzt mit `roles-raised` nur ihre Fläche neu: Im dunklen Modus ist sie eine Stufe heller als die Seite (Entscheidung D&#8209;072).
 
 Ein Button, ein Link oder eine Überschrift im Band muss davon nichts wissen. Jedes Element fragt nur nach seiner Rolle und bekommt die passende Farbe. Deshalb gilt: Komponenten verwenden immer Rollen, nie Grundwerte. Sonst steht eines Tages blaue Schrift auf blauem Grund. Mehr dazu auf der Seite [Bausteine für Seiten](/digital/bausteine).
 
@@ -242,7 +243,7 @@ Ein Button, ein Link oder eine Überschrift im Band muss davon nichts wissen. Je
 
 1. Ändere den Wert in der JSON-Datei unter `tokens/`. Ein neuer Grundwert gehört nach `tokens/primitive/`, eine neue Rolle in alle drei Dateien unter `tokens/semantic/`.
 2. Schreib in `$description` auf Englisch, wofür der Wert da ist und wofür nicht.
-3. Gilt ein Wert nur für Websites, schreib unter `$extensions` dazu: `"org.digitale-barrierefreiheit": { "platforms": ["web"] }`. Dann fehlt er in den Dateien für Compose und SwiftUI. So ist es beim Abstand des Fokusrahmens im Kontrastmodus (`focus.gap`, Entscheidung D&#8209;067), denn Apps kennen keinen Kontrastmodus, der Farben ersetzt. Ebenso ist es bei der Unterstreichung von Links (`link.underline*`): Apps zeichnen die Unterstreichung ihres Systems.
+3. Gilt ein Wert nur für Websites, schreib unter `$extensions` dazu: `"org.digitale-barrierefreiheit": { "platforms": ["web"] }`. Dann fehlt er in den Dateien für Compose und SwiftUI. So ist es beim Abstand des Fokusrahmens im Kontrastmodus (`focus.gap`, Entscheidung D&#8209;067), denn Apps kennen keinen Kontrastmodus, der Farben ersetzt. Auch der Fokusrahmen um einen Link im Text gilt nur für Websites (`focus.text*`, Entscheidung D&#8209;077): Compose zeichnet keine Linie um ein Stück Text. Ebenso ist es bei der Unterstreichung von Links (`link.underline*`): Apps zeichnen die Unterstreichung ihres Systems.
 4. Erzeuge die Ausgaben neu mit `npm run tokens:build`. Der Befehl kopiert auch die Logos und Motive für das Handbuch.
 5. Führe die Tests aus. Die Kontrasttests rechnen für jede Paarung aus Schrift und Fläche das Kontrastverhältnis nach WCAG aus – im hellen und dunklen Modus und im Druck. Fließtext braucht 7&#8239;:&#8239;1, große Schrift 4,5&#8239;:&#8239;1, Rahmen, Symbole und der Fokusrahmen 3&#8239;:&#8239;1.
 6. Sieh dir die Änderung im Handbuch an, im hellen und dunklen Modus und in der Druckansicht.

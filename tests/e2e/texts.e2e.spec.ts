@@ -109,17 +109,23 @@ test('names carry no markup', async ({ page }) => {
   // from matching it (Review 1b). The names are read where assistive technology reads them.
   const client = await page.context().newCDPSession(page)
   const roles = ['region', 'link', 'button', 'heading', 'table', 'columnheader', 'figure', 'image', 'navigation']
+  // What people name to voice control also goes without the word joiner, which keeps „E-Mail“ whole
+  // in running text: it can neither be seen nor said.
+  const spoken = ['link', 'button', 'checkbox', 'radio', 'textbox']
   let checked = 0
   for (const route of ROUTES) {
     await page.goto(route)
     await page.evaluate(() => document.fonts.ready)
     const { nodes } = await client.send('Accessibility.getFullAXTree')
-    const names = nodes
-      .filter((node) => roles.includes(String(node.role?.value)) && node.name?.value)
-      .map((node) => String(node.name?.value))
+    const namesOf = (kinds: string[]) =>
+      nodes
+        .filter((node) => kinds.includes(String(node.role?.value)) && node.name?.value)
+        .map((node) => String(node.name?.value))
+    const names = namesOf(roles)
     for (const name of names) {
       expect(name, `${route}: "${name}"`).not.toMatch(/[{}\u00ad]|&(?:#\d+|#x[\da-f]+|[a-z]+);/i)
     }
+    for (const name of namesOf(spoken)) expect(name, `${route}: "${name}"`).not.toContain('\u2060')
     checked += names.length
   }
   expect(checked).toBeGreaterThan(0)

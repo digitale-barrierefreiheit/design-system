@@ -34,12 +34,16 @@
  *   `Nutzer<span class="gender-colon"></span>innen` and `10<span class="thousands-separator"></span>670`.
  */
 @layer components {
+  /* The stripe stands in the padding before the words, not beside them in a flex box: that would
+     set a word and an element inside it apart, such as „Autor:innen“ and its drawn colon. */
   .kicker {
-    @apply flex items-start gap-3 m-0 text-small font-semibold tracking-caps uppercase text-text;
+    @apply relative m-0 ps-11 text-small font-semibold tracking-caps uppercase text-text;
+    /* In a window narrower than 20 rem the stripe stands above the words, which need the line. */
+    @apply max-narrow:ps-0 max-narrow:pt-[1lh];
     font-feature-settings: var(--dbf-font-feature-screen-text), 'case' 1;
 
     &::before {
-      @apply block h-[0.55em] w-8 shrink-0 rounded-s-stripe bg-ornament ornament-fill;
+      @apply absolute inset-s-0 top-0 h-[0.55em] w-8 rounded-s-stripe bg-ornament ornament-fill;
       /* Centred on the first line of the kicker, also when it wraps. */
       margin-block-start: calc((1lh - 0.55em) / 2);
       content: '';
@@ -264,7 +268,8 @@
   /*
    * A link to a file: `<a class="file-link" href="…">Satzung <span class="file-link-details">(PDF,
    * 388 KB)</span></a>`. People decide before they open a file: the text says what it holds, the
-   * details give format and size. Details and download symbol stay together on one line. The
+   * details give format and size. Details and download symbol stay together on one line; only in a
+   * window narrower than 20 rem, such as a phone at 200 % text size, may the details wrap. The
    * symbol keeps its distance through a margin, not a space, so the underline ends with the text.
    * Like the symbol of `.link-external`, it is an inline box around a word joiner, not an inline
    * block: a punctuation mark after the link stays on its line instead of wrapping alone. It is
@@ -272,7 +277,7 @@
    * where nothing downloads, it is left out.
    */
   .file-link-details {
-    @apply whitespace-nowrap;
+    @apply whitespace-nowrap max-narrow:whitespace-normal;
   }
 
   .file-link-details::after {
@@ -436,6 +441,8 @@
    * text after the slash is the alternative text of the generated character: empty, so it is not
    * exposed to assistive technology. Browsers without that syntax keep the first declaration and
    * show (and expose) the character as before. Text browsers ignore CSS and show neither.
+   * Labels of controls are flex boxes, which set everything right inside them apart: there one
+   * `<span>` holds the whole label, separator included.
    */
   .gender-colon::before {
     content: ':';

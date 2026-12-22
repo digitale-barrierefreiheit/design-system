@@ -1,21 +1,21 @@
 ---
-title: Meldung
-description: Die Meldung sagt, dass etwas schiefging, Vorsicht nötig ist, etwas wissenswert ist, geklappt hat oder wichtig ist – immer mit Farbe, Symbol und Wort. Aussehen, Verhalten und Schnittstellen für Web, Vue, Android und iOS.
+title: Notice
+description: Die Notice sagt, dass etwas schiefging, Vorsicht nötig ist, etwas wissenswert ist, geklappt hat oder wichtig ist – immer mit Farbe, Symbol und Wort. Aussehen, Verhalten und Schnittstellen für Web, Vue, Android und iOS.
 status: entwurf
 platforms: [web, vue, compose, swiftui]
 ---
 
-# Meldung
+# <span lang="en">Notice</span>
 
-<p class="lead">Eine Meldung sagt dir, dass etwas schiefging, Vorsicht nötig ist, etwas wissenswert ist oder geklappt hat. Die fünfte Art ist für Botschaften des Vereins: Sie sagt, dass etwas wichtig ist. Jede Meldung zeigt ihre Art dreifach: mit Farbe, Symbol und Wort.</p>
+<p class="lead">Eine Notice ist eine Meldung auf der Seite. Sie sagt dir, dass etwas schiefging, Vorsicht nötig ist, etwas wissenswert ist oder geklappt hat. Die fünfte Art ist für Botschaften des Vereins: Sie sagt, dass etwas wichtig ist. Jede Notice zeigt ihre Art dreifach: mit Farbe, Symbol und Wort.</p>
 
 Status: Entwurf. Aussehen und Schnittstelle können sich bis zur Prüfung durch den Verein noch ändern.
 
-<figure class="example"><div class="example-stage"><div class="notice notice-error"><p class="notice-label">Fehler</p><p class="notice-title">Der Antrag wurde nicht gesendet.</p><p>Die Verbindung ist abgebrochen. Deine Eingaben bleiben erhalten. Versuch es in ein paar Minuten noch einmal.</p></div></div><figcaption class="example-caption">Eine Meldung der Art „Fehler“ mit Titel und Text.</figcaption></figure>
+<figure class="example"><div class="example-stage"><div class="notice notice-error"><p class="notice-label">Fehler</p><p class="notice-title">Der Antrag wurde nicht gesendet.</p><p>Die Verbindung ist abgebrochen. Deine Eingaben bleiben erhalten. Versuch es in ein paar Minuten noch einmal.</p></div></div><figcaption class="example-caption">Eine Notice der Art „Fehler“ mit Titel und Text.</figcaption></figure>
 
 ## Wann verwenden
 
-Nimm eine Meldung, wenn eine Person etwas wissen muss, das über den normalen Inhalt hinausgeht:
+Nimm eine Notice, wenn eine Person etwas wissen muss, das über den normalen Inhalt hinausgeht:
 
 - nach einer Aktion, um das Ergebnis zu melden: Es hat geklappt, oder es hat nicht geklappt
 - vor einer Aktion, die Folgen hat, die man nicht rückgängig machen kann
@@ -24,18 +24,18 @@ Nimm eine Meldung, wenn eine Person etwas wissen muss, das über den normalen In
 
 ## Wann nicht verwenden
 
-- Für Fehler in einem einzelnen Formularfeld: Die Fehlermeldung steht direkt am Feld, wie beim [Textfeld](/komponenten/textfeld). Eine Meldung oben im Formular fasst die Fehler nur zusammen. Diese Fehlerübersicht ist noch in Planung.
-- Für Werbung, Spendenaufrufe oder Einladungen: Dafür gibt es das betonte Band mit einem Aufruf. Eine Meldung ist kein Werbeplatz. Wer sie zu oft sieht, übersieht sie, wenn es darauf ankommt.
+- Für Fehler in einem einzelnen Formularfeld: Die Fehlermeldung steht direkt am Feld, wie beim [Text Field](/komponenten/text-field). Eine Notice oben im Formular fasst die Fehler nur zusammen. Diese Übersicht, die Error Summary, ist noch in Planung.
+- Für Werbung, Spendenaufrufe oder Einladungen: Dafür gibt es das betonte Band mit einem Aufruf. Eine Notice ist kein Werbeplatz. Wer sie zu oft sieht, übersieht sie, wenn es darauf ankommt.
 - Für Zitate und hervorgehobene Sätze: Dafür gibt es das Zitat und die Markierung in den [Bausteinen](/digital/bausteine).
 - Für kurze Einblendungen am Rand des Bildschirms, sogenannte Toasts: Sie folgen in einer späteren Etappe. Auch sie verschwinden nie von selbst.
 - „Wichtig“ in einem Formular oder neben einer Fehlermeldung: Eine Botschaft des Vereins steht oben auf der Seite, ein Fehler dort, wo er passiert ist.
-- Mehrere Meldungen untereinander: Fasse sie zu einer zusammen. Drei Meldungen untereinander sagen: Hier ist alles dringend.
+- Mehrere Notices untereinander: Fasse sie zu einer zusammen. Drei Notices untereinander sagen: Hier ist alles dringend.
 
 ## Anatomie
 
-<figure class="example"><div class="example-stage"><div class="notice notice-error"><p class="notice-label">Fehler</p><p class="notice-title">Der Antrag wurde nicht gesendet.</p><p>Die Verbindung ist abgebrochen. Deine Eingaben bleiben erhalten.</p><div class="actions"><button type="button" class="button-secondary">Noch einmal senden</button></div></div></div><figcaption class="example-caption">Eine Meldung mit allen Teilen: Leiste, Fläche, Symbol, Art, Titel, Text und Aktion.</figcaption></figure>
+<figure class="example"><div class="example-stage"><div class="notice notice-error"><p class="notice-label">Fehler</p><p class="notice-title">Der Antrag wurde nicht gesendet.</p><p>Die Verbindung ist abgebrochen. Deine Eingaben bleiben erhalten.</p><div class="actions"><button type="button" class="button-secondary">Noch einmal senden</button></div></div></div><figcaption class="example-caption">Eine Notice mit allen Teilen: Leiste, Fläche, Symbol, Art, Titel, Text und Aktion.</figcaption></figure>
 
-1. Leiste (<span lang="en">bar</span>): 4&#8239;px breit, am Anfang der Meldung, in der Farbe der Art. Wie beim Zitat hebt die Leiste die Meldung vom übrigen Text ab.
+1. Leiste (<span lang="en">bar</span>): 4&#8239;px breit, am Anfang der Notice, in der Farbe der Art. Wie beim Zitat hebt die Leiste die Notice vom übrigen Text ab.
 2. Fläche (<span lang="en">surface</span>): leicht getönt in der Farbe der Art, bei „Wichtig“ Neutral 50, ein sehr helles Grau. Im dunklen Modus ist sie bei allen Arten Neutral 900.
 3. Symbol (<span lang="en">icon</span>): steht vor der Art, in der Farbe der Art.
 4. Art (<span lang="en">label</span>): das Wort „Fehler“, „Achtung“, „Hinweis“, „Erledigt“ oder „Wichtig“. Es ist gebaut wie eine Dachzeile: klein, in Semibold und in Großbuchstaben. Wo eine Dachzeile ihren Streifen hat, steht hier das Symbol. Ist der Titel eine Überschrift, steht das Wort in ihr (siehe [Verhalten](#verhalten)).
@@ -59,7 +59,7 @@ Es gibt fünf Arten. Jede hat eine Farbe, ein Symbol und ein Wort. Farbe und Fl�
 
 ### Die Farben von „Wichtig“
 
-„Wichtig“ ist die Stimme des Vereins. Darum tragen Leiste und Symbol Farben der Marke: im hellen Modus und auf Papier Marineblau, im dunklen Modus das Gelb aus dem Logo. Die Fläche ist im hellen Modus Neutral 50, ein sehr helles Grau, im dunklen Modus wie bei allen Arten Neutral 900. So bleibt „Wichtig“ ebenso ruhig wie die anderen Meldungen. Grau ist die Fläche, weil getönte Flächen in Rot, Bernstein, Blau und Grün schon den anderen vier Arten gehören. Gelb ist bei uns nie eine Warnfarbe, Warnungen bekommen Bernstein.
+„Wichtig“ ist die Stimme des Vereins. Darum tragen Leiste und Symbol Farben der Marke: im hellen Modus und auf Papier Marineblau, im dunklen Modus das Gelb aus dem Logo. Die Fläche ist im hellen Modus Neutral 50, ein sehr helles Grau, im dunklen Modus wie bei allen Arten Neutral 900. So bleibt „Wichtig“ ebenso ruhig wie die anderen Notices. Grau ist die Fläche, weil getönte Flächen in Rot, Bernstein, Blau und Grün schon den anderen vier Arten gehören. Gelb ist bei uns nie eine Warnfarbe, Warnungen bekommen Bernstein.
 
 Wer Farben nicht unterscheiden kann, erkennt „Wichtig“ an Symbol und Wort. Das Symbol ist die Sprechblase aus dem Logo mit einem Ausrufezeichen. Dieses Symbol gibt es nur bei „Wichtig“.
 
@@ -67,57 +67,57 @@ Die Farben von „Wichtig“ hat der Verein so beschlossen (Entscheidung D&#8209
 
 ## Größen und Abstände
 
-Es gibt eine Größe. Die Meldung ist so breit wie ihr Platz im Layout. Ihr Text wird nie breiter als eine gut lesbare Zeile (Lesebreite). Innen hat sie oben und unten 20&#8239;px Abstand und an den Seiten 16&#8239;px, damit lange Wörter auch auf schmalen Bildschirmen Platz haben. Ab 640&#8239;px Bildschirmbreite sind es 24&#8239;px oben und unten und 28 bis 32&#8239;px an den Seiten. Zwischen Art, Titel und Text liegen 8&#8239;px.
+Es gibt eine Größe. Die Notice ist so breit wie ihr Platz im Layout. Ihr Text wird nie breiter als eine gut lesbare Zeile (Lesebreite). Innen hat sie oben und unten 20&#8239;px Abstand und an den Seiten 16&#8239;px, damit lange Wörter auch auf schmalen Bildschirmen Platz haben. Ab 640&#8239;px Bildschirmbreite sind es 24&#8239;px oben und unten und 28 bis 32&#8239;px an den Seiten. In Fenstern unter 20&#8239;rem Breite, etwa auf einem Smartphone mit doppelter Textgröße, sind es an den Seiten 0,5&#8239;rem, und das Symbol steht über der Art. Zwischen Art, Titel und Text liegen 8&#8239;px.
 
-Das Symbol ist 24&#8239;px groß und wächst mit der Schrift. Eine Meldung hat keine feste Höhe: Bei 200&#8239;% Textgröße wird sie höher, nichts wird abgeschnitten.
+Das Symbol ist 24&#8239;px groß und wächst mit der Schrift. Eine Notice hat keine feste Höhe: Bei 200&#8239;% Textgröße wird sie höher, nichts wird abgeschnitten.
 
 ## Zustände
 
-Eine Meldung selbst hat keine Zustände wie „Zeiger darüber“ oder „gedrückt“, und weder „nicht verfügbar“ noch „schreibgeschützt“: Sie ist Text, den man nur liest. Links und Buttons in ihr haben ihre eigenen Zustände und passen sich der Fläche an. Links sind auf allen fünf Flächen marineblau (Blau 800), im dunklen Modus Blau 300. Unter dem Mauszeiger werden sie dunkler (Blau 900), im dunklen Modus weiß, und ihre Unterstreichung wird stärker.
+Eine Notice selbst hat keine Zustände wie „Zeiger darüber“ oder „gedrückt“, und weder „nicht verfügbar“ noch „schreibgeschützt“: Sie ist Text, den man nur liest. Links und Buttons in ihr haben ihre eigenen Zustände und passen sich der Fläche an. Links sind auf allen fünf Flächen marineblau (Blau 800), im dunklen Modus Blau 300. Unter dem Mauszeiger werden sie dunkler (Blau 900), im dunklen Modus weiß, und ihre Unterstreichung wird stärker.
 
-Eine Meldung bleibt stehen, bis ihr Anlass vorbei ist. Eine Meldung der Art „Fehler“ verschwindet, wenn der Fehler behoben ist. Ein Button zum Schließen für Hinweise und Erfolgsmeldungen folgt in der nächsten Etappe, zusammen mit dem Tooltip für Buttons, die nur ein Symbol zeigen.
+Eine Notice bleibt stehen, bis ihr Anlass vorbei ist. Eine Notice der Art „Fehler“ verschwindet, wenn der Fehler behoben ist. Ein Button zum Schließen für Hinweise und Erfolgsmeldungen ist geplant, zusammen mit dem Tooltip für Buttons, die nur ein Symbol zeigen.
 
 ### Dunkler Modus, Kontrastmodi und Druck
 
 - Im dunklen Modus ist die Fläche Neutral 900. Leiste und Symbol nehmen die hellen Statusfarben, etwa Rot 300, bei „Wichtig“ das Gelb des Logos.
-- In den Kontrastmodi von Windows entfällt die Fläche. Ein Rahmen in der Systemfarbe hält die Meldung zusammen, Leiste und Symbol erscheinen in der Systemtextfarbe. Das Wort sagt weiterhin, um welche Art es geht.
-- Im Druck bleiben Fläche, Leiste und Symbol erhalten, denn sie tragen Bedeutung. Eine Meldung wird nie über zwei Seiten getrennt.
+- In den Kontrastmodi von Windows entfällt die Fläche. Ein Rahmen in der Systemfarbe hält die Notice zusammen, Leiste und Symbol erscheinen in der Systemtextfarbe. Das Wort sagt weiterhin, um welche Art es geht.
+- Im Druck bleiben Fläche, Leiste und Symbol erhalten, denn sie tragen Bedeutung. Eine Notice wird nie über zwei Seiten getrennt.
 
 ## Verhalten
 
-Wie eine Meldung sich verhält, hängt davon ab, wann sie erscheint.
+Wie eine Notice sich verhält, hängt davon ab, wann sie erscheint.
 
-### Die Meldung steht beim Laden schon auf der Seite
+### Die Notice steht beim Laden schon auf der Seite {#die-meldung-steht-beim-laden-schon-auf-der-seite}
 
-Dann ist sie normaler Inhalt und braucht keine ARIA-Rolle (`role`). Steht sie für sich, etwa „Wichtig“ oben auf einer Seite, wird ihr Titel eine Überschrift (`<h2 class="notice-title">`). Das Wort der Art steht dann in der Überschrift. So finden Menschen mit Screenreader die Meldung über die Liste der Überschriften, mit ihrer Art: „Wichtig: Die Mitgliederversammlung findet online statt.“
+Dann ist sie normaler Inhalt und braucht keine ARIA-Rolle (`role`). Steht sie für sich, etwa „Wichtig“ oben auf einer Seite, wird ihr Titel eine Überschrift (`<h2 class="notice-title">`). Das Wort der Art steht dann in der Überschrift. So finden Menschen mit Screenreader die Notice über die Liste der Überschriften, mit ihrer Art: „Wichtig: Die Mitgliederversammlung findet online statt.“
 
-### Die Meldung erscheint nach einer Aktion
+### Die Notice erscheint nach einer Aktion {#die-meldung-erscheint-nach-einer-aktion}
 
 Dann muss der Screenreader sie vorlesen, ohne dass jemand danach sucht:
 
 - Fehler, die sofort Aufmerksamkeit brauchen, stehen in einem Bereich mit `role="alert"`. Der Screenreader unterbricht dafür, was er gerade vorliest.
-- Alle anderen Meldungen stehen in einem Bereich mit `role="status"`. Der Screenreader liest sie vor, sobald er fertig ist.
-- Der Bereich steht schon beim Laden leer im HTML. Das Skript schreibt die Meldung erst hinein, wenn sie gebraucht wird. Fügt das Skript den Bereich zusammen mit der Meldung ein, lesen manche Screenreader sie nicht vor.
+- Alle anderen Notices stehen in einem Bereich mit `role="status"`. Der Screenreader liest sie vor, sobald er fertig ist.
+- Der Bereich steht schon beim Laden leer im HTML. Das Skript schreibt die Notice erst hinein, wenn sie gebraucht wird. Fügt das Skript den Bereich zusammen mit der Notice ein, lesen manche Screenreader sie nicht vor.
 - Der Fokus bleibt, wo er ist. Wer gerade tippt, wird nicht herausgerissen.
 
 ### Das Formular wurde mit Fehlern abgeschickt
 
-Dann steht oben im Formular eine Fehlerübersicht, und der Fokus springt auf sie (`tabindex="-1"`). Sie nennt jeden Fehler und verlinkt auf das Feld. Diese Fehlerübersicht wird eine eigene Komponente.
+Dann steht oben im Formular eine Übersicht der Fehler, die Error Summary, und der Fokus springt auf sie (`tabindex="-1"`). Sie nennt jeden Fehler und verlinkt auf das Feld. Die Error Summary wird eine eigene Komponente.
 
-### Für alle Meldungen
+### Für alle Notices {#fur-alle-meldungen}
 
-Meldungen verschwinden nie von selbst. Wer langsam liest, eine Vergrößerung nutzt oder gerade woanders hinschaut, würde sie sonst verpassen. Bewegung gibt es nicht: Meldungen erscheinen ohne Animation.
+Notices verschwinden nie von selbst. Wer langsam liest, eine Vergrößerung nutzt oder gerade woanders hinschaut, würde sie sonst verpassen. Bewegung gibt es nicht: Notices erscheinen ohne Animation.
 
 | Taste | Wirkung |
 | --- | --- |
-| Tabulatortaste | Fokus auf den nächsten Link oder Button in der Meldung. Die Meldung selbst bekommt keinen Fokus. Nur die Fehlerübersicht bekommt ihn, wenn ein Formular mit Fehlern abgeschickt wurde. |
+| Tabulatortaste | Fokus auf den nächsten Link oder Button in der Notice. Die Notice selbst bekommt keinen Fokus. Nur die Error Summary bekommt ihn, wenn ein Formular mit Fehlern abgeschickt wurde. |
 | Eingabetaste, Leertaste | Wie bei Links und Buttons üblich |
 
 ## Barrierefreiheit
 
 ### Farbe, Symbol und Wort
 
-Das Wort der Art steht im Text der Meldung. Screenreader lesen es vor: „Fehler. Der Antrag wurde nicht gesendet.“ Je nach Browser bekommen sie das Wort in Großbuchstaben, so wie es auf dem Bildschirm steht. Darum ist es immer ein ganzes Wort, nie eine Abkürzung. Das Symbol hilft beim Sehen und ist für Screenreader verborgen, denn das Wort sagt dasselbe. Die Farbe ist die dritte Hilfe, nie die einzige.
+Das Wort der Art steht im Text der Notice. Screenreader lesen es vor: „Fehler. Der Antrag wurde nicht gesendet.“ Je nach Browser bekommen sie das Wort in Großbuchstaben, so wie es auf dem Bildschirm steht. Darum ist es immer ein ganzes Wort, nie eine Abkürzung. Das Symbol hilft beim Sehen und ist für Screenreader verborgen, denn das Wort sagt dasselbe. Die Farbe ist die dritte Hilfe, nie die einzige.
 
 ### Kontraste
 
@@ -136,7 +136,7 @@ Text, Art und Titel stehen in der normalen Textfarbe. Auf ihrer eigenen getönte
 | Leiste und Symbol (`red-300`, `amber-300`, `blue-300`, `green-300`) auf `neutral-900` | dunkel | 7,3 bis 9,2&#8239;:&#8239;1 | 3&#8239;:&#8239;1 |
 | Leiste und Symbol von „Wichtig“ `yellow` auf `neutral-900` | dunkel | 11,4&#8239;:&#8239;1 | 3&#8239;:&#8239;1 |
 
-Diese Werte prüfen die automatischen Tests bei jeder Änderung, für alle fünf Flächen, auch für Links, Buttons und Fokusrahmen in der Meldung.
+Diese Werte prüfen die automatischen Tests bei jeder Änderung, für alle fünf Flächen, auch für Links, Buttons und Fokusrahmen in der Notice.
 
 ### Angestrebte Erfolgskriterien
 
@@ -148,7 +148,7 @@ WCAG&nbsp;2.2: 1.3.1 Info und Beziehungen, 1.4.1 Benutzung von Farbe, 1.4.6 Kont
 - Der Text sagt, was die Person jetzt tun kann: „Versuch es in ein paar Minuten noch einmal.“ Wenn es nichts zu tun gibt, sag auch das.
 - Fehler sind Sache des Systems, nicht der Person (Prinzip 8). Also nicht „Du hast eine ungültige Eingabe gemacht“, sondern „Gib die E-Mail-Adresse mit @ ein, etwa name@example.org.“
 - Ruhig bleiben: kein „Ups!“, keine Witze, keine Ausrufezeichen. Wer gerade einen Fehler erlebt, will eine Lösung, keine Unterhaltung.
-- Kurz bleiben: Titel und ein bis zwei Sätze. Was länger ist, gehört auf eine eigene Seite, auf die die Meldung verlinkt.
+- Kurz bleiben: Titel und ein bis zwei Sätze. Was länger ist, gehört auf eine eigene Seite, auf die die Notice verlinkt.
 - Nimm die festen Wörter für die Art. Bei Erfolg darf das Wort genauer sein, etwa „Gespeichert“ oder „Gesendet“.
 - Ein Fehlercode steht am Ende in Klammern, damit man ihn bei Rückfragen nennen kann: „(Fehlercode 503)“.
 
@@ -157,9 +157,9 @@ WCAG&nbsp;2.2: 1.3.1 Info und Beziehungen, 1.4.1 Benutzung von Farbe, 1.4.6 Kont
 | So | Nicht so |
 | --- | --- |
 | „Fehler“ mit Symbol und Titel „Der Antrag wurde nicht gesendet.“ | Nur ein roter Rahmen um das Formular |
-| Eine Meldung, die drei Fehler zusammenfasst | Drei Meldungen übereinander |
-| Die Meldung bleibt stehen, bis der Fehler behoben ist | Die Meldung verschwindet nach fünf Sekunden |
-| Ein leerer Bereich mit `role="status"` steht im HTML, das Skript füllt ihn | Das Skript fügt den Bereich samt Meldung ein |
+| Eine Notice, die drei Fehler zusammenfasst | Drei Notices übereinander |
+| Die Notice bleibt stehen, bis der Fehler behoben ist | Die Notice verschwindet nach fünf Sekunden |
+| Ein leerer Bereich mit `role="status"` steht im HTML, das Skript füllt ihn | Das Skript fügt den Bereich samt Notice ein |
 | `role="alert"` nur für dringende Fehler | `role="alert"` für jede Erfolgsmeldung |
 | „Wichtig“ für eine verlegte Mitgliederversammlung | „Wichtig“ für einen Spendenaufruf |
 | „Gib die E-Mail-Adresse mit @ ein, etwa name@example.org.“ | „Ungültige Eingabe!“ |
@@ -170,12 +170,12 @@ Die Klassen liegen im Paket `@digitale-barrierefreiheit/css`.
 
 | Klasse oder Attribut | Wirkung |
 | --- | --- |
-| `.notice` | Die Meldung. Immer zusammen mit genau einer Art. |
+| `.notice` | Die Notice. Immer zusammen mit genau einer Art. |
 | `.notice-error`, `.notice-warning`, `.notice-info`, `.notice-success`, `.notice-important` | Die Art: Fläche, Leiste, Symbol und Farbrollen für den Inhalt |
 | `.notice-label` | Das Wort der Art mit dem Symbol davor. In einer Überschrift steht es als `<span>` in ihr. |
-| `.notice-title` | Der Titel, auch auf `<h2>` bis `<h4>`; er behält die Größe der Meldung. Als Überschrift enthält er das Wort der Art. |
+| `.notice-title` | Der Titel, auch auf `<h2>` bis `<h4>`; er behält die Größe der Notice. Als Überschrift enthält er das Wort der Art. |
 | `.actions` | Reihe aus Buttons oder Links unter dem Text |
-| `role="status"`, `role="alert"` | Nur auf dem Bereich, in den ein Skript Meldungen schreibt |
+| `role="status"`, `role="alert"` | Nur auf dem Bereich, in den ein Skript Notices schreibt |
 
 ```html
 <!-- Steht beim Laden auf der Seite -->
@@ -196,7 +196,7 @@ Die Klassen liegen im Paket `@digitale-barrierefreiheit/css`.
      Der Bereich steht leer im HTML … -->
 <div role="status" id="meldungen"></div>
 
-<!-- … und das Skript schreibt die Meldung hinein. -->
+<!-- … und das Skript schreibt die Notice hinein. -->
 <div role="status" id="meldungen">
   <div class="notice notice-success">
     <p class="notice-label">Erledigt</p>
@@ -225,7 +225,7 @@ Die Klassen liegen im Paket `@digitale-barrierefreiheit/css`.
 </div>
 ```
 
-Die Rolle steht auf dem äußeren Bereich, nicht auf der Meldung. So bleibt der Bereich bestehen, auch wenn die Meldung wechselt oder verschwindet.
+Die Rolle steht auf dem äußeren Bereich, nicht auf der Notice. So bleibt der Bereich bestehen, auch wenn die Notice wechselt oder verschwindet.
 
 ## Schnittstelle: Vue und Nuxt
 
@@ -278,15 +278,15 @@ defineSlots<{
 | `type` | Prop | `'error' \| 'warning' \| 'info' \| 'success' \| 'important'` | – | Pflicht. Die Art; `error` ergibt `.notice-error` und so weiter |
 | `title` | Prop | `string` | – | Der Titel |
 | `label` | Prop | `string` | Wort der Art | Ein genaueres Wort, etwa „Gespeichert“ statt „Erledigt“. Es muss die Art eindeutig nennen. |
-| `headingLevel` | Prop | `2 \| 3 \| 4` | – | Macht den Titel zur Überschrift `<h2>` bis `<h4>`, wenn die Meldung für sich steht. Das Wort der Art steht dann in der Überschrift. |
-| `live` | Prop | `'off' \| 'polite' \| 'assertive'` | `'off'` | `polite` ergibt `role="status"`, `assertive` ergibt `role="alert"` auf einem Bereich um die Meldung |
-| `open` | Model | `boolean` | `true` | Ob die Meldung zu sehen ist. Mit `live` bleibt der Bereich auch bei `false` im DOM; nur die Meldung darin erscheint und verschwindet. |
+| `headingLevel` | Prop | `2 \| 3 \| 4` | – | Macht den Titel zur Überschrift `<h2>` bis `<h4>`, wenn die Notice für sich steht. Das Wort der Art steht dann in der Überschrift. |
+| `live` | Prop | `'off' \| 'polite' \| 'assertive'` | `'off'` | `polite` ergibt `role="status"`, `assertive` ergibt `role="alert"` auf einem Bereich um die Notice |
+| `open` | Model | `boolean` | `true` | Ob die Notice zu sehen ist. Mit `live` bleibt der Bereich auch bei `false` im DOM; nur die Notice darin erscheint und verschwindet. |
 | `default` | Slot | – | – | Der Text |
 | `actions` | Slot | – | – | Buttons oder Links unter dem Text |
 
-Steuere eine Meldung mit `live` über `v-model:open`, nicht mit `v-if` an der Komponente. Mit `v-if` würde der Bereich zusammen mit der Meldung eingefügt, und manche Screenreader würden sie nicht vorlesen.
+Steuere eine Notice mit `live` über `v-model:open`, nicht mit `v-if` an der Komponente. Mit `v-if` würde der Bereich zusammen mit der Notice eingefügt, und manche Screenreader würden sie nicht vorlesen.
 
-Einen Timer, der die Meldung schließt, gibt es bewusst nicht.
+Einen Timer, der die Notice schließt, gibt es bewusst nicht.
 
 ## Schnittstelle: Jetpack Compose
 
@@ -333,10 +333,10 @@ DbfNotice(
 
 - Material&nbsp;3 hat keine Komponente für Meldungen. `DbfNotice` baut auf `Surface` auf, mit den Farben aus den Tokens, etwa `DbfTokens.LightRoles.errorSurface` und `DbfTokens.DarkRoles.errorSurface`.
 - Die Leiste ist 4&#8239;dp breit (`DbfTokens.Sizes.borderAccent`) und steht am Anfang. `Start` folgt der Leserichtung.
-- `liveRegion` lässt TalkBack Änderungen vorlesen: `Polite` für die meisten Meldungen, `Assertive` nur für dringende Fehler.
+- `liveRegion` lässt TalkBack Änderungen vorlesen: `Polite` für die meisten Notices, `Assertive` nur für dringende Fehler.
 - Wort der Art und Titel bilden zusammen die Überschrift: ein Element um beide mit `Modifier.semantics(mergeDescendants = true) { heading() }`. Das Symbol hat `contentDescription = null`, denn das Wort der Art steht im Text.
 - Das Symbol ist 1,5&#8209;mal so groß wie die Schrift der Art (`DbfTokens.Icon.scaleStatus`), also in `sp`, damit es mit der Schrift wächst. Es kommt als `ImageVector` aus denselben SVG-Dateien wie im Web.
-- Die Schrift ist in `sp` gesetzt und wächst bis 200&#8239;%. Die Meldung hat keine feste Höhe.
+- Die Schrift ist in `sp` gesetzt und wächst bis 200&#8239;%. Die Notice hat keine feste Höhe.
 
 ## Schnittstelle: SwiftUI
 
@@ -379,7 +379,7 @@ public struct DbfNotice<
 - Die Fläche ist immer deckend, nie Liquid Glass.
 - Die Leiste liegt mit `.overlay(alignment: .leading)` am Anfang. `Leading` folgt der Leserichtung.
 - Wort der Art und Titel bilden zusammen die Überschrift: `.accessibilityElement(children: .combine)` und `.accessibilityAddTraits(.isHeader)` um beide. Das Symbol bekommt `.accessibilityHidden(true)`.
-- Erscheint eine Meldung nach einer Aktion, liest VoiceOver sie über `AccessibilityNotification.Announcement` vor, mit dem Wort der Art am Anfang: „Fehler: Der Antrag wurde nicht gesendet.“ Dringende Fehler bekommen dabei die hohe Priorität (`accessibilitySpeechAnnouncementPriority = .high`).
+- Erscheint eine Notice nach einer Aktion, liest VoiceOver sie über `AccessibilityNotification.Announcement` vor, mit dem Wort der Art am Anfang: „Fehler: Der Antrag wurde nicht gesendet.“ Dringende Fehler bekommen dabei die hohe Priorität (`accessibilitySpeechAnnouncementPriority = .high`).
 - Schrift und Symbol wachsen mit <span lang="en">Dynamic Type</span>, das Symbol über `@ScaledMetric(relativeTo: .body)`.
 
 ## Verwendete Design-Tokens
@@ -400,12 +400,12 @@ Mehr zu Tokens und Farbrollen auf der Seite [Design-Tokens](/digital/tokens) und
 
 ## Verwandte Komponenten
 
-- [Button](/komponenten/button) – für Aktionen in einer Meldung
+- [Button](/komponenten/button) – für Aktionen in einer Notice
 - [Symbole](/marke/symbole) – die fünf Symbole der Arten
-- [Textfeld](/komponenten/textfeld) – zeigt Fehler direkt am Feld
-- Fehlerübersicht – fasst die Fehler eines Formulars zusammen (geplant)
+- [Text Field](/komponenten/text-field){lang=en} – zeigt Fehler direkt am Feld
+- <span lang="en">Error Summary</span> – fasst die Fehler eines Formulars zusammen (geplant)
 - Toast – kurze Rückmeldung am Bildschirmrand (geplant)
-- [Bausteine für Seiten](/digital/bausteine) – das Zitat, dessen Leiste die Meldung aufgreift, und das betonte Band für Aufrufe
+- [Bausteine für Seiten](/digital/bausteine) – das Zitat, dessen Leiste die Notice aufgreift, und das betonte Band für Aufrufe
 - [Alle Komponenten](/komponenten/) – Übersicht mit dem Status jeder Komponente
 
 ## Quellen

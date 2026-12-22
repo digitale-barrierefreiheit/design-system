@@ -2,7 +2,7 @@
   "color": {
     "role": {
       "$type": "color",
-      "$description": "Color roles on paper: no colored areas except the tinted surfaces of notices, whose color carries meaning; links in text color.",
+      "$description": "Color roles on paper: no colored areas except the tinted surfaces of notices, whose color carries meaning, and the fill of toggle buttons and segments that are on, which is their value (D-074); links in text color.",
       "background": {
         "$value": "{color.neutral.0}"
       },
@@ -20,7 +20,19 @@
       },
       "code-keyword": {
         "$value": "{color.brand.anthracite}",
-        "$description": "On paper, keywords and names in code samples take the color of text; only comments stay gray."
+        "$description": "On paper, all words in code samples take the color of text; only comments stay gray, and the names of the design system stay semibold."
+      },
+      "code-name": {
+        "$value": "{color.brand.anthracite}"
+      },
+      "code-attribute": {
+        "$value": "{color.brand.anthracite}"
+      },
+      "code-value": {
+        "$value": "{color.brand.anthracite}"
+      },
+      "code-own-name": {
+        "$value": "{color.brand.anthracite}"
       },
       "surface-emphasis": {
         "$value": "{color.neutral.0}"
@@ -75,6 +87,22 @@
       "on-action": {
         "$value": "{color.brand.anthracite}"
       },
+      "selected": {
+        "$value": "{color.blue.700}",
+        "$description": "Unlike the buttons, a toggle button or a segment that is on keeps its fill on paper, where it prints in forms and in the examples of the manual: the fill is its value, and one with a symbol shows it in no other way."
+      },
+      "selected-hover": {
+        "$value": "{color.blue.700}"
+      },
+      "on-selected": {
+        "$value": "{color.neutral.0}"
+      },
+      "selected-disabled": {
+        "$value": "{color.neutral.600}"
+      },
+      "on-selected-disabled": {
+        "$value": "{color.neutral.0}"
+      },
       "accent": {
         "$value": "{color.brand.yellow}"
       },
@@ -110,10 +138,10 @@
       "focus-outer": {
         "$value": "{color.brand.yellow}"
       },
-      "focus-fill": {
+      "focus-in-text": {
         "$value": "{color.neutral.950}"
       },
-      "focus-fill-text": {
+      "on-focus-in-text": {
         "$value": "{color.brand.yellow}"
       },
       "emphasis-text": {
@@ -131,10 +159,10 @@
       "emphasis-on-action": {
         "$value": "{color.brand.anthracite}"
       },
-      "emphasis-focus-fill": {
+      "emphasis-focus-in-text": {
         "$value": "{color.brand.yellow}"
       },
-      "emphasis-focus-fill-text": {
+      "emphasis-on-focus-in-text": {
         "$value": "{color.neutral.950}"
       },
       "error": {

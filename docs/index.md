@@ -25,7 +25,7 @@ title: Über dieses Design-System
       </div>
       <div>
         <dt>Echte Menschen, echte Inhalte</dt>
-        <dd>Wir zeigen Menschen mit Einschränkungen als Handelnde, nicht als Objekte von Mitleid. Fotos echter Menschen haben Vorrang, Bilder aus KI-Generatoren kennzeichnen wir. Zahlen nennen ihre Quelle.</dd>
+        <dd>Wir zeigen Menschen mit Einschränkungen als Handelnde, nicht als Objekte von Mitleid. Fotos echter Menschen haben Vorrang. Solange wir keine eigenen haben, zeichnen wir neue Bilder oder lassen sie von einem KI-Programm erzeugen. KI-Bilder kennzeichnen wir. Zahlen nennen ihre Quelle.</dd>
       </div>
     </dl>
   </div>

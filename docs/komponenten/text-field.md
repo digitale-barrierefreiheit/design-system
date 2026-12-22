@@ -1,26 +1,26 @@
 ---
-title: Textfeld
-description: Das Textfeld nimmt eine Zeile Text auf, etwa einen Namen oder eine E-Mail-Adresse – mit Beschriftung, Hilfetext und Fehlermeldung. Aussehen, Verhalten und Schnittstellen für Web, Vue, Android und iOS.
+title: Text Field
+description: Ein Text Field nimmt eine Zeile Text auf, etwa einen Namen oder eine E-Mail-Adresse – mit Beschriftung, Hilfetext und Fehlermeldung. Aussehen, Verhalten und Schnittstellen für Web, Vue, Android und iOS.
 status: entwurf
 platforms: [web, vue, compose, swiftui]
 ---
 
-# Textfeld
+# <span lang="en">Text Field</span>
 
-<p class="lead">In ein Textfeld schreibst du eine Zeile, etwa deinen Namen oder deine E-Mail-Adresse. Über dem Feld steht, was hineingehört. Stimmt etwas nicht, steht dort auch, was zu tun ist.</p>
+<p class="lead">Ein Text Field ist ein Eingabefeld für eine Zeile Text, etwa für deinen Namen oder deine E-Mail-Adresse. Über dem Feld steht, was hineingehört. Stimmt etwas nicht, steht dort auch, was zu tun ist.</p>
 
 Status: Entwurf. Aussehen und Schnittstelle können sich bis zur Prüfung durch den Verein noch ändern.
 
-<figure class="example"><div class="example-stage"><div class="field"><label class="field-label" for="textfeld-email">E-Mail-Adresse</label><p class="field-hint" id="textfeld-email-hint">Über diese Adresse erreichen wir dich zu deinem Antrag.</p><input class="field-input" id="textfeld-email" inputmode="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" aria-required="true" aria-invalid="false" aria-describedby="textfeld-email-hint"></div></div><figcaption class="example-caption">Ein Textfeld mit Beschriftung und Hilfetext.</figcaption></figure>
+<figure class="example"><div class="example-stage"><div class="field"><label class="field-label" for="textfeld-email">E-Mail-Adresse</label><p class="field-hint" id="textfeld-email-hint">Über diese Adresse erreichen wir dich zu deinem Antrag.</p><input class="field-input" id="textfeld-email" inputmode="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" aria-required="true" aria-invalid="false" aria-describedby="textfeld-email-hint"></div></div><figcaption class="example-caption">Ein Text Field mit Beschriftung und Hilfetext.</figcaption></figure>
 
 ## Wann verwenden
 
-Nimm ein Textfeld für eine Antwort, die in eine Zeile passt und für die es keine feste Auswahl gibt: Namen, E-Mail-Adressen, Telefonnummern, Postleitzahlen, Mitgliedsnummern.
+Nimm ein Text Field für eine Antwort, die in eine Zeile passt und für die es keine feste Auswahl gibt: Namen, E-Mail-Adressen, Telefonnummern, Postleitzahlen, Mitgliedsnummern.
 
 ## Wann nicht verwenden
 
-- Für längere Texte, etwa eine Nachricht, nimmst du ein mehrzeiliges Textfeld. Diese Komponente ist noch in Planung.
-- Für eine Auswahl aus wenigen Möglichkeiten nimmst du [Radiobuttons](/komponenten/radiobutton) oder [Checkboxen](/komponenten/checkbox). Für eine längere Liste ist eine Auswahlliste geplant.
+- Für längere Texte, etwa eine Nachricht, ist eine Text Area geplant, ein Eingabefeld mit mehreren Zeilen.
+- Für eine Auswahl aus wenigen Möglichkeiten nimmst du [Radio Buttons](/komponenten/radio-button) oder [Checkboxen](/komponenten/checkbox). Für eine längere Liste sind zwei Komponenten geplant: das Dropdown, das du aufklappst, und die Selection List, die immer offen ist.
 - Frag nur, was du wirklich wissen musst. Jedes Feld kostet Zeit und Kraft, und viele Menschen geben ungern mehr von sich preis als nötig.
 
 ## Anatomie
@@ -32,13 +32,13 @@ Nimm ein Textfeld für eine Antwort, die in eine Zeile passt und für die es kei
 3. Hilfetext (<span lang="en">hint</span>), optional: ein kurzer Satz, der beim Ausfüllen hilft, etwa zum Format. Er steht in der Farbe für Nebentext.
 4. Fehlermeldung (<span lang="en">error</span>), nur nach einer Prüfung: nennt das Feld und sagt, was nicht stimmt und was zu tun ist. Sie beginnt mit dem Symbol „Fehler“ und dem Wort „Fehler:“ und steht in der Farbe für Fehler, in Semibold.
 5. Eingabefeld (<span lang="en">input</span>): die Fläche, in die du schreibst, mit einem Rahmen von 2&#8239;px. Seine Ecken sind nicht gerundet: Rund ist im Design-System nur, was auch im Logo rund ist (siehe [Woran man unsere Gestaltung erkennt](/marke/prinzipien#woran-man-unsere-gestaltung-erkennt); Entscheidung D&#8209;069).
-6. Leiste (<span lang="en">bar</span>), nur bei einem Fehler: 4&#8239;px breit, in der Farbe für Fehler, am Anfang des ganzen Felds. Wie bei der [Meldung](/komponenten/meldung) hebt die Leiste das Feld mit dem Fehler vom übrigen Formular ab. Sie ragt in den Rand: So bleibt die Beschriftung auf der Linie der anderen Beschriftungen, und das Eingabefeld endet, wo die anderen enden.
+6. Leiste (<span lang="en">bar</span>), nur bei einem Fehler: 4&#8239;px breit, in der Farbe für Fehler, am Anfang des ganzen Felds. Wie bei der [Notice](/komponenten/notice) hebt die Leiste das Feld mit dem Fehler vom übrigen Formular ab. Sie ragt in den Rand: So bleibt die Beschriftung auf der Linie der anderen Beschriftungen, und das Eingabefeld endet, wo die anderen enden.
 
 Beschriftung, Hilfetext und Fehlermeldung stehen über dem Eingabefeld, in dieser Reihenfolge. So liest man sie, bevor man schreibt. Auf dem Smartphone verdeckt die Tastatur sie nicht, und die Vorschläge des Browsers zum automatischen Ausfüllen legen sich nicht darüber.
 
 ## Varianten
 
-Ein Textfeld gibt es in einer Form. Seine Breite verrät, wie lang die Antwort sein soll: Ein Feld für eine Postleitzahl, das über die ganze Seite reicht, verunsichert.
+Ein Text Field gibt es in einer Form. Seine Breite verrät, wie lang die Antwort sein soll: Ein Feld für eine Postleitzahl, das über die ganze Seite reicht, verunsichert.
 
 | Breite | So setzt du sie | Wofür |
 | --- | --- | --- |
@@ -53,13 +53,13 @@ Manche Browser können die Zahl aus `size` noch nicht in CSS lesen. Sie berechne
 
 ### Freiwillige Felder
 
-Manche Felder sind freiwillig. Nach Entscheidung D&#8209;068 sagt in einem längeren Formular die Überschrift jeder Gruppe von Feldern, ob ihre Angaben Pflicht oder freiwillig sind. So macht es der Mitgliedsantrag des Vereins schon: „Gesundheitliche Angaben (optional/freiwillig)“. Ein einzelnes freiwilliges Feld in einer Gruppe von Pflichtfeldern trägt „(freiwillig)“ in seiner Beschriftung, in Regular statt in Semibold. Pflichtfelder haben das Attribut `aria-required="true"`: Screenreader am Computer sagen dann „erforderlich“. Sternchen verwenden wir nicht: Screenreader lesen „Stern“, und nicht alle kennen seine Bedeutung. Ob es so bleibt, entscheidet der Verein noch.
+Manche Felder sind freiwillig. Nach Entscheidung D&#8209;068 sagt in einem längeren Formular die Überschrift jeder Gruppe von Feldern, ob ihre Angaben Pflicht oder freiwillig sind. So macht es der Mitgliedsantrag des Vereins schon: „Gesundheitliche Angaben (optional/freiwillig)“. Ein einzelnes freiwilliges Feld in einer Gruppe von Pflichtfeldern trägt „(freiwillig)“ in seiner Beschriftung, in Regular statt in Semibold. Pflichtfelder haben das Attribut `aria-required="true"`: Screenreader am Computer sagen dann „erforderlich“. Sternchen verwenden wir nicht: Screenreader lesen „Stern“, und nicht alle kennen seine Bedeutung.
 
 Eine Gruppe von Feldern ist ein Abschnitt des Formulars: ein `<fieldset>`, dessen `<legend>` die Überschrift trägt. Screenreader sagen sie an, sobald der Fokus in die Gruppe kommt. Eine Überschrift über der Gruppe, etwa ein `<h3>`, hört nicht, wer mit der Tabulatortaste von Feld zu Feld springt. Zwischen zwei Abschnitten bleibt doppelt so viel Platz wie zwischen zwei Feldern.
 
 Im Web fragt ein Feld nach Straße und Hausnummer zusammen. Dann füllt der Browser beide aus gespeicherten Daten aus (`autocomplete="address-line1"`). Getrennte Felder wie auf dem Papierantrag müsste man von Hand füllen.
 
-<figure class="example"><div class="example-stage"><div class="form"><fieldset class="form-section"><legend class="form-section-title">Anschrift (Pflichtangaben)</legend><div class="field"><label class="field-label" for="textfeld-strasse">Straße und Hausnummer</label><input class="field-input" id="textfeld-strasse" autocomplete="address-line1" spellcheck="false" aria-required="true" aria-invalid="false"></div><div class="field"><label class="field-label" for="textfeld-adresszusatz">Adresszusatz <span class="field-optional">(freiwillig)</span></label><p class="field-hint" id="textfeld-adresszusatz-hint">Etwa „Hinterhaus“ oder „bei Müller“.</p><input class="field-input" id="textfeld-adresszusatz" autocomplete="address-line2" spellcheck="false" aria-invalid="false" aria-describedby="textfeld-adresszusatz-hint"></div></fieldset></div></div><figcaption class="example-caption">Ein Abschnitt nach Vorschlag (d): Die Überschrift sagt, dass seine Angaben Pflicht sind. Das eine freiwillige Feld sagt es selbst.</figcaption></figure>
+<figure class="example"><div class="example-stage"><div class="form"><fieldset class="form-section"><legend class="form-section-title">Anschrift (Pflichtangaben)</legend><div class="field"><label class="field-label" for="textfeld-strasse">Straße und Hausnummer</label><input class="field-input" id="textfeld-strasse" autocomplete="address-line1" spellcheck="false" aria-required="true" aria-invalid="false"></div><div class="field"><label class="field-label" for="textfeld-adresszusatz">Adresszusatz <span class="field-optional">(freiwillig)</span></label><p class="field-hint" id="textfeld-adresszusatz-hint">Etwa „Hinterhaus“ oder „bei Müller“.</p><input class="field-input" id="textfeld-adresszusatz" autocomplete="address-line2" spellcheck="false" aria-invalid="false" aria-describedby="textfeld-adresszusatz-hint"></div></fieldset></div></div><figcaption class="example-caption">Ein Abschnitt eines Formulars: Die Überschrift sagt, dass seine Angaben Pflicht sind. Das eine freiwillige Feld sagt es selbst.</figcaption></figure>
 
 ## Größen und Abstände
 
@@ -77,7 +77,7 @@ Im Web fragt ein Feld nach Straße und Hausnummer zusammen. Dann füllt der Brow
 
 Abstände in rem wachsen mit der Textgröße: Bei 200&#8239;% Textgröße steht die Leiste 16&#8239;px vom Feld entfernt, auf breiteren Bildschirmen 24&#8239;px. Der Abstand bleibt immer größer als die 6&#8239;px, die der Fokusrahmen über das Eingabefeld hinausreicht. So berühren sich Fokusrahmen und Leiste nie.
 
-Ein Formular steht nur auf dem Hintergrund der Seite. Vor ihm bleiben mindestens 1,25&#8239;rem frei, so viel wie der Rand der Seite auf dem Smartphone: Dort hängt die Leiste. Auf einem Band oder in einer Meldung steht kein Formular. Auf ihren Flächen erreicht die Farbe für Fehler im hellen Modus keine 7&#8239;:&#8239;1, auf dem betonten Band nicht einmal 3&#8239;:&#8239;1. Außerdem hat eine Meldung schon eine eigene Leiste. Auch ein Bereich, der seinen Inhalt abschneidet, etwa eine Tabelle, die man seitlich verschiebt, würde die Leiste abschneiden.
+Ein Formular steht nur auf dem Hintergrund der Seite. Vor ihm bleiben mindestens 1,25&#8239;rem frei, so viel wie der Rand der Seite auf dem Smartphone: Dort hängt die Leiste. Auf einem Band oder in einer Notice steht kein Formular. Auf ihren Flächen erreicht die Farbe für Fehler im hellen Modus keine 7&#8239;:&#8239;1, auf dem betonten Band nicht einmal 3&#8239;:&#8239;1. Außerdem hat eine Notice schon eine eigene Leiste. Auch ein Bereich, der seinen Inhalt abschneidet, etwa eine Tabelle, die man seitlich verschiebt, würde die Leiste abschneiden.
 
 Die Schrift im Feld ist so groß wie der Fließtext, 18&#8239;px. Unter 16&#8239;px darf sie nie liegen: Sonst vergrößert Safari auf dem iPhone die Seite, sobald jemand das Feld antippt.
 
@@ -100,7 +100,7 @@ Beide Zustände, in denen man nicht schreiben kann, sind selten. Steht ein Wert 
 
 <figure class="example"><div class="example-stage" inert><div class="field"><label class="field-label" for="textfeld-fokus">Vorname</label><input class="field-input demo-focus" id="textfeld-fokus" autocomplete="given-name" spellcheck="false" aria-required="true" aria-invalid="false" value="Anna"></div></div><figcaption class="example-caption">Das Feld zeigt den Fokusrahmen dauerhaft, auch im Druck. An den Feldern der anderen Beispiele siehst du ihn mit der Tabulatortaste.</figcaption></figure>
 
-Ein Textfeld zeigt den Fokusrahmen auch, wenn du hineinklickst. Dann blinkt die Schreibmarke, und der Rahmen zeigt, in welchem Feld sie steht.
+Ein Text Field zeigt den Fokusrahmen auch, wenn du hineinklickst. Dann blinkt die Schreibmarke, und der Rahmen zeigt, in welchem Feld sie steht.
 
 ### Schreibgeschützt
 
@@ -115,6 +115,8 @@ Der Hilfetext sagt, warum sich der Wert nicht ändern lässt, und wenn es geht, 
 Ein Feld, das auf eine andere Antwort wartet, kann nicht verfügbar sein (`disabled`). Es bekommt eine graue Fläche, einen blassen Rahmen und Schrift in der Farbe für Nebentext, und die Tabulatortaste überspringt es. Der Hilfetext sagt, was es freigibt. Die WCAG nehmen nicht verfügbare Felder von den Kontrastanforderungen aus. Der Wert in einem solchen Feld erreicht trotzdem 6,5&#8239;:&#8239;1, im dunklen Modus 7,6&#8239;:&#8239;1.
 
 Anders als beim Button nimmst du hier `disabled`, nicht `aria-disabled`: In ein Feld mit `aria-disabled` kann man trotzdem schreiben. Lässt sich das Feld erst zeigen, wenn es gebraucht wird, ist das besser: Dann muss niemand ein graues Feld lesen und verstehen.
+
+Gibt eine Checkbox das Feld frei, macht ein Skript es verfügbar, sobald sie ausgewählt ist, und wieder nicht verfügbar, wenn jemand die Auswahl aufhebt. Das Skript prüft die Checkbox auch, wenn die Seite wieder erscheint (`pageshow`). Denn nach „Zurück“ stellt der Browser die Auswahl wieder her, ohne es der Seite zu melden.
 
 <figure class="example"><div class="example-stage"><div class="form"><fieldset class="field-group"><legend class="field-legend">Gesundheitliche Angaben <span class="field-optional">(freiwillig)</span></legend><div class="field-choices"><label class="field-choice"><input class="field-checkbox" type="checkbox" name="schwerbehinderung" value="ja" aria-invalid="false" data-enables="textfeld-gdb">Ich habe eine Schwerbehinderung</label></div></fieldset><div class="field"><label class="field-label" for="textfeld-gdb">Grad der Behinderung <span class="field-optional">(freiwillig)</span></label><p class="field-hint" id="textfeld-gdb-hint">Erst wenn du oben „Ich habe eine Schwerbehinderung“ auswählst, kannst du hier den Grad eintragen.</p><input class="field-input" id="textfeld-gdb" size="3" inputmode="numeric" disabled aria-describedby="textfeld-gdb-hint"></div></div></div><figcaption class="example-caption">Das Feld für den Grad der Behinderung ist nicht verfügbar, bis jemand die Checkbox darüber auswählt.</figcaption></figure>
 
@@ -134,7 +136,7 @@ Im dunklen Modus wird das Feld fast schwarz (Neutral 950), sein Rahmen grau (Neu
 
 Nach Entscheidung D&#8209;068 prüft ein Formular die Eingaben erst, wenn jemand es abschickt. Findet es Fehler, gilt:
 
-- Oben im Formular steht eine Fehlerübersicht, und der Fokus springt auf sie. Sie nennt jeden Fehler und verlinkt auf sein Feld (siehe [Verhalten der Meldung](/komponenten/meldung#verhalten)). Ein Link der Übersicht setzt den Fokus ins Feld und scrollt die Seite so, dass auch die Beschriftung zu sehen ist. Die Fehlerübersicht wird eine eigene Komponente.
+- Oben im Formular steht eine Übersicht der Fehler, die Error Summary, und der Fokus springt auf sie. Sie nennt jeden Fehler und verlinkt auf sein Feld (siehe [Verhalten der Notice](/komponenten/notice#verhalten)). Ein Link der Übersicht setzt den Fokus ins Feld und scrollt die Seite so, dass auch die Beschriftung zu sehen ist. Die Error Summary wird eine eigene Komponente.
 - Der Titel der Seite beginnt mit „Fehler:“. So hört man schon beim Laden der Seite, dass etwas nicht stimmt.
 - Jedes Feld mit einem Fehler zeigt seine Fehlermeldung, mit denselben Worten wie in der Übersicht.
 - Was jemand eingegeben hat, bleibt stehen, auch das Falsche. Niemand muss etwas zweimal schreiben.
@@ -213,7 +215,7 @@ WCAG&nbsp;2.2: 1.3.1 Info und Beziehungen, 1.3.5 Bestimmung des Eingabezwecks, 1
 | Die E-Mail-Adresse einmal erfragen und vor dem Absenden zum Prüfen zeigen | Die E-Mail-Adresse ein zweites Mal eingeben lassen |
 | `aria-required="true"` an Pflichtfeldern | `required`, mit dem Browser ein leeres Feld als ungültig melden |
 | Prüfen, wenn jemand das Formular abschickt (Entscheidung D&#8209;068) | Fehler zeigen, während jemand noch tippt |
-| Ein Formular auf dem Hintergrund der Seite | Ein Formular auf einem Band oder in einer Meldung |
+| Ein Formular auf dem Hintergrund der Seite | Ein Formular auf einem Band oder in einer Notice |
 
 ## Schnittstelle: CSS-Klassen
 
@@ -397,7 +399,7 @@ const value = defineModel<string>({ required: true })
 | `optional` | Prop | `boolean` | `false` | Setzt „(freiwillig)“ in die Beschriftung. Ohne `optional` bekommt das Feld `aria-required="true"` (Entscheidung D&#8209;068). |
 | `readonly` | Prop | `boolean` | `false` | [Schreibgeschützt](#schreibgeschützt): Das Feld sieht aus wie Text. Nur mit `hint`, der sagt, warum; fehlt er, warnt die Komponente beim Entwickeln. |
 | `disabled` | Prop | `boolean` | `false` | [Nicht verfügbar](#nicht-verfügbar). Nur mit `hint`, der sagt, was das Feld freigibt; fehlt er, warnt die Komponente beim Entwickeln. Mit `readonly` oder `disabled` bekommt das Feld weder `aria-required` noch `aria-invalid`. |
-| `inputmode` | Prop | `'text' \| 'email' \| 'tel' \| 'url' \| 'numeric'` | `'text'` | Art der Eingabe; sie wählt auf dem Smartphone die Tastatur. Das Eingabefeld bleibt ein Textfeld ohne Prüfung des Browsers. Bei `email` und `url` setzt die Komponente auch `autocapitalize="none"`, `autocorrect="off"` und `spellcheck="false"`. |
+| `inputmode` | Prop | `'text' \| 'email' \| 'tel' \| 'url' \| 'numeric'` | `'text'` | Art der Eingabe; sie wählt auf dem Smartphone die Tastatur. Das Eingabefeld bleibt ein einfaches Feld für Text, das der Browser nicht prüft. Bei `email` und `url` setzt die Komponente auch `autocapitalize="none"`, `autocorrect="off"` und `spellcheck="false"`. |
 | `size` | Prop | `number` | – | Breite in Zeichen, für Antworten mit bekannter Länge |
 | `v-model` | Model | `string` | – | Pflicht. Der Text im Feld |
 
@@ -512,11 +514,11 @@ Mehr zu Tokens und Farbrollen auf der Seite [Design-Tokens](/digital/tokens).
 ## Verwandte Komponenten
 
 - [Button](/komponenten/button) – schickt das Formular ab
-- [Meldung](/komponenten/meldung) – meldet, ob das Absenden geklappt hat
-- Fehlerübersicht – nennt oben im Formular alle Fehler und verlinkt auf ihre Felder (geplant)
-- Mehrzeiliges Textfeld – für längere Texte, etwa eine Nachricht (geplant)
-- [Checkbox](/komponenten/checkbox) und [Radiobutton](/komponenten/radiobutton) – für eine Auswahl aus wenigen Möglichkeiten
-- Auswahlliste – für eine Auswahl aus einer längeren Liste (geplant)
+- [Notice](/komponenten/notice){lang=en} – meldet, ob das Absenden geklappt hat
+- <span lang="en">Error Summary</span> – nennt oben im Formular alle Fehler und verlinkt auf ihre Felder (geplant)
+- <span lang="en">Text Area</span> – für längere Texte, etwa eine Nachricht (geplant)
+- [Checkbox](/komponenten/checkbox) und [Radio Button](/komponenten/radio-button){lang=en} – für eine Auswahl aus wenigen Möglichkeiten
+- Dropdown und <span lang="en">Selection List</span> – für eine Auswahl aus einer längeren Liste (geplant)
 - [Alle Komponenten](/komponenten/) – Übersicht mit dem Status jeder Komponente
 
 ## Quellen

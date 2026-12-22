@@ -35,7 +35,7 @@
 @custom-variant more-contrast (@media (prefers-contrast: more));
 
 /*
- * A link in running text (D-073): in a paragraph, a list item, a description, a table cell, a
+ * A link in running text (D-073, D-077): in a paragraph, a list item, a description, a table cell, a
  * caption or a quotation. A link that stands alone – in a link list, a navigation, the title of a
  * card – and a call to action or a button are not running text. Adds no specificity.
  */
@@ -60,27 +60,117 @@
 }
 
 /*
- * The focus of a link in running text (D-073): a fill instead of the ring of D-021. The ring reaches
- * 6 px beyond its link and covers punctuation right before and after it; the fill stays within the
- * link. It turns the box of the link from the color of its surface to Neutral 950 with yellow text,
- * or to yellow with Neutral 950 text on dark surfaces (14.2 : 1), so that it meets 2.4.13 as the
- * ring does; underline and symbols take the color of the text. A link that wraps gets a fill on
- * every line. Contrast themes drop fills: there the outline of D-067 marks the link, 2 px away from
- * it, in the system color of selection. Only the base styles apply it (base.css).
+ * The focus of a link in running text (D-077): the ring of D-021 at the size of text.
+ * That ring reaches 6 px beyond an element. Around a link it would cover the punctuation right after
+ * it and the end of the word before, because a word space is only 5 px wide. Here the inner line is
+ * 2 px wide and the outer one 1 px, together less than a word space. Below the link, where there is
+ * room, the inner line is 5 px high, in the place of the underline, and the outer one 2 px.
+ *
+ * The strong line below keeps the focus visible where sight is blurred. It lies as much deeper than
+ * the underline as that is thick, clear of the letters that reach below the line, and ends above the
+ * umlaut dots of the capitals in the next line. A second pair of shadows, moved down, draws it.
+ * Where a link wraps, the lines above its next row lie on it and leave 2 px of it.
+ *
+ * Shadows draw the ring, not an outline: an outline lies on top of everything, while the text after
+ * the link is painted over its shadows and stays readable. At its end the ring leaves room for a
+ * period or a comma: every line is drawn twice, the second time moved to the end by that room, and a
+ * shadow in the color of the surface, moved as far, keeps the room free. The link itself takes that
+ * color too, or the outer line of one row would run into the next row of a link that wraps. So the
+ * link keeps its size, and nothing in the paragraph moves. Padding that a negative margin takes back
+ * looks the same, but Firefox breaks lines before it counts the margin, and words moved to the next
+ * line.
+ *
+ * In text that runs from right to left, Chrome and Safari paint the text after a link before its
+ * shadows, which would hide a period. There, and around a link in such a language inside other text,
+ * only the lines above and below remain, exactly as wide as the link: nothing beside it is covered.
+ *
+ * What follows the link decides about the end of its ring, and CSS cannot see it. The markup says it
+ * in `data-followed-by`, which the program sets that renders the text, never an author by hand (the
+ * manual: docs/.vitepress/config.ts). Before a `space`, or where nothing follows, the ring lies close
+ * to the link. Before `punctuation` that fits into the room, its lines are as wide there as at the
+ * start. Without the attribute anything may follow, also the next word, whose first letter begins
+ * 6 px after the link: then the ring leaves room, and its inner line is half as wide at the end.
+ *
+ * The outer line has a color that the text can be read on: yellow under dark text, dark under white
+ * text, on the emphasis surface too. The roles `focus-in-text` and `on-focus-in-text` hold these pairs
+ * for every surface (Compose fills the link with them, D-073). Only a character right before the
+ * link is covered: texts put a word between a bracket and a link (docs/komponenten/link.md).
+ *
+ * Where a link wraps, the ring stays open: both rows read as one link. `box-decoration-break:
+ * clone` would close it, but switches off `text-wrap: pretty` in Safari, and the paragraph could
+ * wrap anew while the link has the focus. A `z-index` below the text would leave the bracket
+ * readable, but where the block of the link holds another block, the pointer no longer reaches it.
+ *
+ * Contrast themes would drop the shadows. There the link draws the system colors itself: the inner
+ * line in the color of selection, the outer one and the room in the color of the page. The outline
+ * of D-067 would cover most of a period or a bracket after the link. Only the base styles apply this
+ * utility (base.css).
  */
-@utility focus-fill {
+@utility focus-ring-in-text {
+  /* Where the inner line is drawn again at the end, and how far the second pair of shadows lies
+     lower. The outer line is twice as wide below. */
+  --dbf-focus-text-end: calc(var(--dbf-focus-text-room) - var(--dbf-focus-text-outline) / 2);
+  --dbf-focus-text-drop: calc(var(--dbf-focus-text-base) - var(--dbf-focus-text-outline));
+  --dbf-focus-text-drop-outer: calc(var(--dbf-focus-text-base) + var(--dbf-focus-text-halo) - 2 * var(--dbf-focus-text-outline));
   outline: none;
-  box-shadow: none;
-  background-color: var(--dbf-color-role-focus-fill);
-  color: var(--dbf-color-role-focus-fill-text);
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-  /* A demonstration of the focus prints with its fill: yellow text on white paper would vanish. */
+  text-decoration-line: none;
+  /* Above and below, padding of an inline box takes no part in the layout of its line. */
+  padding-block-end: var(--dbf-link-underline);
+  background-color: var(--dbf-color-role-background);
+  box-shadow:
+    var(--dbf-focus-text-room) 0 0 0 var(--dbf-color-role-background),
+    0 0 0 var(--dbf-focus-text-outline) var(--dbf-color-role-focus-in-text),
+    var(--dbf-focus-text-end) 0 0 var(--dbf-focus-text-outline) var(--dbf-color-role-focus-in-text),
+    0 var(--dbf-focus-text-drop) 0 var(--dbf-focus-text-outline) var(--dbf-color-role-focus-in-text),
+    var(--dbf-focus-text-end) var(--dbf-focus-text-drop) 0 var(--dbf-focus-text-outline) var(--dbf-color-role-focus-in-text),
+    0 0 0 var(--dbf-focus-text-halo) var(--dbf-color-role-on-focus-in-text),
+    var(--dbf-focus-text-room) 0 0 var(--dbf-focus-text-halo) var(--dbf-color-role-on-focus-in-text),
+    0 var(--dbf-focus-text-drop-outer) 0 var(--dbf-focus-text-halo) var(--dbf-color-role-on-focus-in-text),
+    var(--dbf-focus-text-room) var(--dbf-focus-text-drop-outer) 0 var(--dbf-focus-text-halo) var(--dbf-color-role-on-focus-in-text);
+  /* A demonstration of the focus prints with its ring. */
   print-color-adjust: exact;
 
+  &[data-followed-by] {
+    --dbf-focus-text-end: var(--dbf-focus-text-room);
+  }
+
+  &[data-followed-by='space'] {
+    --dbf-focus-text-room: 0rem;
+  }
+
+  /* The link or the text around it runs from right to left, or may do so (`auto`). Read from the
+     attribute, like the reading direction (base.css): build tools rewrite `:dir(rtl)` into a list
+     of languages. */
+  &:is([dir='rtl'], [dir='auto']),
+  :is([dir='rtl'], [dir='auto']) & {
+    box-shadow:
+      0 calc(-1 * var(--dbf-focus-text-outline)) 0 0 var(--dbf-color-role-focus-in-text),
+      0 var(--dbf-focus-text-base) 0 0 var(--dbf-color-role-focus-in-text),
+      0 calc(-1 * var(--dbf-focus-text-halo)) 0 0 var(--dbf-color-role-on-focus-in-text),
+      0 calc(var(--dbf-focus-text-base) + var(--dbf-focus-text-outline)) 0 0 var(--dbf-color-role-on-focus-in-text);
+  }
+
   @media (forced-colors: active) {
-    outline: var(--dbf-focus-outline) solid Highlight;
-    outline-offset: var(--dbf-focus-gap);
+    forced-color-adjust: none;
+    color: LinkText;
+    --dbf-color-role-background: Canvas;
+    --dbf-color-role-focus-in-text: Highlight;
+    --dbf-color-role-on-focus-in-text: Canvas;
+
+    &:visited {
+      color: VisitedText;
+    }
+
+    /* Selected words would otherwise take the browser's own colors instead of the theme's. */
+    &::selection {
+      background-color: Highlight;
+      color: HighlightText;
+    }
+
+    /* Only the link itself draws the system colors, not the code or the details inside it. */
+    > * {
+      forced-color-adjust: auto;
+    }
   }
 }
 
@@ -267,18 +357,19 @@
   --dbf-color-role-border-control: var(--dbf-color-role-emphasis-link);
   --dbf-color-role-ornament: var(--dbf-color-role-emphasis-ornament);
   --dbf-color-role-ornament-text: var(--dbf-color-role-emphasis-ornament);
+  /* The focus of a link in running text: yellow at the words and dark around it, as in dark mode,
+     because the white text after the link stands on the outer line (D-077). */
+  --dbf-color-role-focus-in-text: var(--dbf-color-role-emphasis-focus-in-text);
+  --dbf-color-role-on-focus-in-text: var(--dbf-color-role-emphasis-on-focus-in-text);
   /* Yellow behind white text would be unreadable: the marker turns deep gold (7 : 1). */
   --dbf-color-role-marker: var(--dbf-color-role-emphasis-marker);
-  /* The surface is dark in both modes: a link in its text shows its focus as a yellow fill. */
-  --dbf-color-role-focus-fill: var(--dbf-color-role-emphasis-focus-fill);
-  --dbf-color-role-focus-fill-text: var(--dbf-color-role-emphasis-focus-fill-text);
   /* The shadow of an emphasis card that stands apart: in dark mode a lighter edge of the navy layer
      in its own hue, Blue 800, where a gray edge would look like a plate out of register (D-072). */
   --dbf-color-role-shadow: var(--dbf-color-role-emphasis-shadow);
 }
 
 /*
- * A card with a shadow (D-072): in light mode and on paper its surface is the page's,
+ * A plain card (D-072): in light mode and on paper its surface is the page's,
  * in dark mode a step lighter (Neutral 900), on which the roles of the page keep their contrast.
  * Only the background changes, so that what draws in it – the halo of the focus indicator, the
  * covers of a table region – takes the card's surface.

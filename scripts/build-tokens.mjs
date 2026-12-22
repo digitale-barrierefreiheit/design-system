@@ -244,9 +244,12 @@ ${declarations(roles.print, '    ')}
 )
 
 /**
- * Tailwind theme variables: which token groups become which utility namespaces.
+ * Tailwind theme variables: which token groups become which utility namespaces. A mapping marked
+ * `literal` writes the value itself instead of a reference to the token's custom property: the
+ * widths of containers, which Tailwind writes into container queries (`@variant @cards-two`), and
+ * the width of a narrow window (`max-narrow:`), because a query cannot read a custom property.
  *
- * @type {Array<[string, (token: Token) => boolean, (token: Token) => string]>}
+ * @type {Array<[string, (token: Token) => boolean, (token: Token) => string, ('literal' | undefined)?]>}
  */
 const themeMappings = [
   ['color', (t) => t.path[0] === 'color' && t.path[1] !== 'role', (t) => `--color-${t.path.slice(1).join('-')}`],
@@ -259,12 +262,16 @@ const themeMappings = [
   ['spacing', (t) => t.path[0] === 'layout' && !t.path[1].endsWith('-narrow') && !t.path[1].startsWith('page-max'), (t) => `--spacing-${t.path[1]}`],
   ['page width', (t) => t.path.join('.') === 'layout.page-max', () => '--container-page'],
   ['wide page width', (t) => t.path.join('.') === 'layout.page-max-wide', () => '--container-page-wide'],
+  ['container width', (t) => t.path[0] === 'container', (t) => `--container-${t.path[1]}`, 'literal'],
+  ['window width', (t) => t.path.join('.') === 'container.narrow', () => '--breakpoint-narrow', 'literal'],
   ['radius', (t) => t.path[0] === 'radius', (t) => `--radius-${t.path[1]}`],
   ['easing', (t) => t.path[0] === 'motion' && t.path[1] === 'easing', (t) => `--ease-${t.path[2]}`],
 ]
 
-const themeLines = themeMappings.flatMap(([, include, name]) =>
-  primitives.filter(include).map((token) => `  ${name(token)}: var(${cssName(token.path)});`),
+const themeLines = themeMappings.flatMap(([, include, name, literal]) =>
+  primitives
+    .filter(include)
+    .map((token) => `  ${name(token)}: ${literal ? cssValue(token, token.value) : `var(${cssName(token.path)})`};`),
 )
 const roleLines = roles.light.map((token) => `  --color-${token.path.slice(2).join('-')}: var(${cssName(token.path)});`)
 
@@ -341,12 +348,26 @@ function webOnly(token) {
 /** The tokens of Compose and SwiftUI: every primitive that is not meant for websites only. */
 const appPrimitives = primitives.filter((token) => !webOnly(token))
 
+/**
+ * Tells whether a size grows with the text: sizes of text, and the widths of containers, which
+ * the web counts in rem. Compose writes them in sp, which follows the font size of the device.
+ *
+ * @param {Token} token - A dimension token.
+ * @returns {boolean} True for text sizes and container widths.
+ */
+function grows(token) {
+  return token.path[0] === 'text' || token.path[0] === 'container'
+}
+
 const dimensionTokens = appPrimitives.filter(
   (token) => token.type === 'dimension' && appUnits(token.value) !== undefined && token.path[0] !== 'print',
 )
 
 /** Symbol sizes as multiples of the font size of their text (`icon.scale.*`). */
 const iconScales = appPrimitives.filter((token) => token.type === 'number' && token.path[0] === 'icon')
+
+/** Shares of a color that a control mixes into its surface, as an opacity (`tint.*`). */
+const tints = appPrimitives.filter((token) => token.type === 'number' && token.path[0] === 'tint')
 
 const roleObject = (mode, format) =>
   colorTokens(roles[mode])
@@ -380,14 +401,19 @@ ${roleObject('light', (name, hex) => `val ${name} = ${kotlinColor(hex)}`)}
 ${roleObject('dark', (name, hex) => `val ${name} = ${kotlinColor(hex)}`)}
     }
 
-    /** Sizes: spacing, targets, radii in dp; text sizes in sp. */
+    /** Sizes: spacing, targets, radii in dp; text sizes and widths of containers, which grow with the text, in sp. */
     object Sizes {
-${dimensionTokens.map((t) => `        val ${identifier(t.path)} = ${appUnits(t.value)}.${t.path[0] === 'text' ? 'sp' : 'dp'}`).join('\n')}
+${dimensionTokens.map((t) => `        val ${identifier(t.path)} = ${appUnits(t.value)}.${grows(t) ? 'sp' : 'dp'}`).join('\n')}
     }
 
     /** Symbols next to text: size as a multiple of the font size of that text, so in sp. */
     object Icon {
 ${iconScales.map((t) => `        const val ${identifier(t.path.slice(1))} = ${t.value}f`).join('\n')}
+    }
+
+    /** Tints: the share of a color that a control mixes into its surface, as an alpha. */
+    object Tint {
+${tints.map((t) => `        const val ${identifier(t.path.slice(1))} = ${t.value}f`).join('\n')}
     }
 }
 `,
@@ -424,6 +450,11 @@ ${dimensionTokens.map((t) => `        public static let ${identifier(t.path)}: C
     /// with the text by themselves; our own symbols use these factors.
     public enum Icon {
 ${iconScales.map((t) => `        public static let ${identifier(t.path.slice(1))}: CGFloat = ${t.value}`).join('\n')}
+    }
+
+    /// Tints: the share of a color that a control mixes into its surface, as an opacity.
+    public enum Tint {
+${tints.map((t) => `        public static let ${identifier(t.path.slice(1))}: Double = ${t.value}`).join('\n')}
     }
 }
 `,

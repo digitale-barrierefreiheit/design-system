@@ -189,7 +189,7 @@ Items marked *(not re-verified)* are cited from established literature and were 
 | 21 | ★ Every section a full-width band, alternating colour (zebra stacking) | Vary the structure: open white space, an inset section, a band that breaks the grid. |
 | 22 | Everything centered and symmetric | Asymmetric, grid-anchored layout with one deliberate tension point. |
 | 23 | ★ Generic stock photos (handshakes, hands, paper figures, puzzle pieces, light bulbs) | Real members, events and work. Gesellschaftsbilder.de. Otherwise use typography or motifs, not a cliché. |
-| 24 | AI-generated imagery (waxy skin, odd hands, garbled text, over-smooth light) | Banned. Use photography with provenance. |
+| 24 | AI-generated imagery (waxy skin, odd hands, garbled text, over-smooth light) | These flaws are always a finding. AI pictures only under the rules of principle 10 (D-033, D-080); otherwise photography with provenance, or drawings. |
 | 25 | Corporate-Memphis-style flat people with oversized limbs | Brand illustration built from the logo's person, dots and stripes. |
 | 26 | Fake or anonymous testimonials ("Anna M., Berlin") | Named, consented quotes with role and photo, or none at all. |
 | 27 | Copy: "Empower / Unlock / Seamless / Elevate"; German "nahtlos, maßgeschneidert, ganzheitlich, eintauchen, Mehrwert"; "In der heutigen digitalen Welt" | Concrete verbs and facts: who does what, by when. |
@@ -259,7 +259,7 @@ Items marked *(not re-verified)* are cited from established literature and were 
    - Give headlines a yellow stripe highlight as the brand signature.
 
    The typeface matters less than how it is set.
-4. **Codify the imagery policy (copy NICE):** no AI-generated imagery; no concept stock; consent and provenance logged; disabled people as actors; a photo brief with eye-level camera, natural light and real settings.
+4. **Codify the imagery policy (copy NICE):** no AI-generated imagery; no concept stock; consent and provenance logged; disabled people as actors; a photo brief with eye-level camera, natural light and real settings. (On AI pictures the association decided otherwise: allowed under the rules of principle 10, D-033 and D-080.)
 5. **Codify the voice:** NHS-style calm "you"/"Sie" decision, Leidmedien vocabulary, a banned-phrase list (EN and DE, from Section 3.1 #27–29), and a plain-language default with Leichte Sprache variants.
 6. **Keep interaction patterns conventional.** Align forms, errors and navigation with KERN and GOV.UK patterns, and spend distinctiveness on the brand layer (the MAYA balance).
 7. **Make the review process explicit:** the threshold rule from Section 3, the three Canatselis questions, and one "smile in the mind" idea required per campaign piece.

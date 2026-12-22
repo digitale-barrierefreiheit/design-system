@@ -19,15 +19,15 @@ Vertraute Symbole helfen Menschen mit kognitiven Einschränkungen, wenn die Symb
 
 ### Das machst du
 
-- Stell ein Symbol neben ein Wort: bei Buttons und Links, in Meldungen, bei Kontaktangaben und Terminen, bei Dateien und bei Angaben zur Barrierefreiheit.
+- Stell ein Symbol neben ein Wort: bei Buttons und Links, in Notices, bei Kontaktangaben und Terminen, bei Dateien und bei Angaben zur Barrierefreiheit.
 - Nimm für eine Bedeutung immer dasselbe Symbol, überall: auf der Website, in Apps, auf Papier und in Leichter Sprache.
-- Lass das Symbol in der Farbe des Worts daneben. Nur in Meldungen bekommt es eine eigene Statusfarbe.
-- Zeig, was es gibt, nicht was fehlt: „Untertitel“, „Gebärdensprache“, „stufenloser Zugang“.
+- Lass das Symbol in der Farbe des Worts daneben. Nur in Notices bekommt es eine eigene Statusfarbe.
+- Zeig, was es gibt, nicht was fehlt: „Untertitel“, „Audiodeskription“, „stufenloser Zugang“.
 - Prüf neue Symbole mit Menschen, die sie später nutzen (siehe [Ein neues Symbol aufnehmen](#ein-neues-symbol-aufnehmen)).
 
 ### Das machst du nicht
 
-- Symbole als Schmuck: als Aufzählungszeichen, in Überschriften, neben Kennzahlen, in getönten Kreisen oder auf Reihen gleicher Karten. Solche Reihen sehen nach Baukasten aus und sagen nichts.
+- Symbole als Schmuck: als Aufzählungszeichen, in Überschriften, neben Kennzahlen, in getönten Kreisen oder auf Reihen gleicher Cards. Solche Reihen sehen nach Baukasten aus und sagen nichts.
 - Emojis statt Symbolen. Screenreader lesen ihre Namen vor, etwa „Daumen hoch“, und jedes System zeichnet sie anders.
 - Eine Bedeutung, die nur beim Darüberfahren mit der Maus erscheint.
 - Ein Symbol für zwei Bedeutungen oder zwei Symbole für eine Bedeutung.
@@ -41,18 +41,18 @@ Vertraute Symbole helfen Menschen mit kognitiven Einschränkungen, wenn die Symb
 Ohne sichtbares Wort dürfen nur diese Symbole stehen:
 
 - Suchen, Drucken und Startseite: Lupe, Drucker und Haus kennen fast alle (siehe oben).
-- Schließen, aber nur oben in der Ecke eines Dialogs, einer Einblendung oder einer Meldung. Dort ist das Kreuz seit Langem üblich. An anderen Stellen steht das Wort daneben.
+- Schließen, aber nur oben in der Ecke eines Dialogs, einer Einblendung oder einer Notice. Dort ist das Kreuz seit Langem üblich. An anderen Stellen steht das Wort daneben.
 - Abspielen und Pause in einem Video- oder Audioplayer.
 
-Alle anderen Symbole bekommen ein Wort, auch Teilen, Einstellungen, Merken, Filtern und „Mehr“. Das Symbol für das Menü steht immer mit dem Wort „Menü“. Für Apps gibt es eine kleine Ausnahme (siehe [In Apps](#in-apps)).
+Alle anderen Symbole bekommen ein Wort, auch Teilen, Einstellungen, Merken, Filtern und „Mehr“. Eine Ausnahme hat der Verein beschlossen (Entscheidung D&#8209;075): Im [Umschalter für den hellen und dunklen Modus](/marke/farben#schalter-fur-den-hellen-und-dunklen-modus) stehen Sonne, Bildschirm und Mond ohne Wort. Das gilt für jede Website des Vereins, die beide Modi hat (Entscheidung D&#8209;078). Kleine Schilder (Tooltips) zeigen die Namen der drei Symbole, aber nicht auf Touchscreens. Das Symbol für das Menü steht immer mit dem Wort „Menü“. Für Apps gibt es eine kleine Ausnahme (siehe [In Apps](#in-apps)).
 
-<figure class="example"><div class="example-stage"><div class="actions"><button type="button" class="button-quiet"><span class="icon icon-close" aria-hidden="true"></span><span class="visually-hidden">Schließen</span></button><button type="button" class="button-quiet"><span class="icon icon-search" aria-hidden="true"></span><span class="visually-hidden">Suchen</span></button><button type="button" class="button-quiet"><span class="icon icon-print" aria-hidden="true"></span><span class="visually-hidden">Drucken</span></button><a class="button-quiet" href="/"><span class="icon icon-home" aria-hidden="true"></span><span class="visually-hidden">Startseite</span></a></div></div><figcaption class="example-caption">Die vier Symbole, die außerhalb von Playern ohne Wort stehen dürfen, jedes mit unsichtbarem Namen: Schließen, Suchen, Drucken, Startseite.</figcaption></figure>
+<figure class="example"><div class="example-stage"><div class="actions"><button type="button" class="button-quiet"><span class="icon icon-close" aria-hidden="true"></span><span class="visually-hidden">Schließen</span></button><button type="button" class="button-quiet"><span class="icon icon-search" aria-hidden="true"></span><span class="visually-hidden">Suchen</span></button><button type="button" class="button-quiet"><span class="icon icon-print" aria-hidden="true"></span><span class="visually-hidden">Drucken</span></button><a class="button-quiet" href="/"><span class="icon icon-home" aria-hidden="true"></span><span class="visually-hidden">Startseite</span></a></div></div><figcaption class="example-caption">Vier Symbole, die ohne Wort stehen dürfen, jedes mit unsichtbarem Namen: Schließen, Suchen, Drucken, Startseite.</figcaption></figure>
 
 Auch ein Symbol ohne Wort hat einen Namen:
 
 - Schreib den Namen als Text in das Bedienelement und versteck ihn mit der Klasse `.visually-hidden`. Screenreader lesen ihn vor, Übersetzungsprogramme im Browser übersetzen ihn mit, und ohne CSS erscheint er als Text. Ein `aria-label` erfüllt die WCAG auch, wird aber nicht immer übersetzt (Roselli 2025).
 - Benenn die Aktion, nicht die Form: „Schließen“, nicht „X“.
-- Zeig denselben Namen als Tooltip, also als kleines Schild am Symbol, wenn jemand mit der Maus darüberfährt oder das Element mit der Tastatur erreicht. Die Komponente dafür folgt in der nächsten Etappe.
+- Zeig denselben Namen als Tooltip, also als kleines Schild am Symbol, wenn jemand mit der Maus darüberfährt oder das Element mit der Tastatur erreicht. Die Komponente dafür ist geplant.
 - Der Tooltip bleibt stehen, bis Maus oder Fokus das Element verlassen, auch wenn der Mauszeiger auf den Tooltip wandert. Mit <kbd>Esc</kbd> schließt du nur ihn, nicht etwa den Dialog, in dem er steht (WCAG&nbsp;2.2, Erfolgskriterium 1.4.13). Screenreader lesen den Namen nur einmal vor: Der Tooltip ist für sie verborgen, denn der Name steht schon im Bedienelement.
 - Die Trefferfläche misst mindestens 44&#8239;×&#8239;44&#8239;px, in Android-Apps 48&#8239;×&#8239;48&#8239;dp und in iOS-Apps 44&#8239;×&#8239;44&#8239;pt. Das Symbol selbst darf kleiner sein.
 - Ein `title`-Attribut genügt nicht als einziger Name. Es erscheint weder bei Tastaturbedienung noch auf Touchscreens.
@@ -69,7 +69,7 @@ Unter jeder Bedeutung steht ihre Klasse. Die Spalte „Form“ beschreibt, was d
 
 | Bedeutung | Form | Verwendung |
 | --- | --- | --- |
-| <span class="icon icon-close" aria-hidden="true"></span> Schließen<br>`icon-close` | schräges Kreuz (`x`) | ohne Wort nur oben in der Ecke eines Dialogs, einer Einblendung oder einer Meldung |
+| <span class="icon icon-close" aria-hidden="true"></span> Schließen<br>`icon-close` | schräges Kreuz (`x`) | ohne Wort nur oben in der Ecke eines Dialogs, einer Einblendung oder einer Notice |
 | <span class="icon icon-search" aria-hidden="true"></span> Suchen<br>`icon-search` | Lupe (`search`) | darf ohne Wort stehen |
 | <span class="icon icon-print" aria-hidden="true"></span> Drucken<br>`icon-print` | Drucker (`printer`) | darf ohne Wort stehen |
 | <span class="icon icon-home" aria-hidden="true"></span> Startseite<br>`icon-home` | Haus mit Tür (`home`) | darf ohne Wort stehen |
@@ -79,6 +79,9 @@ Unter jeder Bedeutung steht ihre Klasse. Die Spalte „Form“ beschreibt, was d
 | <span class="icon icon-external" aria-hidden="true"></span> Externer Link<br>`icon-external` | Pfeil nach rechts oben aus einem Kasten (`external-link`) | folgt der Leserichtung, steht hinter dem Linktext. Ausnahme: Hinter einem Link im Fließtext zeigt es immer nach rechts oben, auch in Arabisch oder Hebräisch |
 | <span class="icon icon-protected" aria-hidden="true"></span> Geschützter Bereich<br>`icon-protected` | geschlossenes Schloss (`lock`) | steht hinter dem Linktext eines Links in einen Bereich, für den man sich anmelden muss, auf einer anderen Website nach „Externer Link“. Bei einer Datei steht es an der Stelle von „Herunterladen“ (Entscheidung D&#8209;070) |
 | <span class="icon icon-download" aria-hidden="true"></span> Herunterladen<br>`icon-download` | Pfeil nach unten in eine Schale (`download`) | Format und Größe stehen im Linktext |
+| <span class="icon icon-color-scheme-light" aria-hidden="true"></span> Hell<br>`icon-color-scheme-light` | Sonne mit acht Strahlen (`sun`) | nur im [Umschalter für den hellen und dunklen Modus](/marke/farben#schalter-fur-den-hellen-und-dunklen-modus), ohne Wort und mit Tooltip (Entscheidung D&#8209;075, noch nicht mit Menschen getestet) |
+| <span class="icon icon-color-scheme-device" aria-hidden="true"></span> Wie dein Gerät<br>`icon-color-scheme-device` | Bildschirm auf einem Fuß (`device-desktop`) | nur in diesem Umschalter, ohne Wort und mit Tooltip (Entscheidung D&#8209;075, noch nicht mit Menschen getestet) |
+| <span class="icon icon-color-scheme-dark" aria-hidden="true"></span> Dunkel<br>`icon-color-scheme-dark` | Mondsichel (`moon`) | nur in diesem Umschalter, ohne Wort und mit Tooltip (Entscheidung D&#8209;075, noch nicht mit Menschen getestet) |
 
 </div>
 
@@ -113,30 +116,30 @@ Unter jeder Bedeutung steht ihre Klasse. Die Spalte „Form“ beschreibt, was d
 
 ### Status
 
-Die fünf Symbole für Status zeichnen wir selbst. Sie unterscheiden sich in der Form, nicht nur in der Farbe. In jeder [Meldung](/komponenten/meldung) stehen sie vor dem Wort, das die Art der Meldung nennt: „Fehler“, „Achtung“, „Hinweis“, „Erledigt“ oder „Wichtig“.
+Die fünf Symbole für Status zeichnen wir selbst. Sie unterscheiden sich in der Form, nicht nur in der Farbe. In jeder [Notice](/komponenten/notice) stehen sie vor dem Wort, das die Art der Notice nennt: „Fehler“, „Achtung“, „Hinweis“, „Erledigt“ oder „Wichtig“.
 
 <div class="symbol-table">
 
 | Bedeutung | Form | Verwendung |
 | --- | --- | --- |
-| <span class="icon icon-status-error" aria-hidden="true"></span> Fehler<br>`icon-status-error` | Kreuz im Kreis (eigenes) | Meldungen der Art „Fehler“ und Fehlermeldungen am [Textfeld](/komponenten/textfeld) |
-| <span class="icon icon-status-warning" aria-hidden="true"></span> Achtung<br>`icon-status-warning` | Ausrufezeichen im Dreieck (eigenes) | Meldungen der Art „Achtung“ |
-| <span class="icon icon-status-info" aria-hidden="true"></span> Hinweis<br>`icon-status-info` | „i“ im Kreis (eigenes) | Meldungen der Art „Hinweis“ |
-| <span class="icon icon-status-success" aria-hidden="true"></span> Erledigt<br>`icon-status-success` | Haken im Kreis (eigenes) | Meldungen der Art „Erledigt“, auch für einen erledigten Stand in Tabellen und für Bestätigungen wie „Kopiert“ |
-| <span class="icon icon-status-important" aria-hidden="true"></span> Wichtig<br>`icon-status-important` | Ausrufezeichen in der Sprechblase aus dem Logo (eigenes) | Meldungen der Art „Wichtig“, nur für Botschaften des Vereins |
+| <span class="icon icon-status-error" aria-hidden="true"></span> Fehler<br>`icon-status-error` | Kreuz im Kreis (eigenes) | Notices der Art „Fehler“ und Fehlermeldungen am [Text Field](/komponenten/text-field) |
+| <span class="icon icon-status-warning" aria-hidden="true"></span> Achtung<br>`icon-status-warning` | Ausrufezeichen im Dreieck (eigenes) | Notices der Art „Achtung“ |
+| <span class="icon icon-status-info" aria-hidden="true"></span> Hinweis<br>`icon-status-info` | „i“ im Kreis (eigenes) | Notices der Art „Hinweis“ |
+| <span class="icon icon-status-success" aria-hidden="true"></span> Erledigt<br>`icon-status-success` | Haken im Kreis (eigenes) | Notices der Art „Erledigt“, auch für einen erledigten Stand in Tabellen und für Bestätigungen wie „Kopiert“ |
+| <span class="icon icon-status-important" aria-hidden="true"></span> Wichtig<br>`icon-status-important` | Ausrufezeichen in der Sprechblase aus dem Logo (eigenes) | Notices der Art „Wichtig“, nur für Botschaften des Vereins |
 
 </div>
 
 ## Größe, Strich und Farbe
 
-<figure class="example"><div class="example-stage"><div class="stack"><div class="actions"><button type="button" class="button-secondary"><span class="icon icon-print" aria-hidden="true"></span>Seite drucken</button><a class="call-to-action" href="#alle-symbole">Alle Symbole ansehen</a></div><div class="notice notice-info"><p class="notice-label">Hinweis</p><p>Für eigene Entwürfe kannst du die <a class="file-link" href="/brand/logo/logo_light.svg">Bildmarke für helle Flächen <span class="file-link-details">(SVG, 5&#8239;KB)</span></a> herunterladen.</p></div></div></div><figcaption class="example-caption">Neben Beschriftungen misst ein Symbol 1,25&#8239;em, in der Meldung 1,5&#8239;em, im Fließtext 1,125&#8239;em. Der Pfeil des Aufrufs ist das Symbol „Weiter“.</figcaption></figure>
+<figure class="example"><div class="example-stage"><div class="stack"><div class="actions"><button type="button" class="button-secondary"><span class="icon icon-print" aria-hidden="true"></span>Seite drucken</button><a class="call-to-action" href="#alle-symbole">Alle Symbole ansehen</a></div><div class="notice notice-info"><p class="notice-label">Hinweis</p><p>Für eigene Entwürfe kannst du die <a class="file-link" href="/brand/logo/logo_light.svg">Bildmarke für helle Flächen <span class="file-link-details">(SVG, 5&#8239;KB)</span></a> herunterladen.</p></div></div></div><figcaption class="example-caption">Neben Beschriftungen misst ein Symbol 1,25&#8239;em, in der Notice 1,5&#8239;em, im Fließtext 1,125&#8239;em. Der Pfeil des Aufrufs ist das Symbol „Weiter“.</figcaption></figure>
 
 Symbole wachsen mit der Schrift. Ihre Größe hängt darum an der Schriftgröße und steht in em: 1&#8239;em ist so groß wie die Schrift.
 
 | Wo | Größe | Beispiel |
 | --- | --- | --- |
 | Neben Beschriftungen: Buttons, Navigation, Fehlermeldungen an Feldern | 1,25&#8239;em | 22,5&#8239;px neben 18&#8239;px Schrift |
-| In Meldungen vor dem Wort, das die Art nennt | 1,5&#8239;em | 24&#8239;px neben 16&#8239;px Schrift |
+| In Notices vor dem Wort, das die Art nennt | 1,5&#8239;em | 24&#8239;px neben 16&#8239;px Schrift |
 | Im Fließtext, etwa in einem Link | 1,125&#8239;em | 20,25&#8239;px in 18&#8239;px Schrift |
 
 - Alle Symbole haben dieselbe Strichstärke: 2 von 24 Einheiten. Bei 1,25&#8239;em ist ihr Strich so dick wie der Grundstrich von Inter Medium. Weil Symbole aus langen, geschlossenen Linien bestehen, wirken sie kräftiger und passen so zu Beschriftungen in Semibold.
@@ -144,7 +147,7 @@ Symbole wachsen mit der Schrift. Ihre Größe hängt darum an der Schriftgröße
 - Kein Symbol ist kleiner als die Schrift daneben (1&#8239;em).
 - In Buttons und Beschriftungen steht das Symbol vor dem Wort. Symbole, die zeigen, wohin es geht, stehen hinter dem Wort: „Weiter“, „Externer Link“ und beim Aufruf zu einer Datei „Herunterladen“. Im Fließtext steht das Symbol am Ende des Links, damit es den Satz nicht unterbricht.
 
-Ein Symbol übernimmt die Farbe des Worts daneben: im Link die Linkfarbe, im Button die Farbe der Beschriftung. Nur in Meldungen haben die Symbole für Status eigene Farben. In Tabellen und in Bestätigungen wie „Kopiert“ stehen auch sie in der Textfarbe. Die WCAG verlangen für Grafiken, die man zum Verstehen oder Bedienen braucht, einen Kontrast von 3&#8239;:&#8239;1 (Erfolgskriterium 1.4.11). Symbole in der Textfarbe erreichen mindestens 7&#8239;:&#8239;1, die Symbole der Meldungen auf ihren Flächen mindestens 6,2&#8239;:&#8239;1. Die Tests des Systems prüfen das für jede Farbrolle.
+Ein Symbol übernimmt die Farbe des Worts daneben: im Link die Linkfarbe, im Button die Farbe der Beschriftung. Nur in Notices haben die Symbole für Status eigene Farben. In Tabellen und in Bestätigungen wie „Kopiert“ stehen auch sie in der Textfarbe. Die WCAG verlangen für Grafiken, die man zum Verstehen oder Bedienen braucht, einen Kontrast von 3&#8239;:&#8239;1 (Erfolgskriterium 1.4.11). Symbole in der Textfarbe erreichen mindestens 7&#8239;:&#8239;1, die Symbole der Notices auf ihren Flächen mindestens 6,2&#8239;:&#8239;1. Die Tests des Systems prüfen das für jede Farbrolle.
 
 ## Im Web
 
@@ -184,7 +187,7 @@ Die Symbole stecken im CSS-Paket. Du brauchst keine Bilddateien und kein JavaScr
 - `aria-hidden="true"` gehört an jedes Symbol, das neben seinem Wort steht. Dann liest kein Screenreader es doppelt vor, auch wenn später jemand Inhalt hineinschreibt.
 - Sagt das Symbol selbst etwas, bekommt es `role="img"` und einen Namen. Besser ist fast immer, das Wort dazuzuschreiben.
 
-In Komponenten setzt das CSS ein Symbol ohne eigenes Element, etwa vor das Wort, das die Art einer Meldung nennt. `icon-mask` macht ein Element zum Symbol:
+In Komponenten setzt das CSS ein Symbol ohne eigenes Element, etwa vor das Wort, das die Art einer Notice nennt. `icon-mask` macht ein Element zum Symbol:
 
 ```css
 .notice-error .notice-label::before {
@@ -202,7 +205,7 @@ In Komponenten setzt das CSS ein Symbol ohne eigenes Element, etwa vor das Wort,
 
 ## In Apps
 
-Für Aktionen, die es in jeder App gibt, nehmen Apps die Symbole des Systems: SF Symbols auf iOS und Material Symbols in der runden Form (Rounded) auf Android. Menschen kennen sie aus anderen Apps. Unsere eigenen Symbole kommen nur für unsere Bedeutungen dazu: die Arten von Meldungen, Angaben zur Barrierefreiheit und Symbole aus dem Logo.
+Für Aktionen, die es in jeder App gibt, nehmen Apps die Symbole des Systems: SF Symbols auf iOS und Material Symbols in der runden Form (Rounded) auf Android. Menschen kennen sie aus anderen Apps. Unsere eigenen Symbole kommen nur für unsere Bedeutungen dazu: die Arten der Notice, Angaben zur Barrierefreiheit und Symbole aus dem Logo.
 
 | Aktion | Android (Material Symbols) | iOS (SF Symbols) |
 | --- | --- | --- |
@@ -233,7 +236,7 @@ Für Barrierefreiheit gibt es Zeichen, die andere festgelegt haben. Sie gehören
 | Zeichen | Wofür | Was du beachtest |
 | --- | --- | --- |
 | Logo für Deutsche Gebärdensprache (BITV&nbsp;2.0) | Videos und Seiten in Deutscher Gebärdensprache | Die Farben darfst du an unsere anpassen. Daneben steht der Link „Gebärdensprache“. |
-| Zeichen „Leichte Sprache“ des Bundesministeriums für Arbeit und Soziales (BMAS) | Links zu Texten und Medien in Leichter Sprache | Frei nutzbar für Texte, die der DIN SPEC 33429 folgen. Wir schlagen vor, es neben den Link „Leichte Sprache“ zu stellen (Entscheidung D&#8209;056). |
+| Zeichen „Leichte Sprache“ des Bundesministeriums für Arbeit und Soziales (BMAS) | Links zu Texten und Medien in Leichter Sprache | Frei nutzbar für Texte, die der DIN SPEC 33429 folgen. Es soll neben dem Link „Leichte Sprache“ stehen (Vorschlag D&#8209;056, vorerst zurückgestellt). |
 | Logo „Accessibility“ der Vereinten Nationen | Barrierefreiheit allgemein: Informationen, Dienste, Technik und Gebäude | Nur das Original. Das Logo bedeutet nicht, dass die Vereinten Nationen uns unterstützen. Unser Symbol „Barrierefreiheit“ zeigt dieselbe Figur im Kreis. |
 | Internationales Symbol für Zugänglichkeit (Rollstuhl) | Nur für Gebäude: stufenloser Eingang, barrierefreie Toilette, barrierefreier Parkplatz | Nie für digitale Barrierefreiheit. |
 | Europäisches Logo für Leichte Sprache (Inclusion Europe) | Texte in Leichter Sprache | Nur, wenn alle Bedingungen erfüllt sind: unter anderem geprüft von Menschen mit Lernschwierigkeiten, deren Namen in der Veröffentlichung stehen, in der festen Farbe des Logos und mindestens 15&#8239;mm groß. |
@@ -247,7 +250,7 @@ Diese Zeichen nimmst du nicht:
 - Durchgestrichene Augen oder Personen als Zeichen für eine Einschränkung.
 - Die drei Punkte der Armbinde als Symbol. Sie sind ein Motiv, das wir mit Respekt verwenden (Entscheidung D&#8209;034).
 
-Ein Symbol für Gebärdensprache in Bedienelementen fehlt noch. Es soll mit gehörlosen Menschen entstehen. Die Symbole großer Sammlungen zeigen meist Gebärden der Amerikanischen Gebärdensprache. Für Deutsche Gebärdensprache passen sie deshalb nicht.
+Ein Symbol für Gebärdensprache in Bedienelementen fehlt noch. Die Symbole großer Sammlungen zeigen meist Gebärden der Amerikanischen Gebärdensprache. Für Deutsche Gebärdensprache passen sie deshalb nicht. Wir entwerfen gerade ein eigenes Symbol. Wir nehmen es erst auf, wenn Menschen, die Deutsche Gebärdensprache nutzen, es ohne Wort erkennen und gut finden (Vorschlag D&#8209;080). Bis dahin steht in Bedienelementen nur das Wort „Gebärdensprache“. Wie wir das Symbol prüfen, steht unter [Ein neues Symbol aufnehmen](#ein-neues-symbol-aufnehmen).
 
 ## Eigene Symbole
 
@@ -295,12 +298,13 @@ Ein Symbol aus der Form des Logos folgt dem Vorbild „Wichtig“: Es überträg
 
 ### Ein neues Symbol aufnehmen
 
-1. Prüf, ob das Wort allein genügt. Ein Symbol braucht es nur bei Bedienelementen, Meldungen, Kontaktangaben, Terminen, Dateien und Angaben zur Barrierefreiheit.
+1. Prüf, ob das Wort allein genügt. Ein Symbol braucht es nur bei Bedienelementen, Notices, Kontaktangaben, Terminen, Dateien und Angaben zur Barrierefreiheit.
 2. Such in [Tabler Icons](https://tabler.io/icons) ein Symbol, das die Bedeutung direkt zeigt. Je näher das Bild an der Bedeutung ist, desto schneller erkennen Menschen es (Isherwood und andere 2007). Fällt dir in fünf Sekunden kein passendes Bild ein, trägt ein Symbol die Bedeutung wahrscheinlich nicht (Harley 2014).
-3. Findest du keins, zeichne ein eigenes nach den Regeln oben und leg es in `icons/own/` ab.
-4. Teste es mit Menschen, die es später nutzen. Wir schlagen vor, dafür mit Vereinen zusammenzuarbeiten, in denen Menschen mit Einschränkungen für sich selbst sprechen (Entscheidung D&#8209;056). Zeig das Symbol erst ohne Wort und frag, was es bedeutet. Zeig es dann mit Wort.
-5. Trag es in die Liste `icons/icons.json` ein: mit einem englischen Namen nach der Bedeutung (`download`, nicht `arrow-down`) und dem deutschen Namen.
-6. Führ `npm run icons:build` aus. Das Skript prüft die Bauweise jedes Symbols – Raster, Strich, runde Enden und dass kein Pfad in den Rand reicht – und erzeugt die CSS-Klassen und die SVG-Dateien. Ob ein Symbol gut lesbar ist, prüft es nicht: Das zeigt nur der Test mit Menschen.
+3. Findest du keins, zeichne ein eigenes nach den Regeln oben und leg es als Entwurf in `icons/proposals/` ab (Vorschlag).
+4. Teste es mit Menschen, die es später nutzen. Dafür wollen wir mit Vereinen zusammenarbeiten, in denen Menschen mit Einschränkungen für sich selbst sprechen (Vorschlag D&#8209;056, vorerst zurückgestellt). Zeig das Symbol erst ohne Wort und frag, was es bedeutet. Zeig es dann mit Wort.
+5. Hat der Verein deine Zeichnung angenommen, leg sie in `icons/own/` ab (Vorschlag).
+6. Trag das Symbol in die Liste `icons/icons.json` ein: mit einem englischen Namen nach der Bedeutung (`download`, nicht `arrow-down`) und dem deutschen Namen.
+7. Führ `npm run icons:build` aus. Das Skript prüft die Bauweise jedes Symbols – Raster, Strich, runde Enden und dass kein Pfad in den Rand reicht – und erzeugt die CSS-Klassen und die SVG-Dateien. Ob ein Symbol gut lesbar ist, prüft es nicht: Das zeigt nur der Test mit Menschen.
 
 ## Die Bibliothek: Tabler Icons
 

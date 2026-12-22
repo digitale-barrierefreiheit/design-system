@@ -25,7 +25,8 @@ Die Unterscheidung betrifft die Bedienung. Screenreader sagen Buttons und Links 
 
 - Für Verweise mitten im Fließtext nimmst du einen [Link](/komponenten/link). Ein Button würde den Lesefluss unterbrechen.
 - Für die Navigation einer Website nimmst du die Navigation, keine Reihe von Buttons.
-- Für eine Auswahl aus wenigen Möglichkeiten nimmst du [Radiobuttons](/komponenten/radiobutton) oder [Checkboxen](/komponenten/checkbox).
+- Für eine Auswahl aus wenigen Möglichkeiten nimmst du [Radio Buttons](/komponenten/radio-button) oder [Checkboxen](/komponenten/checkbox).
+- Für etwas, das eingeschaltet bleibt, etwa die Untertitel eines Videos, nimmst du einen [Toggle Button](/komponenten/toggle-button).
 - Pro Ansicht gibt es nur einen Hauptbutton. Entscheide, was die wichtigste Aktion ist. Alle anderen werden Nebenbuttons.
 
 ## Anatomie
@@ -63,7 +64,7 @@ Die Rundung zeigt, wohin eine Aktion führt. Für die meisten Aktionen ist das v
 | --- | --- | --- | --- |
 | Vorwärts (Standard) | – | Am Ende abgerundet | Fast alle Aktionen: absenden, speichern, weiter |
 | Zurück | `.button-backward` | Am Anfang abgerundet; beim Aufruf zeigt der Pfeil zurück und steht vor dem Text | Schritte zurück, etwa „Zurück zu deinen Angaben“ |
-| Ohne Richtung | `.button-nondirectional` | An beiden Enden abgerundet | Aktionen ohne Richtung, etwa Filter, Umschalter oder „Alle auswählen“. Nicht der Standard. |
+| Ohne Richtung | `.button-nondirectional` | An beiden Enden abgerundet | Aktionen ohne Richtung, etwa „Filter zurücksetzen“ oder „Alle auswählen“. Nicht der Standard. |
 
 <figure class="example"><div class="example-stage"><div class="stack"><div class="actions"><button type="button" class="button-secondary button-backward">Zurück zu deinen Angaben</button><button type="button" class="button">Weiter zur Übersicht</button></div><p><a class="call-to-action button-backward" href="/komponenten/">Zurück zu allen Komponenten</a></p><div class="actions"><button type="button" class="button-secondary button-nondirectional">Alle auswählen</button><button type="button" class="button-quiet button-nondirectional">Filter zurücksetzen</button></div></div></div><figcaption class="example-caption">Oben ein Schritt zurück und ein Schritt vor, in der Mitte ein Aufruf zurück mit Pfeil vor dem Text, unten zwei Buttons ohne Richtung.</figcaption></figure>
 
@@ -123,7 +124,7 @@ Große Trefferflächen helfen allen, die zittern, ein Smartphone mit einer Hand 
 
 Passen nur wenige Zeichen in eine Zeile, bekommt die Beschriftung mehr Platz. Das ist der Fall, wenn der Bildschirm schmaler als 13&#8239;rem ist, etwa bei 200&#8239;% Textgröße oder 200&#8239;% Zoom auf einem Smartphone. Beim Button schrumpfen dann beide Abstände von 1,5 auf 0,75&#8239;rem. Beim Aufruf schrumpft der Abstand am Anfang von 1,5 auf 0,75&#8239;rem, der Platz am Ende von 3 auf 2,5&#8239;rem. Der Pfeil steht 0,5 statt 1&#8239;rem vor dem Rand, und sein Abstand zur Beschriftung bleibt gleich. Beim Aufruf zurück tauschen Anfang und Ende die Werte, denn dort steht der Pfeil am Anfang. Beim Aufruf mit zwei Symbolen schrumpfen beide Abstände auf 0,75&#8239;rem, und die Symbole stehen in einer eigenen Zeile unter der Beschriftung.
 
-So bleibt ab 360&#8239;px Bildschirmbreite auch ein Wort wie „Prinzipien“ ungeteilt, wenn der Aufruf so breit werden kann wie die Textspalte. „Mitmachen“ hat nur neun Buchstaben, ist aber breiter und braucht mehr Platz. Wo ein Button oder Aufruf weniger Platz hat, etwa in einer Meldung, kann der Browser lange Wörter noch auf zwei Zeilen verteilen. Ganz vermeiden ließe sich das nur mit automatischer Silbentrennung, und die setzen wir am Bildschirm nicht ein (Entscheidung D&#8209;017).
+So bleibt ab 360&#8239;px Bildschirmbreite auch ein Wort wie „Prinzipien“ ungeteilt, wenn der Aufruf so breit werden kann wie die Textspalte. „Mitmachen“ hat nur neun Buchstaben, ist aber breiter und braucht mehr Platz. Wo ein Button oder Aufruf weniger Platz hat, etwa in einer Notice, kann der Browser lange Wörter noch auf zwei Zeilen verteilen. Ganz vermeiden ließe sich das nur mit automatischer Silbentrennung, und die setzen wir am Bildschirm nicht ein (Entscheidung D&#8209;017).
 
 Stehen mehrere Buttons nebeneinander, halte mindestens 8&#8239;px Abstand. Auf schmalen Bildschirmen dürfen sie untereinander rutschen. Der Hauptbutton steht dann oben, denn er steht auch im Code zuerst. Nur in den Schritten eines Formulars steht „Zurück“ zuerst, im Code wie auf dem Bildschirm: Er zeigt nach hinten, und die Tabulatortaste und Screenreader folgen der Richtung. Tausch die Reihenfolge nie nur im Aussehen, denn dann springt der Fokus anders, als man liest.
 
@@ -137,11 +138,14 @@ Stehen mehrere Buttons nebeneinander, halte mindestens 8&#8239;px Abstand. Auf s
 | Fokus | Zweifarbiger Fokusrahmen: 3&#8239;px breite Linie in Neutral 950 mit gelbem Saum, im dunklen Modus umgekehrt (gelbe Linie, dunkler Saum). In den Kontrastmodi von Windows eine Linie in der Hervorhebungsfarbe des Systems, 2&#8239;px vom Button entfernt (Entscheidung D&#8209;067). |
 | Nicht verfügbar | Grau statt in der Aktionsfarbe, ohne Wirkung unter dem Mauszeiger, Mauszeiger „nicht erlaubt“, mit sichtbarer Begründung. Ein Aufruf ist ein Link und hat diesen Zustand nicht. |
 | Schreibgeschützt | Gibt es nicht. Ein Button hat keinen Wert, den man lesen, aber nicht ändern könnte. |
+| Eingeschaltet | Gibt es nicht. Dafür nimmst du einen [Toggle Button](/komponenten/toggle-button) (siehe [Eingeschaltet](#eingeschaltet)). |
 | Lädt | Der Ring aus dem Logo dreht sich vor der Beschriftung, höchstens 5 Sekunden lang; der Button reagiert nicht erneut |
 
 ### Fokus
 
-Den Fokusrahmen siehst du, wenn du mit der Tabulatortaste auf einen Button gehst. Er besteht aus einer 3&#8239;px breiten dunklen Linie (Neutral 950) und einem gelben Saum darum. Im dunklen Modus ist es umgekehrt: gelbe Linie, dunkler Saum. Damit hebt er sich auf jeder Fläche ab: auf Weiß durch die dunkle Linie, auf Marineblau durch den gelben Saum. Im Kontrastmodus von Windows entfernt der Browser den Saum. Dann bleibt nur die Linie: Sie nimmt die Hervorhebungsfarbe des Systems an und steht 2&#8239;px vom Button ab (Entscheidung D&#8209;067). So bleibt sie getrennt vom Rahmen, den der Browser um einen Nebenbutton oder einen leisen Button im Fokus in derselben Farbe zeichnet. Komponenten verändern den Fokusrahmen nie. Nur ein Link im Text zeigt den Fokus als Fläche ([Fokus bei Links](/komponenten/link#fokus), Entscheidung D&#8209;073).
+Den Fokusrahmen siehst du, wenn du mit der Tabulatortaste auf einen Button gehst. Er besteht aus einer 3&#8239;px breiten dunklen Linie (Neutral 950) und einem gelben Saum darum. Im dunklen Modus ist es umgekehrt: gelbe Linie, dunkler Saum. Damit hebt er sich auf jeder Fläche ab: auf Weiß durch die dunkle Linie, auf Marineblau durch den gelben Saum. Im Kontrastmodus von Windows entfernt der Browser den Saum. Dann bleibt nur die Linie: Sie nimmt die Hervorhebungsfarbe des Systems an und steht 2&#8239;px vom Button ab (Entscheidung D&#8209;067). So bleibt sie getrennt vom Rahmen, den der Browser um einen Nebenbutton oder einen leisen Button im Fokus in derselben Farbe zeichnet. Komponenten verändern den Fokusrahmen nie. Nur um einen Link im Text ist er seitlich schmaler, damit er zwischen die Wörter passt, und unten kräftiger (Entscheidung D&#8209;077, siehe [Fokus bei Links](/komponenten/link#fokus)).
+
+Der Fokusrahmen reicht 6&#8239;px über den Rand des Buttons hinaus. Liegt der Button am Rand eines Kastens mit `overflow: hidden` oder `overflow: auto`, schneidet der Kasten den Fokusrahmen dort ab. Gib einem solchen Kasten mindestens 0,5&#8239;rem (8&#8239;px) Innenabstand (Entscheidung D&#8209;077).
 
 <figure class="example"><div class="example-stage" inert><div class="stack"><div class="actions"><button type="button" class="button demo-focus">Antrag absenden</button><button type="button" class="button-secondary">Entwurf speichern</button></div></div></div><figcaption class="example-caption">Der erste Button zeigt den Fokusrahmen dauerhaft, auch im Druck. Mit der Tabulatortaste siehst du ihn an den Buttons der anderen Beispiele.</figcaption></figure>
 
@@ -156,7 +160,7 @@ Ein Button, der gerade nicht funktioniert, sagt, warum. Ein grauer Button ohne E
 
 <figure class="example"><div class="example-stage"><div class="stack"><p><button type="button" class="button" aria-disabled="true" aria-describedby="button-grund-beispiel">Nachricht senden</button></p><p id="button-grund-beispiel">Gerade gibt es keine Verbindung zum Internet. Sobald sie wieder steht, kannst du die Nachricht senden.</p></div></div><figcaption class="example-caption">Nicht verfügbar mit sichtbarer Begründung, die mit dem Button verknüpft ist.</figcaption></figure>
 
-Alle drei Arten von Buttons werden grau, wenn sie nicht verfügbar sind. Der Hauptbutton bekommt die hellgraue Fläche und den grauen Rahmen eines nicht verfügbaren Textfelds. Nebenbutton und leiser Button bekommen graue Schrift und einen grauen Rahmen oder eine graue Unterstreichung. Die Form bleibt, damit man den Button wiedererkennt.
+Alle drei Arten von Buttons werden grau, wenn sie nicht verfügbar sind. Der Hauptbutton bekommt die hellgraue Fläche und den grauen Rahmen eines nicht verfügbaren Text Fields. Nebenbutton und leiser Button bekommen graue Schrift und einen grauen Rahmen oder eine graue Unterstreichung. Die Form bleibt, damit man den Button wiedererkennt.
 
 <figure class="example"><div class="example-stage" inert><div class="actions"><button type="button" class="button" aria-disabled="true">Nachricht senden</button><button type="button" class="button-secondary" aria-disabled="true">Entwurf speichern</button><button type="button" class="button-quiet" aria-disabled="true">Anhang entfernen</button></div></div><figcaption class="example-caption">Hauptbutton, Nebenbutton und leiser Button, wenn sie nicht verfügbar sind. Das Beispiel ist nur zum Ansehen, die Tabulatortaste überspringt es.</figcaption></figure>
 
@@ -167,6 +171,16 @@ Dauert eine Aktion länger als etwa eine Sekunde, zeigt der Button, dass er arbe
 Die eigentliche Information trägt der Statustext, nicht der Ring: Ein Statusbereich (`role="status"`) meldet, was gerade passiert („Der Antrag wird gesendet.“), und später das Ergebnis. Screenreader lesen ihn vor, weil er ein Live-Bereich ist. Das ist nötig, weil nicht alle Screenreader `aria-busy` ansagen. Während der Button lädt, löst ein erneuter Klick nichts aus.
 
 <figure class="example"><div class="example-stage"><div class="stack"><p><button type="button" class="button" aria-busy="true">Antrag absenden</button></p><p role="status">Der Antrag wird gesendet.</p></div></div><figcaption class="example-caption">Ladezustand: Der Ring aus dem Logo dreht sich, ein Statusbereich meldet den Vorgang.</figcaption></figure>
+
+### Eingeschaltet
+
+Ein Button löst eine Aktion aus und springt danach zurück. Was eingeschaltet bleibt, bis man es wieder ausschaltet, ist ein [Toggle Button](/komponenten/toggle-button): in HTML eine Checkbox, die wie ein Button aussieht, kein `<button>` mit `aria-pressed` (Entscheidung D&#8209;074). Für eine von wenigen Möglichkeiten, etwa eine Ansicht als Liste oder als Kalender, gibt es den [Segmented Button](/komponenten/segmented-button).
+
+<figure class="example"><div class="example-stage"><div class="stack"><div class="actions"><label class="toggle-button"><input class="toggle-button-control" type="checkbox" checked>Fett</label><label class="toggle-button"><input class="toggle-button-control" type="checkbox">Kursiv</label></div><div class="actions"><button type="button" class="button">Speichern</button></div><div class="field-choices"><label class="field-choice"><input class="field-checkbox" type="checkbox" checked>Entwurf automatisch sichern</label></div></div></div><figcaption class="example-caption">„Fett“ eingeschaltet, „Kursiv“ aus, darunter zum Vergleich der Hauptbutton „Speichern“ und eine ausgewählte Checkbox.</figcaption></figure>
+
+Eingeschaltet bekommt ein Toggle Button eine Fläche im Blau der Buttons, direkt in seinem Rahmen. Eine blaue Fläche steht so für zweierlei: für die Aktion des Hauptbuttons und für alles, was an ist, wie das Kästchen einer ausgewählten Checkbox (siehe [Warum Blau](/komponenten/toggle-button#warum-blau)). Vom Hauptbutton unterscheiden einen Toggle Button der graue Rahmen, die geringere Höhe und das Häkchen, wenn er eines hat.
+
+Ein Toggle Button ist an beiden Enden abgerundet wie ein [Button ohne Richtung](#richtung). Als Hauptbutton sähe dieser fast aus wie ein eingeschalteter Toggle Button, als Nebenbutton wie ein ausgeschalteter. Darum steht neben Toggle Buttons und Segmented Buttons kein Button ohne Richtung (Vorschlag).
 
 ### Dunkler Modus, Kontrastmodi und Druck
 
@@ -192,7 +206,7 @@ Bewegung gibt es nur, wenn die Person sie zulässt. Das gilt für das kurze Absi
 
 Der zugängliche Name eines Buttons ist seine Beschriftung. Screenreader sagen den Namen und die Rolle an – je nach Programm „Schalter“, „Taste“ oder „Schaltfläche“. Ein Aufruf wird als „Link“ angesagt. Führt er auf eine andere Website, endet sein Name mit „(externer Link)“. Führt er zu einer Datei, nennt sein Name auch Format und Größe, etwa „(PDF,&nbsp;96&#8239;KB)“.
 
-Ein Button nur mit Symbol braucht einen Namen. Schreib ihn als Text mit der Klasse `.visually-hidden` in den Button: Screenreader lesen ihn vor, und Übersetzungsprogramme im Browser übersetzen ihn mit. Ein `aria-label` erfüllt die WCAG auch, wird aber nicht immer übersetzt. Das Symbol selbst bekommt `aria-hidden="true"`. Reine Symbolbuttons sind die Ausnahme: nur Schließen, Suchen und Drucken, in Playern auch Abspielen und Pause. Sie zeigen ihren Namen zusätzlich als Tooltip, also als kleines Schild am Symbol (siehe [Symbole ohne Wort](/marke/symbole#symbole-ohne-wort)). Der Link zur Startseite ist ein `<a>`, kein Button. Auch er darf nur das Symbol zeigen.
+Ein Button nur mit Symbol braucht einen Namen. Schreib ihn als Text mit der Klasse `.visually-hidden` in den Button: Screenreader lesen ihn vor, und Übersetzungsprogramme im Browser übersetzen ihn mit. Ein `aria-label` erfüllt die WCAG auch, wird aber nicht immer übersetzt. Das Symbol selbst bekommt `aria-hidden="true"`. Reine Symbolbuttons sind die Ausnahme: nur Schließen, Suchen und Drucken, in Playern auch Abspielen und Pause. Sie zeigen ihren Namen zusätzlich als Tooltip, also als kleines Schild am Symbol (siehe [Symbole ohne Wort](/marke/symbole#symbole-ohne-wort)). Der Link zur Startseite ist ein `<a>`, kein Button. Auch er darf nur das Symbol zeigen, ebenso die drei Segmente des [Umschalters für den hellen und dunklen Modus](/marke/farben#schalter-fur-den-hellen-und-dunklen-modus) (Entscheidung D&#8209;075).
 
 Steht die Beschriftung sichtbar da, schreibst du kein abweichendes `aria-label`. Wer per Sprache steuert, spricht die sichtbare Beschriftung aus. Ein anderer Name im Code würde das verhindern.
 
@@ -241,7 +255,8 @@ WCAG&nbsp;2.2: 1.4.6 Kontrast (erhöht), 1.4.11 Nicht-Text-Kontrast, 2.1.1 Tasta
 | „Weiter zur Übersicht“ mit dem Symbol „Weiter“ dahinter | „Weiter“ allein, ohne Ziel |
 | Einfarbige Fläche in der Aktionsfarbe | Verläufe, Schatten oder Leuchteffekte am Button |
 | Rundung am Ende bei „Weiter“, am Anfang bei „Zurück“ (`.button-backward`) | Rundung am Anfang bei „Antrag absenden“ – der Button scheint zurückzuzeigen |
-| `.button-nondirectional` für Filter und Umschalter | Beidseitig runde Buttons als Standard für alle Aktionen |
+| `.button-nondirectional` für Aktionen ohne Richtung, etwa „Filter zurücksetzen“ | An beiden Enden abgerundete Buttons als Standard für alle Aktionen |
+| Buttons mit Richtung neben [Toggle Buttons](/komponenten/toggle-button) (Vorschlag), etwa „Speichern“ | Ein Button ohne Richtung neben Toggle Buttons, an beiden Enden abgerundet wie sie |
 | Symbolbutton mit verstecktem Namen „Schließen“ | Symbolbutton ohne Namen |
 
 ## Schnittstelle: CSS-Klassen
@@ -263,6 +278,8 @@ Die Klassen liegen im Paket `@digitale-barrierefreiheit/css`. Sie funktionieren 
 | `aria-disabled="true"` | Nicht verfügbar (bevorzugt), mit `aria-describedby` auf die Begründung |
 | `disabled` | Nur wo `aria-disabled` nicht geht, etwa in einem `<fieldset disabled>`: Die Tabulatortaste überspringt den Button dann. Die Begründung steht trotzdem sichtbar daneben (Entscheidung D&#8209;071). |
 | `aria-busy="true"` | Lädt: Ring vor der Beschriftung (nur `.button`) |
+
+Steht in der Beschriftung ein weiteres Element, etwa ein Wort mit `lang`, setzt du die ganze Beschriftung in ein `<span>`. Sonst rücken ihre Teile auseinander.
 
 ```html
 <!-- Hauptbutton: Aktion -->
@@ -419,7 +436,7 @@ defineSlots<{
 | `loadingLabel` | Prop | `string` | – | Text für den Statusbereich, solange `loading` aktiv ist |
 | `disabledReason` | Prop | `string` | – | Macht den Button nicht verfügbar (`aria-disabled`) und zeigt die Begründung sichtbar an, verknüpft über `aria-describedby` mit einer ID aus `useId()` |
 | `click` | Event | `[event: MouseEvent]` | – | Wird nicht ausgelöst, solange `loading` oder `disabledReason` gesetzt ist |
-| `default` | Slot | – | – | Die Beschriftung |
+| `default` | Slot | – | – | Die Beschriftung. Die Komponente setzt sie selbst in ein `<span>`. |
 | `icon` | Slot | – | – | Optionales Symbol vor der Beschriftung, wird mit `aria-hidden` versehen |
 | `trailingIcon` | Slot | – | – | Optionales Symbol hinter der Beschriftung, nur „Weiter“ für den nächsten Schritt; wird mit `aria-hidden` versehen. Ziele wie andere Websites, geschützte Bereiche und Dateien erreicht ein Aufruf, kein Button. |
 
@@ -601,6 +618,7 @@ DbfIconButton(.close, label: "Schließen") { dismiss() }
 | `--dbf-color-role-link`, `--dbf-color-role-link-hover` | Beschriftung des Neben- und des leisen Buttons |
 | `--dbf-link-underline`, `--dbf-link-underline-hover`, `--dbf-link-underline-offset` (über `link-underline` und `link-underline-hover`) | Unterstreichung des leisen Buttons: Stärke, Stärke beim Darüberfahren und Abstand zur Grundlinie |
 | `--dbf-color-role-border-control` | Rahmen des Nebenbuttons |
+| `--dbf-tint-hover` | Deckkraft der Tönung des Nebenbuttons unter dem Mauszeiger |
 | `--dbf-color-role-surface-disabled`, `--dbf-color-role-border`, `--dbf-color-role-text-muted` | Nicht verfügbar: Fläche des Hauptbuttons, Rahmen, Schrift |
 | `--dbf-color-role-focus-inner`, `--dbf-color-role-focus-outer` | Fokusrahmen |
 | `--dbf-radius-button-end` | Rundung am Ende (beziehungsweise am Anfang oder an beiden Enden): die halbe Mindesthöhe |
@@ -616,6 +634,8 @@ Mehr zu Tokens und Farbrollen auf der Seite [Design-Tokens](/digital/tokens).
 ## Verwandte Komponenten
 
 - [Link](/komponenten/link) – für Verweise im Text und in Linklisten
+- [Toggle Button](/komponenten/toggle-button){lang=en} – bleibt eingeschaltet, bis man ihn ausschaltet
+- [Segmented Button](/komponenten/segmented-button){lang=en} – lässt eine von wenigen Möglichkeiten wählen
 - Dialog – öffnet sich oft über einen Button (geplant)
 - [Bausteine für Seiten](/digital/bausteine) – das betonte Band, auf dem Aufrufe oft stehen
 - [Alle Komponenten](/komponenten/) – Übersicht mit dem Status jeder Komponente

@@ -9,7 +9,7 @@ description: Ring, Sprechblase, drei Punkte, Streifen und der Weg von Blau nach 
 
 ## Warum Motive aus dem Logo
 
-Viele Websites ähneln sich: Farbverläufe, Karten mit Symbolen, weiche Schatten. Wer so gestaltet, wird nicht wiedererkannt. Wir nehmen unsere Formen deshalb aus unserem eigenen Logo. Sie passen nur zu uns und tragen schon eine Bedeutung.
+Viele Websites ähneln sich: Farbverläufe, Cards mit Symbolen, weiche Schatten. Wer so gestaltet, wird nicht wiedererkannt. Wir nehmen unsere Formen deshalb aus unserem eigenen Logo. Sie passen nur zu uns und tragen schon eine Bedeutung.
 
 Die Idee stammt von der Website des Vereins. Im Banner „Mitglied werden“ am Ende jeder Seite schimmert der Ring des Logos durch die Fläche. Das Design-System greift diesen Ring auf, zeichnet ihn aber klar statt leuchtend.
 
@@ -80,7 +80,7 @@ Im System steckt er schon an drei Stellen:
 </section>
 ```
 
-Die verbundenen [betonten Karten](/komponenten/karte#betonte-karten) borgen sich vom Ring nur sein Prinzip: Teile, getrennt durch schmale Fugen, bilden ein Ganzes. Den Ring selbst zeigen sie nicht, und sie zählen nicht als Motiv (Entscheidung D&#8209;072).
+Die verbundenen [betonten Cards](/komponenten/card#betonte-karten) borgen sich vom Ring nur sein Prinzip: Teile, getrennt durch schmale Fugen, bilden ein Ganzes. Den Ring selbst zeigen sie nicht, und sie zählen nicht als Motiv (Entscheidung D&#8209;072).
 
 Später kann der Ring auch einen Fortschritt zeigen, etwa „3 von 5 Segmenten gefüllt“ bei einem Spendenziel. Die Zahl steht dann immer auch als Text daneben.
 
@@ -128,7 +128,7 @@ Im System trägt das Zitat (`.quotation`) diesen Fuß. Die blaue Linie am Anfang
 
 Nimm den Fuß nur dort, wo wirklich jemand spricht: Zitate, Stimmen von Mitgliedern, Kommentare, Chat. Als bloße Verzierung verliert er seine Bedeutung. Die Sprechblase zeigt immer nach unten links, wie im Logo. Erfinde nie ein Zitat, um sie zeigen zu können.
 
-Für die [Meldung](/komponenten/meldung) „Wichtig“ gibt es ein Symbol aus der Sprechblase, denn in dieser Meldung spricht der Verein selbst. Das Symbol ist vereinfacht nachgezeichnet, damit es auch klein erkennbar bleibt, und zeigt ein Ausrufezeichen. Anders als ein Motiv trägt es Bedeutung und bleibt deshalb auch im Kontrastmodus sichtbar. Es gibt dieses Symbol nur in dieser Meldung; überall sonst bleibt der Fuß ein Motiv für Stimmen. Der Verein hat es mit den anderen Symbolen angenommen (Entscheidung D&#8209;048). Mehr dazu bei den [Symbolen](/marke/symbole).
+Für die [Notice](/komponenten/notice) „Wichtig“ gibt es ein Symbol aus der Sprechblase, denn in dieser Notice spricht der Verein selbst. Das Symbol ist vereinfacht nachgezeichnet, damit es auch klein erkennbar bleibt, und zeigt ein Ausrufezeichen. Anders als ein Motiv trägt es Bedeutung und bleibt deshalb auch im Kontrastmodus sichtbar. Es gibt dieses Symbol nur in dieser Notice; überall sonst bleibt der Fuß ein Motiv für Stimmen. Der Verein hat es mit den anderen Symbolen angenommen (Entscheidung D&#8209;048). Mehr dazu bei den [Symbolen](/marke/symbole).
 
 ## Drei Punkte der Armbinde
 

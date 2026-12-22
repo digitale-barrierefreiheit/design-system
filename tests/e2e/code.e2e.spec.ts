@@ -1,7 +1,10 @@
 /**
- * Code samples: highlighted with the color roles of the design system, so that every character
- * reaches 7 : 1 on the code surface in light and dark mode and on paper, and contrast themes set
- * all code in their own text color; the `@` of an at-rule takes the color of its name. Every sample
+ * Code samples: highlighted as people know it from their editor (D-079), with the color roles of the
+ * design system, so that every character reaches 7 : 1 on the code surface in light and dark mode
+ * and on paper, and contrast themes set all code in their own text color. A word of one kind has one
+ * color in every language; the names of the design system – classes, components and tokens – have
+ * their own and are semibold, also on paper and in contrast themes, and nothing else is; every class
+ * in a sample exists in the CSS package. Every sample
  * has a button „Code kopieren“ that copies the code as written; „Kopiert“ stands beside the button
  * (or right below it) until the next copy, also in contrast themes but not on paper, and the status
  * line of the page says it again after each copy. A failed copy shows a notice of the type
@@ -23,6 +26,7 @@
  */
 import { readFileSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
+import { CLASS_NAMES } from '../../docs/.vitepress/code-colors'
 import { setTextSize, TEXT_SPACING } from './reader-settings'
 import { ROUTES } from './routes'
 
@@ -100,32 +104,233 @@ for (const colorScheme of ['light', 'dark'] as const) {
   })
 }
 
-test('code samples are highlighted with more than one color', async ({ page }) => {
-  await page.goto('/komponenten/button')
-  const colors = await page
-    .locator('.code-sample pre code span')
-    .evaluateAll((spans) => [...new Set(spans.map((span) => getComputedStyle(span).color))])
-  expect(colors.length).toBeGreaterThanOrEqual(3)
+/** The kinds of words in code samples and their color roles (D-079). */
+const ROLES = {
+  'own name': 'code-own-name',
+  keyword: 'code-keyword',
+  name: 'code-name',
+  attribute: 'code-attribute',
+  value: 'code-value',
+  comment: 'text-muted',
+  text: 'text',
+} as const
+
+/**
+ * Words of real samples and their kind: the page, the language as the class of the sample names it,
+ * a pattern that matches only the word in the code, and the kind.
+ */
+const WORDS: [route: string, language: string, word: RegExp, kind: keyof typeof ROLES][] = [
+  ['/komponenten/button', 'html', /(?<=<\/?)button(?=[\s>])/g, 'name'],
+  ['/komponenten/button', 'html', /(?<= )type(?==)/g, 'attribute'],
+  ['/komponenten/button', 'html', /"submit"/g, 'value'],
+  ['/komponenten/button', 'html', /(?<=class="[^"]*)button-secondary/g, 'own name'],
+  ['/komponenten/button', 'html', /<!--[^>]*-->/g, 'comment'],
+  ['/komponenten/button', 'html', /(?<=\n {2})Antrag absenden/g, 'text'],
+  // Vue: a prop looks like an attribute, also in its short form, and so does an event.
+  ['/komponenten/button', 'template', /(?<=<\/?)DbfButton/g, 'own name'],
+  ['/komponenten/button', 'template', /(?<= )variant(?==)/g, 'attribute'],
+  ['/komponenten/button', 'template', /:loading(?==)/g, 'attribute'],
+  ['/komponenten/button', 'template', /@click(?==)/g, 'attribute'],
+  ['/komponenten/button', 'template', /"primary"/g, 'value'],
+  ['/komponenten/button', 'ts', /\bconst\b/g, 'keyword'],
+  ['/komponenten/button', 'ts', /\bfalse\b/g, 'keyword'],
+  ['/komponenten/button', 'ts', /\bdefineProps\b/g, 'name'],
+  ['/komponenten/button', 'ts', /\b(?:boolean|string)\b/g, 'name'],
+  // The first property after a union of texts, which the grammar takes for a type.
+  ['/komponenten/button', 'ts', /\b(?:variant|direction|loadingLabel)(?=\??:| =)/g, 'attribute'],
+  ['/komponenten/button', 'ts', /'backward'/g, 'value'],
+  // Kotlin and Swift: parameters look like the props of Vue and the attributes of HTML.
+  ['/komponenten/button', 'kotlin', /\b(?:fun|enum class)\b/g, 'keyword'],
+  ['/komponenten/button', 'kotlin', /@Composable/g, 'keyword'],
+  ['/komponenten/button', 'kotlin', /\b(?:null|false)\b/g, 'keyword'],
+  ['/komponenten/button', 'kotlin', /\b(?:onClick|modifier|variant|loading)(?=:| =)/g, 'attribute'],
+  ['/komponenten/button', 'kotlin', /(?<=: )(?:Modifier|Boolean|String)\b/g, 'name'],
+  ['/komponenten/button', 'kotlin', /\bDbfButtonVariant\b/g, 'own name'],
+  ['/komponenten/button', 'kotlin', /(?<=\{ )Primary\b/g, 'text'],
+  ['/komponenten/button', 'swift', /\b(?:public|struct|enum|case|nil|false)\b/g, 'keyword'],
+  ['/komponenten/button', 'swift', /\b(?:variant|direction|isLoading)(?=: )/g, 'attribute'],
+  ['/komponenten/button', 'swift', /(?<=: )(?:LocalizedStringKey|Bool)\b/g, 'name'],
+  ['/komponenten/button', 'swift', /\bDbfButton\b|\bdbfPrimary\b/g, 'own name'],
+  ['/komponenten/button', 'swift', /"Antrag absenden"/g, 'value'],
+  ['/digital/tokens', 'css', /@(?:media|theme|utility)\b/g, 'keyword'],
+  ['/digital/tokens', 'css', /\band\b/g, 'keyword'],
+  ['/digital/tokens', 'css', /(?<=\()(?:forced-colors|prefers-color-scheme)/g, 'attribute'],
+  ['/digital/tokens', 'css', /(?<=: )(?:none|active|dark)(?=\))/g, 'value'],
+  ['/digital/tokens', 'css', /:root|var(?=\()/g, 'name'],
+  ['/digital/tokens', 'css', /--dbf-[\w-]+|data-dbf-[\w-]+/g, 'own name'],
+  ['/digital/tokens', 'css', /--color-link(?=:)/g, 'attribute'],
+  ['/digital/tokens', 'css', /#[0-9a-f]{6}|\d+px/g, 'value'],
+  ['/digital/tokens', 'json', /"\$value"/g, 'attribute'],
+  ['/digital/tokens', 'json', /(?<=: )"[^"]*"/g, 'value'],
+  ['/digital/tokens', 'kotlin', /\bval\b|\bobject\b/g, 'keyword'],
+  ['/digital/tokens', 'kotlin', /0x[0-9A-F]{8}/g, 'value'],
+  ['/marke/typografie', 'css', /\.numeric/g, 'own name'],
+  ['/marke/typografie', 'css', /@apply/g, 'keyword'],
+  ['/marke/typografie', 'css', /font-variant-numeric/g, 'attribute'],
+  ['/komponenten/toggle-button', 'js', /\.(?:toggle-button|segment)-control/g, 'own name'],
+  ['/komponenten/toggle-button', 'js', /\b(?:const|if|return)\b/g, 'keyword'],
+]
+
+for (const colorScheme of ['light', 'dark'] as const) {
+  test(`the words of code samples take the color of their kind in ${colorScheme} mode`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme })
+    const wrong: string[] = []
+    for (const route of new Set(WORDS.map(([at]) => at))) {
+      await page.goto(route)
+      const words = WORDS.filter(([at]) => at === route).map(([, language, word, kind]) => ({
+        language,
+        source: word.source,
+        kind,
+        role: ROLES[kind],
+      }))
+      wrong.push(
+        ...(await page.evaluate((expected) => {
+          const probe = document.createElement('span')
+          document.querySelector('.code-sample')!.append(probe)
+          const resolve = (role: string) => {
+            probe.style.color = `var(--dbf-color-role-${role})`
+            return getComputedStyle(probe).color
+          }
+          const failures: string[] = []
+          for (const { language, source, kind, role } of expected) {
+            let found = 0
+            for (const code of document.querySelectorAll(`.code-sample.language-${language} pre code`)) {
+              // The color of every character, whatever elements the highlighter cuts the code into.
+              const colors: string[] = []
+              const walker = document.createTreeWalker(code, NodeFilter.SHOW_TEXT)
+              for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+                const { color } = getComputedStyle(node.parentElement!)
+                colors.push(...Array.from({ length: node.textContent!.length }, () => color))
+              }
+              for (const match of code.textContent!.matchAll(new RegExp(source, 'g'))) {
+                found += 1
+                // Spaces and line breaks have no color that anyone sees.
+                const shown = new Set(
+                  colors.slice(match.index, match.index + match[0].length).filter((_, index) => /\S/.test(match[0][index])),
+                )
+                if (shown.size === 1 && shown.has(resolve(role))) continue
+                failures.push(`${location.pathname}, ${language}: „${match[0]}“ is no ${kind}: ${[...shown].join(', ')}`)
+              }
+            }
+            if (found === 0) failures.push(`${location.pathname}, ${language}: nothing matches ${source}`)
+          }
+          probe.remove()
+          return failures
+        }, words)),
+      )
+    }
+    expect(wrong).toEqual([])
+  })
+}
+
+test('the seven colors of code samples differ in light and dark mode', async ({ page }) => {
+  for (const colorScheme of ['light', 'dark'] as const) {
+    await page.emulateMedia({ colorScheme })
+    await page.goto('/komponenten/button')
+    const colors = await page
+      .locator('.code-sample pre code span')
+      .evaluateAll((spans) => [...new Set(spans.map((span) => getComputedStyle(span).color))])
+    expect(colors, colorScheme).toHaveLength(Object.keys(ROLES).length)
+  }
 })
 
-test('the @ of an at-rule takes the color of its name', async ({ page }) => {
-  await page.goto('/digital/bausteine')
-  const split = await page.locator('.code-sample pre code .line').evaluateAll((lines) =>
-    lines.flatMap((line) => {
-      const spans = [...line.children] as HTMLElement[]
-      return spans.flatMap((span, index) => {
-        const next = spans[index + 1]
-        if (!span.textContent?.endsWith('@') || !next) return []
-        return getComputedStyle(span).color === getComputedStyle(next).color ? [] : [line.textContent?.trim() ?? '']
+/** Names that the design system brings, by their prefix; the classes of the CSS package have none. */
+const PREFIXED =
+  /(?:--|data-)dbf-[\w-]*\w|(?<![\w-])Dbf(?:Tokens|Icons)(?:\.\w+)+|(?<![\w-])(?:Local)?Dbf\w+|(?<![\w-])dbf[A-Z]\w*|@digitale-barrierefreiheit\/[\w-]+/g
+
+/** Classes in samples that the CSS package does not hold, on purpose. */
+const OTHER_CLASSES: Record<string, string[]> = {
+  // An example of what not to write, and a class that a website adds itself.
+  '/digital/bausteine': ['bg-blue-50', 'py-24', 'px-9', 'event-date'],
+}
+
+test('the names of the design system stand out in every sample, nothing else does, and every class exists', async ({
+  page,
+}) => {
+  const missing: string[] = []
+  const surplus: string[] = []
+  const unknown: string[] = []
+  let marked = 0
+  for (const route of ROUTES) {
+    await page.goto(route)
+    const samples = await page.locator('.code-sample pre code').evaluateAll((codes) => {
+      const probe = document.createElement('span')
+      probe.style.color = 'var(--dbf-color-role-text-muted)'
+      document.body.append(probe)
+      const gray = getComputedStyle(probe).color
+      probe.remove()
+      return codes.map((code) => {
+        // For every character: whether it stands out as a name of the design system, whether it is
+        // semibold, and whether it belongs to a comment.
+        const own: boolean[] = []
+        const bold: boolean[] = []
+        const comment: boolean[] = []
+        const walker = document.createTreeWalker(code, NodeFilter.SHOW_TEXT)
+        for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+          const parent = node.parentElement!
+          const style = getComputedStyle(parent)
+          for (let index = 0; index < node.textContent!.length; index++) {
+            own.push(Boolean(parent.closest('.code-own-name')))
+            bold.push(Number(style.fontWeight) >= 600)
+            comment.push(style.color === gray)
+          }
+        }
+        return { text: code.textContent!, own, bold, comment }
       })
-    }),
-  )
-  const atRules = await page.locator('.code-sample pre code').evaluateAll(
-    (codes) => codes.filter((code) => /@(apply|utility|theme|layer)/.test(code.textContent ?? '')).length,
-  )
-  expect(atRules).toBeGreaterThan(0)
-  expect(split).toEqual([])
+    })
+    for (const { text, own, bold, comment } of samples) {
+      const expected = own.map(() => false)
+      const expect = (start: number, name: string) => {
+        if (!comment[start]) expected.fill(true, start, start + name.length)
+      }
+      for (const { index, 0: name } of text.matchAll(PREFIXED)) expect(index, name)
+      for (const { index, 0: attribute, 1: value } of text.matchAll(/(?<![\w:-])class="([^"]*)"/g)) {
+        const start = index + attribute.length - value.length - 1
+        for (const { index: at, 0: name } of value.matchAll(/\S+/g)) {
+          if (CLASS_NAMES.has(name)) expect(start + at, name)
+          else if (!OTHER_CLASSES[route]?.includes(name)) unknown.push(`${route}: ${name}`)
+        }
+      }
+      // In CSS and in the selectors of a script: a class of the package after its point.
+      for (const { index, 0: selector } of text.matchAll(/(?<![\w)\]])\.[a-z][a-z0-9]*(?:-[a-z0-9]+)*(?![\w(-])/g)) {
+        if (own[index] && CLASS_NAMES.has(selector.slice(1))) expect(index, selector)
+      }
+      for (let index = 0; index < text.length; index++) {
+        const around = `${route}: …${text.slice(Math.max(0, index - 10), index + 20).replaceAll('\n', ' ')}…`
+        if (expected[index] && !own[index]) missing.push(around)
+        if (!expected[index] && own[index]) surplus.push(around)
+        if (own[index] !== bold[index]) surplus.push(`weight, ${around}`)
+        if (own[index]) marked += 1
+      }
+    }
+  }
+  expect(unknown, 'classes that the CSS package does not hold').toEqual([])
+  expect(missing.slice(0, 5), 'names of the design system that do not stand out').toEqual([])
+  expect(surplus.slice(0, 5), 'other words that stand out').toEqual([])
+  expect(marked).toBeGreaterThan(1000)
 })
+
+for (const [name, media] of [
+  ['on paper', { media: 'print' }],
+  ['in a light contrast theme', { forcedColors: 'active', colorScheme: 'light' }],
+  ['in a dark contrast theme', { forcedColors: 'active', colorScheme: 'dark' }],
+] as const) {
+  test(`the names of the design system stay semibold ${name}, where every word but comments has one color`, async ({
+    page,
+  }) => {
+    await page.emulateMedia(media)
+    await page.goto('/komponenten/button')
+    const names = await page.locator('.code-own-name').evaluateAll((spans) =>
+      spans.map((span) => ({ weight: getComputedStyle(span).fontWeight, color: getComputedStyle(span).color })),
+    )
+    expect(names.length).toBeGreaterThan(20)
+    expect([...new Set(names.map(({ weight }) => weight))]).toEqual(['600'])
+    const colors = await page
+      .locator('.code-sample pre code span')
+      .evaluateAll((spans) => [...new Set(spans.map((span) => getComputedStyle(span).color))])
+    expect(colors).toHaveLength(name === 'on paper' ? 2 : 1)
+  })
+}
 
 /**
  * Measures where „Kopiert“ stands against the button of its sample: beside it in the same row,
@@ -187,7 +392,7 @@ test('„Code kopieren“ copies the code; „Kopiert“ stands beside the butto
   expect(place.gap).toBeGreaterThanOrEqual(0.75)
   expect(place.gap).toBeLessThanOrEqual(1.5)
 
-  // Nothing disappears by itself (docs/komponenten/meldung.md).
+  // Nothing disappears by itself (docs/komponenten/notice.md).
   await page.waitForTimeout(2500)
   await expect(first.locator('.code-copy-done')).toBeVisible()
 
@@ -408,7 +613,10 @@ function wrappedLines(page: Page): Promise<{ lines: WrappedLine[]; split: string
         const rows = new Map<number, number>()
         for (const rect of range.getClientRects()) {
           if (!rect.width) continue
-          const top = Math.round(rect.top)
+          // The boxes of one row may stand a fraction of a pixel apart, such as the first word with
+          // its indentation and the text after it: rounded, they could fall on two whole pixels.
+          // Rows are a line apart, so boxes within 2 px share a row.
+          const top = [...rows.keys()].find((known) => Math.abs(known - rect.top) <= 2) ?? rect.top
           rows.set(top, Math.min(rows.get(top) ?? Infinity, rect.left))
         }
         if (rows.size < 2) {
@@ -524,7 +732,11 @@ for (const [width, textSize, spacing, media] of [
       const blocks = page.locator('.code-sample pre')
       const problems = await blocks.evaluateAll((pres) =>
         pres.flatMap((pre) => [
-          ...(pre.scrollWidth > pre.clientWidth + 1 ? [`a block that scrolls: ${pre.textContent!.slice(0, 40)}`] : []),
+          // The reader's letter spacing also follows the last letter of a row: room without ink, which
+          // may reach past the padding, as after `--radius-` at 320 px with 200 % text.
+          ...(pre.scrollWidth > pre.clientWidth + 1 + (parseFloat(getComputedStyle(pre).letterSpacing) || 0)
+            ? [`a block that scrolls: ${pre.textContent!.slice(0, 40)}`]
+            : []),
           ...['role', 'tabindex', 'aria-label'].filter((name) => pre.hasAttribute(name)).map((name) => `a block with ${name}`),
         ]),
       )
@@ -569,7 +781,7 @@ for (const [width, textSize, spacing, media] of [
 test('the buttons „Code kopieren“ of a page are told apart by their names, after the language and the section of their samples, as lists of buttons in screen readers show them', async ({
   page,
 }) => {
-  await page.goto('/komponenten/karte')
+  await page.goto('/komponenten/card')
   const count = await page.locator('.code-sample').count()
   await expect(page.locator('.code-copy-button').first()).toBeVisible()
   // What assistive technology receives: names, which lists of buttons show, not descriptions.

@@ -40,7 +40,7 @@ const svgDir = join(root, 'packages', 'icons', 'svg')
 /**
  * A symbol of the manifest.
  *
- * @typedef {{ name: string, source: string, de: string, mirror?: boolean }} Icon
+ * @typedef {{ name: string, source: string, de: string, mirror?: boolean, status?: 'proposed', decision?: string }} Icon
  */
 
 /**
@@ -287,15 +287,17 @@ export function generateIcons() {
  * Each utility also holds its shape in the custom property --dbf-icon-<name>, so that one box can
  * draw two symbols as two layers of its mask.
  */
-@source inline("icon-{${names.join(',')}}");
+@source inline("icon-{${manifest.icons.filter((icon) => !icon.status).map((icon) => icon.name).join(',')}}");
 `
   const metadata = []
   for (const icon of manifest.icons) {
     const svg = normalize(loadSource(icon.source), icon.name)
     checkMargin(svg, icon.name)
     files.set(`packages/icons/svg/${icon.name}.svg`, `${svg}\n`)
-    metadata.push({ name: icon.name, de: icon.de, mirror: Boolean(icon.mirror), source: icon.source, svg })
-    css += `\n/* ${icon.de} (${icon.source}) */\n@utility icon-${icon.name} {\n  --dbf-icon-${icon.name}: ${dataUri(svg)};\n  mask-image: var(--dbf-icon-${icon.name});\n`
+    const proposal = icon.status ? { status: icon.status, decision: icon.decision } : {}
+    metadata.push({ name: icon.name, de: icon.de, mirror: Boolean(icon.mirror), source: icon.source, ...proposal, svg })
+    const note = icon.status ? ` – proposed (${icon.decision}), not decided: only for the examples of the manual` : ''
+    css += `\n/* ${icon.de} (${icon.source})${note} */\n@utility icon-${icon.name} {\n  --dbf-icon-${icon.name}: ${dataUri(svg)};\n  mask-image: var(--dbf-icon-${icon.name});\n`
     // A plain declaration, not a nested selector: it must also work on ::before and ::after.
     if (icon.mirror) css += `\n  /* Points the way: mirrored in right-to-left text (base.css). */\n  scale: var(--dbf-reading-direction, 1) 1;\n`
     css += '}\n'

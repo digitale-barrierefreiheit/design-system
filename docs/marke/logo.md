@@ -56,7 +56,7 @@ Für besondere Fälle gibt es weitere Fassungen: einfarbig, mit dem Namen unter 
 
 Im hellen Modus ist die Grundfläche weiß und das ruhige Band hellblau. Im dunklen Modus zeigen beide Beispiele die dunkle Fassung: oben auf Fast-Schwarz, unten auf dem ruhigen Band, das dann Neutral 900 wird. Auf Papier sind beide Flächen weiß.
 
-Die Bedingung `screen and …` sorgt dafür, dass beim Drucken immer die helle Fassung kommt. Hat deine Website einen Schalter für den hellen und dunklen Modus (Entscheidung D&#8209;064), folgt diese Bedingung trotzdem nur der Einstellung des Geräts. Dann kann die falsche Fassung erscheinen, etwa die helle Fassung auf einer dunklen Fläche. Wie du das löst, steht unter [Schalter für den hellen und dunklen Modus](/marke/farben#schalter-fur-den-hellen-und-dunklen-modus).
+Die Bedingung `screen and …` sorgt dafür, dass beim Drucken immer die helle Fassung kommt. Hat deine Website einen Umschalter für den hellen und dunklen Modus (Entscheidung D&#8209;064), folgt diese Bedingung trotzdem nur der Einstellung des Geräts. Dann kann die falsche Fassung erscheinen, etwa die helle Fassung auf einer dunklen Fläche. Wie du das löst, steht unter [Umschalter für den hellen und dunklen Modus](/marke/farben#schalter-fur-den-hellen-und-dunklen-modus).
 
 ### Auf dunklen Flächen
 
@@ -103,7 +103,7 @@ Jede farbige Fassung des Logos hat vier Farben. Keine Fläche lässt alle vier g
 Daraus folgen diese Regeln:
 
 - Die helle Fassung gehört auf Weiß und Hellblau. Das Grau trägt dort fast die ganze Form mit mehr als 7&#8239;:&#8239;1. Das Gelb ist auf Weiß kaum zu sehen: Das gelbe Segment und die zwei gelben Streifen gehen fast verloren. Das Logo bleibt trotzdem erkennbar, denn Ring, Fuß und Mensch tragen es.
-- Am Bildschirm gehört die dunkle Fassung auf alle dunklen Flächen. Das sind Fast-Schwarz `#18191b`, der Hintergrund des dunklen Modus, und Neutral 900, die Fläche des ruhigen Bands und der Meldungen im dunklen Modus. Dazu kommen Anthrazit, Marineblau und Blau 900. Das aufgehellte Blau erreicht dort 4,06 bis 6,60&#8239;:&#8239;1. So bleibt auch der Fuß gut zu sehen, der den Ring zur Sprechblase macht.
+- Am Bildschirm gehört die dunkle Fassung auf alle dunklen Flächen. Das sind Fast-Schwarz `#18191b`, der Hintergrund des dunklen Modus, und Neutral 900, die Fläche des ruhigen Bands und der Notices im dunklen Modus. Dazu kommen Anthrazit, Marineblau und Blau 900. Das aufgehellte Blau erreicht dort 4,06 bis 6,60&#8239;:&#8239;1. So bleibt auch der Fuß gut zu sehen, der den Ring zur Sprechblase macht.
 - Das Logo in Weiß nimmst du auf dunklen Fotos und auf dunklem Grund, wenn nur eine Farbe möglich ist. Auf Papier steht es auf Marineblau und anderen dunklen Farben, denn gedruckt ist nur Weiß dort hell genug.
 - Auf Gelb gehört kein Logo. Armbinde, Streifen und das gelbe Segment verschwinden vollständig.
 
@@ -296,7 +296,7 @@ Für die Fassungen mit Effekten gilt:
 - Zeige in einer Ansicht nur ein Logo mit Effekt, und daneben keine weiteren Effekte.
 - Die Dateien von „Ebenen“ sind gut 120&#8239;KB groß. In Microsoft&nbsp;365 testen wir beide Fassungen noch, bevor sie in Vorlagen kommen.
 - In Videos dürfen sich die Ebenen einzeln bewegen: höchstens fünf Sekunden lang, ohne Blinken, und am Ende steht das Logo still und unverändert. Auf Websites und in Apps bewegt sich nichts, wenn jemand im System „Bewegung reduzieren“ eingestellt hat.
-- Verlauf und Schatten gibt es nur in diesen Fassungen des Logos. Ausnahmen sind der weiche Rand der [Markierung](/digital/bausteine#markierung) (Entscheidung D&#8209;027) und der scharfe Schatten von [Karten, die mit Abstand stehen](/komponenten/karte#varianten) (Entscheidung D&#8209;072). [Motive](/marke/motive) bleiben flach und zeigen den Weg von Blau nach Gelb in klaren Stufen.
+- Verlauf und Schatten gibt es nur in diesen Fassungen des Logos. Ausnahmen sind der weiche Rand der [Markierung](/digital/bausteine#markierung) (Entscheidung D&#8209;027) und der scharfe Schatten von [Cards, die mit Abstand stehen](/komponenten/card#varianten) (Entscheidung D&#8209;072). [Motive](/marke/motive) bleiben flach und zeigen den Weg von Blau nach Gelb in klaren Stufen.
 
 Die Dateien:
 

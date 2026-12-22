@@ -11,19 +11,35 @@
       },
       "surface-disabled": {
         "$value": "{color.neutral.100}",
-        "$description": "Surface of text fields, checkboxes, radio buttons and primary buttons that are not available (disabled, D-071): a pale gray, on which muted text keeps 6.5 : 1 in light mode and 7.6 : 1 in dark mode, although WCAG exempts disabled controls. Read-only fields have no surface; they look like text."
+        "$description": "Surface of text fields, empty checkboxes, radio buttons, primary buttons and of toggle buttons and segments that are off, while they are not available (disabled, D-071): a pale gray, on which muted text keeps 6.5 : 1 in light mode and 7.6 : 1 in dark mode, although WCAG exempts disabled controls. Read-only fields have no surface; they look like text."
       },
       "surface-raised": {
         "$value": "{color.neutral.0}",
-        "$description": "Surface of a card with a shadow (D-072): the page background in light mode and on paper; Neutral 900 in dark mode, a step lighter than the page (1.24 : 1); its frame (`border`) carries the edge."
+        "$description": "Surface of a plain card (D-072): the page background in light mode and on paper; Neutral 900 in dark mode, a step lighter than the page (1.24 : 1); its frame (`border`) carries the edge."
       },
       "surface-code": {
         "$value": "{color.neutral.50}",
         "$description": "Background of code examples."
       },
       "code-keyword": {
+        "$value": "{color.code-violet.700}",
+        "$description": "Keywords in code samples: words of the language and its fixed values, such as `val`, `@apply`, `true` and `nil` (D-079)."
+      },
+      "code-name": {
+        "$value": "{color.code-raspberry.700}",
+        "$description": "Names that a language or platform brings, in code samples: elements, types and functions (D-079)."
+      },
+      "code-attribute": {
+        "$value": "{color.code-brown.700}",
+        "$description": "Attributes, properties and parameters in code samples, one color in every language, so that the samples of a component can be compared across platforms (D-079)."
+      },
+      "code-value": {
+        "$value": "{color.code-moss.700}",
+        "$description": "Texts and numbers in code samples (D-079)."
+      },
+      "code-own-name": {
         "$value": "{color.blue.700}",
-        "$description": "Keywords and the names of elements and properties in code samples. Values keep the color of text: yellow never carries text on light surfaces and stays a small accent in dark mode, as in the focus indicator; amber belongs to warnings."
+        "$description": "Names of the design system in code samples – classes, components and tokens –, in the blue of the logo and in semibold, so that they stand out from what a language or platform brings (D-079)."
       },
       "surface-emphasis": {
         "$value": "{color.blue.800}"
@@ -68,7 +84,7 @@
       },
       "shadow": {
         "$value": "{color.neutral.200}",
-        "$description": "Crisp shadow of every card that stands apart, a decoration (D-072): a step closer to the page than the separators (`border`), which frame a card with a shadow, so that the shadow stays subtle and shy (the association, 2026-12-19); the link of a card is known by the underline of its title, not by the shadow. Neutral 200 in light mode; Neutral 800 in dark mode, lighter than the card, where it reads as a lighter edge of the layer, because a darker shadow would vanish on Neutral 950. Paper shows no shadow."
+        "$description": "Crisp shadow of every card that stands apart, a decoration (D-072): a step closer to the page than the separators (`border`), which frame a plain card, so that the shadow stays subtle and shy (the association, 2026-12-19); the link of a card is known by the underline of its title, not by the shadow. Neutral 200 in light mode; Neutral 800 in dark mode, lighter than the card, where it reads as a lighter edge of the layer, because a darker shadow would vanish on Neutral 950. Paper shows no shadow."
       },
       "border-control": {
         "$value": "{color.neutral.600}"
@@ -81,6 +97,26 @@
       },
       "on-action": {
         "$value": "{color.neutral.0}"
+      },
+      "selected": {
+        "$value": "{color.blue.700}",
+        "$description": "Surface of a toggle button or a segment that is on (D-074): the blue of the buttons, inside its own frame, with nothing between them. Blue is the color of „on“ throughout: the box of a checked checkbox, the dot of a radio button, the track of the planned switch. A role of its own beside `action`, so that apps can tell a chosen option from an action. It carries white words at 7.7 : 1 and stands out from the page by as much; the frame in the color of controls and the height of 44 px tell it from the primary button. No button without a direction, rounded at both ends like it, stands beside toggle buttons: a primary one would look almost like one that is on, a secondary one like one that is off (D-078, proposed). It prints where toggle buttons do, in forms and in the examples of the manual, because one with a symbol has no check mark."
+      },
+      "selected-hover": {
+        "$value": "{color.blue.800}",
+        "$description": "A toggle button that is on, under a pointer: a step darker, in dark mode a step lighter, like the primary button. A chosen segment does not change, since choosing it again does nothing."
+      },
+      "on-selected": {
+        "$value": "{color.neutral.0}",
+        "$description": "Words, symbol and check mark on a toggle button or a segment that is on."
+      },
+      "selected-disabled": {
+        "$value": "{color.neutral.600}",
+        "$description": "Surface of a toggle button, a segment or a checkbox that is on but not available (D-078): the fill stays and loses its color. It stands out by 4.3 : 1 from one that is off and not available, in dark mode by 3.7 : 1, so that people see at a glance what was chosen, also without a check mark. On paper a checkbox has no fill."
+      },
+      "on-selected-disabled": {
+        "$value": "{color.neutral.0}",
+        "$description": "Words, symbol and check mark on a toggle button, a segment or a checkbox that is on but not available."
       },
       "accent": {
         "$value": "{color.brand.yellow}"
@@ -98,7 +134,7 @@
       },
       "ornament": {
         "$value": "{color.brand.blue}",
-        "$description": "Decorative shapes from the logo next to text: kicker stripe, quotation line, list markers (non-text, ≥ 3:1)."
+        "$description": "Shapes from the logo next to text – kicker stripe, quotation line, list markers – and the bars that mark what is current: the page in the navigations. Those bars carry a state, so the role keeps 3 : 1 on the background and on the calm surface (non-text, tests/unit/contrast.spec.ts)."
       },
       "ornament-text": {
         "$value": "{color.blue.700}",
@@ -118,13 +154,13 @@
       "focus-outer": {
         "$value": "{color.brand.yellow}"
       },
-      "focus-fill": {
+      "focus-in-text": {
         "$value": "{color.neutral.950}",
-        "$description": "Focus of a link in running text (D-073): a fill behind the link instead of the ring of D-021, which covered punctuation right before and after the link. Neutral 950 on light surfaces, yellow in dark mode and on the emphasis surface (`emphasis-focus-fill`). Contrast themes drop fills; there the outline of D-067 marks the link."
+        "$description": "Focus of a link in running text: in Jetpack Compose its fill (D-073), on websites the inner line of its focus ring, which stands out from the surface (D-077). Neutral 950 on light surfaces, yellow in dark mode and on the emphasis surface (`emphasis-focus-in-text`)."
       },
-      "focus-fill-text": {
+      "on-focus-in-text": {
         "$value": "{color.brand.yellow}",
-        "$description": "Text, underline and symbols of a link in running text with the focus, on `focus-fill` (14.2 : 1)."
+        "$description": "Focus of a link in running text: in Jetpack Compose its text, underline and symbols on `focus-in-text` (14.2 : 1), on websites the outer line of its focus ring, on which the text after the link stays readable (10.6 : 1, in dark mode 13.7 : 1; D-077)."
       },
       "emphasis-text": {
         "$value": "{color.neutral.0}"
@@ -141,13 +177,13 @@
       "emphasis-on-action": {
         "$value": "{color.neutral.950}"
       },
-      "emphasis-focus-fill": {
+      "emphasis-focus-in-text": {
         "$value": "{color.brand.yellow}",
-        "$description": "Focus of a link in running text on the emphasis surface (D-073): yellow in both modes, since the surface is dark in both."
+        "$description": "Focus of a link in running text on the emphasis surface, as `focus-in-text` elsewhere: yellow in both modes, since the surface is dark in both."
       },
-      "emphasis-focus-fill-text": {
+      "emphasis-on-focus-in-text": {
         "$value": "{color.neutral.950}",
-        "$description": "Text, underline and symbols of a link with the focus on `emphasis-focus-fill` (14.2 : 1)."
+        "$description": "Focus of a link in running text on the emphasis surface, as `on-focus-in-text` elsewhere (14.2 : 1 on `emphasis-focus-in-text`; white text on it 17.6 : 1)."
       },
       "error": {
         "$value": "{color.red.700}"

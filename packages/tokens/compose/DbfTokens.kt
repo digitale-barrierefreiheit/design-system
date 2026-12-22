@@ -55,6 +55,14 @@ object DbfTokens {
         val green300 = Color(0xFF79DBB2)
         val green600 = Color(0xFF038660)
         val green700 = Color(0xFF02684A)
+        val codeViolet300 = Color(0xFFCBB2FB)
+        val codeViolet700 = Color(0xFF653D9D)
+        val codeRaspberry300 = Color(0xFFF6A9C0)
+        val codeRaspberry700 = Color(0xFF922C54)
+        val codeBrown300 = Color(0xFFDEB78A)
+        val codeBrown700 = Color(0xFF79460F)
+        val codeMoss300 = Color(0xFF96CAA0)
+        val codeMoss700 = Color(0xFF1C5E30)
         val chart1 = Color(0xFF1D71B8)
         val chart2 = Color(0xFFE69F00)
         val chart3 = Color(0xFF56B4E9)
@@ -71,7 +79,11 @@ object DbfTokens {
         val surfaceDisabled = Color(0xFFEAEBED)
         val surfaceRaised = Color(0xFFFFFFFF)
         val surfaceCode = Color(0xFFF4F5F7)
-        val codeKeyword = Color(0xFF11558E)
+        val codeKeyword = Color(0xFF653D9D)
+        val codeName = Color(0xFF922C54)
+        val codeAttribute = Color(0xFF79460F)
+        val codeValue = Color(0xFF1C5E30)
+        val codeOwnName = Color(0xFF11558E)
         val surfaceEmphasis = Color(0xFF0D3F6B)
         val text = Color(0xFF2F3033)
         val textMuted = Color(0xFF515356)
@@ -89,6 +101,11 @@ object DbfTokens {
         val action = Color(0xFF11558E)
         val actionHover = Color(0xFF0D3F6B)
         val onAction = Color(0xFFFFFFFF)
+        val selected = Color(0xFF11558E)
+        val selectedHover = Color(0xFF0D3F6B)
+        val onSelected = Color(0xFFFFFFFF)
+        val selectedDisabled = Color(0xFF6C6E71)
+        val onSelectedDisabled = Color(0xFFFFFFFF)
         val accent = Color(0xFFFCEA10)
         val onAccent = Color(0xFF2F3033)
         val marker = Color(0xFFFCEA10)
@@ -99,15 +116,15 @@ object DbfTokens {
         val emphasisRing = Color(0xFF11558E)
         val focusInner = Color(0xFF18191B)
         val focusOuter = Color(0xFFFCEA10)
-        val focusFill = Color(0xFF18191B)
-        val focusFillText = Color(0xFFFCEA10)
+        val focusInText = Color(0xFF18191B)
+        val onFocusInText = Color(0xFFFCEA10)
         val emphasisText = Color(0xFFFFFFFF)
         val emphasisLink = Color(0xFFFFFFFF)
         val emphasisAction = Color(0xFF8CC4F0)
         val emphasisActionHover = Color(0xFFB8DFFE)
         val emphasisOnAction = Color(0xFF18191B)
-        val emphasisFocusFill = Color(0xFFFCEA10)
-        val emphasisFocusFillText = Color(0xFF18191B)
+        val emphasisFocusInText = Color(0xFFFCEA10)
+        val emphasisOnFocusInText = Color(0xFF18191B)
         val error = Color(0xFFA51E24)
         val errorSurface = Color(0xFFFFEDEB)
         val warning = Color(0xFF854A00)
@@ -127,7 +144,11 @@ object DbfTokens {
         val surfaceDisabled = Color(0xFF292B2E)
         val surfaceRaised = Color(0xFF292B2E)
         val surfaceCode = Color(0xFF292B2E)
-        val codeKeyword = Color(0xFF8CC4F0)
+        val codeKeyword = Color(0xFFCBB2FB)
+        val codeName = Color(0xFFF6A9C0)
+        val codeAttribute = Color(0xFFDEB78A)
+        val codeValue = Color(0xFF96CAA0)
+        val codeOwnName = Color(0xFF8CC4F0)
         val surfaceEmphasis = Color(0xFF0A2C4B)
         val text = Color(0xFFE3E3E3)
         val textMuted = Color(0xFFBCBEC1)
@@ -145,6 +166,11 @@ object DbfTokens {
         val action = Color(0xFF8CC4F0)
         val actionHover = Color(0xFFB8DFFE)
         val onAction = Color(0xFF18191B)
+        val selected = Color(0xFF8CC4F0)
+        val selectedHover = Color(0xFFB8DFFE)
+        val onSelected = Color(0xFF18191B)
+        val selectedDisabled = Color(0xFF818387)
+        val onSelectedDisabled = Color(0xFF18191B)
         val accent = Color(0xFFFCEA10)
         val onAccent = Color(0xFF18191B)
         val marker = Color(0xFF5A4600)
@@ -155,15 +181,15 @@ object DbfTokens {
         val emphasisRing = Color(0xFF0D3F6B)
         val focusInner = Color(0xFFFCEA10)
         val focusOuter = Color(0xFF18191B)
-        val focusFill = Color(0xFFFCEA10)
-        val focusFillText = Color(0xFF18191B)
+        val focusInText = Color(0xFFFCEA10)
+        val onFocusInText = Color(0xFF18191B)
         val emphasisText = Color(0xFFFFFFFF)
         val emphasisLink = Color(0xFFFFFFFF)
         val emphasisAction = Color(0xFF8CC4F0)
         val emphasisActionHover = Color(0xFFB8DFFE)
         val emphasisOnAction = Color(0xFF18191B)
-        val emphasisFocusFill = Color(0xFFFCEA10)
-        val emphasisFocusFillText = Color(0xFF18191B)
+        val emphasisFocusInText = Color(0xFFFCEA10)
+        val emphasisOnFocusInText = Color(0xFF18191B)
         val error = Color(0xFFF8A49D)
         val errorSurface = Color(0xFF292B2E)
         val warning = Color(0xFFFEC766)
@@ -176,7 +202,7 @@ object DbfTokens {
         val importantSurface = Color(0xFF292B2E)
     }
 
-    /** Sizes: spacing, targets, radii in dp; text sizes in sp. */
+    /** Sizes: spacing, targets, radii in dp; text sizes and widths of containers, which grow with the text, in sp. */
     object Sizes {
         val radiusNone = 0.dp
         val radiusControl = 0.dp
@@ -208,6 +234,12 @@ object DbfTokens {
         val layoutCardNarrow = 24.dp
         val layoutPageMax = 1280.dp
         val layoutPageMaxWide = 1440.dp
+        val containerNarrowest = 160.sp
+        val containerNarrow = 320.sp
+        val containerCardsTwo = 608.sp
+        val containerCardsThree = 928.sp
+        val containerCardsFour = 1152.sp
+        val controlChoice = 24.dp
         val targetWeb = 44.dp
         val targetAndroid = 48.dp
         val targetIos = 44.dp
@@ -234,5 +266,10 @@ object DbfTokens {
         const val scaleDefault = 1.25f
         const val scaleInline = 1.125f
         const val scaleStatus = 1.5f
+    }
+
+    /** Tints: the share of a color that a control mixes into its surface, as an alpha. */
+    object Tint {
+        const val hover = 0.08f
     }
 }

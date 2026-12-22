@@ -17,7 +17,7 @@
  */
 import { createServer } from 'node:http'
 import { execFileSync } from 'node:child_process'
-import { createReadStream, existsSync, mkdirSync, readdirSync, statSync } from 'node:fs'
+import { createReadStream, existsSync, mkdirSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { extname, join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { chromium } from '@playwright/test'
@@ -55,7 +55,8 @@ const VARIANTS = [
 ]
 
 /**
- * Lists the routes of all HTML pages of the build.
+ * Lists the routes of all HTML pages of the build, without the pages at old addresses, which only
+ * pass the reader on (docs/.vitepress/redirects.ts).
  *
  * @param {string} dir - Folder to search.
  * @returns {string[]} Routes such as `/marke/farben`.
@@ -65,6 +66,7 @@ function routes(dir = DIST) {
     const path = join(dir, name)
     if (statSync(path).isDirectory()) return name === 'assets' ? [] : routes(path)
     if (!name.endsWith('.html') || name === '404.html') return []
+    if (readFileSync(path, 'utf8').includes('http-equiv="refresh"')) return []
     return ['/' + relative(DIST, path).replace(/(index)?\.html$/, '').replace(/\/$/, '')]
   })
 }

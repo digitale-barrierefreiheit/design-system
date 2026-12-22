@@ -4,7 +4,10 @@
  * section being read is marked, both work without JavaScript, and on narrow screens both are
  * closed disclosures that open with the keyboard. Beside the content, the chapter navigation shows
  * the link of the current page, also after a move to another page, and a line at its top or bottom
- * edge only while entries follow there. The skip link jumps past both.
+ * edge only while entries follow there; both edges lie between two entries, also where the fonts
+ * arrive late and when the window changes its height. The skip link jumps past both. A link to a section from
+ * another website shows its heading at the top of the window, also where the fonts arrive after the
+ * text or the scripts close the navigations late, and in browsers that keep no place themselves.
  *
  * @module
  */
@@ -123,7 +126,7 @@ async function edgeShares(page: Page, selector: string, color: string) {
 
 test('the chapter navigation shows a line at an edge only while entries follow there', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 })
-  await page.goto('/komponenten/meldung')
+  await page.goto('/komponenten/notice')
   // Scrolled so far that the navigation sticks: all of it is in the window.
   await page.evaluate(() => window.scrollTo(0, 600))
   const selector = '.chapter-disclosure'
@@ -144,6 +147,138 @@ test('the chapter navigation shows a line at an edge only while entries follow t
   const end = await edgeShares(page, selector, line)
   expect(end.top, 'line at the top while entries lie above').toBeGreaterThan(0.8)
   expect(end.bottom, 'line at the bottom after the last entry').toBeLessThan(0.2)
+})
+
+/**
+ * Finds the entries of the chapter navigation whose words its top or its bottom edge cuts, while
+ * the list goes on there.
+ *
+ * @param page - A page that shows the navigation beside its content.
+ * @returns The words of each such entry with the edge.
+ */
+function cutEntries(page: Page): Promise<string[]> {
+  return page.locator('.chapter-disclosure').evaluate((box) => {
+    const { top, bottom } = box.getBoundingClientRect()
+    const edges = [
+      { name: 'top', y: top, goesOn: box.scrollTop > 0 },
+      { name: 'bottom', y: bottom, goesOn: box.scrollTop + box.clientHeight < box.scrollHeight - 1 },
+    ]
+    return [...box.querySelectorAll('.chapter-title, .chapter a')].flatMap((entry) => {
+      const range = document.createRange()
+      range.selectNodeContents(entry)
+      const words = range.getBoundingClientRect()
+      return edges
+        .filter(({ y, goesOn }) => goesOn && words.top < y && words.bottom > y)
+        .map(({ name }) => `„${entry.textContent!.trim()}“ at the ${name}`)
+    })
+  })
+}
+
+/** Waits until the fonts are there and the navigation has fitted itself to them. */
+async function settled(page: Page): Promise<void> {
+  await page.evaluate(async () => {
+    await document.fonts.ready
+    for (let frame = 0; frame < 3; frame++) await new Promise(requestAnimationFrame)
+  })
+}
+
+for (const [width, height] of [
+  [1440, 900],
+  [1366, 650],
+  [1280, 720],
+] as const) {
+  test(`at ${width} × ${height} px, both edges of the chapter navigation lie between two entries`, async ({ page }) => {
+    await page.setViewportSize({ width, height })
+    let edges = 0
+    for (const route of DOCUMENTATION) {
+      await page.goto(route)
+      await settled(page)
+      expect(await cutEntries(page), route).toEqual([])
+      // While people read, the navigation sticks, and both of its edges are in the window.
+      await page.evaluate(() => window.scrollTo({ top: 800, behavior: 'instant' }))
+      expect(await cutEntries(page), `${route}, scrolled`).toEqual([])
+      edges += await page
+        .locator('.chapter-disclosure')
+        .evaluate((box) => Number(box.scrollTop > 0) + Number(box.scrollTop + box.clientHeight < box.scrollHeight - 1))
+    }
+    expect(edges, 'edges where the list goes on').toBeGreaterThan(DOCUMENTATION.length / 2)
+  })
+}
+
+/** Lets the fonts arrive late, so that the page is first laid out in a font of the device. */
+async function delayFonts(page: Page, milliseconds: number): Promise<void> {
+  await page.route(/\.woff2$/, async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, milliseconds))
+    await route.continue()
+  })
+}
+
+test('the chapter navigation fits itself to fonts that arrive late and to a window of another height', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await delayFonts(page, 400)
+  await page.goto('/marke/logo')
+  await expect(page.locator('.manual-header .color-scheme')).toHaveClass(/is-ready/)
+  await settled(page)
+  expect(await cutEntries(page), 'after the fonts').toEqual([])
+  for (const height of [860, 700, 1000]) {
+    await page.setViewportSize({ width: 1440, height })
+    await settled(page)
+    await page.evaluate(() => window.scrollTo({ top: 800, behavior: 'instant' }))
+    expect(await cutEntries(page), `${height} px high`).toEqual([])
+    // It uses the window: less than one entry with its title stays free below it.
+    const free = await page
+      .locator('.chapter-disclosure')
+      .evaluate((box) => window.innerHeight - box.getBoundingClientRect().bottom)
+    expect(free, `${height} px high: room below the navigation`).toBeLessThan(120)
+  }
+})
+
+test('the chapter navigation starts at its first entry where the current page has room, whenever the fonts arrive', async ({
+  browser,
+}) => {
+  for (const [width, height] of [
+    [1440, 900],
+    [1280, 720],
+  ]) {
+    for (const route of ['/marke/farben', '/komponenten/', '/komponenten/card', '/komponenten/toggle-button']) {
+      const places = []
+      for (const late of [0, 300]) {
+        const page = await browser.newPage({ viewport: { width, height } })
+        if (late) await delayFonts(page, late)
+        await page.goto(route)
+        await expect(page.locator('.manual-header .color-scheme')).toHaveClass(/is-ready/)
+        await settled(page)
+        places.push(
+          await page.locator('.chapter-disclosure').evaluate((box) => {
+            const link = box.querySelector('[aria-current="page"]')!
+            const { bottom, height } = link.getBoundingClientRect()
+            // Without scrolling, the link and one more line fit into the window.
+            const fits = bottom + box.scrollTop + height <= window.innerHeight
+            return { fits, scrolled: Math.round(box.scrollTop) }
+          }),
+        )
+        await page.close()
+      }
+      const name = `${route} at ${width} × ${height} px`
+      expect(places[1], `${name}: late fonts as early ones`).toEqual(places[0])
+      if (places[0].fits) expect(places[0].scrolled, name).toBe(0)
+      else expect(places[0].scrolled, name).toBeGreaterThan(0)
+    }
+  }
+})
+
+test('fonts that arrive late do not move the chapter navigation while people use it', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 700 })
+  await delayFonts(page, 1200)
+  await page.goto('/marke/logo', { waitUntil: 'commit' })
+  await expect(page.locator('.manual-header .color-scheme')).toHaveClass(/is-ready/)
+  const list = page.locator('.chapter-disclosure')
+  await list.hover()
+  await page.mouse.wheel(0, 200)
+  await expect.poll(() => list.evaluate((box) => box.scrollTop)).toBeGreaterThan(150)
+  expect(await page.evaluate(() => document.fonts.status), 'the fonts are still on their way').toBe('loading')
+  await settled(page)
+  expect(await list.evaluate((box) => box.scrollTop)).toBeGreaterThan(100)
 })
 
 test('without JavaScript, both navigations show their links', async ({ browser }) => {
@@ -176,6 +311,48 @@ test('on narrow screens, both navigations are closed and open with the keyboard'
   await page.keyboard.press('Enter')
   await expect(variants).toBeVisible()
 })
+
+for (const { name, width, late, holds } of [
+  { name: 'when the fonts arrive after the text', width: 1440, late: /\.woff2$/, holds: true },
+  { name: 'when the fonts arrive after the text, at 1280 px', width: 1280, late: /\.woff2$/, holds: true },
+  { name: 'when the fonts arrive after the text, on a phone', width: 390, late: /\.woff2$/, holds: true },
+  { name: 'when the scripts close the navigations late', width: 390, late: /\.js$/, holds: true },
+  // As in WebKit, which loses the place when the page above the window becomes shorter.
+  { name: 'when the scripts close the navigations late in a browser that keeps no place', width: 390, late: /\.js$/, holds: false },
+]) {
+  test(`a link to a section from another website shows its heading at the top of the window, ${name}`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 800 })
+    await page.route(late, async (route) => {
+      await new Promise((resolve) => setTimeout(resolve, 400))
+      await route.continue()
+    })
+    if (!holds) {
+      await page.addInitScript(() => {
+        const sheet = new CSSStyleSheet()
+        sheet.replaceSync(':root { overflow-anchor: none }')
+        document.adoptedStyleSheets = [sheet]
+      })
+    }
+    for (const address of [
+      '/komponenten/card#barrierefreiheit',
+      '/komponenten/segmented-button#barrierefreiheit',
+      '/digital/bausteine#zitat-quotation',
+    ]) {
+      await page.goto('about:blank')
+      await page.goto(address)
+      await expect(page.locator('.manual-header .color-scheme')).toHaveClass(/is-ready/)
+      const top = await page.evaluate(async () => {
+        await document.fonts.ready
+        for (let frame = 0; frame < 3; frame++) await new Promise(requestAnimationFrame)
+        const heading = document.getElementById(location.hash.slice(1))!
+        return heading.getBoundingClientRect().top - parseFloat(getComputedStyle(heading).scrollMarginBlockStart)
+      })
+      expect(Math.abs(top), `${address}: ${Math.round(top)} px off`).toBeLessThan(2)
+    }
+  })
+}
 
 test('the skip link jumps past both navigations to the content', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })

@@ -15,7 +15,7 @@ Die <span lang="en">MIT-</span>Lizenz ist eine kurze, weit verbreitete Lizenz f�
 
 - das CSS-Paket
 - die [Design-Tokens](/digital/tokens) und alles, was daraus für Websites, Android und iOS entsteht
-- unsere eigenen Symbole
+- unsere eigenen Symbole, aber keine Entwürfe, die der Verein noch nicht angenommen hat (Vorschlag)
 - die Codebeispiele in diesem Handbuch und der Code, mit dem es gebaut ist
 - die Skripte und Tests, mit denen wir das Design-System bauen und prüfen
 

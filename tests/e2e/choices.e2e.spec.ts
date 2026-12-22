@@ -1,5 +1,5 @@
 /**
- * Checkboxes and radio buttons (docs/komponenten/checkbox.md, docs/komponenten/radiobutton.md):
+ * Checkboxes and radio buttons (docs/komponenten/checkbox.md, docs/komponenten/radio-button.md):
  * every group is named by its question. A group of radio buttons is a radiogroup, described by its
  * hint and error message in this order, required unless its question says „(freiwillig)“ and
  * invalid only after an error. NVDA does not read the description of a group when the focus moves
@@ -18,17 +18,22 @@
  * spacing of readers. The marks of a checked control – check mark and dot – stay visible in
  * contrast themes and on paper. A possibility that is not available (D-071) is disabled, says why
  * in its hint, is neither required nor invalid, takes no focus, does not change under a pointer and
- * is drawn in the system color for what is disabled in contrast themes. What assistive technology
- * receives is read from the browser's accessibility tree.
+ * is drawn in the system color for what is disabled in contrast themes. A checked checkbox that is
+ * not available stays filled, in a gray that differs from an empty one and from the page by 3 : 1
+ * (D-078); on paper and in contrast themes, where no checkbox has a fill, its check mark remains, as
+ * the dot of a radio button does everywhere. The bar beside a group with an error is one piece at
+ * every scaling of the screen. What assistive technology receives is read from the browser's
+ * accessibility tree.
  *
  * @module
  */
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test, type Locator, type Page } from '@playwright/test'
+import { computed, luminance, painted, ratio } from './contrast'
 import { setTextSize, TEXT_SPACING } from './reader-settings'
 import { ROUTES } from './routes'
 
 /** The pages that show groups of choices in their examples. */
-const CHOICE_ROUTES = ['/komponenten/checkbox', '/komponenten/radiobutton']
+const CHOICE_ROUTES = ['/komponenten/checkbox', '/komponenten/radio-button']
 
 /** Text as a screen reader gets it: whitespace collapsed, ends trimmed. */
 const normalize = (text: string | null | undefined) => (text ?? '').replace(/\s+/g, ' ').trim()
@@ -184,10 +189,52 @@ test('every group of choices is named by its question, every choice by its words
   expect(seen.disabled).toBeGreaterThan(1)
 })
 
+for (const scale of [1, 1.25, 1.5, 1.75, 2]) {
+  test(`the bar beside a group with an error is one piece at a scaling of ${scale * 100} %`, async ({ browser }) => {
+    // The legend carries a part of the bar, which meets the other part between two pixels at some
+    // scalings: a pale line ran through the bar there.
+    const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: scale })
+    const page = await context.newPage()
+    let bars = 0
+    for (const route of [...CHOICE_ROUTES, '/komponenten/toggle-button', '/komponenten/segmented-button']) {
+      await page.goto(route)
+      await page.evaluate(() => document.fonts.ready)
+      const groups = page.locator('main .field-group:has(> .field-error)')
+      for (let index = 0; index < (await groups.count()); index++) {
+        await groups.nth(index).scrollIntoViewIfNeeded()
+        const place = await groups.nth(index).evaluate((group) => {
+          const bar = getComputedStyle(group, '::before')
+          const legend = group.querySelector('legend')!.getBoundingClientRect()
+          const start = group.getBoundingClientRect().left + parseFloat(bar.left)
+          return { middle: start + parseFloat(bar.borderInlineStartWidth) / 2, joint: legend.bottom, color: bar.borderInlineStartColor }
+        })
+        // A strip one pixel wide down the middle of the bar, from above the joint to below it.
+        const strip = await page.screenshot({
+          clip: { x: Math.round(place.middle) - 1, y: Math.round(place.joint) - 8, width: 1, height: 16 },
+        })
+        const colors = await page.evaluate(async (data) => {
+          const picture = await fetch(`data:image/png;base64,${data}`)
+          const bitmap = await createImageBitmap(await picture.blob())
+          const drawing = new OffscreenCanvas(bitmap.width, bitmap.height).getContext('2d')!
+          drawing.drawImage(bitmap, 0, 0)
+          const { data: pixels } = drawing.getImageData(0, 0, bitmap.width, bitmap.height)
+          const found = new Set<string>()
+          for (let at = 0; at < pixels.length; at += 4) found.add(`rgb(${pixels.slice(at, at + 3).join(', ')})`)
+          return [...found]
+        }, strip.toString('base64'))
+        expect(colors, `${route}, group ${index + 1}`).toEqual([place.color])
+        bars++
+      }
+    }
+    expect(bars).toBeGreaterThanOrEqual(3)
+    await context.close()
+  })
+}
+
 test('a possibility that is not available is gray, takes no focus and stays as it is under a pointer', async ({ page }) => {
   for (const [route, kind] of [
     ['/komponenten/checkbox', 'checkbox'],
-    ['/komponenten/radiobutton', 'radio'],
+    ['/komponenten/radio-button', 'radio'],
   ] as const) {
     await page.goto(route)
     const selector = `main .field-${kind}:disabled`
@@ -233,7 +280,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
     const page = await context.newPage()
     for (const [route, kind] of [
       ['/komponenten/checkbox', 'checkbox'],
-      ['/komponenten/radiobutton', 'radio'],
+      ['/komponenten/radio-button', 'radio'],
     ] as const) {
       await page.goto(route)
       const colors = await page.locator(`main .field-${kind}:disabled`).first().evaluate((input) => {
@@ -251,6 +298,157 @@ for (const colorScheme of ['light', 'dark'] as const) {
       })
       expect(colors.border, `${route}: border`).toBe(colors.grayText)
       expect(colors.words, `${route}: words`).toBe(colors.grayText)
+    }
+    await context.close()
+  })
+}
+
+/** How a checked choice that is not available looks: surface, border, mark and words. */
+const CHECKED_UNAVAILABLE = {
+  screen: {
+    checkbox: ['selected-disabled', 'selected-disabled', 'on-selected-disabled', 'text-muted'],
+    radio: ['surface-disabled', 'border', 'text-muted', 'text-muted'],
+  },
+  print: {
+    checkbox: ['surface-disabled', 'border', 'text-muted', 'text-muted'],
+    radio: ['surface-disabled', 'border', 'text-muted', 'text-muted'],
+  },
+  forced: {
+    checkbox: ['Canvas', 'GrayText', 'GrayText', 'GrayText'],
+    radio: ['Canvas', 'GrayText', 'GrayText', 'GrayText'],
+  },
+} as const
+
+/**
+ * Measures the mark of a control in the pixels shown: how much of the circle inside its border has
+ * the color of the mark. Computed styles alone would also pass for a mark without content or without
+ * size, with one of its two strokes missing or with a control that is half transparent.
+ *
+ * @param page - A page with four pixels per CSS px.
+ * @param input - The control.
+ * @param mark - The color of its mark, as `rgb(r, g, b)`.
+ * @returns The area of the mark in CSS px².
+ */
+async function markArea(page: Page, input: Locator, mark: string): Promise<number> {
+  const picture = await input.screenshot()
+  return page.evaluate(
+    async ([data, color]) => {
+      const bitmap = await createImageBitmap(
+        await (await fetch(`data:image/png;base64,${data}`)).blob(),
+      )
+      const { width, height } = bitmap
+      const context = new OffscreenCanvas(width, height).getContext('2d')!
+      context.drawImage(bitmap, 0, 0)
+      const { data: pixels } = context.getImageData(0, 0, width, height)
+      const wanted = color.match(/\d+/g)!.slice(0, 3).map(Number)
+      // The border, 2 of 24 px and round on a radio button, may have the color of the mark.
+      const radius = width / 2 - Math.ceil(width / 12) - 1
+      let found = 0
+      for (let y = 0; y < height; y++) {
+        for (let x = 0; x < width; x++) {
+          if (Math.hypot(x + 0.5 - width / 2, y + 0.5 - height / 2) > radius) continue
+          const at = 4 * (y * width + x)
+          if (wanted.every((value, channel) => Math.abs(pixels[at + channel] - value) <= 8)) found++
+        }
+      }
+      return found / 16
+    },
+    [picture.toString('base64'), mark],
+  )
+}
+
+/** The modes of the test below: name, settings of the browser and the looks to expect. */
+const MODES = [
+  { name: 'the checkbox on a gray fill, in light mode', looks: 'screen' },
+  { name: 'the checkbox on a gray fill, in dark mode', looks: 'screen', dark: true },
+  { name: 'without a fill on paper', looks: 'print' },
+  { name: 'without a fill in light contrast themes', looks: 'forced' },
+  { name: 'without a fill in dark contrast themes', looks: 'forced', dark: true },
+] as const
+
+for (const mode of MODES) {
+  test(`a checked checkbox or radio button that is not available shows its whole mark in gray, ${mode.name}, also in a group that is not available, and stays as it is under a pointer`, async ({
+    browser,
+  }) => {
+    const context = await browser.newContext({
+      colorScheme: 'dark' in mode ? 'dark' : 'light',
+      forcedColors: mode.looks === 'forced' ? 'active' : 'none',
+      deviceScaleFactor: 4,
+    })
+    const page = await context.newPage()
+    if (mode.looks === 'print') await page.emulateMedia({ media: 'print' })
+    const looks = CHECKED_UNAVAILABLE[mode.looks]
+    for (const [route, kind] of [
+      ['/komponenten/checkbox', 'checkbox'],
+      ['/komponenten/radio-button', 'radio'],
+    ] as const) {
+      await page.goto(route)
+      // The page of the radio button shows none that is chosen and not available: the test chooses it.
+      if (kind === 'radio') {
+        await page.locator('main .field-radio:disabled').first().evaluate((input) => {
+          ;(input as HTMLInputElement).checked = true
+        })
+      }
+      const input = page.locator(`main .field-${kind}:disabled:checked`).first()
+      const label = page.locator(`main .field-choice:has(> .field-${kind}:disabled:checked)`).first()
+      const [pageColor, empty, ...expected] = await computed(
+        page,
+        mode.looks === 'forced'
+          ? ['Canvas', 'Canvas', ...looks[kind]]
+          : ['background', 'surface-disabled', ...looks[kind]].map((role) => `var(--dbf-color-role-${role})`),
+      )
+      const read = async (control: Locator) => {
+        const [surface, ...rest] = await control.evaluate((element) => {
+          const style = getComputedStyle(element)
+          const words = getComputedStyle(element.closest('label')!)
+          return [
+            style.backgroundColor,
+            style.borderTopColor,
+            getComputedStyle(element, '::before').borderBottomColor,
+            words.color,
+            style.opacity,
+            words.opacity,
+          ]
+        })
+        return [await painted(page, [pageColor, surface]), ...rest]
+      }
+
+      // The mark of a control that is available gives the measure: a check mark or a dot, whole.
+      await page
+        .locator(`main .field-group:has(.field-${kind}:enabled:checked)`)
+        .first()
+        .evaluate((group) => {
+          group.id = 'group-with-model'
+        })
+      const model = page.locator(`#group-with-model .field-${kind}:checked`)
+      const whole = await markArea(page, model, (await read(model))[2])
+      expect(whole, `${route}: the mark of an available control, in px²`).toBeGreaterThan(30)
+
+      const before = await read(input)
+      expect(before, `${route}: surface, border, mark, words and their opacity`).toEqual([
+        ...expected,
+        '1',
+        '1',
+      ])
+      const area = await markArea(page, input, before[2])
+      expect(area / whole, `${route}: the mark, ${area} of ${whole} px²`).toBeGreaterThan(0.9)
+      await label.hover()
+      expect(await read(input), `${route}: under a pointer`).toEqual(before)
+      await label.click({ force: true })
+      expect(await input.isChecked(), `${route}: checked after a click`).toBe(true)
+
+      // In a group that is not available as a whole, its controls carry no attribute of their own.
+      await page.locator('#group-with-model').evaluate((group) => {
+        ;(group as HTMLFieldSetElement).disabled = true
+      })
+      expect(await read(model), `${route}: in a group that is not available`).toEqual(before)
+
+      const [surface, , mark] = before.slice(0, 4).map(luminance)
+      expect(ratio(surface, mark), `${route}: mark on its surface`).toBeGreaterThanOrEqual(3)
+      if (kind === 'checkbox' && mode.looks === 'screen') {
+        expect(ratio(surface, luminance(empty)), `${route}: fill against an empty box`).toBeGreaterThanOrEqual(3)
+        expect(ratio(surface, luminance(pageColor)), `${route}: fill against the page`).toBeGreaterThanOrEqual(3)
+      }
     }
     await context.close()
   })
@@ -363,7 +561,7 @@ async function readMarks(page: Page, hover = false) {
   }
   return {
     checkbox: await read('/komponenten/checkbox', '.field-checkbox:checked'),
-    radio: await read('/komponenten/radiobutton', '.field-radio:checked'),
+    radio: await read('/komponenten/radio-button', '.field-radio:checked'),
   }
 }
 
@@ -382,7 +580,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
     // the mark keeps the color of text.
     for (const [route, selector] of [
       ['/komponenten/checkbox', 'main .field-checkbox:checked'],
-      ['/komponenten/radiobutton', 'main .field-radio:checked'],
+      ['/komponenten/radio-button', 'main .field-radio:checked'],
     ]) {
       await page.goto(route)
       await page.locator(selector).first().focus()

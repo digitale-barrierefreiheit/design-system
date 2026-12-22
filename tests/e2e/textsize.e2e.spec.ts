@@ -1,8 +1,10 @@
 /**
  * Text size 200 % (WCAG 1.4.4): with the browser's text size doubled, no text runs out of the
  * screen and the page never scrolls sideways – on wide screens, where the side navigations stand
- * beside the content, and at 640 px, which is as many rem wide as the narrowest screen of the
- * reflow rule (320 CSS px, WCAG 1.4.10). Code blocks and table regions, which scroll on purpose,
+ * beside the content, at 640 px, which is as many rem wide as the narrowest screen of the reflow
+ * rule (320 CSS px, WCAG 1.4.10), and at 320 px, a phone with the text size doubled as well, which
+ * is more than the rule asks. In a window that narrow, the stripe of a kicker and the symbol of a
+ * notice stand above their words, which get the whole line. Table regions, which scroll on purpose,
  * and text hidden for screen readers only are left out; closed disclosures are opened first. The
  * text size is set as a reader sets it, in the browser's settings (Chrome DevTools Protocol,
  * `Page.setFontSizes`), so that media queries in rem follow it too.
@@ -13,7 +15,7 @@ import { expect, test, type Page } from '@playwright/test'
 import { setTextSize } from './reader-settings'
 import { ROUTES } from './routes'
 
-for (const width of [2560, 1280, 640]) {
+for (const width of [2560, 1280, 640, 320]) {
   test(`at 200 % text size and ${width} px, no text runs out of the screen`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 })
     await setTextSize(page, 32)
@@ -71,6 +73,36 @@ for (const width of [2560, 1280, 640]) {
     expect(failures).toEqual([])
   })
 }
+
+/* The stripe and the symbol are drawn before the words, in a row with them. In a window narrower than
+   20 rem that row left a word such as „Fehler“ three letters a line: „FEH / LER“. */
+test('in a window narrower than 20 rem, the words of a kicker and the type of a notice start at the edge of their column', async ({
+  page,
+}) => {
+  await setTextSize(page, 32)
+  const starts = (selector: string) =>
+    page.locator(selector).evaluateAll((labels) =>
+      labels.map((label) => {
+        const words = document.createRange()
+        words.selectNodeContents(label)
+        return Math.round(words.getBoundingClientRect().left - label.getBoundingClientRect().left)
+      }),
+    )
+  for (const [route, selector] of [
+    ['/digital/bausteine', 'main .kicker'],
+    ['/komponenten/notice', 'main .notice-label'],
+  ]) {
+    await page.setViewportSize({ width: 320, height: 900 })
+    await page.goto(route)
+    await page.evaluate(() => document.fonts.ready)
+    const stacked = await starts(selector)
+    expect(stacked.length, route).toBeGreaterThan(1)
+    expect(stacked, `${route} at 320 px`).toEqual(stacked.map(() => 0))
+    // From 20 rem on, stripe and symbol stand before the words.
+    await page.setViewportSize({ width: 640, height: 900 })
+    for (const start of await starts(selector)) expect(start, `${route} at 640 px`).toBeGreaterThan(20)
+  }
+})
 
 /**
  * Lists the words of the calls to action and the buttons on the page that break across lines.

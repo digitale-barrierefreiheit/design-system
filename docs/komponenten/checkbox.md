@@ -7,7 +7,7 @@ platforms: [web, vue, compose, swiftui]
 
 # Checkbox
 
-<p class="lead">Mit Checkboxen wählst du aus, was zutrifft: eine Möglichkeit, mehrere oder alle. Mit einer einzelnen Checkbox triffst du eine freiwillige Wahl oder willigst in etwas ein. Ein Häkchen zeigt, was ausgewählt ist.</p>
+<p class="lead">Eine Checkbox ist ein Kästchen, das du auswählst oder leer lässt. Mit mehreren Checkboxen sagst du, was zutrifft: eine Möglichkeit, mehrere oder alle. Mit einer einzelnen triffst du eine freiwillige Wahl oder willigst in etwas ein. Ein Häkchen zeigt, was ausgewählt ist.</p>
 
 Status: Entwurf. Aussehen und Schnittstelle können sich bis zur Prüfung durch den Verein noch ändern.
 
@@ -20,10 +20,12 @@ Status: Entwurf. Aussehen und Schnittstelle können sich bis zur Prüfung durch 
 
 ## Wann nicht verwenden
 
-- Darf nur eine Möglichkeit gewählt werden, nimmst du [Radiobuttons](/komponenten/radiobutton).
-- Für eine Frage, auf die man mit Ja oder Nein antwortet, nimmst du ebenfalls Radiobuttons. Bei einer leeren Checkbox weiß man nicht, ob jemand Nein meint oder die Frage übersehen hat.
+- Darf nur eine Möglichkeit gewählt werden, nimmst du [Radio Buttons](/komponenten/radio-button).
+- Für eine Frage, auf die man mit Ja oder Nein antwortet, nimmst du ebenfalls Radio Buttons. Bei einer leeren Checkbox weiß man nicht, ob jemand Nein meint oder die Frage übersehen hat.
 - Für eine Erklärung, die alle abgeben müssen, nimmst du keine Checkbox, etwa für die Zusage, den Mitgliedsbeitrag zu zahlen. Sie steht als Satz über dem Button, der das Formular abschickt: Wer abschickt, gibt sie ab. Eine Checkbox, die alle auswählen müssen, wäre nur ein Schritt mehr.
 - Eine Einwilligung ist nie eine solche Erklärung. Sie bleibt freiwillig und bekommt ihre eigene Checkbox (Artikel&nbsp;7 Absatz&nbsp;4 und Erwägungsgrund&nbsp;43 der Datenschutz-Grundverordnung).
+- Für kurze Möglichkeiten ohne Hilfetext, etwa Wochentage, kannst du auch [Toggle Buttons](/komponenten/toggle-button#in-einem-formular) nehmen (Vorschlag).
+- Schaltet man etwas ein und aus, das sofort gilt, etwa die Untertitel eines Videos, nimmst du einen [Toggle Button](/komponenten/toggle-button).
 - Frag nur, was du wirklich brauchst: Jede Frage kostet Zeit und Kraft.
 
 ## Anatomie
@@ -33,14 +35,14 @@ Status: Entwurf. Aussehen und Schnittstelle können sich bis zur Prüfung durch 
 1. Gruppenbeschriftung (<span lang="en">legend</span>): stellt die Frage, auf die die Möglichkeiten antworten. Bei einer einzelnen Checkbox nennt sie das Thema. Sie steht in Semibold über der Gruppe.
 2. Zusatz „(freiwillig)“ (<span lang="en">optional</span>), nur bei einer freiwilligen Gruppe: steht am Ende der Gruppenbeschriftung, in Regular.
 3. Hilfetext (<span lang="en">hint</span>), optional: ein kurzer Satz, etwa „Wähle alles aus, was zutrifft.“
-4. Fehlermeldung (<span lang="en">error</span>), nur nach einer Prüfung: wie beim [Textfeld](/komponenten/textfeld), mit dem Symbol „Fehler“ und dem Wort „Fehler:“.
+4. Fehlermeldung (<span lang="en">error</span>), nur nach einer Prüfung: wie beim [Text Field](/komponenten/text-field), mit dem Symbol „Fehler“ und dem Wort „Fehler:“.
 5. Möglichkeit (<span lang="en">choice</span>): Kästchen und Beschriftung nebeneinander. Die ganze Möglichkeit ist die Trefferfläche für Klick und Fingertipp.
-6. Kästchen (<span lang="en">checkbox</span>): ein Quadrat von 24&#8239;px mit einem Rahmen von 2&#8239;px. Seine Ecken sind nicht gerundet, wie beim Textfeld (Entscheidung D&#8209;069). Ausgewählt füllt es sich in der Farbe für Aktionen und zeigt ein Häkchen.
+6. Kästchen (<span lang="en">checkbox</span>): ein Quadrat von 24&#8239;px mit einem Rahmen von 2&#8239;px. Seine Ecken sind nicht gerundet, wie beim Text Field (Entscheidung D&#8209;069). Ausgewählt füllt es sich in der Farbe für Aktionen und zeigt ein Häkchen.
 7. Beschriftung (<span lang="en">label</span>): sagt, was man auswählt, in Regular.
 8. Hilfetext zur Möglichkeit (<span lang="en">choice hint</span>), optional: ein kurzer Satz unter der Beschriftung, in der Farbe für Nebentext.
-9. Leiste (<span lang="en">bar</span>), nur bei einem Fehler: 4&#8239;px breit, in der Farbe für Fehler. Sie reicht von der Gruppenbeschriftung bis zum Ende der Gruppe und hängt im Rand, wie beim Textfeld.
+9. Leiste (<span lang="en">bar</span>), nur bei einem Fehler: 4&#8239;px breit, in der Farbe für Fehler. Sie reicht von der Gruppenbeschriftung bis zum Ende der Gruppe und hängt im Rand, wie beim Text Field.
 
-Gruppenbeschriftung, Hilfetext und Fehlermeldung stehen über den Möglichkeiten, in dieser Reihenfolge, wie beim Textfeld. Das Kästchen steht neben der ersten Zeile seiner Beschriftung, auch wenn sie umbricht.
+Gruppenbeschriftung, Hilfetext und Fehlermeldung stehen über den Möglichkeiten, in dieser Reihenfolge, wie beim Text Field. Das Kästchen steht neben der ersten Zeile seiner Beschriftung, auch wenn sie umbricht.
 
 ## Varianten
 
@@ -70,12 +72,12 @@ Muss man eine einzelne Checkbox auswählen, bekommt sie `aria-required="true"`, 
 | Abstand zwischen zwei Möglichkeiten | 8&#8239;px zwischen ihren Trefferflächen, 24&#8239;px zwischen ihren Wörtern |
 | Hilfetext zur Möglichkeit | direkt unter der Beschriftung, 36&#8239;px eingerückt wie ihre Wörter |
 | Abstand zwischen einer Gruppe und den Feldern davor und danach | 48&#8239;px, doppelt so viel wie zwischen den Wörtern zweier Möglichkeiten |
-| Leiste bei einem Fehler | wie beim Textfeld: 4&#8239;px breit, mit 8&#8239;px Abstand zur Gruppe, ab 40&#8239;rem 12&#8239;px |
+| Leiste bei einem Fehler | wie beim Text Field: 4&#8239;px breit, mit 8&#8239;px Abstand zur Gruppe, ab 40&#8239;rem 12&#8239;px |
 | Größte Breite | die Lesebreite, etwa 70 Zeichen |
 
 Eine Möglichkeit ist nur so breit wie ihre Wörter. Ein Klick neben die Wörter wählt nichts aus. Die Schrift der Beschriftung ist so groß wie der Fließtext, 18&#8239;px. Bricht sie um, steht das Kästchen neben ihrer ersten Zeile.
 
-Wie ein Formular steht auch eine Gruppe nur auf dem Hintergrund der Seite, mit mindestens 1,25&#8239;rem Platz davor für die Leiste (siehe [Größen und Abstände des Textfelds](/komponenten/textfeld#größen-und-abstände)).
+Wie ein Formular steht auch eine Gruppe nur auf dem Hintergrund der Seite, mit mindestens 1,25&#8239;rem Platz davor für die Leiste (siehe [Größen und Abstände des Text Fields](/komponenten/text-field#größen-und-abstände)).
 
 ## Zustände
 
@@ -86,10 +88,11 @@ Wie ein Formular steht auch eine Gruppe nur auf dem Hintergrund der Seite, mit m
 | Fokus | Der Fokusrahmen um das Kästchen, wie bei Buttons und Links: eine dunkle Linie mit gelbem Saum, im dunklen Modus umgekehrt. In den Kontrastmodi von Windows eine Linie in der Hervorhebungsfarbe des Systems, 2&#8239;px vom Kästchen entfernt (Entscheidung D&#8209;067). |
 | Ausgewählt | Fläche und Rahmen in der Farbe für Aktionen, Blau 700, im dunklen Modus Blau 300. Darin ein Häkchen in Weiß, im dunklen Modus in Neutral 950. |
 | Fehler | Leiste und Fehlermeldung an der Gruppe. Die Kästchen bleiben, wie sie sind. |
-| Nicht verfügbar | Kästchen mit einer Fläche in Neutral 100 und einem Rahmen in Neutral 300, im dunklen Modus Neutral 900 und Neutral 700. Ausgewählt zeigt es sein Häkchen in der Farbe für Nebentext (Neutral 700, im dunklen Modus Neutral 300). Die Beschriftung steht in der Farbe für Nebentext, ein Hilfetext zur Möglichkeit sagt, warum. Unter dem Mauszeiger ändert sich nichts. |
+| Nicht verfügbar, leer | Kästchen mit einer Fläche in Neutral 100 und einem Rahmen in Neutral 300, im dunklen Modus Neutral 900 und Neutral 700. Die Beschriftung steht in der Farbe für Nebentext, ein Hilfetext zur Möglichkeit sagt, warum. Unter dem Mauszeiger ändert sich nichts (Entscheidung D&#8209;071). |
+| Nicht verfügbar, ausgewählt | Das Kästchen bleibt gefüllt, aber Fläche und Rahmen sind grau: Neutral 600 mit einem Häkchen in Weiß, im dunklen Modus Neutral 500 mit einem Häkchen in Neutral 950 (Entscheidung D&#8209;078). Sonst wie „Nicht verfügbar, leer“. |
 | Schreibgeschützt | Gibt es nicht. Eine Antwort, die feststeht, zeigst du als Text. |
 
-Nur das Kästchen füllt sich, nie die ganze Möglichkeit. So bleibt der Hauptbutton die einzige große Fläche in der Farbe für Aktionen (siehe [Prinzip 2 „Eine Sache fällt auf“](/marke/prinzipien#_2-eine-sache-fallt-auf)).
+Nur das Kästchen füllt sich, nie die ganze Möglichkeit. So fällt in einem Formular der Hauptbutton am meisten auf (siehe [Prinzip 2 „Eine Sache fällt auf“](/marke/prinzipien#_2-eine-sache-fallt-auf)).
 
 Einen Zustand „teilweise ausgewählt“ gibt es noch nicht. Er wird erst gebraucht, wenn eine Checkbox eine ganze Liste aus- und abwählt.
 
@@ -105,19 +108,27 @@ Ist eine Möglichkeit nur im Moment nicht zu haben, etwa weil ihre Frist abgelau
 
 <figure class="example"><div class="example-stage"><fieldset class="field-group" aria-describedby="checkbox-tagesordnung-hint"><legend class="field-legend">Was beantragst du für die Mitgliederversammlung? <span class="field-optional">(freiwillig)</span></legend><div class="field-choices"><label class="field-choice"><input class="field-checkbox" type="checkbox" name="antraege" value="video" aria-invalid="false">Teilnahme per Videotelefonie</label><label class="field-choice"><input class="field-checkbox" type="checkbox" name="antraege" value="tagesordnung" disabled aria-describedby="checkbox-tagesordnung-hint">Ergänzung der Tagesordnung</label><p class="field-choice-hint" id="checkbox-tagesordnung-hint">Eine Ergänzung der Tagesordnung kannst du nur bis eine Woche vor der Versammlung beantragen.</p></div></fieldset></div><figcaption class="example-caption">Die Frist für eine Ergänzung der Tagesordnung ist abgelaufen. Diese Möglichkeit ist nicht verfügbar, ihr Hilfetext sagt, warum.</figcaption></figure>
 
-Die Tabulatortaste überspringt eine Möglichkeit, die nicht verfügbar ist, und ein Klick wählt sie nicht aus. Deshalb nennt auch die Gruppe den Hilfetext dieser Möglichkeit in `aria-describedby`. NVDA liest die Beschreibung einer Gruppe nicht vor, wenn der Fokus auf eine Checkbox kommt. Ob andere Screenreader den Hilfetext dort vorlesen, ist noch zu prüfen. Wer die Seite mit dem Screenreader liest, findet die Möglichkeit dennoch. Der Screenreader sagt dazu, dass sie nicht verfügbar ist, und ihr Hilfetext folgt direkt danach. Die WCAG nehmen nicht verfügbare Bedienelemente von den Kontrastanforderungen aus. Die Beschriftung einer solchen Möglichkeit erreicht trotzdem 7,7&#8239;:&#8239;1, im dunklen Modus 9,4&#8239;:&#8239;1.
+Auch eine ausgewählte Möglichkeit kann im Moment nicht verfügbar sein. Am Bildschirm bleibt ihr Kästchen dann gefüllt, wird aber grau, wie ein [eingeschalteter Toggle Button, der nicht verfügbar ist](/komponenten/toggle-button#nicht-verfügbar) (Entscheidung D&#8209;078). So siehst du auf einen Blick, was ausgewählt ist. Wäre das Kästchen so blass wie ein leeres, würde nur das kleine Häkchen den Unterschied zeigen. Lass den Hilfetext auch hier nie weg: Das Grau hebt sich nur wenig vom Blau eines ausgewählten Kästchens ab, das verfügbar ist (siehe [Kontraste](#kontraste)).
+
+<figure class="example"><div class="example-stage"><fieldset class="field-group" aria-describedby="checkbox-termine-hint"><legend class="field-legend">Angezeigte Termine</legend><div class="field-choices"><label class="field-choice"><input class="field-checkbox" type="checkbox" name="termine" value="online" checked aria-invalid="false">Termine online</label><label class="field-choice"><input class="field-checkbox" type="checkbox" name="termine" value="vor-ort" checked disabled aria-describedby="checkbox-termine-hint">Termine vor Ort</label><p class="field-choice-hint" id="checkbox-termine-hint" role="status">Die Termine vor Ort werden noch geladen. Danach kannst du sie abwählen.</p></div></fieldset></div><figcaption class="example-caption">Ein Filter mit zwei ausgewählten Checkboxen. Die zweite ist nicht verfügbar, ihr Hilfetext sagt, warum.<span class="example-on-paper"> Auf Papier ist kein Kästchen gefüllt.</span><span class="example-in-contrast-theme"> Im Kontrastmodus ist kein Kästchen gefüllt.</span></figcaption></figure>
+
+Ändert sich der Grund, solange die Seite offen ist, steht der Hilfetext in einem Statusbereich (`role="status"`, Vorschlag), wie bei einem [Segment, das nicht verfügbar ist](/komponenten/segmented-button#nicht-verfügbar). Der Statusbereich bleibt dabei auf der Seite, nur sein Text ändert sich. So lesen Screenreader die Änderung von selbst vor. Der Hilfetext meldet auch, wenn es weitergeht: „Die Termine vor Ort sind geladen.“
+
+Die Tabulatortaste überspringt eine Möglichkeit, die nicht verfügbar ist, und ein Klick ändert sie nicht. Deshalb nennt auch die Gruppe den Hilfetext dieser Möglichkeit in `aria-describedby`. NVDA liest die Beschreibung einer Gruppe nicht vor, wenn der Fokus auf eine Checkbox kommt. Ob andere Screenreader den Hilfetext dort vorlesen, ist noch zu prüfen. Wer die Seite mit dem Screenreader liest, findet die Möglichkeit dennoch. Der Screenreader sagt dazu, dass sie nicht verfügbar ist, und ihr Hilfetext folgt direkt danach. Die WCAG nehmen nicht verfügbare Bedienelemente von den Kontrastanforderungen aus. Die Beschriftung einer solchen Möglichkeit erreicht trotzdem 7,7&#8239;:&#8239;1, im dunklen Modus 9,4&#8239;:&#8239;1.
+
+Eine Möglichkeit, die nicht verfügbar ist, schickt der Browser nicht mit dem Formular ab, auch wenn sie ausgewählt ist. Soll die Auswahl trotzdem zählen, schickst du sie in einem versteckten Feld mit (`<input type="hidden">`).
 
 ### Schreibgeschützt
 
-Einen schreibgeschützten Zustand haben Checkboxen nicht: Das Attribut `readonly` gilt für sie nicht, und eine Checkbox, die man nicht ändern kann, sähe aus wie eine, die man ändern kann. Steht eine Antwort fest, zeigst du sie als Text, wie ein [schreibgeschütztes Textfeld](/komponenten/textfeld#schreibgeschützt): oben die Frage, darunter die Antwort (Entscheidung D&#8209;071).
+Einen schreibgeschützten Zustand haben Checkboxen nicht: Das Attribut `readonly` gilt für sie nicht, und eine Checkbox, die man nicht ändern kann, sähe aus wie eine, die man ändern kann. Steht eine Antwort fest, zeigst du sie als Text, wie ein [schreibgeschütztes Text Field](/komponenten/text-field#schreibgeschützt): oben die Frage, darunter die Antwort (Entscheidung D&#8209;071).
 
 ### Dunkler Modus, Kontrastmodi und Druck
 
 Im dunklen Modus wird das Kästchen fast schwarz (Neutral 950), sein Rahmen grau (Neutral 400). Ausgewählt ist es hellblau (Blau 300) mit einem fast schwarzen Häkchen.
 
-In den Kontrastmodi von Windows entfallen die Flächen: Rahmen und Häkchen stehen in der Textfarbe des Systems. Unter dem Mauszeiger und mit dem Fokus nimmt der Rahmen die Hervorhebungsfarbe des Systems an (Entscheidung D&#8209;067). Kästchen und Beschriftung einer Möglichkeit, die nicht verfügbar ist, stehen dort in der Systemfarbe für nicht verfügbaren Text (`GrayText`).
+In den Kontrastmodi von Windows entfallen die Flächen: Rahmen und Häkchen stehen in der Textfarbe des Systems. Unter dem Mauszeiger und mit dem Fokus nimmt der Rahmen die Hervorhebungsfarbe des Systems an (Entscheidung D&#8209;067). Rahmen, Häkchen und Beschriftung einer Möglichkeit, die nicht verfügbar ist, stehen dort in der Systemfarbe für nicht verfügbaren Text (`GrayText`).
 
-Im Druck bleibt das Kästchen weiß, mit einem grauen Rahmen (Neutral 600). So kann man ein ausgedrucktes Formular von Hand ankreuzen. Ausgewählt hat das Kästchen einen Rahmen und ein Häkchen in der Textfarbe. Eine Möglichkeit, die nicht verfügbar ist, behält ihren blassen Rahmen (Neutral 300) und ihre Schrift in der Farbe für Nebentext.
+Im Druck bleibt das Kästchen weiß, mit einem grauen Rahmen (Neutral 600). So kann man ein ausgedrucktes Formular von Hand ankreuzen. Ausgewählt hat das Kästchen einen Rahmen und ein Häkchen in der Textfarbe. Ist eine Möglichkeit nicht verfügbar, hat ihr Kästchen auch ausgewählt einen blassen Rahmen (Neutral 300). Beschriftung und Häkchen stehen dann in der Farbe für Nebentext.
 
 ## Verhalten
 
@@ -128,7 +139,7 @@ Im Druck bleibt das Kästchen weiß, mit einem grauen Rahmen (Neutral 600). So k
 
 Ein Klick oder Fingertipp auf das Kästchen oder auf die Beschriftung wählt aus oder hebt die Auswahl auf. Eine Checkbox ändert nur ihren eigenen Zustand: Sie schickt nichts ab und öffnet nichts (3.2.2).
 
-Das Formular prüft eine Gruppe wie jedes Feld erst, wenn jemand es abschickt (Entscheidung D&#8209;068). Hat die Gruppe dann einen Fehler, zeigt sie ihre Fehlermeldung und die Leiste. Die Fehlerübersicht oben im Formular verlinkt auf die erste verfügbare Checkbox der Gruppe. Ein Link der Übersicht setzt den Fokus auf sie und scrollt die Seite so, dass auch Frage und Fehlermeldung zu sehen sind.
+Das Formular prüft eine Gruppe wie jedes Feld erst, wenn jemand es abschickt (Entscheidung D&#8209;068). Hat die Gruppe dann einen Fehler, zeigt sie ihre Fehlermeldung und die Leiste. Die Übersicht der Fehler oben im Formular, die Error Summary, verlinkt auf die erste verfügbare Checkbox der Gruppe. Ein Link der Übersicht setzt den Fokus auf sie und scrollt die Seite so, dass auch Frage und Fehlermeldung zu sehen sind.
 
 ## Barrierefreiheit
 
@@ -140,7 +151,7 @@ Das Formular prüft eine Gruppe wie jedes Feld erst, wenn jemand es abschickt (E
 - Aus demselben Grund ist die Fehlermeldung mit jeder Checkbox selbst verbunden: Bei einem Fehler bekommt jede Checkbox der Gruppe `aria-invalid="true"`, und ihre Beschreibung beginnt mit der Fehlermeldung. Bis dahin hat jede Checkbox `aria-invalid="false"`.
 - Ein Hilfetext zu einer Möglichkeit ist über `aria-describedby` mit ihrem `<input>` verbunden, nach der Fehlermeldung. Bei einer einzelnen Checkbox sind auch Hilfetext und Fehlermeldung der Gruppe mit dem `<input>` verbunden, nicht mit dem `<fieldset>`.
 - An einem einfachen `<fieldset>` ist `aria-required` nicht erlaubt. Ob man in einer Gruppe etwas auswählen muss, erkennt man deshalb vor allem am fehlenden Zusatz „(freiwillig)“: Eine Gruppe ohne ihn verlangt mindestens eine Auswahl (Entscheidung D&#8209;068). Eine einzelne Checkbox, die man auswählen muss, bekommt `aria-required="true"`. Ob Screenreader das bei einer Checkbox ansagen, ist in Chrome, Firefox und Safari noch zu prüfen.
-- Das HTML-Attribut `required` nehmen wir nicht, wie beim Textfeld.
+- Das HTML-Attribut `required` nehmen wir nicht, wie beim Text Field.
 - Eine Möglichkeit, die nicht verfügbar ist, hat das Attribut `disabled`, und ihr Hilfetext ist über `aria-describedby` mit ihrem `<input>` verbunden. `aria-invalid` und `aria-required` bekommt sie nicht, auch nicht nach einem Fehler in ihrer Gruppe: Was niemand ändern kann, ist weder Pflicht noch falsch.
 - Ob eine Checkbox ausgewählt ist, zeigt eine Form, das Häkchen, nicht nur die Farbe der Fläche (1.4.1).
 
@@ -166,19 +177,25 @@ Jede Möglichkeit ist eine Trefferfläche von mindestens 44&#8239;px Höhe. Mit 
 | Nicht verfügbar: Beschriftung `neutral-300` auf `neutral-950` | dunkel | 9,4&#8239;:&#8239;1 | keine (ausgenommen) |
 | Nicht verfügbar: Rahmen `neutral-300` auf Weiß `neutral-0` | hell | 1,9&#8239;:&#8239;1 | keine (ausgenommen) |
 | Nicht verfügbar: Rahmen `neutral-700` auf `neutral-950` | dunkel | 2,3&#8239;:&#8239;1 | keine (ausgenommen) |
+| Nicht verfügbar, ausgewählt: Häkchen Weiß `neutral-0` auf `neutral-600` | hell | 5,1&#8239;:&#8239;1 | keine (ausgenommen) |
+| Nicht verfügbar, ausgewählt: Häkchen `neutral-950` auf `neutral-500` | dunkel | 4,6&#8239;:&#8239;1 | keine (ausgenommen) |
+| Nicht verfügbar: Fläche ausgewählt `neutral-600` neben Fläche leer `neutral-100` | hell | 4,3&#8239;:&#8239;1 | 3&#8239;:&#8239;1 |
+| Nicht verfügbar: Fläche ausgewählt `neutral-500` neben Fläche leer `neutral-900` | dunkel | 3,7&#8239;:&#8239;1 | 3&#8239;:&#8239;1 |
+| Ausgewählt: Fläche nicht verfügbar `neutral-600` neben Fläche verfügbar `blue-700` | hell | 1,5&#8239;:&#8239;1 | keine, der Hilfetext nennt den Unterschied |
+| Ausgewählt: Fläche nicht verfügbar `neutral-500` neben Fläche verfügbar `blue-300` | dunkel | 2,0&#8239;:&#8239;1 | keine, der Hilfetext nennt den Unterschied |
 
-Hilfetext und Fehlermeldung haben die Kontraste des Textfelds. Die Werte beziehen sich auf den Hintergrund der Seite, denn nur dort stehen Gruppen. Dass eine Möglichkeit nicht verfügbar ist, zeigen ihre Farben, und ihr Hilfetext sagt es in Worten.
+Hilfetext und Fehlermeldung haben die Kontraste des Text Fields. Die Werte beziehen sich auf den Hintergrund der Seite, denn nur dort stehen Gruppen. Dass eine Möglichkeit nicht verfügbar ist, zeigen ihre Farben, und ihr Hilfetext sagt es in Worten.
 
 ### Angestrebte Erfolgskriterien
 
-WCAG&nbsp;2.2: 1.3.1 Info und Beziehungen, 1.4.1 Benutzung von Farbe, 1.4.6 Kontrast (erhöht), 1.4.10 Umfluss, 1.4.11 Nicht-Text-Kontrast, 1.4.12 Textabstand, 2.1.1 Tastatur, 2.4.6 Überschriften und Beschriftungen, 2.4.7 Fokus sichtbar, 2.4.13 Fokus-Darstellung, 2.5.3 Beschriftung im Namen, 2.5.5 Zielgröße (erweitert), 2.5.8 Zielgröße (Minimum), 3.2.2 Bei Eingabe, 3.3.1 Fehlererkennung, 3.3.2 Beschriftungen oder Anweisungen, 3.3.3 Fehlerempfehlung, 4.1.2 Name, Rolle, Wert.
+WCAG&nbsp;2.2: 1.3.1 Info und Beziehungen, 1.4.1 Benutzung von Farbe, 1.4.6 Kontrast (erhöht), 1.4.10 Umfluss, 1.4.11 Nicht-Text-Kontrast, 1.4.12 Textabstand, 2.1.1 Tastatur, 2.4.6 Überschriften und Beschriftungen, 2.4.7 Fokus sichtbar, 2.4.13 Fokus-Darstellung, 2.5.3 Beschriftung im Namen, 2.5.5 Zielgröße (erweitert), 2.5.8 Zielgröße (Minimum), 3.2.2 Bei Eingabe, 3.3.1 Fehlererkennung, 3.3.2 Beschriftungen oder Anweisungen, 3.3.3 Fehlerempfehlung, 4.1.2 Name, Rolle, Wert, 4.1.3 Statusmeldungen (nur wenn sich ein Hilfetext ändert).
 
 ## Inhaltliche Richtlinien
 
 - Die Gruppenbeschriftung ist eine Frage („Warum meldest du dich bei uns?“) oder nennt das Thema („Angaben zu Behinderung und Gesundheit“). Kein Doppelpunkt am Ende.
 - Beschriftungen enden ohne Punkt, auch wenn sie ein Satz sind: „Ich habe eine Barriere gefunden“. Nur der Text einer Einwilligung endet mit Punkt.
 - Ordne die Möglichkeiten in einer Reihenfolge, die sich aus der Sache ergibt. Gibt es keine, ordne sie alphabetisch. „Etwas anderes“ steht immer am Ende.
-- Keine Checkbox ist am Anfang ausgewählt. Wer sie übersieht, gäbe sonst ungewollt eine Antwort. Eine Einwilligung gibt man immer selbst: Ein schon angekreuztes Kästchen ist keine Einwilligung (Erwägungsgrund 32 der Datenschutz-Grundverordnung).
+- In einer Frage ist am Anfang keine Checkbox ausgewählt. Wer sie übersieht, gäbe sonst ungewollt eine Antwort. Nur in einer Einstellung oder einem Filter ist schon ausgewählt, was gerade gilt. Eine Einwilligung gibt man immer selbst: Ein schon angekreuztes Kästchen ist keine Einwilligung (Erwägungsgrund 32 der Datenschutz-Grundverordnung).
 - Links gehören nicht in Beschriftung und Hilfetext. Wer die Checkbox antippen will, trifft sonst leicht den Link. Steht mehr in einem anderen Text, etwa in der Datenschutzerklärung, verlinkst du ihn vor der Gruppe.
 - Die Fehlermeldung sagt, was zu tun ist: „Wähle aus, warum du dich meldest.“ Nicht „Bitte eine Auswahl treffen“.
 
@@ -188,32 +205,32 @@ WCAG&nbsp;2.2: 1.3.1 Info und Beziehungen, 1.4.1 Benutzung von Farbe, 1.4.6 Kont
 | --- | --- |
 | Die Gruppe in einem `<fieldset>` mit der Frage in der `<legend>` | Eine Überschrift über losen Checkboxen |
 | Die ganze Möglichkeit mit ihren Wörtern als Trefferfläche | Nur das Kästchen von 24&#8239;px als Trefferfläche |
-| Alle Checkboxen am Anfang leer | Eine Einwilligung, die schon angekreuzt ist |
+| Alle Checkboxen einer Frage am Anfang leer | Eine Einwilligung, die schon angekreuzt ist |
 | „Wähle alles aus, was zutrifft.“ als Hilfetext | Erst die Fehlermeldung sagt, dass mehrere Antworten möglich sind |
 | Möglichkeiten untereinander | Möglichkeiten nebeneinander, die bei 200&#8239;% Text umbrechen |
-| Radiobuttons, wenn nur eine Möglichkeit zutreffen kann | Checkboxen, die sich per Skript gegenseitig abwählen |
+| Radio Buttons, wenn nur eine Möglichkeit zutreffen kann | Checkboxen, die sich per Skript gegenseitig abwählen |
 | Eine Erklärung, die alle abgeben müssen, als Satz über dem Button | Eine Checkbox, die alle auswählen müssen |
 | Eine nicht verfügbare Möglichkeit mit einem Hilfetext, der sagt, warum | Eine graue Möglichkeit ohne Erklärung |
-| Eine Antwort, die feststeht, als Text | Eine ausgewählte Checkbox, die man nicht abwählen kann |
+| Eine Antwort, die feststeht, als Text | Eine ausgewählte Checkbox, die man nie abwählen kann |
 
 ## Schnittstelle: CSS-Klassen
 
-Die Klassen liegen im Paket `@digitale-barrierefreiheit/css`. Gruppenbeschriftung, Hilfetext und Fehlermeldung teilen sich Checkboxen und [Radiobuttons](/komponenten/radiobutton).
+Die Klassen liegen im Paket `@digitale-barrierefreiheit/css`. Gruppenbeschriftung, Hilfetext und Fehlermeldung teilen sich Checkboxen und [Radio Buttons](/komponenten/radio-button).
 
 | Klasse oder Attribut | Wirkung |
 | --- | --- |
 | `.field-group` | Die Gruppe auf einem `<fieldset>`. In einem `.form` hält sie 48&#8239;px Abstand zu den Feldern davor und danach. |
 | `.field-legend` | Die Gruppenbeschriftung auf der `<legend>` |
 | `.field-optional` | „(freiwillig)“ in der Gruppenbeschriftung, in Regular (Entscheidung D&#8209;068) |
-| `.field-hint`, `.field-error` | Hilfetext und Fehlermeldung, wie beim Textfeld. Mit einer Fehlermeldung bekommt die Gruppe die Leiste. |
+| `.field-hint`, `.field-error` | Hilfetext und Fehlermeldung, wie beim Text Field. Mit einer Fehlermeldung bekommt die Gruppe die Leiste. |
 | `.field-choices` | Die Möglichkeiten untereinander |
-| `.field-choice` | Eine Möglichkeit: ein `<label>` um Kästchen und Beschriftung |
+| `.field-choice` | Eine Möglichkeit: ein `<label>` um Kästchen und Beschriftung. Steht in der Beschriftung ein weiteres Element, etwa ein Wort mit `lang`, setzt du die ganze Beschriftung in ein `<span>`. Sonst rücken ihre Teile auseinander. |
 | `.field-choice-hint` | Der Hilfetext zu einer Möglichkeit, direkt nach ihrem `<label>` |
 | `.field-checkbox` | Das Kästchen auf einem `<input type="checkbox">` |
 | `aria-describedby` | Am `<fieldset>` einer Gruppe: ihr Hilfetext. An jeder Checkbox: bei einem Fehler die Fehlermeldung, dann ihr eigener Hilfetext. Bei einer einzelnen Checkbox stehen alle an ihrem `<input>`. |
 | `aria-invalid` | An jeder Checkbox `false`, bis eine Prüfung in ihrer Gruppe einen Fehler findet, dann `true` |
 | `aria-required` | `true` nur an einer einzelnen Checkbox, die man auswählen muss |
-| `disabled` | An einer Möglichkeit, die gerade nicht zu haben ist: graue Fläche, blasser Rahmen, Beschriftung in der Farbe für Nebentext. Immer mit einem Hilfetext zur Möglichkeit, der sagt, warum. |
+| `disabled` | An einer Möglichkeit, die gerade nicht zu haben ist: blassgraue Fläche, blasser Rahmen, Beschriftung in der Farbe für Nebentext. Immer mit einem Hilfetext zur Möglichkeit, der sagt, warum. Ein ausgewähltes Kästchen bleibt gefüllt, aber in Grau. |
 
 ```html
 <!-- Nach einer Prüfung mit Fehler -->
@@ -392,12 +409,12 @@ defineSlots<{ default(): unknown }>()
 | `optional` | Prop der Gruppe | `boolean` | `false` | Setzt „(freiwillig)“ in die Gruppenbeschriftung. Ohne `optional` bekommt eine einzelne Checkbox `aria-required="true"` (Entscheidung D&#8209;068). |
 | `v-model` | Model der Gruppe | `string[]` | – | Die Werte der ausgewählten Checkboxen |
 | `value` | Prop der Checkbox | `string` | – | Ihr Wert im Model der Gruppe |
-| `hint` | Prop der Checkbox | `string` | – | Der Hilfetext zur Möglichkeit |
+| `hint` | Prop der Checkbox | `string` | – | Der Hilfetext zur Möglichkeit. Er steht in einem Statusbereich (Vorschlag): Ändert er sich, lesen Screenreader ihn vor. |
 | `disabled` | Prop der Checkbox | `boolean` | `false` | Nicht verfügbar. Nur mit `hint`, der sagt, warum; fehlt er, warnt die Komponente beim Entwickeln. Die Checkbox bekommt dann weder `aria-invalid` noch `aria-required`, und die Gruppe nennt ihren Hilfetext auch in ihrem eigenen `aria-describedby`. |
 | `v-model` | Model der Checkbox | `boolean` | – | Ob eine einzelne Checkbox ausgewählt ist, wenn die Gruppe kein Model hat |
-| `default` | Slot der Checkbox | – | – | Die Beschriftung |
+| `default` | Slot der Checkbox | – | – | Die Beschriftung. Die Komponente setzt sie selbst in ein `<span>`. |
 
-Eine `DbfCheckbox` steht immer in einer `DbfCheckboxGroup`. Die Gruppe vergibt die `id`s selbst (`useId()`) und verbindet Hilfetexte und Fehlermeldung, wie unter [Name, Beschreibung und Zustand](#name-beschreibung-und-zustand) beschrieben. Gibst du der Gruppe eine `id`, bekommt ihre erste verfügbare Checkbox diese `id`: Auf sie verlinkt die Fehlerübersicht. Weitere Attribute wie `name` gibt die Gruppe an jedes `<input>` weiter. Einen Prop `readonly` gibt es nicht: Eine Antwort, die feststeht, zeigst du als Text. Einen Prop `indeterminate` gibt es noch nicht.
+Eine `DbfCheckbox` steht immer in einer `DbfCheckboxGroup`. Statt der Checkboxen können dort auch `DbfToggleButton` stehen (Vorschlag, siehe [Toggle Button in einem Formular](/komponenten/toggle-button#in-einem-formular)). Die Gruppe vergibt die `id`s selbst (`useId()`) und verbindet Hilfetexte und Fehlermeldung, wie unter [Name, Beschreibung und Zustand](#name-beschreibung-und-zustand) beschrieben. Gibst du der Gruppe eine `id`, bekommt ihre erste verfügbare Checkbox diese `id`: Auf sie verlinkt die Error Summary. Weitere Attribute wie `name` gibt die Gruppe an jedes `<input>` weiter. Einen Prop `readonly` gibt es nicht: Eine Antwort, die feststeht, zeigst du als Text. Einen Prop `indeterminate` gibt es noch nicht.
 
 ## Schnittstelle: Jetpack Compose
 
@@ -456,7 +473,8 @@ DbfCheckboxGroup(
 - Hat die Zeile den Fokus, etwa über eine Tastatur, zeigt das Kästchen den Fokusrahmen wie im Web: eine Linie in `focusInner` von 3&#8239;dp (`DbfTokens.Sizes.focusOutline`) mit einem Saum in `focusOuter` bis 6&#8239;dp (`DbfTokens.Sizes.focusHalo`, Entscheidung D&#8209;021).
 - Die Gruppenbeschriftung ist für TalkBack eine Überschrift (`Modifier.semantics { heading() }`). So findet man die Fragen eines Formulars schnell. Die Gruppe ist eine Einheit (`Modifier.semantics { isTraversalGroup = true }`), damit TalkBack ihre Teile nacheinander vorliest.
 - Bei einem Fehler setzt die Komponente `Modifier.semantics { error(error) }` an jede Möglichkeit. Den sichtbaren Text der Fehlermeldung blendet sie für TalkBack aus (`Modifier.clearAndSetSemantics {}`), damit TalkBack ihn nicht noch einmal vorliest. Ob TalkBack den Fehler an jeder Möglichkeit ansagt und die Gruppenbeschriftung mit der ersten, ist auf einem Gerät noch zu prüfen.
-- Mit `enabled = false` ist eine Möglichkeit nicht verfügbar. Mit `toggleable(enabled = false)` wählt ein Fingertipp die Zeile nicht aus, und TalkBack meldet sie als nicht verfügbar. Das Kästchen bekommt die Farben `surfaceDisabled` und `border`, die Beschriftung `textMuted`, nicht die halb durchsichtigen Farben von Material. Ihr Hilfetext sagt, warum. Einen Fehler setzt die Komponente an ihr nicht.
+- Statt der Checkboxen können in der Gruppe auch `DbfToggleButton` stehen (Vorschlag, siehe [Schnittstelle des Toggle Buttons in Jetpack Compose](/komponenten/toggle-button#schnittstelle-jetpack-compose)).
+- Mit `enabled = false` ist eine Möglichkeit nicht verfügbar. Mit `toggleable(enabled = false)` wählt ein Fingertipp die Zeile nicht aus, und TalkBack meldet sie als nicht verfügbar. Ein leeres Kästchen bekommt die Fläche `surfaceDisabled` und den Rahmen `border`, ein ausgewähltes die Fläche `selectedDisabled` und das Häkchen `onSelectedDisabled`. Die Beschriftung steht in `textMuted`. Die halb durchsichtigen Farben von Material nehmen wir dafür nicht. Der Hilfetext der Möglichkeit sagt, warum sie nicht verfügbar ist. Einen Fehler setzt die Komponente an ihr nicht.
 
 ## Schnittstelle: SwiftUI
 
@@ -489,11 +507,17 @@ DbfCheckbox(
 ```
 
 ```swift
+public enum DbfCheckboxGroupStyle {
+    case list
+    case toggleButtons(isCheckMarkHidden: Bool = false)
+}
+
 public struct DbfCheckboxGroup<Value: Hashable>: View {
     public struct Option {
         public init(
             _ value: Value,
             _ label: LocalizedStringKey,
+            icon: DbfIcon? = nil,
             hint: LocalizedStringKey? = nil,
             isDisabled: Bool = false
         )
@@ -505,7 +529,8 @@ public struct DbfCheckboxGroup<Value: Hashable>: View {
         options: [Option],
         hint: LocalizedStringKey? = nil,
         error: String? = nil,
-        isOptional: Bool = false
+        isOptional: Bool = false,
+        style: DbfCheckboxGroupStyle = .list
     )
 }
 
@@ -521,11 +546,12 @@ public struct DbfCheckbox: View {
 }
 ```
 
-- Eine Gruppe von Checkboxen zeigt ihre Möglichkeiten als Zeilen einer Liste. Eine ausgewählte Zeile zeigt ein Häkchen, so wie iOS eine Auswahl aus einer Liste zeigt, und VoiceOver sagt sie als ausgewählt an (`.accessibilityAddTraits(.isSelected)`). Die Komponente nimmt dafür keine Schalter: Apple sieht sie für Zustände vor, die man ein- und ausschaltet, nicht für eine Auswahl aus einer Liste (Entscheidung D&#8209;069).
-- Eine einzelne Checkbox ist ein `Toggle` mit einem eigenen Stil: ein Kästchen von 24&#8239;pt mit einem Rahmen von 2&#8239;pt (`DbfTokens.Sizes.borderControl`) und Ecken ohne Rundung (`DbfTokens.Sizes.radiusControl`). Ausgewählt füllt es sich in der Farbe für Aktionen und zeigt ein Häkchen. So beschreibt Apple die Checkbox auf dem Mac. iOS hat keine Checkbox: Dort ist das Kästchen ein eigenes Bedienelement, ein Button, der wie ein Schalter wirkt. Das empfiehlt Apple außerhalb einer Liste, statt eines Schalters (Entscheidung D&#8209;069). Wie VoiceOver sie ansagt, ist auf einem Gerät noch zu prüfen.
-- Gruppenbeschriftung, Hilfetext und Fehlermeldung stehen über den Möglichkeiten, wie im Web. Ein Hilfetext zu einer Möglichkeit steht unter ihrer Beschriftung und wird mit ihr vorgelesen. Bei einem Fehler liest VoiceOver nach der Beschriftung jeder Möglichkeit „Fehler:“ und die Fehlermeldung vor, wie beim Textfeld. Ob VoiceOver die Gruppenbeschriftung mit der ersten Möglichkeit ansagt, ist auf einem Gerät noch zu prüfen.
+- Eine Gruppe von Checkboxen zeigt ihre Möglichkeiten als Zeilen einer Liste. Eine ausgewählte Zeile zeigt ein Häkchen, so wie iOS eine Auswahl aus einer Liste zeigt, und VoiceOver sagt sie als ausgewählt an (`.accessibilityAddTraits(.isSelected)`). Switches, also Schalter mit einem Knopf zum Schieben, nimmt die Komponente dafür nicht. Apple sieht sie für Zustände vor, die man ein- und ausschaltet, nicht für eine Auswahl aus einer Liste (Entscheidung D&#8209;069).
+- Eine einzelne Checkbox ist ein `Toggle` mit einem eigenen Stil: ein Kästchen von 24&#8239;pt mit einem Rahmen von 2&#8239;pt (`DbfTokens.Sizes.borderControl`) und Ecken ohne Rundung (`DbfTokens.Sizes.radiusControl`). Ausgewählt füllt es sich in der Farbe für Aktionen und zeigt ein Häkchen. So beschreibt Apple die Checkbox auf dem Mac. iOS hat keine Checkbox: Dort ist das Kästchen ein eigenes Bedienelement, ein Button, der sich ein- und ausschalten lässt. Das empfiehlt Apple außerhalb einer Liste statt eines Switches (Entscheidung D&#8209;069). Wie VoiceOver sie ansagt, ist auf einem Gerät noch zu prüfen.
+- Gruppenbeschriftung, Hilfetext und Fehlermeldung stehen über den Möglichkeiten, wie im Web. Ein Hilfetext zu einer Möglichkeit steht unter ihrer Beschriftung und wird mit ihr vorgelesen. Bei einem Fehler liest VoiceOver nach der Beschriftung jeder Möglichkeit „Fehler:“ und die Fehlermeldung vor, wie beim Text Field. Ob VoiceOver die Gruppenbeschriftung mit der ersten Möglichkeit ansagt, ist auf einem Gerät noch zu prüfen.
+- Mit `style: .toggleButtons()` zeichnet die Gruppe ihre Möglichkeiten als Toggle Buttons (Vorschlag, siehe [Schnittstelle des Toggle Buttons in SwiftUI](/komponenten/toggle-button#schnittstelle-swiftui)). Nur dort steht vor der Beschriftung ein Symbol (`icon`).
 - Ohne `isOptional` muss man etwas auswählen. Eine Eigenschaft, mit der VoiceOver das ansagt, bietet SwiftUI nicht. Darum zeigt nur „(freiwillig)“ den Unterschied.
-- Eine Möglichkeit mit `isDisabled: true` ist nicht verfügbar: Ihre Zeile bekommt `.disabled(true)` und Schrift in der Farbe `textMuted`, und VoiceOver sagt an, dass man sie nicht wählen kann. Ihr Hilfetext sagt, warum. Eine einzelne Checkbox wird mit `.disabled(true)` nicht verfügbar, wie jede Ansicht in SwiftUI. Ihr Kästchen bekommt dann die Farben `surfaceDisabled` und `border`.
+- Eine Möglichkeit mit `isDisabled: true` ist nicht verfügbar. Ihre Zeile bekommt `.disabled(true)`, Schrift und Häkchen stehen in der Farbe `textMuted`. VoiceOver sagt an, dass man die Möglichkeit nicht wählen kann, und ihr Hilfetext sagt, warum. Eine einzelne Checkbox wird mit `.disabled(true)` nicht verfügbar, wie jede Ansicht in SwiftUI. Leer bekommt ihr Kästchen dann die Farben `surfaceDisabled` und `border`, ausgewählt die Farben `selectedDisabled` und `onSelectedDisabled`.
 - Jede Zeile ist mindestens 44&#8239;pt hoch (`DbfTokens.Sizes.targetIos`). Die Schrift wächst mit <span lang="en">Dynamic Type</span>.
 
 ## Verwendete Design-Tokens
@@ -537,7 +563,8 @@ public struct DbfCheckbox: View {
 | `--dbf-color-role-action`, `--dbf-color-role-on-action` | Fläche und Häkchen einer ausgewählten Checkbox |
 | `--dbf-color-role-action-hover` | Fläche einer ausgewählten Checkbox unter dem Mauszeiger |
 | `--dbf-color-role-text-muted` | Hilfetexte, Beschriftung einer Möglichkeit, die nicht verfügbar ist |
-| `--dbf-color-role-surface-disabled`, `--dbf-color-role-border` | Fläche und Rahmen des Kästchens einer Möglichkeit, die nicht verfügbar ist |
+| `--dbf-color-role-surface-disabled`, `--dbf-color-role-border` | Fläche und Rahmen eines leeren Kästchens, das nicht verfügbar ist |
+| `--dbf-color-role-selected-disabled`, `--dbf-color-role-on-selected-disabled` | Fläche und Häkchen eines ausgewählten Kästchens, das nicht verfügbar ist |
 | `--dbf-color-role-error` | Fehlermeldung, Symbol und Leiste |
 | `--dbf-border-control`, `--dbf-radius-control` | Rahmen von 2&#8239;px, Ecken ohne Rundung |
 | `--dbf-border-accent` | Leiste von 4&#8239;px |
@@ -551,10 +578,11 @@ Mehr zu Tokens und Farbrollen auf der Seite [Design-Tokens](/digital/tokens).
 
 ## Verwandte Komponenten
 
-- [Radiobutton](/komponenten/radiobutton) – für genau eine Möglichkeit
-- [Textfeld](/komponenten/textfeld) – mit denselben Hilfetexten, Fehlermeldungen und Regeln für Pflichtangaben und freiwillige Angaben
+- [Radio Button](/komponenten/radio-button){lang=en} – für genau eine Möglichkeit
+- [Toggle Button](/komponenten/toggle-button){lang=en} – für kurze Möglichkeiten und für alles, was sofort gilt
+- [Text Field](/komponenten/text-field){lang=en} – mit denselben Hilfetexten, Fehlermeldungen und Regeln für Pflichtangaben und freiwillige Angaben
 - [Button](/komponenten/button) – schickt das Formular ab
-- Fehlerübersicht – nennt oben im Formular alle Fehler und verlinkt auf ihre Felder (geplant)
+- <span lang="en">Error Summary</span> – nennt oben im Formular alle Fehler und verlinkt auf ihre Felder (geplant)
 - [Alle Komponenten](/komponenten/) – Übersicht mit dem Status jeder Komponente
 
 ## Quellen

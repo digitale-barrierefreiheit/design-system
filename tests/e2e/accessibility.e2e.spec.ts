@@ -143,21 +143,39 @@ test('a link at the edge of a table keeps its whole focus indicator, also where 
     const links = page.locator('main .table-scroll td a')
     for (const link of [links.first(), links.last()]) {
       await link.focus()
-      const clipped = await link.evaluate((element) => {
-        // The outline lies on the halo, which reaches out from the edge of the link.
+      const { reach, clipped } = await link.evaluate((element) => {
+        // How far the shadows and the outline of the indicator reach out from each edge of the
+        // link; a shadow may be set off downwards.
         const style = getComputedStyle(element)
-        const halo = parseFloat(style.getPropertyValue('--dbf-focus-halo'))
-        const ring = Math.max(halo, parseFloat(style.outlineWidth) + parseFloat(style.outlineOffset))
+        const outline =
+          style.outlineStyle === 'none'
+            ? 0
+            : parseFloat(style.outlineWidth) + parseFloat(style.outlineOffset)
+        const shadows = [
+          ...style.boxShadow.matchAll(/(-?[\d.]+)px (-?[\d.]+)px [\d.]+px (-?[\d.]+)px/g),
+        ].map(([, right, down, spread]) => [Number(right), Number(down), Number(spread)])
+        const reach = {
+          start: Math.max(outline, ...shadows.map(([right, , spread]) => spread - right)),
+          end: Math.max(outline, ...shadows.map(([right, , spread]) => spread + right)),
+          top: Math.max(outline, ...shadows.map(([, down, spread]) => spread - down)),
+          bottom: Math.max(outline, ...shadows.map(([, down, spread]) => spread + down)),
+        }
         const box = element.getBoundingClientRect()
-        const region = element.closest('.table-scroll')!.getBoundingClientRect()
-        return [
-          box.left - ring < region.left - 0.5 ? 'start' : '',
-          box.right + ring > region.right + 0.5 ? 'end' : '',
-          box.top - ring < region.top - 0.5 ? 'top' : '',
-          box.bottom + ring > region.bottom + 0.5 ? 'bottom' : '',
+        const scroller = element.closest('.table-scroll')!
+        const region = scroller.getBoundingClientRect()
+        const padding = getComputedStyle(scroller)
+        const clipped = [
+          box.left - reach.start < region.left - 0.5 ? 'start' : '',
+          box.right + reach.end > region.right + 0.5 ? 'end' : '',
+          box.top - reach.top < region.top - 0.5 ? 'top' : '',
+          box.bottom + reach.bottom > region.bottom + 0.5 ? 'bottom' : '',
+          // Few links end at the end of their table; there the room beside it is what counts.
+          reach.end > parseFloat(padding.paddingInlineEnd) + 0.05 ? 'end of a full row' : '',
         ].filter(Boolean)
+        return { reach, clipped }
       })
       expect(clipped, `${await link.textContent()} at ${width} px`).toEqual([])
+      expect(Math.min(...Object.values(reach)), 'the ring reaches out on every side').toBeGreaterThan(0)
     }
   }
 })

@@ -66,6 +66,23 @@
       "600": { "$value": "#038660" },
       "700": { "$value": "#02684a" }
     },
+    "code-violet": {
+      "$description": "The hues of highlighted code samples (D-079): violet, raspberry, brown and moss green, for nothing else. Each is as light as Blau 700 or Blau 300 (OKLCH), so that it reaches 7:1 on the surface of code, and calmer than the usual themes of editors, so that the names of the design system in the blue of the logo stand out.",
+      "300": { "$value": "#cbb2fb", "$description": "Keywords in code samples in dark mode (7.6:1 on Neutral 900)." },
+      "700": { "$value": "#653d9d", "$description": "Keywords in code samples on light backgrounds (7.1:1 on Neutral 50)." }
+    },
+    "code-raspberry": {
+      "300": { "$value": "#f6a9c0", "$description": "Elements, types and functions in code samples in dark mode (7.7:1 on Neutral 900)." },
+      "700": { "$value": "#922c54", "$description": "Elements, types and functions in code samples on light backgrounds (7.1:1 on Neutral 50)." }
+    },
+    "code-brown": {
+      "300": { "$value": "#deb78a", "$description": "Attributes, properties and parameters in code samples in dark mode (7.6:1 on Neutral 900)." },
+      "700": { "$value": "#79460f", "$description": "Attributes, properties and parameters in code samples on light backgrounds (7.1:1 on Neutral 50)." }
+    },
+    "code-moss": {
+      "300": { "$value": "#96caa0", "$description": "Texts and numbers in code samples in dark mode (7.6:1 on Neutral 900)." },
+      "700": { "$value": "#1c5e30", "$description": "Texts and numbers in code samples on light backgrounds (7.1:1 on Neutral 50)." }
+    },
     "chart": {
       "$description": "Categorical chart colors (Okabe–Ito, association edition), in order of use. Always label directly; never green next to purple.",
       "1": { "$value": "{color.brand.blue}" },
@@ -75,6 +92,14 @@
       "5": { "$value": "#d55e00" },
       "6": { "$value": "#cc79a7" },
       "7": { "$value": "{color.brand.anthracite}" }
+    }
+  },
+  "tint": {
+    "$type": "number",
+    "$description": "Shares of a color that a control mixes into its surface, as an opacity from 0 to 1.",
+    "hover": {
+      "$value": 0.08,
+      "$description": "Under a pointer, the secondary button, toggle buttons and segments that are off mix this share of the color of their words into their surface – the opacity of the state layer for hover in Material 3."
     }
   }
 }

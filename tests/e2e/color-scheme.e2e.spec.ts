@@ -1,19 +1,37 @@
 /**
- * Switch for light and dark mode (D-064): a disclosure button „Darstellung“ at the end of the header
- * shows three radio buttons below it. The reader's choice overrides the setting of the device on
- * screens and leaves paper light; it is kept on the device without a cookie and shown before the
- * page is drawn, on every page and in pictures with a dark source. Contrast themes decide over the
- * choice. The switch is invisible until it works and missing without JavaScript, on paper and in
- * contrast themes. Arrow keys, which select every radio button they pass, show only the option they
- * rest on, and a held arrow key does not make the page flash (2.3.1). In the header, the options
- * open in the button's column without moving anything, and the header gains no row as the window
- * widens.
+ * Switch for light and dark mode (D-064, D-075) at the end of the header: a segmented button
+ * (toggle-button.css) with three symbols, whose radio buttons are named „Hell“, „Wie dein Gerät“ and
+ * „Dunkel“. The reader's choice overrides the setting of the device on screens and leaves paper
+ * light; it is kept on the device without a cookie and shown before the page is drawn, on every page
+ * and in pictures with a dark source. Contrast themes decide over the choice. The switch is invisible
+ * until it works and missing without JavaScript, on paper and in contrast themes. Arrow keys, which
+ * select every radio button they pass, show only the option they rest on, and a held arrow key does
+ * not make the page flash (2.3.1).
+ *
+ * Each segment is a target of 44 × 44 px, and the segments touch; only the two outer ends are
+ * rounded. The checked one is filled in the blue of the buttons, and one under a pointer stays far
+ * from it (D-074). The name of a segment shows as a sign below it under a pointer and with the
+ * keyboard focus, clear of the focus ring and inside the window; a click on the sign chooses nothing;
+ * Escape hides it until pointer or focus move on (1.4.13); after a key, the focus keeps its name while
+ * a pointer rests on another segment. The header gains no row as the window widens, and a name that
+ * shows moves nothing in it. The page „Farben“ shows a picture of the switch with a name, which
+ * nobody can use; where the switch is missing, a sentence stands in its place.
  *
  * @module
  */
 import { expect, test, type Locator, type Page } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
+import { luminance, painted, ratio } from './contrast'
 import { setTextSize, TEXT_SPACING } from './reader-settings'
+
+/** The switch in the header. */
+const HEADER = '.manual-header .color-scheme'
+
+/** The picture of the switch on the page „Farben“, in an inert example. */
+const PICTURE = '.example-stage[inert] > .color-scheme'
+
+/** The names of the segments, in the order shown. */
+const NAMES = ['Hell', 'Wie dein Gerät', 'Dunkel']
 
 /**
  * Reads the background color of the page.
@@ -34,7 +52,9 @@ async function background(page: Page): Promise<string> {
  */
 async function backgroundRole(page: Page): Promise<string> {
   return page.evaluate(() =>
-    getComputedStyle(document.documentElement).getPropertyValue('--dbf-color-role-background').trim(),
+    getComputedStyle(document.documentElement)
+      .getPropertyValue('--dbf-color-role-background')
+      .trim(),
   )
 }
 
@@ -123,7 +143,7 @@ async function recordedChoices(page: Page): Promise<string[]> {
 }
 
 /**
- * Counts the rows of the header: logo, name and button share a row when their boxes overlap
+ * Counts the rows of the header: logo, name and switch share a row when their boxes overlap
  * vertically.
  *
  * @param page - A page of the manual.
@@ -132,7 +152,7 @@ async function recordedChoices(page: Page): Promise<string[]> {
 async function headerRows(page: Page): Promise<number> {
   return page.evaluate(() => {
     const rows: { top: number; bottom: number }[] = []
-    for (const selector of ['.manual-logo', '.manual-name', '.color-scheme-disclosure']) {
+    for (const selector of ['.manual-logo', '.manual-name', '.manual-header .color-scheme']) {
       const box = document.querySelector(selector)!.getBoundingClientRect()
       const row = rows.find((candidate) => box.top < candidate.bottom && box.bottom > candidate.top)
       if (row) {
@@ -162,87 +182,281 @@ async function recordFrames(page: Page): Promise<void> {
 }
 
 /**
- * Opens the switch, unless it is open.
+ * Waits until the switch in the header works.
  *
  * @param page - A page of the manual.
  * @returns The group of radio buttons.
  */
-async function openSwitch(page: Page): Promise<Locator> {
-  const button = page.getByRole('button', { name: 'Darstellung' })
-  if ((await button.getAttribute('aria-expanded')) !== 'true') await button.click()
-  const group = page.getByRole('radiogroup', { name: 'Darstellung' })
-  await expect(group).toBeVisible()
-  return group
+async function workingSwitch(page: Page): Promise<Locator> {
+  await expect(page.locator(HEADER)).toHaveClass(/is-ready/)
+  // In the header only: roles are also found in the picture of the switch, although it is inert.
+  return page.getByRole('banner').getByRole('radiogroup', { name: 'Darstellung', exact: true })
 }
 
-test('a disclosure button „Darstellung“ shows three radio buttons, „Wie dein Gerät“ checked', async ({
+/**
+ * The segments of the switch in the header: the labels of its radio buttons.
+ *
+ * @param page - The page.
+ * @returns The labels, in the order shown.
+ */
+function segments(page: Page): Locator {
+  return page.locator(`${HEADER} > .segment`)
+}
+
+/** A box on the page, in CSS px. */
+interface Box {
+  left: number
+  right: number
+  top: number
+  bottom: number
+}
+
+/**
+ * Reads where the sign with the name of a segment stands, or that it is hidden.
+ *
+ * @param page - The page.
+ * @param index - The segment: 0 for „Hell“, 1 for „Wie dein Gerät“, 2 for „Dunkel“.
+ * @param scope - The switch, by default the one in the header.
+ * @returns The box of the sign, or `undefined` while it is hidden.
+ */
+async function sign(page: Page, index: number, scope = HEADER): Promise<Box | undefined> {
+  const box = await page.locator(`${scope} > .color-scheme-sign`).nth(index).boundingBox()
+  if (!box) return undefined
+  return { left: box.x, right: box.x + box.width, top: box.y, bottom: box.y + box.height }
+}
+
+test('the switch is a group of three radio buttons „Hell“, „Wie dein Gerät“ and „Dunkel“', async ({
   page,
 }) => {
   await page.goto('/')
-  const button = page.getByRole('button', { name: 'Darstellung' })
-  await expect(button).toHaveAttribute('aria-expanded', 'false')
-  await expect(page.getByRole('radiogroup', { name: 'Darstellung' })).toBeHidden()
-
-  const group = await openSwitch(page)
-  await expect(button).toHaveAttribute('aria-expanded', 'true')
-  await expect(group.getByRole('radio')).toHaveCount(3)
-  await expect(group.getByRole('radio', { name: 'Wie dein Gerät' })).toBeChecked()
-  await expect(group.getByRole('radio', { name: 'Hell' })).not.toBeChecked()
-  await expect(group.getByRole('radio', { name: 'Dunkel' })).not.toBeChecked()
-
-  await button.click()
-  await expect(button).toHaveAttribute('aria-expanded', 'false')
-  await expect(group).toBeHidden()
+  const group = await workingSwitch(page)
+  const radios = group.getByRole('radio')
+  await expect(radios).toHaveCount(3)
+  for (const [index, name] of NAMES.entries()) {
+    await expect(radios.nth(index)).toHaveAccessibleName(name)
+    await expect(radios.nth(index)).toBeChecked({ checked: name === 'Wie dein Gerät' })
+  }
+  // A setting always has a value: nothing is missing until readers choose.
+  await expect(group).not.toHaveAttribute('aria-required')
+  // The signs repeat the names for the eyes only.
+  const signs = page.locator(`${HEADER} > .color-scheme-sign`)
+  await expect(signs).toHaveText(NAMES)
+  for (const hidden of await signs.all())
+    await expect(hidden).toHaveAttribute('aria-hidden', 'true')
 })
 
-test('Escape closes the switch from an option and returns to the button', async ({ page }) => {
-  await page.goto('/')
-  const button = page.getByRole('button', { name: 'Darstellung' })
-  await button.focus()
-  await page.keyboard.press('Enter')
-  await expect(button).toHaveAttribute('aria-expanded', 'true')
-  await page.keyboard.press('Tab')
-  await expect(page.getByRole('radio', { name: 'Wie dein Gerät' })).toBeFocused()
-  await page.keyboard.press('Escape')
-  await expect(button).toHaveAttribute('aria-expanded', 'false')
-  await expect(button).toBeFocused()
-})
-
-test('a page that the manual loads itself starts with the switch closed, as a page loaded anew', async ({
-  page,
+test('the checked segment is filled in the blue of the buttons, and one under a pointer never looks like it', async ({
+  browser,
 }) => {
-  await page.setViewportSize({ width: 1280, height: 900 })
-  await page.goto('/marke/logo')
-  await openSwitch(page)
-  await page.evaluate(() => ((window as unknown as { samePage: boolean }).samePage = true))
-  await page.getByRole('navigation', { name: 'Kapitel' }).getByRole('link', { name: 'Farben' }).click()
-  await expect(page).toHaveURL(/\/marke\/farben$/)
-  // The manual loaded the page itself: the window is still the same.
-  expect(await page.evaluate(() => (window as unknown as { samePage?: boolean }).samePage)).toBe(true)
-  await expect(page.getByRole('button', { name: 'Darstellung' })).toHaveAttribute('aria-expanded', 'false')
-  await expect(page.getByRole('radiogroup', { name: 'Darstellung' })).toBeHidden()
-})
-
-for (const width of [320, 360, 1280]) {
-  test(`at ${width} px the options open right below the button, in its column`, async ({ page }) => {
-    await page.setViewportSize({ width, height: 800 })
+  for (const colorScheme of ['light', 'dark'] as const) {
+    const page = await browser.newPage({ colorScheme, viewport: { width: 1280, height: 900 } })
     await page.goto('/')
-    const button = (await page.getByRole('button', { name: 'Darstellung' }).boundingBox())!
-    const group = await openSwitch(page)
-    const options = (await group.locator('.field-choices').boundingBox())!
-    const circle = (await group.getByRole('radio').first().boundingBox())!
-    expect(button.x + button.width).toBeLessThanOrEqual(width)
-    // The circles start where the button starts, and the options end where it ends.
-    expect(Math.abs(circle.x - button.x)).toBeLessThanOrEqual(1)
-    expect(Math.abs(options.x - button.x)).toBeLessThanOrEqual(1)
-    expect(Math.abs(options.x + options.width - (button.x + button.width))).toBeLessThanOrEqual(1)
-    expect(options.y).toBeGreaterThanOrEqual(button.y + button.height)
-    expect(options.y - (button.y + button.height)).toBeLessThanOrEqual(16)
+    await workingSwitch(page)
+    // Surface and symbol of each segment; the header shows the background of the page.
+    const read = () =>
+      segments(page).evaluateAll((labels) =>
+        labels.map((label) => ({
+          on: label.querySelector('input')!.checked,
+          surface: getComputedStyle(label).backgroundColor,
+          symbol: getComputedStyle(label.querySelector('.icon')!).backgroundColor,
+        })),
+      )
+    const paper = await background(page)
+    const shown = await read()
+    // „Wie dein Gerät“ until a reader chooses.
+    expect(shown.map(({ on }) => on)).toEqual([false, true, false])
+    const blue = await page.evaluate(() => {
+      const probe = document.createElement('span')
+      document.body.append(probe)
+      probe.style.color = 'var(--dbf-color-role-action)'
+      const color = getComputedStyle(probe).color
+      probe.remove()
+      return color
+    })
+    expect(shown[1].surface, colorScheme).toBe(blue)
+    const ground = luminance(await painted(page, [paper]))
+    const fill = luminance(await painted(page, [paper, shown[1].surface]))
+    const symbol = luminance(await painted(page, [paper, shown[1].surface, shown[1].symbol]))
+    expect(ratio(fill, ground), `${colorScheme}: fill against the page`).toBeGreaterThanOrEqual(3)
+    expect(ratio(symbol, fill), `${colorScheme}: symbol on the fill`).toBeGreaterThanOrEqual(7)
+    for (const index of [0, 2]) {
+      // At rest, the segments that are off show the page.
+      expect(await painted(page, [paper, shown[index].surface])).toBe(await painted(page, [paper]))
+      await segments(page).nth(index).hover()
+      await page.waitForTimeout(200)
+      const hovered = (await read())[index]
+      const tint = luminance(await painted(page, [paper, hovered.surface]))
+      expect(
+        ratio(tint, ground),
+        `${colorScheme}: ${NAMES[index]} under a pointer shows a tint`,
+      ).toBeGreaterThan(1.05)
+      expect(
+        ratio(tint, fill),
+        `${colorScheme}: ${NAMES[index]} under a pointer against the checked segment`,
+      ).toBeGreaterThanOrEqual(3)
+    }
+    await page.close()
+  }
+})
+
+for (const [width, textSize] of [
+  [320, 16],
+  [320, 32],
+  [1280, 16],
+  [1280, 32],
+] as const) {
+  test(`the segments are targets of 44 px that touch, inside the window, at ${width} px and ${textSize} px text`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 900 })
+    if (textSize !== 16) await setTextSize(page, textSize)
+    await page.goto('/')
+    await workingSwitch(page)
+    const boxes = await segments(page).evaluateAll((labels) =>
+      labels.map((label) => {
+        const box = label.getBoundingClientRect()
+        const input = label.querySelector('input')!.getBoundingClientRect()
+        const style = getComputedStyle(label)
+        return {
+          left: box.left,
+          right: box.right,
+          width: box.width,
+          height: box.height,
+          // The invisible input covers the whole segment, frame included.
+          covered:
+            Math.abs(input.left - box.left) < 0.5 &&
+            Math.abs(input.right - box.right) < 0.5 &&
+            Math.abs(input.top - box.top) < 0.5 &&
+            Math.abs(input.bottom - box.bottom) < 0.5,
+          corners: [
+            style.borderStartStartRadius,
+            style.borderEndStartRadius,
+            style.borderStartEndRadius,
+            style.borderEndEndRadius,
+          ].map((radius) => parseFloat(radius) > 0),
+        }
+      }),
+    )
+    for (const segment of boxes) {
+      expect(segment.width).toBeGreaterThanOrEqual(44)
+      expect(segment.height).toBeGreaterThanOrEqual(44 * (textSize / 16) - 0.5)
+      expect(segment.covered).toBe(true)
+    }
+    // Neighbors touch, without a gap and without covering each other.
+    expect(Math.abs(boxes[1].left - boxes[0].right)).toBeLessThan(0.5)
+    expect(Math.abs(boxes[2].left - boxes[1].right)).toBeLessThan(0.5)
+    // Start corners, then end corners: rounded at the start of the first and the end of the last.
+    expect(boxes.map((segment) => segment.corners)).toEqual([
+      [true, true, false, false],
+      [false, false, false, false],
+      [false, false, true, true],
+    ])
+    expect(boxes[0].left).toBeGreaterThanOrEqual(0)
+    expect(boxes[2].right).toBeLessThanOrEqual(width)
   })
 }
 
-test('the header gains no row as the window widens, from 320 to 1440 px', async ({ page }) => {
+test('a pointer shows the name of a segment below it, clear of the focus ring, also on the sign, until Escape', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 900 })
   await page.goto('/')
+  await workingSwitch(page)
+  for (let index = 0; index < 3; index++) expect(await sign(page, index)).toBeUndefined()
+
+  await segments(page).nth(1).hover()
+  const shown = await sign(page, 1)
+  const segment = (await segments(page).nth(1).boundingBox())!
+  expect(shown, 'the sign under a pointer').toBeDefined()
+  // Below the focus ring, which reaches 6 px beyond the segment, with room between them.
+  expect(shown!.top - (segment.y + segment.height)).toBeGreaterThanOrEqual(6 + 4)
+  expect(shown!.top - (segment.y + segment.height)).toBeLessThanOrEqual(16)
+  // Only the segment under the pointer shows its name.
+  expect(await sign(page, 0)).toBeUndefined()
+  expect(await sign(page, 2)).toBeUndefined()
+
+  // The pointer moves down onto the sign, across the gap: the sign stays.
+  for (let y = segment.y + segment.height - 2; y <= shown!.top + 4; y += 2)
+    await page.mouse.move(segment.x + segment.width / 2, y)
+  expect(await sign(page, 1), 'the sign under a pointer that rests on it').toBeDefined()
+
+  await page.keyboard.press('Escape')
+  expect(await sign(page, 1), 'the sign after Escape').toBeUndefined()
+  // The sign comes back when the pointer moves to another segment.
+  await segments(page).nth(2).hover()
+  expect(await sign(page, 2)).toBeDefined()
+})
+
+test('a click on the sign of a segment, or on the gap above it, chooses nothing', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await page.goto('/')
+  const group = await workingSwitch(page)
+  for (const index of [0, 2]) {
+    await segments(page).nth(index).hover()
+    const segment = (await segments(page).nth(index).boundingBox())!
+    const shown = (await sign(page, index))!
+    // In the gap between segment and sign, then on the sign.
+    await page.mouse.move(segment.x + segment.width / 2, segment.y + segment.height + 4)
+    await page.mouse.down()
+    await page.mouse.up()
+    await page.mouse.move(segment.x + segment.width / 2, shown.top + (shown.bottom - shown.top) / 2)
+    await page.mouse.down()
+    await page.mouse.up()
+    await expect(group.getByRole('radio', { name: 'Wie dein Gerät' })).toBeChecked()
+    await expect(page.locator('html')).not.toHaveAttribute('data-dbf-color-scheme', /light|dark/)
+  }
+})
+
+test('the keyboard focus shows the name of its segment, Escape hides it, and the next one shows its own', async ({
+  page,
+}) => {
+  await page.goto('/')
+  const group = await workingSwitch(page)
+  await page.mouse.move(0, 0)
+  await group.getByRole('radio', { name: 'Hell' }).focus()
+  await page.keyboard.press('Shift+Tab')
+  await page.keyboard.press('Tab')
+  await expect(group.getByRole('radio', { name: 'Wie dein Gerät' })).toBeFocused()
+  expect(await sign(page, 1)).toBeDefined()
+  await page.keyboard.press('Escape')
+  expect(await sign(page, 1)).toBeUndefined()
+  await page.keyboard.press('ArrowRight')
+  await expect(group.getByRole('radio', { name: 'Dunkel' })).toBeFocused()
+  expect(await sign(page, 2)).toBeDefined()
+  expect(await sign(page, 1)).toBeUndefined()
+})
+
+test('after a key, the focus keeps its name while a pointer rests on another segment, until the pointer moves', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await page.goto('/')
+  const group = await workingSwitch(page)
+  // The pointer rests on „Dunkel“ and shows its name.
+  await segments(page).nth(2).hover()
+  const resting = (await segments(page).nth(2).boundingBox())!
+  expect(await sign(page, 2)).toBeDefined()
+  // A key on „Wie dein Gerät“, the checked segment, where the space bar changes nothing: now the
+  // focus shows its name, and only its name. Nothing scrolls, so the pointer still rests on „Dunkel“.
+  await group.getByRole('radio', { name: 'Wie dein Gerät' }).focus()
+  await page.keyboard.press('Space')
+  await expect(group.getByRole('radio', { name: 'Wie dein Gerät' })).toBeChecked()
+  expect(await segments(page).nth(2).boundingBox()).toEqual(resting)
+  expect(await sign(page, 1), 'the name of the segment with the focus').toBeDefined()
+  expect(await sign(page, 2), 'the name under the resting pointer').toBeUndefined()
+  // The pointer moves: its segment shows its name again.
+  await page.mouse.move(resting.x + resting.width / 2 + 3, resting.y + resting.height / 2)
+  expect(await sign(page, 2)).toBeDefined()
+  expect(await sign(page, 1)).toBeUndefined()
+})
+
+test('the header gains no row as the window widens, from 320 to 1440 px', async ({ page }) => {
+  // Every width in steps of 1 px takes 10 to 20 seconds, longer on a computer with other work.
+  test.slow()
+  await page.goto('/')
+  await workingSwitch(page)
   let previous = Number.POSITIVE_INFINITY
   for (let width = 320; width <= 1440; width++) {
     await page.setViewportSize({ width, height: 800 })
@@ -250,86 +464,73 @@ test('the header gains no row as the window widens, from 320 to 1440 px', async 
     expect(rows, `${width} px`).toBeLessThanOrEqual(previous)
     previous = rows
   }
-  // The arrangements that D-064 describes: three rows, then name and button below the logo, then one.
+  // The three arrangements: three rows, narrower than any phone, then name and switch below the
+  // logo, already at 320 px, then one row.
   for (const [width, rows] of [
-    [320, 3],
-    [360, 2],
-    [600, 1],
+    [300, 3],
+    [320, 2],
+    [560, 1],
   ]) {
     await page.setViewportSize({ width, height: 800 })
     expect(await headerRows(page), `${width} px`).toBe(rows)
   }
 })
 
-for (const [width, textSize] of [
-  [320, 16],
-  [640, 16],
-  [1280, 16],
-  [1280, 32],
+for (const [textSize, spacing] of [
+  [16, false],
+  [16, true],
+  [32, false],
+  [32, true],
 ] as const) {
-  test(`opening the switch moves nothing in the header at ${width} px and ${textSize} px text`, async ({ page }) => {
-    await page.setViewportSize({ width, height: 900 })
-    if (textSize !== 16) await setTextSize(page, textSize)
-    await page.goto('/')
-    await page.evaluate(() => document.fonts.ready)
-    // The tops of the header's items, and the place and width of the button.
-    const boxes = () =>
-      page.evaluate(() => {
-        const button = document.querySelector('.color-scheme-disclosure')!.getBoundingClientRect()
-        return [
-          ...['.manual-logo', '.manual-name'].map((selector) => document.querySelector(selector)!.getBoundingClientRect().top),
-          button.top,
-          button.left,
-          button.width,
-        ]
-      })
-    const closed = await boxes()
-    await openSwitch(page)
-    expect(await boxes()).toEqual(closed)
-  })
-}
-
-for (const [textSize, spacing, step] of [
-  [16, false, 1],
-  [16, true, 1],
-  [32, true, 2],
-] as const) {
-  test(`opening the switch moves nothing in the header from 320 to 1440 px, ${textSize} px text${spacing ? ', text spacing' : ''}`, async ({
+  test(`a name that shows moves nothing and stays inside the window, ${textSize} px text${spacing ? ', text spacing' : ''}`, async ({
     page,
   }) => {
     if (textSize !== 16) await setTextSize(page, textSize)
-    await page.goto('/marke/farben')
+    await page.goto('/')
     if (spacing) await page.addStyleTag({ content: TEXT_SPACING })
+    await workingSwitch(page)
     await page.evaluate(() => document.fonts.ready)
-    const moved: string[] = []
-    for (let width = 320; width <= 1440; width += step) {
-      await page.setViewportSize({ width, height: 800 })
-      // Start, top and width of logo, name and button, closed and open; the attribute alone opens
-      // the options, as the switch does.
-      const shift = await page.evaluate(() => {
-        const button = document.querySelector('.color-scheme-disclosure')!
-        const boxes = () =>
-          ['.manual-logo', '.manual-name', '.color-scheme-disclosure'].flatMap((selector) => {
+    for (const width of [320, 360, 480, 640, 1280]) {
+      await page.setViewportSize({ width, height: 900 })
+      await page.mouse.move(0, 0)
+      // Where everything stands in the header, and the first element below it.
+      const places = () =>
+        page.evaluate(() =>
+          [
+            '.manual-logo',
+            '.manual-name',
+            '.manual-header .color-scheme',
+            '.manual-header',
+          ].flatMap((selector) => {
             const box = document.querySelector(selector)!.getBoundingClientRect()
-            return [box.left, box.top, box.width]
-          })
-        const closed = boxes()
-        button.setAttribute('aria-expanded', 'true')
-        const open = boxes()
-        button.setAttribute('aria-expanded', 'false')
-        return Math.max(...closed.map((value, index) => Math.abs(value - open[index])))
-      })
-      if (shift > 0.5) moved.push(`${width} px: ${shift.toFixed(1)} px`)
+            return [box.left, box.top, box.width, box.height].map(Math.round)
+          }),
+        )
+      const scrollWidth = () => page.evaluate(() => document.documentElement.scrollWidth)
+      const before = await places()
+      const wide = Math.max(await scrollWidth(), width)
+      for (const [index, name] of NAMES.entries()) {
+        await segments(page).nth(index).hover()
+        const box = await sign(page, index)
+        expect(box, `${width} px: ${name}`).toBeDefined()
+        expect(box!.left, `${width} px: ${name}`).toBeGreaterThanOrEqual(0)
+        expect(box!.right, `${width} px: ${name}`).toBeLessThanOrEqual(width)
+        expect(await scrollWidth(), `${width} px: ${name}`).toBeLessThanOrEqual(wide)
+        expect(await places(), `${width} px: ${name}`).toEqual(before)
+      }
     }
-    expect(moved).toEqual([])
   })
 }
 
 for (const colorScheme of ['light', 'dark'] as const) {
-  test(`the open switch has no violations in ${colorScheme} mode`, async ({ page }) => {
+  test(`the switch with a name shown has no violations in ${colorScheme} mode`, async ({
+    page,
+  }) => {
     await page.emulateMedia({ colorScheme })
     await page.goto('/')
-    await openSwitch(page)
+    await workingSwitch(page)
+    await segments(page).nth(1).hover()
+    expect(await sign(page, 1)).toBeDefined()
     const results = await new AxeBuilder({ page })
       .include('.manual-header')
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'])
@@ -349,7 +550,7 @@ test('„Dunkel“ overrides a light device, is kept without a cookie and leaves
   const paper = await background(page)
   await page.emulateMedia({ media: 'screen', colorScheme: 'light' })
 
-  await (await openSwitch(page)).getByRole('radio', { name: 'Dunkel' }).check()
+  await (await workingSwitch(page)).getByRole('radio', { name: 'Dunkel' }).check()
   await expect(page.locator('html')).toHaveAttribute('data-dbf-color-scheme', 'dark')
   expect(await background(page)).toBe(mode.dark)
   expect(await page.evaluate(() => localStorage.getItem('dbf-color-scheme'))).toBe('dark')
@@ -360,7 +561,7 @@ test('„Dunkel“ overrides a light device, is kept without a cookie and leaves
   await page.emulateMedia({ media: 'screen' })
 
   await page.reload()
-  const group = await openSwitch(page)
+  const group = await workingSwitch(page)
   await expect(group.getByRole('radio', { name: 'Dunkel' })).toBeChecked()
   expect(await background(page)).toBe(mode.dark)
 
@@ -370,11 +571,13 @@ test('„Dunkel“ overrides a light device, is kept without a cookie and leaves
   expect(await page.evaluate(() => localStorage.getItem('dbf-color-scheme'))).toBeNull()
 })
 
-test('„Hell“ overrides a dark device, and the browser does not darken the page', async ({ page }) => {
+test('„Hell“ overrides a dark device, and the browser does not darken the page', async ({
+  page,
+}) => {
   await page.goto('/')
   const mode = await backgrounds(page)
   await page.emulateMedia({ colorScheme: 'dark' })
-  await (await openSwitch(page)).getByRole('radio', { name: 'Hell' }).check()
+  await (await workingSwitch(page)).getByRole('radio', { name: 'Hell' }).check()
   await expect(page.locator('html')).toHaveAttribute('data-dbf-color-scheme', 'light')
   expect(await background(page)).toBe(mode.light)
 
@@ -402,17 +605,19 @@ test('the stored choice is shown before the scripts of the manual run; the switc
   expect(await firstLogoExample(page)).toMatch(/_dark\.svg$/)
 
   // The HTML checks „Wie dein Gerät“; a visible switch would contradict the page and do nothing.
-  await expect(page.locator('.color-scheme-disclosure')).toBeHidden()
+  await expect(page.locator(HEADER)).toHaveCSS('visibility', 'hidden')
   for (let press = 0; press < 3; press++) {
     await page.keyboard.press('Tab')
-    expect(await page.evaluate(() => document.activeElement?.className ?? '')).not.toContain('color-scheme')
+    expect(
+      await page.evaluate(() => Boolean(document.activeElement?.closest('.color-scheme'))),
+    ).toBe(false)
   }
 })
 
 test('pictures with a dark source follow the choice, also on the next page', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' })
   await page.goto('/marke/farben')
-  await (await openSwitch(page)).getByRole('radio', { name: 'Dunkel' }).check()
+  await (await workingSwitch(page)).getByRole('radio', { name: 'Dunkel' }).check()
   await expect(page.locator('html')).toHaveAttribute('data-dbf-color-scheme', 'dark')
   expect(await chosenImage(page.locator('.manual-logo img'))).toMatch(/_dark\.svg$/)
 
@@ -424,9 +629,7 @@ test('pictures with a dark source follow the choice, also on the next page', asy
   await expect(page).toHaveURL(/\/marke\/logo$/)
   await expect.poll(() => firstLogoExample(page)).toMatch(/_dark\.svg$/)
 
-  // The new page starts with the switch closed, as after loading it.
-  await expect(page.getByRole('button', { name: 'Darstellung' })).toHaveAttribute('aria-expanded', 'false')
-  await (await openSwitch(page)).getByRole('radio', { name: 'Wie dein Gerät' }).check()
+  await (await workingSwitch(page)).getByRole('radio', { name: 'Wie dein Gerät' }).check()
   await expect.poll(() => firstLogoExample(page)).toMatch(/_light\.svg$/)
   await page.emulateMedia({ colorScheme: 'dark' })
   await expect.poll(() => firstLogoExample(page)).toMatch(/_dark\.svg$/)
@@ -441,9 +644,9 @@ test('a held arrow key changes the colors only when it is released', async ({ pa
       attributeFilter: ['data-dbf-color-scheme'],
     })
   })
-  const group = await openSwitch(page)
+  const group = await workingSwitch(page)
   await group.getByRole('radio', { name: 'Wie dein Gerät' }).focus()
-  // A held key repeats about thirty times a second; here for one second, ending on „Hell“.
+  // A held key repeats about thirty times a second; here for one second, ending on „Dunkel“.
   for (let press = 0; press < 31; press++) {
     await page.keyboard.down('ArrowDown')
     await page.waitForTimeout(33)
@@ -455,23 +658,23 @@ test('a held arrow key changes the colors only when it is released', async ({ pa
   expect(await changes()).toHaveLength(1)
 
   // The page shows the option that is checked.
-  await expect(group.getByRole('radio', { name: 'Hell' })).toBeChecked()
-  await expect(page.locator('html')).toHaveAttribute('data-dbf-color-scheme', 'light')
+  await expect(group.getByRole('radio', { name: 'Dunkel' })).toBeChecked()
+  await expect(page.locator('html')).toHaveAttribute('data-dbf-color-scheme', 'dark')
 })
 
 test('a choice waits until every arrow key is released', async ({ page }) => {
   await page.goto('/')
   await recordChoices(page)
-  const group = await openSwitch(page)
+  const group = await workingSwitch(page)
   await group.getByRole('radio', { name: 'Wie dein Gerät' }).focus()
-  // Two arrow keys at once: „Hell“, then „Dunkel“; the first one is released before the second.
+  // Two arrow keys at once: „Dunkel“, then „Hell“; the first one is released before the second.
   await page.keyboard.down('ArrowDown')
   await page.keyboard.down('ArrowRight')
   await page.keyboard.up('ArrowDown')
   await page.waitForTimeout(700)
   expect(await recordedChoices(page), 'changes while an arrow key is held').toEqual([])
   await page.keyboard.up('ArrowRight')
-  await expect.poll(() => recordedChoices(page)).toEqual(['dark'])
+  await expect.poll(() => recordedChoices(page)).toEqual(['light'])
 })
 
 test('another tab follows only the option that the page shows', async ({ context }) => {
@@ -480,31 +683,35 @@ test('another tab follows only the option that the page shows', async ({ context
   await first.goto('/')
   await second.goto('/marke/farben')
   await recordChoices(second)
-  const group = await openSwitch(first)
+  const group = await workingSwitch(first)
   await group.getByRole('radio', { name: 'Wie dein Gerät' }).focus()
-  // A held key passes every option many times; it ends on „Hell“.
+  // A held key passes every option many times; it ends on „Dunkel“.
   for (let press = 0; press < 31; press++) {
     await first.keyboard.down('ArrowDown')
     await first.waitForTimeout(33)
   }
   await first.waitForTimeout(600)
-  expect(await recordedChoices(second), 'changes in the other tab while the key is held').toEqual([])
+  expect(await recordedChoices(second), 'changes in the other tab while the key is held').toEqual(
+    [],
+  )
   await first.keyboard.up('ArrowDown')
-  await expect.poll(() => recordedChoices(second)).toEqual(['light'])
+  await expect.poll(() => recordedChoices(second)).toEqual(['dark'])
 })
 
 for (const interval of [80, 250]) {
-  test(`arrow keys pressed ${interval} ms apart do not show the option they pass`, async ({ page }) => {
+  test(`arrow keys pressed ${interval} ms apart do not show the option they pass`, async ({
+    page,
+  }) => {
     await page.emulateMedia({ colorScheme: 'dark' })
     await page.goto('/')
     const dark = await background(page)
-    const group = await openSwitch(page)
+    const group = await workingSwitch(page)
     await group.getByRole('radio', { name: 'Wie dein Gerät' }).focus()
     await recordFrames(page)
     // From „Wie dein Gerät“ past „Hell“ to „Dunkel“, on a dark device.
-    await page.keyboard.press('ArrowDown')
+    await page.keyboard.press('ArrowUp')
     await page.waitForTimeout(interval)
-    await page.keyboard.press('ArrowDown')
+    await page.keyboard.press('ArrowUp')
     await page.waitForTimeout(1000)
     await expect(page.locator('html')).toHaveAttribute('data-dbf-color-scheme', 'dark')
     const frames = await page.evaluate(() => (window as unknown as { frames: string[] }).frames)
@@ -522,7 +729,7 @@ test('clicks change the colors at most every half second', async ({ page }) => {
       attributeFilter: ['data-dbf-color-scheme'],
     })
   })
-  const group = await openSwitch(page)
+  const group = await workingSwitch(page)
   // The first click shows its choice at once, the last one after the pause.
   for (const name of ['Dunkel', 'Hell', 'Dunkel', 'Hell']) {
     await group.getByRole('radio', { name }).click()
@@ -540,24 +747,25 @@ test('a choice made in another tab follows', async ({ context }) => {
   const second = await context.newPage()
   await first.goto('/')
   await second.goto('/marke/farben')
-  await (await openSwitch(first)).getByRole('radio', { name: 'Dunkel' }).check()
+  await (await workingSwitch(first)).getByRole('radio', { name: 'Dunkel' }).check()
   await expect(second.locator('html')).toHaveAttribute('data-dbf-color-scheme', 'dark')
-  await expect((await openSwitch(second)).getByRole('radio', { name: 'Dunkel' })).toBeChecked()
+  await expect((await workingSwitch(second)).getByRole('radio', { name: 'Dunkel' })).toBeChecked()
 })
 
-test('an open switch is not printed', async ({ page }) => {
+test('the switch is not printed', async ({ page }) => {
   await page.goto('/')
-  await openSwitch(page)
+  await workingSwitch(page)
   await page.emulateMedia({ media: 'print' })
-  await expect(page.locator('.color-scheme-disclosure')).toBeHidden()
-  await expect(page.locator('.color-scheme-group')).toBeHidden()
+  await expect(page.locator(HEADER)).toBeHidden()
 })
 
 for (const [theme, stored, logo] of [
   ['light', 'dark', /_light\.svg$/],
   ['dark', 'light', /_dark\.svg$/],
 ] as const) {
-  test(`a ${theme} contrast theme decides over the stored choice „${stored}“`, async ({ browser }) => {
+  test(`a ${theme} contrast theme decides over the stored choice „${stored}“`, async ({
+    browser,
+  }) => {
     const context = await browser.newContext({ forcedColors: 'active', colorScheme: theme })
     const page = await context.newPage()
     await page.goto('/marke/logo')
@@ -568,10 +776,95 @@ for (const [theme, stored, logo] of [
     expect(await backgroundRole(page)).toBe(role)
     expect(await chosenImage(page.locator('.manual-logo img'))).toMatch(logo)
     expect(await firstLogoExample(page)).toMatch(logo)
-    await expect(page.locator('.color-scheme-disclosure')).toBeHidden()
+    await expect(page.locator(HEADER)).toBeHidden()
     await context.close()
   })
 }
+
+test('the picture on the page „Farben“ shows the name of „Wie dein Gerät“, and nobody can use it', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await page.goto('/marke/farben')
+  const group = await workingSwitch(page)
+  await expect(page.locator(PICTURE)).toBeVisible()
+  await expect(page.locator('.color-scheme-missing')).toBeHidden()
+  // The name stands where the switch in the header shows it under a pointer.
+  await page.mouse.move(0, 0)
+  const pictured = (await sign(page, 1, PICTURE))!
+  expect(pictured).toBeDefined()
+  expect(await sign(page, 0, PICTURE)).toBeUndefined()
+  expect(await sign(page, 2, PICTURE)).toBeUndefined()
+  const drawn = (await page.locator(`${PICTURE} > .segment`).nth(1).boundingBox())!
+  await segments(page).nth(1).hover()
+  const real = (await sign(page, 1))!
+  const segment = (await segments(page).nth(1).boundingBox())!
+  expect(
+    Math.abs(pictured.top - (drawn.y + drawn.height) - (real.top - (segment.y + segment.height))),
+  ).toBeLessThan(0.5)
+  expect(Math.abs(pictured.left - drawn.x - (real.left - segment.x))).toBeLessThan(0.5)
+  // Its radio buttons never join the group in the header: it checks „Wie dein Gerät“ whatever the
+  // page shows.
+  await group.getByRole('radio', { name: 'Dunkel' }).check()
+  await expect(page.locator(`${PICTURE} input`).nth(1)).toBeChecked()
+  // It is a picture: nothing of it reaches the accessibility tree of the browser.
+  const cdp = await page.context().newCDPSession(page)
+  const { nodes } = await cdp.send('Accessibility.getFullAXTree')
+  type AXNode = { role?: { value?: string }; name?: { value?: string }; ignored?: boolean }
+  const named = (nodes as AXNode[])
+    .filter((node) => !node.ignored && ['radiogroup', 'radio'].includes(String(node.role?.value)))
+    .map((node) => String(node.name?.value ?? ''))
+  expect(named).toEqual(['Darstellung', ...NAMES])
+})
+
+for (const [width, textSize] of [
+  [320, 16],
+  [320, 32],
+  [1280, 32],
+] as const) {
+  test(`the picture of the switch keeps its name inside its frame at ${width} px and ${textSize} px text`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 900 })
+    if (textSize !== 16) await setTextSize(page, textSize)
+    await page.goto('/marke/farben')
+    await workingSwitch(page)
+    /** The inside of the frame of the example: its border box less its border. */
+    const frame = await page.locator(PICTURE).evaluate((group) => {
+      const stage = group.parentElement!
+      const box = stage.getBoundingClientRect()
+      const style = getComputedStyle(stage)
+      return {
+        left: box.left + parseFloat(style.borderLeftWidth),
+        right: box.right - parseFloat(style.borderRightWidth),
+        bottom: box.bottom - parseFloat(style.borderBottomWidth),
+      }
+    })
+    const drawn = (await sign(page, 1, PICTURE))!
+    expect(drawn).toBeDefined()
+    expect(drawn.left).toBeGreaterThanOrEqual(frame.left - 0.5)
+    expect(drawn.right).toBeLessThanOrEqual(frame.right + 0.5)
+    expect(drawn.bottom).toBeLessThanOrEqual(frame.bottom + 0.5)
+  })
+}
+
+test('on paper and in contrast themes a sentence stands in the place of the picture', async ({
+  browser,
+}) => {
+  const context = await browser.newContext({ forcedColors: 'active' })
+  const page = await context.newPage()
+  await page.goto('/marke/farben')
+  await expect(page.locator(PICTURE)).toBeHidden()
+  await expect(page.locator('.color-scheme-missing')).toBeVisible()
+  await context.close()
+
+  const paper = await browser.newPage()
+  await paper.goto('/marke/farben')
+  await paper.emulateMedia({ media: 'print' })
+  await expect(paper.locator(PICTURE)).toBeHidden()
+  await expect(paper.locator('.color-scheme-missing')).toBeVisible()
+  await paper.close()
+})
 
 test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false })
@@ -579,9 +872,16 @@ test.describe('without JavaScript', () => {
   test('the switch is missing and the setting of the device applies', async ({ page }) => {
     await page.emulateMedia({ colorScheme: 'dark' })
     await page.goto('/')
-    await expect(page.locator('.color-scheme-disclosure')).toBeHidden()
-    await expect(page.locator('.color-scheme-group')).toBeHidden()
-    await expect(page.getByRole('radiogroup', { name: 'Darstellung' })).toHaveCount(0)
+    await expect(page.locator(HEADER)).toBeHidden()
+    await expect(page.getByRole('radiogroup', { name: 'Darstellung', exact: true })).toHaveCount(0)
     await expect(page.locator('html')).not.toHaveAttribute('data-dbf-color-scheme')
+  })
+
+  test('a sentence stands where the page „Farben“ shows a picture of the switch', async ({
+    page,
+  }) => {
+    await page.goto('/marke/farben')
+    await expect(page.locator(PICTURE)).toBeHidden()
+    await expect(page.locator('.color-scheme-missing')).toBeVisible()
   })
 })

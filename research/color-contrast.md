@@ -2,7 +2,7 @@
 
 *Digitale Barrierefreiheit e.V. design system. Research status: 17 December 2026. Author: research agent; for review by the association.*
 
-**Method.** Contrast values come from a script (WCAG 2.x relative luminance; APCA-W3 0.0.98G-4g constants, as in the `apca-w3` reference code). OKLCH values use Björn Ottosson's OKLab. Color-vision-deficiency (CVD) simulations use the Machado, Oliveira & Fernandes (2009) matrices at severity 1.0. CMYK values come from LittleCMS 2 (WASM build) with the official ECI ICC profiles, sRGB → CMYK, relative colorimetric with black-point compensation. Nearest Pantone/HKS swatches were found by CIEDE2000 against Adobe colour-book Lab data (PANTONE+ V3, 2014). Nearest RAL swatches were found by CIEDE2000 against published screen approximations. **Every print value in this document must be checked against a print-shop proof.** Scratch scripts: `/tmp/claude-1000/-home-verein-dev-design-system/5adbc549-87e1-407a-9af7-5c5d5c704156/scratchpad/research-color/` (temporary; copy them into the repo if they should be kept).
+**Method.** Contrast values come from a script (WCAG 2.x relative luminance; APCA-W3 0.0.98G-4g constants, as in the `apca-w3` reference code). OKLCH values use Björn Ottosson's OKLab. Color-vision-deficiency (CVD) simulations use the Machado, Oliveira & Fernandes (2009) matrices at severity 1.0. CMYK values come from LittleCMS 2 (WASM build) with the official ECI ICC profiles, sRGB → CMYK, relative colorimetric with black-point compensation. Nearest Pantone/HKS swatches were found by CIEDE2000 against Adobe colour-book Lab data (PANTONE+ V3, 2014). Nearest RAL swatches were found by CIEDE2000 against published screen approximations. **Every print value in this document must be checked against a print-shop proof.** The scratch scripts were temporary and are not part of the repository.
 
 ---
 
@@ -292,6 +292,27 @@ Lightness targets are shared by all hues, so the same step number gives the same
 - This works on every surface in the palette: yellow vs navy 8.7:1, yellow vs blue 4.12:1, `#18191b` vs white 17.6:1, `#18191b` vs yellow 14.2:1.
 - The rule: at least one ring always reaches ≥ 3:1 against the adjacent color.
 - It meets 2.4.13 (AAA) because the ring is ≥ 2 px thick on the full perimeter.
+
+### 3.5 Focus of a link in running text (added 2026-12-22, for D-077)
+
+The question: may a link inside a sentence take the same ring as a button, or does it need a look of its own?
+
+**What sources say**
+
+- Color guides visual search without doubt; shape and closure, which make a frame, only probably (Wolfe and Horowitz 2017, table 1). A filled word is therefore the surer signal from afar.
+- Around words in a text, though, a border and a yellow background both belong to the techniques that stand out most, together with a larger font size (Strobelt et al. 2016; first study with 45 people). No study compares them as focus indicators.
+- Of 248 people with low vision, 60 % navigate with the keyboard always or often, 48 % use screen magnification, 51 % a high contrast mode (WebAIM 2018). A focus indicator in text is for them first of all, not only for people who cannot use a mouse.
+- GOV.UK fills links with yellow and sets a thick black line below: yellow stands out from dark backgrounds, black from light ones. Fields and radio buttons take a yellow outline with a thick black border instead (GOV.UK Design System, „Focus states“). Practice elsewhere is split: some systems treat links apart, others show one ring everywhere.
+- `box-decoration-break: clone` closes a frame on every line of a link that wraps. WebKit then leaves out `text-wrap: balance` and `pretty` for the whole paragraph (`InlineContentConstrainer.cpp`, read on 2026-12-22), and GOV.UK saw a paragraph wrap anew when its link took the focus (govuk-frontend, issue 5878).
+
+**What we measured** (Chromium, the manual's 486 links in running text, Inter at 18 px with a line height of 27.9 px)
+
+- A word space is 4.5 px wide (5 px on a screen at 100 % scaling, where Chromium rounds the widths of characters), a period 4 px with its ink from 0.8 to 3.1 px. The ring of D-021 reaches 6 px: it covers what follows a link directly, which is a period, a comma, a bracket, a colon or a semicolon in 76 % of the cases.
+- Below a link there is more room: the umlaut dots of capitals in the next line begin 6.4 px below it, other capitals 10.3 px.
+- Seen through a blur of 2 px (Gaussian, in linear light; roughly an acuity of 0.25, an estimate), the focus still changes a white page by 1.9 : 1 with a ring of two lines of 2 px, by 2.8 : 1 with the ring of D-021, by 4.3 : 1 when the lower line is 5 px high, as built, and by 7 to 8 : 1 with a yellow fill and a dark line of 0.4375 em below. On a dark page by 7.0, 9.4, 11.0 and 13 to 14 : 1. The height of the darkest line decides on white, not the length of the frame. This is a calculation, not a test with people.
+- The outline that contrast themes show around every other element (D-067), 3 px wide and 2 px away, lies over the text: of the outline of the punctuation mark after a link it leaves less than half visible at 316 of 369 links, of a period on average a quarter. The ring at the size of text leaves 90 to 99 % visible on average, nowhere less than 73 %.
+
+Sources: Wolfe and Horowitz (2017), Five factors that guide attention in visual search, https://doi.org/10.1038/s41562-017-0058 (full text: https://pmc.ncbi.nlm.nih.gov/articles/PMC9879335); Strobelt et al. (2016), Guidelines for Effective Usage of Text Highlighting Techniques, https://doi.org/10.1109/TVCG.2015.2467759; WebAIM (2018), Survey of Users with Low Vision #2 Results, https://webaim.org/projects/lowvisionsurvey2/; GOV.UK Design System, Focus states, https://design-system.service.gov.uk/get-started/focus-states/; GOV.UK Frontend, issue 5878, https://github.com/alphagov/govuk-frontend/issues/5878; WebKit bug 274145, https://bugs.webkit.org/show_bug.cgi?id=274145; all read on 2026-12-22.
 
 ---
 

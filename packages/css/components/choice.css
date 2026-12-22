@@ -1,11 +1,13 @@
 /*
- * Checkboxes and radio buttons (docs/komponenten/checkbox.md, docs/komponenten/radiobutton.md):
+ * Checkboxes and radio buttons (docs/komponenten/checkbox.md, docs/komponenten/radio-button.md):
  * people choose one or more possibilities with checkboxes and exactly one with radio buttons. A
  * group of them is a fieldset whose legend asks the question; hint and error message follow it, as
  * in a text field (field.css), and the possibilities follow them.
  *
  * - `.field-group`: a `<fieldset>` with its question in `.field-legend`, an optional `.field-hint`
- *   and `.field-error`, and the possibilities in `.field-choices`. Like a text field it stands in a
+ *   and `.field-error`, and the possibilities in `.field-choices`. Instead of them it may hold a
+ *   segmented button, for two to four short answers, or a row of toggle buttons in `.actions`, for
+ *   several short ones (toggle-button.css). Like a text field it stands in a
  *   `.form` on the background of the page; with an error message it gets the bar of an error
  *   (field.css). Which element names hint and error message in its `aria-describedby` differs
  *   for checkboxes and radio buttons (see the two pages).
@@ -30,10 +32,11 @@
  * round in the logo is round (D-069).
  *
  * A possibility that cannot be chosen for now, for example after a deadline, is `disabled` and
- * says why in its hint (D-071): its control stands on the pale gray surface of disabled fields
- * with the lighter border of separators, a checked one shows its mark in muted text, and its
- * words turn muted. Browsers know no read-only checkbox or radio button: an answer that cannot be
- * changed is shown as text.
+ * says why in its hint (D-071): its words turn muted, and its control stands on the pale gray
+ * surface of disabled fields with the lighter border of separators. A checked checkbox stays filled
+ * instead, in gray, like a toggle button that is on (D-078); a checked radio button shows its dot in
+ * muted text. Browsers know no read-only checkbox or radio button: an answer that cannot be changed
+ * is shown as text.
  */
 @layer components {
   .field-group {
@@ -43,24 +46,25 @@
   }
 
   /*
-   * In a form, a group keeps twice the room from its neighbors that its possibilities keep from each
-   * other (24 px between their words, as targets 8 px apart): 48 px instead of the 32 px between text
-   * fields, so that each group reads as one unit. Below a group, its last possibility adds the room
-   * of a target, so a group that follows a group needs no margin of its own. In a section, the
-   * legend of the section comes first.
+   * In a form, a group of checkboxes or radio buttons keeps twice the room from its neighbors that
+   * its possibilities keep from each other (24 px between their words, as targets 8 px apart): 48 px
+   * instead of the 32 px between text fields, so that each group reads as one unit. Below a group, its
+   * last possibility adds the room of a target, so a group that follows a group needs no margin of
+   * its own. In a section, the legend of the section comes first. A segmented button and a row of
+   * toggle buttons (toggle-button.css) have a visible edge, like a text field, and keep its 32 px.
    */
-  :is(.form, .form-section) > :not(legend, .field-group) + .field-group {
+  :is(.form, .form-section) > :not(legend, .field-group:has(> .field-choices)) + .field-group:has(> .field-choices) {
     @apply mt-4;
   }
 
-  :is(.form, .form-section) > .field-group:not(:last-child) {
+  :is(.form, .form-section) > .field-group:has(> .field-choices):not(:last-child) {
     @apply mb-2;
   }
 
   /* Before a section, and at the end of one, a group gives back the room of its last target, so
      that sections stay 64 px apart from the words above them, as after a text field. */
-  .form > .field-group:has(+ .form-section),
-  .form-section > .field-group:last-child {
+  .form > .field-group:has(> .field-choices):has(+ .form-section),
+  .form-section > .field-group:has(> .field-choices):last-child {
     margin-block-end: calc(var(--spacing) * -2);
   }
 
@@ -91,13 +95,22 @@
     @apply mt-6;
   }
 
+  /* A segmented button and a row of toggle buttons stand 8 px below the question, the hint or the
+     message, as the input of a text field does. */
+  .field-group > :is(.segmented-button, .actions) {
+    @apply mt-2;
+  }
+
   .field-choices {
     @apply flex flex-col gap-2 mt-1;
   }
 
-  /* Words that wrap keep more than one word on their last line. */
+  /* Words that wrap keep more than one word on their last line. A word wider than its line breaks
+     there, as in its group, also where a possibility stands without one, such as beside toggle
+     buttons for comparison: cut off at the edge of its column, it would lose letters. */
   .field-choice {
     @apply flex items-start gap-3 w-fit max-w-full min-h-(--dbf-target-web) py-2 text-text text-pretty cursor-pointer;
+    overflow-wrap: anywhere;
   }
 
   /* Below its possibility and in line with its words: it cancels the gap of the list and begins
@@ -105,13 +118,13 @@
      the target. The gap to the next possibility follows the hint. */
   .field-choice-hint {
     @apply -mt-2 text-text-muted;
-    padding-inline-start: calc(var(--spacing) * 6 + var(--spacing) * 3);
+    padding-inline-start: calc(var(--dbf-control-choice) + var(--spacing) * 3);
   }
 
   .field-checkbox,
   .field-radio {
-    /* The size of the control, from which its marks take their proportions. */
-    --dbf-choice-size: calc(var(--spacing) * 6);
+    /* The size of the control (`control.choice`), from which its marks take their proportions. */
+    --dbf-choice-size: var(--dbf-control-choice);
     @apply appearance-none shrink-0 grid place-content-center m-0 bg-background cursor-[inherit];
     @apply border-(length:--dbf-border-control) border-border-control;
     inline-size: var(--dbf-choice-size);
@@ -165,9 +178,7 @@
     }
   }
 
-  /* Not available: gray like a disabled button. Checked or not, the control keeps the pale surface
-     of disabled fields; a checked one shows its mark, the check mark or the dot, in muted text, at
-     6.5 : 1 in light mode and 7.6 : 1 in dark mode. On paper it stays gray. */
+  /* Not available: gray like a disabled button, on the pale surface of disabled fields. */
   .field-choice:has(> :disabled) {
     @apply text-text-muted cursor-not-allowed;
   }
@@ -177,19 +188,36 @@
     @apply bg-surface-disabled border-border;
   }
 
-  .field-checkbox:disabled:checked::before,
+  /* A checkbox that is checked and not available keeps its fill, which loses only its color, like a
+     toggle button that is on (toggle-button.css): beside an empty one it stands out by 4.3 : 1, in
+     dark mode by 3.7 : 1, so that people see at a glance what is chosen. On paper no checkbox has a
+     fill, so there it keeps the lighter border and a gray check mark. */
+  .field-checkbox:disabled:checked {
+    @apply bg-selected-disabled border-selected-disabled print:bg-surface-disabled print:border-border;
+
+    &::before {
+      border-color: var(--dbf-color-role-on-selected-disabled);
+
+      @media print {
+        border-color: var(--dbf-color-role-text-muted);
+      }
+    }
+  }
+
+  /* The mark of a radio button is a dot, not a fill: it turns to muted text on the pale surface, at
+     6.5 : 1 in light mode and 7.6 : 1 in dark mode. */
   .field-radio:disabled:checked::before {
     border-color: var(--dbf-color-role-text-muted);
   }
 
-  /* Contrast themes draw what is not available in the system color for it. */
+  /* Contrast themes, which draw no fill, show what is not available in the system color for it. */
   @media (forced-colors: active) {
     .field-choice:has(> :disabled) {
       color: GrayText;
     }
 
-    .field-checkbox:disabled,
-    .field-radio:disabled,
+    :is(.field-checkbox, .field-radio):disabled,
+    :is(.field-checkbox, .field-radio):disabled:checked,
     :is(.field-checkbox, .field-radio):disabled:checked::before {
       border-color: GrayText;
     }

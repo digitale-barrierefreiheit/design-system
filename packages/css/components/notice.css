@@ -1,5 +1,5 @@
 /*
- * Notices ("Meldungen") tell people that something went wrong (error), needs care (warning), is
+ * Notices tell people that something went wrong (error), needs care (warning), is
  * worth knowing (info) or worked (success). The association's own important messages are the
  * fifth type (important, D-036; colors decided in D-040). A notice names its type three times –
  * by color, by symbol and by word (WCAG 1.4.1) – and stands apart like a quotation: a bar runs
@@ -22,7 +22,7 @@
  */
 @layer components {
   .notice {
-    @apply flex flex-col gap-2 py-5 pe-4 ps-4 sm:py-6 sm:pe-8 sm:ps-7;
+    @apply flex flex-col gap-2 py-5 pe-4 ps-4 sm:py-6 sm:pe-8 sm:ps-7 max-narrow:pe-2 max-narrow:ps-2;
     @apply border-s-(length:--dbf-border-accent) bg-background text-text;
     /* Surface, bar and symbol carry meaning on paper too. */
     print-color-adjust: exact;
@@ -38,9 +38,11 @@
 
   }
 
-  /* Built like the kicker: the symbol takes the place of the stripe. */
+  /* Built like the kicker: the symbol takes the place of the stripe, and stands above the label in a
+     window narrower than 20 rem, so that a word such as „Fehler“ stays whole. */
   .notice-label {
     @apply flex items-center gap-2 text-small font-semibold tracking-caps uppercase text-text;
+    @apply max-narrow:flex-wrap max-narrow:gap-y-1;
     font-feature-settings: var(--dbf-font-feature-screen-text), 'case' 1;
 
     &::before {

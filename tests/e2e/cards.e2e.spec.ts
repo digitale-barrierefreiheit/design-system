@@ -1,15 +1,15 @@
 /**
- * Cards (docs/komponenten/karte.md, D-072, partly decided). On every page, a list of cards is a
+ * Cards (docs/komponenten/card.md, D-072). On every page, a list of cards is a
  * `<ul role="list">` of two to six cards of one variant with a title of level 2 to 4, on the page
- * background only, and only emphasis cards join; no card holds a control. A card with a shadow
- * holds no link or one, in its title, and the cards with a shadow of one list are alike. The whole
+ * background only, and only emphasis cards join; no card holds a control. A plain card
+ * holds no link or one, in its title, and the plain cards of one list are alike. The whole
  * card is the target of its link: under a pointer anywhere on it, while pressed and with the focus
  * on its title, its crisp shadow grows from 0.25 to 0.5 rem while the card stays where it is, and
  * its frame takes the color of links, 2 px wide while pressed and with the focus, so that the card
  * with the focus stays the stronger one; a card that informs does not change. Joined emphasis cards
  * are divided by seams of 0.25 rem and cast no shadow; every other card stands 1.5 rem apart and
  * casts the shadow, emphasis cards in their own role `emphasis-shadow`; the cards of a row are
- * equally wide and high, with no card alone in a row. A card with a shadow takes the surface
+ * equally wide and high, with no card alone in a row. A plain card takes the surface
  * `surface-raised`, a frame in `border` and its quiet shadow in `shadow`, in light and dark mode;
  * where the system asks for more contrast every card has a frame in the color of a text field's
  * frame on the page, except an emphasis card in light mode, whose frame takes its own surface, and
@@ -60,7 +60,7 @@ function resolve(page: Page, value: string): Promise<string> {
   }, value)
 }
 
-test('every list of cards holds two to six cards of one variant, on the page background only, joins emphasis cards only, and has cards with a shadow that all lead to a page or none', async ({
+test('every list of cards holds two to six cards of one variant, on the page background only, joins emphasis cards only, and has plain cards that all lead to a page or none', async ({
   page,
 }) => {
   const failures: string[] = []
@@ -98,7 +98,7 @@ test('every list of cards holds two to six cards of one variant, on the page bac
             problems.push(`${name}: an emphasis card whose title is a link`)
           }
         }
-        if (leading.size > 1) problems.push(`${name}: cards with a shadow of which only some lead to another page`)
+        if (leading.size > 1) problems.push(`${name}: plain cards of which only some lead to another page`)
       }
       return problems
     })
@@ -111,7 +111,7 @@ test('a card with a link is one target, and under a pointer, while pressed and w
   page,
 }) => {
   await page.setViewportSize({ width: 1280, height: 900 })
-  await page.goto('/komponenten/karte')
+  await page.goto('/komponenten/card')
   // The first example stands outside an inert stage, so that a pointer and the keyboard reach it.
   const card = page
     .locator('main .card-raised', { has: page.getByRole('link', { name: 'Anbietervergleich', exact: true }) })
@@ -190,11 +190,11 @@ test('a card with a link is one target, and under a pointer, while pressed and w
 })
 
 for (const colorScheme of ['light', 'dark'] as const) {
-  test(`in ${colorScheme} mode, a card with a shadow takes its roles, an emphasis card the surface and the shadow of emphasis, and only joined cards cast no shadow`, async ({
+  test(`in ${colorScheme} mode, a plain card takes its roles, an emphasis card the surface and the shadow of emphasis, and only joined cards cast no shadow`, async ({
     page,
   }) => {
     await page.emulateMedia({ colorScheme })
-    await page.goto('/komponenten/karte')
+    await page.goto('/komponenten/card')
     const raised = page.locator('main .card-raised').first()
     const style = await raised.evaluate((element) => {
       const computed = getComputedStyle(element)
@@ -245,13 +245,13 @@ test('in a contrast theme, cards have frames in the system text color, emphasis 
   const context = await browser.newContext({ forcedColors: 'active' })
   const page = await context.newPage()
   await page.setViewportSize({ width: 1280, height: 900 })
-  await page.goto('/komponenten/karte')
+  await page.goto('/komponenten/card')
   const line = `solid 1px ${await resolve(page, 'CanvasText')}`
 
   const raised = page.locator('main .card-raised').first()
   const frame = await lines(raised)
-  expect(frame.sides, 'frame of a card with a shadow').toEqual([line, line, line, line])
-  expect(frame.shadow, 'shadow of a card with a shadow').toBe('none')
+  expect(frame.sides, 'frame of a plain card').toEqual([line, line, line, line])
+  expect(frame.shadow, 'shadow of a plain card').toBe('none')
 
   // An emphasis card that stands apart: a frame of its own, and no shadow.
   const apart = await lines(page.locator('main .card-list:not(.card-list-joined) > .card-emphasis').first())
@@ -316,7 +316,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
     page,
   }) => {
     await page.emulateMedia({ colorScheme, contrast: 'more' })
-    await page.goto('/komponenten/karte')
+    await page.goto('/komponenten/card')
     // Resolved on the page: the roles of an emphasis card would turn the color white.
     const line = `solid 1px ${await resolve(page, 'var(--dbf-color-role-border-control)')}`
     // In light mode the navy stands out by 10.8 : 1 on its own; a gray frame would blur its edge.
@@ -365,7 +365,7 @@ for (const mode of ['light', 'dark', 'forced'] as const) {
     })
     const page = await context.newPage()
     await page.setViewportSize({ width: 1280, height: 900 })
-    await page.goto('/komponenten/karte')
+    await page.goto('/komponenten/card')
     const look = (card: Locator) =>
       card.evaluate((element) => {
         const computed = getComputedStyle(element)
@@ -409,7 +409,7 @@ test('on paper, a card has no shadow and no state and does not break across page
   page,
 }) => {
   await page.emulateMedia({ media: 'print' })
-  await page.goto('/komponenten/karte')
+  await page.goto('/komponenten/card')
   // Someone prints while the pointer rests on one card and another has the focus: on paper neither
   // shows a state.
   const first = page.locator('main .card-raised', { has: page.getByRole('link', { name: 'Overlay-Tools sind keine Lösung', exact: true }) }).first()
@@ -431,11 +431,11 @@ test('on paper, a card has no shadow and no state and does not break across page
     expect(style.shadow, `shadow of ${selector}`).toBe('none')
     expect(style.breaks, `break inside ${selector}`).toBe('avoid')
   }
-  // The frame of a card with a shadow in the gray of separators, also under the pointer and with the
+  // The frame of a plain card in the gray of separators, also under the pointer and with the
   // focus, and no focus indicator on the title.
   const line = `solid 1px ${await resolve(page, 'var(--dbf-color-role-border)')}`
   for (const card of [first, second]) {
-    expect((await lines(card)).sides, 'frame of a card with a shadow').toEqual([line, line, line, line])
+    expect((await lines(card)).sides, 'frame of a plain card').toEqual([line, line, line, line])
     expect(await card.evaluate((element) => getComputedStyle(element).outlineStyle), 'outline of a card').toBe('none')
   }
   const ring = await second
@@ -474,7 +474,7 @@ for (const { width, textSize } of [
     page,
   }) => {
     await page.setViewportSize({ width, height: 900 })
-    await page.goto('/komponenten/karte')
+    await page.goto('/komponenten/card')
     if (textSize !== 16) await setTextSize(page, textSize)
     const lists = await page.locator('main .card-list').evaluateAll((elements) =>
       elements.map((list) => {

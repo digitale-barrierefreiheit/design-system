@@ -32,11 +32,17 @@ Rund 6,2 Millionen Deutsch sprechende Erwachsene von 18&nbsp;bis&nbsp;64 Jahren 
 - Das wichtigste Wort steht am Anfang von Überschriften und Links. Viele lesen nur die ersten zwei Wörter.
 - In Anleitungen verzichten wir auf Bilder und Redewendungen. „Den Ball ins Rollen bringen“ nehmen manche Menschen wörtlich.
 
+### Namen der Komponenten
+
+Komponenten tragen ihre englischen Namen, etwa Card, Notice und Toggle Button (Entscheidung D&#8209;076). So heißen sie im Handbuch, in den CSS-Klassen und in den Apps gleich. Alles, was sie beschreibt, bleibt Deutsch. Das gilt auch für jedes Wort, das Besucher:innen auf einer Seite lesen.
+
+In deutschen Sätzen stehen die Namen ohne Anführungszeichen. Ihr Artikel ist fest: die Card, die Notice, das Text Field, das Segment, der Radio Button, der Toggle Button, der Segmented Button und der Switch. Zusammensetzungen bekommen Bindestriche. Jede Seite sagt im ersten Satz auf Deutsch, was die Komponente ist.
+
 ### Leichte Sprache
 
 Leichte Sprache ist eine eigene, stark vereinfachte Form des Deutschen: kurze Sätze, bekannte Wörter, ein Satz pro Zeile. Sie hilft vielen Menschen: Menschen mit Lernschwierigkeiten, Menschen mit Demenz, Menschen, die nicht gut lesen können, und Menschen, die Deutsch lernen. Manche lesen sie einfach lieber. Leichte Sprache ist ein Angebot an alle, die sie nutzen wollen, keine Sonderfassung.
 
-Wer bei uns mitmachen will, findet alles Nötige auch in Leichter Sprache (Entscheidung D&#8209;032). Eine Seite oder ein Dokument bekommt eine Fassung in Leichter Sprache, wenn Menschen sie brauchen, um zu verstehen, wer wir sind, oder um mitzumachen. Dazu gehört: Mitglied werden, spenden, uns erreichen, an einer Veranstaltung teilnehmen, eine Barriere melden oder ein Recht wahrnehmen. Das sind vor allem:
+Wer bei uns mitmachen will, soll alles Nötige auch in Leichter Sprache finden (Entscheidung D&#8209;032). Eine Seite oder ein Dokument bekommt eine Fassung in Leichter Sprache, wenn Menschen sie brauchen, um zu verstehen, wer wir sind, oder um mitzumachen. Dazu gehört: Mitglied werden, spenden, uns erreichen, an einer Veranstaltung teilnehmen, eine Barriere melden oder ein Recht wahrnehmen. Das sind vor allem:
 
 - die Startseite: was wir tun, wie die Website funktioniert und wo es Leichte Sprache gibt
 - wer wir sind und was wir wollen
@@ -69,7 +75,7 @@ Ein Text in Leichter Sprache ist erst fertig, wenn eine Prüfgruppe ihn gelesen 
 
 <div class="proposal">
 
-<p><strong>Vorschlag – noch nicht beschlossen.</strong> Der Verein hat noch keine eigene Prüfgruppe. Wir schlagen vor (Entscheidung D&#8209;056):</p>
+<p><strong>Vorschlag – vorerst zurückgestellt.</strong> Der Verein hat noch keine eigene Prüfgruppe und beauftragt zurzeit auch kein Büro für Leichte Sprache (Entscheidung D&#8209;056). Neue Texte in Leichter Sprache gibt es darum erst später. Dann soll gelten:</p>
 
 - Ein Büro für Leichte Sprache übersetzt unsere Texte und lässt sie von seiner Prüfgruppe prüfen. Die Prüfer:innen werden bezahlt. Wir beginnen mit der Startseite, der Mitgliedschaft und dem Kontakt.
 - Oben auf jeder Seite steht ein Link „Leichte Sprache“ mit dem [Zeichen des BMAS](/marke/symbole#zeichen-fur-barrierefreiheit). Der Entwurf der DIN SPEC empfiehlt, dass man Leichte Sprache im oberen Bereich einer Website findet.
@@ -230,7 +236,7 @@ Ein Alternativtext ersetzt das Bild für Menschen, die es nicht sehen. Er sagt, 
 - In sozialen Medien schreiben wir 120 bis 250 Zeichen. Dort steht oft Text im Bild, und der gehört vollständig in den Alternativtext.
 - Bei Diagrammen steht die Aussage im Alternativtext. Die Werte stehen im Text daneben oder im Beitrag.
 - Rein schmückende Bilder bekommen auf der Website ein leeres `alt=""`. Dann überspringt der Screenreader sie.
-- Beginne nicht mit „Bild von“ oder „Foto von“. Der Screenreader sagt schon, dass ein Bild folgt.
+- Beginne nicht mit „Bild von“ oder „Foto von“. Der Screenreader sagt schon, dass ein Bild folgt. Nur der Alternativtext eines KI-Bilds ohne Bildunterschrift beginnt mit „KI-generiertes Bild:“ (siehe [Prinzip 10 „Echte Menschen zuerst“](/marke/prinzipien#_10-echte-menschen-zuerst)).
 - Nenne Menschen mit Namen und Rolle, wenn sie eingewilligt haben. Erwähne eine Einschränkung nur, wenn sie für die Aussage wichtig ist.
 - Verlass dich nie auf automatisch erzeugte Alternativtexte.
 

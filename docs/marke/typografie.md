@@ -172,7 +172,7 @@ InDesign darf im Fließtext trennen, aber zurückhaltend: nur Wörter ab 7 Buchs
 
 ## Silbentrennung am Bildschirm
 
-Am Bildschirm bleiben Wörter ganz, so wie auf unserer Website. Der Browser trennt nicht automatisch. Passt ein langes Wort nicht in die Zeile, bekommt es mehr Platz: weniger Spalten oder eine kleinere Schriftgröße an dieser Bildschirmbreite. Erst wenn beides nicht geht, etwa in der ersten Spalte einer breiten Tabelle, hilft ein weiches Trennzeichen (`&shy;`). Du setzt es zwischen die Teile eines zusammengesetzten Worts, zum Beispiel `Handlungs&shy;empfehlungen`. In Buttons, Links und Überschriften setzt du es nie. Dort gerät das Zeichen in den Namen des Elements. Screenreader lesen diesen Namen vor, und die Sprachsteuerung muss ihn wiedererkennen.
+Am Bildschirm bleiben Wörter ganz, so wie auf unserer Website. Der Browser trennt nicht automatisch. Nur in sehr schmalen Fenstern, etwa auf einem Smartphone mit doppelter Textgröße, bricht ein zu langes Wort zwischen zwei Buchstaben um. Sonst liefe es aus dem Bild. Passt ein langes Wort nicht in die Zeile, bekommt es mehr Platz: weniger Spalten oder eine kleinere Schriftgröße an dieser Bildschirmbreite. Erst wenn beides nicht geht, etwa in der ersten Spalte einer breiten Tabelle, hilft ein weiches Trennzeichen (`&shy;`). Du setzt es zwischen die Teile eines zusammengesetzten Worts, zum Beispiel `Handlungs&shy;empfehlungen`. In Buttons, Links und Überschriften setzt du es nie. Dort gerät das Zeichen in den Namen des Elements. Screenreader lesen diesen Namen vor, und die Sprachsteuerung muss ihn wiedererkennen.
 
 Dass Wörter am Bildschirm ganz bleiben, hat der Verein entschieden (Entscheidung D&#8209;017). Die Forschung für dieses Design-System hätte auch die automatische Trennung (`hyphens: auto`) mit korrekter Sprachangabe erlaubt. Browser trennen deutsche Wörter aber ungleichmäßig, und ganze Wörter lesen sich mit Screenreader, Braillezeile und bei Legasthenie leichter. Setze weiche Trennzeichen deshalb sparsam: Manche Kombinationen aus Screenreader und Braillezeile zeigen sie an.
 
@@ -188,7 +188,7 @@ Für besondere Fälle, in denen eine Serifenschrift aus gestalterischen Gründen
 
 Literata hat eigene Fassungen für verschiedene Größen. Ihre Textfassung ist kräftig: Die Grundstriche sind so stark wie bei Facit Regular, die feinsten Striche so stark wie bei Facit Light. Die Grundstriche liegen damit in dem Bereich, den der DBSV für Lesetext empfiehlt. Die Fassungen für große Titel haben dagegen haarfeine Striche. Browser und InDesign wählen sie bei großer Schrift von selbst. Wer schlecht sieht und deshalb die Schrift vergrößert, bekäme so ausgerechnet die feinste Fassung.
 
-<figure class="example"><div class="example-stage"><div class="serif-comparison"><div class="stack"><p class="serif-comparison-word serif-comparison-word-display">Hürden</p><p>Fassung für große Titel</p></div><div class="stack"><p class="serif-comparison-word">Hürden</p><p>Textfassung</p></div></div></div><figcaption class="example-caption">Das Wort „Hürden“ 72&#8239;px groß, zuerst in der Fassung für große Titel mit haarfeinen Strichen, dann in der Textfassung, die in jeder Größe gilt.</figcaption></figure>
+<figure class="example"><div class="example-stage"><div class="serif-comparison"><div class="stack"><p class="serif-comparison-word serif-comparison-word-display">Hürden</p><p>Fassung für große Titel</p></div><div class="stack"><p class="serif-comparison-word">Hürden</p><p>Textfassung</p></div></div></div><figcaption class="example-caption">Das Wort „Hürden“ in großer Schrift: zuerst in der Fassung für große Titel mit haarfeinen Strichen, dann in der Textfassung, die in jeder Größe gilt.</figcaption></figure>
 
 Deshalb gilt für Literata:
 
@@ -207,13 +207,21 @@ Für Programmcode nehmen wir **JetBrains Mono** (Entscheidung D&#8209;051). Sie 
 
 Die Schrift ist nur für Programmcode da, nicht für Tabellen. Zahlen in Tabellen stehen in Inter mit gleich breiten Ziffern (siehe oben). Neben Inter setzt du Code etwa 10&#8239;% kleiner, denn die Zeichen von JetBrains Mono sind breiter als die von Inter. So braucht Code etwa so viel Platz wie die Wörter daneben. Kleiner als 16&#8239;px wird er nie. Das CSS-Paket bringt die Schrift mit. Es schaltet ihre verbundenen Zeichen ab, die etwa aus `->` einen einzigen Pfeil machen: Code zeigt jedes Zeichen so, wie es getippt wird.
 
-Codebeispiele färben wir sparsam ein. Dafür nehmen wir drei [Farbrollen](/marke/farben#farbrollen-farben-nach-ihrer-aufgabe):
+Codebeispiele färben wir so ein, wie es in Programmen für Code üblich ist: Jede Art von Wörtern hat ihre Farbe. Namen aus unserem Design-System bekommen dabei eine eigene (Entscheidung D&#8209;079). So siehst du auf einen Blick, was von uns kommt und was HTML, Vue, Android oder iOS mitbringen.
 
-- Schlüsselwörter stehen in Blau (`code-keyword`). In HTML, Vue, CSS und JSON gilt das auch für die Namen von Elementen und Eigenschaften.
-- Kommentare stehen in Grau (`text-muted`).
-- Alles andere steht in der Farbe des Fließtexts (`text`), auch Texte und Zahlen.
+Die Tabelle zeigt jede Farbe auf der Fläche von Codebeispielen und nennt ihre [Farbrolle](/marke/farben#farbrollen-farben-nach-ihrer-aufgabe) und ihren Kontrast zu dieser Fläche:
 
-Diese Regel aus dem CSS-Paket zeigt alle drei Farben. Sie gilt für Zellen mit Zahlen:
+| Wörter | Farbrolle | Hell | Dunkel |
+| --- | --- | --- | --- |
+| Namen aus unserem Design-System: Klassen, Komponenten, Tokens und Pakete, etwa `button-secondary` und `DbfButton` | `code-own-name` | <code class="code-specimen code-specimen-light code-own-name" aria-hidden="true">DbfButton</code>Blau 700<br>`#11558e`, 7,1&#8239;:&#8239;1 | <code class="code-specimen code-specimen-dark code-own-name" aria-hidden="true">DbfButton</code>Blau 300<br>`#8cc4f0`, 7,6&#8239;:&#8239;1 |
+| Schlüsselwörter der Sprache, auch feste Werte, etwa `import` und `true` | `code-keyword` | <code class="code-specimen code-specimen-light" style="color: var(--dbf-color-role-code-keyword)" aria-hidden="true">import</code>Violett 700<br>`#653d9d`, 7,1&#8239;:&#8239;1 | <code class="code-specimen code-specimen-dark" style="color: var(--dbf-color-role-code-keyword)" aria-hidden="true">import</code>Violett 300<br>`#cbb2fb`, 7,6&#8239;:&#8239;1 |
+| Elemente, Typen und Funktionen, etwa `button` und `String` | `code-name` | <code class="code-specimen code-specimen-light" style="color: var(--dbf-color-role-code-name)" aria-hidden="true">String</code>Himbeerrot 700<br>`#922c54`, 7,1&#8239;:&#8239;1 | <code class="code-specimen code-specimen-dark" style="color: var(--dbf-color-role-code-name)" aria-hidden="true">String</code>Himbeerrot 300<br>`#f6a9c0`, 7,7&#8239;:&#8239;1 |
+| Attribute, Eigenschaften und Parameter, etwa `href` und `font-size` | `code-attribute` | <code class="code-specimen code-specimen-light" style="color: var(--dbf-color-role-code-attribute)" aria-hidden="true">href</code>Braun 700<br>`#79460f`, 7,1&#8239;:&#8239;1 | <code class="code-specimen code-specimen-dark" style="color: var(--dbf-color-role-code-attribute)" aria-hidden="true">href</code>Braun 300<br>`#deb78a`, 7,6&#8239;:&#8239;1 |
+| Texte und Zahlen, etwa `"submit"` und `16` | `code-value` | <code class="code-specimen code-specimen-light" style="color: var(--dbf-color-role-code-value)" aria-hidden="true">"submit"</code>Moosgrün 700<br>`#1c5e30`, 7,1&#8239;:&#8239;1 | <code class="code-specimen code-specimen-dark" style="color: var(--dbf-color-role-code-value)" aria-hidden="true">"submit"</code>Moosgrün 300<br>`#96caa0`, 7,6&#8239;:&#8239;1 |
+
+Kommentare stehen in Grau (`text-muted`), alles andere in der Farbe des Fließtexts (`text`).
+
+Diese beiden Beispiele zeigen zusammen alle Farben. Das erste ist eine Regel aus dem CSS-Paket für Zellen mit Zahlen, das zweite eine solche Zelle:
 
 ```css
 /* Gleich breite Ziffern, rechtsbündig */
@@ -223,13 +231,22 @@ Diese Regel aus dem CSS-Paket zeigt alle drei Farben. Sie gilt für Zellen mit Z
 }
 ```
 
-Werte wie Texte und Zahlen bekommen keine eigene Farbe. Gelb kommt dafür nicht infrage: Es trägt auf hellem Grund nie Schrift und bleibt im dunklen Modus ein kleiner Akzent, etwa im Fokusrahmen. Bernstein gehört den Warnungen.
+```html
+<!-- Eine Zelle mit einer Zahl -->
+<td class="numeric">96</td>
+```
 
-Jede der drei Farben erreicht auf der Fläche von Codebeispielen mindestens 7&#8239;:&#8239;1, im hellen und im dunklen Modus. Auf Papier bleiben nur die Kommentare grau, alles andere steht in Anthrazit. In einem Kontrastmodus, der die Farben ersetzt, steht der ganze Code in einer Farbe. Die Farben gliedern den Code. Wer sie nicht sieht, verpasst nichts: Was sie zeigen, steht auch im Code selbst.
+Dabei gilt:
+
+- Unsere Namen stehen auch in Semibold, denn nicht alle Menschen können Blau und Violett unterscheiden.
+- Wörter derselben Art haben in jeder Sprache dieselbe Farbe: ein Attribut in HTML, ein <span lang="en">Prop</span> in Vue, ein Parameter in Kotlin und Swift. So kannst du die Beispiele einer Komponente vergleichen.
+- Violett, Himbeerrot, Braun und Moosgrün gibt es nur für Code, etwas gedämpft, damit unsere Namen hervortreten.
+
+Alle Farben erreichen auf der Fläche von Codebeispielen mindestens 7&#8239;:&#8239;1, im hellen und im dunklen Modus. Auf Papier bleiben nur die Kommentare grau, alles andere steht in Anthrazit. In einem Kontrastmodus, der die Farben ersetzt, steht der ganze Code in einer Farbe. In Semibold stehen unsere Namen auch dort. Die Farben gliedern den Code. Wer sie nicht sieht, verpasst nichts: Was sie zeigen, steht auch im Code selbst.
 
 In diesem Handbuch steht oben in jedem Codebeispiel die Sprache des Codes, etwa HTML oder CSS. Am Bildschirm steht dort auch der Button „Code kopieren“. Er kopiert den ganzen Code als reinen Text, ohne Farben. Danach steht „Kopiert“ neben dem Button, in schmalen Beispielen darunter. Das Wort bleibt, bis du wieder Code kopierst. Screenreader lesen „Code kopiert“ vor. Bei jedem Button nennen sie die Sprache und den Abschnitt seines Beispiels, etwa „Code kopieren aus dem Beispiel in HTML, Abschnitt ‚Schriftgrößen am Bildschirm‘“. So unterscheidest du die Buttons einer Seite, auch in der Liste aller Buttons, die Screenreader anbieten.
 
-Klappt das Kopieren nicht, erscheint unter dem Button eine Meldung: Der Code ist dann schon markiert, und die Meldung sagt dir, wie du ihn selbst kopierst. Ohne JavaScript und in Browsern, die Websites nicht in die Zwischenablage schreiben lassen, fehlt der Button. Dann markierst du den Code und kopierst ihn selbst. Auf Papier fehlt der Button ebenfalls.
+Klappt das Kopieren nicht, erscheint unter dem Button eine Notice: Der Code ist dann schon markiert, und die Notice sagt dir, wie du ihn selbst kopierst. Ohne JavaScript und in Browsern, die Websites nicht in die Zwischenablage schreiben lassen, fehlt der Button. Dann markierst du den Code und kopierst ihn selbst. Auf Papier fehlt der Button ebenfalls.
 
 Passt eine Zeile nicht in das Beispiel, bricht sie um, am Bildschirm wie auf Papier (Entscheidung D&#8209;065). Sie geht in der nächsten Zeile weiter, zwei Zeichen weiter eingerückt als ihr eigener Anfang. Eine feine Linie vor solchen Zeilen zeigt, dass sie zur Zeile darüber gehören. So siehst du, wo eine Zeile weitergeht, und nichts bleibt verborgen. Du musst nie waagerecht scrollen, auch nicht auf einem Smartphone oder mit vergrößerter Schrift. In sehr schmalen Beispielen, etwa auf einem Smartphone bei 200&#8239;% Textgröße, sind die Zeilen weniger weit eingerückt. So bleibt dem Code auch in tief eingerückten Zeilen fast die Hälfte der Breite des Beispiels. Der Umbruch fügt keinen Zeilenwechsel ein. Kopierst du den Code mit dem Button oder von Hand, bekommst du die Zeilen so, wie sie geschrieben sind, mit allen Einrückungen.
 

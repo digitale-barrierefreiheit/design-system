@@ -20,7 +20,7 @@ Dein Projekt bindet Tailwind CSS selbst ein, und zwar genau einmal. In die zentr
 @import '@digitale-barrierefreiheit/css';
 ```
 
-Danach stehen Schriften, Farben, Abstände, Fokusrahmen und alle Bausteine bereit. Heller und dunkler Modus, Druck und Kontrastmodi von Windows sind schon eingebaut. Für einen Schalter zwischen hellem und dunklem Modus liest das Paket das Attribut `data-dbf-color-scheme` am Element `html` (Entscheidung D&#8209;064). Worauf du beim Schalter selbst achten musst, steht unter [Schalter für den hellen und dunklen Modus](/marke/farben#schalter-fur-den-hellen-und-dunklen-modus).
+Danach stehen Schriften, Farben, Abstände, Fokusrahmen und alle Bausteine bereit. Heller und dunkler Modus, Druck und Kontrastmodi von Windows sind schon eingebaut. Für einen Umschalter zwischen hellem und dunklem Modus liest das Paket das Attribut `data-dbf-color-scheme` am Element `html` (Entscheidung D&#8209;064). Worauf du beim Umschalter selbst achten musst, steht unter [Umschalter für den hellen und dunklen Modus](/marke/farben#schalter-fur-den-hellen-und-dunklen-modus).
 
 Das Paket steht unter der <span lang="en">MIT-</span>Lizenz, einer kurzen, weit verbreiteten Lizenz für Software. Du darfst es auch für eigene Projekte verwenden. Eine Ausnahme ist der Ring aus dem Logo im betonten Band und im Ladezeichen des Buttons: Er steht nicht unter dieser Lizenz. Du darfst ihn trotzdem als Teil des Pakets verwenden und weitergeben, aber nur unverändert und nur dort, wo das Paket ihn zeigt. Was sonst gilt, etwa für die Schriften, steht unter [Lizenzen](/lizenzen).
 
@@ -212,7 +212,7 @@ Inhalts-Bausteine sind wiederkehrende Elemente von Texten. Einige greifen eine F
 
 ### Dachzeile: `.kicker`
 
-Eine kurze Zeile über einer Überschrift, die das Thema oder die Rubrik nennt. Vor ihr steht ein Streifen aus dem Logo, auf dem betonten Band in Gelb. Die Dachzeile ist ein Absatz, keine Überschrift. Sie gehört deshalb vor die Überschrift, nicht in sie.
+Eine kurze Zeile über einer Überschrift, die das Thema oder die Rubrik nennt. Vor ihr steht ein Streifen aus dem Logo, auf dem betonten Band in Gelb. In Fenstern unter 20&#8239;rem Breite, etwa auf einem Smartphone mit doppelter Textgröße, steht der Streifen darüber. So haben lange Wörter die ganze Zeile. Die Dachzeile ist ein Absatz, keine Überschrift. Sie gehört deshalb vor die Überschrift, nicht in sie.
 
 <figure class="example"><div class="example-stage"><div class="stack"><p class="kicker">Veranstaltung</p><h4>Barrierefreie PDFs in der Praxis</h4></div></div><figcaption class="example-caption">Dachzeile mit dem Streifen aus dem Logo über einer Überschrift.</figcaption></figure>
 
@@ -356,7 +356,7 @@ In einer Tabellenspalte mit Zahlen bekommt jede Zelle die Klasse `.numeric`. Dan
 
 Kennungen wie eine IBAN, eine Mitgliedsnummer oder ein Aktenzeichen bekommen `.identifier`. Dort hat die Null einen Schrägstrich, und alle Ziffern sind gleich breit. So kann man die Kennung sicher abschreiben. Das kleine „l“ und das große „I“ unterscheiden sich am Bildschirm ohnehin in jedem Text. Auch auf Papier stehen Kennungen in Inter, nicht in Facit, damit diese Formen erhalten bleiben. Warum Fließtext keine gleich breiten Ziffern bekommt, steht bei der [Typografie](/marke/typografie).
 
-<figure class="example"><div class="example-stage"><div class="stack"><div class="reading"><table><thead><tr><th scope="col">Farbe</th><th scope="col" class="numeric">Kontrast zu Weiß</th></tr></thead><tbody><tr><td>Blau</td><td class="numeric">5,1&#8239;:&#8239;1</td></tr><tr><td>Blau 700</td><td class="numeric">7,7&#8239;:&#8239;1</td></tr><tr><td>Marineblau (Blau 800)</td><td class="numeric">10,8&#8239;:&#8239;1</td></tr><tr><td>Anthrazit</td><td class="numeric">13,2&#8239;:&#8239;1</td></tr></tbody></table></div><p>IBAN<br><span class="identifier">DE00 1234 5678 9012 3456 78</span></p></div></div><figcaption class="example-caption">Oben eine Spalte mit Zahlen (<code>.numeric</code>), unten eine erfundene, ungültige IBAN (<code>.identifier</code>). Die Kontrastwerte stammen von der Seite <a href="/marke/farben">Farben</a>.</figcaption></figure>
+<figure class="example"><div class="example-stage"><div class="stack"><div class="reading"><div class="table-scroll" role="region" aria-label="Tabelle: Farben und ihr Kontrast zu Weiß" tabindex="0"><table><thead><tr><th scope="col">Farbe</th><th scope="col" class="numeric">Kontrast zu Weiß</th></tr></thead><tbody><tr><td>Blau</td><td class="numeric">5,1&#8239;:&#8239;1</td></tr><tr><td>Blau 700</td><td class="numeric">7,7&#8239;:&#8239;1</td></tr><tr><td>Marineblau (Blau 800)</td><td class="numeric">10,8&#8239;:&#8239;1</td></tr><tr><td>Anthrazit</td><td class="numeric">13,2&#8239;:&#8239;1</td></tr></tbody></table></div></div><p>IBAN<br><span class="identifier">DE00 1234 5678 9012 3456 78</span></p></div></div><figcaption class="example-caption">Oben eine Spalte mit Zahlen (<code>.numeric</code>), unten eine erfundene, ungültige IBAN (<code>.identifier</code>). Die Kontrastwerte stammen von der Seite <a href="/marke/farben">Farben</a>.</figcaption></figure>
 
 ```html
 <td class="numeric">48,50&#8239;€</td>
@@ -422,6 +422,16 @@ Den Doppelpunkt in „Nutzer\:innen“ und den Punkt in großen Zahlen zeichnet 
 ```html
 <p>Nutzer<span class="gender-colon"></span>innen</p>
 <p>1<span class="thousands-separator"></span>024 Byte</p>
+```
+
+Steht so ein Zeichen in der Beschriftung eines Bedienelements, setzt du die ganze Beschriftung in ein weiteres `<span>`. Sonst rücken ihre Teile auseinander: Buttons, Aufrufe, Toggle Buttons, Segmente, Checkboxen und Radio Buttons ordnen alles, was direkt in ihnen steht, mit Abstand nebeneinander an.
+
+```html
+<button type="button" class="button">
+  <span>
+    Nutzer<span class="gender-colon"></span>innen anzeigen
+  </span>
+</button>
 ```
 
 ### Breite Tabellen: `.table-scroll`

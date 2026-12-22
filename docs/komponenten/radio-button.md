@@ -1,13 +1,13 @@
 ---
-title: Radiobutton
-description: Mit Radiobuttons wählst du genau eine Möglichkeit aus einer kleinen Gruppe. Aussehen, Verhalten und Schnittstellen für Web, Vue, Android und iOS.
+title: Radio Button
+description: Mit Radio Buttons wählst du genau eine Möglichkeit aus einer kleinen Gruppe. Aussehen, Verhalten und Schnittstellen für Web, Vue, Android und iOS.
 status: entwurf
 platforms: [web, vue, compose, swiftui]
 ---
 
-# Radiobutton
+# <span lang="en">Radio Button</span>
 
-<p class="lead">Mit Radiobuttons wählst du genau eine Möglichkeit aus einer kleinen Gruppe. Ein Punkt im Kreis zeigt, welche ausgewählt ist.</p>
+<p class="lead">Ein Radio Button ist ein runder Auswahlknopf. Mit einer Gruppe davon wählst du genau eine von wenigen Möglichkeiten. Ein Punkt im Kreis zeigt, welche ausgewählt ist.</p>
 
 Status: Entwurf. Aussehen und Schnittstelle können sich bis zur Prüfung durch den Verein noch ändern.
 
@@ -15,7 +15,7 @@ Status: Entwurf. Aussehen und Schnittstelle können sich bis zur Prüfung durch 
 
 ## Wann verwenden
 
-- Nimm Radiobuttons für eine Frage, auf die genau eine von wenigen Antworten zutrifft.
+- Nimm Radio Buttons für eine Frage, auf die genau eine von wenigen Antworten zutrifft.
 - Nimm sie auch für eine Frage, auf die man mit Ja oder Nein antwortet. Bei einer leeren Checkbox wüsste man nicht, ob jemand Nein meint oder die Frage übersehen hat.
 - Nimm sie für eine Einstellung mit wenigen Werten, von denen immer einer gilt.
 
@@ -23,7 +23,8 @@ Status: Entwurf. Aussehen und Schnittstelle können sich bis zur Prüfung durch 
 
 - Können mehrere Möglichkeiten zutreffen, nimmst du [Checkboxen](/komponenten/checkbox).
 - Bestätigt jemand nur etwas oder willigt in etwas ein, nimmst du eine einzelne Checkbox.
-- Für eine längere Liste ist eine Auswahlliste geplant.
+- Für zwei bis vier kurze Möglichkeiten ohne Hilfetext kannst du auch einen [Segmented Button](/komponenten/segmented-button) nehmen, in einem Formular ebenso (Vorschlag).
+- Für eine längere Liste sind zwei Komponenten geplant: das Dropdown, das du aufklappst, und die Selection List, die immer offen ist.
 - Frag nur, was du wirklich brauchst: Jede Frage kostet Zeit und Kraft.
 
 ## Anatomie
@@ -33,14 +34,14 @@ Status: Entwurf. Aussehen und Schnittstelle können sich bis zur Prüfung durch 
 1. Gruppenbeschriftung (<span lang="en">legend</span>): stellt die Frage, auf die die Möglichkeiten antworten. Sie steht in Semibold über der Gruppe.
 2. Zusatz „(freiwillig)“ (<span lang="en">optional</span>), nur bei einer freiwilligen Gruppe: steht am Ende der Gruppenbeschriftung, in Regular.
 3. Hilfetext (<span lang="en">hint</span>), optional: ein kurzer Satz, der bei der Antwort hilft.
-4. Fehlermeldung (<span lang="en">error</span>), nur nach einer Prüfung: wie beim [Textfeld](/komponenten/textfeld), mit dem Symbol „Fehler“ und dem Wort „Fehler:“.
+4. Fehlermeldung (<span lang="en">error</span>), nur nach einer Prüfung: wie beim [Text Field](/komponenten/text-field), mit dem Symbol „Fehler“ und dem Wort „Fehler:“.
 5. Möglichkeit (<span lang="en">choice</span>): Kreis und Beschriftung nebeneinander. Die ganze Möglichkeit ist die Trefferfläche für Klick und Fingertipp.
-6. Kreis (<span lang="en">radio</span>): 24&#8239;px groß, mit einem Rahmen von 2&#8239;px. Ausgewählt nimmt der Rahmen die Farbe für Aktionen an, und in der Mitte erscheint ein Punkt von 12&#8239;px. Radiobuttons sind rund wie die Punkte neben den Streifen im Logo, Checkboxen eckig (siehe [Abgerundete Streifen](/marke/motive#abgerundete-streifen); Entscheidung D&#8209;069).
+6. Kreis (<span lang="en">radio</span>): 24&#8239;px groß, mit einem Rahmen von 2&#8239;px. Ausgewählt nimmt der Rahmen die Farbe für Aktionen an, und in der Mitte erscheint ein Punkt von 12&#8239;px. Radio Buttons sind rund wie die Punkte neben den Streifen im Logo, Checkboxen eckig (siehe [Abgerundete Streifen](/marke/motive#abgerundete-streifen); Entscheidung D&#8209;069).
 7. Beschriftung (<span lang="en">label</span>): die Antwort, in Regular.
 8. Hilfetext zur Möglichkeit (<span lang="en">choice hint</span>), optional: ein kurzer Satz unter der Beschriftung, in der Farbe für Nebentext.
-9. Leiste (<span lang="en">bar</span>), nur bei einem Fehler: 4&#8239;px breit, in der Farbe für Fehler. Sie reicht von der Gruppenbeschriftung bis zum Ende der Gruppe und hängt im Rand, wie beim Textfeld.
+9. Leiste (<span lang="en">bar</span>), nur bei einem Fehler: 4&#8239;px breit, in der Farbe für Fehler. Sie reicht von der Gruppenbeschriftung bis zum Ende der Gruppe und hängt im Rand, wie beim Text Field.
 
-Gruppenbeschriftung, Hilfetext und Fehlermeldung stehen über den Möglichkeiten, in dieser Reihenfolge, wie beim Textfeld und bei Checkboxen. Der Kreis steht neben der ersten Zeile seiner Beschriftung, auch wenn sie umbricht.
+Gruppenbeschriftung, Hilfetext und Fehlermeldung stehen über den Möglichkeiten, in dieser Reihenfolge, wie beim Text Field und bei Checkboxen. Der Kreis steht neben der ersten Zeile seiner Beschriftung, auch wenn sie umbricht.
 
 ## Varianten
 
@@ -54,7 +55,7 @@ Eine Auswahl lässt sich nicht wieder aufheben, nur ändern. Ist „Keine davon�
 
 Eine Einstellung hat immer einen Wert. Dort ist der Wert ausgewählt, der gerade gilt. Darum bekommt eine Einstellung weder „(freiwillig)“ noch `aria-required`.
 
-Der Button „Darstellung“ oben auf jeder Seite dieses Handbuchs öffnet so eine Einstellung (Entscheidung D&#8209;064). Dort ist „Wie dein Gerät“ ausgewählt, bis du etwas anderes wählst.
+Ein Beispiel steht oben auf jeder Seite dieses Handbuchs: der [Umschalter für den hellen und dunklen Modus](/marke/farben#schalter-fur-den-hellen-und-dunklen-modus). Seine drei Radio Buttons sehen aus wie ein [Segmented Button](/komponenten/segmented-button) (Entscheidung D&#8209;075). „Wie dein Gerät“ ist dort ausgewählt, bis du etwas anderes wählst.
 
 ## Größen und Abstände
 
@@ -68,19 +69,19 @@ Der Button „Darstellung“ oben auf jeder Seite dieses Handbuchs öffnet so ei
 | Abstand zwischen zwei Möglichkeiten | 8&#8239;px zwischen ihren Trefferflächen, 24&#8239;px zwischen ihren Wörtern |
 | Hilfetext zur Möglichkeit | direkt unter der Beschriftung, 36&#8239;px eingerückt wie ihre Wörter |
 | Abstand zwischen einer Gruppe und den Feldern davor und danach | 48&#8239;px, doppelt so viel wie zwischen den Wörtern zweier Möglichkeiten |
-| Leiste bei einem Fehler | wie beim Textfeld: 4&#8239;px breit, mit 8&#8239;px Abstand zur Gruppe, ab 40&#8239;rem 12&#8239;px |
+| Leiste bei einem Fehler | wie beim Text Field: 4&#8239;px breit, mit 8&#8239;px Abstand zur Gruppe, ab 40&#8239;rem 12&#8239;px |
 | Größte Breite | die Lesebreite, etwa 70 Zeichen |
 
 Die Möglichkeiten stehen immer untereinander, auch wenn es nur zwei kurze sind. Nebeneinander verrutschen sie bei 200&#8239;% Text, und welcher Kreis zu welchen Wörtern gehört, ist dann schwer zu sehen. Eine Möglichkeit ist nur so breit wie ihre Wörter. Die Schrift der Beschriftung ist so groß wie der Fließtext, 18&#8239;px.
 
-Wie ein Formular steht auch eine Gruppe nur auf dem Hintergrund der Seite, mit mindestens 1,25&#8239;rem Platz davor für die Leiste (siehe [Größen und Abstände des Textfelds](/komponenten/textfeld#größen-und-abstände)).
+Wie ein Formular steht auch eine Gruppe nur auf dem Hintergrund der Seite, mit mindestens 1,25&#8239;rem Platz davor für die Leiste (siehe [Größen und Abstände des Text Fields](/komponenten/text-field#größen-und-abstände)).
 
 ## Zustände
 
 | Zustand | Aussehen |
 | --- | --- |
 | Normal | Kreis in der Farbe der Seite mit einem Rahmen in Neutral 600, im dunklen Modus Neutral 400 |
-| Zeiger darüber | Der Rahmen nimmt die Textfarbe an. Ist der Radiobutton ausgewählt, werden Rahmen und Punkt dunkler: Blau 800, im dunklen Modus heller: Blau 200. |
+| Zeiger darüber | Der Rahmen nimmt die Textfarbe an. Ist der Radio Button ausgewählt, werden Rahmen und Punkt dunkler: Blau 800, im dunklen Modus heller: Blau 200. |
 | Fokus | Der Fokusrahmen um den Kreis, wie bei Buttons und Links: eine dunkle Linie mit gelbem Saum, im dunklen Modus umgekehrt. In den Kontrastmodi von Windows eine Linie in der Hervorhebungsfarbe des Systems, 2&#8239;px vom Kreis entfernt (Entscheidung D&#8209;067). |
 | Ausgewählt | Rahmen und Punkt in der Farbe für Aktionen, Blau 700, im dunklen Modus Blau 300. Dazwischen bleibt die Farbe der Seite. |
 | Fehler | Leiste und Fehlermeldung an der Gruppe. Die Kreise bleiben, wie sie sind. |
@@ -89,7 +90,7 @@ Wie ein Formular steht auch eine Gruppe nur auf dem Hintergrund der Seite, mit m
 
 ### Fokus
 
-<figure class="example"><div class="example-stage" inert><fieldset class="field-group" role="radiogroup" aria-required="true" aria-invalid="false"><legend class="field-legend">Wie nimmst du an der Mitgliederversammlung teil?</legend><div class="field-choices"><label class="field-choice"><input class="field-radio demo-focus" type="radio" name="teilnahme-fokus" value="vor-ort">Vor Ort</label></div></fieldset></div><figcaption class="example-caption">Der Kreis zeigt den Fokusrahmen dauerhaft, auch im Druck. An den Radiobuttons der anderen Beispiele siehst du ihn mit der Tabulatortaste.</figcaption></figure>
+<figure class="example"><div class="example-stage" inert><fieldset class="field-group" role="radiogroup" aria-required="true" aria-invalid="false"><legend class="field-legend">Wie nimmst du an der Mitgliederversammlung teil?</legend><div class="field-choices"><label class="field-choice"><input class="field-radio demo-focus" type="radio" name="teilnahme-fokus" value="vor-ort">Vor Ort</label></div></fieldset></div><figcaption class="example-caption">Der Kreis zeigt den Fokusrahmen dauerhaft, auch im Druck. An den Radio Buttons der anderen Beispiele siehst du ihn mit der Tabulatortaste.</figcaption></figure>
 
 Erfolgskriterium 2.4.13 „Fokus-Darstellung“ verlangt einen Fokusrahmen, der mindestens so viel Fläche bedeckt wie ein Rahmen von 2&#8239;px um das Bedienelement. Als Bedienelement werten wir den Kreis, denn er hat den Fokus. Ein solcher Rahmen hätte etwa 151&#8239;px², schon die innere Linie des Fokusrahmens bedeckt etwa 254&#8239;px².
 
@@ -103,15 +104,15 @@ Die Tabulatortaste und die Pfeiltasten überspringen eine Möglichkeit, die nich
 
 ### Schreibgeschützt
 
-Einen schreibgeschützten Zustand haben Radiobuttons nicht: Das Attribut `readonly` gilt für sie nicht, und ein Radiobutton, den man nicht ändern kann, sähe aus wie einer, den man ändern kann. Steht eine Antwort fest, zeigst du sie als Text, wie ein [schreibgeschütztes Textfeld](/komponenten/textfeld#schreibgeschützt): oben die Frage, darunter die Antwort (Entscheidung D&#8209;071).
+Einen schreibgeschützten Zustand haben Radio Buttons nicht: Das Attribut `readonly` gilt für sie nicht, und ein Radio Button, den man nicht ändern kann, sähe aus wie einer, den man ändern kann. Steht eine Antwort fest, zeigst du sie als Text, wie ein [schreibgeschütztes Text Field](/komponenten/text-field#schreibgeschützt): oben die Frage, darunter die Antwort (Entscheidung D&#8209;071).
 
 ### Dunkler Modus, Kontrastmodi und Druck
 
 Im dunklen Modus wird der Kreis fast schwarz (Neutral 950), sein Rahmen grau (Neutral 400). Ausgewählt sind Rahmen und Punkt hellblau (Blau 300).
 
-In den Kontrastmodi von Windows stehen Rahmen und Punkt in der Textfarbe des Systems. Unter dem Mauszeiger und mit dem Fokus nimmt der Rahmen die Hervorhebungsfarbe des Systems an (Entscheidung D&#8209;067). Kreis und Beschriftung einer Möglichkeit, die nicht verfügbar ist, stehen dort in der Systemfarbe für nicht verfügbaren Text (`GrayText`).
+In den Kontrastmodi von Windows stehen Rahmen und Punkt in der Textfarbe des Systems. Unter dem Mauszeiger und mit dem Fokus nimmt der Rahmen die Hervorhebungsfarbe des Systems an (Entscheidung D&#8209;067). Kreis, Punkt und Beschriftung einer Möglichkeit, die nicht verfügbar ist, stehen dort in der Systemfarbe für nicht verfügbaren Text (`GrayText`).
 
-Im Druck bleibt der Kreis weiß, mit einem grauen Rahmen (Neutral 600). Ausgewählt hat er einen Rahmen und einen Punkt in der Textfarbe. Eine Möglichkeit, die nicht verfügbar ist, behält ihren blassen Rahmen (Neutral 300) und ihre Schrift in der Farbe für Nebentext.
+Im Druck bleibt der Kreis weiß, mit einem grauen Rahmen (Neutral 600). Ausgewählt hat er einen Rahmen und einen Punkt in der Textfarbe. Eine Möglichkeit, die nicht verfügbar ist, behält ihren blassen Rahmen (Neutral 300). Ihre Schrift und ihr Punkt stehen in der Farbe für Nebentext.
 
 ## Verhalten
 
@@ -126,18 +127,18 @@ Ein Klick oder Fingertipp auf den Kreis oder auf die Beschriftung wählt die Mö
 
 Die Pfeiltasten wählen jede Möglichkeit aus, an der sie vorbeikommen. Eine Auswahl darf deshalb nie sofort etwas auslösen, etwa eine andere Seite öffnen oder das Formular abschicken (3.2.2). Was sie ändert, gilt erst mit einem Button.
 
-Eine Ausnahme ist eine Einstellung wie die Darstellung: Sie darf sofort gelten, denn sie ändert nur das Aussehen. Ändert sie die Farben der ganzen Seite, wartet sie, bis die Pfeiltasten ruhen. So flackert die Seite nicht (siehe [Schalter für den hellen und dunklen Modus](/marke/farben#schalter-für-den-hellen-und-dunklen-modus); Entscheidung D&#8209;064).
+Eine Ausnahme ist eine Einstellung wie die Darstellung: Sie darf sofort gelten, denn sie ändert nur das Aussehen. Ändert sie die Farben der ganzen Seite, wartet sie, bis du die Pfeiltaste losgelassen hast. So flackert die Seite nicht (siehe [Umschalter für den hellen und dunklen Modus](/marke/farben#schalter-fur-den-hellen-und-dunklen-modus); Entscheidung D&#8209;064).
 
-Das Formular prüft eine Gruppe wie jedes Feld erst, wenn jemand es abschickt (Entscheidung D&#8209;068). Hat die Gruppe dann einen Fehler, zeigt sie ihre Fehlermeldung und die Leiste. Die Fehlerübersicht oben im Formular verlinkt auf die erste verfügbare Möglichkeit der Gruppe. Ein Link der Übersicht setzt den Fokus auf sie und scrollt die Seite so, dass auch Frage und Fehlermeldung zu sehen sind.
+Das Formular prüft eine Gruppe wie jedes Feld erst, wenn jemand es abschickt (Entscheidung D&#8209;068). Hat die Gruppe dann einen Fehler, zeigt sie ihre Fehlermeldung und die Leiste. Die Übersicht der Fehler oben im Formular, die Error Summary, verlinkt auf die erste verfügbare Möglichkeit der Gruppe. Ein Link der Übersicht setzt den Fokus auf sie und scrollt die Seite so, dass auch Frage und Fehlermeldung zu sehen sind.
 
 ## Barrierefreiheit
 
 ### Name, Beschreibung und Zustand
 
-- Jeder Radiobutton ist ein natives `<input type="radio">` in einem `<label>`. Die Wörter des Labels werden sein zugänglicher Name. Alle Radiobuttons einer Gruppe haben denselben `name`: Daran erkennt der Browser, dass nur einer ausgewählt sein kann.
+- Jeder Radio Button ist ein natives `<input type="radio">` in einem `<label>`. Die Wörter des Labels werden sein zugänglicher Name. Alle Radio Buttons einer Gruppe haben denselben `name`: Daran erkennt der Browser, dass nur einer ausgewählt sein kann.
 - Die Gruppe ist ein `<fieldset>` mit der Rolle `radiogroup`, die Gruppenbeschriftung seine `<legend>`. Screenreader auf dem Computer – JAWS, NVDA und VoiceOver auf dem Mac – sagen die Frage an, sobald der Fokus in die Gruppe kommt. Zu jeder Möglichkeit sagen sie, die wievielte sie ist, etwa „2 von 2“. In den Tests von a11ysupport.io aus dem Jahr 2019 nannte VoiceOver auf dem iPhone nur diese Stelle, nicht die Frage. TalkBack nannte keins von beiden. Getestet wurde dort eine Gruppe aus `div`-Elementen mit der Rolle `radiogroup`, kein `<fieldset>`. Auf aktuellen Geräten ist das noch zu prüfen.
 - Hilfetext und Fehlermeldung der Gruppe sind über `aria-describedby` mit dem `<fieldset>` verbunden, erst der Hilfetext, dann die Fehlermeldung. Ein Hilfetext zu einer Möglichkeit ist über `aria-describedby` mit ihrem `<input>` verbunden.
-- Muss man eine Möglichkeit wählen, hat die Gruppe `aria-required="true"`. Die Rolle `radiogroup` erlaubt das, die Rolle eines einfachen `<fieldset>` nicht. Chrome gibt das Attribut an Screenreader weiter (nachgeprüft im Dezember 2026). Das HTML-Attribut `required` nehmen wir nicht, wie beim Textfeld.
+- Muss man eine Möglichkeit wählen, hat die Gruppe `aria-required="true"`. Die Rolle `radiogroup` erlaubt das, die Rolle eines einfachen `<fieldset>` nicht. Chrome gibt das Attribut an Screenreader weiter (nachgeprüft im Dezember 2026). Das HTML-Attribut `required` nehmen wir nicht, wie beim Text Field.
 - Die Gruppe hat `aria-invalid="false"`, bis eine Prüfung einen Fehler findet, dann `aria-invalid="true"`.
 - Eine Möglichkeit, die nicht verfügbar ist, hat das Attribut `disabled`, und ihr Hilfetext ist über `aria-describedby` mit ihrem `<input>` verbunden. Die Gruppe nennt ihn in ihrem `aria-describedby` nach ihrem eigenen Hilfetext, denn Tabulator- und Pfeiltasten überspringen die Möglichkeit.
 - Welche Möglichkeit ausgewählt ist, zeigt eine Form, der Punkt, nicht nur die Farbe des Rahmens (1.4.1).
@@ -163,7 +164,7 @@ Jede Möglichkeit ist eine Trefferfläche von mindestens 44&#8239;px Höhe. Mit 
 | Nicht verfügbar: Rahmen `neutral-300` auf Weiß `neutral-0` | hell | 1,9&#8239;:&#8239;1 | keine (ausgenommen) |
 | Nicht verfügbar: Rahmen `neutral-700` auf `neutral-950` | dunkel | 2,3&#8239;:&#8239;1 | keine (ausgenommen) |
 
-Hilfetext und Fehlermeldung haben die Kontraste des Textfelds. Die Werte beziehen sich auf den Hintergrund der Seite, denn nur dort stehen Gruppen. Dass eine Möglichkeit nicht verfügbar ist, zeigen ihre Farben, und ihr Hilfetext sagt es in Worten.
+Hilfetext und Fehlermeldung haben die Kontraste des Text Fields. Die Werte beziehen sich auf den Hintergrund der Seite, denn nur dort stehen Gruppen. Dass eine Möglichkeit nicht verfügbar ist, zeigen ihre Farben, und ihr Hilfetext sagt es in Worten.
 
 ### Angestrebte Erfolgskriterien
 
@@ -175,34 +176,34 @@ WCAG&nbsp;2.2: 1.3.1 Info und Beziehungen, 1.4.1 Benutzung von Farbe, 1.4.6 Kont
 - Beschriftungen sind kurz und enden ohne Punkt. Sie antworten auf die Frage: „Vor Ort“, nicht „Ich komme vor Ort“.
 - Ordne die Möglichkeiten in einer Reihenfolge, die sich aus der Sache ergibt. Gibt es keine, ordne sie alphabetisch. Die häufigste Antwort nach vorn zu stellen, lenkt leicht zu ihr.
 - In einer Frage ist keine Möglichkeit vorausgewählt (siehe [Frage](#frage)).
-- Links gehören nicht in Beschriftung und Hilfetext. Wer den Radiobutton antippen will, trifft sonst leicht den Link.
+- Links gehören nicht in Beschriftung und Hilfetext. Wer den Radio Button antippen will, trifft sonst leicht den Link.
 - Die Fehlermeldung nennt die Möglichkeiten: „Wähle aus, ob du vor Ort oder per Videotelefonie teilnimmst.“ Nicht „Bitte eine Auswahl treffen“.
 
 ## So und nicht so
 
 | So | Nicht so |
 | --- | --- |
-| Die Gruppe in einem `<fieldset>` mit der Frage in der `<legend>` | Eine Überschrift über losen Radiobuttons |
+| Die Gruppe in einem `<fieldset>` mit der Frage in der `<legend>` | Eine Überschrift über losen Radio Buttons |
 | Möglichkeiten untereinander | Zwei Möglichkeiten nebeneinander, die bei 200&#8239;% Text verrutschen |
 | In einer Frage keine Möglichkeit vorausgewählt | Die häufigste Antwort vorausgewählt |
 | „Weiß ich nicht“ als letzte Möglichkeit, wenn das eine gültige Antwort ist | Eine Pflichtfrage, auf die keine Möglichkeit zutrifft |
 | Eine Auswahl, die mit dem Formular abgeschickt wird | Eine Auswahl, die sofort eine andere Seite öffnet |
-| Checkboxen, wenn mehrere Möglichkeiten zutreffen können | Radiobuttons mit „Beides“ als dritter Möglichkeit |
+| Checkboxen, wenn mehrere Möglichkeiten zutreffen können | Radio Buttons mit „Beides“ als dritter Möglichkeit |
 | Eine nicht verfügbare Möglichkeit nach ihrer Frist, mit einem Hilfetext, der sagt, warum | Eine Möglichkeit, bei der man erst nach dem Abschicken erfährt, dass ihre Frist abgelaufen ist |
-| Eine Antwort, die feststeht, als Text | Ein ausgewählter Radiobutton, neben dem alle anderen nicht verfügbar sind |
+| Eine Antwort, die feststeht, als Text | Ein ausgewählter Radio Button, neben dem alle anderen nicht verfügbar sind |
 
 ## Schnittstelle: CSS-Klassen
 
-Die Klassen liegen im Paket `@digitale-barrierefreiheit/css`. Gruppe, Gruppenbeschriftung, Hilfetexte und Fehlermeldung teilen sich Radiobuttons und [Checkboxen](/komponenten/checkbox).
+Die Klassen liegen im Paket `@digitale-barrierefreiheit/css`. Gruppe, Gruppenbeschriftung, Hilfetexte und Fehlermeldung teilen sich Radio Buttons und [Checkboxen](/komponenten/checkbox).
 
 | Klasse oder Attribut | Wirkung |
 | --- | --- |
 | `.field-group` | Die Gruppe auf einem `<fieldset>`. In einem `.form` hält sie 48&#8239;px Abstand zu den Feldern davor und danach. |
 | `.field-legend` | Die Gruppenbeschriftung auf der `<legend>` |
 | `.field-optional` | „(freiwillig)“ in der Gruppenbeschriftung, in Regular (Entscheidung D&#8209;068) |
-| `.field-hint`, `.field-error` | Hilfetext und Fehlermeldung, wie beim Textfeld. Mit einer Fehlermeldung bekommt die Gruppe die Leiste. |
+| `.field-hint`, `.field-error` | Hilfetext und Fehlermeldung, wie beim Text Field. Mit einer Fehlermeldung bekommt die Gruppe die Leiste. |
 | `.field-choices` | Die Möglichkeiten untereinander |
-| `.field-choice` | Eine Möglichkeit: ein `<label>` um Kreis und Beschriftung |
+| `.field-choice` | Eine Möglichkeit: ein `<label>` um Kreis und Beschriftung. Steht in der Beschriftung ein weiteres Element, etwa ein Wort mit `lang`, setzt du die ganze Beschriftung in ein `<span>`. Sonst rücken ihre Teile auseinander. |
 | `.field-choice-hint` | Der Hilfetext zu einer Möglichkeit, direkt nach ihrem `<label>` |
 | `.field-radio` | Der Kreis auf einem `<input type="radio">` |
 | `role="radiogroup"` | Am `<fieldset>`, damit es `aria-required` und `aria-invalid` tragen kann |
@@ -362,14 +363,14 @@ defineSlots<{ default(): unknown }>()
 | `error` | Prop der Gruppe | `string` | – | Die Fehlermeldung ohne das Wort „Fehler:“, das die Komponente davorsetzt. Ist sie gesetzt, bekommt die Gruppe `aria-invalid="true"` und die Leiste, sonst `aria-invalid="false"`. |
 | `optional` | Prop der Gruppe | `boolean` | `false` | Setzt „(freiwillig)“ in die Gruppenbeschriftung. Ohne `optional` bekommt die Gruppe `aria-required="true"`, außer bei einer Einstellung (Entscheidung D&#8209;068). |
 | `setting` | Prop der Gruppe | `boolean` | `false` | Macht die Gruppe zu einer [Einstellung](#einstellung). Sie hat immer einen Wert und bekommt weder `aria-required` noch „(freiwillig)“. |
-| `name` | Prop der Gruppe | `string` | – | Der gemeinsame `name` der Radiobuttons, unter dem das Formular die Antwort abschickt. Ohne ihn nimmt die Gruppe einen aus `useId()`. |
+| `name` | Prop der Gruppe | `string` | – | Der gemeinsame `name` der Radio Buttons, unter dem das Formular die Antwort abschickt. Ohne ihn nimmt die Gruppe einen aus `useId()`. |
 | `v-model` | Model der Gruppe | `string` | – | Der Wert der ausgewählten Möglichkeit. Ohne Wert ist keine ausgewählt, was nur bei einer Frage vorkommt. |
-| `value` | Prop des Radiobuttons | `string` | – | Pflicht. Sein Wert im Model der Gruppe |
-| `hint` | Prop des Radiobuttons | `string` | – | Der Hilfetext zur Möglichkeit |
-| `disabled` | Prop des Radiobuttons | `boolean` | `false` | Nicht verfügbar. Nur mit `hint`, der sagt, warum; fehlt er, warnt die Komponente beim Entwickeln. Die Gruppe nennt seinen Hilfetext dann auch in ihrem eigenen `aria-describedby`. |
-| `default` | Slot des Radiobuttons | – | – | Die Beschriftung |
+| `value` | Prop des Radio Buttons | `string` | – | Pflicht. Sein Wert im Model der Gruppe |
+| `hint` | Prop des Radio Buttons | `string` | – | Der Hilfetext zur Möglichkeit |
+| `disabled` | Prop des Radio Buttons | `boolean` | `false` | Nicht verfügbar. Nur mit `hint`, der sagt, warum; fehlt er, warnt die Komponente beim Entwickeln. Die Gruppe nennt seinen Hilfetext dann auch in ihrem eigenen `aria-describedby`. |
+| `default` | Slot des Radio Buttons | – | – | Die Beschriftung. Die Komponente setzt sie selbst in ein `<span>`. |
 
-Ein `DbfRadioButton` steht immer in einer `DbfRadioGroup`. Die Gruppe vergibt die `id`s selbst (`useId()`) und verbindet Hilfetexte und Fehlermeldung. Gibst du der Gruppe eine `id`, bekommt ihre erste verfügbare Möglichkeit diese `id`: Auf sie verlinkt die Fehlerübersicht. Einen Prop `readonly` gibt es nicht: Eine Antwort, die feststeht, zeigst du als Text.
+Ein `DbfRadioButton` steht immer in einer `DbfRadioGroup`. Statt der Radio Buttons kann dort auch ein `DbfSegmentedButton` stehen (Vorschlag, siehe [Segmented Button in einem Formular](/komponenten/segmented-button#in-einem-formular)). Die Gruppe vergibt die `id`s selbst (`useId()`) und verbindet Hilfetexte und Fehlermeldung. Gibst du der Gruppe eine `id`, bekommt ihre erste verfügbare Möglichkeit diese `id`: Auf sie verlinkt die Error Summary. Einen Prop `readonly` gibt es nicht: Eine Antwort, die feststeht, zeigst du als Text.
 
 ## Schnittstelle: Jetpack Compose
 
@@ -417,13 +418,14 @@ DbfRadioGroup(
 }
 ```
 
-- Grundlage für den Kreis ist `RadioButton` aus Material&nbsp;3. Er ist rund wie unser Kreis (Entscheidung D&#8209;069) und behält die Größe von Android. Die Farben kommen aus den Rollen, über `RadioButtonDefaults.colors()`, im hellen Modus aus `DbfTokens.LightRoles`, im dunklen aus `DbfTokens.DarkRoles`: `action` für einen ausgewählten, `borderControl` für einen nicht ausgewählten Radiobutton (etwa `DbfTokens.DarkRoles.borderControl`).
+- Grundlage für den Kreis ist `RadioButton` aus Material&nbsp;3. Er ist rund wie unser Kreis (Entscheidung D&#8209;069) und behält die Größe von Android. Die Farben kommen aus den Rollen, über `RadioButtonDefaults.colors()`, im hellen Modus aus `DbfTokens.LightRoles`, im dunklen aus `DbfTokens.DarkRoles`: `action` für einen ausgewählten, `borderControl` für einen nicht ausgewählten Radio Button (etwa `DbfTokens.DarkRoles.borderControl`).
 - Die Möglichkeiten stehen in einer `Column` mit `Modifier.selectableGroup()`. So weiß TalkBack, dass sie zusammengehören.
 - Die ganze Zeile ist die Trefferfläche: `Modifier.selectable(selected = selected, onClick = onClick, role = Role.RadioButton)` an der Zeile, `onClick = null` am `RadioButton`. Sie ist mindestens 48&#8239;dp hoch (`DbfTokens.Sizes.targetAndroid`). Ein Hilfetext zur Möglichkeit steht in der Zeile unter der Beschriftung. `selectable` fasst alles in der Zeile zusammen, so liest TalkBack Beschriftung, Zustand und Hilfetext in einem.
 - Hat die Zeile den Fokus, etwa über eine Tastatur, zeigt der Kreis den Fokusrahmen wie im Web: eine Linie in `focusInner` von 3&#8239;dp (`DbfTokens.Sizes.focusOutline`) mit einem Saum in `focusOuter` bis 6&#8239;dp (`DbfTokens.Sizes.focusHalo`, Entscheidung D&#8209;021).
 - Die Gruppenbeschriftung ist für TalkBack eine Überschrift (`Modifier.semantics { heading() }`). So findet man die Fragen eines Formulars schnell. Die Gruppe ist eine Einheit (`Modifier.semantics { isTraversalGroup = true }`), damit TalkBack ihre Teile nacheinander vorliest.
 - Bei einem Fehler setzt die Komponente `Modifier.semantics { error(error) }` an jede Möglichkeit. Den sichtbaren Text der Fehlermeldung blendet sie für TalkBack aus (`Modifier.clearAndSetSemantics {}`), damit TalkBack ihn nicht noch einmal vorliest. Ob TalkBack den Fehler an jeder Möglichkeit ansagt und die Gruppenbeschriftung mit der ersten, ist auf einem Gerät noch zu prüfen.
-- Ohne `optional` muss man eine Möglichkeit wählen. Eine Eigenschaft dafür bietet die Semantik von Compose noch nicht an, wie beim Textfeld. Bis dahin zeigt nur „(freiwillig)“ den Unterschied.
+- Statt der Radio Buttons kann in der Gruppe auch ein `DbfSegmentedButton` stehen (Vorschlag, siehe [Schnittstelle des Segmented Buttons in Jetpack Compose](/komponenten/segmented-button#schnittstelle-jetpack-compose)).
+- Ohne `optional` muss man eine Möglichkeit wählen. Eine Eigenschaft dafür bietet die Semantik von Compose noch nicht an, wie beim Text Field. Bis dahin zeigt nur „(freiwillig)“ den Unterschied.
 - Mit `enabled = false` ist eine Möglichkeit nicht verfügbar. Mit `selectable(enabled = false)` wählt ein Fingertipp die Zeile nicht aus, und TalkBack meldet sie als nicht verfügbar. Der Kreis bekommt die Farbe `border` (`disabledUnselectedColor`), die Beschriftung `textMuted`, nicht die halb durchsichtigen Farben von Material. Ihr Hilfetext sagt, warum.
 
 ## Schnittstelle: SwiftUI
@@ -448,11 +450,20 @@ DbfRadioGroup(
 ```
 
 ```swift
+public enum DbfRadioGroupStyle {
+    case list
+    case segmentedButton(
+        isCheckMarkHidden: Bool = false,
+        isEqualWidth: Bool = false
+    )
+}
+
 public struct DbfRadioGroup<Value: Hashable>: View {
     public struct Option {
         public init(
             _ value: Value,
             _ label: LocalizedStringKey,
+            icon: DbfIcon? = nil,
             hint: LocalizedStringKey? = nil,
             isDisabled: Bool = false
         )
@@ -464,14 +475,16 @@ public struct DbfRadioGroup<Value: Hashable>: View {
         options: [Option],
         hint: LocalizedStringKey? = nil,
         error: String? = nil,
-        isOptional: Bool = false
+        isOptional: Bool = false,
+        style: DbfRadioGroupStyle = .list
     )
 }
 ```
 
 - Grundlage ist ein `Picker` im Stil `.inline` in einer `Form`. Die Möglichkeiten stehen als Zeilen untereinander, die ausgewählte mit einem Häkchen, wie in den Einstellungen von iOS. Einen Kreis mit Punkt kennt iOS nicht.
 - `selection` darf leer sein (`nil`): Am Anfang ist keine Möglichkeit ausgewählt. Bei einer Einstellung übergibst du den Wert, der gerade gilt.
-- Gruppenbeschriftung, Hilfetext und Fehlermeldung stehen über den Möglichkeiten, wie im Web. Ein Hilfetext zu einer Möglichkeit steht unter ihrer Beschriftung und wird mit ihr vorgelesen. Bei einem Fehler liest VoiceOver nach der Beschriftung jeder Möglichkeit „Fehler:“ und die Fehlermeldung vor, wie beim Textfeld. Ob VoiceOver die Gruppenbeschriftung mit der ersten Möglichkeit ansagt, ist auf einem Gerät noch zu prüfen.
+- Gruppenbeschriftung, Hilfetext und Fehlermeldung stehen über den Möglichkeiten, wie im Web. Ein Hilfetext zu einer Möglichkeit steht unter ihrer Beschriftung und wird mit ihr vorgelesen. Bei einem Fehler liest VoiceOver nach der Beschriftung jeder Möglichkeit „Fehler:“ und die Fehlermeldung vor, wie beim Text Field. Ob VoiceOver die Gruppenbeschriftung mit der ersten Möglichkeit ansagt, ist auf einem Gerät noch zu prüfen.
+- Mit `style: .segmentedButton()` zeichnet die Gruppe ihre Möglichkeiten als Segmented Button (Vorschlag, siehe [Schnittstelle des Segmented Buttons in SwiftUI](/komponenten/segmented-button#schnittstelle-swiftui)). Nur dort steht vor der Beschriftung ein Symbol (`icon`).
 - Ohne `isOptional` muss man eine Möglichkeit wählen. Eine Eigenschaft, mit der VoiceOver das ansagt, bietet SwiftUI nicht. Darum zeigt nur „(freiwillig)“ den Unterschied.
 - Eine Möglichkeit mit `isDisabled: true` ist nicht verfügbar: Ihre Zeile bekommt `.disabled(true)` und Schrift in der Farbe `textMuted`. Ihr Hilfetext sagt, warum. Ob `Picker` eine einzelne Zeile so ausgraut und VoiceOver sie dann als nicht verfügbar ansagt, ist auf einem Gerät noch zu prüfen. Sonst zeichnet die Komponente die Zeilen selbst.
 - Jede Zeile ist mindestens 44&#8239;pt hoch (`DbfTokens.Sizes.targetIos`). Die Schrift wächst mit <span lang="en">Dynamic Type</span>.
@@ -482,8 +495,8 @@ public struct DbfRadioGroup<Value: Hashable>: View {
 | --- | --- |
 | `--dbf-color-role-text`, `--dbf-color-role-background` | Beschriftung, Fläche des Kreises, Rahmen unter dem Mauszeiger |
 | `--dbf-color-role-border-control` | Rahmen des Kreises |
-| `--dbf-color-role-action` | Rahmen und Punkt eines ausgewählten Radiobuttons |
-| `--dbf-color-role-action-hover` | Rahmen und Punkt eines ausgewählten Radiobuttons unter dem Mauszeiger |
+| `--dbf-color-role-action` | Rahmen und Punkt eines ausgewählten Radio Buttons |
+| `--dbf-color-role-action-hover` | Rahmen und Punkt eines ausgewählten Radio Buttons unter dem Mauszeiger |
 | `--dbf-color-role-text-muted` | Hilfetexte, Beschriftung einer Möglichkeit, die nicht verfügbar ist |
 | `--dbf-color-role-surface-disabled`, `--dbf-color-role-border` | Fläche und Rahmen des Kreises einer Möglichkeit, die nicht verfügbar ist |
 | `--dbf-color-role-error` | Fehlermeldung, Symbol und Leiste |
@@ -499,10 +512,11 @@ Mehr zu Tokens und Farbrollen auf der Seite [Design-Tokens](/digital/tokens).
 ## Verwandte Komponenten
 
 - [Checkbox](/komponenten/checkbox) – wenn mehrere Möglichkeiten zutreffen können
-- [Textfeld](/komponenten/textfeld) – mit denselben Hilfetexten, Fehlermeldungen und Regeln für Pflichtangaben und freiwillige Angaben
+- [Segmented Button](/komponenten/segmented-button){lang=en} – für zwei bis vier kurze Möglichkeiten
+- [Text Field](/komponenten/text-field){lang=en} – mit denselben Hilfetexten, Fehlermeldungen und Regeln für Pflichtangaben und freiwillige Angaben
 - [Button](/komponenten/button) – schickt das Formular ab
-- Fehlerübersicht – nennt oben im Formular alle Fehler und verlinkt auf ihre Felder (geplant)
-- Auswahlliste – für eine Möglichkeit aus einer längeren Liste (geplant)
+- <span lang="en">Error Summary</span> – nennt oben im Formular alle Fehler und verlinkt auf ihre Felder (geplant)
+- Dropdown und <span lang="en">Selection List</span> – für eine Möglichkeit aus einer längeren Liste (geplant)
 - [Alle Komponenten](/komponenten/) – Übersicht mit dem Status jeder Komponente
 
 ## Quellen

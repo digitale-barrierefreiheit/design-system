@@ -49,7 +49,7 @@ Nimm nie einen Button, der per Skript nur eine Adresse aufruft, und nie einen Li
 <figure class="example"><div class="example-stage"><p>Lade das <a class="file-link" href="/brand/logo/logo-wordmark_light.svg">Logo mit Namen für helle Flächen <span class="file-link-details">(SVG, 16&#8239;KB)</span></a> herunter.</p></div><figcaption class="example-caption">Ein Link auf eine Datei mit Linktext, Angaben zur Datei, Unterstreichung und Symbol.</figcaption></figure>
 
 1. Linktext (<span lang="en">label</span>): sagt, wohin der Link führt. Er steht in der Linkfarbe.
-2. Unterstreichung (<span lang="en">underline</span>): auf Websites 1&#8239;px stark und 0,2&#8239;em unter der Grundlinie der Schrift. Steht der Mauszeiger auf dem Link, wird sie 2&#8239;px stark. Beide Stärken wachsen mit der Textgröße. Sie fehlt nie, auch nicht im dunklen Modus und auf Papier.
+2. Unterstreichung (<span lang="en">underline</span>): auf Websites 1&#8239;px stark und 0,2&#8239;em unter der Grundlinie der Schrift. Steht der Mauszeiger auf dem Link, wird sie 2&#8239;px stark. Beide Stärken wachsen mit der Textgröße. Sie bleibt auch im dunklen Modus und auf Papier. Nur im Fokus tritt bei Links im Text der Fokusrahmen an ihre Stelle.
 3. Angaben zur Datei (<span lang="en">file details</span>), nur bei Dateien: Format und Größe in Klammern. Sie gehören zum Linktext.
 4. Symbol (<span lang="en">icon</span>), nur bei Dateien, anderen Websites und geschützten Bereichen: „Herunterladen“ nach einem Link auf eine Datei, „Externer Link“ nach einem Link auf eine andere Website, „Geschützter Bereich“ nach einem Link in einen Bereich, für den man sich anmelden muss. Nur ein Link in einen geschützten Bereich auf einer anderen Website trägt zwei Symbole. Die Unterstreichung endet vor dem Symbol, und auf Papier fehlt es.
 5. Versteckter Text (<span lang="en">hidden text</span>), nur bei anderen Websites und geschützten Bereichen: „(externer Link)“, „(Anmeldung nötig)“ oder für einen geschützten Bereich auf einer anderen Website „(externer Link, Anmeldung nötig)“. Screenreader lesen ihn vor, am Bildschirm sieht man ihn nicht.
@@ -68,7 +68,7 @@ Den Aufruf (`.call-to-action`) beschreiben die [Varianten des Buttons](/komponen
 
 ### Link auf eine Datei
 
-Der Link sagt zuerst, was die Datei enthält. Dann folgen Format und Größe in Klammern, in KB oder MB (1&#8239;KB sind 1.024 Byte, Entscheidung D&#8209;053). Format, Größe und Symbol bleiben zusammen in einer Zeile.
+Der Link sagt zuerst, was die Datei enthält. Dann folgen Format und Größe in Klammern, in KB oder MB (1&#8239;KB sind 1.024 Byte, Entscheidung D&#8209;053). Format, Größe und Symbol bleiben zusammen in einer Zeile. Nur in sehr schmalen Fenstern, etwa auf einem Smartphone mit doppelter Textgröße, dürfen sie umbrechen.
 
 <figure class="example"><div class="example-stage"><ul class="link-list"><li><a class="file-link" href="/brand/logo/logo-wordmark_light.svg">Logo mit Namen für helle Flächen <span class="file-link-details">(SVG, 16&#8239;KB)</span></a></li><li><a class="file-link" href="/brand/logo/logo_light.svg">Bildmarke für helle Flächen <span class="file-link-details">(SVG, 5&#8239;KB)</span></a></li></ul></div><figcaption class="example-caption">Zwei Links auf Dateien in einer Linkliste, eine Datei pro Eintrag.</figcaption></figure>
 
@@ -96,11 +96,11 @@ Ein Link im Satz ist so groß wie seine Wörter. Steht ein Link für sich, muss 
 
 In diesem Handbuch bekommt jede Aufzählung in Markdown, deren Einträge nur je ein Link sind, die Klasse `.link-list` von selbst.
 
-### Auf Bändern und in Meldungen
+### Auf Bändern und in Notices {#auf-bandern-und-in-meldungen}
 
-Die Bänder und die Meldungen setzen die Farbrollen neu, auch die Linkfarbe. Auf dem ruhigen Band und in Meldungen wird ein Link im hellen Modus dunkler (Blau 800, unter dem Mauszeiger Blau 900), im dunklen Modus bleibt er hellblau (Blau 300, unter dem Mauszeiger weiß). Auf dem betonten Band ist er weiß. Du musst dafür nichts tun. Wie Links auf den Bändern aussehen, zeigt das [Beispiel auf der Seite Farben](/marke/farben#beispiel-text-auf-den-beiden-bandern).
+Die Bänder und die [Notices](/komponenten/notice) setzen die Farbrollen neu, auch die Linkfarbe. Auf dem ruhigen Band und in Notices wird ein Link im hellen Modus dunkler (Blau 800, unter dem Mauszeiger Blau 900), im dunklen Modus bleibt er hellblau (Blau 300, unter dem Mauszeiger weiß). Auf dem betonten Band ist er weiß. Du musst dafür nichts tun. Wie Links auf den Bändern aussehen, zeigt das [Beispiel auf der Seite Farben](/marke/farben#beispiel-text-auf-den-beiden-bandern).
 
-<figure class="example"><div class="example-stage"><div class="notice notice-info"><p class="notice-label">Hinweis</p><p>Wie ein Link auf Papier aussieht, steht unter <a href="#dunkler-modus-kontrastmodi-und-druck">Dunkler Modus, Kontrastmodi und Druck</a>.</p></div></div><figcaption class="example-caption">Ein Link in einer Meldung der Art „Hinweis“.</figcaption></figure>
+<figure class="example"><div class="example-stage"><div class="notice notice-info"><p class="notice-label">Hinweis</p><p>Wie ein Link auf Papier aussieht, steht unter <a href="#dunkler-modus-kontrastmodi-und-druck">Dunkler Modus, Kontrastmodi und Druck</a>.</p></div></div><figcaption class="example-caption">Ein Link in einer Notice der Art „Hinweis“.</figcaption></figure>
 
 ## Größen und Abstände
 
@@ -121,9 +121,9 @@ Die Stärke der Unterstreichung ist in rem angegeben, ihr Abstand zur Grundlinie
 | Zustand | Aussehen |
 | --- | --- |
 | Normal | Schrift in der Linkfarbe (`blue-700` hell, `blue-300` dunkel), 1&#8239;px unterstrichen |
-| Zeiger darüber | Schrift eine Stufe dunkler (hell, `blue-800`, auf dem ruhigen Band und in Meldungen `blue-900`) oder weiß (dunkel), 2&#8239;px unterstrichen; auf dem betonten Band bleibt sie weiß |
-| Fokus | Im Text eine Fläche in Neutral 950 mit gelber Schrift, im dunklen Modus und auf dem betonten Band gelb mit dunkler Schrift. Steht der Link für sich, der Fokusrahmen wie bei allen Bedienelementen. |
-| Besucht | Im Text und in Linklisten ein gedämpftes Blau, gleich hell wie ein noch nicht besuchter Link: Blau 700 gedämpft, im dunklen Modus Blau 300 gedämpft, auf dem ruhigen Band und in Meldungen Blau 800 gedämpft; auf dem betonten Band und in betonten Karten bleibt er weiß. Navigation, Aufrufe, Buttons und die Titel von Karten zeigen keinen besuchten Zustand. In den Kontrastmodi von Windows wie ein noch nicht besuchter Link (Entscheidung D&#8209;066). |
+| Zeiger darüber | Schrift eine Stufe dunkler (hell, `blue-800`, auf dem ruhigen Band und in Notices `blue-900`) oder weiß (dunkel), 2&#8239;px unterstrichen; auf dem betonten Band bleibt sie weiß |
+| Fokus | Der Fokusrahmen wie bei allen Bedienelementen: eine dunkle Linie mit gelbem Saum, im dunklen Modus umgekehrt. Um einen Link im Text ist er seitlich schmaler und unten kräftiger, und er ersetzt die Unterstreichung. |
+| Besucht | Im Text und in Linklisten ein gedämpftes Blau, gleich hell wie ein noch nicht besuchter Link: Blau 700 gedämpft, im dunklen Modus Blau 300 gedämpft, auf dem ruhigen Band und in Notices Blau 800 gedämpft; auf dem betonten Band und in betonten Cards bleibt er weiß. Navigation, Aufrufe, Buttons und die Titel von Cards zeigen keinen besuchten Zustand. In den Kontrastmodi von Windows wie ein noch nicht besuchter Link (Entscheidung D&#8209;066). |
 | Nicht verfügbar | Gibt es nicht. Ein Link, der nirgendwohin führt, gehört nicht auf die Seite. Gibt es ein Ziel noch nicht, steht sein Name als Text auf der Seite, mit dem Grund: „Die Tagesordnung kommt mit der Einladung, spätestens zwei Wochen vor der Versammlung.“ |
 | Schreibgeschützt | Gibt es nicht. Ein Link ändert nichts, er führt nur zu seinem Ziel. |
 
@@ -137,17 +137,25 @@ Im Beispiel darunter sind zwei Links besucht. Es ist nur zum Ansehen, die Tabula
 
 ### Fokus
 
-Den Fokus siehst du, wenn du mit der Tabulatortaste auf einen Link gehst. Ein Link im Text zeigt ihn als Fläche: Er wird dunkel hinterlegt (Neutral 950), Schrift und Unterstreichung werden gelb. Im dunklen Modus, auf dem betonten Band und in betonten Karten ist die Fläche gelb und die Schrift dunkel. Beide erreichen 14,2&#8239;:&#8239;1 (Entscheidung D&#8209;073). Die Fläche bleibt innerhalb des Links. So bleiben Satzzeichen direkt davor und dahinter lesbar. Bricht ein Link um, bekommt jede Zeile ihre eigene Fläche.
+Den Fokus siehst du, wenn du mit der Tabulatortaste auf einen Link gehst. Steht der Link für sich, liegt um ihn der Fokusrahmen wie um einen Button: eine 3&#8239;px breite dunkle Linie mit gelbem Saum, im dunklen Modus umgekehrt (siehe [Fokus bei Buttons](/komponenten/button#fokus)). So ist es in einer Linkliste, in einer Navigation und im Titel einer Card. Ein Link in einer Linkliste ist ein Kasten, der Rahmen umschließt ihn als Ganzes.
 
-Ein Link, der für sich steht, zeigt den Fokusrahmen wie ein Button: eine 3&#8239;px breite dunkle Linie mit gelbem Saum, im dunklen Modus umgekehrt (siehe [Fokus bei Buttons](/komponenten/button#fokus)). Das gilt für Links in einer Linkliste, in einer Navigation und im Titel einer Karte. Ein Link in einer Linkliste ist ein Kasten, der Rahmen umschließt ihn als Ganzes.
+Um einen Link im Text passt dieser Rahmen nicht. Er reicht 6&#8239;px weit: Er würde das Satzzeichen hinter dem Link verdecken und das Wort davor berühren. In diesem Handbuch folgt auf etwa drei von vier Links im Text ein Satzzeichen. Deshalb hat der Rahmen dort eine eigene Form (Entscheidung D&#8209;077):
 
-In den Kontrastmodi von Windows entfallen Flächen. Dort zeigt jeder Link den Fokus als Linie in der Hervorhebungsfarbe des Systems (`Highlight`), 2&#8239;px vom Link entfernt (Entscheidung D&#8209;067).
+- Seitlich ist er schmaler. Linie und Saum sind dort zusammen 3&#8239;px breit, weniger als der Abstand zwischen zwei Wörtern.
+- Unten ist mehr Platz. Dort ist die Linie 5&#8239;px stark und ersetzt die Unterstreichung. Nach unserer Berechnung bleibt sie so auch sichtbar, wenn jemand unscharf sieht.
+- Folgt ein Leerzeichen, liegt der Rahmen eng am Link. Ein Punkt oder ein Komma steht mit im Rahmen. So bleibt lesbar, was hinter dem Link steht.
+- Der Link behält seine Farbe, auch wenn du ihn schon besucht hast.
+- Läuft ein Link in der nächsten Zeile weiter, bleibt der Rahmen am Zeilenende und am nächsten Zeilenanfang offen. So siehst du, dass beide Zeilen zu einem Link gehören.
+- Auf dem betonten Band und in betonten Cards ist die Linie auch im hellen Modus gelb und der Saum dunkel. So hebt sie sich vom dunklen Blau dieser Flächen ab.
+- In Sprachen mit Schrift von rechts nach links liegt der Rahmen nur über und unter dem Link, nicht an den Seiten. Sonst würde er in Chrome und Safari das Satzzeichen hinter dem Link verdecken.
 
-Warum eine Fläche: Der Fokusrahmen reicht 6&#8239;px über einen Link hinaus. In seiner Zeile verdeckte er Satzzeichen direkt am Link, etwa eine Klammer davor oder ein Komma dahinter. In diesem Handbuch folgt auf die meisten Links im Text ein Satzzeichen.
+Im Absatz verschiebt sich dabei nichts. Nur ein Zeichen direkt vor dem Link verdeckt der Rahmen zum Teil, etwa eine öffnende Klammer. Schreib deshalb zuerst ein Wort in die Klammer: „(siehe Kontraste)“, nicht „(Kontraste)“. Steht ein Link in Anführungszeichen, gehören sie zum Linktext.
+
+In den Kontrastmodi von Windows entfällt der Saum, und die Linie nimmt die Hervorhebungsfarbe des Systems an (`Highlight`). Um einen Link, der für sich steht, liegt sie mit 2&#8239;px Abstand (Entscheidung D&#8209;067). Um einen Link im Text behält sie ihre Form. Mit Abstand würde sie den Punkt hinter dem Link größtenteils verdecken.
 
 Im Beispiel darunter zeigen zwei Links den Fokus dauerhaft. Es ist nur zum Ansehen, die Tabulatortaste überspringt es. An jedem anderen Link dieser Seite siehst du den Fokus, wenn du ihn mit der Tabulatortaste erreichst.
 
-<figure class="example"><div class="example-stage" inert><div class="stack"><p>Welche Farben Schrift tragen dürfen, steht auf der Seite <a class="demo-focus" href="/marke/farben">Farben</a>.</p><ul class="link-list"><li><a class="demo-focus" href="/marke/typografie">Typografie</a></li><li><a href="/marke/symbole">Symbole</a></li></ul></div></div><figcaption class="example-caption">Ein Link im Text zeigt den Fokus als Fläche, der erste Link einer Linkliste als Rahmen.<span class="example-on-paper"> Auf Papier zeigt nur dieses Beispiel den Fokus.</span><span class="example-in-contrast-theme"> Im Kontrastmodus zeigen beide eine Linie.</span></figcaption></figure>
+<figure class="example"><div class="example-stage" inert><div class="stack"><p>Welche Farben Schrift tragen dürfen, steht auf der Seite <a class="demo-focus" href="/marke/farben">Farben</a>.</p><ul class="link-list"><li><a class="demo-focus" href="/marke/typografie">Typografie</a></li><li><a href="/marke/symbole">Symbole</a></li></ul></div></div><figcaption class="example-caption">Um den Link im Text ist der Fokusrahmen seitlich schmaler und unten kräftiger als in der Linkliste.<span class="example-on-paper"> Auf Papier zeigt nur dieses Beispiel den Fokus.</span></figcaption></figure>
 
 ### Dunkler Modus, Kontrastmodi und Druck
 
@@ -200,9 +208,11 @@ Viele Menschen mit Screenreader lassen sich alle Links einer Seite als Liste anz
 | Link `neutral-0` auf dem betonten Band `blue-900` | dunkel | 14,2&#8239;:&#8239;1 | 7&#8239;:&#8239;1 (AAA) |
 | Link `anthracite` auf Papier `neutral-0` | Druck | 13,2&#8239;:&#8239;1 | 7&#8239;:&#8239;1 (AAA) |
 
-In Meldungen stehen Links wie auf dem ruhigen Band: hell 9,6 bis 9,9&#8239;:&#8239;1, dunkel 7,6&#8239;:&#8239;1, unter dem Mauszeiger hell 12,6 bis 13,1&#8239;:&#8239;1, dunkel 14,2&#8239;:&#8239;1. Die Unterstreichung hat die Farbe des Linktextes und damit denselben Kontrast.
+In Notices stehen Links wie auf dem ruhigen Band: hell 9,6 bis 9,9&#8239;:&#8239;1, dunkel 7,6&#8239;:&#8239;1, unter dem Mauszeiger hell 12,6 bis 13,1&#8239;:&#8239;1, dunkel 14,2&#8239;:&#8239;1. Die Unterstreichung hat die Farbe des Linktextes und damit denselben Kontrast.
 
-Vom Text unterscheidet sich ein Link durch die Unterstreichung, nicht durch die Farbe. Blau 700 hebt sich vom Anthrazit des Textes nur mit 1,7&#8239;:&#8239;1 ab, im dunklen Modus Blau 300 vom Hellgrau mit 1,5&#8239;:&#8239;1. Ohne Unterstreichung müsste sich ein Link in der Helligkeit mindestens 3&#8239;:&#8239;1 vom Text abheben (Technik G183). Keine Linkfarbe erreicht zugleich 3&#8239;:&#8239;1 zum Anthrazit des Textes und 4,5&#8239;:&#8239;1 zu Weiß. Deshalb sind Links im Text bei uns immer unterstrichen.
+Vom Text unterscheidet sich ein Link durch die Unterstreichung, nicht durch die Farbe. Blau 700 hebt sich vom Anthrazit des Textes nur mit 1,7&#8239;:&#8239;1 ab, im dunklen Modus Blau 300 vom Hellgrau mit 1,5&#8239;:&#8239;1. Ohne Unterstreichung müsste sich ein Link in der Helligkeit mindestens 3&#8239;:&#8239;1 vom Text abheben (Technik G183). Keine Linkfarbe erreicht zugleich 3&#8239;:&#8239;1 zum Anthrazit des Textes und 4,5&#8239;:&#8239;1 zu Weiß. Deshalb sind Links im Text bei uns immer unterstrichen. Nur solange ein Link den Fokus hat, umgibt ihn stattdessen der Fokusrahmen.
+
+Die Linie dieses Rahmens hebt sich auf Weiß mit 17,6&#8239;:&#8239;1 ab, auf Fast-Schwarz mit 14,2&#8239;:&#8239;1. Auf dem betonten Band ist sie auch im hellen Modus gelb und erreicht 8,7&#8239;:&#8239;1. Verlangt sind 3&#8239;:&#8239;1. Die Linie bedeckt mindestens so viel Fläche wie ein 2&#8239;px breiter Rand des Links (Erfolgskriterium 2.4.13). Beides prüfen die automatischen Tests.
 
 ### Angestrebte Erfolgskriterien
 
@@ -238,13 +248,14 @@ Wie du Linktexte schreibst, steht unter [Linktexte](/marke/sprache#linktexte).
 
 Die Klassen liegen im Paket `@digitale-barrierefreiheit/css`. Ein Link im Text braucht keine Klasse: Das Paket gestaltet jedes `<a>`.
 
-| Klasse | Wirkung |
+| Klasse oder Attribut | Wirkung |
 | --- | --- |
 | `.file-link` | Link auf eine Datei: Nach den Angaben zur Datei steht das Symbol „Herunterladen“. |
-| `.file-link-details` | Format und Größe in Klammern. Sie bleiben mit dem Symbol in einer Zeile. |
+| `.file-link-details` | Format und Größe in Klammern. Sie bleiben mit dem Symbol in einer Zeile, außer in Fenstern unter 20&#8239;rem Breite. |
 | `.link-external` | Link auf eine andere Website: Symbol „Externer Link“. Immer mit dem versteckten Text „(externer Link)“ in `.visually-hidden`. |
 | `.link-protected` | Link in einen geschützten Bereich: Symbol „Geschützter Bereich“. Immer mit dem versteckten Text „(Anmeldung nötig)“ in `.visually-hidden`, zusammen mit `.link-external` „(externer Link, Anmeldung nötig)“ und beiden Symbolen. Bei Dateien ersetzt das Schloss „Herunterladen“. |
 | `.link-list` | Auf `<ul>`: eine Liste von Links, die für sich stehen. Jeder Link ist mindestens 44&#8239;×&#8239;44 CSS-Pixel groß, mit 8&#8239;px Abstand zum nächsten. |
+| `data-followed-by` | An einem Link im Text: sagt dem Fokusrahmen, welches Zeichen hinter dem Link steht. `space` heißt: ein Leerzeichen oder nichts. `punctuation` heißt: ein Punkt, Komma, Doppelpunkt, Semikolon, Ausrufezeichen oder eine schließende Klammer. |
 
 ```html
 <!-- Link im Text -->
@@ -281,6 +292,8 @@ Die Klassen liegen im Paket `@digitale-barrierefreiheit/css`. Ein Link im Text b
 ```
 
 Vor `<span class="visually-hidden">` und vor `</a>` steht kein Leerzeichen und kein Zeilenumbruch, sonst kann das Symbol allein in die nächste Zeile rutschen. Das Leerzeichen vor „(externer Link)“ und „(Anmeldung nötig)“ gehört in den versteckten Text. In diesem Handbuch setzt das Programm, das das Handbuch erzeugt, bei Links in Markdown die Klasse `.link-external` und den versteckten Text selbst. In HTML schreibst du Klassen und versteckten Text selbst.
+
+Das Attribut `data-followed-by` schreibst du nie von Hand: Nach einer Textänderung könnte es falsch sein. Das Programm, das die Seite erzeugt, setzt es, denn CSS kann nicht erkennen, welches Zeichen hinter einem Link steht. In diesem Handbuch geschieht das in Markdown und in HTML. Fehlt das Attribut, hält der Fokusrahmen am Ende Platz für ein Satzzeichen frei, und seine Linie ist dort nur 1&#8239;px breit. So bleibt auch dann lesbar, was hinter dem Link steht.
 
 Führt ein Link zu einem Text in einer anderen Sprache, nennt `hreflang` die Sprache, etwa `hreflang="en"`. Screenreader sagen das nicht an. Der Zusatz im Linktext, etwa „(englisch)“, bleibt deshalb nötig.
 
@@ -324,7 +337,7 @@ defineSlots<{
 | `signInRequired` | Prop | `boolean` | `false` | Macht den Link zum Link in einen geschützten Bereich: setzt `.link-protected` und den versteckten Text „(Anmeldung nötig)“, auf einer anderen Website „(externer Link, Anmeldung nötig)“. Auf Seiten, die nur angemeldete Menschen sehen, setzt die App den Wert auf `false`. |
 | `default` | Slot | – | – | Der Linktext |
 
-`DbfLink` rendert ein `<NuxtLink :to="to">`. Seiten der App öffnen sich so ohne Neuladen, alle anderen Ziele als normaler Link im selben Tab. Einen Seitenwechsel ohne Neuladen sagen Screenreader nicht von selbst an: Die App braucht dafür `<NuxtRouteAnnouncer>` und setzt den Fokus an den Anfang des neuen Inhalts. Bei Dateien setzt die Komponente `external`, damit der Browser die Datei lädt, statt dass die App sie als eigene Seite sucht. Liegt das Ziel auf einer anderen Website, setzt sie `.link-external` und den versteckten Text „(externer Link)“ selbst. Welche Adressen unsere eigenen sind, steht unter [Links auf andere Websites](/marke/sprache#links-auf-andere-websites). Einen Prop `target` gibt es bewusst nicht: Jeder Link öffnet sich im selben Tab (Entscheidung D&#8209;052).
+`DbfLink` rendert ein `<NuxtLink :to="to">`. Seiten der App öffnen sich so ohne Neuladen, alle anderen Ziele als normaler Link im selben Tab. Einen Seitenwechsel ohne Neuladen sagen Screenreader nicht von selbst an: Die App braucht dafür `<NuxtRouteAnnouncer>` und setzt den Fokus an den Anfang des neuen Inhalts. Bei Dateien setzt die Komponente `external`, damit der Browser die Datei lädt, statt dass die App sie als eigene Seite sucht. Liegt das Ziel auf einer anderen Website, setzt sie `.link-external` und den versteckten Text „(externer Link)“ selbst. Auch `data-followed-by` setzt sie: Sobald die Seite geladen ist, prüft sie, welches Zeichen hinter dem Link steht. Welche Adressen unsere eigenen sind, steht unter [Links auf andere Websites](/marke/sprache#links-auf-andere-websites). Einen Prop `target` gibt es bewusst nicht: Jeder Link öffnet sich im selben Tab (Entscheidung D&#8209;052).
 
 ### `DbfLinkList`
 
@@ -389,8 +402,8 @@ fun DbfLink(
 )
 ```
 
-- Links im Text sind `LinkAnnotation.Url` in einem `AnnotatedString`. `dbfLinkStyles()` gibt ihnen die Unterstreichung (`TextDecoration.Underline`) und die Linkfarbe der Fläche, auf der sie stehen. Auf welcher Fläche ein Text steht, sagt `LocalDbfSurface`. Danach wählt `dbfLinkStyles()` die Farbe: auf der Seite `link`, auf dem ruhigen Band und in Meldungen `calmLink`, auf dem betonten Band `emphasisLink`. Bänder und Meldungen setzen den Wert für ihren Inhalt, so wie sie im Web die Farbrollen neu setzen.
-- Im Fokus bekommt ein Link im Text dieselbe Fläche wie im Web (`focusedStyle`, Entscheidung D&#8209;073): `focusFill` mit der Schrift `focusFillText`, auf dem betonten Band `emphasisFocusFill` mit `emphasisFocusFillText`. Beide erreichen 14,2&#8239;:&#8239;1. Eine Linie um ein Stück Text könnte `SpanStyle` ohnehin nicht zeichnen.
+- Links im Text sind `LinkAnnotation.Url` in einem `AnnotatedString`. `dbfLinkStyles()` gibt ihnen die Unterstreichung (`TextDecoration.Underline`) und die Linkfarbe der Fläche, auf der sie stehen. Auf welcher Fläche ein Text steht, sagt `LocalDbfSurface`. Danach wählt `dbfLinkStyles()` die Farbe: auf der Seite `link`, auf dem ruhigen Band und in Notices `calmLink`, auf dem betonten Band `emphasisLink`. Bänder und Notices setzen den Wert für ihren Inhalt, so wie sie im Web die Farbrollen neu setzen.
+- Im Fokus bekommt ein Link im Text eine Fläche (`focusedStyle`, Entscheidung D&#8209;073): `focusInText` mit der Schrift `onFocusInText`, auf dem betonten Band `emphasisFocusInText` mit `emphasisOnFocusInText`. Beide erreichen 14,2&#8239;:&#8239;1. Den Rahmen, den ein Link im Text auf Websites bekommt, kann Compose nicht zeigen: `SpanStyle` zeichnet keine Linie um ein Stück Text.
 - `hoveredStyle` bleibt leer. Eine Farbe für den Zeiger würde den Hintergrund im Fokus überdecken, sobald ein Zeiger auf einem Link im Fokus steht. Eine stärkere Unterstreichung kann `SpanStyle` nicht zeichnen. In Compose zeigt ein Link deshalb keinen Zustand „Zeiger darüber“.
 - `DbfLink` steht für sich, etwa in einer Liste. Die Zeile ist mindestens 48&#8239;dp hoch (`DbfTokens.Sizes.targetAndroid`). Ihr Text ist eine einzige `LinkAnnotation.Url`. Ein Tippen auf die übrige Fläche der Zeile gibt dieselbe Adresse an den `UriHandler`. TalkBack liest Text und Zeile als ein Element. Compose kennt keine Rolle „Link“. Wie TalkBack die Zeile ansagt, ist auf einem Gerät noch zu prüfen. Mit `file` hängt die Komponente Format und Größe an den Text an, wie im Web.
 - Links öffnet der `UriHandler`: Er gibt sie an den Browser oder an die zuständige App weiter.
@@ -437,7 +450,7 @@ public struct DbfLink: View {
 }
 ```
 
-- `DbfText` liest Markdown, unterstreicht die Links (`underlineStyle`) und färbt sie in der Linkfarbe der Fläche, die in `dbfSurface` steht. Bänder und Meldungen setzen den Wert für ihren Inhalt, wie in Compose.
+- `DbfText` liest Markdown, unterstreicht die Links (`underlineStyle`) und färbt sie in der Linkfarbe der Fläche, die in `dbfSurface` steht. Bänder und Notices setzen den Wert für ihren Inhalt, wie in Compose.
 - VoiceOver bietet die Links einer Ansicht im Rotor an, einem Auswahlmenü für Links, Überschriften und andere Elemente. Ob die Links eines `Text` dort erscheinen, ist auf einem Gerät noch zu prüfen. Bis dahin steht in einem `DbfText` höchstens ein Link, und wichtige Links stehen als `DbfLink` für sich.
 - `DbfLink` baut auf `Link` auf und steht für sich, etwa in einer Liste. Die Zeile ist mindestens 44&#8239;pt hoch (`DbfTokens.Sizes.targetIos`), und ein Tippen irgendwo in die Zeile öffnet das Ziel. VoiceOver sagt sie als Link an.
 - Links öffnet die Aktion `openURL` aus der Umgebung von SwiftUI: einen <span lang="en">Universal Link</span> in der zugehörigen App, wenn möglich, alle anderen im Standardbrowser.
@@ -451,11 +464,13 @@ public struct DbfLink: View {
 | Token | Verwendung |
 | --- | --- |
 | `--dbf-color-role-link`, `--dbf-color-role-link-hover` | Linkfarbe und Farbe beim Darüberfahren |
-| `--dbf-color-role-calm-link`, `--dbf-color-role-calm-link-hover`, `--dbf-color-role-emphasis-link` | Links auf dem ruhigen und dem betonten Band und in Meldungen, auf dem ruhigen Band und in Meldungen auch beim Darüberfahren; in den Apps `calmLink` und `emphasisLink` |
+| `--dbf-color-role-calm-link`, `--dbf-color-role-calm-link-hover`, `--dbf-color-role-emphasis-link` | Links auf dem ruhigen und dem betonten Band und in Notices, auf dem ruhigen Band und in Notices auch beim Darüberfahren; in den Apps `calmLink` und `emphasisLink` |
 | `--dbf-link-underline`, `--dbf-link-underline-hover`, `--dbf-link-underline-offset` (über `link-underline` und `link-underline-hover`) | Stärke der Unterstreichung, ihre Stärke beim Darüberfahren und ihr Abstand zur Grundlinie |
-| `--dbf-color-role-focus-inner`, `--dbf-color-role-focus-outer` | Fokusrahmen eines Links, der für sich steht |
-| `--dbf-color-role-focus-fill`, `--dbf-color-role-focus-fill-text` (über `focus-fill`; auf dem betonten Band `--dbf-color-role-emphasis-focus-fill` und `--dbf-color-role-emphasis-focus-fill-text`) | Fläche und Schrift eines Links im Text mit dem Fokus, auch in Compose |
-| `--dbf-focus-outline`, `--dbf-focus-halo`, `--dbf-focus-gap` (über `focus-ring`) | Stärke von Fokuslinie und Fokussaum, Abstand der Linie in den Kontrastmodi |
+| `--dbf-color-role-focus-inner`, `--dbf-color-role-focus-outer` | Linie und Saum des Fokusrahmens um einen Link, der für sich steht |
+| `--dbf-focus-outline`, `--dbf-focus-halo`, `--dbf-focus-gap` (über `focus-ring`) | Fokusrahmen eines Links, der für sich steht: Breite der Linie, Reichweite des Saums, Abstand der Linie in den Kontrastmodi |
+| `--dbf-focus-text-outline`, `--dbf-focus-text-base`, `--dbf-focus-text-halo`, `--dbf-focus-text-room` (über `focus-ring-in-text`) | Fokusrahmen eines Links im Text: Breite der Linie, ihre Stärke unten, Reichweite des Saums an den Seiten, Platz am Ende des Links für ein Satzzeichen |
+| `--dbf-color-role-focus-in-text`, `--dbf-color-role-on-focus-in-text`, auf dem betonten Band `--dbf-color-role-emphasis-focus-in-text`, `--dbf-color-role-emphasis-on-focus-in-text` | Linie und Saum des Fokusrahmens um einen Link im Text |
+| In Compose `focusInText`, `onFocusInText`, auf dem betonten Band `emphasisFocusInText`, `emphasisOnFocusInText` | Fläche und Schrift eines Links im Text mit dem Fokus (Entscheidung D&#8209;073) |
 | `--dbf-target-web`; in Compose `DbfTokens.Sizes.targetAndroid` (48&#8239;dp), in SwiftUI `DbfTokens.Sizes.targetIos` (44&#8239;pt) | Mindestgröße der Trefferfläche in Linklisten |
 | `--dbf-icon-scale-inline`, `icon-download`, `icon-external`, `icon-protected` | Größe und Form der Symbole „Herunterladen“, „Externer Link“ und „Geschützter Bereich“ |
 | `--dbf-color-role-ornament` | Aufzählungspunkte der Linkliste |

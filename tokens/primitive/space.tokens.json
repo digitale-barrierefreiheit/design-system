@@ -25,10 +25,35 @@
     "page-max": { "$value": { "value": 80, "unit": "rem" }, "$description": "Maximum width of the page content (1280 px)." },
     "page-max-wide": { "$value": { "value": 90, "unit": "rem" }, "$description": "Maximum width of documentation pages with navigation on both sides (1440 px)." }
   },
+  "container": {
+    "$type": "dimension",
+    "$description": "Widths of a container at which a component changes its layout. Container queries cannot read custom properties: the build writes these values into the Tailwind theme, from which Tailwind writes them into the queries (`@variant @cards-two`, `@variant @max-narrow`). They grow with the text size; the apps scale them with the font size (sp in Compose, Dynamic Type in SwiftUI).",
+    "narrowest": { "$value": { "value": 10, "unit": "rem" }, "$description": "Below it, which happens only with enlarged text, cards and code samples move their words 0.5 rem from their edges (space.2), and toggle buttons and segments as wide as their line keep 0.25 rem at their end." },
+    "narrow": { "$value": { "value": 20, "unit": "rem" }, "$description": "Below it – a phone of 320 px, or one of 640 px at 200 % text – a card moves its words 1 rem from its edges (space.4). The width of a narrow window, too (`max-narrow:`): below it, words wider than their line break in every layout, and short code and the details of a file may wrap." },
+    "segments-two": { "$value": { "value": 20, "unit": "rem" }, "$description": "From it, a segmented button of two segments with words stands in a row; below, its segments stack (D-074). 10 rem a segment: a word such as „Kalender“ or „Mittwoch“ with the room of the check mark, the padding and the frame, also with the text spacing of WCAG 1.4.12.", "$extensions": { "org.digitale-barrierefreiheit": { "platforms": ["web"] } } },
+    "segments-three": { "$value": { "value": 30, "unit": "rem" }, "$description": "From it, a segmented button of three segments with words stands in a row; below, its segments stack.", "$extensions": { "org.digitale-barrierefreiheit": { "platforms": ["web"] } } },
+    "segments-four": { "$value": { "value": 40, "unit": "rem" }, "$description": "From it, a segmented button of four segments with words stands in a row; below, its segments stack.", "$extensions": { "org.digitale-barrierefreiheit": { "platforms": ["web"] } } },
+    "segments-symbol-two": { "$value": { "value": 21, "unit": "rem" }, "$description": "As segments-two, for segments with a symbol before their words: 10.5 rem a segment, because a symbol adds its own room to the padding of the words (D-078, proposed).", "$extensions": { "org.digitale-barrierefreiheit": { "platforms": ["web"] } } },
+    "segments-symbol-three": { "$value": { "value": 31.5, "unit": "rem" }, "$description": "As segments-three, for segments with a symbol before their words.", "$extensions": { "org.digitale-barrierefreiheit": { "platforms": ["web"] } } },
+    "segments-symbol-four": { "$value": { "value": 42, "unit": "rem" }, "$description": "As segments-four, for segments with a symbol before their words.", "$extensions": { "org.digitale-barrierefreiheit": { "platforms": ["web"] } } },
+    "toggle-symbol": { "$value": { "value": 15, "unit": "rem" }, "$description": "From it, toggle buttons with words show their symbols; below, they leave them out and stay as wide as their words, so that a word such as „Audiodeskription“ keeps the room of the symbol (D-074). The row of an example on a phone of 320 px is 15.4 rem wide: there it happens only with enlarged text. Below container.narrowest each takes a line of its own.", "$extensions": { "org.digitale-barrierefreiheit": { "platforms": ["web"] } } },
+    "code-bar": { "$value": { "value": 28, "unit": "rem" }, "$description": "From it, „Kopiert“ stands beside the button „Code kopieren“ in the bar of a code sample; below, under the button.", "$extensions": { "org.digitale-barrierefreiheit": { "platforms": ["web"] } } },
+    "table-columns": { "$value": { "value": 36, "unit": "rem" }, "$description": "From it, tables that list records show their columns; below, their rows stack.", "$extensions": { "org.digitale-barrierefreiheit": { "platforms": ["web"] } } },
+    "cards-two": { "$value": { "value": 38, "unit": "rem" }, "$description": "From it, a list of two, four or six cards sets them in pairs, and cards take layout.card inside." },
+    "band-ring": { "$value": { "value": 48, "unit": "rem" }, "$description": "From it, the ring of the logo shines through the emphasis band beside its text.", "$extensions": { "org.digitale-barrierefreiheit": { "platforms": ["web"] } } },
+    "cards-three": { "$value": { "value": 58, "unit": "rem" }, "$description": "From it, a list of three, five or six cards sets them in threes." },
+    "cards-four": { "$value": { "value": 72, "unit": "rem" }, "$description": "From it, a list of four cards sets them in a row." }
+  },
+  "control": {
+    "$type": "dimension",
+    "$description": "Sizes of controls that are not set by their text.",
+    "choice": { "$value": { "value": 1.5, "unit": "rem" }, "$description": "The box of a checkbox and the circle of a radio button, 24 CSS px. Their marks take their proportions from it, and so does the check mark of a toggle button or segment that is on (D-074)." }
+  },
   "target": {
     "$type": "dimension",
     "$description": "Minimum sizes of interactive targets (WCAG 2.5.5 AAA).",
     "web": { "$value": { "value": 2.75, "unit": "rem" }, "$description": "44 CSS px." },
+    "web-floor": { "$value": { "value": 44, "unit": "px" }, "$description": "44 CSS px at every text size: the least that a target keeps where it shrinks in a column narrower than its row, such as a segment that shows only a symbol at 200 % text. target.web grows with the text and would not let it shrink (WCAG 2.5.5).", "$extensions": { "org.digitale-barrierefreiheit": { "platforms": ["web"] } } },
     "android": { "$value": { "value": 48, "unit": "dp" } },
     "ios": { "$value": { "value": 44, "unit": "pt" } }
   }

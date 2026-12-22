@@ -1,0 +1,569 @@
+/*
+ * Toggle Button and Segmented Button (docs/komponenten/toggle-button.md,
+ * docs/komponenten/segmented-button.md, D-074): checkboxes and radio buttons drawn as buttons that
+ * stay on. A toggle button turns something on and off, such as „Fett“ in the toolbar of a text
+ * editor: a checkbox. A segmented button joins two to four segments, of which one is on, such as
+ * „Tag“, „Woche“ and „Monat“: radio buttons. The native inputs bring role, state, keys and the form
+ * with them; nothing takes `aria-pressed`. A script lets the Enter key switch them too, as it
+ * presses a button (the page of the toggle button shows it).
+ *
+ * - `.toggle-button`: a `<label>` around its `.toggle-button-control` and its words, a symbol
+ *   (`.icon`, `aria-hidden`) and its words, or a symbol and its words in `.visually-hidden`.
+ *   Rounded at both ends, like a button without a direction (D-026), framed like a text field.
+ *   Toggle buttons stand in `.actions`, like buttons.
+ * - `.toggle-button-control`, `.segment-control`: the `<input type="checkbox">` or
+ *   `<input type="radio">`. It lies over the whole button, invisible: a click, a tap and the finger
+ *   of a screen reader on a touchscreen find it there, and it draws the focus ring of the base
+ *   styles around the button.
+ * - `.segmented-button`: the segments, which touch, rounded at the two outer ends only (the
+ *   association's sketch, D-064). A `<fieldset role="radiogroup">` named by its `<legend>`; in a
+ *   form a `<div>` in a `.field-group` (choice.css), which brings question, hint and error message.
+ * - `.segment`: one alternative, a `<label>` like a toggle button. All segments of a segmented
+ *   button are built alike: words, a symbol and words, or only symbols.
+ * - `.segmented-button-equal`: an element around the segments, inside the segmented button, that
+ *   makes all of them as wide as the widest, when the author of the page chooses so.
+ * - `.toggle-button-without-check-mark`, `.segmented-button-without-check-mark`: the author of the page leaves
+ *   the check mark out; the fill alone then says „on“.
+ *
+ * On, the button is filled in the blue of the buttons (the roles `selected`, `on-selected` and
+ * `selected-hover`), right inside its own frame, and keeps its symbol. Words without a symbol show
+ * the check mark of a checkbox before them. States: on (`:checked`), under a pointer, focus, not
+ * available (`disabled`, D-071).
+ */
+@layer components {
+  .toggle-button,
+  .segment {
+    /* The check mark is the mark of a checkbox (choice.css): it takes its proportions from the
+       size of that control. It stands in the middle of a box, which has the room of a symbol: the
+       same room to the frame and the same gap to the words. */
+    --dbf-toggle-mark: var(--dbf-control-choice);
+    --dbf-toggle-mark-box: calc(var(--spacing) * 4);
+    --dbf-toggle-room: calc(var(--spacing) * 4);
+    --dbf-toggle-gap: calc(var(--spacing) * 2);
+    @apply relative inline-flex items-center justify-center min-h-(--dbf-target-web) min-w-(--dbf-target-web) py-2;
+    gap: var(--dbf-toggle-gap);
+    padding-inline: var(--dbf-toggle-room);
+    @apply border-(length:--dbf-border-control) border-border-control bg-transparent;
+    @apply font-semibold text-body leading-tight text-text text-center;
+    @apply cursor-pointer select-none;
+    @apply transition-[background-color,border-color,color] duration-(--dbf-motion-duration-quick) ease-standard;
+    /* Long words wrap inside the button instead of overflowing, as in buttons (1.4.10). */
+    overflow-wrap: anywhere;
+  }
+
+  .toggle-button {
+    @apply rounded-button-end;
+  }
+
+  /* A symbol with hidden words: as wide as it is high, at least a target of 44 CSS px. */
+  :is(.toggle-button, .segment):has(> .visually-hidden) {
+    @apply px-0;
+    inline-size: var(--dbf-target-web);
+  }
+
+  /* Over the frame too, so that the focus ring surrounds the whole button, in its shape, and above
+     the symbol, whose mask makes it a layer of its own that would otherwise catch the pointer. */
+  .toggle-button-control,
+  .segment-control {
+    @apply absolute z-1 m-0 p-0 border-0 bg-transparent appearance-none cursor-pointer;
+    inset: calc(-1 * var(--dbf-border-control));
+    border-radius: inherit;
+  }
+
+  /* A chosen alternative cannot be chosen again: the pointer stays an arrow over it. */
+  .segment-control:checked {
+    @apply cursor-default;
+  }
+
+  /* On: filled in the blue of the buttons, right inside the frame, which stays as it is. The frame
+     also keeps the focus ring, which stands outside it, off the fill. Paper keeps the fill too,
+     because a button with a symbol says „on“ in no other way. */
+  :is(.toggle-button, .segment):has(> :checked) {
+    @apply bg-selected text-on-selected;
+    print-color-adjust: exact;
+  }
+
+  /*
+   * The check mark of a button whose words stand without a symbol, while it is on: the mark of a
+   * checkbox, as large and as thick, in the color of the words. It has the room of a symbol: in the
+   * middle of a box of 1 rem, 1 rem from the frame and 0.5 rem before the words, its lines keep the
+   * distances that the lines of a symbol keep. Off, the button gives half of that room to either
+   * side, 1.75 rem of padding, so that it keeps its width when it switches, and nothing beside it
+   * moves. A symbol stays when the button is on, and no mark takes its place: the fill says that it
+   * is on. The author of the page may leave the mark out: the rules of the mark pass over those
+   * buttons in a `:where()`, which weighs nothing, so that every rule keeps its weight against the
+   * others.
+   */
+  :is(.toggle-button, .segment):where(:not(.toggle-button-without-check-mark, .segmented-button-without-check-mark *)):not(:has(> .visually-hidden, > .icon)) {
+    padding-inline: calc(var(--dbf-toggle-room) + (var(--dbf-toggle-mark-box) + var(--dbf-toggle-gap)) / 2);
+
+    /* Words that wrap start in one column beside the mark. */
+    &:has(> :checked) {
+      @apply text-start;
+      padding-inline: var(--dbf-toggle-room);
+
+      &::before {
+        content: '';
+        flex: none;
+        margin-inline: calc((var(--dbf-toggle-mark-box) - var(--dbf-toggle-mark) / 2) / 2);
+        inline-size: calc(var(--dbf-toggle-mark) / 2);
+        block-size: calc(var(--dbf-toggle-mark) / 4);
+        border-block-end: calc(var(--dbf-toggle-mark) / 8) solid currentColor;
+        border-inline-start: calc(var(--dbf-toggle-mark) / 8) solid currentColor;
+        translate: 0 calc(var(--dbf-toggle-mark) / -24);
+        rotate: -45deg;
+        scale: var(--dbf-reading-direction, 1) 1;
+      }
+    }
+  }
+
+  /* Under a pointer, on screens, a button that answers takes a frame in the color of its words,
+     drawn over the divider that a segment shares with the one before: its tint alone would resemble
+     a button that is not available (1.03 : 1), whose frame is pale. The frame is twice as wide as
+     its own and grows inward, because its new color differs from the frame of controls by less than
+     3 : 1 (2.6 : 1, in dark mode 2.1 : 1), as the frame of a card thickens. One that is off also
+     takes a tint of the color of its words (`tint.hover`), far from the fill of one that is on
+     (6.7 : 1 and more) – never the color of links, which would preview the fill; a toggle button
+     that is on turns a step darker, in dark mode a step lighter, like the primary button. A chosen
+     segment stays as it is. */
+  @media screen and (hover: hover) {
+    :is(.toggle-button, .segment):not(:has(> :disabled, > .segment-control:checked)):hover::after {
+      content: '';
+      @apply absolute pointer-events-none;
+      inset: calc(-1 * var(--dbf-border-control));
+      border: calc(2 * var(--dbf-border-control)) solid var(--dbf-color-role-text);
+      border-radius: inherit;
+    }
+  }
+
+  @media screen and (hover: hover) and (forced-colors: none) {
+    :is(.toggle-button, .segment):not(:has(> :checked, > :disabled)):hover {
+      background-color: color-mix(in oklab, var(--dbf-color-role-text) calc(var(--dbf-tint-hover) * 100%), transparent);
+    }
+
+    .toggle-button:has(> :checked):not(:has(> :disabled)):hover {
+      @apply bg-selected-hover;
+    }
+  }
+
+  /* Not available (D-071): gray like a disabled field and unchanged under a pointer. One that is on
+     keeps its fill, in gray, so that people see what was chosen before it became unavailable: on the
+     pale gray of one that is off, a button with a symbol, or without a check mark, would look the
+     same as one that is off (D-078). */
+  :is(.toggle-button, .segment):has(> :disabled) {
+    @apply bg-surface-disabled border-border text-text-muted cursor-not-allowed;
+
+    & > :disabled {
+      @apply cursor-not-allowed;
+    }
+  }
+
+  :is(.toggle-button, .segment):has(> :checked):has(> :disabled) {
+    @apply bg-selected-disabled text-on-selected-disabled;
+  }
+
+  .segmented-button {
+    @apply flex flex-wrap max-w-full m-0 p-0 border-0 min-w-0;
+
+    /* The name of the segmented button, in the weight of a label, 8 px above its segments. */
+    & > legend {
+      @apply p-0 mb-2 font-semibold text-text;
+    }
+  }
+
+  .segment {
+    flex: none;
+
+    /* Neighbors share one divider, the end of the segment before, and the input of a segment starts
+       after it: no segment covers another, so that each keeps its whole target of 44 px. */
+    &:not(:first-of-type) {
+      border-inline-start-width: 0;
+
+      & > .segment-control {
+        inset-inline-start: 0;
+      }
+    }
+
+    /* While a later segment has the keyboard focus, its input covers the divider before it too, so
+       that the focus ring stands outside the divider and never touches the fill of the segment, as on
+       its other sides; the segment then lies above its neighbors. Every segment but the last is at
+       least a target and that divider wide, so that it keeps a whole target of 44 CSS px while the
+       next one covers its end – for people who move the focus with keys and then point, as with a
+       magnifier (2.5.5). */
+    &:not(:first-of-type):has(> :focus-visible) > .segment-control {
+      inset-inline-start: calc(-1 * var(--dbf-border-control));
+    }
+
+    &:not(:last-of-type) {
+      min-inline-size: calc(var(--dbf-target-web) + var(--dbf-border-control));
+    }
+
+    /* After a segment that is not available, the divider is the start of an available one: it keeps
+       the frame of controls, or that segment would lose an edge (1.9 : 1 on the page). */
+    &:has(> :disabled):has(+ .segment > :enabled) {
+      @apply border-e-border-control;
+    }
+
+    &:first-of-type {
+      @apply rounded-s-button-end;
+    }
+
+    &:last-of-type {
+      @apply rounded-e-button-end;
+    }
+
+    /* The segment with the focus lies above its neighbors, so that they cover none of its ring. */
+    &:has(> :focus-visible) {
+      @apply z-10;
+    }
+  }
+
+  /* The arrow keys choose as they move. Held down, they would switch the segments they pass ten
+     times a second, and stacked segments at 200 % text are larger than the area that may flash
+     (2.3.1): while the keys move the focus, a segment waits before it repaints, so that segments that
+     a key only passes never repaint their surfaces; only the small check mark comes and goes at once.
+     A click repaints at once, because it shows no focus ring. */
+  .segmented-button:has(:focus-visible) .segment {
+    transition-delay: var(--dbf-motion-duration-moderate);
+  }
+
+  /* A segmented button of symbols is as wide as its segments, which shrink only where the column is
+     narrower, as on a phone at 200 % text: a symbol keeps at least 44 CSS px there
+     (`target.web-floor`), however large the text, because the target of 2.75 rem grows with it; a
+     segment before another keeps the divider more. In a column narrower than its segments at 44 px,
+     it stands out of the column rather than shrink a target below 44 px (2.5.5). It never becomes
+     narrower than its segments at 44 px either, also as the item of a flex row, such as a toolbar,
+     where they would otherwise slide under the next item and catch its clicks. The count of segments
+     stands in `:where()`, so that the rules for three and four win by coming later. */
+  .segmented-button:has(.segment > .visually-hidden) {
+    @apply w-fit flex-nowrap;
+    min-inline-size: calc(2 * var(--dbf-target-web-floor) + var(--dbf-border-control));
+
+    & .segment {
+      @apply min-w-(--dbf-target-web-floor) shrink;
+    }
+
+    & .segment:not(:last-of-type) {
+      inline-size: calc(var(--dbf-target-web) + var(--dbf-border-control));
+      min-inline-size: calc(var(--dbf-target-web-floor) + var(--dbf-border-control));
+    }
+  }
+
+  .segmented-button:has(.segment > .visually-hidden):where(:has(.segment:nth-of-type(3))) {
+    min-inline-size: calc(3 * var(--dbf-target-web-floor) + 2 * var(--dbf-border-control));
+  }
+
+  .segmented-button:has(.segment > .visually-hidden):where(:has(.segment:nth-of-type(4))) {
+    min-inline-size: calc(4 * var(--dbf-target-web-floor) + 3 * var(--dbf-border-control));
+  }
+
+  /* All segments as wide as the widest, in an element around them inside the segmented button, when
+     the author of the page chooses so; without it, each is as wide as its content. Its columns are
+     equal shares of a grid that is only as wide as it needs to be. The segmented button itself cannot
+     be that grid: it measures its line, and an element that measures its line takes no width from its
+     content. Where the line is too narrow for the widest segment in every column, the words wrap
+     inside their segments. */
+  .segmented-button-equal {
+    @apply grid grid-flow-col w-fit max-w-full;
+    grid-auto-columns: 1fr;
+  }
+
+  /* A segmented button with words stands on a line of its own, as wide as its column, also as the
+     item of a flex row, and asks that width: where its words would not fit side by side, its segments
+     stack, each as wide as the segmented button, instead of breaking a word between its letters. The
+     widths hold a word such as „Kalender“ or „Mittwoch“, also with the text spacing of 1.4.12: 10 rem
+     a segment, growing with the text. */
+  .segmented-button:not(:has(.segment > .visually-hidden)) {
+    container-type: inline-size;
+    inline-size: 100%;
+  }
+
+  @variant @max-segments-two {
+    .segmented-button:not(:has(.segment > .visually-hidden)) .segment {
+      @apply segments-stacked;
+    }
+
+    .segmented-button .segmented-button-equal {
+      @apply grid-flow-row w-full;
+    }
+  }
+
+  @variant @max-segments-three {
+    .segmented-button:not(:has(.segment > .visually-hidden)):where(:has(.segment:nth-of-type(3))) .segment {
+      @apply segments-stacked;
+    }
+
+    .segmented-button:where(:has(.segment:nth-of-type(3))) .segmented-button-equal {
+      @apply grid-flow-row w-full;
+    }
+  }
+
+  @variant @max-segments-four {
+    .segmented-button:not(:has(.segment > .visually-hidden)):where(:has(.segment:nth-of-type(4))) .segment {
+      @apply segments-stacked;
+    }
+
+    .segmented-button:where(:has(.segment:nth-of-type(4))) .segmented-button-equal {
+      @apply grid-flow-row w-full;
+    }
+  }
+
+  /* With a symbol before the words, a segment needs half a rem more: the check mark takes its room out
+     of the padding of the words, a symbol adds its own. */
+  @variant @max-segments-symbol-two {
+    .segmented-button:has(.segment > .icon):not(:has(.segment > .visually-hidden)) .segment {
+      @apply segments-stacked;
+    }
+
+    .segmented-button:has(.segment > .icon) .segmented-button-equal {
+      @apply grid-flow-row w-full;
+    }
+  }
+
+  @variant @max-segments-symbol-three {
+    .segmented-button:has(.segment > .icon):not(:has(.segment > .visually-hidden)):where(:has(.segment:nth-of-type(3))) .segment {
+      @apply segments-stacked;
+    }
+
+    .segmented-button:has(.segment > .icon):where(:has(.segment:nth-of-type(3))) .segmented-button-equal {
+      @apply grid-flow-row w-full;
+    }
+  }
+
+  @variant @max-segments-symbol-four {
+    .segmented-button:has(.segment > .icon):not(:has(.segment > .visually-hidden)):where(:has(.segment:nth-of-type(4))) .segment {
+      @apply segments-stacked;
+    }
+
+    .segmented-button:has(.segment > .icon):where(:has(.segment:nth-of-type(4))) .segmented-button-equal {
+      @apply grid-flow-row w-full;
+    }
+  }
+
+  /* Toggle buttons with words measure their row as well, which is as wide as its line, also as the
+     item of a flex row, such as a toolbar or the bar under a video: a container takes no width from
+     its content and would shrink to nothing there. (`:has()` cannot hold another `:has()`: the row
+     asks for toggle buttons and for no symbol without words among them.) */
+  .actions:has(> .toggle-button):not(:has(> .toggle-button > .visually-hidden)) {
+    container-type: inline-size;
+    inline-size: 100%;
+  }
+
+  /* Narrower than 15 rem, which on a phone of 320 px happens only with enlarged text, a toggle
+     button leaves its symbol out, on and off, which says nothing that its words do not, and stays as
+     wide as its words: a long word keeps the room of the symbol. No check mark takes the place of the
+     symbol when it is on: its fill says „on“, as it did beside the symbol, and its words stay where
+     they are. One without a symbol gives its words 1 rem more: check mark and words come 0.5 rem
+     closer to the frame. */
+  @variant @max-toggle-symbol {
+    .actions > .toggle-button:not(:has(> .visually-hidden)) > .icon {
+      display: none;
+    }
+
+    .actions > .toggle-button:not(.toggle-button-without-check-mark, :has(> .visually-hidden, > .icon)) {
+      --dbf-toggle-room: calc(var(--spacing) * 2);
+    }
+  }
+
+  /* Narrower than 10 rem, which happens only with enlarged text, a toggle button takes a line of its
+     own, as wide as its row, like a stacked segment, but apart; and every button as wide as its line
+     keeps 0.25 rem at its end instead of 0.5 rem, while check mark and words come closer to its start,
+     as cards and code samples come closer to their edges. The room before and after the box of the
+     check mark shrinks with the line: from 0.5 rem at 10 rem to nothing at 6.5 rem, a seventh of what
+     the line loses. So the mark keeps clear of the rounded end wherever the line has room for it, as
+     on a page at 200 % text on a phone of 320 px (9 rem), and long words get all of it where it has
+     none: the row of an example has 206 px there, and „Untertitel“ (157 px) and „Kalender“ stay whole
+     only so. The mark is drawn as for a checkbox of 1 rem, a third smaller. A symbol is left out here,
+     as in a narrow row of toggle buttons. The count of segments stands in `:where()` above, so that
+     these rules weigh as much as those of every stacked segmented button and win by coming later. */
+  @variant @max-narrowest {
+    .actions > .toggle-button:not(:has(> .visually-hidden)) {
+      @apply toggle-full;
+    }
+
+    .segmented-button:not(:has(.segment > .visually-hidden)) .segment > .icon {
+      display: none;
+    }
+
+    .segmented-button:not(:has(.segment > .visually-hidden)) .segment,
+    .actions > .toggle-button:not(:has(> .visually-hidden)) {
+      --dbf-toggle-mark: calc(var(--dbf-control-choice) - var(--spacing) * 2);
+      --dbf-toggle-room: max(0px, calc(var(--spacing) * 2 - (var(--dbf-container-narrowest) - 100cqi) / 7));
+      --dbf-toggle-gap: var(--dbf-toggle-room);
+      padding-inline-end: var(--spacing);
+
+      &:has(> :checked) {
+        padding-inline-end: var(--spacing);
+      }
+    }
+  }
+
+  /* On paper nothing can be switched, as nothing can be pressed (button.css). In a form they print,
+     like its other fields: there they hold an answer. */
+  @media print {
+    :is(.toggle-button, .segmented-button):not(.field-group *) {
+      @apply hidden;
+    }
+  }
+
+  /* Contrast themes replace the fill with the page color: a button that is on takes the system
+     colors of selection, as chosen options in lists do. Every toggle button and segment opts out of
+     the forced colors and draws system colors itself, on or off: the browser would lay the page color
+     behind the words of one that is on, and it would switch its own colors at once, so that a key
+     held down would flash the segments that it passes, however long their colors wait above (2.3.1).
+     The frame stays in the text color, so that the focus ring, also in the color of selection and
+     drawn by the base styles, stands 2 px apart from it (D-067). A symbol takes the color of the
+     words (`.icon`). Under a pointer the frame takes the color of selection, twice as wide, as the
+     frames of cards do: the new hue alone differs by as little as 1.4 : 1. On a toggle button that is
+     on, the color of selection would melt into its fill: its frame stays in the text color there, and
+     a line in the color of text on selection runs inside it. Not available, a button is drawn in the
+     system color for that, after every rule above, except the divider before an available segment; one
+     that is on is filled with it. */
+  @media (forced-colors: active) {
+    .toggle-button,
+    .segment {
+      forced-color-adjust: none;
+      background-color: Canvas;
+      border-color: CanvasText;
+      color: CanvasText;
+    }
+
+    :is(.toggle-button, .segment):has(> :checked) {
+      background-color: Highlight;
+      color: HighlightText;
+    }
+
+    @media (hover: hover) {
+      :is(.toggle-button, .segment):not(:has(> :disabled, > .segment-control:checked)):hover::after {
+        border-color: Highlight;
+      }
+
+      .toggle-button:has(> :checked):not(:has(> :disabled)):hover::after {
+        border-width: var(--dbf-border-control);
+        border-color: CanvasText;
+        box-shadow: inset 0 0 0 var(--dbf-border-control) HighlightText;
+      }
+
+      /* Beside a segment that is on, the frame over the divider would melt into its fill, both in
+         the color of selection, and the two would read as one shape: a line in the color of text on
+         selection runs inside the fill along the divider, as inside a toggle button that is on. A
+         shadow has no logical offsets: the reading direction turns it. Where the segments stack,
+         `segments-stacked` moves the line to the bottom or the top of the fill. */
+      .segment:has(> :checked:enabled):has(+ .segment:hover > :enabled) {
+        box-shadow: inset calc(-1 * var(--dbf-reading-direction, 1) * var(--dbf-border-control)) 0 0 0 HighlightText;
+      }
+
+      .segment:hover:has(> :enabled) + .segment:has(> :checked:enabled) {
+        box-shadow: inset calc(var(--dbf-reading-direction, 1) * var(--dbf-border-control)) 0 0 0 HighlightText;
+      }
+    }
+
+    :is(.toggle-button, .segment):has(> :disabled) {
+      background-color: Canvas;
+      border-color: GrayText;
+      color: GrayText;
+    }
+
+    :is(.toggle-button, .segment):has(> :checked):has(> :disabled) {
+      background-color: GrayText;
+      color: Canvas;
+    }
+
+    .segment:has(> :disabled):has(+ .segment > :enabled) {
+      border-inline-end-color: CanvasText;
+    }
+  }
+}
+
+/*
+ * A button with words as wide as its line, as a stacked segment or alone in a narrow row: its words
+ * start at its start, after the room of the check mark, so that they stand in one column with those
+ * of the other segments and keep their room when the button switches on. A symbol stands in the
+ * place of that room, before the words of every segment alike.
+ */
+@utility toggle-full {
+  flex: 1 0 100%;
+  justify-content: flex-start;
+  text-align: start;
+  padding-inline: calc(var(--dbf-toggle-room) + var(--dbf-toggle-mark-box) + var(--dbf-toggle-gap)) calc(var(--spacing) * 2);
+
+  &:has(> :checked) {
+    padding-inline: var(--dbf-toggle-room) calc(var(--spacing) * 2);
+  }
+
+  /* Without the check mark, no room waits for it: the words start 1 rem in, on and off, as in a
+     row, and those of all segments still stand in one column. So does a symbol, and so do the words
+     whose symbol a narrow line leaves out, because no mark takes the place of a symbol. */
+  &:where(.toggle-button-without-check-mark, .segmented-button-without-check-mark *, :has(> .icon)) {
+    padding-inline-start: calc(var(--spacing) * 4);
+
+    &:has(> :checked) {
+      padding-inline-start: calc(var(--spacing) * 4);
+    }
+  }
+}
+
+/* A segment with words that stacks: as wide as the segmented button, divided from the segment above
+   by the end of that one, rounded at the top of the first and at the bottom of the last. */
+@utility segments-stacked {
+  @apply toggle-full;
+
+  &:not(:first-of-type) {
+    border-inline-start-width: var(--dbf-border-control);
+    border-block-start-width: 0;
+
+    & > .segment-control {
+      inset-inline-start: calc(-1 * var(--dbf-border-control));
+      inset-block-start: 0;
+    }
+  }
+
+  /* With the keyboard focus, the input covers the divider above too, as in a row, and every segment
+     but the last is at least a target and that divider high, so that it keeps a whole target of
+     44 CSS px. */
+  &:not(:first-of-type):has(> :focus-visible) > .segment-control {
+    inset-block-start: calc(-1 * var(--dbf-border-control));
+  }
+
+  &:not(:last-of-type) {
+    min-block-size: calc(var(--dbf-target-web) + var(--dbf-border-control));
+  }
+
+  /* After a segment that is not available, the divider below it keeps the frame of controls. */
+  &:has(> :disabled):has(+ .segment > :enabled) {
+    border-inline-end-color: var(--dbf-color-role-border);
+    border-block-end-color: var(--dbf-color-role-border-control);
+
+    @media (forced-colors: active) {
+      border-inline-end-color: GrayText;
+      border-block-end-color: CanvasText;
+    }
+  }
+
+  /* In contrast themes, the line between a segment that is on and the frame of one under a pointer
+     runs along the bottom of the fill where that one lies below, along its top where it lies
+     above. */
+  @media (forced-colors: active) and (hover: hover) {
+    &:has(> :checked:enabled):has(+ .segment:hover > :enabled) {
+      box-shadow: inset 0 calc(-1 * var(--dbf-border-control)) 0 0 HighlightText;
+    }
+
+    &:is(.segment:hover:has(> :enabled) + *):has(> :checked:enabled) {
+      box-shadow: inset 0 var(--dbf-border-control) 0 0 HighlightText;
+    }
+  }
+
+  &:first-of-type {
+    border-start-start-radius: var(--radius-button-end);
+    border-start-end-radius: var(--radius-button-end);
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+  }
+
+  &:last-of-type {
+    border-start-start-radius: 0;
+    border-start-end-radius: 0;
+    border-end-start-radius: var(--radius-button-end);
+    border-end-end-radius: var(--radius-button-end);
+  }
+}

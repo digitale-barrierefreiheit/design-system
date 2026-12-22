@@ -16,21 +16,19 @@
   }
 
   /*
-   * The header's items share a band as tall as a target and stand at its start: when the switch
-   * opens, its row grows downward and nothing in it moves (a minimum height of the bar would center
-   * a lone row and move it up). Name and switch wrap together, so that the header has three
-   * arrangements, and fewer rows as the window widens: logo, name and button in three rows below
-   * 357 px, the logo above name and button below 573 px, one row from 573 px on. Against a header
-   * without the button, it costs a row of 48 px below 357 px and from 414 to 572 px. The separator
-   * and the wide gaps come only where the row still fits with them.
+   * The header's items are as tall as a target and share the start of their row. Name and switch wrap
+   * together, so that the header has three arrangements, and fewer rows as the window widens: logo,
+   * name and switch in three rows below 316 px, the logo above name and switch below 532 px, one row
+   * from 532 px on. Against a header without the switch, it costs a row of 48 px below 316 px and
+   * from 388 to 531 px. The separator and the wide gaps come only where the row still fits with them.
    */
   .manual-header-bar {
     @apply page-width flex flex-wrap items-start gap-x-4 gap-y-1 py-4.5 md:gap-x-6;
   }
 
-  /* As wide as name and button together, so that it moves below the logo as a whole. */
+  /* As wide as name and switch together, so that it moves below the logo as a whole. */
   .manual-name-and-settings {
-    @apply grow flex flex-wrap items-start gap-x-4 gap-y-1 md:gap-x-6;
+    @apply grow flex flex-wrap items-start gap-x-2 gap-y-1 sm:gap-x-4 md:gap-x-6;
   }
 
   /* Header and footer line up with documentation pages, which grow wider than the start page. */
@@ -46,42 +44,24 @@
     }
   }
 
+  /* On phones in the size of the text, so that the switch fits beside it on a screen of 320 px. */
   .manual-name {
-    @apply flex items-center min-h-(--dbf-target-web) m-0 text-lead font-semibold text-heading;
+    @apply flex items-center min-h-(--dbf-target-web) m-0 text-body sm:text-lead font-semibold text-heading;
     @apply sm:ps-4 sm:border-s-2 sm:border-border md:ps-6;
   }
 
   /*
-   * Switch for light and dark mode (D-064): a disclosure button at the end of the header,
-   * at every width, with three radio buttons below it in the same column, so that their circles
-   * start where the button starts. The closed options keep their width in that column, so that
-   * the button keeps its width and place when they open. The button looks like the summaries of
-   * the navigations (see below), square like them: disclosures are no buttons of D-026, which
-   * rounds buttons that point nowhere at both ends (D-064, item 7). In
-   * the header it takes a compact form – small text, narrower padding, the height of a target – so
-   * that it fits beside the name from 357 px on and stays quieter than the name; its chevron keeps
-   * the summaries' distance from the border. The switch needs JavaScript: the button stays
-   * invisible until the switch works, and the switch is missing without JavaScript, on paper and
-   * in contrast themes, which decide between light and dark.
+   * Switch for light and dark mode (D-064, D-075) at the end of the header: a segmented button of
+   * the CSS package (toggle-button.css) with a symbol in each of its three segments. Only what the
+   * manual adds stands here. The switch needs JavaScript: it stays invisible until it works, and is
+   * missing without JavaScript, on paper and in contrast themes, which decide between light and dark.
+   * Its symbols have the size of the small text of the header.
    */
   .color-scheme {
-    @apply ms-auto grid print:hidden forced:hidden;
+    @apply relative text-small print:hidden forced:hidden;
 
     @media (scripting: none) {
       display: none;
-    }
-  }
-
-  /*
-   * At 200 % text with increased text spacing on a phone, word and chevron no longer fit side by
-   * side: the chevron moves below the word, to the end, where the chevrons of the summaries stand,
-   * and the page does not scroll sideways.
-   */
-  .color-scheme-disclosure {
-    @apply flex-wrap gap-2 min-h-(--dbf-target-web) py-1.5 ps-3 pe-4 text-small;
-
-    &::after {
-      @apply ms-auto;
     }
 
     &:not(.is-ready) {
@@ -89,37 +69,110 @@
     }
   }
 
-  /* Closed, the options take no height and cannot be seen, read or reached, but keep their width. */
-  .color-scheme-group {
-    @apply invisible min-w-0 m-0 p-0 border-0;
-    block-size: 0;
-    overflow: clip;
-
-    @media screen {
-      .color-scheme-disclosure[aria-expanded='true'] + & {
-        @apply visible mt-2;
-        block-size: auto;
-        overflow: visible;
-      }
-    }
-
-    /* The button shows the name of the group. */
-    & legend {
-      @apply sr-only;
-    }
+  .manual-header .color-scheme {
+    @apply ms-auto;
   }
 
   /*
-   * The options are radio buttons of the component (packages/css/components/choice.css,
-   * docs/komponenten/radiobutton.md): `.field-choices` and `.field-choice` around `.field-radio`.
-   * In the header they keep the small text of the button above them. The checked option is the
-   * setting that applies, and choosing it again changes nothing.
+   * The names of the segments are hidden text in their labels, which names each radio button. While
+   * a pointer rests on a segment, or the keyboard focus is on it, its name also shows as a small sign
+   * below it, the tooltip of the symbols without a word (docs/marke/symbole.md). The sign is a
+   * sibling of the label, hidden from screen readers, so that a click on it chooses nothing and
+   * screen readers read the name once. It stands below the start of the first segment, the middle of
+   * the second and the end of the third, so that it stays inside the page at the end of the header,
+   * and clear of the focus ring by 0.5 rem. It stays while the pointer moves onto it, across a
+   * bridge as high as the gap, and Escape hides it until pointer or focus move on (1.4.13). After a
+   * key, the segment with the focus shows its name, also while a pointer rests on another one, until
+   * the pointer moves (`is-keys`): the focus stays the strongest state. On touchscreens, which keep
+   * a pointer on what was tapped, a pointer shows no sign. The sign has the dark roles in both
+   * modes, a dark calm surface with a frame in the color of controls: in light mode it stands out
+   * against the page, and in dark mode no bright area dazzles readers who chose the dark mode. It
+   * is the forerunner of the tooltip component (batch 2b), which will take it over.
    */
-  .color-scheme-option {
-    @apply text-small;
+  .color-scheme-sign {
+    @apply hidden;
+  }
 
-    &:has(> input:checked) {
-      @apply cursor-default;
+  @media screen {
+    .color-scheme:is(.is-keys, :not(:hover)):not(.is-quiet) > .segment:has(> :focus-visible) + .color-scheme-sign,
+    .color-scheme > .segment.is-shown + .color-scheme-sign {
+      @apply block;
+    }
+
+    @media (hover: hover) {
+      .color-scheme:not(.is-keys, .is-quiet) > .segment:hover + .color-scheme-sign,
+      .color-scheme:not(.is-keys, .is-quiet) > .color-scheme-sign:hover {
+        @apply block;
+      }
+    }
+
+    .color-scheme-sign {
+      @apply roles-dark absolute z-20 px-2 py-1 bg-surface-calm text-text font-normal whitespace-normal;
+      @apply border-(length:--dbf-border-hairline) border-border-control;
+      inset-block-start: calc(100% + var(--dbf-focus-halo) + var(--spacing) * 2);
+      inline-size: max-content;
+      /* Inside the window, and inside an example, whose stage is a container: there 100cqi is the
+         width of the stage (below), elsewhere that of the window. */
+      max-inline-size: min(var(--dbf-text-measure-label), calc(100vw - 2 * var(--dbf-layout-gutter-narrow)), 100cqi);
+
+      &::before {
+        position: absolute;
+        inset-inline: 0;
+        inset-block-end: 100%;
+        block-size: calc(var(--dbf-focus-halo) + var(--spacing) * 2 + var(--dbf-border-hairline));
+        content: '';
+      }
+    }
+
+    .segment:first-of-type + .color-scheme-sign {
+      inset-inline-start: 0;
+    }
+
+    .segment:nth-of-type(2) + .color-scheme-sign {
+      inset-inline-start: 50%;
+      translate: calc(-50% * var(--dbf-reading-direction, 1)) 0;
+    }
+
+    .segment:last-of-type + .color-scheme-sign {
+      inset-inline-end: 0;
+    }
+  }
+
+  /* The picture of the switch on the page „Farben“ keeps room below it for the sign with a name, so
+     that the sign stays inside the frame of the example. */
+  .example-stage:has(> .color-scheme) {
+    /* A container, so that the sign with a name, which a long name at 200 % text makes wider than
+       the stage of a phone, wraps inside the frame of the example instead of standing out of it. */
+    container-type: inline-size;
+
+    @media screen and (forced-colors: none) and (scripting: enabled) {
+      @apply pb-16;
+    }
+  }
+
+  /* Where the stage is narrower than the longest name, as on a phone at 200 % text, the sign wraps
+     onto a second line: the picture keeps a line more below it. A container cannot ask its own
+     width, so the room grows on the switch, inside the room of the stage. */
+  @variant @max-narrowest {
+    .example-stage > .color-scheme {
+      @apply mb-4;
+    }
+  }
+
+  /* Where the switch is missing, a sentence in the place of its picture says so. */
+  .color-scheme-missing {
+    @apply hidden m-0;
+
+    @media (scripting: none) {
+      display: block;
+    }
+
+    @media print {
+      display: block;
+    }
+
+    @media (forced-colors: active) {
+      display: block;
     }
   }
 
@@ -133,6 +186,15 @@
   .manual-body {
     @apply page-width grid gap-x-16 lg:grid-cols-[15rem_minmax(0,1fr)];
     @apply xl:grid-cols-[15rem_minmax(0,1fr)_13rem] xl:gap-x-8 xl:max-w-page-wide;
+  }
+
+  /* While the text above changes its height, as when Inter arrives, a browser keeps what people read
+     in its place: it holds on to the first element in the window. Beside the content that would be
+     the column of a navigation, which does not move with the text, and in Chrome a link to a section
+     led up to 430 px too far. Neither navigation is that element. */
+  .chapter-navigation,
+  .page-outline {
+    overflow-anchor: none;
   }
 
   .chapter-navigation {
@@ -149,12 +211,12 @@
 
   /*
    * The disclosures of the manual look the same: the summaries of both navigations on narrow
-   * screens and the button of the switch for light and dark mode. A chevron shows that they open
-   * and close. Its borders follow the reading direction, and so does its turn, so that it points
-   * down, and up when open, in both directions. No specificity of their own (:where), so that each
-   * disclosure can hide itself where it is not needed.
+   * screens, square, because disclosures are no buttons of D-026 (D-064, item 7). A chevron shows
+   * that they open and close. Its borders follow the reading direction, and so does its turn, so that
+   * it points down, and up when open, in both directions. No specificity of their own (:where), so
+   * that each disclosure can hide itself where it is not needed.
    */
-  :where(.chapter-disclosure > summary, .page-outline-disclosure > summary, .color-scheme-disclosure) {
+  :where(.chapter-disclosure > summary, .page-outline-disclosure > summary) {
     @apply flex items-center justify-between gap-4 min-h-12 px-4 border-(length:--dbf-border-control) border-border-control;
     @apply font-semibold cursor-pointer list-none;
 
@@ -174,11 +236,7 @@
     }
   }
 
-  :where(
-      .chapter-disclosure[open] > summary,
-      .page-outline-disclosure[open] > summary,
-      .color-scheme-disclosure[aria-expanded='true']
-    )::after {
+  :where(.chapter-disclosure[open] > summary, .page-outline-disclosure[open] > summary)::after {
     @apply translate-y-1/4;
     rotate: calc(225deg * var(--dbf-reading-direction));
   }
@@ -193,10 +251,11 @@
    * that an entry cut there ends at the line and is never crossed by it. Covers in the background
    * color move with the entries and hide a line once its end is reached; the cover at the bottom
    * also spans the room after the last entry, so that no line promises entries where only that
-   * room follows. Layout.vue scrolls the link of the current page into view.
+   * room follows. Layout.vue scrolls the link of the current page into view and shortens the box
+   * to whole entries (`--dbf-chapter-height`), so that both lines lie between two of them.
    */
   .chapter-disclosure {
-    @apply lg:sticky lg:top-4 lg:max-h-[calc(100dvh-2rem)] lg:overflow-y-auto;
+    @apply lg:sticky lg:top-4 lg:max-h-[min(100dvh-2rem,var(--dbf-chapter-height,100dvh))] lg:overflow-y-auto;
     @apply lg:-my-2 lg:py-2 lg:-ms-6 lg:ps-6 lg:-me-2 lg:pe-2;
 
     @variant lg {
@@ -238,7 +297,7 @@
     }
 
     & a {
-      @apply flex items-center min-h-(--dbf-target-web) py-1 ps-4 -ms-4 border-s-4 border-transparent text-small no-underline text-text;
+      @apply flex items-center min-h-(--dbf-target-web) py-1 ps-3 -ms-4 border-s-(length:--dbf-border-accent) border-transparent text-small no-underline text-text;
 
       &:hover {
         @apply underline text-link-hover;
@@ -272,7 +331,7 @@
     }
 
     & a {
-      @apply flex items-center min-h-(--dbf-target-web) py-1 ps-4 -ms-4 border-s-4 border-transparent no-underline text-text;
+      @apply flex items-center min-h-(--dbf-target-web) py-1 ps-3 -ms-4 border-s-(length:--dbf-border-accent) border-transparent no-underline text-text;
 
       &:hover {
         @apply underline text-link-hover;
@@ -357,7 +416,7 @@
   /*
    * A proposal that the association has not decided yet, with everything that belongs to it: a
    * dashed line at its start, like a pencil line, sets it apart from the rules around it and shows
-   * where it ends. The label „Vorschlag – noch nicht beschlossen.“ says the same in words. Notices
+   * where it ends. A label that starts with „Vorschlag“ says the same in words. Notices
    * and quotations have solid lines; the dashes keep the proposal from looking like either.
    */
   .proposal {
@@ -388,19 +447,25 @@
     @apply print:break-inside-avoid;
   }
 
+  /* An example after a table shows what the whole table says: it keeps the distance of two examples,
+     not that of a paragraph and its example. */
+  :is(.prose, .prose > div:only-child:not([class])) > .table-scroll + .example {
+    @apply mt-8;
+  }
+
   .example-stage {
     /* Narrow screens: room for the example itself, so that long German words fit (D-017). A screen
        narrower than 20 rem, which happens only with enlarged text, such as a phone at 200 % text,
        keeps 0.5 rem, as cards and code samples do: 1 rem on each side would take a fifth of the
        column. */
-    @apply p-4 sm:p-8 max-[20rem]:p-2;
+    @apply p-4 sm:p-8 max-narrow:p-2;
     /* Examples print with their surfaces, so that shapes such as buttons stay recognizable. */
     print-color-adjust: exact;
 
     /* Cards cast their shadow to the end and below, 0.5 rem deep under a pointer: there the stage
        keeps room for it, so that the shadow never runs into the frame of the stage. */
     &:has(.card-list) {
-      @apply max-[20rem]:pe-3 max-[20rem]:pb-3;
+      @apply max-narrow:pe-3 max-narrow:pb-3;
     }
   }
 
@@ -457,16 +522,18 @@
     @apply print:hidden;
   }
 
-  /* Short inline code of the manual's Markdown (set by the renderer in config.ts): no break after
-     a hyphen inside `---:` or `icon-close`. */
-  .code-short {
-    @apply whitespace-nowrap;
+  /* Short inline code of the manual's Markdown and the name of an ARIA attribute before its value,
+     such as `aria-required` (set by the renderer in config.ts): no break after a hyphen inside
+     `---:` or `icon-close`. In a window narrower than 20 rem, such as a phone at 200 % text size,
+     it may be wider than its line and breaks there. The same holds for a number with a hyphen, a
+     range of numbers and „E-Mail“ in the words of a link (also config.ts). */
+  .code-short,
+  .unbroken {
+    @apply whitespace-nowrap max-narrow:whitespace-normal;
   }
 
-  /* The prefix of a custom property in longer code, such as `--dbf-`, and the name of an ARIA
-     attribute before its value, such as `aria-required`: neither breaks at its hyphens (set by the
-     renderer in config.ts; in code samples only the prefix, since a long name would not fit a row
-     on a phone at 200 % text). */
+  /* The prefix of a custom property in longer code, such as `--dbf-`: it never breaks at its
+     hyphens (set by the renderer in config.ts, also in code samples). */
   .code-prefix {
     @apply whitespace-nowrap;
   }
@@ -478,8 +545,53 @@
     @apply whitespace-nowrap;
   }
 
+  /* A name of the design system in a code sample – a class, a component or a token (D-079,
+     code-colors.ts): the blue of the logo, and semibold, so that it stands out without its color as
+     well, in a contrast theme and on paper. In the code font every weight is equally wide. */
+  .code-own-name {
+    @apply text-code-own-name font-semibold;
+  }
+
+  /* A word in one of the colors of code on the surface of code samples, for the table of these
+     colors: in those of light or of dark mode, whatever the mode of the page. Like a swatch it keeps
+     them in contrast themes and on paper. Screen readers skip it: the first column names the word. */
+  .code-specimen {
+    @apply block w-fit mb-2 px-2 py-1 border border-border bg-surface-code;
+    forced-color-adjust: none;
+    print-color-adjust: exact;
+  }
+
+  /* The word of a specimen stands on one line with the words beside it, not lower by the room in
+     its box. */
+  tr:has(.code-specimen) > td {
+    @apply align-baseline;
+  }
+
+  /* The name of its color and its values each stay whole on a line. In a narrow window they may
+     wrap, so that „Himbeerrot 700“ breaks before the number and not inside it. */
+  td:has(> .code-specimen) {
+    @apply whitespace-nowrap max-narrow:whitespace-normal;
+  }
+
+  /* Where the rows stack, the box keeps clear of the label above it. */
+  @variant @max-table-columns {
+    .code-specimen {
+      @apply mt-1;
+    }
+  }
+
+  .code-specimen-light {
+    @apply roles-light;
+  }
+
+  .code-specimen-dark {
+    @apply roles-dark;
+  }
+
+  /* Its line spans the example, its text keeps the reading measure. */
   .example-caption {
-    @apply m-0 px-4 py-2 border-t border-border text-small text-text-muted;
+    @apply m-0 px-4 py-2 border-t border-border text-small text-text-muted text-pretty;
+    padding-inline-end: max(calc(var(--spacing) * 4), 100% - var(--dbf-text-measure-reading) - var(--spacing) * 4);
   }
 
   /* The part of a caption that describes the example on paper, where dark surfaces turn white and
@@ -506,18 +618,57 @@
   }
 
   /* The tables of all symbols share one grid, so that their columns line up from table to table:
-     the meaning with its class (whose longest name, icon-audio-description, needs the first
+     the meaning with its class (whose longest name, icon-color-scheme-device, needs the first
      width), the shape, the note. In a region narrower than 36 rem the rows stack (layout.css). */
-  @container (width >= 36rem) {
+  @variant @table-columns {
     .symbol-table table {
       @apply table-fixed;
 
       & :is(th, td):nth-child(1) {
-        @apply w-56;
+        @apply w-64;
       }
 
       & :is(th, td):nth-child(2) {
         @apply w-52;
+      }
+    }
+  }
+
+  /* The tables of all components share one grid too: the name, with room for the longest
+     („Segmented Button“) on one line, the status, the purpose, which leaves no word alone in its
+     last line. */
+  .component-table td {
+    @apply text-pretty;
+  }
+
+  @variant @table-columns {
+    .component-table {
+      @apply table-fixed;
+
+      & :is(th, td):nth-child(1) {
+        @apply w-50;
+      }
+
+      & :is(th, td):nth-child(2) {
+        @apply w-22;
+      }
+    }
+  }
+
+  /* Where the rows stack, the name of a component stands above its entry like a title: a label
+     above every name would only repeat itself. The status stands beside its label. */
+  @variant @max-table-columns {
+    .table-scroll .component-table {
+      & td:nth-child(1) {
+        @apply font-semibold;
+      }
+
+      & td:nth-child(1)::before {
+        content: none;
+      }
+
+      & td:nth-child(2)::before {
+        @apply inline me-2;
       }
     }
   }
@@ -558,15 +709,16 @@
     @apply xl:grid-cols-4;
   }
 
-  /* A token name breaks only after its prefix, never inside its parts. */
+  /* A token name breaks only after its prefix, never inside its parts, unless a part is wider than
+     its line, as on a phone at 200 % text size. */
   .token-name > span {
-    @apply whitespace-nowrap;
+    @apply whitespace-nowrap max-narrow:whitespace-normal;
   }
 
   /* In a swatch the name always breaks after its prefix, so that the lines of neighbouring cards
      line up. An inline block, not two blocks: copied, the name stays one word. */
   .swatch .token-name {
-    @apply inline-block w-min;
+    @apply inline-block w-min max-narrow:w-auto;
   }
 
   .swatch {
@@ -717,7 +869,7 @@
     /* Narrower than 10 rem, which happens only with enlarged text, code, language and notice start
        0.5 rem from the frame, as the words of a card do: at 200 % text, 1 rem on each side would
        take a fifth of a sample on a phone. */
-    @container code-sample (width < 10rem) {
+    @variant @max-narrowest/code-sample {
       & pre {
         @apply px-2;
       }
@@ -748,7 +900,7 @@
 
   /*
    * Button and confirmation: „Kopiert“ keeps its place below the button, at the end, and moves
-   * beside it where the sample is at least 28 rem wide. That holds the longest name in the list of
+   * beside it where the sample is at least 28 rem wide (`container.code-bar`). That holds the longest name in the list of
    * languages (config.ts), „TypeScript“, with confirmation and button on one row, also with the
    * text spacing of 1.4.12 (27.4 rem) and at 200 % text. Every sample of a page switches at the
    * same width, so their bars keep one height; and the room that the hidden confirmation keeps
@@ -759,7 +911,7 @@
     @apply ms-auto grid items-center justify-items-end gap-x-1 print:hidden;
     grid-template-areas: 'button' 'done';
 
-    @container code-sample (width >= 28rem) {
+    @variant @code-bar/code-sample {
       grid-template-areas: 'done button';
     }
 
@@ -801,9 +953,108 @@
     }
   }
 
-  /* On paper, buttons in examples stay visible, so that no example prints as an empty frame. */
-  .example-stage :is(.button, .button-secondary, .button-quiet, .call-to-action) {
+  /* On paper, buttons, toggle buttons and segmented buttons in examples stay visible, so that no
+     example prints as an empty frame. The switch for light and dark mode stays missing there, as in
+     the header. */
+  .example-stage :is(.button, .button-secondary, .button-quiet, .call-to-action, .toggle-button) {
     @apply print:inline-flex;
+  }
+
+  .example-stage .segmented-button:not(.color-scheme) {
+    @apply print:flex;
+  }
+
+  /* Shows toggle buttons and segments as they look under a pointer
+     (packages/css/components/toggle-button.css): a frame in the color of their words, twice as wide
+     as their own, drawn over the divider, and a tint of that color on one that is off, a step deeper
+     in the blue on a toggle button that is on; in contrast themes the wide frame in the color of
+     selection, without a tint, and on one that is on the frame in the text color with a line in the
+     color of text on selection inside it. In an inert stage, on screens and on paper, like the focus
+     demo; a chosen segment and a button that is not available never take it, as on real ones
+     (tests/e2e/toggle-button.e2e.spec.ts compares both). */
+  .demo-pointer:is(.toggle-button, .segment):not(:has(> :disabled, > .segment-control:checked))::after {
+    content: '';
+    @apply absolute pointer-events-none;
+    inset: calc(-1 * var(--dbf-border-control));
+    border: calc(2 * var(--dbf-border-control)) solid var(--dbf-color-role-text);
+    border-radius: inherit;
+  }
+
+  @media (forced-colors: none) {
+    .demo-pointer:is(.toggle-button, .segment):not(:has(> :checked, > :disabled)) {
+      background-color: color-mix(in oklab, var(--dbf-color-role-text) calc(var(--dbf-tint-hover) * 100%), transparent);
+    }
+
+    .demo-pointer.toggle-button:has(> :checked):not(:has(> :disabled)) {
+      @apply bg-selected-hover;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .demo-pointer:is(.toggle-button, .segment):not(:has(> :disabled, > .segment-control:checked))::after {
+      border-color: Highlight;
+    }
+
+    .demo-pointer.toggle-button:has(> :checked):not(:has(> :disabled))::after {
+      border-width: var(--dbf-border-control);
+      border-color: CanvasText;
+      box-shadow: inset 0 0 0 var(--dbf-border-control) HighlightText;
+    }
+
+    /* After a segment that is on, a line in the color of text on selection runs inside its fill
+       along the divider: at its end or, where the two segments stack, at its bottom. */
+    .segment:has(> :checked:enabled):has(+ .segment.demo-pointer > :enabled) {
+      box-shadow: inset calc(-1 * var(--dbf-reading-direction, 1) * var(--dbf-border-control)) 0 0 0 HighlightText;
+    }
+
+    @variant @max-segments-two {
+      .segmented-button:not(:has(.segment > .visually-hidden)) .segment:has(> :checked:enabled):has(+ .segment.demo-pointer > :enabled) {
+        box-shadow: inset 0 calc(-1 * var(--dbf-border-control)) 0 0 HighlightText;
+      }
+    }
+  }
+
+  /* Columns as narrow as on a phone or beside enlarged text, next to each other while there is room:
+     they show how a component uses little space, which a wide window never shows by itself. A line
+     whose ends point down to the column, as in a technical drawing, spans each one below its measure.
+     The measure names the width from which the rule holds („Unter 15 rem“), not that of the column,
+     so that it stays true where the window makes the column narrower still. Where there is room, a
+     column is at most 1 rem narrower than its measure, so that the lines are true to scale. */
+  .demo-columns {
+    @apply flex flex-wrap items-start gap-x-12 gap-y-8 max-narrow:gap-x-8;
+  }
+
+  .demo-column {
+    @apply max-w-full;
+  }
+
+  /* Below `container.segments-three` (30 rem): three segments with words stack. */
+  .demo-column-segments-three {
+    @apply w-116;
+  }
+
+  /* Below `container.segments-symbol-two` (21 rem): two segments with a symbol and words stack. */
+  .demo-column-segments-symbol-two {
+    @apply w-80;
+  }
+
+  /* Below `container.toggle-symbol` (15 rem): toggle buttons leave their symbols out. */
+  .demo-column-toggle-symbol {
+    @apply w-58;
+  }
+
+  /* Below `container.narrowest` (10 rem). */
+  .demo-column-narrowest {
+    @apply w-36;
+  }
+
+  .demo-column-measure {
+    @apply relative mt-0 mb-4 pb-3 text-small text-text-muted text-center;
+
+    &::after {
+      content: '';
+      @apply absolute inset-x-0 bottom-0 h-2 border-x border-t border-border-control;
+    }
   }
 
   /* Shows the focus indicator statically, so that screenshots and print show the focus state. The
@@ -813,9 +1064,9 @@
     @apply focus-ring;
   }
 
-  /* A link in running text shows the fill instead (D-073). */
+  /* A link in running text shows the ring at the size of text (D-077). */
   a.demo-focus {
-    @apply in-running-text:focus-fill;
+    @apply in-running-text:focus-ring-in-text;
   }
 
   /* Shows a link as it looks visited, and keeps a link new where the reader has visited its target:
@@ -924,6 +1175,8 @@
   /* A book page in Literata: running head and folio in Inter, title and running text in the serif. */
   .serif-specimen {
     @apply mx-auto max-w-reading px-6 py-8 sm:px-12 sm:py-12 border border-border;
+    /* A window narrower than 20 rem has no room for the margins of a book page. */
+    @apply max-narrow:p-0 max-narrow:border-0;
     font-family: 'Literata Text', Georgia, serif;
 
     & p {
@@ -966,6 +1219,11 @@
     @apply leading-display text-heading;
     font-family: 'Literata Text', Georgia, serif;
     font-size: clamp(var(--dbf-text-size-min-figure), 2rem + 3vw, var(--dbf-text-size-figure));
+
+    /* In a window narrower than 20 rem the word takes its size from the window and stays whole. */
+    @variant max-narrow {
+      font-size: 15vw;
+    }
   }
 
   .serif-comparison-word-display {

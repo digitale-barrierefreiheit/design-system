@@ -17,8 +17,10 @@
  * - `.button-backward` (with any of the above): rounded at the leading end, for actions that go
  *   back, e.g. "Zurück"; on `.call-to-action` the arrow points back and stands first.
  * - `.button-nondirectional` (with a button, not the default): rounded at both ends, for actions
- *   without a direction, e.g. filters or toggles. Never with `.call-to-action`, which always
- *   leads somewhere.
+ *   without a direction, e.g. „Filter zurücksetzen“. Never with `.call-to-action`, which always
+ *   leads somewhere. A button that stays on until it is switched off is a toggle button, and one of
+ *   several of which one is on a segment of a segmented button (toggle-button.css, D-074): a
+ *   `<label>` drawn like a button without a direction, around a checkbox or a radio button.
  * - `.actions`: a row of buttons and calls to action that wraps on narrow screens.
  * - States: `:hover`, `:active`, `:focus-visible`, `:disabled` / `[aria-disabled="true"]`,
  *   `[aria-busy="true"]` (loading). A button that is not available keeps the look of its variant
@@ -79,7 +81,9 @@
     @apply bg-transparent text-link border-border-control;
 
     &:hover {
-      @apply text-link-hover border-link-hover bg-[color-mix(in_oklab,var(--dbf-color-role-link)_8%,transparent)];
+      @apply text-link-hover border-link-hover;
+      /* A tint of the color of its words (`tint.hover`), as toggle buttons take under a pointer. */
+      background-color: color-mix(in oklab, var(--dbf-color-role-link) calc(var(--dbf-tint-hover) * 100%), transparent);
     }
 
     &:disabled,

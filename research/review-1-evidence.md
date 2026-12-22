@@ -9,7 +9,7 @@
 - **Contrast.** Contrast is computed with the WCAG 2.2 formula: relative luminance with the 0.04045 threshold, and the ratio (L1 + 0.05) / (L2 + 0.05). DIN 32975 uses the Michelson contrast K = (Lh − Ld) / (Lh + Ld). It is given without and with the 0.05 flare term that WCAG adds. For print, sRGB luminance only stands in for the reflectance of the printed colour.
 - **Open points.** Whatever could not be confirmed is marked as such and listed in § 7.
 
-The scratch scripts are temporary: `/tmp/claude-1000/-home-verein-dev-design-system/5adbc549-87e1-407a-9af7-5c5d5c704156/scratchpad/evidence/scripts/`.
+The scratch scripts were temporary and are not part of the repository.
 
 ---
 

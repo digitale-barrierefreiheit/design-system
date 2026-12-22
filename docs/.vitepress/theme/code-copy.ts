@@ -3,7 +3,7 @@
  * writes it into each sample (config.ts); it needs JavaScript and a clipboard and is hidden
  * without them (manual.css). A click copies the code as plain text. „Kopiert“ appears beside the
  * button, or below it in a narrow sample, and stays until the reader copies again, in this sample
- * or another: like a notice, it never disappears by itself (docs/komponenten/meldung.md). The
+ * or another: like a notice, it never disappears by itself (docs/komponenten/notice.md). The
  * status line of the page says the same for screen readers, which would not notice the copy. When the browser
  * refuses the clipboard, the script selects the code and copies the selection instead; only when
  * that fails too does a notice of the type „Fehler“ appear below the bar, with the code still

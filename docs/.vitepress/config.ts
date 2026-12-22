@@ -6,6 +6,8 @@
  */
 import { defineConfig } from 'vitepress'
 import tailwindcss from '@tailwindcss/vite'
+import { CODE_THEME, recolor } from './code-colors.ts'
+import { writeRedirects } from './redirects.ts'
 import { adaptMediaQuery, showStoredColorSchemeEarly } from './theme/color-scheme.ts'
 
 /**
@@ -43,7 +45,49 @@ function withBaseInHtml(html: string): string {
   return html.replace(/(<a\b[^>]*?\shref=")\/(?!\/)/g, `$1${base}`)
 }
 
-/** Sidebar of the manual: chapters and their pages, in reading order. */
+/** Tags that end the text of a link's block: what stands behind them follows no link. */
+const BLOCK_TAG = /<\/?(?:p|div|section|ul|ol|li|dl|dt|dd|table|tr|td|th|figure|figcaption|blockquote|h[1-6])\b/i
+
+/** Text that nobody sees on a screen: for screen readers only, or on paper only. */
+const HIDDEN_ON_SCREENS = /<span class="(?:visually-hidden|example-on-paper)"[^>]*>[\s\S]*?<\/span>/gi
+
+/**
+ * Tells what follows a link in its text. The focus ring of a link in running text lies close to it
+ * before a space and leaves room for a punctuation mark (`focus-ring-in-text` in the CSS package,
+ * D-077), and CSS cannot see the text after an element.
+ *
+ * @param html - What stands behind the link, up to the end of its block or beyond.
+ * @returns "space" where a space or nothing follows, "punctuation" for a mark that fits into the
+ *   room, nothing for any other character.
+ */
+function followedBy(html: string): 'space' | 'punctuation' | undefined {
+  const text = html
+    .split(BLOCK_TAG)[0]
+    .replace(HIDDEN_ON_SCREENS, '')
+    .replace(/<br\b[^>]*>|&nbsp;|&#160;|&#8239;/gi, ' ')
+    .replace(/<[^>]*>/g, '')
+  if (/^(?:\s|$)/.test(text)) return 'space'
+  return /^[.,:;!)]/.test(text) ? 'punctuation' : undefined
+}
+
+/**
+ * Writes what follows a link into `data-followed-by` of every link in a piece of raw HTML.
+ *
+ * @param html - Raw HTML from a Markdown page.
+ * @returns The HTML with the attribute on each `<a>` whose follower is known.
+ */
+function withFollowersInHtml(html: string): string {
+  return html.replace(/<a\b[^>]*>[\s\S]*?<\/a>/gi, (link: string, start: number) => {
+    const follower = followedBy(html.slice(start + link.length))
+    return follower ? link.replace(/^<a\b/i, `<a data-followed-by="${follower}"`) : link
+  })
+}
+
+/**
+ * Sidebar of the manual: chapters and their pages, in reading order. The components carry their
+ * English names (D-076); a name that is no German word says so with `lang`, so that screen readers
+ * pronounce it right (3.1.2).
+ */
 const sidebar = [
   {
     text: 'Einstieg',
@@ -74,13 +118,15 @@ const sidebar = [
     text: 'Komponenten',
     items: [
       { text: 'Übersicht', link: '/komponenten/' },
-      { text: 'Button', link: '/komponenten/button' },
+      { text: 'Card', link: '/komponenten/card', lang: 'en' },
+      { text: 'Notice', link: '/komponenten/notice', lang: 'en' },
       { text: 'Link', link: '/komponenten/link' },
-      { text: 'Meldung', link: '/komponenten/meldung' },
-      { text: 'Textfeld', link: '/komponenten/textfeld' },
+      { text: 'Button', link: '/komponenten/button' },
+      { text: 'Text Field', link: '/komponenten/text-field', lang: 'en' },
       { text: 'Checkbox', link: '/komponenten/checkbox' },
-      { text: 'Radiobutton', link: '/komponenten/radiobutton' },
-      { text: 'Karte', link: '/komponenten/karte' },
+      { text: 'Toggle Button', link: '/komponenten/toggle-button', lang: 'en' },
+      { text: 'Segmented Button', link: '/komponenten/segmented-button', lang: 'en' },
+      { text: 'Radio Button', link: '/komponenten/radio-button', lang: 'en' },
     ],
   },
 ]
@@ -114,45 +160,6 @@ function splitSeparators(text: string): { html: boolean; content: string }[] {
     if (index % 2 === 1) return [{ html: true, content: SEPARATORS[piece as keyof typeof SEPARATORS].markup }]
     return piece ? [{ html: false, content: piece }] : []
   })
-}
-
-/**
- * Colors of code samples: Shiki writes the color role of each token into the page, so that the
- * colors follow light and dark mode, print and the reader's choice like every other color, and
- * reach 7 : 1 on the surface of code (tests/unit/contrast.spec.ts). Keywords and the names of
- * elements and properties take `code-keyword`, comments `text-muted`; everything else keeps the
- * color of text, values and punctuation too: yellow never carries text on light surfaces and
- * stays a small accent in dark mode, as in the focus indicator; amber belongs to warnings
- * (docs/marke/farben.md). The colors structure the code; they carry nothing that the code does not
- * show. In a Vue template, a component is an element like any other and takes its color. Calls in
- * Kotlin and Swift keep the color of text: their grammars give a component, any other function
- * and, in Swift, an argument label the same scope, so blue there would mark labels that HTML and
- * Vue leave plain (design-critic, round 2).
- */
-const CODE_THEME = {
-  name: 'dbf-color-roles',
-  type: 'light' as const,
-  colors: {
-    'editor.foreground': 'var(--dbf-color-role-text)',
-    'editor.background': 'var(--dbf-color-role-surface-code)',
-  },
-  tokenColors: [
-    { settings: { foreground: 'var(--dbf-color-role-text)' } },
-    {
-      scope: ['comment', 'punctuation.definition.comment'],
-      settings: { foreground: 'var(--dbf-color-role-text-muted)' },
-    },
-    {
-      scope: ['keyword', 'storage', 'entity.name.tag', 'support.class.component', 'support.type.property-name', 'keyword.control.at-rule'],
-      settings: { foreground: 'var(--dbf-color-role-code-keyword)' },
-    },
-    // Operators, units and arrows keep the color of text, although their scopes start like
-    // those of keywords. Punctuation inside a colored token takes its color: the `@` of `@apply`.
-    {
-      scope: ['keyword.operator', 'keyword.other.unit', 'storage.type.function.arrow'],
-      settings: { foreground: 'var(--dbf-color-role-text)' },
-    },
-  ],
 }
 
 /** Names of the languages of code samples, as the bar above a sample shows them. */
@@ -392,7 +399,7 @@ function titleHtml(inline: TableToken | undefined): string {
       return ''
     })
     .join('')
-  return html.replace(/\u00ad|&shy;/g, '').replace(/[ \t\n]+/g, ' ').trim()
+  return html.replace(/[\u00ad\u2060]|&shy;/g, '').replace(/[ \t\n]+/g, ' ').trim()
 }
 
 /** A heading in the page data of VitePress, with the title as HTML that the theme renders. */
@@ -410,20 +417,45 @@ interface PageHeader {
  * the word before it („Leitfaden G003“), and a single capital with its hyphen stays with the word
  * after it („E-Mail“): a lone letter at the end of a line is poor typesetting.
  *
+ * A hyphen and the dash of a range need an invisible character after them, the word joiner. The
+ * name of a link or a control goes without it: whoever says „E-Mail“ to voice control would
+ * otherwise name something else than the page does. In a link of Markdown, such as the title of a
+ * source, an element keeps them whole instead (UNBROKEN).
+ *
  * @param text - Plain text.
+ * @param isName - Whether the text names a link or a control.
  * @returns The text with no-break spaces.
  */
-function keepTogether(text: string): string {
-  return text
+function keepTogether(text: string, isName = false): string {
+  const spaced = text
     .replace(/ – /g, '\u00a0– ')
-    .replace(/(?<=\d)–(?=\d)/g, '–\u2060')
     .replace(/(?<=\b(?:Blau|Gelb|Neutral|Rot|Grün|Bernstein)) (?=\d)/g, '\u00a0')
     .replace(/(?<=\b[CMY]\d{1,3}) (?=[MYK]\d)/g, '\u00a0')
     .replace(/(?<=\bDIN) (?=(?:SPEC|EN|ISO)\b)/g, '\u00a0')
     .replace(/(?<=\b(?:DIN|EN|ISO|IEC|SPEC)) (?=\d)/g, '\u00a0')
-    .replace(/(?<=\d)-(?=\d)/g, '-\u2060')
     .replace(/(?<=\p{L}) (?=\p{Lu}\d{3}\b)/gu, '\u00a0')
+  if (isName) return spaced
+  return spaced
+    .replace(/(?<=\d)[–-](?=\d)/g, '$&\u2060')
     .replace(/(?<=(?<![\p{L}\p{N}])\p{Lu})-(?=\p{L})/gu, '-\u2060')
+}
+
+/** What stays whole in the words of a link: a number with a hyphen, a range, and „E-Mail“. */
+const UNBROKEN = /(\d+[–-]\d+|(?<![\p{L}\p{N}])\p{Lu}-\p{L}+)/gu
+
+/** Start and end tags of the elements whose text names a link or a control. */
+const NAMING_TAG = /^<(\/?)(?:a|button|label|legend|summary)\b/i
+
+/**
+ * Tells how the depth inside such elements changes at a tag.
+ *
+ * @param tag - A tag of HTML.
+ * @returns 1 at a start tag, -1 at an end tag, 0 at every other tag.
+ */
+function namingDepth(tag: string): number {
+  const [found, slash] = NAMING_TAG.exec(tag) ?? []
+  if (found === undefined) return 0
+  return slash ? -1 : 1
 }
 
 /**
@@ -434,7 +466,11 @@ function keepTogether(text: string): string {
  * @returns The HTML with no-break spaces in its text.
  */
 function keepTogetherInHtml(html: string): string {
-  return html.replace(/(<[^>]*>)|([^<]+)/g, (_match, tag?: string, text?: string) => tag ?? keepTogether(text ?? ''))
+  let depth = 0
+  return html.replace(/(<[^>]*>)|([^<]+)/g, (_match, tag?: string, text?: string) => {
+    depth += namingDepth(tag ?? '')
+    return tag ?? keepTogether(text ?? '', depth > 0)
+  })
 }
 
 /**
@@ -518,6 +554,10 @@ export default defineConfig({
     codeTransformers: [
       {
         name: 'dbf-code-sample',
+        // The names of the design system, and the words whose color a grammar misses (D-079).
+        tokens(lines) {
+          return recolor(lines, this.source, this.options.lang)
+        },
         pre(node) {
           // The block's inline colors would cover the surface of the sample, which the manual's
           // CSS sets; the colors of the tokens come from the theme.
@@ -651,7 +691,7 @@ export default defineConfig({
           .replace(/(?<=\w)\.(?=[A-Za-z])/g, '.<wbr>')
           .replace(/(?<=[a-z])(?=[A-Z])/g, '<wbr>')
           .replace(/^--[a-z]+-/, (prefix) => `<span class="code-prefix">${prefix}</span>`)
-          .replace(/^aria-[a-z]+(?==)/, (name) => `<span class="code-prefix">${name}</span><wbr>`)
+          .replace(/^aria-[a-z]+(?==)/, (name) => `<span class="code-short">${name}</span><wbr>`)
         return html.slice(0, start) + breakable + html.slice(end)
       }
 
@@ -674,10 +714,27 @@ export default defineConfig({
         for (const block of state.tokens) {
           if (block.type === 'html_block') block.content = keepTogetherInHtml(block.content)
           if (block.type !== 'inline' || !block.children) continue
-          for (const token of block.children) {
-            if (token.type === 'text') token.content = keepTogether(token.content)
-            if (token.type === 'html_inline') token.content = keepTogetherInHtml(token.content)
-          }
+          const piece = (type: 'text' | 'html_inline', content: string) =>
+            Object.assign(new state.Token(type, '', 0), { content })
+          let links = 0
+          let depth = 0
+          block.children = block.children.flatMap((token) => {
+            if (token.type === 'link_open' || token.type === 'link_close') links += token.nesting
+            if (token.type === 'html_inline') depth += namingDepth(token.content)
+            if (token.type !== 'text') return [token]
+            token.content = keepTogether(token.content, links + depth > 0)
+            // Controls of raw HTML keep their words in one piece: many are flex boxes, which would
+            // set a word and an element inside it apart.
+            if (links === 0) return [token]
+            // The parts at odd places are the ones that stay whole.
+            return token.content
+              .split(UNBROKEN)
+              .flatMap((part, index) =>
+                index % 2 === 0
+                  ? [piece('text', part)]
+                  : [piece('html_inline', '<span class="unbroken">'), piece('text', part), piece('html_inline', '</span>')],
+              )
+          })
         }
       })
 
@@ -729,6 +786,31 @@ export default defineConfig({
           }
           open.attrJoin('class', 'link-list')
         })
+      })
+
+      // What follows each link, in Markdown and in raw HTML (followedBy). Runs after the symbols and
+      // the hidden texts of links are in place.
+      md.core.ruler.push('link-followers', (state) => {
+        const isOpen = (token: { type: string; content: string }) =>
+          token.type === 'link_open' || (token.type === 'html_inline' && /^<a\b/i.test(token.content))
+        const isClose = (token: { type: string; content: string }) =>
+          token.type === 'link_close' || (token.type === 'html_inline' && /^<\/a>/i.test(token.content))
+        for (const block of state.tokens) {
+          if (block.type === 'html_block') block.content = withFollowersInHtml(block.content)
+          if (block.type !== 'inline' || !block.children) continue
+          const children = block.children
+          children.forEach((open, start) => {
+            if (!isOpen(open)) return
+            const end = children.findIndex((token, index) => index > start && isClose(token))
+            const after = children
+              .slice(end + 1)
+              .map((token) => (/^(?:soft|hard)break$/.test(token.type) ? ' ' : token.content))
+            const follower = followedBy(after.join(''))
+            if (!follower) return
+            if (open.type === 'link_open') open.attrSet('data-followed-by', follower)
+            else open.content = open.content.replace(/^<a\b/i, `<a data-followed-by="${follower}"`)
+          })
+        }
       })
 
       // Root-relative links of raw HTML get the base path, as Markdown links do (D-055).
@@ -789,4 +871,6 @@ export default defineConfig({
   vite: {
     plugins: [tailwindcss()],
   },
+  // Published addresses that have changed keep leading to their pages.
+  buildEnd: ({ outDir }) => writeRedirects(outDir, base),
 })

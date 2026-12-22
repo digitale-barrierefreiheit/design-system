@@ -24,4 +24,5 @@
 @import './components/notice.css';
 @import './components/field.css';
 @import './components/choice.css';
+@import './components/toggle-button.css';
 @import './components/card.css';

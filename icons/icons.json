@@ -1,5 +1,5 @@
 {
-  "$description": "Symbols of the design system (docs/marke/symbole.md), named by meaning, never by shape: one meaning, one symbol (WCAG 3.2.4). Sources: 'tabler:<glyph>' from @tabler/icons (outline, MIT; D-048) or 'own:<file>' from icons/own/. 'mirror' marks symbols that follow the reading direction. 'de' is the German name, used where a symbol needs a text alternative. Generated outputs: scripts/build-icons.mjs.",
+  "$description": "Symbols of the design system (docs/marke/symbole.md), named by meaning, never by shape: one meaning, one symbol (WCAG 3.2.4). Sources: 'tabler:<glyph>' from @tabler/icons (outline, MIT; D-048) or 'own:<file>' from icons/own/. 'mirror' marks symbols that follow the reading direction. 'de' is the German name, used where a symbol needs a text alternative. A symbol with 'status': 'proposed' waits for a decision of the association ('decision'): it keeps its utility for the examples of the manual and is marked as proposed in every output, but stays out of the list of classes that every build of the CSS package contains. Generated outputs: scripts/build-icons.mjs.",
   "icons": [
     { "name": "close", "source": "tabler:x", "de": "Schließen" },
     { "name": "search", "source": "tabler:search", "de": "Suchen" },
@@ -22,6 +22,9 @@
     { "name": "keyboard", "source": "tabler:keyboard", "de": "Tastatur" },
     { "name": "text-size", "source": "tabler:text-size", "de": "Schriftgröße" },
     { "name": "contrast", "source": "tabler:contrast", "de": "Kontrast" },
+    { "name": "color-scheme-light", "source": "tabler:sun", "de": "Hell" },
+    { "name": "color-scheme-device", "source": "tabler:device-desktop", "de": "Wie dein Gerät" },
+    { "name": "color-scheme-dark", "source": "tabler:moon", "de": "Dunkel" },
     { "name": "status-error", "source": "own:status-error", "de": "Fehler" },
     { "name": "status-warning", "source": "own:status-warning", "de": "Achtung" },
     { "name": "status-info", "source": "own:status-info", "de": "Hinweis" },

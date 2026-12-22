@@ -9,6 +9,7 @@ import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { Content, useData, useRoute, withBase } from 'vitepress'
 import ColorSchemeSwitch from './components/ColorSchemeSwitch.vue'
 import { clearStatus, copyAsPlainCode, copyCode } from './code-copy'
+import { switchOnEnter } from './enter-key'
 
 /** A link of the chapter navigation. */
 interface ChapterLink {
@@ -16,6 +17,8 @@ interface ChapterLink {
   text: string
   /** Path of the page. */
   link: string
+  /** Language of the text, where it is not German: the English name of a component (D-076). */
+  lang?: string
 }
 
 /** A chapter of the manual with its pages. */
@@ -48,6 +51,24 @@ const route = useRoute()
 const chapters = computed<Chapter[]>(() => theme.value.sidebar ?? [])
 
 /**
+ * Opens or closes one of the two navigations and keeps the content where the reader sees it: on a
+ * phone, a link to a section led two windows too far in WebKit once the scripts had arrived and
+ * closed the navigations above the content. Other browsers hold the place themselves
+ * (`overflow-anchor`), but none of them moves the page again after this function has done it. At the
+ * top of the page nothing scrolls, and the content moves up to the header.
+ *
+ * @param disclosure - The navigation, if the page shows it.
+ * @param open - Whether it is open from now on.
+ */
+function setOpen(disclosure: HTMLDetailsElement | undefined, open: boolean): void {
+  if (!disclosure || disclosure.open === open) return
+  const content = document.getElementById('inhalt')
+  const before = content?.getBoundingClientRect().top ?? 0
+  disclosure.open = open
+  if (content) window.scrollBy({ top: content.getBoundingClientRect().top - before, behavior: 'instant' })
+}
+
+/**
  * The chapter navigation is open in the HTML, so that it works without JavaScript. With
  * JavaScript, it starts closed on narrow screens, so that the content is not pushed far down.
  */
@@ -56,7 +77,7 @@ onMounted(() => {
   const narrow = window.matchMedia('(max-width: 63.99rem)')
   const update = (): void => {
     // On wide screens the summary is hidden, so the navigation must always be open there.
-    if (navigation.value) navigation.value.open = !narrow.matches
+    setOpen(navigation.value, !narrow.matches)
     revealCurrentPage()
   }
   update()
@@ -78,17 +99,73 @@ onMounted(() => {
 function revealCurrentPage(): void {
   const box = navigation.value
   const column = box?.parentElement
-  const link = box?.querySelector('[aria-current="page"]')
-  if (!box || !column || !link || !window.matchMedia('(min-width: 64rem)').matches) return
+  if (!box || !column || !window.matchMedia('(min-width: 64rem)').matches) return
+  box.style.removeProperty('--dbf-chapter-height')
   const start = column.getBoundingClientRect().top + window.scrollY + parseFloat(getComputedStyle(column).paddingTop)
   const overhang = Math.max(0, start - parseFloat(getComputedStyle(box).top))
   box.style.setProperty('--dbf-chapter-room', `${overhang}px`)
-  const shown = Math.min(box.clientHeight, window.innerHeight - start)
-  const item = link.getBoundingClientRect()
-  const itemStart = item.top - box.getBoundingClientRect().top + box.scrollTop
-  // One more line of room, so that the next entry shows that the list goes on.
-  if (itemStart + 2 * item.height > box.scrollTop + shown) box.scrollTop = itemStart + 2 * item.height - shown
-  else if (itemStart - item.height < box.scrollTop) box.scrollTop = Math.max(0, itemStart - item.height)
+  const link = box.querySelector('[aria-current="page"]')
+  if (link) {
+    const shown = Math.min(box.clientHeight, window.innerHeight - start)
+    const item = link.getBoundingClientRect()
+    const itemStart = item.top - box.getBoundingClientRect().top + box.scrollTop
+    // One more line of room, so that the next entry shows that the list goes on.
+    if (itemStart + 2 * item.height > box.scrollTop + shown) box.scrollTop = itemStart + 2 * item.height - shown
+    else if (itemStart - item.height < box.scrollTop) box.scrollTop = Math.max(0, itemStart - item.height)
+  }
+  fitChapterNavigation()
+}
+
+/**
+ * Lets both edges of the chapter navigation lie between two entries while its list is longer than
+ * its box: the lines there show that the list goes on, and a line through the letters of an entry
+ * looks like a fault. The list moves on to the start of the next entry, by less than an entry, and
+ * the box ends after the last entry that is whole. Scrolled by hand, the list stops where people
+ * leave it.
+ */
+function fitChapterNavigation(): void {
+  const box = navigation.value
+  if (!box || !window.matchMedia('(min-width: 64rem)').matches) return
+  box.style.removeProperty('--dbf-chapter-height')
+  const end = box.scrollHeight
+  if (end <= box.clientHeight + 1) return
+  const origin = box.getBoundingClientRect().top - box.scrollTop
+  // The padding of the box holds the focus ring of an entry at its edge.
+  const padding = parseFloat(getComputedStyle(box).paddingTop)
+  const entries = [...box.querySelectorAll('.chapter-title, .chapter a')].map((entry) => {
+    const { top, bottom } = entry.getBoundingClientRect()
+    return { start: top - origin - padding, end: bottom - origin + padding }
+  })
+  // Half a pixel of tolerance: browsers round the place of a list that has scrolled.
+  const next = entries.find(({ start }) => start >= box.scrollTop - 0.5)
+  const from = box.scrollTop > 0 && next ? next.start : box.scrollTop
+  const last = entries.filter((entry) => entry.end <= from + box.clientHeight + 0.5).at(-1)
+  const to = from + box.clientHeight >= end - 1 || !last ? end : last.end
+  box.style.setProperty('--dbf-chapter-height', `${to - from}px`)
+  box.scrollTop = from
+}
+
+/**
+ * Fits the chapter navigation again, at most once per frame: when the window changes its height, and
+ * when an entry does, such as one that wraps until Inter arrives.
+ */
+let fitFrame = 0
+function fitChapterNavigationLater(): void {
+  cancelAnimationFrame(fitFrame)
+  fitFrame = requestAnimationFrame(fitChapterNavigation)
+}
+let chapterObserver: ResizeObserver | undefined
+
+/**
+ * Places the list of the chapter navigation once more when the fonts are there. Before that, entries
+ * that wrap push the link of the current page down, and the list would stay scrolled by an entry or
+ * two although the link has room without that. As soon as people use the list, it stays where it is.
+ */
+let chaptersInUse = false
+function placeChapterNavigation(): void {
+  if (!navigation.value || chaptersInUse) return
+  navigation.value.scrollTop = 0
+  revealCurrentPage()
 }
 
 /**
@@ -204,7 +281,7 @@ function onScroll(): void {
  */
 let wideScreen: MediaQueryList | undefined
 function placeOutline(): void {
-  if (outlineDisclosure.value && wideScreen) outlineDisclosure.value.open = wideScreen.matches
+  if (wideScreen) setOpen(outlineDisclosure.value, wideScreen.matches)
 }
 
 /**
@@ -258,16 +335,25 @@ function watchRegions(): void {
  * every field until a check; unchecked, it is disabled again and carries no such state (D-071).
  * Without JavaScript the field stays unavailable.
  *
- * @param event - A change anywhere on the page.
+ * @param box - The checkbox.
  */
-function enableField(event: Event): void {
-  const box = event.target
-  if (!(box instanceof HTMLInputElement) || !box.dataset.enables) return
-  const field = document.getElementById(box.dataset.enables)
+function enableField(box: HTMLInputElement): void {
+  const field = document.getElementById(box.dataset.enables ?? '')
   if (!(field instanceof HTMLInputElement)) return
   field.disabled = !box.checked
   if (box.checked) field.setAttribute('aria-invalid', 'false')
   else field.removeAttribute('aria-invalid')
+}
+/** Somebody has changed a checkbox anywhere on the page. */
+function onChange({ target }: Event): void {
+  if (target instanceof HTMLInputElement && target.dataset.enables) enableField(target)
+}
+/**
+ * After „Zurück“ the browser restores what was checked, without a `change`: the field would stay
+ * unavailable below a checked box. The page shows (`pageshow`) once everything is restored.
+ */
+function restoreFields(): void {
+  document.querySelectorAll<HTMLInputElement>('input[data-enables]').forEach(enableField)
 }
 
 onMounted(() => {
@@ -278,18 +364,31 @@ onMounted(() => {
   }
   // A selection of code copies as the code it shows, in every browser.
   document.addEventListener('copy', copyAsPlainCode)
-  document.addEventListener('change', enableField)
+  document.addEventListener('change', onChange)
+  window.addEventListener('pageshow', restoreFields)
+  document.addEventListener('keydown', switchOnEnter)
   wideScreen = window.matchMedia('(min-width: 80rem)')
   wideScreen.addEventListener('change', placeOutline)
   window.addEventListener('scroll', onScroll, { passive: true })
+  window.addEventListener('resize', fitChapterNavigationLater)
+  chapterObserver = new ResizeObserver(fitChapterNavigationLater)
+  navigation.value?.querySelectorAll('.chapter').forEach((chapter) => chapterObserver?.observe(chapter))
+  for (const use of ['wheel', 'touchstart', 'pointerdown', 'focusin'])
+    navigation.value?.addEventListener(use, () => (chaptersInUse = true), { once: true, passive: true })
+  void document.fonts.ready.then(placeChapterNavigation)
   placeOutline()
   findCurrentSection()
+  restoreFields()
   watchRegions()
 })
 onUnmounted(() => {
   document.removeEventListener('click', copyCode)
   document.removeEventListener('copy', copyAsPlainCode)
-  document.removeEventListener('change', enableField)
+  document.removeEventListener('change', onChange)
+  window.removeEventListener('pageshow', restoreFields)
+  window.removeEventListener('resize', fitChapterNavigationLater)
+  chapterObserver?.disconnect()
+  document.removeEventListener('keydown', switchOnEnter)
   wideScreen?.removeEventListener('change', placeOutline)
   window.removeEventListener('scroll', onScroll)
   regionObserver?.disconnect()
@@ -368,6 +467,7 @@ function isCurrent(link: string): boolean {
             <li v-for="item in chapter.items" :key="item.link">
               <a
                 :href="withBase(item.link)"
+                :lang="item.lang"
                 :aria-current="isCurrent(item.link) ? 'page' : undefined"
                 >{{ item.text }}</a
               >

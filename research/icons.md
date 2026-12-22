@@ -255,6 +255,24 @@ Also checked: MingCute (Apache-2.0, ≈ 4,500, outlined shapes), Carbon (IBM, Ap
 5. **Leichte Sprache:** the link text „Leichte Sprache“. The ETR logo only for publications that meet all of Inclusion Europe's conditions (including named proofreaders). The network's seal only if the association joins and passes its checks.
 6. **Never:** the slashed ear, the puzzle piece, crossed-out people or eyes to mean a disability, the three dots as an icon, and the wheelchair for "accessibility" in general.
 
+### 4.4 A symbol of our own for sign language (added 22 December 2026)
+
+The association lets the agent draft one (D-080). What the drafts rest on:
+
+- **The signs themselves.** In German Sign Language, „gebärden“ is signed with both open hands, all five fingers spread, palms facing each other in front of the chest, swinging ([DW-DGS, entry 1009](https://www.sign-lang.uni-hamburg.de/korpusdict/bags/bag1009.html), University of Hamburg; its strongest level of evidence). „Gebärdensprache“ too uses two open hands with spread fingers in motion ([entry 15](https://www.sign-lang.uni-hamburg.de/korpusdict/bags/bag15.html); medium evidence, more common among younger people). Strong for the form of the signs: the dictionary rests on a corpus of conversations between Deaf people. Its pictures are all rights reserved: looked at, nothing copied.
+- **Other signs for the same thing.** The DGS logo of BITV 2.0 shows two overlapping open hands with spread fingers beside „DGS“, seen from the side: one above the other, both thumbs up, the fingers to the right. ISO 7001, AC 024 „Sign language accessibility provided“, shows two open hands in the same view, one light and one dark (seen in a [redraw on Wikimedia Commons](https://commons.wikimedia.org/wiki/File:ISO_7001_PI_AC_024.svg), CC0; the standard itself is not bought, D-038; whether AC 024 is still in force could not be checked, because ISO's page did not answer). The [Deaf flag](https://wfdeaf.org/deaf-flag/), which the World Federation of the Deaf approved in 2023, shows one open hand, again from the side with its thumb up. Open hands with spread fingers, seen from the side, are the common core.
+- **What Deaf people say about it.** In a small study with interviews, Deaf people preferred hands to the slashed ear: "use our hands as a symbol of sign language would be much better"; "hand symbols are more relevant" ([Swannack and Macdonald 2015](https://journals.uct.ac.za/index.php/UR/article/download/35/75), UR@UCT 1(1), [doi:10.15641/ur-at-uct.v1i1.35](https://doi.org/10.15641/ur-at-uct.v1i1.35)). Weak: nine interviews face to face and some online, most of them in South Africa, none said to be from Germany. The Canadian Association of the Deaf suggests "a pair of hands making the sign for “Sign”" ([position of 2015](https://web.archive.org/web/20230321211639/https://cad.ca/issues-positions/universal-symbols-of-access/); see 4.2).
+- **What the sets draw.** Health Icons calls its symbol `american-sign-language`; Material's `sign_language` draws each finger as one stroke and hides part of the second hand behind the first. The second idea solves the space problem at 24 units and is not tied to one language.
+
+**What failed.** A palm with five equal rays read as a sun, a flower or a hemp leaf; outlines around each finger closed at 24 px; two hands from the side with all fingers parallel ran together at 24 px. Two upright hands beside each other, our first draft, come close to the German sign for applause, two raised open hands that turn ([DGS-Korpus, type 15474](https://www.sign-lang.uni-hamburg.de/meinedgs/types/type15474_de.html); inference of the a11y-auditor): the number of hands alone does not carry the meaning, the way they are held does too. What works: each finger is one stroke of 2 units, all strokes keep at least 1 unit of room between them, the fingers of the two hands fan out at angles of their own, and the palm is an open contour.
+
+**Drafts** (`icons/proposals/`, on the grid of the set; no build reads them, and the manual does not show them):
+
+- **A, two hands** (`sign-language-two-hands.svg`): seen from the side, one above the other, both thumbs up; the front hand with five fingers, the back hand with the four that the front one leaves visible. Two open hands as in the signs, held as in the BITV logo and the ISO symbol – the lower hand in front, its thumb over the upper hand, with lines of its own –, and the offset hints at the movement. It never stands in the place of the BITV logo. Against it: many lines in a small space; in a button on a screen with one pixel per CSS px its fingers are hard to tell apart.
+- **B, one hand** (`sign-language-speech-bubble.svg`): its edge and palm take up the foot, the gap and part of the arc of the speech bubble of the logo. The easiest to read as a hand, at every size. Against it: it needs an exception, because the foot belongs to voices and to the one symbol „Wichtig“ (D-035, D-048), where it hangs on the circle; one raised hand can also mean „stop“ or „hello“ (in German Sign Language, too, one raised hand waves, [type 14910](https://www.sign-lang.uni-hamburg.de/meinedgs/types/type14910_de.html), or, with its fingers closed, says „Stopp“, [type 15376](https://www.sign-lang.uni-hamburg.de/meinedgs/types/type15376_de.html)), and sign language is not signed with one flat hand held still.
+
+Both were redrawn after the review by the design-critic on the same day. Recommendation: A. No Deaf person has seen either draft; before one joins the set, people who use German Sign Language should recognize it without the word and find it good.
+
 ---
 
 ## 5. Shipping icons in the Tailwind v4 package (task 4)
@@ -502,7 +520,7 @@ The manifest:
    - the ETR logo (with named proofreaders);
    - membership in the Netzwerk Leichte Sprache.
 6. **Licence of our own icons** and of the design system as a whole (for example MIT or CC BY 4.0), so others may reuse them.
-7. **A sign-language icon for the UI:** draw one with Deaf members, or use only the DGS logo?
+7. **A sign-language icon for the UI:** draw one with Deaf members, or use only the DGS logo? (2026-12-22: the association lets the agent draft one, D-080; drafts in 4.4.)
 8. **A test panel** of members to check the recognition of new icons (`ux-psychology.md`, open question 10).
 
 ---
@@ -549,6 +567,8 @@ Accessibility symbols
 - United Nations: Accessibility logo (2015), archived. https://web.archive.org/web/20150712222651/https://www.un.org/webaccessibility/logo.shtml
 - Graphic Artists Guild: Downloadable Disability Access Symbols. https://graphicartistsguild.org/downloadable-disability-access-symbols/
 - DGS logo in BGBl. I 2011: https://www.gesetze-im-internet.de/normengrafiken/bgbl1_2011/j1843_0010.jpg · BFIT-Bund guide on sign-language videos: https://handreichungen.bfit-bund.de/bfit-leitfaeden/1.0/pdf/bfmb_gebaerdesprachevideos_nach_bitv.pdf
+- DW-DGS, Digitales Wörterbuch der Deutschen Gebärdensprache, University of Hamburg: „gebärden“ and „Gebärdensprache“ (read 22 December 2026). https://www.sign-lang.uni-hamburg.de/korpusdict/bags/bag1009.html · https://www.sign-lang.uni-hamburg.de/korpusdict/bags/bag15.html
+- Swannack, R. and Macdonald, I. (2015): "No ears allowed?" UR@UCT 1(1). https://doi.org/10.15641/ur-at-uct.v1i1.35
 - Inclusion Europe: How to use the European Easy-to-Read logo (2021). http://www.inclusion-europe.eu/wp-content/uploads/2021/02/How-to-use-ETR-logo..pdf · https://www.inclusion-europe.eu/easy-to-read/
 - Netzwerk Leichte Sprache: Das Qualitätssiegel. https://www.netzwerk-leichte-sprache.de/de/infos-zur-leichten-sprache/das-qualitaetssiegel
 - Fahrerlaubnis-Verordnung § 2. https://www.gesetze-im-internet.de/fev_2010/__2.html

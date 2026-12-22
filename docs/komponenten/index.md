@@ -1,11 +1,74 @@
 ---
 title: Komponenten
 description: Wie die Bedienelemente des Vereins aussehen und sich verhalten – im Web, auf Android und auf iOS.
+outline: [2, 3]
 ---
 
 # Komponenten
 
-<p class="lead">Komponenten sind die Bedienelemente unserer Websites und Apps: Buttons, Eingabefelder, Meldungen, Dialoge. Jede Seite in diesem Kapitel beschreibt, wie eine Komponente aussieht, wie sie sich verhält und wie sie in jeder Technik heißt.</p>
+<p class="lead">Komponenten sind die Bedienelemente unserer Websites und Apps: Buttons, Eingabefelder, Hinweise, Dialoge. Jede Seite in diesem Kapitel beschreibt, wie eine Komponente aussieht, wie sie sich verhält und wie sie in jeder Technik heißt.</p>
+
+## Alle Komponenten
+
+Die Namen der Komponenten sind englisch, wie in vielen anderen Design-Systemen, in unseren CSS-Klassen und in den Apps (Entscheidung D&#8209;076). So heißt eine Komponente überall gleich, und du findest sie leichter. Was sie ist, erklärt jede Seite im ersten Satz auf Deutsch.
+
+Der [Status](#status) sagt dir, wie verlässlich die Seite einer Komponente ist. Für Komponenten mit dem Status „geplant“ gibt es noch keine.
+
+### Anzeigekomponenten
+
+| Komponente | Status | Zweck |
+| --- | --- | --- |
+| [Card](/komponenten/card){lang=en} | Entwurf | Eine Fläche mit Titel und kurzem Text, wie eine Karteikarte. Steht mit weiteren Cards in einer Liste von zwei bis sechs. Zeigt einen Inhalt direkt auf der Seite oder führt mit ihrer ganzen Fläche zu einer anderen Seite. |
+| [Notice](/komponenten/notice){lang=en} | Entwurf | Meldet einen Fehler, eine Warnung, einen Hinweis, einen Erfolg oder etwas Wichtiges – immer mit Farbe, Symbol und Wort. |
+| <span lang="en">Error Summary</span> | geplant | Nennt oben im Formular alle Fehler und verlinkt auf ihre Felder. |
+| <span lang="en">Disclosure</span> | geplant | Zeigt Zusatzinformationen auf Wunsch, in einem Bereich zum Ausklappen. |
+| <span lang="en">Accordion</span> | geplant | Mehrere Bereiche zum Ausklappen, untereinander. Nur einer ist offen (Standard), auf Wunsch auch mehrere. |
+| Tabs | geplant | Lassen dich zwischen Abschnitten einer Seite wechseln, wie zwischen den Blättern eines Registers. |
+| <span lang="en">Carousel</span> | geplant | Zeigt mehrere Inhalte nacheinander an derselben Stelle. |
+| Dialog | geplant | Öffnet sich im Vordergrund und stellt eine Frage, etwa ob du etwas wirklich löschen willst. |
+| Tooltip | geplant | Zeigt den Namen eines Symbols ohne Wort als kleines Schild, wenn der Mauszeiger auf dem Symbol ruht oder der Fokus dort liegt. |
+| <span lang="en">Callout</span> | geplant | Zeigt mit einer Sprechblase auf eine Stelle der Seite und erklärt sie, etwa eine neue Funktion. |
+| <span lang="en">Popover</span> | geplant | Öffnet per Klick eine kleine Fläche neben einem Element, etwa mit einer Erklärung oder mit Einstellungen. Der Rest der Seite bleibt bedienbar. |
+| <span lang="en">Data Table</span> | geplant | Zeigt viele gleich aufgebaute Einträge in Zeilen und Spalten. Du kannst sie sortieren, filtern und auswählen. |
+| <span lang="en">Tree</span> | geplant | Zeigt verschachtelte Einträge zum Auf- und Zuklappen, etwa Ordner und Dateien. |
+
+{.component-table}
+
+### Aktionskomponenten
+
+| Komponente | Status | Zweck |
+| --- | --- | --- |
+| [Link](/komponenten/link) | Entwurf | Führt zu einer anderen Seite, zu einer Stelle auf derselben Seite, zu einer Datei, zu einer anderen Website oder in einen geschützten Bereich. |
+| Navigation | geplant | Führt durch die Bereiche einer Website oder App. Immer eine gegliederte Liste (`<nav>` mit `<ul>`), ohne Untermenüs, die sich beim Darüberfahren oder als Ausklappmenü öffnen. |
+| [Button](/komponenten/button) | Entwurf | Löst eine Aktion aus; als Aufruf führt er zu einer anderen Seite. |
+| Toolbar | geplant | Mehrere Buttons kombiniert in einer gemeinsamen Leiste. |
+
+{.component-table}
+
+### Eingabekomponenten
+
+| Komponente | Status | Zweck |
+| --- | --- | --- |
+| [Text Field](/komponenten/text-field){lang=en} | Entwurf | Nimmt eine Zeile Text auf, mit Beschriftung, Hilfetext und Fehlermeldung. |
+| <span lang="en">Text Area</span> | geplant | Nimmt längere Texte auf, etwa eine Nachricht. |
+| <span lang="en">Switch</span> | geplant | Schaltet eine Einstellung ein und aus, mit einem Knopf, den du hin- und herschiebst, wie in vielen Apps. |
+| [Checkbox](/komponenten/checkbox) | Entwurf | Lässt aus wenigen Möglichkeiten alle wählen, die zutreffen. Einzeln steht sie für eine freiwillige Wahl oder eine Einwilligung. |
+| [Toggle Button](/komponenten/toggle-button){lang=en} | Entwurf | Schaltet etwas ein und aus, das sofort gilt, etwa Untertitel. Sieht aus wie ein Button und bleibt eingeschaltet, bis du ihn ausschaltest. |
+| [Segmented Button](/komponenten/segmented-button){lang=en} | Entwurf | Lässt eine von zwei bis vier kurzen Möglichkeiten wählen, etwa eine Ansicht als Liste oder als Kalender. Sieht aus wie ein Button aus mehreren Teilen. |
+| [Radio Button](/komponenten/radio-button){lang=en} | Entwurf | Lässt aus einer kleinen Gruppe genau eine Möglichkeit wählen. |
+| Dropdown | geplant | Klappt per Klick eine Liste auf, aus der du eine Möglichkeit wählst. Zugeklappt siehst du nur die gewählte. |
+| <span lang="en">Selection List</span> | geplant | Zeigt dauerhaft eine längere Liste, aus der du eine oder mehrere Möglichkeiten wählst. |
+
+{.component-table}
+
+### Zusammengesetzte Komponenten
+
+| Komponente | Status | Zweck |
+| --- | --- | --- |
+| <span lang="en">Ribbon</span> | geplant | Leiste mit Tabs, Toolbars und weiteren Bedienelementen, wie in Textprogrammen. |
+| <span lang="en">Rich Text Editor</span> | geplant | Eingabefeld für Text, den du formatieren kannst (kurz <span lang="en">RTE</span>). |
+
+{.component-table}
 
 ## Was hier steht – und was nicht
 
@@ -65,12 +128,12 @@ Jede Komponentenseite hat denselben Aufbau. So findest du dich schnell zurecht, 
 15. Verwendete Design-Tokens
 16. Verwandte Komponenten und Quellen
 
-Jeder Teil der Anatomie hat in Klammern einen englischen Namen. Benennen Klassen oder Schnittstellen einen Teil, tragen sie diesen Namen, etwa `.notice-title` und der Prop `title` der Meldung. Es gibt vier Ausnahmen:
+Jeder Teil der Anatomie hat in Klammern einen englischen Namen. Benennen Klassen oder Schnittstellen einen Teil, tragen sie diesen Namen, etwa `.notice-title` und der Prop `title` der Notice. Es gibt vier Ausnahmen:
 
-- Den Hauptinhalt einer Komponente, etwa den Text eines Buttons, eines Links oder einer Meldung, übergibt Vue im Slot `default`. Compose nennt ihn wie Material `content` oder `text`, SwiftUI bei Buttons und Links wie Apple `title`.
-- Klassen, die viele Komponenten teilen, behalten ihren Namen, etwa `.visually-hidden` für den versteckten Text. Ebenso beginnen die Klassen aller Formularfelder mit `.field`, beim Textfeld etwa `.field-label` und `.field-input`.
+- Den Hauptinhalt einer Komponente, etwa den Text eines Buttons, eines Links oder einer Notice, übergibt Vue im Slot `default`. Compose nennt ihn wie Material `content` oder `text`, SwiftUI bei Buttons und Links wie Apple `title`.
+- Klassen, die viele Komponenten teilen, behalten ihren Namen, etwa `.visually-hidden` für den versteckten Text. Ebenso beginnen die Klassen aller Formularfelder mit `.field`, beim Text Field etwa `.field-label` und `.field-input`.
 - Der Parameter `file` von Link und Aufruf heißt nach der Datei, nicht nach dem Teil „Angaben zur Datei“. Er enthält Format und Größe in Byte, und die Komponente bildet daraus die Angaben in `.file-link-details`.
-- Parameter, die nur ja oder nein kennen, beginnen in SwiftUI mit `is`, wie Apple es vorsieht: Der Zusatz „(freiwillig)“ heißt dort `isOptional`, in Vue und Compose `optional`.
+- Parameter, die nur ja oder nein kennen, beginnen in SwiftUI mit `is`, wie Apple es vorsieht: Der Zusatz „(freiwillig)“ heißt dort `isOptional`, in Vue und Compose `optional`. Versteckt ein solcher Parameter etwas, das die Komponente sonst zeigt, beginnt er in Vue und Compose mit `hide` und endet in SwiftUI auf `Hidden` (Vorschlag). Beispiele sind `hideCheckMark` und `isCheckMarkHidden` beim Toggle Button.
 
 ## Status
 
@@ -78,31 +141,12 @@ Jede Komponente hat einen Status. Er sagt dir, wie verlässlich die Beschreibung
 
 | Status | Bedeutung |
 | --- | --- |
+| Geplant | Noch nicht beschrieben, deshalb ohne eigene Seite. |
 | Entwurf | Beschrieben, aber noch nicht vom Verein geprüft. Aussehen und Schnittstelle können sich ändern. |
 | Beta | Vom Verein geprüft und in ersten Projekten im Einsatz. Kleine Änderungen sind möglich. |
 | Stabil | Geprüft und bewährt. Änderungen werden angekündigt und dokumentiert. |
 
-## Alle Komponenten
-
-| Komponente | Status | Zweck |
-| --- | --- | --- |
-| [Button](/komponenten/button) | Entwurf | Löst eine Aktion aus; als Aufruf führt er zu einer anderen Seite. |
-| [Link](/komponenten/link) | Entwurf | Führt zu einer anderen Seite, zu einer Stelle auf derselben Seite, zu einer Datei, zu einer anderen Website oder in einen geschützten Bereich. |
-| [Meldung](/komponenten/meldung) | Entwurf | Meldet einen Fehler, eine Warnung, einen Hinweis, einen Erfolg oder etwas Wichtiges – immer mit Farbe, Symbol und Wort. |
-| [Textfeld](/komponenten/textfeld) | Entwurf | Nimmt eine Zeile Text auf, mit Beschriftung, Hilfetext und Fehlermeldung. |
-| [Checkbox](/komponenten/checkbox) | Entwurf | Lässt aus wenigen Möglichkeiten alle wählen, die zutreffen. Einzeln steht sie für eine freiwillige Wahl oder eine Einwilligung. |
-| [Radiobutton](/komponenten/radiobutton) | Entwurf | Lässt aus einer kleinen Gruppe genau eine Möglichkeit wählen. |
-| [Karte](/komponenten/karte) | Entwurf | Steht mit weiteren Karten in einer Liste von zwei bis sechs. Zeigt einen Inhalt direkt auf der Seite oder führt mit ihrer ganzen Fläche zu einer anderen Seite. |
-| Fehlerübersicht | geplant | Nennt oben im Formular alle Fehler und verlinkt auf ihre Felder. |
-| Mehrzeiliges Textfeld | geplant | Nimmt längere Texte auf, etwa eine Nachricht. |
-| Navigation | geplant | Führt durch die Bereiche einer Website oder App. Immer eine gegliederte Liste (`<nav>` mit `<ul>`), ohne Untermenüs, die sich beim Darüberfahren oder als Ausklappmenü öffnen. |
-| Dialog | geplant | Fragt etwas nach oder bestätigt eine Aktion, im Vordergrund. |
-| Auswahlliste | geplant | Zum Auswählen einer Möglichkeit aus einer längeren Liste. |
-| Ausklappbereich | geplant | Zeigt Zusatzinformationen auf Wunsch. |
-
-Die geplanten Komponenten entstehen in der nächsten Etappe des Design-Systems.
-
-### Schon festgelegt: Navigation ohne Ausklappmenüs
+## Navigation ohne Ausklappmenüs {#schon-festgelegt-navigation-ohne-ausklappmenus}
 
 Die Hauptnavigation hat keine Untermenüs, die sich beim Darüberfahren mit der Maus oder als Ausklappmenü öffnen (Entscheidung D&#8209;028). Solche Menüs sind schwer zu treffen, wenn die Hand zittert oder die Feinmotorik eingeschränkt ist. Wer mit starker Bildschirmvergrößerung arbeitet, sieht nur einen Ausschnitt und bemerkt sie oft gar nicht.
 
@@ -110,6 +154,8 @@ Navigationen sind deshalb immer gegliederte Listen: ein `<nav>` mit einem eindeu
 
 - über die Seite des Bereichs, die ihre Unterseiten selbst als Liste zeigt
 - über einen Button, der eine Liste der Unterseiten per Klick, Tippen oder Tastatur aufklappt und wieder zuklappt (`aria-expanded`)
+
+Das geplante Dropdown ist kein Ausklappmenü für Unterseiten: Du wählst darin eine Möglichkeit und bleibst auf der Seite.
 
 ## Quellen
 

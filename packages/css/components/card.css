@@ -1,13 +1,15 @@
 /*
- * Cards ("Karten", docs/komponenten/karte.md; D-072, partly decided) stand in a list of two to six,
- * on the page background. Each card stands apart and casts a quiet, crisp shadow, or emphasis cards
- * join into one whole and cast none, as the author of a page chooses (the association, 2026-12-19).
- * A card with a shadow informs, or it leads to another page as a whole:
+ * Cards (docs/komponenten/card.md, D-072) stand in a list of two to six, on the page background. Each
+ * card stands apart and casts a quiet, crisp shadow, or emphasis cards join into one whole and cast
+ * none, as the author of a page chooses (the association, 2026-12-19). A plain card informs, or it
+ * leads to another page as a whole:
  *
  * - `.card-list`: the list (`<ul>`) of two to six cards of one variant, in as many columns as its
  *   own width allows, so that the cards of a row are equally wide and high and no card stands alone
  *   in a row: two, four and six cards in pairs from 38 rem, three, five and six in threes from
- *   58 rem, four in a row from 72 rem. Its cards stand 1.5 rem apart, each with its shadow.
+ *   58 rem, four in a row from 72 rem (the tokens `container.cards-two`, `-three` and `-four`, which
+ *   Tailwind writes into the container queries). Its cards stand 1.5 rem apart, each with its
+ *   shadow.
  *   The list has one column of its own; the cards open the others by their place in it. A grid of
  *   twelve columns would keep its eleven gaps also where the cards stand one below the other:
  *   16.5 rem, wider than the column of a phone at 200 % text.
@@ -15,17 +17,17 @@
  *   0.25 rem in the color of the page, on the principle of the segments of the logo's ring. Joined
  *   cards cast no shadow: they are parts of one whole, not layers on the page.
  * - `.card` with exactly one variant:
- *   - `.card-emphasis` („betonte Karte“): navy with white text, the association's card from its
+ *   - `.card-emphasis` („betonte Card“): navy with white text, the association's card from its
  *     website, such as the four ways of its vision. Never a link as a whole.
- *   - `.card-raised` („Karte mit Schatten“; its name is still open in D-072): white with a gray
- *     frame. It informs, or it leads to another page as a whole: then its title is its one link and
- *     reaches over the whole card, so that a click anywhere on it follows the link. Under a pointer,
- *     while pressed and with the focus on the title, the shadow grows twice as deep while the card
- *     stays where it is, and the frame takes the color of links, so that people with low vision see
- *     which card they are about to open. While pressed and with the focus the frame also grows to
- *     2 px inside the card: the card with the focus stays the stronger one when the pointer rests on
- *     another (D-072 (f), built for the association's review). On screens only: a card under the
- *     pointer or with the focus when someone prints keeps the frame of every other card.
+ *   - `.card-raised` („schlichte Card“, the association, 2026-12-22): white with a gray frame. It
+ *     informs, or it leads to another page as a whole: then its title is its one link and reaches
+ *     over the whole card, so that a click anywhere on it follows the link. Under a pointer, while
+ *     pressed and with the focus on the title, the shadow grows twice as deep while the card stays
+ *     where it is, and the frame takes the color of links, so that people with low vision see which
+ *     card they are about to open. While pressed and with the focus the frame also grows to 2 px
+ *     inside the card: the card with the focus stays the stronger one when the pointer rests on
+ *     another (D-072). On screens only: a card under the pointer or with the focus when someone
+ *     prints keeps the frame of every other card.
  * - `.card-title`: the heading of a card (`<h2>` to `<h4>`, one level below the heading above the
  *   list), in the size and weight of a heading of level 4 at every level, so that it fits the card,
  *   and with the line height of a lead: the underline of a title that wraps keeps clear of its next
@@ -176,13 +178,13 @@
      „Anbietervergleich“ keeps one line where it can. Narrower than 10 rem, which happens only with
      enlarged text, the words move 0.5 rem from the edges: at 200 % text 1 rem of padding would take
      a quarter of the list. */
-  @container (width < 20rem) {
+  @variant @max-narrow {
     .card {
       @apply p-(--dbf-space-4);
     }
   }
 
-  @container (width < 10rem) {
+  @variant @max-narrowest {
     .card {
       @apply p-(--dbf-space-2);
     }
@@ -190,7 +192,7 @@
 
   /* From the width of two cards side by side, the cards get the room of the website's cards. A card
      that takes a column after the first opens it; the next card that takes the first starts a row. */
-  @container (width >= 38rem) {
+  @variant @cards-two {
     .card {
       @apply p-card;
     }
@@ -210,7 +212,7 @@
     }
   }
 
-  @container (width >= 58rem) {
+  @variant @cards-three {
     .card-list:is(
         :has(> :nth-child(3):last-child),
         :has(> :nth-child(5):last-child),
@@ -229,7 +231,7 @@
     }
   }
 
-  @container (width >= 72rem) {
+  @variant @cards-four {
     .card-list:has(> :nth-child(4):last-child) > .card {
       &:nth-child(3) {
         @apply col-start-3;

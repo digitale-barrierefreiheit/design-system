@@ -19,8 +19,19 @@
         "$value": "{color.neutral.900}"
       },
       "code-keyword": {
-        "$value": "{color.blue.300}",
-        "$description": "Keywords and the names of elements and properties in code samples. Values keep the color of text: yellow never carries text on light surfaces and stays a small accent in dark mode, as in the focus indicator; amber belongs to warnings."
+        "$value": "{color.code-violet.300}"
+      },
+      "code-name": {
+        "$value": "{color.code-raspberry.300}"
+      },
+      "code-attribute": {
+        "$value": "{color.code-brown.300}"
+      },
+      "code-value": {
+        "$value": "{color.code-moss.300}"
+      },
+      "code-own-name": {
+        "$value": "{color.blue.300}"
       },
       "surface-emphasis": {
         "$value": "{color.blue.900}"
@@ -75,6 +86,21 @@
       "on-action": {
         "$value": "{color.neutral.950}"
       },
+      "selected": {
+        "$value": "{color.blue.300}"
+      },
+      "selected-hover": {
+        "$value": "{color.blue.200}"
+      },
+      "on-selected": {
+        "$value": "{color.neutral.950}"
+      },
+      "selected-disabled": {
+        "$value": "{color.neutral.500}"
+      },
+      "on-selected-disabled": {
+        "$value": "{color.neutral.950}"
+      },
       "accent": {
         "$value": "{color.brand.yellow}"
       },
@@ -107,10 +133,10 @@
       "focus-outer": {
         "$value": "{color.neutral.950}"
       },
-      "focus-fill": {
+      "focus-in-text": {
         "$value": "{color.brand.yellow}"
       },
-      "focus-fill-text": {
+      "on-focus-in-text": {
         "$value": "{color.neutral.950}"
       },
       "emphasis-text": {
@@ -128,10 +154,10 @@
       "emphasis-on-action": {
         "$value": "{color.neutral.950}"
       },
-      "emphasis-focus-fill": {
+      "emphasis-focus-in-text": {
         "$value": "{color.brand.yellow}"
       },
-      "emphasis-focus-fill-text": {
+      "emphasis-on-focus-in-text": {
         "$value": "{color.neutral.950}"
       },
       "error": {
