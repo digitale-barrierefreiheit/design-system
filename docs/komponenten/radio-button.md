@@ -368,7 +368,7 @@ defineSlots<{ default(): unknown }>()
 | `value` | Prop des Radio Buttons | `string` | – | Pflicht. Sein Wert im Model der Gruppe |
 | `hint` | Prop des Radio Buttons | `string` | – | Der Hilfetext zur Möglichkeit |
 | `disabled` | Prop des Radio Buttons | `boolean` | `false` | Nicht verfügbar. Nur mit `hint`, der sagt, warum; fehlt er, warnt die Komponente beim Entwickeln. Die Gruppe nennt seinen Hilfetext dann auch in ihrem eigenen `aria-describedby`. |
-| `default` | Slot des Radio Buttons | – | – | Die Beschriftung. Die Komponente setzt sie selbst in ein `<span>`. |
+| `default` | Slot des Radio Buttons | – | – | Die Beschriftung. Enthält sie mehr als Text, setzt die Komponente sie in ein `<span>`. Reiner Text bekommt keins, weil Chrome ihn sonst doppelt an Screenreader weitergibt. |
 
 Ein `DbfRadioButton` steht immer in einer `DbfRadioGroup`. Statt der Radio Buttons kann dort auch ein `DbfSegmentedButton` stehen (Vorschlag, siehe [Segmented Button in einem Formular](/komponenten/segmented-button#in-einem-formular)). Die Gruppe vergibt die `id`s selbst (`useId()`) und verbindet Hilfetexte und Fehlermeldung. Gibst du der Gruppe eine `id`, bekommt ihre erste verfügbare Möglichkeit diese `id`: Auf sie verlinkt die Error Summary. Einen Prop `readonly` gibt es nicht: Eine Antwort, die feststeht, zeigst du als Text.
 

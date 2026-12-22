@@ -92,6 +92,34 @@ for (const route of ROUTES) {
         .map((element) => element.textContent?.trim()),
     )
     expect(spilled, 'buttons with cut-off text').toEqual([])
+
+    // No word leaves the surface or the frame that it stands in, such as an address in a notice.
+    const outside = await page.evaluate(() => {
+      const found: string[] = []
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT)
+      for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+        const words = node.textContent?.trim()
+        if (!words) continue
+        let surface = node.parentElement
+        while (surface) {
+          const { backgroundColor, borderInlineEndWidth, clipPath, display, overflowX } = getComputedStyle(surface)
+          // Nobody sees text for screen readers only, and what scrolls may be wider than its frame.
+          if (clipPath === 'inset(50%)' || /auto|scroll/.test(overflowX)) surface = null
+          else if (display !== 'inline' && (backgroundColor !== 'rgba(0, 0, 0, 0)' || parseFloat(borderInlineEndWidth))) break
+          else surface = surface.parentElement
+        }
+        const box = surface?.getBoundingClientRect()
+        if (!box) continue
+        const range = document.createRange()
+        range.selectNodeContents(node)
+        const leaves = [...range.getClientRects()].some(
+          ({ left, right, width }) => width > 1 && (right > box.right + 0.5 || left < box.left - 0.5),
+        )
+        if (leaves) found.push(`${surface!.className} „${words.slice(0, 40)}“`)
+      }
+      return found
+    })
+    expect(outside, 'words outside the surface that they stand on').toEqual([])
   })
 }
 

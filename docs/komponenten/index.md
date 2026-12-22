@@ -78,7 +78,9 @@ Diese Seiten sind Spezifikationen. Sie legen fest, wie eine Komponente aussieht,
 
 Für das Web gibt es eine Ausnahme: Die CSS-Klassen der Komponenten sind Teil des Design-Systems. Du kannst sie sofort verwenden, wie die [Bausteine für Seiten](/digital/bausteine).
 
-Die Codebeispiele zu Vue, Jetpack Compose und SwiftUI zeigen deshalb nur, wie eine Komponente aufgerufen wird und welche Parameter sie hat. Sie sind ein Vertrag zwischen Gestaltung und Entwicklung, keine fertige Umsetzung.
+Viele Beispiele auf diesen Seiten kannst du ausprobieren. Manche brauchen dafür ein Skript, etwa eine [Text Area](/komponenten/text-area) mit Zähler oder ein [Text Field](/komponenten/text-field), das erst verfügbar wird, wenn jemand eine Checkbox auswählt. Diese Beispiele sind echte Komponenten aus unserer Bibliothek für Vue (Entscheidung D&#8209;083). Alle anderen sind HTML mit unseren CSS-Klassen.
+
+Die Codebeispiele zu Vue, Jetpack Compose und SwiftUI zeigen nur, wie eine Komponente aufgerufen wird und welche Parameter sie hat. Sie sind ein Vertrag zwischen Gestaltung und Entwicklung, keine fertige Umsetzung.
 
 ## Plattformen
 

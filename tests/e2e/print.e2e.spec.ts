@@ -1,6 +1,7 @@
 /**
  * Print: on paper nothing scrolls, so nothing may be wider than the page. Code wraps, tables fit
- * the width of A4. Figures, swatches and table rows stay whole, headings stay with their text.
+ * the width of A4. Figures, swatches and table rows stay whole, headings stay with their text, and a sentence
+ * that leads into a list stays with the list.
  *
  * @module
  */
@@ -46,7 +47,9 @@ test('nothing is cut off on paper', async ({ page }) => {
   }
 })
 
-test('on paper, figures, swatches and table rows stay whole and headings stay with their text', async ({ page }) => {
+test('on paper, figures, swatches and table rows stay whole, and headings and sentences that lead into a list stay with what follows', async ({
+  page,
+}) => {
   // Print screenshots have no page breaks; only real A4 PDFs showed swatches cut in two, motifs torn
   // from their captions and headings alone at the foot of a page (Review 1b). The PDFs are checked
   // by eye (scripts/screenshots.mjs --pdf); this test keeps the rules that prevent those breaks.
@@ -64,9 +67,10 @@ test('on paper, figures, swatches and table rows stay whole and headings stay wi
         swatch: style('.swatch')?.breakInside,
         row: style('tr')?.breakInside,
         heading: style('h2')?.breakAfter,
+        leadIn: style('p:has(+ ul)')?.breakAfter,
       }
     })
-    const expected = { figure: 'avoid', swatch: 'avoid', row: 'avoid', heading: 'avoid' }
+    const expected = { figure: 'avoid', swatch: 'avoid', row: 'avoid', heading: 'avoid', leadIn: 'avoid' }
     // Pages without swatches or tables report undefined for them.
     for (const [key, value] of Object.entries(breaks)) {
       if (value !== undefined) expect(value, `${route}: ${key}`).toBe(expected[key as keyof typeof expected])

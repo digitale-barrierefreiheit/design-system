@@ -8,11 +8,7 @@
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { Content, useData, useRoute, withBase } from 'vitepress'
 import ColorSchemeSwitch from './components/ColorSchemeSwitch.vue'
-import { countAfterReset, countOnInput, leaveCount, showCounts, watchCount } from './character-count'
 import { clearStatus, copyAsPlainCode, copyCode } from './code-copy'
-import { switchOnEnter } from './enter-key'
-import { goToField } from './error-summary'
-import { chooseOnTab } from './tab-key'
 
 /** A link of the chapter navigation. */
 interface ChapterLink {
@@ -332,35 +328,6 @@ function watchRegions(): void {
   }
 }
 
-/**
- * A checkbox of an example that frees a field (`data-enables` with the id of the field), as the
- * form it shows would: checked, the field is available and reports `aria-invalid="false"` like
- * every field until a check; unchecked, it is disabled again and carries no such state (D-071).
- * Without JavaScript the field stays unavailable.
- *
- * @param box - The checkbox.
- */
-function enableField(box: HTMLInputElement): void {
-  const field = document.getElementById(box.dataset.enables ?? '')
-  if (!(field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement || field instanceof HTMLSelectElement))
-    return
-  field.disabled = !box.checked
-  if (box.checked) field.setAttribute('aria-invalid', 'false')
-  else field.removeAttribute('aria-invalid')
-}
-/** Somebody has changed a checkbox anywhere on the page. */
-function onChange({ target }: Event): void {
-  if (target instanceof HTMLInputElement && target.dataset.enables) enableField(target)
-}
-/**
- * After „Zurück“ the browser restores what was checked, without a `change`: the field would stay
- * unavailable below a checked box. The page shows (`pageshow`) once everything is restored.
- */
-function restoreFields(): void {
-  document.querySelectorAll<HTMLInputElement>('input[data-enables]').forEach(enableField)
-  showCounts()
-}
-
 onMounted(() => {
   // The buttons „Code kopieren“ appear only where the browser offers a clipboard.
   if (navigator.clipboard?.writeText) {
@@ -369,15 +336,6 @@ onMounted(() => {
   }
   // A selection of code copies as the code it shows, in every browser.
   document.addEventListener('copy', copyAsPlainCode)
-  document.addEventListener('change', onChange)
-  window.addEventListener('pageshow', restoreFields)
-  document.addEventListener('keydown', switchOnEnter)
-  document.addEventListener('keydown', chooseOnTab)
-  document.addEventListener('click', goToField)
-  document.addEventListener('input', countOnInput)
-  document.addEventListener('focusin', watchCount)
-  document.addEventListener('focusout', leaveCount)
-  document.addEventListener('reset', countAfterReset)
   wideScreen = window.matchMedia('(min-width: 80rem)')
   wideScreen.addEventListener('change', placeOutline)
   window.addEventListener('scroll', onScroll, { passive: true })
@@ -389,23 +347,13 @@ onMounted(() => {
   void document.fonts.ready.then(placeChapterNavigation)
   placeOutline()
   findCurrentSection()
-  restoreFields()
   watchRegions()
 })
 onUnmounted(() => {
   document.removeEventListener('click', copyCode)
   document.removeEventListener('copy', copyAsPlainCode)
-  document.removeEventListener('change', onChange)
-  window.removeEventListener('pageshow', restoreFields)
   window.removeEventListener('resize', fitChapterNavigationLater)
   chapterObserver?.disconnect()
-  document.removeEventListener('keydown', switchOnEnter)
-  document.removeEventListener('keydown', chooseOnTab)
-  document.removeEventListener('click', goToField)
-  document.removeEventListener('input', countOnInput)
-  document.removeEventListener('focusin', watchCount)
-  document.removeEventListener('focusout', leaveCount)
-  document.removeEventListener('reset', countAfterReset)
   wideScreen?.removeEventListener('change', placeOutline)
   window.removeEventListener('scroll', onScroll)
   regionObserver?.disconnect()
@@ -415,7 +363,6 @@ watch(
   () =>
     nextTick(() => {
       clearStatus()
-      showCounts()
       placeOutline()
       findCurrentSection()
       watchRegions()

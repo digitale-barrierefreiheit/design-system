@@ -5,6 +5,12 @@ status: entwurf
 platforms: [web, vue, compose, swiftui]
 ---
 
+<script setup>
+import { ref } from 'vue'
+
+const hasDisability = ref(false)
+</script>
+
 # <span lang="en">Text Field</span>
 
 <p class="lead">Ein Text Field ist ein Eingabefeld für eine Zeile Text, etwa für deinen Namen oder deine E-Mail-Adresse. Über dem Feld steht, was hineingehört. Stimmt etwas nicht, steht dort auch, was zu tun ist.</p>
@@ -118,7 +124,7 @@ Anders als beim Button nimmst du hier `disabled`, nicht `aria-disabled`: In ein 
 
 Gibt eine Checkbox das Feld frei, macht ein Skript es verfügbar, sobald sie ausgewählt ist, und wieder nicht verfügbar, wenn jemand die Auswahl aufhebt. Das Skript prüft die Checkbox auch, wenn die Seite wieder erscheint (`pageshow`). Denn nach „Zurück“ stellt der Browser die Auswahl wieder her, ohne es der Seite zu melden.
 
-<figure class="example"><div class="example-stage"><div class="form"><fieldset class="field-group"><legend class="field-legend">Gesundheitliche Angaben <span class="field-optional">(freiwillig)</span></legend><div class="field-choices"><label class="field-choice"><input class="field-checkbox" type="checkbox" name="schwerbehinderung" value="ja" aria-invalid="false" data-enables="textfeld-gdb">Ich habe eine Schwerbehinderung</label></div></fieldset><div class="field"><label class="field-label" for="textfeld-gdb">Grad der Behinderung <span class="field-optional">(freiwillig)</span></label><p class="field-hint" id="textfeld-gdb-hint">Erst wenn du oben „Ich habe eine Schwerbehinderung“ auswählst, kannst du hier den Grad eintragen.</p><input class="field-input" id="textfeld-gdb" size="3" inputmode="numeric" disabled aria-describedby="textfeld-gdb-hint"></div></div></div><figcaption class="example-caption">Das Feld für den Grad der Behinderung ist nicht verfügbar, bis jemand die Checkbox darüber auswählt.</figcaption></figure>
+<figure class="example"><div class="example-stage"><div class="form"><DbfCheckboxGroup legend="Gesundheitliche Angaben" optional><DbfCheckbox v-model="hasDisability">Ich habe eine Schwerbehinderung</DbfCheckbox></DbfCheckboxGroup><DbfTextField id="textfeld-gdb" model-value="" label="Grad der Behinderung" hint="Erst wenn du oben „Ich habe eine Schwerbehinderung“ auswählst, kannst du hier den Grad eintragen." :size="3" inputmode="numeric" optional :disabled="!hasDisability" /></div></div><figcaption class="example-caption">Das Feld für den Grad der Behinderung ist nicht verfügbar, bis jemand die Checkbox darüber auswählt.</figcaption></figure>
 
 ### Dunkler Modus, Kontrastmodi und Druck
 

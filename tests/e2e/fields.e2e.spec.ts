@@ -217,8 +217,8 @@ test('a read-only field looks like text and keeps the focus; a disabled one is g
 
 test('the checkbox of the example frees the field that waits for it, and takes it back', async ({ page }) => {
   await page.goto('/komponenten/text-field')
-  const box = page.locator('main input[data-enables="textfeld-gdb"]')
   const field = page.locator('#textfeld-gdb')
+  const box = page.locator('main .form').filter({ has: field }).getByRole('checkbox')
   await expect(field).toBeDisabled()
   await expect(field).not.toHaveAttribute('aria-invalid')
   await box.check()
@@ -231,19 +231,18 @@ test('the checkbox of the example frees the field that waits for it, and takes i
   await expect(field).not.toHaveAttribute('aria-invalid')
 })
 
-test('after „Zurück“, the field of the example is available below the checkbox that the browser restores', async ({
-  page,
-}) => {
+test('after „Zurück“, the field of the example and the checkbox above it agree', async ({ page }) => {
   await page.goto('/komponenten/text-field')
-  const box = page.locator('main input[data-enables="textfeld-gdb"]')
+  const field = page.locator('#textfeld-gdb')
+  const box = page.locator('main .form').filter({ has: field }).getByRole('checkbox')
   await box.check()
-  await expect(page.locator('#textfeld-gdb')).toBeEnabled()
+  await expect(field).toBeEnabled()
   await page.goto('/lizenzen')
   await page.goBack()
-  // The browser restores the check without an event that the page could hear.
-  await expect(box).toBeChecked()
-  await expect(page.locator('#textfeld-gdb')).toBeEnabled()
-  await expect(page.locator('#textfeld-gdb')).toHaveAttribute('aria-invalid', 'false')
+  await expect(page.locator('.manual-header .color-scheme')).toHaveClass(/is-ready/)
+  // The browser may restore the check without an event that the page could hear, or the example starts
+  // anew: a field that stays gray below a check would be wrong, and so would one that is free without it.
+  expect(await field.isEnabled()).toBe(await box.isChecked())
 })
 
 for (const colorScheme of ['light', 'dark'] as const) {

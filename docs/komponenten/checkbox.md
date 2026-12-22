@@ -414,7 +414,7 @@ defineSlots<{ default(): unknown }>()
 | `hint` | Prop der Checkbox | `string` | – | Der Hilfetext zur Möglichkeit. Er steht in einem Statusbereich (Vorschlag): Ändert er sich, lesen Screenreader ihn vor. |
 | `disabled` | Prop der Checkbox | `boolean` | `false` | Nicht verfügbar. Nur mit `hint`, der sagt, warum; fehlt er, warnt die Komponente beim Entwickeln. Die Checkbox bekommt dann weder `aria-invalid` noch `aria-required`, und die Gruppe nennt ihren Hilfetext auch in ihrem eigenen `aria-describedby`. |
 | `v-model` | Model der Checkbox | `boolean` | – | Ob eine einzelne Checkbox ausgewählt ist, wenn die Gruppe kein Model hat |
-| `default` | Slot der Checkbox | – | – | Die Beschriftung. Die Komponente setzt sie selbst in ein `<span>`. |
+| `default` | Slot der Checkbox | – | – | Die Beschriftung. Enthält sie mehr als Text, setzt die Komponente sie in ein `<span>`. Reiner Text bekommt keins, weil Chrome ihn sonst doppelt an Screenreader weitergibt. |
 
 Eine `DbfCheckbox` steht immer in einer `DbfCheckboxGroup`. Statt der Checkboxen können dort auch `DbfToggleButton` stehen (Vorschlag, siehe [Toggle Button in einem Formular](/komponenten/toggle-button#in-einem-formular)). Die Gruppe vergibt die `id`s selbst (`useId()`) und verbindet Hilfetexte und Fehlermeldung, wie unter [Name, Beschreibung und Zustand](#name-beschreibung-und-zustand) beschrieben. Gibst du der Gruppe eine `id`, bekommt ihre erste verfügbare Checkbox diese `id`: Auf sie verlinkt die Error Summary. Weitere Attribute wie `name` gibt die Gruppe an jedes `<input>` weiter. Einen Prop `readonly` gibt es nicht: Eine Antwort, die feststeht, zeigst du als Text. Einen Prop `indeterminate` gibt es noch nicht.
 

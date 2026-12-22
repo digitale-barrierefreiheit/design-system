@@ -5,6 +5,12 @@ status: entwurf
 platforms: [web, vue, compose, swiftui]
 ---
 
+<script setup>
+import { ref } from 'vue'
+
+const needsSupport = ref(false)
+</script>
+
 # <span lang="en">Text Area</span>
 
 <p class="lead">Eine Text Area ist ein Eingabefeld für mehrere Zeilen Text, etwa für eine Nachricht. Das Feld wächst mit dem, was du schreibst (Vorschlag). So musst du darin nicht scrollen.</p>
@@ -26,7 +32,7 @@ Nimm eine Text Area, wenn jemand etwas in eigenen Worten schreiben soll und eine
 
 ## Anatomie
 
-<figure class="example"><div class="example-stage"><div class="field"><label class="field-label" for="textarea-anatomie">Alternativtext</label><p class="field-hint" id="textarea-anatomie-hint">Sag in höchstens 80 Zeichen, was auf dem Bild zu sehen ist.</p><p class="field-error" id="textarea-anatomie-error">Fehler: Der Alternativtext ist zu lang. Kürze ihn auf höchstens 80 Zeichen.</p><textarea class="field-input" id="textarea-anatomie" rows="3" data-limit="80" aria-required="true" aria-invalid="true" aria-describedby="textarea-anatomie-hint textarea-anatomie-error">Zwei Personen sitzen an einem Tisch und lesen gemeinsam einen Brief auf einem großen Tablet.</textarea><p class="field-count field-count-exceeded" aria-hidden="true">12 Zeichen zu viel</p><p class="visually-hidden" role="status"></p></div></div><figcaption class="example-caption">Eine Text Area mit begrenzter Länge nach einer Prüfung. Der Text ist zu lang.</figcaption></figure>
+<figure class="example"><div class="example-stage"><DbfTextArea id="textarea-anatomie" model-value="Zwei Personen sitzen an einem Tisch und lesen gemeinsam einen Brief auf einem großen Tablet." label="Alternativtext" hint="Sag in höchstens 80 Zeichen, was auf dem Bild zu sehen ist." :rows="3" :limit="80" error="Der Alternativtext ist zu lang. Kürze ihn auf höchstens 80 Zeichen." /></div><figcaption class="example-caption">Eine Text Area mit begrenzter Länge nach einer Prüfung. Der Text ist zu lang.</figcaption></figure>
 
 1. Beschriftung (<span lang="en">label</span>), Hilfetext (<span lang="en">hint</span>), Fehlermeldung (<span lang="en">error</span>) und Leiste (<span lang="en">bar</span>): wie in der [Anatomie des Text Fields](/komponenten/text-field#anatomie), auch in derselben Reihenfolge. Der Zusatz „(freiwillig)“ steht wie dort hinter der Beschriftung.
 2. Eingabefeld (<span lang="en">input</span>): die Fläche, in die du schreibst, mit Platz für mehrere Zeilen. Rahmen und Ecken sind wie beim Text Field.
@@ -58,7 +64,7 @@ Begrenze die Länge nur, wenn es einen Grund gibt (Vorschlag), etwa wenig Platz 
 
 Damit nichts abgeschnitten wird, bekommt das Feld kein `maxlength` (Vorschlag). Mit diesem Attribut nimmt der Browser ab der Grenze einfach keine Zeichen mehr an und sagt nicht, warum. Fügt man einen längeren Text ein, schneidet der Browser das Ende ab, und man merkt es leicht zu spät.
 
-<figure class="example"><div class="example-stage"><div class="field"><label class="field-label" for="textarea-alternativtext">Alternativtext</label><p class="field-hint" id="textarea-alternativtext-hint">Sag in höchstens 80 Zeichen, was auf dem Bild zu sehen ist.</p><textarea class="field-input" id="textarea-alternativtext" rows="3" data-limit="80" aria-required="true" aria-invalid="false" aria-describedby="textarea-alternativtext-hint">Zwei Personen lesen gemeinsam einen Brief auf einem Tablet.</textarea><p class="field-count" aria-hidden="true">Noch 21 Zeichen</p><p class="visually-hidden" role="status"></p></div></div><figcaption class="example-caption">Der Zähler läuft mit, während du schreibst.<span class="example-on-screen"> Probier aus, was er sagt, wenn der Text zu lang wird.</span></figcaption></figure>
+<figure class="example"><div class="example-stage"><DbfTextArea id="textarea-alternativtext" model-value="Zwei Personen lesen gemeinsam einen Brief auf einem Tablet." label="Alternativtext" hint="Sag in höchstens 80 Zeichen, was auf dem Bild zu sehen ist." :rows="3" :limit="80" /></div><figcaption class="example-caption">Der Zähler läuft mit, während du schreibst.<span class="example-on-screen"> Probier aus, was er sagt, wenn der Text zu lang wird.</span></figcaption></figure>
 
 ## Größen und Abstände
 
@@ -95,7 +101,7 @@ In älteren Browsern stimmt die Höhe noch nicht immer:
 
 Beide Zustände sind selten. Einen langen Text, den niemand ändern kann, zeigst du am besten als Text auf der Seite. Steht er in einem Formular, bekommt die Text Area `readonly`. Wartet sie auf eine andere Antwort, zeigst du sie am besten erst nach dieser Antwort. Geht das nicht, bekommt sie `disabled`. In beiden Fällen sagt der Hilfetext, warum (Entscheidung D&#8209;071).
 
-<figure class="example"><div class="example-stage"><div class="form"><div class="field"><label class="field-label" for="textarea-gesendet">Deine Nachricht</label><p class="field-hint" id="textarea-gesendet-hint">Schon gesendet. Du kannst sie nicht mehr ändern.</p><textarea class="field-input" id="textarea-gesendet" rows="2" readonly aria-describedby="textarea-gesendet-hint">Guten Tag, ich möchte Mitglied werden. Beim Ausfüllen des Antrags habe ich eine Frage zum Beitrag.</textarea></div><fieldset class="field-group"><legend class="field-legend">Unterstützung bei der Veranstaltung <span class="field-optional">(freiwillig)</span></legend><div class="field-choices"><label class="field-choice"><input class="field-checkbox" type="checkbox" name="unterstuetzung" value="ja" aria-invalid="false" data-enables="textarea-unterstuetzung">Ich brauche vor Ort Unterstützung</label></div></fieldset><div class="field"><label class="field-label" for="textarea-unterstuetzung">Welche Unterstützung brauchst du? <span class="field-optional">(freiwillig)</span></label><p class="field-hint" id="textarea-unterstuetzung-hint">Erst wenn du oben „Ich brauche vor Ort Unterstützung“ auswählst, kannst du hier schreiben.</p><textarea class="field-input" id="textarea-unterstuetzung" rows="3" disabled aria-describedby="textarea-unterstuetzung-hint"></textarea></div></div></div><figcaption class="example-caption">Oben eine schreibgeschützte Text Area. Die untere ist nicht verfügbar, bis jemand die Checkbox darüber auswählt.</figcaption></figure>
+<figure class="example"><div class="example-stage"><div class="form"><DbfTextArea id="textarea-gesendet" model-value="Guten Tag, ich möchte Mitglied werden. Beim Ausfüllen des Antrags habe ich eine Frage zum Beitrag." label="Deine Nachricht" hint="Schon gesendet. Du kannst sie nicht mehr ändern." :rows="2" readonly /><DbfCheckboxGroup legend="Unterstützung bei der Veranstaltung" optional><DbfCheckbox v-model="needsSupport">Ich brauche vor Ort Unterstützung</DbfCheckbox></DbfCheckboxGroup><DbfTextArea id="textarea-unterstuetzung" model-value="" label="Welche Unterstützung brauchst du?" hint="Erst wenn du oben „Ich brauche vor Ort Unterstützung“ auswählst, kannst du hier schreiben." :rows="3" optional :disabled="!needsSupport" /></div></div><figcaption class="example-caption">Oben eine schreibgeschützte Text Area. Die untere ist nicht verfügbar, bis jemand die Checkbox darüber auswählt.</figcaption></figure>
 
 ### Dunkler Modus, Kontrastmodi und Druck
 

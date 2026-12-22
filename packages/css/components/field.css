@@ -57,6 +57,24 @@
     @apply flex flex-col gap-8;
   }
 
+  /* A notice about the whole form, such as a lost connection, ends on one edge with the fields. The script
+     that brings it into view leaves some room around it, and around the button that has sent the form. */
+  .form > .notice,
+  .form > :is([role='alert'], [role='status']) > .notice {
+    @apply max-w-reading scroll-my-4;
+  }
+
+  .form > .actions > * {
+    @apply scroll-my-4;
+  }
+
+  /* The region that waits for it is empty and takes no room: it cancels the gap beside it. Out of the flow
+     (`absolute`) it would take none either, but Chrome and Edge then lose the place of the page in the
+     moment when it fills: button and notice left the window of a phone. */
+  .form > :is([role='alert'], [role='status']):empty {
+    @apply -mt-8;
+  }
+
   .form-section {
     @apply flex flex-col gap-8 m-0 p-0 border-0 min-w-0;
   }

@@ -24,6 +24,8 @@
   .notice {
     @apply flex flex-col gap-2 py-5 pe-4 ps-4 sm:py-6 sm:pe-8 sm:ps-7 max-narrow:pe-2 max-narrow:ps-2;
     @apply border-s-(length:--dbf-border-accent) bg-background text-text;
+    /* With wider gaps between letters (1.4.12) a long word breaks instead of leaving the surface. */
+    overflow-wrap: anywhere;
     /* Surface, bar and symbol carry meaning on paper too. */
     print-color-adjust: exact;
     break-inside: avoid;
@@ -38,8 +40,9 @@
 
   }
 
-  /* Built like the kicker: the symbol takes the place of the stripe, and stands above the label in a
-     window narrower than 20 rem, so that a word such as „Fehler“ stays whole. */
+  /* Built like the kicker: the symbol takes the place of the stripe. In a window narrower than 20 rem it
+     stands above the label where both do not fit on one line, so that a word such as „Fehler“ stays
+     whole. */
   .notice-label {
     @apply flex items-center gap-2 text-small font-semibold tracking-caps uppercase text-text;
     @apply max-narrow:flex-wrap max-narrow:gap-y-1;

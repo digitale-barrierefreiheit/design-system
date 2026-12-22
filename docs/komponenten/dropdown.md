@@ -5,13 +5,29 @@ status: entwurf
 platforms: [web, vue, compose, swiftui]
 ---
 
+<script setup>
+import { ref } from 'vue'
+
+const options = (names) => names.map((name) => ({ value: name, label: name }))
+const states = options([
+  'Baden-Württemberg', 'Bayern', 'Berlin', 'Brandenburg', 'Bremen', 'Hamburg', 'Hessen',
+  'Mecklenburg-Vorpommern', 'Niedersachsen', 'Nordrhein-Westfalen', 'Rheinland-Pfalz', 'Saarland',
+  'Sachsen', 'Sachsen-Anhalt', 'Schleswig-Holstein', 'Thüringen',
+])
+const months = options([
+  'Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober',
+  'November', 'Dezember',
+])
+const livesInGermany = ref(false)
+</script>
+
 # Dropdown
 
 <p class="lead">Ein Dropdown ist eine Liste zum Aufklappen, aus der du eine Möglichkeit wählst. Zugeklappt zeigt es nur die gewählte. Das spart Platz, versteckt aber, was es zu wählen gibt. Nimm ein Dropdown deshalb erst, wenn eine Liste zu lang für Radio Buttons ist (Vorschlag).</p>
 
 Status: Entwurf. Wie die offene Liste aussieht, hat der Verein im Dezember 2026 entschieden (Entscheidung D&#8209;081). Über andere Regeln hat er noch nicht entschieden. Sie tragen den Zusatz „(Vorschlag)“ und stehen ebenfalls in D&#8209;081. Die Schnittstellen können sich bis zur Prüfung durch den Verein noch ändern.
 
-<figure class="example"><div class="example-stage"><div class="field"><label class="field-label" for="dropdown-bundesland">In welchem Bundesland wohnst du?</label><div class="field-dropdown"><select class="field-dropdown-control" id="dropdown-bundesland" data-size="27" autocomplete="address-level1" aria-required="true" aria-invalid="false"><option value="">Bitte wählen</option><option>Baden-Württemberg</option><option>Bayern</option><option>Berlin</option><option>Brandenburg</option><option>Bremen</option><option>Hamburg</option><option>Hessen</option><option>Mecklenburg-Vorpommern</option><option>Niedersachsen</option><option>Nordrhein-Westfalen</option><option>Rheinland-Pfalz</option><option>Saarland</option><option>Sachsen</option><option>Sachsen-Anhalt</option><option>Schleswig-Holstein</option><option>Thüringen</option></select></div></div></div><figcaption class="example-caption">Ein Dropdown mit den 16 Bundesländern, so breit wie der längste Name.</figcaption></figure>
+<figure class="example"><div class="example-stage"><DbfDropdown id="dropdown-bundesland" label="In welchem Bundesland wohnst du?" :options="states" autocomplete="address-level1" /></div><figcaption class="example-caption">Ein Dropdown mit den 16 Bundesländern, so breit wie der längste Name.</figcaption></figure>
 
 ## Wann verwenden
 
@@ -67,7 +83,7 @@ Eine Einstellung, etwa die Reihenfolge von Terminen, hat immer einen Wert. Ausge
 
 Auch eine geänderte Einstellung gilt erst, wenn jemand sie mit einem Button bestätigt (Vorschlag, siehe [Verhalten](#verhalten)). Der Button steht neben dem Feld auf derselben Linie. Reicht der Platz dafür nicht, steht er darunter. In Apps darf eine Einstellung sofort gelten (Vorschlag). Dort öffnet sich immer erst die Liste, und niemand wählt aus Versehen mit einer Taste.
 
-<figure class="example"><div class="example-stage"><div class="field-with-action"><div class="field"><label class="field-label" for="dropdown-termine">Termine ab</label><div class="field-dropdown"><select class="field-dropdown-control" id="dropdown-termine" data-size="14"><option>Januar</option><option>Februar</option><option>März</option><option>April</option><option>Mai</option><option>Juni</option><option>Juli</option><option>August</option><option>September</option><option>Oktober</option><option>November</option><option selected>Dezember</option></select></div></div><button type="button" class="button">Anwenden</button></div></div><figcaption class="example-caption">Eine Einstellung: Gerade gilt „Dezember“. Ein anderer Monat gilt erst nach einem Klick auf „Anwenden“.</figcaption></figure>
+<figure class="example"><div class="example-stage"><div class="field-with-action"><DbfDropdown id="dropdown-termine" model-value="Dezember" label="Termine ab" :options="months" setting /><button type="button" class="button">Anwenden</button></div></div><figcaption class="example-caption">Eine Einstellung: Gerade gilt „Dezember“. Ein anderer Monat gilt erst nach einem Klick auf „Anwenden“.</figcaption></figure>
 
 ## Größen und Abstände
 
@@ -123,13 +139,13 @@ Am Computer zeichnen wir die Liste selbst: in Chrome, in Edge und ab Version&nbs
 
 Schickt jemand das Formular ab, ohne zu wählen, sagt die Fehlermeldung, was fehlt.
 
-<figure class="example"><div class="example-stage"><div class="field"><label class="field-label" for="dropdown-fehler">In welchem Bundesland wohnst du?</label><p class="field-error" id="dropdown-fehler-error">Fehler: Wähle dein Bundesland aus.</p><div class="field-dropdown"><select class="field-dropdown-control" id="dropdown-fehler" data-size="27" autocomplete="address-level1" aria-required="true" aria-invalid="true" aria-describedby="dropdown-fehler-error"><option value="">Bitte wählen</option><option>Baden-Württemberg</option><option>Bayern</option><option>Berlin</option><option>Brandenburg</option><option>Bremen</option><option>Hamburg</option><option>Hessen</option><option>Mecklenburg-Vorpommern</option><option>Niedersachsen</option><option>Nordrhein-Westfalen</option><option>Rheinland-Pfalz</option><option>Saarland</option><option>Sachsen</option><option>Sachsen-Anhalt</option><option>Schleswig-Holstein</option><option>Thüringen</option></select></div></div></div><figcaption class="example-caption">Ein Dropdown nach dem Abschicken: Es ist noch nichts gewählt.</figcaption></figure>
+<figure class="example"><div class="example-stage"><DbfDropdown id="dropdown-fehler" label="In welchem Bundesland wohnst du?" :options="states" autocomplete="address-level1" error="Wähle dein Bundesland aus." /></div><figcaption class="example-caption">Ein Dropdown nach dem Abschicken: Es ist noch nichts gewählt.</figcaption></figure>
 
 ### Nicht verfügbar
 
 Ein Dropdown, das auf eine andere Antwort wartet, zeigst du am besten erst nach dieser Antwort. Geht das nicht, bekommt es `disabled`, und der Hilfetext sagt, wann es verfügbar ist (Entscheidung D&#8209;071).
 
-<figure class="example"><div class="example-stage"><div class="form"><fieldset class="field-group"><legend class="field-legend">Dein Wohnort <span class="field-optional">(freiwillig)</span></legend><div class="field-choices"><label class="field-choice"><input class="field-checkbox" type="checkbox" name="wohnort" value="deutschland" aria-invalid="false" data-enables="dropdown-land">Ich wohne in Deutschland</label></div></fieldset><div class="field"><label class="field-label" for="dropdown-land">In welchem Bundesland wohnst du? <span class="field-optional">(freiwillig)</span></label><p class="field-hint" id="dropdown-land-hint">Erst wenn du oben „Ich wohne in Deutschland“ auswählst, kannst du hier dein Bundesland wählen.</p><div class="field-dropdown"><select class="field-dropdown-control" id="dropdown-land" data-size="27" autocomplete="address-level1" disabled aria-describedby="dropdown-land-hint"><option value="">Bitte wählen</option><option>Baden-Württemberg</option><option>Bayern</option><option>Berlin</option><option>Brandenburg</option><option>Bremen</option><option>Hamburg</option><option>Hessen</option><option>Mecklenburg-Vorpommern</option><option>Niedersachsen</option><option>Nordrhein-Westfalen</option><option>Rheinland-Pfalz</option><option>Saarland</option><option>Sachsen</option><option>Sachsen-Anhalt</option><option>Schleswig-Holstein</option><option>Thüringen</option></select></div></div></div></div><figcaption class="example-caption">Das Dropdown ist nicht verfügbar, bis jemand die Checkbox darüber auswählt.</figcaption></figure>
+<figure class="example"><div class="example-stage"><div class="form"><DbfCheckboxGroup legend="Dein Wohnort" optional><DbfCheckbox v-model="livesInGermany">Ich wohne in Deutschland</DbfCheckbox></DbfCheckboxGroup><DbfDropdown id="dropdown-land" label="In welchem Bundesland wohnst du?" :options="states" autocomplete="address-level1" hint="Erst wenn du oben „Ich wohne in Deutschland“ auswählst, kannst du hier dein Bundesland wählen." optional :disabled="!livesInGermany" /></div></div><figcaption class="example-caption">Das Dropdown ist nicht verfügbar, bis jemand die Checkbox darüber auswählt.</figcaption></figure>
 
 Auch eine einzelne Möglichkeit in der Liste kann `disabled` sein. In der Liste ist aber kein Platz für den Grund. Steht er nicht im Hilfetext des Dropdowns, lässt du die Möglichkeit weg (Vorschlag).
 

@@ -1,6 +1,12 @@
 # Tests the manual and publishes it on GitHub Pages (D-022, D-055).
 # Every push to main is tested, built with the base path of the Pages site and deployed only if
 # the tests pass. Pull requests are tested only. Facit is never needed or present here (D-058).
+#
+# The examples of the manual are components of the library InCL Vue (D-083), which is checked out
+# beside this repository, as on the computers of the association: always its newest published state.
+# The tests take it, and the build takes the same commit, so that nothing is published that no test
+# has seen. After a change of the library alone, run this workflow by hand, or the manual keeps the
+# state of its last run.
 name: Manual
 
 on:
@@ -16,12 +22,28 @@ jobs:
   test:
     name: Test
     runs-on: ubuntu-latest
+    outputs:
+      library: ${{ steps.library.outputs.commit }}
+    defaults:
+      run:
+        working-directory: design-system
     steps:
-      - uses: actions/checkout@v7
+      - name: Check out the design system
+        uses: actions/checkout@v7
+        with:
+          path: design-system
+      - name: Check out the library of Vue components
+        id: library
+        uses: actions/checkout@v7
+        with:
+          repository: digitale-barrierefreiheit/incl-vue
+          ref: main
+          path: incl-vue
       - uses: actions/setup-node@v7
         with:
           node-version: lts/*
           cache: npm
+          cache-dependency-path: design-system/package-lock.json
       - run: npm ci
       - name: Unit tests (contrast of every color role, symbols up to date, swatches)
         run: npx vitest run
@@ -35,6 +57,7 @@ jobs:
 
   build:
     name: Build for GitHub Pages
+    needs: test
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:
@@ -42,12 +65,25 @@ jobs:
       pages: read
     outputs:
       base_path: ${{ steps.pages.outputs.base_path }}
+    defaults:
+      run:
+        working-directory: design-system
     steps:
-      - uses: actions/checkout@v7
+      - name: Check out the design system
+        uses: actions/checkout@v7
+        with:
+          path: design-system
+      - name: Check out the library of Vue components as the tests have seen it
+        uses: actions/checkout@v7
+        with:
+          repository: digitale-barrierefreiheit/incl-vue
+          ref: ${{ needs.test.outputs.library }}
+          path: incl-vue
       - uses: actions/setup-node@v7
         with:
           node-version: lts/*
           cache: npm
+          cache-dependency-path: design-system/package-lock.json
       - id: pages
         uses: actions/configure-pages@v6
       - run: npm ci
@@ -61,7 +97,7 @@ jobs:
           DOCS_BASE: ${{ steps.pages.outputs.base_path }}
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: docs/.vitepress/dist
+          path: design-system/docs/.vitepress/dist
 
   deploy:
     name: Deploy to GitHub Pages

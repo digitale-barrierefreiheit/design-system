@@ -822,7 +822,7 @@ test('a disabled dropdown is gray with its symbol, unchanged under a pointer, an
     'var(--dbf-color-role-text-muted)',
   ])
   const select = page.locator('#dropdown-land')
-  const box = page.locator('input[data-enables="dropdown-land"]')
+  const box = page.locator('main .form').filter({ has: select }).getByRole('checkbox')
   const read = () =>
     select.evaluate((element) => {
       const { color, backgroundColor, borderTopColor } = getComputedStyle(element)
@@ -841,10 +841,12 @@ test('a disabled dropdown is gray with its symbol, unchanged under a pointer, an
   await box.check()
   await expect(select).toBeEnabled()
   await expect(select).toHaveAttribute('aria-invalid', 'false')
-  // The browser restores the checkbox after „Zurück“ without an event that the page could hear.
+  // After „Zurück“ the two agree, whether the browser restores the check or the example starts anew.
   await page.goto('/lizenzen')
   await page.goBack()
-  await expect(box).toBeChecked()
+  await expect(page.locator('.manual-header .color-scheme')).toHaveClass(/is-ready/)
+  expect(await select.isEnabled(), 'after „Zurück“').toBe(await box.isChecked())
+  await box.check()
   await expect(select).toBeEnabled()
   await box.uncheck()
   await expect(select).toBeDisabled()

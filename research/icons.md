@@ -277,7 +277,7 @@ The association lets the agent draft one (D-080). What the drafts rest on:
 - **A drawing of its own.** The author and the licence of the picture are unknown. Laid over each other in the same size, our first version in outlines shared 90 % of its area with it, far too close; it was discarded. The adopted drawing shares 55 %, no more than two hand symbols that have nothing to do with each other (60 %). What both have in common – two open hands from the side – is the pose of the signs themselves and of the official logos above.
 - **It never stands in the place of the BITV logo**, because we do not redraw signs of others.
 
-No Deaf person has seen the symbol yet. When people who use German Sign Language can be asked, also from Austria and Switzerland, whose sign languages differ, four questions wait for them in D-080. Until then the symbol never stands without its word.
+The symbol has not been tested with people who sign yet; the association uses it before that (D-080, 22 December 2026). When people who use German Sign Language can be asked, also from Austria and Switzerland, whose sign languages differ, four questions wait for them in D-080. The symbol never stands without its word.
 
 ### 4.5 The check mark of controls (added 22 December 2026)
 

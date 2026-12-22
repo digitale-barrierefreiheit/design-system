@@ -11,7 +11,7 @@
  *   (`control.choice`) and twice as wide.
  * - `.switch-with-check-mark`: shows a check mark in the room that the knob leaves while the switch is on,
  *   for people who do not know which side is on. The author of the page chooses it, for all switches of a
- *   page or for none.
+ *   page or for none. People who have asked their device for more contrast see it on every switch.
  * - `.switches-at-end`, on the `.field-choices`: the words stand at the start of the row and the switch at
  *   its end, as in the settings of a phone. All rows are as wide as the longest, so that the switches stand
  *   below each other right behind the longest words: at the far edge of a wide row, people who enlarge the
@@ -109,14 +109,15 @@
     }
   }
 
-  /* The check mark of a checkbox, as large and as strong as there, in the middle of the room that the knob
-     has left. `:where()` adds no weight, or this rule would win over the one for contrast themes below. */
+  /* The check mark, where the author of the page wants it. `:where()` adds no weight, or this rule would win
+     over the one for contrast themes below. */
   :where(.switch-with-check-mark) > .switch-control:checked::after {
-    --dbf-check-mark: var(--dbf-switch-height);
-    @apply check-mark absolute border-on-selected;
-    content: '';
-    inset-block-start: calc((100% - var(--dbf-switch-height)) / 2);
-    inset-inline-start: calc((100% - var(--dbf-switch-gap) - var(--dbf-switch-knob) - var(--dbf-switch-height)) / 2);
+    @apply switch-check-mark;
+  }
+
+  /* And on every page for people who have asked their device for more contrast: they want clearer signs. */
+  .switch-control:checked::after {
+    @apply more-contrast:switch-check-mark;
   }
 
   /* Not available (D-071): gray like a checkbox, on and off, unchanged under a pointer. */
@@ -237,6 +238,16 @@
       outline-color: Highlight;
     }
   }
+}
+
+/* The check mark of a switch that is on: that of a checkbox, as large and as strong as there, in the middle
+   of the room that the knob has left. */
+@utility switch-check-mark {
+  --dbf-check-mark: var(--dbf-switch-height);
+  @apply check-mark absolute border-on-selected;
+  content: '';
+  inset-block-start: calc((100% - var(--dbf-switch-height)) / 2);
+  inset-inline-start: calc((100% - var(--dbf-switch-gap) - var(--dbf-switch-knob) - var(--dbf-switch-height)) / 2);
 }
 
 /* A switch in a narrow window: its words below its control. */

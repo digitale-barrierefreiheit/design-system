@@ -67,7 +67,7 @@ Die Farben von „Wichtig“ hat der Verein so beschlossen (Entscheidung D&#8209
 
 ## Größen und Abstände
 
-Es gibt eine Größe. Die Notice ist so breit wie ihr Platz im Layout. Ihr Text wird nie breiter als eine gut lesbare Zeile (Lesebreite). Innen hat sie oben und unten 20&#8239;px Abstand und an den Seiten 16&#8239;px, damit lange Wörter auch auf schmalen Bildschirmen Platz haben. Ab 640&#8239;px Bildschirmbreite sind es 24&#8239;px oben und unten und 28 bis 32&#8239;px an den Seiten. In Fenstern unter 20&#8239;rem Breite, etwa auf einem Smartphone mit doppelter Textgröße, sind es an den Seiten 0,5&#8239;rem, und das Symbol steht über der Art. Zwischen Art, Titel und Text liegen 8&#8239;px.
+Es gibt eine Größe. Die Notice ist so breit wie ihr Platz im Layout. In einem Formular ist sie nur so breit wie die Felder (Vorschlag D&#8209;081). Der Text der Notice wird nie breiter als eine gut lesbare Zeile (Lesebreite). Innen hat die Notice oben und unten 20&#8239;px Abstand und an den Seiten 16&#8239;px, damit lange Wörter auch auf schmalen Bildschirmen Platz haben. Ab 640&#8239;px Bildschirmbreite sind es 24&#8239;px oben und unten und 28 bis 32&#8239;px an den Seiten. In Fenstern unter 20&#8239;rem Breite, etwa auf einem Smartphone mit doppelter Textgröße, sind es an den Seiten 0,5&#8239;rem. Passen Symbol und Art dort nicht in eine Zeile, steht das Symbol über der Art. Zwischen Art, Titel und Text liegen 8&#8239;px.
 
 Das Symbol ist 24&#8239;px groß und wächst mit der Schrift. Eine Notice hat keine feste Höhe: Bei 200&#8239;% Textgröße wird sie höher, nichts wird abgeschnitten.
 
@@ -99,6 +99,12 @@ Dann muss der Screenreader sie vorlesen, ohne dass jemand danach sucht:
 - Alle anderen Notices stehen in einem Bereich mit `role="status"`. Der Screenreader liest sie vor, sobald er fertig ist.
 - Der Bereich steht schon beim Laden leer im HTML. Das Skript schreibt die Notice erst hinein, wenn sie gebraucht wird. Fügt das Skript den Bereich zusammen mit der Notice ein, lesen manche Screenreader sie nicht vor.
 - Der Fokus bleibt, wo er ist. Wer gerade tippt, wird nicht herausgerissen.
+
+Auch wer auf den Bildschirm schaut, muss die Notice bemerken. Oft ist sie aber nicht ganz zu sehen, vor allem auf einem Smartphone und bei großer Schrift. Dann scrollt das Skript zuerst zum Button oder Feld, mit dem jemand die Aktion ausgelöst hat, und danach zur Notice (Vorschlag D&#8209;081). Nimm dafür beide Male `scrollIntoView({ block: 'nearest' })`. So ist auch der Button oder das Feld zu sehen, wenn das Fenster hoch genug ist.
+
+Steht der Fokus in einem Feld, hat jemand dort die Eingabetaste gedrückt, und du scrollst zu diesem Feld. Sonst nennt dir das Ereignis den Button, beim Abschicken etwa `event.submitter`. Auf den Fokus allein kannst du dich nicht verlassen: In Safari bekommt ein Button keinen, wenn man ihn anklickt oder antippt.
+
+Erscheint eine Notice dagegen von selbst, etwa weil beim Schreiben die Verbindung abbricht, scrollt die Seite nicht (Vorschlag D&#8209;081). Sonst könnte das Feld, in dem jemand gerade tippt, aus dem Bild rutschen. Ist die Notice beim nächsten Abschicken noch da, scrollt die Seite zu ihr (Vorschlag D&#8209;081).
 
 ### Das Formular wurde mit Fehlern abgeschickt
 
@@ -332,6 +338,7 @@ DbfNotice(
 - Material&nbsp;3 hat keine Komponente für Meldungen. `DbfNotice` baut auf `Surface` auf, mit den Farben aus den Tokens, etwa `DbfTokens.LightRoles.errorSurface` und `DbfTokens.DarkRoles.errorSurface`.
 - Die Leiste ist 4&#8239;dp breit (`DbfTokens.Sizes.borderAccent`) und steht am Anfang. `Start` folgt der Leserichtung.
 - `liveRegion` lässt TalkBack Änderungen vorlesen: `Polite` für die meisten Notices, `Assertive` nur für dringende Fehler.
+- Erscheint eine Notice nach einer Aktion, scrollt die App wie im Web zuerst zum Button oder Feld und dann zur Notice (Vorschlag D&#8209;081), mit `BringIntoViewRequester`.
 - Wort der Art und Titel bilden zusammen die Überschrift: ein Element um beide mit `Modifier.semantics(mergeDescendants = true) { heading() }`. Das Symbol hat `contentDescription = null`, denn das Wort der Art steht im Text.
 - Das Symbol ist 1,5&#8209;mal so groß wie die Schrift der Art (`DbfTokens.Icon.scaleStatus`), also in `sp`, damit es mit der Schrift wächst. Es kommt als `ImageVector` aus denselben SVG-Dateien wie im Web.
 - Die Schrift ist in `sp` gesetzt und wächst bis 200&#8239;%. Die Notice hat keine feste Höhe.
@@ -376,6 +383,7 @@ public struct DbfNotice<
 - Die Leiste liegt mit `.overlay(alignment: .leading)` am Anfang. `Leading` folgt der Leserichtung.
 - Wort der Art und Titel bilden zusammen die Überschrift: `.accessibilityElement(children: .combine)` und `.accessibilityAddTraits(.isHeader)` um beide. Das Symbol bekommt `.accessibilityHidden(true)`.
 - Erscheint eine Notice nach einer Aktion, liest VoiceOver sie über `AccessibilityNotification.Announcement` vor, mit dem Wort der Art am Anfang: „Fehler: Der Antrag wurde nicht gesendet.“ Dringende Fehler bekommen dabei die hohe Priorität (`accessibilitySpeechAnnouncementPriority = .high`).
+- Erscheint eine Notice nach einer Aktion, scrollt die App wie im Web zuerst zum Button oder Feld und dann zur Notice (Vorschlag D&#8209;081), mit `ScrollViewReader`.
 - Schrift und Symbol wachsen mit <span lang="en">Dynamic Type</span>, das Symbol über `@ScaledMetric(relativeTo: .body)`.
 
 ## Verwendete Design-Tokens

@@ -218,17 +218,6 @@ async function checkCount(page: Page): Promise<void> {
     expect((await said()).filter(Boolean), `${length} characters, after a pause`).toEqual(hears)
     await area.blur()
   }
-
-  // A form that takes its answers back empties its fields only after the event.
-  await field.evaluate((element) => {
-    const form = document.createElement('form')
-    element.replaceWith(form)
-    form.append(element)
-    form.reset()
-  })
-  await page.clock.runFor(100)
-  await expect(count, 'after a reset').toHaveText('Noch 21 Zeichen')
-  await expect(status, 'after a reset').toHaveText('Noch 21 Zeichen')
 }
 
 test('the count follows the text, and screen readers hear it after a pause', async ({ page }) => {
@@ -251,6 +240,18 @@ test('the script for the count works as the page shows it', async ({ page }) => 
   await page.addScriptTag({ content: samples('komponenten/text-area', 'js')[0] })
   await page.evaluate(() => window.dispatchEvent(new Event('pageshow')))
   await checkCount(page)
+  // A form that takes its answers back empties its fields only after the event. The library of Vue
+  // components, which the manual shows, tests that itself.
+  const field = page.locator(`.field:has(> ${LIMITED})`)
+  await field.evaluate((element) => {
+    const form = document.createElement('form')
+    element.replaceWith(form)
+    form.append(element)
+    form.reset()
+  })
+  await page.clock.runFor(100)
+  await expect(field.locator('.field-count'), 'after a reset').toHaveText('Noch 21 Zeichen')
+  await expect(field.locator('[role="status"]'), 'after a reset').toHaveText('Noch 21 Zeichen')
   // Writing in a field without a limit is none of its business.
   await page
     .locator('main textarea:enabled:not([data-limit], [readonly])')

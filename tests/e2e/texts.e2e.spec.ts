@@ -36,12 +36,17 @@ test('alternative texts stay short', async ({ page }) => {
 /** Longest caption: Firefox and Safari read a caption again as the name of its figure. */
 const MAX_CAPTION = 150
 
-for (const forcedColors of ['none', 'active'] as const) {
-  test(`captions stay short${forcedColors === 'active' ? ' in a contrast theme' : ''}`, async ({ browser }) => {
+for (const [mode, options] of [
+  ['', {}],
+  [' in a contrast theme', { forcedColors: 'active' }],
+  [' with more contrast', { contrast: 'more' }],
+] as const) {
+  test(`captions stay short${mode}`, async ({ browser }) => {
     // A caption names what an example shows. Explanations belong in the text next to it, where
     // nobody hears them twice (Review 1 rework). In a contrast theme a caption also says what the
-    // theme leaves out (.example-in-contrast-theme), and it stays short there too (Review 1b).
-    const context = await browser.newContext({ forcedColors })
+    // theme leaves out (.example-in-contrast-theme), and where the device asks for more contrast what
+    // looks different then (.example-with-more-contrast); it stays short there too (Review 1b).
+    const context = await browser.newContext(options)
     const page = await context.newPage()
     let checked = 0
     for (const route of ROUTES) {

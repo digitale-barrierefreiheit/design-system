@@ -8,6 +8,7 @@ import { defineConfig } from 'vitepress'
 import tailwindcss from '@tailwindcss/vite'
 import { CODE_THEME, recolor } from './code-colors.ts'
 import { writeRedirects } from './redirects.ts'
+import { vueLibrary } from './vue-library.ts'
 import { adaptMediaQuery, showStoredColorSchemeEarly } from './theme/color-scheme.ts'
 
 /**
@@ -449,8 +450,23 @@ function keepTogether(text: string, isName = false): string {
 /** What stays whole in the words of a link: a number with a hyphen, a range, and „E-Mail“. */
 const UNBROKEN = /(\d+[–-]\d+|(?<![\p{L}\p{N}])\p{Lu}-\p{L}+)/gu
 
-/** Start and end tags of the elements whose text names a link or a control. */
-const NAMING_TAG = /^<(\/?)(?:a|button|label|legend|summary)\b/i
+/** Components of the library whose content names a link or a control (D-083). */
+const NAMING_COMPONENTS = [
+  'DbfButton',
+  'DbfCallToAction',
+  'DbfCheckbox',
+  'DbfLink',
+  'DbfRadioButton',
+  'DbfSegment',
+  'DbfSwitch',
+  'DbfToggleButton',
+]
+
+/** Start and end tags of these components and of the elements whose text names a link or a control. */
+const NAMING_TAG = new RegExp(
+  `^<(/?)(?:${['a', 'button', 'label', 'legend', 'summary', ...NAMING_COMPONENTS].join('|')})\\b`,
+  'i',
+)
 
 /**
  * Tells how the depth inside such elements changes at a tag.
@@ -464,9 +480,12 @@ function namingDepth(tag: string): number {
   return slash ? -1 : 1
 }
 
+/** Attributes in which a component of the library takes the words that it shows, by what they are. */
+const COMPONENT_WORDS = /(?<=\s(?:(label|legend|title)|hint|error)=")[^"]*/g
+
 /**
- * Applies keepTogether to the text of raw HTML, between its tags; tags and attributes stay as they
- * are.
+ * Applies keepTogether to the text of raw HTML, between its tags, and to the words that a component
+ * of the library takes in its attributes (D-083); all other attributes stay as they are.
  *
  * @param html - Raw HTML of the manual's Markdown.
  * @returns The HTML with no-break spaces in its text.
@@ -475,8 +494,20 @@ function keepTogetherInHtml(html: string): string {
   let depth = 0
   return html.replace(/(<[^>]*>)|([^<]+)/g, (_match, tag?: string, text?: string) => {
     depth += namingDepth(tag ?? '')
+    if (tag?.startsWith('<Dbf'))
+      return tag.replace(COMPONENT_WORDS, (words, name?: string) => keepTogether(words, Boolean(name)))
     return tag ?? keepTogether(text ?? '', depth > 0)
   })
+}
+
+/**
+ * Tells whether a block of raw HTML is the script of a page, in which every character is code.
+ *
+ * @param block - A block of the page.
+ * @returns Whether the rules for text and links leave it as it is.
+ */
+function isScript({ type, content }: { type: string; content: string }): boolean {
+  return type === 'html_block' && /^\s*<script\b/i.test(content)
 }
 
 /**
@@ -718,6 +749,7 @@ export default defineConfig({
       // text of raw HTML, which many examples use. Code is never touched.
       md.core.ruler.before('text_join', 'keep-together', (state) => {
         for (const block of state.tokens) {
+          if (isScript(block)) continue
           if (block.type === 'html_block') block.content = keepTogetherInHtml(block.content)
           if (block.type !== 'inline' || !block.children) continue
           const piece = (type: 'text' | 'html_inline', content: string) =>
@@ -802,6 +834,7 @@ export default defineConfig({
         const isClose = (token: { type: string; content: string }) =>
           token.type === 'link_close' || (token.type === 'html_inline' && /^<\/a>/i.test(token.content))
         for (const block of state.tokens) {
+          if (isScript(block)) continue
           if (block.type === 'html_block') block.content = withFollowersInHtml(block.content)
           if (block.type !== 'inline' || !block.children) continue
           const children = block.children
@@ -822,6 +855,7 @@ export default defineConfig({
       // Root-relative links of raw HTML get the base path, as Markdown links do (D-055).
       md.core.ruler.push('base-in-html', (state) => {
         for (const block of state.tokens) {
+          if (isScript(block)) continue
           if (block.type === 'html_block') block.content = withBaseInHtml(block.content)
           if (block.type !== 'inline' || !block.children) continue
           for (const token of block.children) {
@@ -876,6 +910,7 @@ export default defineConfig({
   },
   vite: {
     plugins: [tailwindcss()],
+    ...vueLibrary(),
   },
   // Published addresses that have changed keep leading to their pages.
   buildEnd: ({ outDir }) => writeRedirects(outDir, base),

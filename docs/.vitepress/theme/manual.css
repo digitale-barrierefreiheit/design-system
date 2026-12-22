@@ -442,7 +442,9 @@
 
   /* A <figure>: screen readers announce the frame, so that nobody takes a demo for real content. */
   .example {
-    @apply my-8 mx-0 border border-border;
+    /* In a window narrower than 20 rem its lines run above and below only: lines and room at the sides would
+       take 0.5 rem each from words such as „Anmeldung“, which then break. */
+    @apply my-8 mx-0 border border-border max-narrow:border-x-0;
     /* On paper an example stays on one page together with its caption. */
     @apply print:break-inside-avoid;
   }
@@ -456,32 +458,27 @@
   .example-stage {
     /* Narrow screens: room for the example itself, so that long German words fit (D-017). A screen
        narrower than 20 rem, which happens only with enlarged text, such as a phone at 200 % text,
-       keeps 0.5 rem, as cards and code samples do: 1 rem on each side would take a fifth of the
-       column. */
-    @apply p-4 sm:p-8 max-narrow:p-2;
+       leaves the whole column to it. */
+    @apply p-4 sm:p-8 max-narrow:px-0;
     /* Examples print with their surfaces, so that shapes such as buttons stay recognizable. */
     print-color-adjust: exact;
-
-    /* Cards cast their shadow to the end and below, 0.5 rem deep under a pointer: there the stage
-       keeps room for it, so that the shadow never runs into the frame of the stage. */
-    &:has(.card-list) {
-      @apply max-narrow:pe-3 max-narrow:pb-3;
-    }
   }
 
   /* A form keeps at its start the room that the bar of an error needs (field.css, choice.css): on
      narrow screens the bar stands 12 px inside the frame and 8 px from the text, so that it reads
-     as part of the field, not as a second frame. In a window narrower than 20 rem that room, which grows
-     with the text, would break words such as „Bundesland“: half of it holds the bar there. */
+     as part of the field, not as a second frame. In a window narrower than 20 rem the bar hangs in the
+     margin of the page, as on a page without a frame. */
   .example-stage:has(:is(.field, .field-group)) {
-    @apply ps-6 sm:ps-8 max-narrow:ps-3;
+    @apply ps-6 sm:ps-8 max-narrow:ps-0;
   }
 
   /* A band brings its own gutter: it runs to the frame of the example, so that long words on it
      keep the width they have on a real page, and the emphasis band has the width it needs for
-     its ring (48 rem). */
+     its ring (48 rem). In a window narrower than 20 rem it runs to both edges of the window, as a real
+     band does, over the upper line of the example. In contrast themes, where it has no surface, that line
+     alone shows where the example begins. */
   .example-stage:has(> .band) {
-    @apply p-0;
+    @apply p-0 max-narrow:-mx-(--dbf-layout-gutter-narrow) max-narrow:not-forced-colors:-mt-px;
   }
 
   /* A stage with the color roles of dark mode, in light mode too, for examples that belong on its
@@ -507,6 +504,13 @@
     @media screen {
       @apply roles-light;
     }
+  }
+
+  /* The surface of these two ends at an edge that people see. There a logo keeps its clear space: a quarter
+     of the width of its mark, 30 px for a mark of 120 px. */
+  .example-stage-dark-mode,
+  .example-stage-light-mode {
+    @apply p-8 max-narrow:p-4;
   }
 
   /* A stage whose surface belongs to the example, such as the dark logo on the emphasis band:
@@ -594,9 +598,9 @@
     @apply m-0 px-4 py-2 border-t border-border text-small text-text-muted text-pretty;
     padding-inline-end: max(calc(var(--spacing) * 4), 100% - var(--dbf-text-measure-reading) - var(--spacing) * 4);
 
-    /* As near to the edge as the example above, or long words break for the sake of the room. */
+    /* On one edge with the example above. */
     @variant max-narrow {
-      @apply px-2;
+      @apply px-0;
     }
   }
 
@@ -615,6 +619,18 @@
      there a caption has to be true as well. */
   .example-in-contrast-theme {
     @apply hidden forced:inline;
+  }
+
+  /* The part of a caption for people who have asked their device for more contrast, where an example looks
+     different to them, such as a switch, which then always shows its check mark. */
+  .example-with-more-contrast {
+    @apply hidden more-contrast:inline;
+  }
+
+  /* An example that does nothing without a script, such as a form that people can send, and the words that
+     lead to it. */
+  .example-with-script {
+    @apply print:hidden noscript:hidden;
   }
 
   /* Headings in an example of a whole page lie two levels deeper than on a real page, so that the

@@ -46,8 +46,9 @@
  *
  * In a form both stand in a group 8 px below its question, hint or error message, with nothing
  * chosen, and print; elsewhere they print only in the examples of the manual. The Enter key switches
- * them like the space bar, once per press however long it is held, and sends no form; the manual runs
- * its own script for that, and the one that it shows works as it is written.
+ * them like the space bar, once per press however long it is held, and sends no form: in the examples,
+ * which the library of Vue components builds (D-083), and with the script that the page shows for
+ * websites without it, also where both are there.
  *
  * @module
  */
@@ -154,18 +155,27 @@ async function colors(
  */
 async function installMeasures(page: Page): Promise<void> {
   await page.evaluate(() => {
+    /** The text of a part that people see, also where an element of its own holds it. */
+    const texts = (part: Element) => {
+      const walker = document.createTreeWalker(part, NodeFilter.SHOW_TEXT)
+      const found: Node[] = []
+      while (walker.nextNode()) {
+        const { textContent, parentElement } = walker.currentNode
+        if (textContent!.trim() && !parentElement!.closest('.visually-hidden'))
+          found.push(walker.currentNode)
+      }
+      return found
+    }
     /** The words of a part, each as a range. */
     const ranges = (part: Element) =>
-      [...part.childNodes]
-        .filter((node) => node.nodeType === Node.TEXT_NODE)
-        .flatMap((node) =>
-          [...(node.textContent ?? '').matchAll(/\S+/g)].map((match) => {
-            const range = document.createRange()
-            range.setStart(node, match.index!)
-            range.setEnd(node, match.index! + match[0].length)
-            return { word: match[0], range }
-          }),
-        )
+      texts(part).flatMap((node) =>
+        [...(node.textContent ?? '').matchAll(/\S+/g)].map((match) => {
+          const range = document.createRange()
+          range.setStart(node, match.index!)
+          range.setEnd(node, match.index! + match[0].length)
+          return { word: match[0], range }
+        }),
+      )
     window.dbfBrokenWords = (part) => {
       // The room of the words: the content box less the check mark, a shown symbol and the gaps.
       const style = getComputedStyle(part)
@@ -187,6 +197,8 @@ async function installMeasures(page: Page): Promise<void> {
       for (const child of part.children) {
         const childStyle = getComputedStyle(child)
         if (childStyle.display === 'none' || childStyle.position === 'absolute') continue
+        // The words themselves, not something beside them.
+        if (texts(child).length > 0) continue
         room -=
           child.getBoundingClientRect().width +
           parseFloat(childStyle.marginInlineStart) +
@@ -1983,7 +1995,7 @@ for (const [width, textSize] of [
 /**
  * Presses keys on toggle buttons, a switch, segments and a text field of a form and checks what they do.
  *
- * @param page - A page with a script that lets the Enter key switch toggle buttons, switches and segments.
+ * @param page - A page with the script that lets the Enter key switch toggle buttons, switches and segments.
  */
 async function checkEnterKey(page: Page): Promise<void> {
   await page.evaluate(() => {
@@ -2071,13 +2083,61 @@ async function checkEnterKey(page: Page): Promise<void> {
   expect((await counts()).sent, 'a checkbox').toBe(2)
 }
 
-test('the Enter key switches a toggle button and chooses a segment, once per press, and sends no form', async ({
-  page,
-}) => {
-  await page.goto(TOGGLE)
-  await expect(page.locator('.manual-header .color-scheme')).toHaveClass(/is-ready/)
-  await checkEnterKey(page)
-})
+/** A control of each kind that people switch in the examples of the manual, and the page that shows it. */
+const EXAMPLES = [
+  { route: TOGGLE, control: '.toggle-button-control' },
+  { route: SEGMENTED, control: '.segment-control:not(:checked)' },
+  { route: '/komponenten/switch', control: '.switch-control' },
+]
+
+/**
+ * Presses the Enter key on the first control of an example and checks that it switches once per press.
+ *
+ * @param page - The page that shows the example.
+ * @param selector - Selector of the control.
+ */
+async function checkExample(page: Page, selector: string): Promise<void> {
+  const name = await page
+    .locator(`main .example-stage:not([inert]) ${selector}:not(:disabled)`)
+    .first()
+    .evaluate((input) => {
+      input.setAttribute('data-test', '')
+      const counts = { changed: 0 }
+      ;(window as unknown as { counts: typeof counts }).counts = counts
+      input.addEventListener('change', () => counts.changed++)
+      return input.closest('label')!.textContent!.trim()
+    })
+  const control = page.locator('[data-test]')
+  const changed = () =>
+    page.evaluate(() => (window as unknown as { counts: { changed: number } }).counts.changed)
+  const was = await control.isChecked()
+  const chooses = (await control.getAttribute('type')) === 'radio'
+  await control.focus()
+  // A key held down switches once: a browser repeats `keydown` until the key is released.
+  for (let press = 0; press < 12; press++) await page.keyboard.down('Enter')
+  await page.keyboard.up('Enter')
+  await expect(control, `„${name}“ after a press`).toBeChecked({ checked: !was })
+  expect(await changed(), `„${name}“ after a press`).toBe(1)
+  // The next press switches back, or chooses once more the segment that is on, which changes nothing.
+  await page.keyboard.press('Enter')
+  await expect(control, `„${name}“ after another`).toBeChecked({ checked: chooses || was })
+  expect(await changed(), `„${name}“ after another`).toBe(chooses ? 1 : 2)
+}
+
+for (const { route, control } of EXAMPLES) {
+  test(`${route}: in the examples the Enter key switches once per press, also where the page brings the script that it shows`, async ({
+    page,
+  }) => {
+    await page.goto(route)
+    await expect(page.locator('.manual-header .color-scheme')).toHaveClass(/is-ready/)
+    await checkExample(page, control)
+    // A page and its components may both answer the key.
+    await page.reload()
+    await expect(page.locator('.manual-header .color-scheme')).toHaveClass(/is-ready/)
+    await page.addScriptTag({ content: shownScript() })
+    await checkExample(page, control)
+  })
+}
 
 /** The script for the Enter key as the page of the toggle button shows it. */
 function shownScript(): string {
@@ -2088,10 +2148,11 @@ function shownScript(): string {
   return /^```js\n([\s\S]*?)\n```$/m.exec(source)![1]
 }
 
-test('the script for the Enter key works as the page shows it', async ({ page }) => {
+test('the script that the page shows lets the Enter key switch a toggle button, a segment and a switch, once per press, and sends no form', async ({
+  page,
+}) => {
   const errors: string[] = []
   page.on('pageerror', (error) => errors.push(error.message))
-  // A page of its own, without the script of the manual.
   await page.goto('about:blank')
   await page.setContent(
     `<!doctype html><title>Eingabetaste</title><main></main><script>${shownScript()}</script>`,
@@ -2102,14 +2163,4 @@ test('the script for the Enter key works as the page shows it', async ({ page })
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })),
   )
   expect(errors, 'errors of the script').toEqual([])
-})
-
-test('where a page and a component both let the Enter key switch, a press switches once', async ({
-  page,
-}) => {
-  // The manual brings its own script, and the one that the page shows comes second.
-  await page.goto(TOGGLE)
-  await expect(page.locator('.manual-header .color-scheme')).toHaveClass(/is-ready/)
-  await page.addScriptTag({ content: shownScript() })
-  await checkEnterKey(page)
 })

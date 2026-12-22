@@ -1,7 +1,8 @@
 /**
  * What works in Chromium and can still fail in the engines of Firefox and Safari: a script that moves
  * the focus, after which the page has to follow and people have to be able to type; `autofocus` on a form
- * that people send again; the count of a text area; the call that brings a notice into view; the check
+ * that people send again; the count of a text area; the calls that bring a notice into view, below a switch
+ * and at the end of a form, where some engines keep the place of the page and others do not; the check
  * mark, whose size each engine rounds in its own way; and the open list of a dropdown, which the browser
  * places and scrolls and whose check mark and keys it brings along – also after somebody has come to its
  * field with the Tab key, because the engines scroll to a field in ways of their own. On 2026-12-22 an
@@ -28,6 +29,7 @@ import {
 import { checkPaintedMark } from './check-mark'
 import { checkEnds, checkTab } from './open-list'
 import { openWithStyles, samples } from './samples'
+import { checkSentNotice } from './sent-notice'
 import { checkNotice } from './switch-notice'
 
 for (const engine of [firefox, webkit]) {
@@ -92,15 +94,31 @@ for (const engine of [firefox, webkit]) {
       await expect(summary).toBeInViewport({ ratio: 1 })
     })
 
+    // In every summary of the page: two stand there as plain HTML, the third belongs to the form that
+    // people can send. Without a script WebKit shows the focus in the field and drops what people type.
     test('after a link of an Error Summary people can type at once', async () => {
       await page.goto('/komponenten/error-summary')
       await expect(page.locator('.manual-header .color-scheme')).toHaveClass(/is-ready/)
-      const field = page.locator('#summary-email')
-      await page.locator('main .form > .error-summary a').first().click()
-      await expect(field).toBeFocused()
-      await expect(field).toBeInViewport({ ratio: 1 })
-      await page.keyboard.type('x')
-      expect(await field.inputValue()).toContain('x')
+      await page.getByRole('button', { name: 'Anmeldung absenden' }).click()
+      const summaries = page.locator('main .example-stage:not([inert]) .error-summary')
+      await expect(summaries).toHaveCount(3)
+      for (const summary of await summaries.all()) {
+        const link = summary.getByRole('link').first()
+        const id = (await link.getAttribute('href'))!.slice(1)
+        const field = page.locator(`[id="${id}"]`)
+        for (const follow of [() => link.click(), () => link.press('Enter')]) {
+          await follow()
+          await expect(field).toBeFocused()
+          await expect(field).toBeInViewport({ ratio: 1 })
+          // A character that the field does not hold yet, or nobody would notice that it is missing.
+          const before = await field.inputValue()
+          expect(before).not.toContain('7')
+          await page.keyboard.type('7')
+          // WebKit selects what stands in a field that gets the focus, as every browser does after Tab.
+          expect(await field.inputValue(), `#${id}`).toContain('7')
+          await field.fill(before)
+        }
+      }
     })
 
     test('a link of an Error Summary leads to the beginning of a text area that is higher than the window', async () => {
@@ -176,6 +194,11 @@ for (const engine of [firefox, webkit]) {
 
     test('the notice below a switch comes into view with the call that the page names', () =>
       checkNotice(page))
+
+    test('the notice that a form is right comes into view in the window of a phone', async () => {
+      await page.setViewportSize({ width: 320, height: 568 })
+      await checkSentNotice(page)
+    })
 
     test('the check mark is painted as it is drawn, with round ends, and without a hole at any size', ({
       baseURL,

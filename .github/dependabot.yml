@@ -1,6 +1,8 @@
 # Dependencies are kept at their latest versions without exact pins (D-031).
 # Dependabot proposes updates every week; minor and patch updates come as one pull request.
 # The actions of the GitHub Pages workflow are kept current the same way.
+# TypeScript stays at version 6: Vue's compiler reads the types of the library's props with an
+# interface that TypeScript 7 does not offer yet (proposed, D-083).
 version: 2
 updates:
   - package-ecosystem: npm
@@ -17,6 +19,10 @@ updates:
         update-types:
           - minor
           - patch
+    ignore:
+      - dependency-name: typescript
+        update-types:
+          - version-update:semver-major
   - package-ecosystem: github-actions
     directory: /
     schedule:

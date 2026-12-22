@@ -3,8 +3,9 @@
  * screen and the page never scrolls sideways – on wide screens, where the side navigations stand
  * beside the content, at 640 px, which is as many rem wide as the narrowest screen of the reflow
  * rule (320 CSS px, WCAG 1.4.10), and at 320 px, a phone with the text size doubled as well, which
- * is more than the rule asks. In a window that narrow, the stripe of a kicker and the symbol of a
- * notice stand above their words, which get the whole line. Table regions, which scroll on purpose,
+ * is more than the rule asks. In a window that narrow, the stripe of a kicker stands above its words,
+ * which get the whole line, and so does the symbol of a notice where both do not fit on one; and an example
+ * of the manual has neither lines nor room at its sides. Table regions, which scroll on purpose,
  * and text hidden for screen readers only are left out; closed disclosures are opened first. The
  * text size is set as a reader sets it, in the browser's settings (Chrome DevTools Protocol,
  * `Page.setFontSizes`), so that media queries in rem follow it too.
@@ -76,31 +77,101 @@ for (const width of [2560, 1280, 640, 320]) {
 
 /* The stripe and the symbol are drawn before the words, in a row with them. In a window narrower than
    20 rem that row left a word such as „Fehler“ three letters a line: „FEH / LER“. */
-test('in a window narrower than 20 rem, the words of a kicker and the type of a notice start at the edge of their column', async ({
+test('in a window narrower than 20 rem, the words of a kicker have the whole line, and the type of a notice stays whole', async ({
   page,
 }) => {
   await setTextSize(page, 32)
-  const starts = (selector: string) =>
+  /** Where the words of each label start, and on how many lines they stand. */
+  const read = (selector: string) =>
     page.locator(selector).evaluateAll((labels) =>
       labels.map((label) => {
         const words = document.createRange()
         words.selectNodeContents(label)
-        return Math.round(words.getBoundingClientRect().left - label.getBoundingClientRect().left)
+        const lines = [...words.getClientRects()].map((line) => Math.round(line.top))
+        return {
+          words: label.textContent!.trim(),
+          start: Math.round(words.getBoundingClientRect().left - label.getBoundingClientRect().left),
+          lines: new Set(lines).size,
+        }
       }),
     )
   for (const [route, selector] of [
     ['/digital/bausteine', 'main .kicker'],
     ['/komponenten/notice', 'main .notice-label'],
   ]) {
-    await page.setViewportSize({ width: 320, height: 900 })
     await page.goto(route)
     await page.evaluate(() => document.fonts.ready)
-    const stacked = await starts(selector)
-    expect(stacked.length, route).toBeGreaterThan(1)
-    expect(stacked, `${route} at 320 px`).toEqual(stacked.map(() => 0))
+    // On a phone most symbols stand beside their word, in the narrowest window most stand above it.
+    for (const width of [390, 320]) {
+      await page.setViewportSize({ width, height: 900 })
+      const labels = await read(selector)
+      expect(labels.length, route).toBeGreaterThan(1)
+      for (const { words, start, lines } of labels) {
+        const where = `${route} at ${width} px, „${words}“`
+        if (route === '/komponenten/notice') expect(lines, where).toBe(1)
+        else expect(start, where).toBe(0)
+      }
+    }
     // From 20 rem on, stripe and symbol stand before the words.
     await page.setViewportSize({ width: 640, height: 900 })
-    for (const start of await starts(selector)) expect(start, `${route} at 640 px`).toBeGreaterThan(20)
+    for (const { words, start } of await read(selector))
+      expect(start, `${route} at 640 px, „${words}“`).toBeGreaterThan(20)
+  }
+})
+
+/* Lines and room at the sides of an example took 1.25 rem from every line there: „Anmeldung“ broke in the
+   example, though it stays whole on a page. A band has a margin of its own and runs to both edges of the
+   window, as on a page: „Werde Mitglied im Verein“ broke three times between two margins. A stage with a
+   surface of its own keeps its room, because a logo on it needs its clear space: a quarter of the width of
+   its mark (page „Logo“). */
+test('in a window narrower than 20 rem, an example is as wide as its column, a band as the window, and a logo keeps its clear space on its surface', async ({
+  page,
+}) => {
+  await setTextSize(page, 32)
+  await page.setViewportSize({ width: 320, height: 900 })
+  const surfaces = '.example-stage-dark-mode, .example-stage-light-mode'
+  let stages = 0
+  let bands = 0
+  for (const route of ROUTES) {
+    await page.goto(route)
+    const ends = await page.locator('main .example-stage > .band').evaluateAll((elements) =>
+      elements.map((band) => {
+        const { left, right } = band.getBoundingClientRect()
+        return [left, right]
+      }),
+    )
+    expect(ends, `bands of ${route}`).toEqual(ends.map(() => [0, 320]))
+    bands += ends.length
+    const lost = await page.locator('main .example > .example-stage').evaluateAll(
+      (elements, own) =>
+        elements
+          .filter((stage) => !stage.matches(`${own}, :has(> .band)`))
+          .map((stage) => {
+            const { paddingInlineStart, paddingInlineEnd } = getComputedStyle(stage)
+            const inside =
+              stage.clientWidth - parseFloat(paddingInlineStart) - parseFloat(paddingInlineEnd)
+            return stage.parentElement!.parentElement!.clientWidth - inside
+          }),
+      surfaces,
+    )
+    expect(lost, route).toEqual(lost.map(() => 0))
+    stages += lost.length
+  }
+  expect(stages).toBeGreaterThan(80)
+  expect(bands).toBeGreaterThan(5)
+  await page.goto('/marke/logo')
+  for (const width of [320, 640, 1280]) {
+    await page.setViewportSize({ width, height: 900 })
+    const room = await page.locator(`main :is(${surfaces}) img[width="120"]`).evaluateAll((marks) =>
+      marks.map((mark) => {
+        const box = mark.getBoundingClientRect()
+        const surface = mark.closest('.example-stage')!.getBoundingClientRect()
+        const room = [box.left - surface.left, surface.right - box.right, surface.bottom - box.bottom]
+        return Math.min(...room) / box.width
+      }),
+    )
+    expect(room.length).toBeGreaterThan(0)
+    for (const share of room) expect(share, `at ${width} px`).toBeGreaterThanOrEqual(0.25)
   }
 })
 

@@ -5,13 +5,20 @@ status: entwurf
 platforms: [web, vue, compose, swiftui]
 ---
 
+<script setup>
+import ErrorSummaryExample from '../.vitepress/theme/components/ErrorSummaryExample.vue'
+import { useFieldLinks } from '../.vitepress/theme/field-links'
+
+useFieldLinks()
+</script>
+
 # <span lang="en">Error Summary</span>
 
 <p class="lead">Eine Error Summary ist eine Übersicht der Fehler in einem Formular. Sie erscheint am Anfang des Formulars, wenn jemand es mit Fehlern abschickt. Zu jedem Fehler gibt es einen Link, der zum Feld führt.</p>
 
 Status: Entwurf. Aussehen und Schnittstelle können sich bis zur Prüfung durch den Verein noch ändern. Über einzelne Regeln hat der Verein noch nicht entschieden. Sie tragen den Zusatz „(Vorschlag)“ und stehen gesammelt im Vorschlag D&#8209;081.
 
-<figure class="example vp-raw"><div class="example-stage"><div class="form"><div class="notice notice-error error-summary" tabindex="-1"><div><h2 class="notice-title"><span class="notice-label">Fehler<span class="visually-hidden">:</span></span> Deine Anmeldung wurde nicht gesendet.</h2><ul class="link-list" role="list"><li><a href="#summary-email">Gib die E-Mail-Adresse mit @ ein, etwa name@example.org.</a></li><li><a href="#summary-vor-ort">Wähle aus, ob du vor Ort oder per Videotelefonie teilnimmst.</a></li></ul></div></div><div class="field"><label class="field-label" for="summary-name">Vor- und Nachname</label><input class="field-input" id="summary-name" autocomplete="name" spellcheck="false" value="Anna Beispiel" aria-required="true" aria-invalid="false"></div><div class="field"><label class="field-label" for="summary-email">E-Mail-Adresse</label><p class="field-error" id="summary-email-error">Fehler: Gib die E-Mail-Adresse mit @ ein, etwa name@example.org.</p><input class="field-input" id="summary-email" inputmode="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" value="anna.example.org" aria-required="true" aria-invalid="true" aria-describedby="summary-email-error"></div><fieldset class="field-group" role="radiogroup" aria-required="true" aria-invalid="true" aria-describedby="summary-teilnahme-error"><legend class="field-legend">Wie nimmst du an der Mitgliederversammlung teil?</legend><p class="field-error" id="summary-teilnahme-error">Fehler: Wähle aus, ob du vor Ort oder per Videotelefonie teilnimmst.</p><div class="field-choices"><label class="field-choice"><input class="field-radio" type="radio" id="summary-vor-ort" name="summary-teilnahme" value="vor-ort">Vor Ort</label><label class="field-choice"><input class="field-radio" type="radio" name="summary-teilnahme" value="video">Per Videotelefonie</label></div></fieldset></div></div><figcaption class="example-caption">Ein Formular nach dem Abschicken. Die Error Summary nennt zwei Fehler.<span class="example-on-screen"> Probier ihre Links aus: Jeder führt zu seinem Feld.</span></figcaption></figure>
+<figure class="example"><div class="example-stage vp-raw"><div class="form"><div class="notice notice-error error-summary" tabindex="-1"><div><h2 class="notice-title"><span class="notice-label">Fehler<span class="visually-hidden">:</span></span> Deine Anmeldung wurde nicht gesendet.</h2><ul class="link-list" role="list"><li><a href="#summary-email">Gib die E-Mail-Adresse mit @ ein, etwa name@example.org.</a></li><li><a href="#summary-vor-ort">Wähle aus, ob du vor Ort oder per Videotelefonie teilnimmst.</a></li></ul></div></div><div class="field"><label class="field-label" for="summary-name">Vor- und Nachname</label><input class="field-input" id="summary-name" autocomplete="name" spellcheck="false" value="Anna Beispiel" aria-required="true" aria-invalid="false"></div><div class="field"><label class="field-label" for="summary-email">E-Mail-Adresse</label><p class="field-error" id="summary-email-error">Fehler: Gib die E-Mail-Adresse mit @ ein, etwa name@example.org.</p><input class="field-input" id="summary-email" inputmode="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" value="anna.example.org" aria-required="true" aria-invalid="true" aria-describedby="summary-email-error"></div><fieldset class="field-group" role="radiogroup" aria-required="true" aria-invalid="true" aria-describedby="summary-teilnahme-error"><legend class="field-legend">Wie nimmst du an der Mitgliederversammlung teil?</legend><p class="field-error" id="summary-teilnahme-error">Fehler: Wähle aus, ob du vor Ort oder per Videotelefonie teilnimmst.</p><div class="field-choices"><label class="field-choice"><input class="field-radio" type="radio" id="summary-vor-ort" name="summary-teilnahme" value="vor-ort">Vor Ort</label><label class="field-choice"><input class="field-radio" type="radio" name="summary-teilnahme" value="video">Per Videotelefonie</label></div></fieldset></div></div><figcaption class="example-caption">Ein Formular nach dem Abschicken. Die Error Summary nennt zwei Fehler.<span class="example-with-script"> Unter <a href="#verhalten">Verhalten</a> kannst du selbst ein Formular abschicken.</span></figcaption></figure>
 
 ## Wann verwenden
 
@@ -27,7 +34,7 @@ Der Button zum Absenden steht meist am Ende des Formulars. Das Feld mit dem Fehl
 
 ## Anatomie
 
-<figure class="example vp-raw"><div class="example-stage"><div class="notice notice-error error-summary" tabindex="-1"><div><h3 class="notice-title"><span class="notice-label">Fehler<span class="visually-hidden">:</span></span> Deine Anmeldung wurde nicht gesendet.</h3><ul class="link-list" role="list"><li><a href="#summary-email">Gib die E-Mail-Adresse mit @ ein, etwa name@example.org.</a></li><li><a href="#summary-vor-ort">Wähle aus, ob du vor Ort oder per Videotelefonie teilnimmst.</a></li></ul></div></div></div><figcaption class="example-caption">Eine Error Summary mit Leiste, Fläche, Symbol, Art, Titel und zwei Fehlern.</figcaption></figure>
+<figure class="example"><div class="example-stage vp-raw"><div class="notice notice-error error-summary" tabindex="-1"><div><h3 class="notice-title"><span class="notice-label">Fehler<span class="visually-hidden">:</span></span> Deine Anmeldung wurde nicht gesendet.</h3><ul class="link-list" role="list"><li><a href="#summary-email">Gib die E-Mail-Adresse mit @ ein, etwa name@example.org.</a></li><li><a href="#summary-vor-ort">Wähle aus, ob du vor Ort oder per Videotelefonie teilnimmst.</a></li></ul></div></div></div><figcaption class="example-caption">Eine Error Summary mit Leiste, Fläche, Symbol, Art, Titel und zwei Fehlern.</figcaption></figure>
 
 1. Leiste (<span lang="en">bar</span>), Fläche (<span lang="en">surface</span>), Symbol (<span lang="en">icon</span>) und Art (<span lang="en">label</span>): wie bei einer [Notice der Art „Fehler“](/komponenten/notice#anatomie).
 2. Titel (<span lang="en">title</span>): sagt, was nicht geklappt hat. Er ist eine Überschrift, und das Wort „Fehler“ gehört dazu.
@@ -73,6 +80,11 @@ Schickt jemand das Formular mit Fehlern ab, passiert das:
 3. Jedes Feld mit einem Fehler zeigt seine Fehlermeldung.
 4. Ein Link in der Error Summary führt zu seinem Feld. Die Seite scrollt so, dass auch Beschriftung und Fehlermeldung zu sehen sind (Vorschlag), und der Fokus steht im Feld. Bei Radio Buttons und Checkboxen steht er auf der ersten Möglichkeit, die verfügbar ist.
 5. Die Error Summary bleibt stehen, bis jemand das Formular wieder abschickt (Entscheidung D&#8209;068). Dann nennt sie nur, was noch nicht stimmt.
+6. Stimmt alles, verschwinden die Error Summary und alle Fehlermeldungen. Bleibt das Formular danach auf der Seite, sagt darunter eine [Notice der Art „Erledigt“](/komponenten/notice#varianten), dass es gesendet ist (Vorschlag). Das Formular ist dann kürzer, und sein Ende rückt nach oben. Darum scrollt die Seite zuerst zum Button zum Absenden oder zu dem Feld, in dem jemand die Eingabetaste gedrückt hat, und dann zur Notice (Vorschlag).
+
+<p class="example-with-script">Hier kannst du ausprobieren, was beim Abschicken passiert. Beim Öffnen der Seite ist im Formular eine Angabe falsch, und eine fehlt.</p>
+
+<figure class="example example-with-script"><div class="example-stage vp-raw"><ErrorSummaryExample /></div><figcaption class="example-caption">Schick das Formular ab und folge den Links in der Error Summary. Dieses Beispiel sendet nichts und ändert den Titel der Seite nicht.</figcaption></figure>
 
 | Taste | Wirkung |
 | --- | --- |
@@ -138,7 +150,7 @@ document.addEventListener('click', (event) => {
 - Bei einer Notice, die [nach einer Aktion erscheint](/komponenten/notice#die-meldung-erscheint-nach-einer-aktion), steht der Bereich mit `role="alert"` schon beim Laden leer auf der Seite. Hier ist das nicht nötig, denn die Error Summary bekommt auch den Fokus.
 - Der Titel ist eine Überschrift, eine Ebene unter der Überschrift des Formulars. So findet man die Error Summary in der Liste der Überschriften wieder: „Fehler: Deine Anmeldung wurde nicht gesendet.“
 - Jeder Link nennt den Fehler. Links wie „Zum Feld“ würden Menschen mit Screenreader nichts sagen.
-- In den Beispielen dieser Seite fehlen `role="alert"` und `autofocus`. Sonst würde die Seite beim Öffnen zum ersten Beispiel springen, und manche Screenreader würden es sofort vorlesen.
+- Im ersten Beispiel dieser Seite und im Beispiel unter „Anatomie“ fehlen `role="alert"` und `autofocus`. Sonst würde die Seite beim Öffnen zum ersten Beispiel springen, und manche Screenreader würden beide Beispiele sofort vorlesen.
 
 ### Zielgröße
 

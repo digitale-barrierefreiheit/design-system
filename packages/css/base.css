@@ -67,6 +67,11 @@
     @apply print:break-after-avoid;
   }
 
+  /* So does a sentence that leads into a list. */
+  p:has(+ :is(ul, ol)) {
+    @apply print:break-after-avoid;
+  }
+
   h1 {
     @apply heading-1;
   }

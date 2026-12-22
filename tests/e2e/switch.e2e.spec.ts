@@ -3,7 +3,8 @@
  * other choices in choices.e2e.spec.ts, together with the target of 44 CSS px and the words beside or
  * below the control; the Enter key in toggle-button.e2e.spec.ts. Here is what only a switch has. „On“
  * shows in two ways: the track filled in the blue of the buttons and the knob at its end. Where its author
- * wants it, a check mark in the room that the knob has left is a third. Each reaches 3 : 1 against what
+ * wants it, and for everybody who has asked their device for more contrast, a check mark in the room that
+ * the knob has left is a third. Each reaches 3 : 1 against what
  * surrounds it, also under a pointer, in light and dark mode, and all of them stay on paper; in contrast
  * themes the system color of selection fills the track, and under a pointer the frame grows to twice its
  * width. Not available, a switch is gray, on or off, and stays so under a pointer. The knob slides, unless
@@ -32,7 +33,7 @@ const SWITCH = '/komponenten/switch'
 
 /** The switches of the page that people can use, in the order of the page, as they are by default. */
 const LIVE =
-  'main .example-stage:not([inert]) .switch:not(.switch-with-check-mark) > :not(:disabled)'
+  'main .example-stage:not([inert]) .switch:not(.switch-with-check-mark) > .switch-control:not(:disabled)'
 
 /** The same with a check mark, which the author of a page may choose: first one that is on, then one that is off. */
 const WITH_CHECK_MARK =
@@ -110,8 +111,8 @@ test('every switch is one in the accessibility tree, reports whether it is on, a
 })
 
 /**
- * Checks the signs of a switch that is on – the fill, the knob at the end and, if its author chose one, the
- * check mark – and those of one that is off, with their contrasts.
+ * Checks the signs of a switch that is on – the fill, the knob at the end and, if its author chose one or
+ * the device asks for more contrast, the check mark – and those of one that is off, with their contrasts.
  *
  * @param page - The page.
  * @param control - The input.
@@ -119,8 +120,10 @@ test('every switch is one in the accessibility tree, reports whether it is on, a
  * @param where - What the messages call it.
  */
 async function checkSigns(page: Page, control: Locator, on: boolean, where: string): Promise<void> {
-  const marked = await control.evaluate((input) =>
-    Boolean(input.closest('.switch-with-check-mark')),
+  const marked = await control.evaluate(
+    (input) =>
+      Boolean(input.closest('.switch-with-check-mark')) ||
+      matchMedia('(prefers-contrast: more)').matches,
   )
   const [background] = await computed(page, ['var(--dbf-color-role-background)'])
   const seen = await look(control)
@@ -161,11 +164,16 @@ async function checkSigns(page: Page, control: Locator, on: boolean, where: stri
   }
 }
 
-for (const colorScheme of ['light', 'dark'] as const) {
-  test(`„on“ shows in two ways, and in a third where the author wants a check mark, each at 3 : 1, also under a pointer, in ${colorScheme} mode`, async ({
+for (const [colorScheme, contrast] of [
+  ['light', 'no-preference'],
+  ['dark', 'no-preference'],
+  ['light', 'more'],
+  ['dark', 'more'],
+] as const) {
+  test(`„on“ shows in two ways, and in a third where the author wants a check mark or the device asks for more contrast, each at 3 : 1, also under a pointer, in ${colorScheme} mode${contrast === 'more' ? ' with more contrast' : ''}`, async ({
     browser,
   }) => {
-    const context = await browser.newContext({ colorScheme })
+    const context = await browser.newContext({ colorScheme, contrast })
     const page = await context.newPage()
     await page.goto(SWITCH)
     const [action, actionHover, background, text] = await computed(page, [
@@ -209,6 +217,42 @@ for (const colorScheme of ['light', 'dark'] as const) {
       false,
     ])
     await context.close()
+  })
+}
+
+for (const [mode, options] of [
+  ['light mode', { colorScheme: 'light' }],
+  ['dark mode', { colorScheme: 'dark' }],
+  ['a light contrast theme', { colorScheme: 'light', forcedColors: 'active' }],
+  ['a dark contrast theme', { colorScheme: 'dark', forcedColors: 'active' }],
+  ['print', { media: 'print' }],
+] as const) {
+  test(`with more contrast, every switch that is on shows the check mark that the variant has, in ${mode}`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ ...options, contrast: 'more' })
+    await page.goto(SWITCH)
+    const controls = page.locator('main .switch-control')
+    /** How many of each kind were seen, so that none is missing. */
+    const kinds = { off: 0, on: 0, 'on, not available': 0 }
+    for (const control of await controls.all()) {
+      const label = control.locator('xpath=..')
+      const variant = await label.evaluate((element) =>
+        element.classList.contains('switch-with-check-mark'),
+      )
+      if (variant) continue
+      const plain = await look(control)
+      if (!(await control.isChecked())) {
+        expect(plain.mark, 'no check mark on one that is off').toBeNull()
+        kinds.off += 1
+        continue
+      }
+      await label.evaluate((element) => element.classList.add('switch-with-check-mark'))
+      expect(plain.mark).not.toBeNull()
+      expect(plain).toEqual(await look(control))
+      kinds[(await control.isDisabled()) ? 'on, not available' : 'on'] += 1
+    }
+    for (const [kind, count] of Object.entries(kinds)) expect(count, kind).toBeGreaterThan(0)
   })
 }
 

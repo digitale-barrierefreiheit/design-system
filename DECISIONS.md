@@ -35,10 +35,10 @@ Since 2026-12-22 the components carry English names (D-076). Older entries keep 
 | D-077 | 2026-12-22 | proposed by the agent (the association's question whether links in running text can take the focus ring of the navigation); decided by the association on 2026-12-22 (as built); replaces D-073 on websites and, for these links, the outline of D-067 in contrast themes |
 | D-078 | 2026-12-22 | proposed by the agent (details of toggle buttons and segmented buttons that follow from the answers to D-074); partly decided by the association on 2026-12-22 (1 the gray fill, 10 the switch for light and dark mode on every website, 11 checkboxes with the gray fill); 2 to 9 and 12 to 14 open |
 | D-079 | 2026-12-22 | decided by the association on 2026-12-22 (code samples highlighted by grammar, own names in a color of their own, and the colors as the agent proposed them) |
-| D-080 | 2026-12-22 | partly decided by the association on 2026-12-22 (pictures of people drawn or generated, no photos for now; a disability is never the showpiece of a picture; AI pictures may show people with disabilities, compared with real photos of their aids where nobody who lives with the disability can be found to check them; a symbol for sign language may be drafted); both first drafts of the symbol rejected and the third, two solid hands, adopted by the association on the same day; whether the symbol is used before people who sign have tested it, what comes first in pictures and the rules for AI pictures proposed by the agent |
-| D-081 | 2026-12-22 | proposed by the agent in batch 2b of M2 (Text Area, Dropdown, Error Summary, Switch); partly decided by the association on 2026-12-22 (2 the page draws the open list of a dropdown, 17 the switch without a check mark by default and with one as a variant, 18 the switch before its words, at the end of the row possible, 24 the check mark with round ends); the other items open |
+| D-080 | 2026-12-22 | partly decided by the association on 2026-12-22 (pictures of people drawn or generated, no photos for now; a disability is never the showpiece of a picture; AI pictures may show people with disabilities, compared with real photos of their aids where nobody who lives with the disability can be found to check them; a symbol for sign language may be drafted); both first drafts of the symbol rejected and the third, two solid hands, adopted by the association on the same day and used from now on, before people who sign have tested it; where else it stands, what comes first in pictures and the rules for AI pictures proposed by the agent |
+| D-081 | 2026-12-22 | proposed by the agent in batch 2b of M2 (Text Area, Dropdown, Error Summary, Switch); partly decided by the association on 2026-12-22 (2 the page draws the open list of a dropdown, 17 the switch without a check mark by default and with one as a variant, 18 the switch before its words, at the end of the row possible, 24 the check mark with round ends; and for people who have asked their device for more contrast every switch that is on shows its check mark); the other items open |
 | D-082 | 2026-12-22 | proposed by the agent (which group of the overview a component stands in), after a question of the association (D-076) |
-| D-083 | 2026-12-22 | decided by the association on 2026-12-22 (the library of Vue and Nuxt components, the names of both packages, its components in the examples of the manual, scripts of components rather in the library than here); how the published manual gets the library, its demo, and who writes the scripts there are open |
+| D-083 | 2026-12-22 | decided by the association on 2026-12-22 (the library of Vue and Nuxt components, the names of both packages, its components in the examples of the manual, scripts of components rather in the library than here; the online build fetches it from GitHub, the four scripts of the manual go, and those who build the library write the scripts for the navigation); proposed by the agent: always the newest state of the library, the order of a change, the scripts of later components, and TypeScript 6; its demo and npm are open |
 
 ## Decided
 
@@ -851,6 +851,33 @@ To decide:
 - The demo of the library. Its instructions plan it at `https://design.digitale-barrierefreiheit.org/demo/`, fetched, built and published by the workflow of this repository, which does nothing of that yet.
 - Who writes the scripts into the library – those who build it, or the agent, which can only read its folder now.
 
+**Decided by the association on 2026-12-22** ("Yes" to each of two questions):
+
+- **The online build fetches the library from GitHub, the manual shows its components, and the four scripts of the manual go.** The question: "May our online build fetch the Vue library from GitHub? Then the manual can show the real Vue components, and our four small scripts can go. I recommend yes."
+- **Those who build the library write the scripts for the navigation;** this repository describes in the manual what they have to do. The question: "Who writes the scripts for the navigation, our next step? I recommend those who build the library, because I can only read that folder. I would describe in the manual what the scripts must do."
+
+Built the same day:
+
+- `docs/.vitepress/vue-library.ts` builds the library from its sources in the folder beside this repository, so nobody has to install or build it first. The workflow checks out both repositories beside each other, as the workflow of the library does.
+- Every example that needs a script is a component of the library now: toggle buttons, segmented buttons, switches, dropdowns, text areas with a count, and fields that a checkbox frees. The page of the Error Summary has a form that people can send. The switch for light and dark mode in the header takes its segmented button from there. 34 examples changed; all 73 on the nine pages concerned look as before, pixel by pixel, in light and dark mode, at 320 px and on paper, apart from one caption, which now points to the form.
+- The scripts that the pages show for websites without Vue stay, and the tests run them as they are printed.
+
+What the agent concludes from the answers (proposed):
+
+- **Always the newest state of the library,** its branch `main`, not a fixed version. After a change of the library alone somebody starts the workflow by hand, or the manual keeps the state of its last run. The workflow publishes the very state of the library that its tests have seen. A mistake in the library stops the publication of the manual until it is corrected; what is online stays.
+- **The order of a change:** the page first, then the library, then the examples. A new component is specified here and pushed; the library builds it and is pushed; only then do the examples of the manual show it. Each project is tested online with the published state of the other, so any other order fails there.
+- **The scripts of later components,** such as dialogs, are written in the same way: the question named the navigation only.
+- **TypeScript 6** joins the development dependencies, an exception to D-031: Vue's compiler reads the types of the library's props with an interface that TypeScript 7 does not offer yet. The library holds the version back for the same reason.
+
+Found on the way, for those who build the library:
+
+- **What people choose before the scripts have arrived is lost.** Vue keeps text that somebody has typed by then, but sets checkboxes, radio buttons, switches and dropdowns back to the state of the server, also after „Zurück“ (seen in three engines on 2026-12-22). In the examples of the manual that does no harm; in a form it would.
+- **A `<span>` around plain text** makes Chromium give the words of a control to screen readers twice, as its name and as a text of their own; it leaves the second out only while the input is the one element in its label (`IsRedundantLabel()`). On the page of the Switch that happens at all 21 controls since its examples are components, before at 3 (a11y-auditor, 2026-12-22); TalkBack probably stops once more at each of them. The pages now ask for the `<span>` only around more than text.
+- **`goToField()` is not exported.** The page of the Error Summary holds two examples of plain HTML whose links need it: left to the browser, typing after such a link is lost in Safari. Until the package exports it, the manual takes it from the sources of the library by its path (`docs/.vitepress/vue-library.ts`).
+- **`DbfNotice` comes into view by itself only inside a `DbfSwitch`.** The page of the Notice asks for it after every action of the reader, and only then (proposed, D-081). The form on the page of the Error Summary does it with calls of its own; how the component learns that an action came before is to be settled with its interface.
+
+Open: the demo below `/demo/`, and npm with the first release.
+
 ## Proposed
 
 Proposals wait for the association's decision at the next milestone review.
@@ -958,6 +985,14 @@ What the agent concludes from it (proposed):
 
 To decide: whether the symbol is used now, or only once people who sign have tested it, as the picture and the report said. The answer is needed before the next push: with it the symbol comes under MIT for everybody, which cannot be taken back. The drawing itself can still be changed later.
 
+**Decided by the association on 2026-12-22** ("Yes"). The question: "May we use the new symbol before people who sign have tested it? The button below a video would then show the hands and the word „Gebärdensprache“ right away. My last question said "only the word until the test", and your answer left that open. I recommend yes; the drawing can still change later."
+
+- **The symbol is used from now on, before people who sign have tested it:** the button below a video shows the hands and the word. This replaces two sentences: the one above, that a symbol joins the set only once people who use German Sign Language recognize it, and the last one of D-048, that a symbol for sign language waits for the partnerships of D-056.
+- **The drawing can still change after the test.**
+- **It is public under MIT,** since the same day. The association also said "Yes" to this question: "If your answer to question 1 is yes, shall I also push this commit to the main branch on GitHub? That publishes the four new pages in the online manual and puts the new symbol under the MIT licence for everybody, which can't be taken back."
+
+Still proposed: that the manual calls the symbol untested until then; the test with its four questions, and who asks; where else the symbol stands – in other controls and in details about a video or an event –, and that videos and pages in German Sign Language keep the official logo of BITV 2.0; half a unit into the margin; and of the pictures: drawings first, signs and Braille in AI pictures, the caption on posters and slides, place and licence of drafts, and item 4.
+
 ### D-081 Text Area, Dropdown, Error Summary and Switch
 
 **Proposal** (built on 2026-12-22 as the first step of batch 2b, which the association started that day; `packages/css/components/field.css`, `choice.css`, `dropdown.css`, `error-summary.css` and `switch.css`). The pages of the four components mark each of these rules with „(Vorschlag)“, other pages with „(Vorschlag D-081)“. What follows from a decision is not repeated here: the focus goes to the Error Summary, the title of its page begins with „Fehler:“ and a form is checked only when people send it (D-068); what is not available says why (D-071); a menu of pages is no dropdown (D-028). In German sentences the names read „die Text Area“, „das Dropdown“, „die Error Summary“ and „der Switch“ (D-076).
@@ -1030,6 +1065,17 @@ Not taken up from the reviews of 2026-12-22:
 
 - Words such as „ist an“ and „ist aus“ behind the label (a11y-auditor). They leave nothing open, unlike the single words of item 17. But every row gets longer and changes its width, and screen readers have to skip them, because they announce the state themselves. People whom they may help are asked first (`ROADMAP.md`).
 - The check mark as a choice for the whole list instead of for each switch (a11y-auditor). It stays on each switch, as on each toggle button (D-074, item 7), and the group warns when only some of its switches have it.
+
+**Decided by the association on 2026-12-22** ("Yes"). The question, with a picture: "Should a switch always show its check mark for people who have asked their device for more contrast? I recommend yes; nobody else would see a difference."
+
+- **With more contrast set on the device, every switch that is on shows its check mark,** also where its page leaves it out (`prefers-contrast: more`), in light and dark mode and in contrast themes. The CSS does it; authors do nothing.
+
+What the agent concludes from it (proposed):
+
+- **On Android too,** from version 14 on, where `UiModeManager.getContrast()` returns more than 0. iOS draws no check mark in its switch; people who want a sign there turn on „Ein/Aus-Beschriftungen“.
+- **Toggle buttons and segmented buttons stay as they are:** the question was about the switch. Where their author has left the check mark out, it stays out with more contrast too. The agent recommends the same rule for them, to be asked with the review of the batch.
+
+Also proposed, found with the form that people can send on the page of the Error Summary: **a notice about a whole form,** such as a lost connection, is as wide as the fields, so that both end on one edge, and the empty region that waits for it takes no room; and **a notice that appears after an action,** wherever it stands, is brought into view by the script if it is not fully in the window, as item 22 asks below a switch – first the button or field with which people started the action, then the notice, so that both are in view where the window holds both; one that appears by itself, such as when the connection breaks, moves nothing, because whoever is typing would lose the place; if it is still there when people send the form, the page scrolls to it then. In apps the same holds. In this form it lay out of sight on a phone: when everything is right, the summary and the messages above the button go, and button and notice move up by their height (design-critic, 2026-12-22).
 
 ### D-082 The group that a component stands in
 

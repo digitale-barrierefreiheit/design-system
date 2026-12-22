@@ -342,8 +342,17 @@ test('links with the same name lead to the same target on every page', async ({ 
   // resolves them, with the section after #, but without a trailing slash or .html.
   const clashes: string[] = []
   let links = 0
+  let forms = 0
   for (const route of ROUTES) {
     await page.goto(route)
+    // A form that people can send shows the links of its Error Summary once they have.
+    const form = page.locator('main form:has([type="submit"])')
+    if (await form.count()) {
+      await expect(page.locator('.manual-header .color-scheme')).toHaveClass(/is-ready/)
+      await form.locator('[type="submit"]').click()
+      await expect(form.locator('.error-summary')).toBeVisible()
+      forms += 1
+    }
     const cdp = await page.context().newCDPSession(page)
     const { nodes } = await cdp.send('Accessibility.getFullAXTree')
     await cdp.detach()
@@ -364,6 +373,7 @@ test('links with the same name lead to the same target on every page', async ({ 
     }
   }
   expect(links).toBeGreaterThan(500)
+  expect(forms, 'pages with a form that people can send').toBeGreaterThan(0)
   expect(clashes).toEqual([])
 })
 
