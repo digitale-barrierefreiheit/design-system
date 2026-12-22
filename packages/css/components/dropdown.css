@@ -1,0 +1,357 @@
+/*
+ * Dropdown (docs/komponenten/dropdown.md): people choose one of several possibilities from a list that
+ * opens on a click; closed, it shows the chosen one. A native `<select>` in a `.field`, with label,
+ * hint and error message like a text field (field.css): browsers and screen readers know it, and it
+ * brings its keys, its typing ahead and the list of the phone with it.
+ *
+ * - `.field-dropdown`: the box around the `<select>`, which draws the symbol „Aufklappen“ at its end.
+ *   A click on the symbol reaches the `<select>` below it.
+ * - `.field-dropdown-control`: the `<select>`, framed like a text field. As wide as the reading measure,
+ *   or as wide as its longest possibility: `data-size` gives the length in characters and 5 more, 3 for the
+ *   symbol and 2 for the letter spacing that some people set (1.4.12), because Firefox cuts off what does
+ *   not fit. With the same number in `size`, a text field is as wide, so that both end on one edge. The
+ *   attribute `size` itself would open the list for good.
+ *
+ * The first possibility, „Bitte wählen“ with `value=""`, is no answer: it stands in the color of hints,
+ * and in the open list it never looks chosen. So a field that still waits for an answer differs from one
+ * that has it, and people can take their answer back. The list has no groups (`<optgroup>`): their names
+ * make a long list longer, and Safari shows them small and in a pale gray of its own.
+ *
+ * With `appearance: base-select` a long possibility wraps in the closed field instead of being cut off,
+ * and on a computer the open list is drawn by the page too, with possibilities of 44 CSS px in the size
+ * of the text. Where people point with a finger the list of the system opens, which they know from every
+ * app; so does it in browsers without `base-select`, such as Firefox, and in Safari 27.0 to 27.2, which
+ * cannot read a number from an attribute: with `base-select` the field would be as wide as the chosen
+ * possibility there and change its width with every choice. Without it the browser itself makes the field
+ * as wide as the longest one.
+ *
+ * In the list that the page draws, browsers let the Tab key drop the possibility with the focus, which
+ * it takes in a list of their own: a script gives that back (see the page).
+ */
+@layer components {
+  .field-dropdown {
+    /* The room of the symbol at the end: its own width and the padding on both sides of it. */
+    --dbf-dropdown-symbol: calc(var(--dbf-icon-scale-default) * 1em);
+    --dbf-dropdown-padding: calc(var(--spacing) * 3);
+    @apply relative w-full max-w-full mt-1;
+
+    &::after {
+      @apply icon-mask icon-expand absolute pointer-events-none print:hidden;
+      content: '';
+      inline-size: var(--dbf-dropdown-symbol);
+      block-size: var(--dbf-dropdown-symbol);
+      inset-block-start: calc((100% - var(--dbf-dropdown-symbol)) / 2);
+      inset-inline-end: calc(var(--dbf-dropdown-padding) + var(--dbf-border-control));
+    }
+  }
+
+  .field-dropdown-control {
+    /* The frame, and how far it grows inward under a pointer: the padding gives that room back, so that
+       the words stay where they are. */
+    --dbf-dropdown-frame: var(--dbf-border-control);
+    --dbf-dropdown-growth: calc(var(--dbf-dropdown-frame) - var(--dbf-border-control));
+    @apply appearance-none block w-full min-h-12 bg-background text-text text-start cursor-pointer;
+    @apply border-(length:--dbf-dropdown-frame) border-border-control rounded-control;
+    font: inherit;
+    padding-block: calc(var(--spacing) * 2 - var(--dbf-dropdown-growth));
+    padding-inline: calc(var(--dbf-dropdown-padding) - var(--dbf-dropdown-growth))
+      calc(2 * var(--dbf-dropdown-padding) + var(--dbf-dropdown-symbol) - var(--dbf-dropdown-growth));
+    text-overflow: ellipsis;
+
+    @supports (appearance: base-select) and (x: attr(x type(*))) {
+      appearance: base-select;
+      white-space: normal;
+
+      &::picker-icon {
+        display: none;
+      }
+    }
+
+    &[aria-invalid='true'] {
+      @apply border-error;
+    }
+
+    &:disabled {
+      @apply bg-surface-disabled border-border text-text-muted cursor-not-allowed opacity-100;
+    }
+  }
+
+  .field-dropdown:has(> :disabled)::after {
+    @apply text-text-muted;
+  }
+
+  /* In a window narrower than 20 rem, as on a phone at 200 % text, the symbol stands below the words:
+     beside them it leaves less than half of the field, and „Bitte wählen“ would break into syllables. */
+  @variant max-narrow {
+    .field-dropdown {
+      @apply dropdown-narrow;
+    }
+
+    .field-dropdown-control {
+      @apply dropdown-control-narrow print:pb-2;
+    }
+  }
+
+  /* No answer yet. On paper the field stays empty, so that people can write their answer into it. */
+  .field-dropdown-control:has(> option[value='']:checked) {
+    @apply text-text-muted print:text-transparent;
+  }
+
+  /*
+   * As wide as a text field with the same number in `size` (field.css). Browsers that cannot read the
+   * number, such as Safari before 27.3 and Firefox before 155, measure the longest possibility
+   * themselves, but too tightly: Safari sets a word with a hyphen a tenth of a pixel wider than it
+   * measured it, so that „Mecklenburg-Vorpommern“ ended in „…“, and Firefox leaves out the letter spacing
+   * that some people set (1.4.12). There the box holds 3em more than the field measures, and the field
+   * takes them too: it comes out about as wide as in newer browsers.
+   */
+  .field-dropdown:has(> [data-size]) {
+    @apply w-auto;
+    padding-inline-end: 3em;
+
+    @supports (x: attr(x type(*))) {
+      padding-inline-end: 0;
+    }
+  }
+
+  .field-dropdown-control[data-size] {
+    inline-size: calc(100% + 3em);
+
+    @supports (x: attr(x type(*))) {
+      inline-size: calc(
+        (attr(data-size type(<number>), 20) + 1) * 1ch + 2 * (var(--dbf-dropdown-padding) + var(--dbf-border-control))
+      );
+      max-inline-size: 100%;
+    }
+  }
+
+  /* Under a pointer the frame takes the color of text and twice its width, growing inward, like that of
+     a toggle button: the new color alone differs from the frame of controls by only 2.6 : 1, in dark mode
+     by 2.1 : 1. After an error it keeps its color. */
+  @media screen and (hover: hover) {
+    .field-dropdown-control:hover:not(:disabled) {
+      @apply dropdown-pointer;
+    }
+  }
+
+  /*
+   * The open list where a mouse or a trackpad points: the page draws it like the field. A possibility
+   * is a target of 44 CSS px, 8 px from the next, as in every other list of targets; the chosen one is
+   * filled in the blue of the buttons, with the check mark before it, like a toggle button that is on
+   * (D-074). The keys move the focus ring, which has room between two possibilities and inside the frame
+   * of the list.
+   */
+  @supports (appearance: base-select) and (x: attr(x type(*))) {
+    @media screen and (hover: hover) and (pointer: fine) {
+      .field-dropdown-control {
+        /* The height of the list counts in steps: a possibility and the room below it. The rest is the frame
+           and the padding above them and half of the next possibility below. */
+        --dbf-list-step: calc(var(--dbf-target-web) + var(--spacing) * 2);
+        --dbf-list-rest: calc(var(--dbf-border-control) + var(--spacing) * 2 + var(--dbf-target-web) / 2);
+        --dbf-list-margins: calc(var(--spacing) * 4);
+        --dbf-list-five: calc(5 * var(--dbf-list-step) + var(--dbf-list-rest));
+        /* The Tab key brings a field from outside the window to its middle, where the list has no room below
+           it: it would open above and cover the question. So the field keeps the room for five possibilities
+           below it – and a hairline, because browsers round where they scroll to –, wherever the window
+           holds them together with the field and the margin above it (field.css). In a lower window it keeps
+           none, or the question would leave the window. */
+        --dbf-list-room: calc(var(--dbf-list-five) + var(--dbf-list-margins) + var(--dbf-border-hairline));
+        scroll-margin-block-end: clamp(
+          var(--spacing) * 2,
+          (100svh - var(--dbf-list-room) - var(--spacing) * 44) * 999,
+          var(--dbf-list-room)
+        );
+      }
+
+      .field-dropdown-control::picker(select) {
+        appearance: base-select;
+        @apply option-list my-2;
+        /* Safari brings a soft shadow. Plain, not `shadow-none`, whose custom properties it loses, like
+           those of a frame, when it moves the list above its field. */
+        box-shadow: none;
+        min-inline-size: anchor-size(self-inline);
+        max-inline-size: min(var(--dbf-text-measure-reading), 100vi - 2 * var(--dbf-layout-gutter-narrow));
+        /* A list that is higher than its room ends in the middle of a possibility, so that people see that
+           it goes on, also where scroll bars hide: as many steps as fit, and the rest. Wherever the browser
+           scrolls to – to the chosen one when the list opens, or to the one with the focus –, the list snaps
+           to the beginning of a possibility, so that its end stays in the middle of one. */
+        max-block-size: calc(
+          round(down, 100% - var(--dbf-list-margins) - var(--dbf-list-rest), var(--dbf-list-step)) + var(--dbf-list-rest)
+        );
+        scroll-snap-type: block mandatory;
+        scroll-padding-block: calc(var(--spacing) * 2);
+        /* Below the field as long as five possibilities fit there, or all of a shorter list: above it, the
+           list covers the question, the hint and the error message. Only where they do not fit does it
+           stand above, and where neither side holds five, as at a high zoom, over the field in the middle
+           of the window: beside the field it would shrink to a single one. By themselves browsers would
+           choose the side with more room. */
+        --dbf-list-over: min(
+          var(--dbf-list-five),
+          round(down, 100dvb - var(--dbf-list-margins) - var(--dbf-list-rest), var(--dbf-list-step)) + var(--dbf-list-rest)
+        );
+        min-block-size: max-content;
+        position-try-order: normal;
+        position-try-fallbacks:
+          flip-block,
+          flip-inline,
+          flip-block flip-inline,
+          --dbf-dropdown-over,
+          --dbf-dropdown-over flip-inline;
+        overscroll-behavior: contain;
+      }
+
+      .field-dropdown-control:has(> option:nth-child(6))::picker(select) {
+        min-block-size: var(--dbf-list-five);
+      }
+
+      .field-dropdown-control option {
+        @apply option-item cursor-pointer;
+        white-space: normal;
+        /* Without the margin that every other element with the focus keeps: the one with the focus would
+           snap 8 px too low. The padding of the list holds its ring. */
+        scroll-snap-align: start;
+        scroll-margin: 0;
+
+        &::checkmark {
+          @apply option-mark;
+          content: '';
+        }
+
+        &:checked:not([value='']) {
+          @apply option-chosen;
+        }
+
+        &[value=''] {
+          @apply text-text-muted;
+
+          &::checkmark {
+            @apply invisible;
+          }
+        }
+
+        /* The one with the focus shows its ring alone. */
+        &:hover:not(:disabled, :focus-visible):is(:not(:checked), [value='']) {
+          @apply option-pointer;
+        }
+
+        &:focus-visible {
+          @apply z-1;
+        }
+
+        &:disabled {
+          @apply text-text-muted cursor-not-allowed;
+        }
+      }
+    }
+  }
+
+  @media (forced-colors: active) {
+    .field-dropdown-control:disabled,
+    .field-dropdown-control option:disabled {
+      color: GrayText;
+      border-color: GrayText;
+    }
+
+    .field-dropdown:has(> :disabled)::after {
+      background-color: GrayText;
+    }
+  }
+}
+
+/* The open list over its field: in the middle of the window, its start on the start of the field. */
+@position-try --dbf-dropdown-over {
+  position-area: span-all span-self-end;
+  align-self: center;
+  min-block-size: 0;
+  max-block-size: var(--dbf-list-over);
+}
+
+/*
+ * The parts of a list to choose from, for the open list of a dropdown and for the picture of it in the
+ * manual: no page can show the list of a `<select>` open by itself, and a picture with rules of its own
+ * would drift away from the real one.
+ */
+@utility option-list {
+  /* It lies above the page, so in dark mode it is a step lighter, like a raised card. */
+  @apply bg-surface-raised text-text p-2 border-(length:--dbf-border-control) border-solid border-border-control rounded-control;
+
+  /* Less room in a narrow window, but never less than the focus ring of a possibility needs: the list
+     scrolls, so it cuts off what reaches beyond its padding. */
+  @variant max-narrow {
+    padding: max(var(--spacing), var(--dbf-focus-halo), var(--dbf-focus-outline) + var(--dbf-focus-gap));
+  }
+}
+
+/* A possibility: a target of 44 CSS px, 8 px from the one before it, its words after the room of the
+   check mark. */
+@utility option-item {
+  @apply relative flex items-start gap-2 min-h-(--dbf-target-web) px-2 py-2 bg-transparent font-normal text-text;
+  @apply max-narrow:gap-1 max-narrow:px-1;
+  overflow-wrap: anywhere;
+
+  &:not(:first-child) {
+    @apply mt-2;
+  }
+}
+
+/* The chosen one, filled like a toggle button that is on (D-074), in contrast themes too: there it draws
+   the system colors itself, or the browser would lay the color of the page behind its words. */
+@utility option-chosen {
+  @apply bg-selected text-on-selected font-semibold;
+
+  @media (forced-colors: active) {
+    forced-color-adjust: none;
+    background-color: Highlight;
+    color: HighlightText;
+  }
+}
+
+/* The check mark of a checkbox (choice.css) in the middle of a box of 1 rem, as in a toggle button, beside
+   the first line of the words. The line is that of the words: Safari gives the mark of its list a type of
+   its own, in which `1lh` is shorter. */
+@utility option-mark {
+  @apply check-mark shrink-0;
+  line-height: inherit;
+  margin-inline: calc((var(--spacing) * 4 - var(--dbf-control-choice)) / 2);
+  margin-block: calc((1lh - var(--dbf-control-choice)) / 2);
+}
+
+/* One under a pointer: a tint of the color of text, on which „Bitte wählen“ takes that color too, because
+   in the color of hints it would fall below 7 : 1; in contrast themes a line in the color of selection. */
+@utility option-pointer {
+  @apply text-text;
+  background-color: color-mix(in oklab, var(--dbf-color-role-text) calc(var(--dbf-tint-hover) * 100%), transparent);
+
+  @media (forced-colors: active) {
+    outline: var(--dbf-border-control) solid Highlight;
+    outline-offset: calc(-1 * var(--dbf-border-control));
+  }
+}
+
+/* A closed dropdown under a pointer. */
+@utility dropdown-pointer {
+  --dbf-dropdown-frame: calc(2 * var(--dbf-border-control));
+
+  /* `:where()` adds no weight, or this rule would win over the one for contrast themes below. */
+  &:where(:not([aria-invalid='true'])) {
+    @apply border-text;
+  }
+
+  @media (forced-colors: active) {
+    border-color: Highlight;
+  }
+}
+
+/* A closed dropdown in a narrow window: its symbol below the words. */
+@utility dropdown-narrow {
+  --dbf-dropdown-padding: calc(var(--spacing) * 2);
+
+  &::after {
+    inset-block: auto calc(var(--spacing) * 2 + var(--dbf-border-control));
+  }
+}
+
+@utility dropdown-control-narrow {
+  padding-inline: calc(var(--dbf-dropdown-padding) - var(--dbf-dropdown-growth));
+  padding-block-end: calc(var(--spacing) * 3 + var(--dbf-dropdown-symbol) - var(--dbf-dropdown-growth));
+}

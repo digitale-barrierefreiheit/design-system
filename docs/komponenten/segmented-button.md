@@ -21,7 +21,7 @@ Status: Entwurf. Aussehen und Verhalten hat der Verein im Dezember 2026 entschie
 ## Wann nicht verwenden
 
 - Können mehrere Möglichkeiten zugleich gelten, nimmst du [Toggle Buttons](/komponenten/toggle-button). Für „an“ und „aus“ nimmst du einen einzelnen.
-- Für mehr als vier Möglichkeiten und für lange Beschriftungen nimmst du [Radio Buttons](/komponenten/radio-button), ebenso für Antworten mit einem Hilfetext (Vorschlag).
+- Für fünf oder sechs Möglichkeiten und für lange Beschriftungen nimmst du [Radio Buttons](/komponenten/radio-button), ebenso für Antworten mit einem Hilfetext (Vorschlag). Für mehr als sechs nimmst du ein [Dropdown](/komponenten/dropdown) (Vorschlag D&#8209;081).
 - Führt die Wahl auf eine andere Seite, nimmst du einen [Link](/komponenten/link). Für Abschnitte einer Seite, zwischen denen man wechselt, sind Tabs geplant.
 - Löst ein Klick eine Aktion aus, etwa „Speichern“ oder „Senden“, nimmst du einen [Button](/komponenten/button).
 
@@ -138,7 +138,7 @@ Auch der Segmented Button ist an beiden Enden abgerundet. Ein [Button ohne Richt
 
 ### Fokus
 
-<figure class="example"><div class="example-stage" inert><fieldset class="segmented-button" role="radiogroup"><legend>Termine zeigen als</legend><label class="segment"><input class="segment-control demo-focus" type="radio" name="ansicht-fokus" value="liste" checked>Liste</label><label class="segment"><input class="segment-control" type="radio" name="ansicht-fokus" value="kalender">Kalender</label></fieldset></div><figcaption class="example-caption">„Liste“ zeigt den Fokusrahmen dauerhaft, auch im Druck. An den anderen Beispielen siehst du ihn mit der Tabulatortaste.</figcaption></figure>
+<figure class="example"><div class="example-stage" inert><fieldset class="segmented-button" role="radiogroup"><legend>Termine zeigen als</legend><label class="segment"><input class="segment-control demo-focus" type="radio" name="ansicht-fokus" value="liste" checked>Liste</label><label class="segment"><input class="segment-control" type="radio" name="ansicht-fokus" value="kalender">Kalender</label></fieldset></div><figcaption class="example-caption">„Liste“ zeigt den Fokusrahmen dauerhaft, auch im Druck.<span class="example-on-screen"> An den anderen Beispielen siehst du ihn mit der Tabulatortaste.</span></figcaption></figure>
 
 Den Fokus bekommt das unsichtbare `<input>`. Es liegt über dem ganzen Segment, auch über seinem Rahmen. Darum umgibt der Fokusrahmen das ganze Segment in dessen Form. Er ist derselbe wie bei allen Bedienelementen: Komponenten verändern ihn nie.
 
@@ -209,7 +209,7 @@ Die Segmente stoßen aneinander, ohne die 8&#8239;px Abstand aus [Prinzip 5 „L
 ### Kontraste
 
 | Paarung | Modus | Kontrast | Anforderung |
-| --- | --- | --- | --- |
+| --- | --- | ---: | --- |
 | Beschriftung `anthracite` auf Weiß `neutral-0` | hell | 13,2&#8239;:&#8239;1 | 7&#8239;:&#8239;1 (AAA) |
 | Beschriftung `gray-light` auf `neutral-950` | dunkel | 13,7&#8239;:&#8239;1 | 7&#8239;:&#8239;1 (AAA) |
 | Rahmen `neutral-600` auf Weiß `neutral-0` | hell | 5,1&#8239;:&#8239;1 | 3&#8239;:&#8239;1 |
@@ -379,7 +379,7 @@ Damit auch die Eingabetaste wählt, brauchst du außerdem das [Skript für die E
 
 ## Schnittstelle: Vue und Nuxt
 
-Die folgenden Beispiele beschreiben die Schnittstelle. Die Umsetzung entsteht in der Komponentenbibliothek.
+Die Abschnitte zu Vue, Jetpack Compose und SwiftUI beschreiben nur die Schnittstelle. Die Umsetzung entsteht in der Komponentenbibliothek.
 
 ### `DbfSegmentedButton` und `DbfSegment`
 
@@ -466,8 +466,6 @@ Ein `DbfSegment` steht immer in einem `DbfSegmentedButton`. Dieser vergibt die `
 
 ## Schnittstelle: Jetpack Compose
 
-Die folgenden Beispiele beschreiben die Schnittstelle. Die Umsetzung entsteht in der Komponentenbibliothek.
-
 ```kotlin
 @Composable
 fun DbfSegmentedButton(
@@ -546,8 +544,6 @@ DbfRadioGroup(
 - Beim Entwickeln warnt die Komponente in denselben Fällen wie in Vue (Vorschlag).
 
 ## Schnittstelle: SwiftUI
-
-Die folgenden Beispiele beschreiben die Schnittstelle. Die Umsetzung entsteht in der Komponentenbibliothek.
 
 ```swift
 DbfSegmentedButton(
@@ -638,7 +634,7 @@ Mehr zu Tokens und Farbrollen auf der Seite [Design-Tokens](/digital/tokens).
 ## Verwandte Komponenten
 
 - [Toggle Button](/komponenten/toggle-button){lang=en} – schaltet etwas ein und aus
-- [Radio Button](/komponenten/radio-button){lang=en} – für mehr als vier Möglichkeiten, lange Antworten und Antworten mit Hilfetext
+- [Radio Button](/komponenten/radio-button){lang=en} – für fünf oder sechs Möglichkeiten, lange Antworten und Antworten mit Hilfetext
 - [Button](/komponenten/button) – löst eine Aktion aus und bleibt nicht eingeschaltet
 - Tabs – lassen zwischen Abschnitten einer Seite wechseln (geplant)
 - Tooltip – zeigt den Namen eines Symbols ohne Wort (geplant)

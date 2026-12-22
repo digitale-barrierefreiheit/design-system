@@ -55,6 +55,11 @@ export const CODE_THEME = {
     },
     // Operators and arrows keep the color of text, although their scopes start like those of keywords.
     { scope: ['keyword.operator', 'storage.type.function.arrow'], settings: { foreground: COLORS.text } },
+    // Words among the operators are words of the language all the same: `new`, `of`, `typeof`, in Swift `as`.
+    {
+      scope: ['keyword.operator.new', 'keyword.operator.expression', 'keyword.operator.type-casting'],
+      settings: { foreground: COLORS.keyword },
+    },
     {
       scope: [
         'entity.name.tag',
@@ -164,7 +169,9 @@ function findMarks(code: string, language: string, colorAt: (index: number) => s
   for (const { index, 0: name } of code.matchAll(PREFIXED_NAME)) {
     if (!isComment(index)) mark(index, name.length, 'own-name')
   }
-  // Classes: in the attribute `class`, in a selector of CSS and in a selector that a script holds.
+  // Classes: in the attribute `class`, in a selector of CSS, and in a script in a selector or as a text of
+  // their own, such as `classList.toggle('field-count-exceeded')`. Without a hyphen, a text such as
+  // 'button' may mean anything.
   if (/^(?:html|vue|vue-html)$/.test(language)) {
     for (const { index, 0: attribute, 1: value } of code.matchAll(/(?<![\w:-])class="([^"]*)"/g)) {
       const start = index + attribute.length - value.length - 1
@@ -177,6 +184,11 @@ function findMarks(code: string, language: string, colorAt: (index: number) => s
     for (const { index, 0: selector, 1: name } of code.matchAll(/\.([a-z][a-z0-9-]*)/g)) {
       const inSelector = /^(?:js|ts)$/.test(language) ? isValue(index) : !isComment(index) && !isValue(index)
       if (CLASS_NAMES.has(name) && inSelector) mark(index, selector.length, 'own-name')
+    }
+  }
+  if (/^(?:js|ts)$/.test(language)) {
+    for (const { index, 1: name } of code.matchAll(/'([a-z][a-z0-9]*(?:-[a-z0-9]+)+)'/g)) {
+      if (CLASS_NAMES.has(name) && isValue(index)) mark(index + 1, name.length, 'own-name')
     }
   }
 

@@ -424,7 +424,7 @@ Den Doppelpunkt in „Nutzer\:innen“ und den Punkt in großen Zahlen zeichnet 
 <p>1<span class="thousands-separator"></span>024 Byte</p>
 ```
 
-Steht so ein Zeichen in der Beschriftung eines Bedienelements, setzt du die ganze Beschriftung in ein weiteres `<span>`. Sonst rücken ihre Teile auseinander: Buttons, Aufrufe, Toggle Buttons, Segmente, Checkboxen und Radio Buttons ordnen alles, was direkt in ihnen steht, mit Abstand nebeneinander an.
+Steht so ein Zeichen in der Beschriftung eines Bedienelements, setzt du die ganze Beschriftung in ein weiteres `<span>`. Sonst rücken ihre Teile auseinander. Denn Buttons, Aufrufe, Toggle Buttons, Segmente, Checkboxen, Radio Buttons und Switches ordnen alles mit Abstand nebeneinander an, was direkt in ihnen steht.
 
 ```html
 <button type="button" class="button">

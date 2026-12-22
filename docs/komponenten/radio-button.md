@@ -24,7 +24,7 @@ Status: Entwurf. Aussehen und Schnittstelle können sich bis zur Prüfung durch 
 - Können mehrere Möglichkeiten zutreffen, nimmst du [Checkboxen](/komponenten/checkbox).
 - Bestätigt jemand nur etwas oder willigt in etwas ein, nimmst du eine einzelne Checkbox.
 - Für zwei bis vier kurze Möglichkeiten ohne Hilfetext kannst du auch einen [Segmented Button](/komponenten/segmented-button) nehmen, in einem Formular ebenso (Vorschlag).
-- Für eine längere Liste sind zwei Komponenten geplant: das Dropdown, das du aufklappst, und die Selection List, die immer offen ist.
+- Für mehr als sechs Möglichkeiten nimmst du ein [Dropdown](/komponenten/dropdown), das du aufklappst (Vorschlag D&#8209;081). Geplant ist außerdem die Selection List, die immer offen ist.
 - Frag nur, was du wirklich brauchst: Jede Frage kostet Zeit und Kraft.
 
 ## Anatomie
@@ -90,7 +90,7 @@ Wie ein Formular steht auch eine Gruppe nur auf dem Hintergrund der Seite, mit m
 
 ### Fokus
 
-<figure class="example"><div class="example-stage" inert><fieldset class="field-group" role="radiogroup" aria-required="true" aria-invalid="false"><legend class="field-legend">Wie nimmst du an der Mitgliederversammlung teil?</legend><div class="field-choices"><label class="field-choice"><input class="field-radio demo-focus" type="radio" name="teilnahme-fokus" value="vor-ort">Vor Ort</label></div></fieldset></div><figcaption class="example-caption">Der Kreis zeigt den Fokusrahmen dauerhaft, auch im Druck. An den Radio Buttons der anderen Beispiele siehst du ihn mit der Tabulatortaste.</figcaption></figure>
+<figure class="example"><div class="example-stage" inert><fieldset class="field-group" role="radiogroup" aria-required="true" aria-invalid="false"><legend class="field-legend">Wie nimmst du an der Mitgliederversammlung teil?</legend><div class="field-choices"><label class="field-choice"><input class="field-radio demo-focus" type="radio" name="teilnahme-fokus" value="vor-ort">Vor Ort</label></div></fieldset></div><figcaption class="example-caption">Der Kreis zeigt den Fokusrahmen dauerhaft, auch im Druck.<span class="example-on-screen"> An den Radio Buttons der anderen Beispiele siehst du ihn mit der Tabulatortaste.</span></figcaption></figure>
 
 Erfolgskriterium 2.4.13 „Fokus-Darstellung“ verlangt einen Fokusrahmen, der mindestens so viel Fläche bedeckt wie ein Rahmen von 2&#8239;px um das Bedienelement. Als Bedienelement werten wir den Kreis, denn er hat den Fokus. Ein solcher Rahmen hätte etwa 151&#8239;px², schon die innere Linie des Fokusrahmens bedeckt etwa 254&#8239;px².
 
@@ -125,11 +125,11 @@ Im Druck bleibt der Kreis weiß, mit einem grauen Rahmen (Neutral 600). Ausgewä
 
 Ein Klick oder Fingertipp auf den Kreis oder auf die Beschriftung wählt die Möglichkeit aus. Die vorher ausgewählte verliert dabei ihren Punkt.
 
-Die Pfeiltasten wählen jede Möglichkeit aus, an der sie vorbeikommen. Eine Auswahl darf deshalb nie sofort etwas auslösen, etwa eine andere Seite öffnen oder das Formular abschicken (3.2.2). Was sie ändert, gilt erst mit einem Button.
+Die Pfeiltasten wählen jede Möglichkeit aus, an der sie vorbeikommen. Eine Auswahl öffnet deshalb nie sofort eine andere Seite und schickt das Formular nicht ab (3.2.2). Auch was sie auf der Seite ändert, gilt erst mit einem Button (Vorschlag D&#8209;081).
 
-Eine Ausnahme ist eine Einstellung wie die Darstellung: Sie darf sofort gelten, denn sie ändert nur das Aussehen. Ändert sie die Farben der ganzen Seite, wartet sie, bis du die Pfeiltaste losgelassen hast. So flackert die Seite nicht (siehe [Umschalter für den hellen und dunklen Modus](/marke/farben#schalter-fur-den-hellen-und-dunklen-modus); Entscheidung D&#8209;064).
+Eine Ausnahme ist eine Einstellung wie die Darstellung: Sie darf sofort gelten, denn sie ändert nur das Aussehen. Auch ein [Segmented Button](/komponenten/segmented-button) gilt außerhalb eines Formulars sofort. Ändert eine Einstellung die Farben der ganzen Seite, wartet sie, bis du die Pfeiltaste losgelassen hast. So flackert die Seite nicht (siehe [Umschalter für den hellen und dunklen Modus](/marke/farben#schalter-fur-den-hellen-und-dunklen-modus); Entscheidung D&#8209;064).
 
-Das Formular prüft eine Gruppe wie jedes Feld erst, wenn jemand es abschickt (Entscheidung D&#8209;068). Hat die Gruppe dann einen Fehler, zeigt sie ihre Fehlermeldung und die Leiste. Die Übersicht der Fehler oben im Formular, die Error Summary, verlinkt auf die erste verfügbare Möglichkeit der Gruppe. Ein Link der Übersicht setzt den Fokus auf sie und scrollt die Seite so, dass auch Frage und Fehlermeldung zu sehen sind.
+Das Formular prüft eine Gruppe wie jedes Feld erst, wenn jemand es abschickt (Entscheidung D&#8209;068). Hat die Gruppe dann einen Fehler, zeigt sie ihre Fehlermeldung und die Leiste. Die Übersicht der Fehler oben im Formular, die [Error Summary](/komponenten/error-summary), verlinkt auf die erste verfügbare Möglichkeit der Gruppe. Der Link setzt den Fokus auf diese Möglichkeit. Die Seite scrollt so, dass auch Frage und Fehlermeldung zu sehen sind (Vorschlag D&#8209;081).
 
 ## Barrierefreiheit
 
@@ -150,7 +150,7 @@ Jede Möglichkeit ist eine Trefferfläche von mindestens 44&#8239;px Höhe. Mit 
 ### Kontraste
 
 | Paarung | Modus | Kontrast | Anforderung |
-| --- | --- | --- | --- |
+| --- | --- | ---: | --- |
 | Beschriftung `anthracite` auf Weiß `neutral-0` | hell | 13,2&#8239;:&#8239;1 | 7&#8239;:&#8239;1 (AAA) |
 | Beschriftung `gray-light` auf `neutral-950` | dunkel | 13,7&#8239;:&#8239;1 | 7&#8239;:&#8239;1 (AAA) |
 | Rahmen `neutral-600` auf Weiß `neutral-0` | hell | 5,1&#8239;:&#8239;1 | 3&#8239;:&#8239;1 |
@@ -303,7 +303,7 @@ Die Klassen liegen im Paket `@digitale-barrierefreiheit/css`. Gruppe, Gruppenbes
 
 ## Schnittstelle: Vue und Nuxt
 
-Die folgenden Beispiele beschreiben die Schnittstelle. Die Umsetzung entsteht in der Komponentenbibliothek.
+Die Abschnitte zu Vue, Jetpack Compose und SwiftUI beschreiben nur die Schnittstelle. Die Umsetzung entsteht in der Komponentenbibliothek.
 
 ### `DbfRadioGroup` und `DbfRadioButton`
 
@@ -374,8 +374,6 @@ Ein `DbfRadioButton` steht immer in einer `DbfRadioGroup`. Statt der Radio Butto
 
 ## Schnittstelle: Jetpack Compose
 
-Die folgenden Beispiele beschreiben die Schnittstelle. Die Umsetzung entsteht in der Komponentenbibliothek.
-
 ```kotlin
 @Composable
 fun DbfRadioGroup(
@@ -422,15 +420,13 @@ DbfRadioGroup(
 - Die Möglichkeiten stehen in einer `Column` mit `Modifier.selectableGroup()`. So weiß TalkBack, dass sie zusammengehören.
 - Die ganze Zeile ist die Trefferfläche: `Modifier.selectable(selected = selected, onClick = onClick, role = Role.RadioButton)` an der Zeile, `onClick = null` am `RadioButton`. Sie ist mindestens 48&#8239;dp hoch (`DbfTokens.Sizes.targetAndroid`). Ein Hilfetext zur Möglichkeit steht in der Zeile unter der Beschriftung. `selectable` fasst alles in der Zeile zusammen, so liest TalkBack Beschriftung, Zustand und Hilfetext in einem.
 - Hat die Zeile den Fokus, etwa über eine Tastatur, zeigt der Kreis den Fokusrahmen wie im Web: eine Linie in `focusInner` von 3&#8239;dp (`DbfTokens.Sizes.focusOutline`) mit einem Saum in `focusOuter` bis 6&#8239;dp (`DbfTokens.Sizes.focusHalo`, Entscheidung D&#8209;021).
-- Die Gruppenbeschriftung ist für TalkBack eine Überschrift (`Modifier.semantics { heading() }`). So findet man die Fragen eines Formulars schnell. Die Gruppe ist eine Einheit (`Modifier.semantics { isTraversalGroup = true }`), damit TalkBack ihre Teile nacheinander vorliest.
+- Die Gruppenbeschriftung ist für TalkBack eine Überschrift (`Modifier.semantics { heading() }`). So findet man die Fragen eines Formulars schnell. Die Gruppe ist eine Einheit (`Modifier.semantics { isTraversalGroup = true }`), damit TalkBack ihre Teile nacheinander vorliest. Zeigt die Gruppe einen Fehler, kann ihre Frage den Fokus bekommen (`Modifier.focusable(enabled = error != null)`). So führt die [Error Summary in Jetpack Compose](/komponenten/error-summary#schnittstelle-jetpack-compose) zu ihr.
 - Bei einem Fehler setzt die Komponente `Modifier.semantics { error(error) }` an jede Möglichkeit. Den sichtbaren Text der Fehlermeldung blendet sie für TalkBack aus (`Modifier.clearAndSetSemantics {}`), damit TalkBack ihn nicht noch einmal vorliest. Ob TalkBack den Fehler an jeder Möglichkeit ansagt und die Gruppenbeschriftung mit der ersten, ist auf einem Gerät noch zu prüfen.
 - Statt der Radio Buttons kann in der Gruppe auch ein `DbfSegmentedButton` stehen (Vorschlag, siehe [Schnittstelle des Segmented Buttons in Jetpack Compose](/komponenten/segmented-button#schnittstelle-jetpack-compose)).
 - Ohne `optional` muss man eine Möglichkeit wählen. Eine Eigenschaft dafür bietet die Semantik von Compose noch nicht an, wie beim Text Field. Bis dahin zeigt nur „(freiwillig)“ den Unterschied.
 - Mit `enabled = false` ist eine Möglichkeit nicht verfügbar. Mit `selectable(enabled = false)` wählt ein Fingertipp die Zeile nicht aus, und TalkBack meldet sie als nicht verfügbar. Der Kreis bekommt die Farbe `border` (`disabledUnselectedColor`), die Beschriftung `textMuted`, nicht die halb durchsichtigen Farben von Material. Ihr Hilfetext sagt, warum.
 
 ## Schnittstelle: SwiftUI
-
-Die folgenden Beispiele beschreiben die Schnittstelle. Die Umsetzung entsteht in der Komponentenbibliothek.
 
 ```swift
 DbfRadioGroup(
@@ -515,8 +511,9 @@ Mehr zu Tokens und Farbrollen auf der Seite [Design-Tokens](/digital/tokens).
 - [Segmented Button](/komponenten/segmented-button){lang=en} – für zwei bis vier kurze Möglichkeiten
 - [Text Field](/komponenten/text-field){lang=en} – mit denselben Hilfetexten, Fehlermeldungen und Regeln für Pflichtangaben und freiwillige Angaben
 - [Button](/komponenten/button) – schickt das Formular ab
-- <span lang="en">Error Summary</span> – nennt oben im Formular alle Fehler und verlinkt auf ihre Felder (geplant)
-- Dropdown und <span lang="en">Selection List</span> – für eine Möglichkeit aus einer längeren Liste (geplant)
+- [Error Summary](/komponenten/error-summary){lang=en} – nennt oben im Formular alle Fehler und verlinkt auf ihre Felder
+- [Dropdown](/komponenten/dropdown) – für eine Möglichkeit aus einer längeren Liste
+- <span lang="en">Selection List</span> – für eine längere Liste, die immer offen ist (geplant)
 - [Alle Komponenten](/komponenten/) – Übersicht mit dem Status jeder Komponente
 
 ## Quellen

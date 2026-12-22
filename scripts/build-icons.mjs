@@ -9,6 +9,10 @@
  *   two symbols as two layers of its mask, as a link into a protected area on another website
  *   does (D-070). The utilities hold plain declarations only, no nested selectors: components
  *   apply them to ::before and ::after, where a nested selector would compile to an empty `:is()`
+ * - packages/css/icons.css, too: one utility `<name>-shape` per mark that only controls draw, such as
+ *   the check mark. It clips a box to the outline of the mark, so that the border of the box draws it:
+ *   a border prints, contrast themes draw it in their colors, and no security policy for images can
+ *   take the mark away, which alone says that a checkbox is checked
  * - packages/icons/svg/<name>.svg and packages/icons/icons.json: clean SVGs and their metadata for
  *   the component library and the apps
  * - LICENSES/tabler-icons.txt in both packages: the MIT notice of the library glyphs
@@ -16,7 +20,8 @@
  * Library glyphs come from @tabler/icons (outline style, MIT; D-048), our own symbols
  * from icons/own/. Every symbol must follow the shared construction: 24-unit grid, stroke width 2,
  * round caps and joins, no fill, `currentColor`, no path in the margin of 2 units. The build stops
- * at the first symbol that does not.
+ * at the first symbol that does not. An exception names the decision that allows it: a symbol with
+ * `"drawing": "solid"` is a filled shape, and a mark has a line of 3 units.
  *
  * Usage: node scripts/build-icons.mjs [--check]
  * With --check nothing is written; the build fails if a generated file is out of date.
@@ -40,8 +45,24 @@ const svgDir = join(root, 'packages', 'icons', 'svg')
 /**
  * A symbol of the manifest.
  *
- * @typedef {{ name: string, source: string, de: string, mirror?: boolean, status?: 'proposed', decision?: string }} Icon
+ * @typedef {{ name: string, source: string, de: string, mirror?: boolean, drawing?: 'solid', status?: 'proposed', decision?: string }} Icon
  */
+
+/**
+ * A mark of the manifest, which only controls draw.
+ *
+ * @typedef {{ name: string, source: string, de: string, decision: string }} Mark
+ */
+
+/** What the `<svg>` element of a line drawing holds besides the width of its line. */
+const LINE_ATTRIBUTES = ['fill="none"', 'stroke="currentColor"', 'stroke-linecap="round"', 'stroke-linejoin="round"']
+
+/** What the `<svg>` element holds, by the kind of drawing. */
+const DRAWINGS = {
+  line: [...LINE_ATTRIBUTES, 'stroke-width="2"'],
+  mark: [...LINE_ATTRIBUTES, 'stroke-width="3"'],
+  solid: ['fill="currentColor"'],
+}
 
 /**
  * Reads the source SVG of a symbol.
@@ -61,9 +82,10 @@ function loadSource(source) {
  *
  * @param {string} svg - Source SVG.
  * @param {string} name - Name of the symbol, for error messages.
+ * @param {keyof typeof DRAWINGS} [drawing] - Kind of drawing.
  * @returns {string} One-line SVG without size, class and accessibility attributes.
  */
-function normalize(svg, name) {
+function normalize(svg, name, drawing = 'line') {
   const clean = svg
     .replace(/<\?xml[^>]*>/g, '')
     .replace(/<!--[\s\S]*?-->/g, '')
@@ -76,10 +98,10 @@ function normalize(svg, name) {
     .replace(/\s+>/g, '>')
     .trim()
   const svgElement = clean.match(/^<svg [^>]*>/)?.[0] ?? ''
-  const required = ['viewBox="0 0 24 24"', 'fill="none"', 'stroke="currentColor"', 'stroke-width="2"', 'stroke-linecap="round"', 'stroke-linejoin="round"']
-  for (const attribute of required) {
+  for (const attribute of ['viewBox="0 0 24 24"', ...DRAWINGS[drawing]]) {
     if (!svgElement.includes(attribute)) throw new Error(`${name}: the <svg> element lacks ${attribute}.`)
   }
+  if (drawing === 'solid' && /\sstroke/.test(clean)) throw new Error(`${name}: a solid symbol has no line.`)
   if (/#[0-9a-f]{3,8}\b|rgb\(|<style|<script|href=|<image|<text/i.test(clean)) {
     throw new Error(`${name}: hard-coded colors, styles, scripts, links, images and text are not allowed.`)
   }
@@ -213,12 +235,14 @@ function samplePath(d) {
  * Checks that no path of a symbol enters the margin of 2 units, so that a stroke reaches at most
  * half its width into it (Tabler's construction: 95 % of its glyphs). Round and straight shapes of
  * our own symbols stay out with the whole stroke; only pointed shapes such as the warning
- * triangle reach in, for optical balance. That rule is checked in the construction drawing.
+ * triangle reach in, for optical balance. That rule is checked in the construction drawing. The
+ * path of a solid symbol is its edge, which goes as far as the edge of a line: 1 unit from the end.
  *
  * @param {string} svg - Normalized SVG.
  * @param {string} name - Name of the symbol, for error messages.
+ * @param {number} [margin] - Units from the end of the grid that no path enters.
  */
-function checkMargin(svg, name) {
+function checkMargin(svg, name, margin = 2) {
   const points = []
   for (const [element, tag] of svg.matchAll(/<(path|circle|ellipse|line|polyline|polygon|rect)\b[^>]*>/g)) {
     const attribute = (key, fallback = '0') => Number(element.match(new RegExp(`\\s${key}="([^"]*)"`))?.[1] ?? fallback)
@@ -235,11 +259,60 @@ function checkMargin(svg, name) {
       points.push([attribute('cx') - rx, attribute('cy') - ry], [attribute('cx') + rx, attribute('cy') + ry])
     }
   }
-  const outside = points.filter(([px, py]) => [px, py].some((value) => value < 2 - 0.01 || value > 22 + 0.01))
+  const outside = points.filter(([px, py]) => [px, py].some((value) => value < margin - 0.01 || value > 24 - margin + 0.01))
   if (outside.length) {
     const [px, py] = outside[0]
-    throw new Error(`${name}: a path enters the margin of 2 units at ${px.toFixed(2)} ${py.toFixed(2)}; paths stay between 2 and 22.`)
+    throw new Error(`${name}: a path enters the margin of ${margin} units at ${px.toFixed(2)} ${py.toFixed(2)}; paths stay between ${margin} and ${24 - margin}.`)
   }
+}
+
+/**
+ * Outlines a line of straight pieces with round ends and round corners, as a browser draws a stroke.
+ *
+ * @param {number[][]} points - Start, corners and end of the line.
+ * @param {number} radius - Half the width of the line.
+ * @returns {number[][]} Corners of the outline, one every 15° on its round parts: at 24 px the edge
+ *   strays by 0.013 px from the circle.
+ */
+function outlineLine(points, radius) {
+  const step = Math.PI / 12
+  const directions = points.slice(1).map(([x, y], index) => Math.atan2(y - points[index][1], x - points[index][0]))
+  const at = ([x, y], angle, distance = radius) => [x + distance * Math.cos(angle), y + distance * Math.sin(angle)]
+  const arc = (center, from, turn) => {
+    const steps = Math.ceil(Math.abs(turn) / step - 0.001)
+    return Array.from({ length: steps + 1 }, (_, index) => at(center, from + (turn * index) / steps))
+  }
+  // One side of the line: a corner is round where the side runs around it, and a point inside it.
+  const side = (corners, courses) =>
+    corners.flatMap((corner, index) => {
+      const turn = Math.atan2(Math.sin(courses[index + 1] - courses[index]), Math.cos(courses[index + 1] - courses[index]))
+      if (turn > 0) return arc(corner, courses[index] - Math.PI / 2, turn)
+      return [at(corner, courses[index] - Math.PI / 2 + turn / 2, radius / Math.cos(turn / 2))]
+    })
+  const corners = points.slice(1, -1)
+  const back = directions.map((direction) => direction + Math.PI).reverse()
+  return [
+    ...side(corners, directions),
+    ...arc(points[points.length - 1], directions[directions.length - 1] - Math.PI / 2, Math.PI),
+    ...side([...corners].reverse(), back),
+    ...arc(points[0], back[back.length - 1] - Math.PI / 2, Math.PI),
+  ]
+}
+
+/**
+ * Writes the shape of a mark for CSS: the outline of its line in percent of the box, so that it grows
+ * with the control.
+ *
+ * @param {string} svg - Normalized SVG of the mark.
+ * @param {string} name - Name of the mark, for error messages.
+ * @returns {string} A CSS `polygon()` value.
+ */
+function shapeOf(svg, name) {
+  const path = svg.match(/^<svg [^>]*><path d="([MmLlHhVv\d\s.,-]+)"\s?\/><\/svg>$/)?.[1]
+  if (!path) throw new Error(`${name}: a mark is one path of straight lines.`)
+  const width = Number(svg.match(/stroke-width="([^"]+)"/)?.[1])
+  const percent = (value) => `${Number(((value / 24) * 100).toFixed(2))}%`
+  return `polygon(${outlineLine(samplePath(path), width / 2).map(([x, y]) => `${percent(x)} ${percent(y)}`).join(', ')})`
 }
 
 /**
@@ -265,14 +338,16 @@ function dataUri(svg) {
  * @returns {Map<string, string>} File contents by path relative to the repository root.
  */
 export function generateIcons() {
-  /** @type {{ icons: Icon[] }} */
+  /** @type {{ icons: Icon[], marks: Mark[] }} */
   const manifest = JSON.parse(readFileSync(join(root, 'icons', 'icons.json'), 'utf8'))
-  const names = manifest.icons.map((icon) => icon.name)
+  const names = [...manifest.icons, ...manifest.marks].map((icon) => icon.name)
   const duplicates = names.filter((name, index) => names.indexOf(name) !== index)
   if (duplicates.length) throw new Error(`Each meaning has one symbol; duplicate names: ${duplicates.join(', ')}.`)
-  const sources = manifest.icons.map((icon) => icon.source)
+  const sources = [...manifest.icons, ...manifest.marks].map((icon) => icon.source)
   const reused = sources.filter((source, index) => sources.indexOf(source) !== index)
   if (reused.length) throw new Error(`Each symbol has one meaning; glyphs used twice: ${reused.join(', ')}.`)
+  const unfounded = [...manifest.icons.filter((icon) => icon.drawing), ...manifest.marks].filter((icon) => !icon.decision)
+  if (unfounded.length) throw new Error(`An exception to the shared construction names its decision: ${unfounded.map((icon) => icon.name).join(', ')}.`)
 
   const files = new Map()
   const license = readFileSync(join(tablerRoot, 'LICENSE'), 'utf8')
@@ -291,19 +366,27 @@ export function generateIcons() {
 `
   const metadata = []
   for (const icon of manifest.icons) {
-    const svg = normalize(loadSource(icon.source), icon.name)
-    checkMargin(svg, icon.name)
+    const svg = normalize(loadSource(icon.source), icon.name, icon.drawing)
+    checkMargin(svg, icon.name, icon.drawing === 'solid' ? 1 : undefined)
     files.set(`packages/icons/svg/${icon.name}.svg`, `${svg}\n`)
+    const exception = icon.drawing ? { drawing: icon.drawing, decision: icon.decision } : {}
     const proposal = icon.status ? { status: icon.status, decision: icon.decision } : {}
-    metadata.push({ name: icon.name, de: icon.de, mirror: Boolean(icon.mirror), source: icon.source, ...proposal, svg })
+    metadata.push({ name: icon.name, de: icon.de, mirror: Boolean(icon.mirror), source: icon.source, ...exception, ...proposal, svg })
     const note = icon.status ? ` – proposed (${icon.decision}), not decided: only for the examples of the manual` : ''
     css += `\n/* ${icon.de} (${icon.source})${note} */\n@utility icon-${icon.name} {\n  --dbf-icon-${icon.name}: ${dataUri(svg)};\n  mask-image: var(--dbf-icon-${icon.name});\n`
     // A plain declaration, not a nested selector: it must also work on ::before and ::after.
     if (icon.mirror) css += `\n  /* Points the way: mirrored in right-to-left text (base.css). */\n  scale: var(--dbf-reading-direction, 1) 1;\n`
     css += '}\n'
   }
+  const marks = manifest.marks.map((mark) => {
+    const svg = normalize(loadSource(mark.source), mark.name, 'mark')
+    checkMargin(svg, mark.name)
+    files.set(`packages/icons/svg/${mark.name}.svg`, `${svg}\n`)
+    css += `\n/* ${mark.de} (${mark.source}, ${mark.decision}): only controls draw it, with the border of a square box, as large\n   as the control, that this shape clips. No class for markup. */\n@utility ${mark.name}-shape {\n  clip-path: ${shapeOf(svg, mark.name)};\n}\n`
+    return { ...mark, svg }
+  })
   files.set('packages/css/icons.css', css)
-  files.set('packages/icons/icons.json', `${JSON.stringify({ tabler: tablerVersion, icons: metadata }, null, 2)}\n`)
+  files.set('packages/icons/icons.json', `${JSON.stringify({ tabler: tablerVersion, icons: metadata, marks }, null, 2)}\n`)
   files.set('packages/css/LICENSES/tabler-icons.txt', license)
   files.set('packages/icons/LICENSES/tabler-icons.txt', license)
   return files
@@ -325,8 +408,11 @@ export function buildIcons({ check = false } = {}) {
   }
   for (const path of extra) rmSync(join(root, path))
   for (const [path, content] of files) {
-    mkdirSync(dirname(join(root, path)), { recursive: true })
-    writeFileSync(join(root, path), content)
+    const file = join(root, path)
+    // One that would stay the same is left alone: other projects read it from here while they run (D-083).
+    if (existsSync(file) && readFileSync(file, 'utf8') === content) continue
+    mkdirSync(dirname(file), { recursive: true })
+    writeFileSync(file, content)
   }
   return [...files.keys()]
 }

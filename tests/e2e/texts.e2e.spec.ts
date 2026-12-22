@@ -1,6 +1,6 @@
 /**
  * Texts for assistive technology that axe-core does not judge: their length, and whether captions
- * stay true in contrast themes.
+ * stay true in contrast themes and on paper.
  *
  * @module
  */
@@ -62,6 +62,30 @@ for (const forcedColors of ['none', 'active'] as const) {
     await context.close()
   })
 }
+
+test('on paper no caption sends people to a key or a click', async ({ page }) => {
+  // „Schreib mehr, und sie wird höher.“ or „siehst du ihn mit der Tabulatortaste“ is an invitation that
+  // paper cannot keep: such a sentence stands in `.example-on-screen`, and the rest describes the example.
+  const invitation = /Tabulatortaste|hineinklickst|(^|[.:!?] )(Probier|Schalte|Schreib|Klick|Drück)\b/
+  let onScreens = 0
+  for (const route of ROUTES) {
+    await page.goto(route)
+    for (const media of ['screen', 'print'] as const) {
+      await page.emulateMedia({ media })
+      const captions = await page
+        .locator('figure > figcaption')
+        .evaluateAll((elements) =>
+          elements
+            .filter((element) => element.checkVisibility())
+            .map((element) => (element as HTMLElement).innerText.replace(/\s+/g, ' ').trim()),
+        )
+      const inviting = captions.filter((caption) => invitation.test(caption))
+      if (media === 'screen') onScreens += inviting.length
+      else expect(inviting, `${route}: invitations on paper`).toEqual([])
+    }
+  }
+  expect(onScreens).toBeGreaterThan(8)
+})
 
 for (const colorScheme of ['light', 'dark'] as const) {
   test(`in a ${colorScheme} contrast theme every dark logo keeps the surface its caption names`, async ({

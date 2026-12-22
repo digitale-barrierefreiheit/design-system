@@ -1,6 +1,7 @@
 /*
  * Text fields (docs/komponenten/text-field.md): one line that people type, such as a name, an email
- * address or a postcode. Label, hint and error message stand above the input, in the order in
+ * address or a postcode, and text areas (docs/komponenten/text-area.md) for several lines, such as a
+ * message. Label, hint and error message stand above the input, in the order in
  * which people need them and screen readers read them: what belongs in the field, how to write
  * it, what went wrong (GOV.UK Design System). A field never shows a placeholder, which vanishes
  * while people type and is not read by every screen reader.
@@ -29,6 +30,15 @@
  * - `.field-input`: the input. As wide as the reading measure, or as wide as the expected answer:
  *   the HTML attribute `size` gives its length in characters, e.g. `size="5"` for a postcode.
  *   With `.identifier` it shows a membership number or an IBAN in figures of equal width.
+ *   On a `<textarea>` it is a text area: as wide as the reading measure, as high as its `rows`, and
+ *   it grows with the text, so that nobody has to scroll inside the field to read what they wrote.
+ * - `.field-count`: below a text area with a limited length, how many characters are left, such as
+ *   „Noch 120 Zeichen“. A script writes it (the page of the text area shows it).
+ *   `.field-count-exceeded` marks a text that is too long, in semibold and in the color of text: a
+ *   count is no error message, which appears only after a check (D-068).
+ *
+ * - `.field-with-action`: one field and the button that applies it, such as a setting or a search, in one
+ *   row and on one edge; the button stands below the field where the row is too narrow.
  *
  * Two states keep people from typing (D-071):
  *
@@ -116,6 +126,7 @@
    * content, which places the bar of the fieldset, so the legend carries the part beside it.
    */
   .field:has(> .field-input[aria-invalid='true'])::before,
+  .field:has(> .field-dropdown > [aria-invalid='true'])::before,
   .field-group:has(> .field-error)::before,
   .field-group:has(> .field-error) > .field-legend::before {
     --dbf-field-bar-gap: calc(var(--spacing) * 2);
@@ -133,6 +144,21 @@
      where they meet between two pixels, a pale line would run through the bar. */
   .field-group:has(> .field-error) > .field-legend::before {
     inset-block-end: calc(-1 * var(--dbf-border-hairline));
+  }
+
+  /* A link of an Error Summary leads to a whole field or group, with a little room above its label. */
+  .field,
+  .field-group {
+    @apply scroll-mt-4;
+  }
+
+  /* Reached by a link or by the Tab key, an input keeps the room for its label, its hint and its error
+     message above it. In a low window it keeps less: a margin as high as the window could leave the
+     input itself out of sight. */
+  .field-input,
+  .field-dropdown-control,
+  .field-choices > .field-choice:first-child > input {
+    scroll-margin-block-start: min(calc(var(--spacing) * 32), 40svh);
   }
 
   .field-input {
@@ -177,6 +203,55 @@
     }
   }
 
+  /*
+   * Several lines: at least as high as its `rows`, and higher as soon as the text needs it, so that
+   * all of it stays in view while people write, read it again or print it. The first height is for
+   * browsers that cannot yet read a number from an attribute, such as Safari before 27.3 and Firefox
+   * before 155: they would let the field shrink to one line. `@supports` has to ask for it: beside a
+   * custom property they take the declaration for valid until they compute it, and then drop the first
+   * height with it. Without `rows` it has 5. People may still drag it higher or lower at its corner; on
+   * paper, where nobody can scroll, it holds its whole text again.
+   */
+  textarea.field-input {
+    @apply resize-y print:resize-none;
+    field-sizing: content;
+    min-block-size: calc(5lh + 2 * (var(--spacing) * 2 + var(--dbf-border-control)));
+
+    @supports (x: attr(x type(*))) {
+      min-block-size: calc(attr(rows type(<number>), 5) * 1lh + 2 * (var(--spacing) * 2 + var(--dbf-border-control)));
+    }
+
+    /* Browsers write the height that somebody has dragged into the element itself. */
+    @media print {
+      block-size: auto !important;
+    }
+
+    &:is([readonly], :disabled) {
+      @apply resize-none;
+    }
+  }
+
+  /* The input is the last part of its field, so the lower edges of input and button lie on one line. The
+     field never grows wider than the row, as on a phone at 200 % text. */
+  .field-with-action {
+    @apply flex flex-wrap items-end gap-4;
+
+    & > .field {
+      @apply min-w-0;
+    }
+  }
+
+  /* Without JavaScript nothing counts: the count stays empty and takes no room, or hides if the server
+     has already written one, which would be wrong after the first character. The hint names the limit. */
+  .field-count {
+    @apply mt-1 text-text-muted empty:hidden noscript:hidden;
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  .field-count-exceeded {
+    @apply font-semibold text-text;
+  }
+
   /* The input takes the type of the text around it. Without weight in the cascade, so that
      `.identifier` still sets its figures in a field for a membership number. */
   :where(.field-input) {
@@ -189,12 +264,30 @@
    * holds the caret and the letter spacing that some people set (1.4.12): with it, five digits
    * fill 65.8 of 66 px. Capitals are wider than digits: give answers in capitals a larger `size`.
    * 20 is the width that HTML assumes without `size`. Browsers that cannot yet read a number from
-   * an attribute in CSS drop the second declaration and size the input from `size` themselves.
+   * an attribute in CSS size the input from `size` themselves.
    */
   .field-input[size] {
     inline-size: auto;
-    inline-size: calc(
-      (attr(size type(<number>), 20) + 1) * 1ch + 2 * (var(--dbf-field-padding-inline) + var(--dbf-border-control))
-    );
+
+    @supports (x: attr(x type(*))) {
+      inline-size: calc(
+        (attr(size type(<number>), 20) + 1) * 1ch + 2 * (var(--dbf-field-padding-inline) + var(--dbf-border-control))
+      );
+    }
+  }
+
+  /* Contrast themes: the frame takes the color of text and, with the focus, the color of selection
+     (D-067). Written out, as for a checkbox (choice.css): left to the browser, a field that people leave
+     with the Tab key while the pointer rests on it would keep the frame of the focus. */
+  @media (forced-colors: active) {
+    .field-input:enabled {
+      border-color: CanvasText;
+    }
+  }
+
+  @media screen and (forced-colors: active) {
+    .field-input:enabled:not([readonly]):focus {
+      border-color: Highlight;
+    }
   }
 }

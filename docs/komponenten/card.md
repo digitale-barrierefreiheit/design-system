@@ -158,7 +158,7 @@ Auf dem Bildschirm kannst du die Zustände der Tabelle an den Cards im ersten Be
 ### Kontraste
 
 | Paarung | Modus | Kontrast | Anforderung |
-| --- | --- | --- | --- |
+| --- | --- | ---: | --- |
 | Text `anthracite` auf `neutral-0` | hell | 13,2&#8239;:&#8239;1 | 7&#8239;:&#8239;1 (AAA) |
 | Titel als Link, Rahmen unter dem Mauszeiger, beim Drücken und mit dem Fokus `blue-700` auf `neutral-0` | hell | 7,7&#8239;:&#8239;1 | 7&#8239;:&#8239;1 (AAA) |
 | Titel einer Card, die nur informiert, und Titel unter dem Mauszeiger `blue-800` auf `neutral-0` | hell | 10,8&#8239;:&#8239;1 | 7&#8239;:&#8239;1 (AAA) |
@@ -283,7 +283,7 @@ Vor `</a>` steht kein Leerzeichen und kein Zeilenumbruch.
 
 ## Schnittstelle: Vue und Nuxt
 
-Die folgenden Beispiele beschreiben die Schnittstelle. Die Umsetzung entsteht in der Komponentenbibliothek.
+Die Abschnitte zu Vue, Jetpack Compose und SwiftUI beschreiben nur die Schnittstelle. Die Umsetzung entsteht in der Komponentenbibliothek.
 
 ### `DbfCardList` und `DbfCard`
 
@@ -360,8 +360,6 @@ defineSlots<{
 
 ## Schnittstelle: Jetpack Compose
 
-Die folgenden Beispiele beschreiben die Schnittstelle. Die Umsetzung entsteht in der Komponentenbibliothek.
-
 ```kotlin
 @Composable
 fun DbfCardList(
@@ -413,8 +411,6 @@ DbfCardList {
 - Der Innenabstand ist 24&#8239;dp (`layoutCardNarrow`), ab 38&#8239;rem Breite der Liste 32&#8239;dp (`layoutCard`), unter `containerNarrow` (320&#8239;sp) 16&#8239;dp (`space4`) und unter `containerNarrowest` (160&#8239;sp) 8&#8239;dp (`space2`). Die Schrift ist in `sp` gesetzt, die Card hat keine feste Höhe.
 
 ## Schnittstelle: SwiftUI
-
-Die folgenden Beispiele beschreiben die Schnittstelle. Die Umsetzung entsteht in der Komponentenbibliothek.
 
 ```swift
 DbfCardList {

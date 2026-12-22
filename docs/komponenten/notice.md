@@ -24,7 +24,7 @@ Nimm eine Notice, wenn eine Person etwas wissen muss, das über den normalen Inh
 
 ## Wann nicht verwenden
 
-- Für Fehler in einem einzelnen Formularfeld: Die Fehlermeldung steht direkt am Feld, wie beim [Text Field](/komponenten/text-field). Eine Notice oben im Formular fasst die Fehler nur zusammen. Diese Übersicht, die Error Summary, ist noch in Planung.
+- Für Fehler in einem einzelnen Formularfeld: Die Fehlermeldung steht direkt am Feld, wie beim [Text Field](/komponenten/text-field). Eine Notice oben im Formular fasst die Fehler nur zusammen. Diese Übersicht ist eine eigene Komponente, die [Error Summary](/komponenten/error-summary).
 - Für Werbung, Spendenaufrufe oder Einladungen: Dafür gibt es das betonte Band mit einem Aufruf. Eine Notice ist kein Werbeplatz. Wer sie zu oft sieht, übersieht sie, wenn es darauf ankommt.
 - Für Zitate und hervorgehobene Sätze: Dafür gibt es das Zitat und die Markierung in den [Bausteinen](/digital/bausteine).
 - Für kurze Einblendungen am Rand des Bildschirms, sogenannte Toasts: Sie folgen in einer späteren Etappe. Auch sie verschwinden nie von selbst.
@@ -75,7 +75,7 @@ Das Symbol ist 24&#8239;px groß und wächst mit der Schrift. Eine Notice hat ke
 
 Eine Notice selbst hat keine Zustände wie „Zeiger darüber“ oder „gedrückt“, und weder „nicht verfügbar“ noch „schreibgeschützt“: Sie ist Text, den man nur liest. Links und Buttons in ihr haben ihre eigenen Zustände und passen sich der Fläche an. Links sind auf allen fünf Flächen marineblau (Blau 800), im dunklen Modus Blau 300. Unter dem Mauszeiger werden sie dunkler (Blau 900), im dunklen Modus weiß, und ihre Unterstreichung wird stärker.
 
-Eine Notice bleibt stehen, bis ihr Anlass vorbei ist. Eine Notice der Art „Fehler“ verschwindet, wenn der Fehler behoben ist. Ein Button zum Schließen für Hinweise und Erfolgsmeldungen ist geplant, zusammen mit dem Tooltip für Buttons, die nur ein Symbol zeigen.
+Eine Notice bleibt stehen, bis ihr Anlass vorbei ist. Eine Notice der Art „Fehler“ verschwindet, wenn der Fehler behoben ist, bei einem Switch schon beim nächsten Versuch (Vorschlag D&#8209;081). Nur eine [Error Summary](/komponenten/error-summary) bleibt stehen, bis jemand das Formular wieder abschickt (Entscheidung D&#8209;068). Ein Button zum Schließen für Hinweise und Erfolgsmeldungen ist geplant, zusammen mit dem Tooltip für Buttons, die nur ein Symbol zeigen.
 
 ### Dunkler Modus, Kontrastmodi und Druck
 
@@ -102,7 +102,7 @@ Dann muss der Screenreader sie vorlesen, ohne dass jemand danach sucht:
 
 ### Das Formular wurde mit Fehlern abgeschickt
 
-Dann steht oben im Formular eine Übersicht der Fehler, die Error Summary, und der Fokus springt auf sie (`tabindex="-1"`). Sie nennt jeden Fehler und verlinkt auf das Feld. Die Error Summary wird eine eigene Komponente.
+Dann steht oben im Formular eine Übersicht der Fehler, die Error Summary, und der Fokus springt auf sie (`tabindex="-1"`). Sie nennt jeden Fehler und verlinkt auf das Feld. Wie sie gebaut ist, steht auf der Seite [Error Summary](/komponenten/error-summary).
 
 ### Für alle Notices {#fur-alle-meldungen}
 
@@ -124,7 +124,7 @@ Das Wort der Art steht im Text der Notice. Screenreader lesen es vor: „Fehler.
 Text, Art und Titel stehen in der normalen Textfarbe. Auf ihrer eigenen getönten Fläche erreichen die Statusfarben nur 6,2 bis 6,9&#8239;:&#8239;1, weniger als die 7&#8239;:&#8239;1, die wir für Text verlangen. Darum färben sie nur Leiste und Symbol.
 
 | Paarung | Modus | Kontrast | Anforderung |
-| --- | --- | --- | --- |
+| --- | --- | ---: | --- |
 | Text `anthracite` auf den fünf Flächen | hell | 11,7 bis 12,1&#8239;:&#8239;1 | 7&#8239;:&#8239;1 (AAA) |
 | Links `blue-800` auf den fünf Flächen | hell | 9,6 bis 9,9&#8239;:&#8239;1 | 7&#8239;:&#8239;1 (AAA) |
 | Links unter dem Mauszeiger `blue-900` auf den fünf Flächen | hell | 12,6 bis 13,1&#8239;:&#8239;1 | 7&#8239;:&#8239;1 (AAA) |
@@ -225,11 +225,11 @@ Die Klassen liegen im Paket `@digitale-barrierefreiheit/css`.
 </div>
 ```
 
-Die Rolle steht auf dem äußeren Bereich, nicht auf der Notice. So bleibt der Bereich bestehen, auch wenn die Notice wechselt oder verschwindet.
+Die Rolle steht auf dem äußeren Bereich, nicht auf der Notice. So bleibt der Bereich bestehen, auch wenn die Notice wechselt oder verschwindet. Bei einer Error Summary steht die Rolle dagegen innen, denn außen liegt der Fokus (siehe [Name, Rolle und Fokus der Error Summary](/komponenten/error-summary#name-rolle-und-fokus)).
 
 ## Schnittstelle: Vue und Nuxt
 
-Die folgenden Beispiele beschreiben die Schnittstelle. Die Umsetzung entsteht in der Komponentenbibliothek.
+Die Abschnitte zu Vue, Jetpack Compose und SwiftUI beschreiben nur die Schnittstelle. Die Umsetzung entsteht in der Komponentenbibliothek.
 
 ### `DbfNotice`
 
@@ -290,8 +290,6 @@ Einen Timer, der die Notice schließt, gibt es bewusst nicht.
 
 ## Schnittstelle: Jetpack Compose
 
-Die folgenden Beispiele beschreiben die Schnittstelle. Die Umsetzung entsteht in der Komponentenbibliothek.
-
 ```kotlin
 enum class DbfNoticeType {
     Error,
@@ -339,8 +337,6 @@ DbfNotice(
 - Die Schrift ist in `sp` gesetzt und wächst bis 200&#8239;%. Die Notice hat keine feste Höhe.
 
 ## Schnittstelle: SwiftUI
-
-Die folgenden Beispiele beschreiben die Schnittstelle. Die Umsetzung entsteht in der Komponentenbibliothek.
 
 ```swift
 DbfNotice(
@@ -403,7 +399,7 @@ Mehr zu Tokens und Farbrollen auf der Seite [Design-Tokens](/digital/tokens) und
 - [Button](/komponenten/button) – für Aktionen in einer Notice
 - [Symbole](/marke/symbole) – die fünf Symbole der Arten
 - [Text Field](/komponenten/text-field){lang=en} – zeigt Fehler direkt am Feld
-- <span lang="en">Error Summary</span> – fasst die Fehler eines Formulars zusammen (geplant)
+- [Error Summary](/komponenten/error-summary){lang=en} – fasst die Fehler eines Formulars zusammen
 - Toast – kurze Rückmeldung am Bildschirmrand (geplant)
 - [Bausteine für Seiten](/digital/bausteine) – das Zitat, dessen Leiste die Notice aufgreift, und das betonte Band für Aufrufe
 - [Alle Komponenten](/komponenten/) – Übersicht mit dem Status jeder Komponente

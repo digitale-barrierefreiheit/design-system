@@ -1,0 +1,245 @@
+/*
+ * Switch (docs/komponenten/switch.md): turns a setting on and off at once, with a knob that slides to the
+ * end and back, as in many apps. A native checkbox with `role="switch"`, which screen readers announce
+ * as on or off. In a form that people send, a checkbox stands in its place.
+ *
+ * - `.switch`: a `<label>` around its control and its words, which name what happens when it is on. The
+ *   whole row is the target, at least 44 × 44 CSS px, as with a checkbox (choice.css). Several switches
+ *   stand in the `.field-choices` of a `.field-group`, whose legend names what they set.
+ * - `.switch-control`: the `<input type="checkbox" role="switch">`, a track with a knob in it. The track is
+ *   round at both ends, like a toggle button, because it points in no direction. As high as a checkbox
+ *   (`control.choice`) and twice as wide.
+ * - `.switch-with-check-mark`: shows a check mark in the room that the knob leaves while the switch is on,
+ *   for people who do not know which side is on. The author of the page chooses it, for all switches of a
+ *   page or for none.
+ * - `.switches-at-end`, on the `.field-choices`: the words stand at the start of the row and the switch at
+ *   its end, as in the settings of a phone. All rows are as wide as the longest, so that the switches stand
+ *   below each other right behind the longest words: at the far edge of a wide row, people who enlarge the
+ *   screen would see a switch without its words. The list is no wider than a large phone
+ *   (`text.measure.setting`), also where words are long. Only for short words: the longest decide how far
+ *   all switches stand from theirs. Before its words, where a switch stands otherwise, it is never far
+ *   from them.
+ *
+ * On, the track is filled in the blue of the buttons, and the knob stands at its end; off, the track is
+ * empty and its knob gray, at the start. The fill shows on paper too, as in a toggle button that is on:
+ * without it, only the place of the knob would say „on“ there.
+ *
+ * Where a setting could not be saved, the switch goes back, and a notice says so in the
+ * `<div role="alert">` right below it, so that the switch stays under their pointer. The script brings the
+ * notice into view, or nobody would see it below a switch at the edge of the window. Every switch has such
+ * a region of its own, empty from the start (choice.css).
+ */
+@layer components {
+  .switch {
+    @apply flex items-start gap-3 w-fit max-w-full min-h-(--dbf-target-web) py-2 text-text text-pretty cursor-pointer;
+    overflow-wrap: anywhere;
+    /* In a window narrower than 20 rem, as on a phone at 200 % text, the words stand below the control:
+       beside it, words such as „Veranstaltungen“ would break. */
+    @apply max-narrow:switch-narrow;
+  }
+
+  /* At the end of the row: a column as wide as the longest row holds all rows, and what stands between them,
+     such as a hint or a notice, may be wider. The whole row is the target, so that a click between words and
+     switch switches too. In a narrow window both kinds look alike. */
+  .switches-at-end {
+    @apply grid gap-x-0;
+    grid-template-columns: fit-content(100%) minmax(0, 1fr);
+    max-inline-size: var(--dbf-text-measure-setting);
+
+    & > * {
+      grid-column: 1 / -1;
+    }
+
+    & > .switch {
+      @apply col-start-1 col-end-2 justify-between w-full;
+    }
+
+    /* When the Tab key brings a switch into an enlarged view, its words come with it. */
+    & > .switch > .switch-control {
+      scroll-margin-inline-start: calc(var(--dbf-text-measure-setting) / 2);
+    }
+
+    /* An empty region for a notice takes no row, and so no gap (choice.css has a margin for that, which a
+       grid does not take back). After a hint the next switch keeps its distance across the region. */
+    & > [role='alert']:empty {
+      @apply absolute m-0;
+    }
+
+    & > .field-choice-hint + [role='alert']:empty + .switch {
+      @apply mt-2;
+    }
+
+    & > .switch > .switch-control {
+      @apply order-1 max-narrow:order-0;
+    }
+  }
+
+  .switch-control {
+    --dbf-switch-height: var(--dbf-control-choice);
+    /* Between the frame and the knob: 2 px at the default text size. */
+    --dbf-switch-gap: calc(var(--spacing) / 2);
+    --dbf-switch-knob: calc(var(--dbf-switch-height) - 2 * (var(--dbf-border-control) + var(--dbf-switch-gap)));
+    @apply relative appearance-none shrink-0 m-0 bg-background cursor-[inherit] rounded-stripe;
+    @apply border-(length:--dbf-border-control) border-border-control;
+    @apply transition-[background-color,border-color] duration-(--dbf-motion-duration-quick) ease-standard;
+    inline-size: calc(2 * var(--dbf-switch-height));
+    block-size: var(--dbf-switch-height);
+    font: inherit;
+    /* Beside the first line of its words. */
+    margin-block-start: calc((1lh - var(--dbf-switch-height)) / 2);
+
+    /* The knob, a circle drawn as a border, which prints and shows in contrast themes. */
+    &::before {
+      content: '';
+      @apply absolute rounded-dot;
+      border: calc(var(--dbf-switch-knob) / 2) solid var(--dbf-color-role-border-control);
+      inset-block-start: var(--dbf-switch-gap);
+      inset-inline-start: var(--dbf-switch-gap);
+      @apply motion-safe:transition-[inset-inline-start] motion-safe:duration-(--dbf-motion-duration-quick) motion-safe:ease-standard;
+    }
+
+    &:checked {
+      @apply bg-selected border-selected;
+      print-color-adjust: exact;
+
+      &::before {
+        border-color: var(--dbf-color-role-on-selected);
+        inset-inline-start: calc(100% - var(--dbf-switch-gap) - var(--dbf-switch-knob));
+      }
+    }
+  }
+
+  /* The check mark of a checkbox, as large and as strong as there, in the middle of the room that the knob
+     has left. `:where()` adds no weight, or this rule would win over the one for contrast themes below. */
+  :where(.switch-with-check-mark) > .switch-control:checked::after {
+    --dbf-check-mark: var(--dbf-switch-height);
+    @apply check-mark absolute border-on-selected;
+    content: '';
+    inset-block-start: calc((100% - var(--dbf-switch-height)) / 2);
+    inset-inline-start: calc((100% - var(--dbf-switch-gap) - var(--dbf-switch-knob) - var(--dbf-switch-height)) / 2);
+  }
+
+  /* Not available (D-071): gray like a checkbox, on and off, unchanged under a pointer. */
+  .switch:has(> :disabled) {
+    @apply text-text-muted cursor-not-allowed;
+  }
+
+  .switch-control:disabled {
+    @apply bg-surface-disabled border-border;
+
+    &:checked {
+      @apply bg-selected-disabled border-selected-disabled;
+
+      &::before,
+      &::after {
+        @apply border-on-selected-disabled;
+      }
+    }
+  }
+
+  /* A sentence about one setting stands in line with its words. */
+  .switch + .field-choice-hint {
+    padding-inline-start: calc(2 * var(--dbf-control-choice) + var(--spacing) * 3);
+    @apply max-narrow:ps-0;
+  }
+
+  .switches-at-end > .field-choice-hint {
+    @apply ps-0;
+  }
+
+  /* Under a pointer the frame and the knob take the color of text, and an empty track a tint of it, as
+     in a toggle button: the frame alone would change by only 2.6 : 1. The filled track turns a step
+     darker, in dark mode a step lighter, as there. */
+  @media screen and (hover: hover) {
+    .switch:hover > .switch-control:not(:disabled) {
+      @apply switch-pointer;
+    }
+  }
+
+  /* Contrast themes: a track that is on takes the system colors of selection, like a toggle button that
+     is on (toggle-button.css), so that on and off differ at a glance and not only by their knob. Off,
+     frame and knob take the color of text, written out, because the browser would color the frame itself
+     under a pointer and not always take that back (choice.css). Not available, the switch is drawn in the
+     system color for that, filled with it when it is on. */
+  @media (forced-colors: active) {
+    .switch-control {
+      border-color: CanvasText;
+
+      &::before {
+        border-color: CanvasText;
+      }
+    }
+
+    .switch-control:checked {
+      background-color: Highlight;
+      border-color: CanvasText;
+
+      &::before,
+      &::after {
+        border-color: HighlightText;
+      }
+    }
+
+    .switch:has(> :disabled) {
+      color: GrayText;
+    }
+
+    .switch-control:disabled {
+      border-color: GrayText;
+
+      &::before {
+        border-color: GrayText;
+      }
+
+      &:checked {
+        background-color: GrayText;
+        border-color: GrayText;
+
+        &::before,
+        &::after {
+          border-color: Canvas;
+        }
+      }
+    }
+  }
+}
+
+/* A switch under a pointer, on its control. In contrast themes its frame grows to twice its width, as that
+   of a toggle button does, outward, because the knob stands 2 px inside it: an outline that covers half of
+   the frame, so that no line runs between them. Off, the frame also takes the color of selection; on, it
+   keeps the color of text, or it would melt into the fill. With the focus, the outline is the focus ring. */
+@utility switch-pointer {
+  @media (forced-colors: none) {
+    @apply border-text;
+    background-color: color-mix(in oklab, var(--dbf-color-role-text) calc(var(--dbf-tint-hover) * 100%), transparent);
+
+    &::before {
+      border-color: var(--dbf-color-role-text);
+    }
+
+    &:checked {
+      @apply bg-selected-hover border-selected-hover;
+
+      &::before {
+        border-color: var(--dbf-color-role-on-selected);
+      }
+    }
+  }
+
+  @media (forced-colors: active) {
+    &:not(:focus-visible) {
+      outline: calc(1.5 * var(--dbf-border-control)) solid CanvasText;
+      outline-offset: calc(-0.5 * var(--dbf-border-control));
+    }
+
+    &:not(:checked, :focus-visible) {
+      border-color: Highlight;
+      outline-color: Highlight;
+    }
+  }
+}
+
+/* A switch in a narrow window: its words below its control. */
+@utility switch-narrow {
+  @apply flex-col gap-1;
+}

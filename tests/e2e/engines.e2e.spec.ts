@@ -1,0 +1,301 @@
+/**
+ * What works in Chromium and can still fail in the engines of Firefox and Safari: a script that moves
+ * the focus, after which the page has to follow and people have to be able to type; `autofocus` on a form
+ * that people send again; the count of a text area; the call that brings a notice into view; the check
+ * mark, whose size each engine rounds in its own way; and the open list of a dropdown, which the browser
+ * places and scrolls and whose check mark and keys it brings along – also after somebody has come to its
+ * field with the Tab key, because the engines scroll to a field in ways of their own. On 2026-12-22 an
+ * Error Summary that a script inserts had the focus in WebKit 27 and stayed out of sight, the open list lost
+ * its frame there as soon as it stood above its field, its check marks stood 3 px too high, because the
+ * engine gives them a type of their own, the Tab key dropped the possibility with the focus, in five of 16
+ * cases a long list ended exactly below a possibility, and the check mark had a hole at a scaling of 80 %.
+ *
+ * The tests run where these browsers are installed (`npx playwright install firefox webkit`) and are
+ * skipped elsewhere, as in the workflow, which installs Chromium alone.
+ *
+ * @module
+ */
+import { existsSync } from 'node:fs'
+import {
+  expect,
+  firefox,
+  test,
+  webkit,
+  type Browser,
+  type Locator,
+  type Page,
+} from '@playwright/test'
+import { checkPaintedMark } from './check-mark'
+import { checkEnds, checkTab } from './open-list'
+import { openWithStyles, samples } from './samples'
+import { checkNotice } from './switch-notice'
+
+for (const engine of [firefox, webkit]) {
+  test.describe(engine.name(), () => {
+    test.skip(!existsSync(engine.executablePath()), `${engine.name()} is not installed`)
+
+    let browser: Browser
+    let page: Page
+    test.beforeAll(async () => {
+      browser = await engine.launch()
+    })
+    test.beforeEach(async ({ baseURL }) => {
+      page = await browser.newPage({ baseURL, viewport: { width: 1280, height: 720 } })
+    })
+    test.afterEach(() => page.close())
+    test.afterAll(() => browser.close())
+
+    test('an Error Summary that a script inserts takes the focus and comes into view', async () => {
+      const [sample] = samples('komponenten/error-summary', 'html')
+      const [focus] = samples('komponenten/error-summary', 'js')
+      await openWithStyles(page, sample.replace(/\sautofocus/, ''))
+      // People send a form at its end; the summary comes at its beginning, far above the window.
+      await page.evaluate((script) => {
+        const summary = document.querySelector('.error-summary')!
+        const form = summary.parentElement!
+        summary.remove()
+        form.insertAdjacentHTML(
+          'beforeend',
+          '<p style="block-size: 1500px"></p><button type="button">Anmelden</button>',
+        )
+        form.lastElementChild!.addEventListener('click', () => {
+          form.prepend(summary)
+          new Function(script)()
+        })
+      }, focus)
+      await page.getByRole('button', { name: 'Anmelden' }).click()
+      const summary = page.locator('.error-summary')
+      await expect(summary).toBeFocused()
+      await expect(summary).toBeInViewport({ ratio: 1 })
+    })
+
+    test('`autofocus` moves the focus to an Error Summary that the server returns, and into view', async () => {
+      const [sample] = samples('komponenten/error-summary', 'html')
+      await openWithStyles(page, `<p style="block-size: 1500px">Anmeldung</p>${sample}`)
+      const summary = page.locator('.error-summary')
+      await expect(summary).toBeFocused()
+      await expect(summary).toBeInViewport({ ratio: 1 })
+      // The same again after one of its links, when the address carries the field after its `#`.
+      await page.route('**/anmeldung', (route) =>
+        route.fulfill({
+          contentType: 'text/html; charset=utf-8',
+          body: `<!doctype html><html lang="de"><body><p style="block-size: 1500px">Anmeldung</p>${sample}</body></html>`,
+        }),
+      )
+      await summary.getByRole('link').click()
+      expect(new URL(page.url()).hash).toBe('#email')
+      const field = page.locator('#email')
+      await field.click()
+      await field.press('Enter')
+      await page.waitForURL('**/anmeldung', { timeout: 5000 })
+      await expect(summary, 'the second time').toBeFocused()
+      await expect(summary).toBeInViewport({ ratio: 1 })
+    })
+
+    test('after a link of an Error Summary people can type at once', async () => {
+      await page.goto('/komponenten/error-summary')
+      await expect(page.locator('.manual-header .color-scheme')).toHaveClass(/is-ready/)
+      const field = page.locator('#summary-email')
+      await page.locator('main .form > .error-summary a').first().click()
+      await expect(field).toBeFocused()
+      await expect(field).toBeInViewport({ ratio: 1 })
+      await page.keyboard.type('x')
+      expect(await field.inputValue()).toContain('x')
+    })
+
+    test('a link of an Error Summary leads to the beginning of a text area that is higher than the window', async () => {
+      const lines = Array.from({ length: 60 }, (_, line) => `Zeile ${line + 1}`).join('\n')
+      await openWithStyles(
+        page,
+        `<main class="form"><div class="error-summary"><a href="#text">Kürze deine Nachricht.</a></div>
+          <p style="block-size: 1500px"></p>
+          <div class="field"><label class="field-label" for="text">Deine Nachricht</label>
+            <textarea class="field-input" id="text">${lines}</textarea></div></main>`,
+      )
+      await page.addScriptTag({ content: samples('komponenten/error-summary', 'js')[1] })
+      await page.getByRole('link').click()
+      const area = page.locator('#text')
+      await expect(area).toBeFocused()
+      const { top, height, label } = await area.evaluate((element) => ({
+        top: element.getBoundingClientRect().top,
+        height: element.getBoundingClientRect().height,
+        label: document.querySelector('label')!.getBoundingClientRect().top,
+      }))
+      expect(height, 'higher than the window').toBeGreaterThan(720)
+      expect(label, 'its label in view').toBeGreaterThanOrEqual(0)
+      expect(top, 'its beginning in the upper half').toBeLessThan(360)
+      await page.keyboard.type('x')
+      expect(await area.inputValue()).toContain('x')
+    })
+
+    test('the count of a text area follows the text, and its hidden twin after a pause', async () => {
+      await page.goto('/komponenten/text-area')
+      const area = page.locator('#textarea-alternativtext')
+      const field = page.locator('.field').filter({ has: area })
+      const status = field.locator('[role="status"]')
+      await expect(status).toHaveText('Noch 21 Zeichen')
+      await area.fill('Ein Brief')
+      await expect(field.locator('.field-count')).toHaveText('Noch 71 Zeichen')
+      await expect(status, 'once people pause').toHaveText('Noch 71 Zeichen', { timeout: 8000 })
+      // Whoever comes back to the field hears nothing: a region that gets the same words once more counts as
+      // changed. Chromium alone spares itself that.
+      await area.blur()
+      await status.evaluate((element) => {
+        element.dataset.writes = '0'
+        new MutationObserver((records) => {
+          element.dataset.writes = String(Number(element.dataset.writes) + records.length)
+        }).observe(element, { childList: true, characterData: true, subtree: true })
+      })
+      await area.focus()
+      await expect(status).toHaveAttribute('aria-live', 'polite')
+      await expect(status, 'written again').toHaveAttribute('data-writes', '0')
+    })
+
+    /**
+     * Opens the page of the dropdown, or skips the test where the browser shows a list of its own.
+     *
+     * @returns The first dropdown of the page, and a function that opens its list with the space bar.
+     */
+    const openDropdowns = async () => {
+      await page.goto('/komponenten/dropdown')
+      test.skip(
+        !(await page.evaluate(() => CSS.supports('appearance', 'base-select'))),
+        'the browser shows a list of its own',
+      )
+      await page.evaluate(() => document.fonts.ready)
+      const isOpen = (select: Locator) => select.evaluate((element) => element.matches(':open'))
+      return {
+        select: page.locator('#dropdown-bundesland'),
+        isOpen,
+        open: async (select: Locator) => {
+          await page.keyboard.press('Space')
+          await expect.poll(() => isOpen(select)).toBe(true)
+        },
+      }
+    }
+
+    test('the notice below a switch comes into view with the call that the page names', () =>
+      checkNotice(page))
+
+    test('the check mark is painted as it is drawn, with round ends, and without a hole at any size', ({
+      baseURL,
+    }) => checkPaintedMark(browser, baseURL))
+
+    test('the Tab key takes the possibility with the focus in the open list of a dropdown', async () => {
+      const { select, open, isOpen } = await openDropdowns()
+      await expect(page.locator('.manual-header .color-scheme')).toHaveClass(/is-ready/)
+      await select.focus()
+      await open(select)
+      await page.keyboard.press('ArrowDown')
+      await page.keyboard.press('ArrowDown')
+      await page.keyboard.press('Tab')
+      await expect.poll(() => isOpen(select)).toBe(false)
+      await expect(select).toHaveValue('Bayern')
+    })
+
+    test('the open list of a dropdown stands below its field, with its check mark where the picture shows it', async () => {
+      const { open } = await openDropdowns()
+      const select = page.locator('#dropdown-anatomie')
+      const stage = page.locator('.example-stage').filter({ has: select })
+      // The middle of the window: five possibilities fit below the field, and the room above it is larger.
+      await stage.evaluate((element) => {
+        ;(element as HTMLElement).inert = false
+        const field = element.querySelector('select')!
+        field.focus({ preventScroll: true })
+        scrollBy({
+          top: field.getBoundingClientRect().top - innerHeight / 2 + 20,
+          behavior: 'instant',
+        })
+      })
+      await open(select)
+      const { rows, picture, field, first } = await stage.evaluate((element) => {
+        const list = element.querySelector('select')!
+        const mark = (row: Element, pseudo: string) => {
+          const style = getComputedStyle(row, pseudo)
+          const { marginTop, marginLeft, width, height, boxSizing } = style
+          const { borderTopWidth, clipPath, visibility } = style
+          return {
+            marginTop,
+            marginLeft,
+            width,
+            height,
+            boxSizing,
+            borderTopWidth,
+            clipPath,
+            visibility,
+          }
+        }
+        return {
+          rows: [...list.options].map((option) => mark(option, '::checkmark')),
+          picture: [...element.querySelectorAll('.demo-option')].map((option) =>
+            mark(option, '::before'),
+          ),
+          field: list.getBoundingClientRect().bottom,
+          first: list.options[0].getBoundingClientRect().top,
+        }
+      })
+      expect(first, 'below its field').toBeGreaterThan(field)
+      expect(rows.filter(({ visibility }) => visibility === 'visible').length).toBe(1)
+      expect(rows).toEqual(picture)
+    })
+
+    test('wherever the browser scrolls the open list of a dropdown, it ends in the middle of a possibility', async () => {
+      const { select } = await openDropdowns()
+      await checkEnds(page, select)
+    })
+
+    test('whoever comes to a dropdown with the Tab key finds room for the list below it', async () => {
+      await openDropdowns()
+      await checkTab(page, true)
+    })
+
+    test('the open list of a dropdown keeps its frame above its field too, and ends in the middle of a possibility', async () => {
+      const { select, open } = await openDropdowns()
+      await select.focus()
+      // At the lower edge of the window, where the list can only stand above it.
+      await select.evaluate((element) =>
+        scrollBy({
+          top: element.getBoundingClientRect().bottom - innerHeight + 8,
+          behavior: 'instant',
+        }),
+      )
+      await open(select)
+      const { field, first, last } = await select.evaluate((element: HTMLSelectElement) => {
+        const row = (y: number) => {
+          const { left } = element.options[0].getBoundingClientRect()
+          return document.elementFromPoint(left + 8, y)?.closest('option')
+        }
+        const top = element.getBoundingClientRect().top
+        const seen = Array.from({ length: Math.floor(top) }, (_, y) => ({ y, option: row(y) }))
+        const rows = seen.filter(({ option }) => option)
+        const end = rows.at(-1)!
+        const box = end.option!.getBoundingClientRect()
+        return { field: top, first: rows[0].y, last: (end.y - box.top) / box.height }
+      })
+      expect(first, 'the list stands above its field').toBeLessThan(field)
+      expect(last, 'the last possibility is cut').toBeGreaterThan(0.3)
+      expect(last, 'the last possibility is cut').toBeLessThan(0.7)
+      // The frame, read from the screen: computed styles name it even where it is not drawn.
+      const box = (await select.boundingBox())!
+      const image = await page.screenshot({
+        clip: { x: box.x, y: first, width: 2, height: 2 },
+      })
+      const frame = await page.evaluate(async (data) => {
+        const picture = new Image()
+        picture.src = `data:image/png;base64,${data}`
+        await picture.decode()
+        const canvas = document.createElement('canvas')
+        const context = canvas.getContext('2d')!
+        context.drawImage(picture, 0, 0)
+        const probe = document.createElement('canvas').getContext('2d')!
+        probe.fillStyle = getComputedStyle(document.querySelector('select')!).borderTopColor
+        probe.fillRect(0, 0, 1, 1)
+        return {
+          drawn: [...context.getImageData(0, 0, 1, 1).data],
+          wanted: [...probe.getImageData(0, 0, 1, 1).data],
+        }
+      }, image.toString('base64'))
+      expect(frame.drawn, 'the frame of the list').toEqual(frame.wanted)
+    })
+  })
+}

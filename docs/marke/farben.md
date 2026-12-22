@@ -129,9 +129,9 @@ Im Code heißen die Rollen `--dbf-color-role-…`, also zum Beispiel `--dbf-colo
 | `background`<br>Grundfläche der Seite | Weiß | Neutral 950 | Weiß |
 | `surface-calm`<br>Ruhiges Band: Abschnitte, die sich leise absetzen | Blau 75 | Neutral 900 | Weiß |
 | `surface-emphasis`<br>Betontes Band und [betonte Cards](/komponenten/card#betonte-karten): Flächen, die auffallen sollen | Blau 800 | Blau 900 | Weiß |
-| `surface-disabled`<br>Fläche von Bedienelementen, die nicht verfügbar sind: Text Fields, leere Checkboxen, Radio Buttons, Hauptbuttons, ausgeschaltete Toggle Buttons und nicht gewählte Segmente (siehe [nicht verfügbares Text Field](/komponenten/text-field#nicht-verfügbar)) | Neutral 100 | Neutral 900 | Weiß |
+| `surface-disabled`<br>Fläche von Bedienelementen, die nicht verfügbar sind: Text Fields, Text Areas, Dropdowns, leere Checkboxen, Radio Buttons, nicht gewählte Segmente, Hauptbuttons sowie ausgeschaltete Toggle Buttons und Switches (siehe [nicht verfügbares Text Field](/komponenten/text-field#nicht-verfügbar)) | Neutral 100 | Neutral 900 | Weiß |
 | `surface-code`<br>Fläche von Codebeispielen | Neutral 50 | Neutral 900 | Weiß |
-| `surface-raised`<br>Fläche einer [schlichten Card](/komponenten/card#karten-mit-schatten), im dunklen Modus eine Stufe heller als die Seite (Entscheidung D&#8209;072) | Weiß | Neutral 900 | Weiß |
+| `surface-raised`<br>Fläche einer [schlichten Card](/komponenten/card#karten-mit-schatten), im dunklen Modus eine Stufe heller als die Seite (Entscheidung D&#8209;072). Auch die [offene Liste eines Dropdowns](/komponenten/dropdown#offene-liste) steht auf dieser Fläche (Entscheidung D&#8209;081) | Weiß | Neutral 900 | Weiß |
 | `shadow`<br>Scharfer Schatten einer [schlichten Card](/komponenten/card#karten-mit-schatten), eine Stufe näher an der Farbe der Seite als die Trennlinien; im dunklen Modus heller als die Card. Betonte Cards mit Abstand nehmen `emphasis-shadow` (Entscheidung D&#8209;072) | Neutral 200 | Neutral 800 | kein Schatten |
 | `emphasis-shadow`<br>Scharfer Schatten einer [betonten Card](/komponenten/card#betonte-karten), die mit Abstand steht; im dunklen Modus eine Stufe heller als die Card, in ihrem eigenen Blau (Entscheidung D&#8209;072) | Neutral 200 | Blau 800 | kein Schatten |
 | `code-own-name`<br>Namen aus unserem Design-System in Codebeispielen, zusätzlich in Semibold (siehe [Farben für Code](/marke/typografie#schrift-und-farben-fur-code)) | Blau 700 | Blau 300 | Anthrazit |
@@ -150,11 +150,11 @@ Im Code heißen die Rollen `--dbf-color-role-…`, also zum Beispiel `--dbf-colo
 | `action`<br>Fläche des Hauptbuttons, ausgewählte Checkboxen und Radio Buttons | Blau 700 | Blau 300 | Weiß |
 | `action-hover`<br>Hauptbutton, ausgewählte Checkboxen und Radio Buttons unter dem Mauszeiger | Blau 800 | Blau 200 | Weiß |
 | `on-action`<br>Schrift auf dem Hauptbutton, Häkchen einer ausgewählten Checkbox | Weiß | Neutral 950 | Anthrazit |
-| `selected`<br>Fläche eines eingeschalteten [Toggle Buttons](/komponenten/toggle-button#zustande) und des gewählten Segments eines [Segmented Buttons](/komponenten/segmented-button#zustande), im Blau der Buttons. Anders als die des Hauptbuttons bleibt sie auf Papier (Entscheidung D&#8209;074) | Blau 700 | Blau 300 | Blau 700 |
-| `selected-hover`<br>Fläche eines eingeschalteten Toggle Buttons unter dem Mauszeiger | Blau 800 | Blau 200 | Blau 700 |
-| `on-selected`<br>Schrift, Symbol und Häkchen auf der Fläche `selected` | Weiß | Neutral 950 | Weiß |
-| `selected-disabled`<br>Graue Fläche für eingeschaltete Toggle Buttons, gewählte Segmente und ausgewählte Checkboxen, die nicht verfügbar sind (Entscheidung D&#8209;078). Auf Papier haben Checkboxen keine Fläche. | Neutral 600 | Neutral 500 | Neutral 600 |
-| `on-selected-disabled`<br>Schrift, Symbol und Häkchen auf der Fläche `selected-disabled` | Weiß | Neutral 950 | Weiß |
+| `selected`<br>Fläche eines eingeschalteten [Toggle Buttons](/komponenten/toggle-button#zustande) und des gewählten Segments eines [Segmented Buttons](/komponenten/segmented-button#zustande), im Blau der Buttons. Anders als die des Hauptbuttons bleibt sie auf Papier (Entscheidung D&#8209;074). Auch die Bahn eines eingeschalteten [Switches](/komponenten/switch) und die gewählte Möglichkeit in der offenen Liste eines Dropdowns haben diese Fläche (Entscheidung D&#8209;081). | Blau 700 | Blau 300 | Blau 700 |
+| `selected-hover`<br>Fläche eines eingeschalteten Toggle Buttons unter dem Mauszeiger, ebenso eines Switches (Vorschlag D&#8209;081) | Blau 800 | Blau 200 | Blau 700 |
+| `on-selected`<br>Schrift, Symbol, Häkchen und der Knopf eines Switches auf der Fläche `selected` | Weiß | Neutral 950 | Weiß |
+| `selected-disabled`<br>Graue Fläche für eingeschaltete Toggle Buttons, gewählte Segmente und ausgewählte Checkboxen, die nicht verfügbar sind (Entscheidung D&#8209;078), ebenso für eingeschaltete Switches (Vorschlag D&#8209;081). Auf Papier haben Checkboxen keine Fläche. | Neutral 600 | Neutral 500 | Neutral 600 |
+| `on-selected-disabled`<br>Schrift, Symbol, Häkchen und der Knopf eines Switches auf der Fläche `selected-disabled` | Weiß | Neutral 950 | Weiß |
 | `accent`<br>Kleine Akzente | Gelb | Gelb | Gelb |
 | `on-accent`<br>Schrift auf gelbem Grund | Anthrazit | Neutral 950 | Anthrazit |
 | `marker`<br>Markierung hinter Text, immer an derselben Stelle | Gelb | Gelb 800 `#5a4600` | Unterstreichung statt Fläche |
@@ -165,7 +165,7 @@ Im Code heißen die Rollen `--dbf-color-role-…`, also zum Beispiel `--dbf-colo
 
 Auf dem betonten Band gelten eigene Rollen (`emphasis-text`, `emphasis-link`, `emphasis-action`, `emphasis-marker` und weitere). Schrift und Links sind dort weiß, Buttons Blau 300 mit dunkler Schrift. Die Markierung ist dort Gelb 700 `#6e5600`. Hat ein Link im Text den Fokus, umgibt ihn dort auch im hellen Modus eine gelbe Linie mit dunklem Saum (`emphasis-focus-in-text`, Entscheidung D&#8209;077). In Android-Apps bekommt er eine gelbe Fläche mit dunkler Schrift (Entscheidung D&#8209;073). Das Band setzt diese Rollen selbst, eine betonte Card ebenso. Du schreibst einfach Text hinein.
 
-Die Spalte „Druck“ gilt, wenn jemand eine Webseite ausdruckt. Dann entfallen farbige Flächen, und Links stehen in Textfarbe. Die Notices behalten ihre blasse Fläche, denn ihre Farbe trägt Bedeutung (siehe [Statusfarben](#statusfarben)). Ebenso bleiben eingeschaltete Toggle Buttons und gewählte Segmente blau, wo sie gedruckt werden: Die Fläche zeigt, was an ist (Entscheidung D&#8209;074). Gestaltete Drucksachen wie Flyer und Berichte verwenden die [Druckfarben](#druckfarben) weiter unten.
+Die Spalte „Druck“ gilt, wenn jemand eine Webseite ausdruckt. Dann entfallen farbige Flächen, und Links stehen in Textfarbe. Die Notices behalten ihre blasse Fläche, denn ihre Farbe trägt Bedeutung (siehe [Statusfarben](#statusfarben)). Ebenso bleiben eingeschaltete Toggle Buttons und gewählte Segmente blau, wo sie gedruckt werden: Die Fläche zeigt, was an ist (Entscheidung D&#8209;074). Auch die Bahn eingeschalteter Switches bleibt blau (Vorschlag D&#8209;081). Gestaltete Drucksachen wie Flyer und Berichte verwenden die [Druckfarben](#druckfarben) weiter unten.
 
 ### Beispiel: Text auf den beiden Bändern
 

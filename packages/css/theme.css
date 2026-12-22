@@ -100,6 +100,7 @@
   --tracking-caps: var(--dbf-text-tracking-caps);
   --container-reading: var(--dbf-text-measure-reading);
   --container-easy: var(--dbf-text-measure-easy);
+  --container-setting: var(--dbf-text-measure-setting);
   --container-caption: var(--dbf-text-measure-caption);
   --container-label: var(--dbf-text-measure-label);
   --spacing-gutter: var(--dbf-layout-gutter);

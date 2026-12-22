@@ -249,50 +249,11 @@
   }
 }
 
-/* Brand motifs as shapes in the current color (decorative: hidden from forced colors). */
-@utility motif-ring {
-  background-color: currentColor;
-  mask: url('./motifs/ring.svg') no-repeat center / contain;
-
-  /* Decorative: contrast themes show no motifs. */
-  @media (forced-colors: active) {
-    display: none;
-  }
-}
-
+/* The ring of the logo as a shape in the current color, for the emphasis band and the loading button. It
+   is the only motif in this package: the association keeps all rights to the others (LICENSE.md, D-063). */
 @utility motif-ring-outer {
   background-color: currentColor;
   mask: url('./motifs/ring-outer.svg') no-repeat center / contain;
-
-  /* Decorative: contrast themes show no motifs. */
-  @media (forced-colors: active) {
-    display: none;
-  }
-}
-
-@utility motif-speech-bubble {
-  background-color: currentColor;
-  mask: url('./motifs/speech-bubble.svg') no-repeat center / contain;
-
-  /* Decorative: contrast themes show no motifs. */
-  @media (forced-colors: active) {
-    display: none;
-  }
-}
-
-@utility motif-three-dots {
-  background-color: currentColor;
-  mask: url('./motifs/three-dots.svg') no-repeat center / contain;
-
-  /* Decorative: contrast themes show no motifs. */
-  @media (forced-colors: active) {
-    display: none;
-  }
-}
-
-@utility motif-dots-and-stripes {
-  background-color: currentColor;
-  mask: url('./motifs/dots-and-stripes.svg') no-repeat center / contain;
 
   /* Decorative: contrast themes show no motifs. */
   @media (forced-colors: active) {

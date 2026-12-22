@@ -71,7 +71,7 @@ const TOGGLE = '/komponenten/toggle-button'
 const SEGMENTED = '/komponenten/segmented-button'
 
 /** Pages with toggle buttons or segmented buttons that work. */
-const PAGES = [TOGGLE, SEGMENTED, '/komponenten/button']
+const PAGES = [TOGGLE, SEGMENTED, '/komponenten/button', '/marke/symbole']
 
 /** A toggle button or a segment. */
 const BUTTON = ':is(.toggle-button, .segment)'
@@ -255,8 +255,8 @@ async function marks(page: Page): Promise<
         mark:
           before.content !== 'none' &&
           before.display !== 'none' &&
-          parseFloat(before.borderBottomWidth) >= 1 &&
-          before.borderBottomColor === getComputedStyle(label).color,
+          parseFloat(before.borderTopWidth) >= 1 &&
+          before.borderTopColor === getComputedStyle(label).color,
       }
     }),
   )
@@ -428,7 +428,8 @@ for (const route of PAGES) {
       await page.emulateMedia({ media })
       const shown = await marks(page)
       expect(shown.length).toBeGreaterThan(0)
-      if (route !== '/komponenten/button') {
+      // The pages that specify the two components show both; others only use them.
+      if (route === TOGGLE || route === SEGMENTED) {
         expect(
           shown.some(({ unmarked }) => unmarked),
           'an example without the mark',
@@ -1499,8 +1500,8 @@ for (const textSize of [16, 32]) {
                 const mark =
                   before.content !== 'none' &&
                   before.display !== 'none' &&
-                  parseFloat(before.borderBottomWidth) >= 1 &&
-                  before.borderBottomColor === getComputedStyle(part).color
+                  parseFloat(before.borderTopWidth) >= 1 &&
+                  before.borderTopColor === getComputedStyle(part).color
                 if (icon && !shown && mark)
                   found.push(`${name}: a check mark in the place of its symbol`)
                 const wide = part.getBoundingClientRect().width
@@ -1980,9 +1981,9 @@ for (const [width, textSize] of [
 }
 
 /**
- * Presses keys on toggle buttons, segments and a text field of a form and checks what they do.
+ * Presses keys on toggle buttons, a switch, segments and a text field of a form and checks what they do.
  *
- * @param page - A page with a script that lets the Enter key switch toggle buttons and segments.
+ * @param page - A page with a script that lets the Enter key switch toggle buttons, switches and segments.
  */
 async function checkEnterKey(page: Page): Promise<void> {
   await page.evaluate(() => {
@@ -1993,6 +1994,7 @@ async function checkEnterKey(page: Page): Promise<void> {
       '<fieldset class="field-group" role="radiogroup"><legend class="field-legend">Frage</legend><div class="segmented-button">' +
       '<label class="segment"><input class="segment-control" type="radio" name="enter" id="enter-first">Eins</label>' +
       '<label class="segment"><input class="segment-control" type="radio" name="enter" id="enter-second">Zwei</label></div></fieldset>' +
+      '<label class="switch"><input class="switch-control" type="checkbox" role="switch" id="enter-switch">Untertitel</label>' +
       '<label>Text <input type="text" id="enter-text"></label><label><input type="checkbox" class="field-checkbox" id="enter-box">Checkbox</label>' +
       '<button type="submit">Senden</button>'
     ;(document.querySelector('main') ?? document.body).prepend(form)
@@ -2048,6 +2050,15 @@ async function checkEnterKey(page: Page): Promise<void> {
   await page.keyboard.press('Enter')
   await expect(first).toBeChecked()
   expect(await counts(), 'segments').toEqual({ sent: 0, changed: 5 })
+
+  // A switch answers like a toggle button.
+  const setting = page.locator('#enter-switch')
+  await setting.focus()
+  await page.keyboard.press('Enter')
+  await expect(setting).toBeChecked()
+  await page.keyboard.press('Space')
+  await expect(setting).not.toBeChecked()
+  expect(await counts(), 'a switch').toEqual({ sent: 0, changed: 7 })
 
   // Everything else keeps the behavior of the browser: in a text field and on a checkbox that looks
   // like one, Enter sends the form.

@@ -147,7 +147,7 @@ Den Fokusrahmen siehst du, wenn du mit der Tabulatortaste auf einen Button gehst
 
 Der Fokusrahmen reicht 6&#8239;px über den Rand des Buttons hinaus. Liegt der Button am Rand eines Kastens mit `overflow: hidden` oder `overflow: auto`, schneidet der Kasten den Fokusrahmen dort ab. Gib einem solchen Kasten mindestens 0,5&#8239;rem (8&#8239;px) Innenabstand (Entscheidung D&#8209;077).
 
-<figure class="example"><div class="example-stage" inert><div class="stack"><div class="actions"><button type="button" class="button demo-focus">Antrag absenden</button><button type="button" class="button-secondary">Entwurf speichern</button></div></div></div><figcaption class="example-caption">Der erste Button zeigt den Fokusrahmen dauerhaft, auch im Druck. Mit der Tabulatortaste siehst du ihn an den Buttons der anderen Beispiele.</figcaption></figure>
+<figure class="example"><div class="example-stage" inert><div class="stack"><div class="actions"><button type="button" class="button demo-focus">Antrag absenden</button><button type="button" class="button-secondary">Entwurf speichern</button></div></div></div><figcaption class="example-caption">Der erste Button zeigt den Fokusrahmen dauerhaft, auch im Druck.<span class="example-on-screen"> Mit der Tabulatortaste siehst du ihn an den Buttons der anderen Beispiele.</span></figcaption></figure>
 
 ### Nicht verfügbar
 
@@ -162,7 +162,7 @@ Ein Button, der gerade nicht funktioniert, sagt, warum. Ein grauer Button ohne E
 
 Alle drei Arten von Buttons werden grau, wenn sie nicht verfügbar sind. Der Hauptbutton bekommt die hellgraue Fläche und den grauen Rahmen eines nicht verfügbaren Text Fields. Nebenbutton und leiser Button bekommen graue Schrift und einen grauen Rahmen oder eine graue Unterstreichung. Die Form bleibt, damit man den Button wiedererkennt.
 
-<figure class="example"><div class="example-stage" inert><div class="actions"><button type="button" class="button" aria-disabled="true">Nachricht senden</button><button type="button" class="button-secondary" aria-disabled="true">Entwurf speichern</button><button type="button" class="button-quiet" aria-disabled="true">Anhang entfernen</button></div></div><figcaption class="example-caption">Hauptbutton, Nebenbutton und leiser Button, wenn sie nicht verfügbar sind. Das Beispiel ist nur zum Ansehen, die Tabulatortaste überspringt es.</figcaption></figure>
+<figure class="example"><div class="example-stage" inert><div class="actions"><button type="button" class="button" aria-disabled="true">Nachricht senden</button><button type="button" class="button-secondary" aria-disabled="true">Entwurf speichern</button><button type="button" class="button-quiet" aria-disabled="true">Anhang entfernen</button></div></div><figcaption class="example-caption">Hauptbutton, Nebenbutton und leiser Button, wenn sie nicht verfügbar sind.<span class="example-on-screen"> Das Beispiel ist nur zum Ansehen, die Tabulatortaste überspringt es.</span></figcaption></figure>
 
 ### Lädt
 
@@ -213,7 +213,7 @@ Steht die Beschriftung sichtbar da, schreibst du kein abweichendes `aria-label`.
 ### Kontraste
 
 | Paarung | Modus | Kontrast | Anforderung |
-| --- | --- | --- | --- |
+| --- | --- | ---: | --- |
 | Weiße Schrift auf `blue-700` | hell | 7,7&#8239;:&#8239;1 | 7&#8239;:&#8239;1 (AAA) |
 | Weiße Schrift auf `blue-800` (Zeiger darüber) | hell | 10,8&#8239;:&#8239;1 | 7&#8239;:&#8239;1 (AAA) |
 | Dunkle Schrift (`neutral-950`) auf `blue-300` | dunkel | 9,4&#8239;:&#8239;1 | 7&#8239;:&#8239;1 (AAA) |
@@ -380,7 +380,7 @@ Gib bei jedem `<button>` den `type` an. Ohne Angabe schickt ein Button in einem 
 
 ## Schnittstelle: Vue und Nuxt
 
-Die folgenden Beispiele beschreiben die Schnittstelle. Die Umsetzung entsteht in der Komponentenbibliothek.
+Die Abschnitte zu Vue, Jetpack Compose und SwiftUI beschreiben nur die Schnittstelle. Die Umsetzung entsteht in der Komponentenbibliothek.
 
 ### `DbfButton`
 
@@ -501,8 +501,6 @@ const emit = defineEmits<{
 
 ## Schnittstelle: Jetpack Compose
 
-Die folgenden Beispiele beschreiben die Schnittstelle. Die Umsetzung entsteht in der Komponentenbibliothek.
-
 ```kotlin
 enum class DbfButtonVariant { Primary, Secondary, Quiet }
 enum class DbfButtonDirection { Forward, Backward, None }
@@ -533,6 +531,7 @@ DbfButton(
 - Die Form ist für `Forward` `RoundedCornerShape(topEnd = r, bottomEnd = r)`, für `Backward` `RoundedCornerShape(topStart = r, bottomStart = r)` und für `None` `RoundedCornerShape(r)`, mit `r` gleich `DbfTokens.Sizes.radiusButtonEnd` (24&#8239;dp, die halbe Mindesthöhe). Auf einer Zeile ist das Ende ein Halbkreis, auf mehreren Zeilen hat es runde Ecken. `Start` und `End` folgen der Leserichtung; in Sprachen mit Schrift von rechts nach links wechselt die Rundung also die Seite.
 - Die Mindesthöhe ist 48&#8239;dp (`DbfTokens.Sizes.targetAndroid`); `minimumInteractiveComponentSize()` sichert die Trefferfläche.
 - Die Beschriftung verwendet einen Textstil in `sp` und darf umbrechen. Der Button wächst mit der Schriftgröße bis 200&#8239;%.
+- Mit dem Fokus, etwa über eine Tastatur, zeigt der Button den Fokusrahmen wie im Web (Entscheidung D&#8209;021). Das ist eine Linie in `focusInner` von 3&#8239;dp (`DbfTokens.Sizes.focusOutline`) mit einem Saum in `focusOuter` bis 6&#8239;dp (`DbfTokens.Sizes.focusHalo`).
 - `loading = true` zeigt den Ring aus dem Logo und setzt `Modifier.semantics { stateDescription = "Wird geladen" }`. Klicks werden ignoriert. Der Ring dreht sich höchstens 5 Sekunden lang; ist „Animationen entfernen“ in den Bedienungshilfen aktiv, steht er von Anfang an still. Was passiert, meldet ein Statustext mit `liveRegion = LiveRegionMode.Polite`.
 - `disabledReason` macht den Button nicht verfügbar und zeigt die Begründung sichtbar unter ihm, wie `disabledReason` in Vue. Einen Parameter `enabled` gibt es bewusst nicht. Der Button bleibt fokussierbar, nimmt keine Klicks an und bekommt `Modifier.semantics { disabled() }` und die Farben `surfaceDisabled`, `border` und `textMuted`. Die Begründung folgt ihm in der Lesereihenfolge. Wie TalkBack beides ansagt, ist auf einem Gerät noch zu prüfen.
 - Ein Symbol neben der Beschriftung steht in `content`: ein `Icon` mit `contentDescription = null` vor dem `Text`, für den nächsten Schritt dahinter, 8&#8239;dp entfernt. Es ist 1,25&#8209;mal so groß wie die Schrift, also in `sp` gemessen, und wächst mit ihr.
@@ -553,8 +552,6 @@ fun DbfIconButton(
 - `label` ist Pflicht. Er wird die `contentDescription` des Symbols und der Text eines `PlainTooltip` in einer `TooltipBox`, der bei langem Drücken und mit der Maus erscheint.
 
 ## Schnittstelle: SwiftUI
-
-Die folgenden Beispiele beschreiben die Schnittstelle. Die Umsetzung entsteht in der Komponentenbibliothek.
 
 ```swift
 DbfButton("Antrag absenden", variant: .primary) {
@@ -624,6 +621,7 @@ DbfIconButton(.close, label: "Schließen") { dismiss() }
 | `--dbf-radius-button-end` | Rundung am Ende (beziehungsweise am Anfang oder an beiden Enden): die halbe Mindesthöhe |
 | `--dbf-border-control` (über `border-control`) | Rahmenstärke 2&#8239;px |
 | `--dbf-focus-outline`, `--dbf-focus-halo`, `--dbf-focus-gap` | Stärke von Fokuslinie und Fokussaum, Abstand der Linie im Kontrastmodus |
+| `DbfTokens.Sizes.focusOutline`, `DbfTokens.Sizes.focusHalo` | Fokusrahmen in Android-Apps |
 | `--dbf-target-web`; in Compose `DbfTokens.Sizes.targetAndroid` (48&#8239;dp), in SwiftUI `DbfTokens.Sizes.targetIos` (44&#8239;pt) | Mindestgröße der Trefferfläche |
 | `--dbf-motion-duration-quick`, `--dbf-motion-easing-standard` (über `ease-standard`) | Dauer und Kurve der Farbwechsel |
 | `--dbf-icon-scale-default`, `icon-forward`, `icon-back`, `icon-external`, `icon-protected`, `icon-download` | Größe und Form des Pfeils im Aufruf, der Symbole „Externer Link“, „Geschützter Bereich“ und „Herunterladen“ an seiner Stelle und der Symbole in Buttons |

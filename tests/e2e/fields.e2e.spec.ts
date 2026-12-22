@@ -1,7 +1,8 @@
 /**
- * Text fields (docs/komponenten/text-field.md): every field is named by its visible label and
+ * Text fields (docs/komponenten/text-field.md), and what text areas (docs/komponenten/text-area.md) and
+ * dropdowns (docs/komponenten/dropdown.md) share with them: every field is named by its visible label and
  * described by its hint and error message, in this order; it is required unless its label says
- * „(freiwillig)“; it is invalid in the accessibility tree only after an error, not while people
+ * „(freiwillig)“ or it is a setting, which always has a value; it is invalid in the accessibility tree only after an error, not while people
  * type an address that is not complete yet; no field lets the browser check it, because Firefox
  * reports a field that breaks a rule of the browser as invalid whatever `aria-invalid` says; and
  * its message begins with the word „Fehler:“. In contrast themes, message and symbol take the
@@ -35,14 +36,20 @@ type AXNode = {
   properties?: AXProperty[]
 }
 
+/** Text fields, text areas and dropdowns, which share label, hint, error message and states. */
+const FIELDS = 'main :is(.field-input, .field-dropdown-control)'
+
+/** The pages that specify them. */
+const FIELD_ROUTES = ['/komponenten/text-field', '/komponenten/text-area', '/komponenten/dropdown']
+
 /**
- * Reads what assistive technology gets for each text field outside an inert stage.
+ * Reads what assistive technology gets for each field outside an inert stage.
  *
  * @param page - The page to read.
  * @returns For each field its id, what the page shows and what the accessibility tree says.
  */
 async function readFields(page: Page) {
-  const shown = await page.locator('main .field-input').evaluateAll((inputs) =>
+  const shown = await page.locator(FIELDS).evaluateAll((inputs) =>
     inputs
       .filter((input) => !input.closest('[inert]'))
       .map((input) => {
@@ -50,8 +57,12 @@ async function readFields(page: Page) {
         const field = input.closest('.field')
         return {
           id: input.id,
+          role: input instanceof HTMLSelectElement ? 'combobox' : 'textbox',
+          ariaRequired: String(input.getAttribute('aria-required') === 'true'),
           label: text(document.querySelector(`label[for="${input.id}"]`)),
           optional: Boolean(field?.querySelector('.field-label .field-optional')),
+          // A dropdown without „Bitte wählen“ is a setting: something is always chosen.
+          setting: input instanceof HTMLSelectElement && ![...input.options].some(({ value }) => value === ''),
           hint: text(field?.querySelector('.field-hint') ?? null),
           error: text(field?.querySelector('.field-error') ?? null),
         }
@@ -72,11 +83,13 @@ async function readFields(page: Page) {
     const property = (name: string) => String(ax.properties?.find((entry) => entry.name === name)?.value?.value ?? 'false')
     fields.push({
       ...field,
-      role: ax.role?.value,
+      roleInTree: ax.role?.value,
       name: normalize(ax.name?.value),
       description: normalize(ax.description?.value),
       invalid: property('invalid'),
-      required: property('required'),
+      // The tree that Chrome gives to tests never reports `required` for a `<select>`, so the
+      // attribute is read there (checked with Chrome 160 on 2026-12-22).
+      required: field.role === 'combobox' ? field.ariaRequired : property('required'),
       readonly: property('readonly'),
       disabled: property('disabled'),
     })
@@ -85,11 +98,13 @@ async function readFields(page: Page) {
   return fields
 }
 
-test('every text field is named by its label, described by its hint and error message, and stands on the page', async ({
+test('every field is named by its label, described by its hint and error message, and stands on the page', async ({
   page,
 }) => {
   let checked = 0
   let errors = 0
+  let dropdowns = 0
+  let settings = 0
   const fixed = { readonly: 0, disabled: 0 }
   for (const route of ROUTES) {
     await page.goto(route)
@@ -98,16 +113,21 @@ test('every text field is named by its label, described by its hint and error me
       await page.locator('main :is(.band, .notice) :is(.form, .form-section, .field, .field-group)').count(),
       `${route}: a field on a band or in a notice`,
     ).toBe(0)
-    if ((await page.locator('main .field-input').count()) === 0) continue
+    if ((await page.locator(FIELDS).count()) === 0) continue
     for (const field of await readFields(page)) {
       const where = `${route}: field „${field.label}“`
-      expect(field.role, where).toBe('textbox')
+      expect(field.roleInTree, where).toBe(field.role)
+      if (field.role === 'combobox') dropdowns += 1
       expect(field.name, where).toBe(field.label)
       expect(field.description, where).toBe(normalize([field.hint, field.error].join(' ')))
       expect(field.invalid, where).toBe(field.error ? 'true' : 'false')
       // What nobody can change is neither required nor wrong, and its hint says why (D-071).
       const unchangeable = field.readonly === 'true' || field.disabled === 'true'
-      expect(field.required, where).toBe(field.optional || unchangeable ? 'false' : 'true')
+      expect(field.required, where).toBe(field.optional || unchangeable || field.setting ? 'false' : 'true')
+      if (field.setting) {
+        expect(field.optional, `${where}: a setting without „(freiwillig)“`).toBe(false)
+        settings += 1
+      }
       if (unchangeable) {
         expect(field.hint, `${where}: a hint that says why`).not.toBe('')
         expect(field.error, `${where}: no error`).toBe('')
@@ -121,6 +141,8 @@ test('every text field is named by its label, described by its hint and error me
     }
   }
   expect(checked).toBeGreaterThan(3)
+  expect(dropdowns).toBeGreaterThan(1)
+  expect(settings).toBeGreaterThan(0)
   expect(errors).toBeGreaterThan(0)
   expect(fixed.readonly).toBeGreaterThan(0)
   expect(fixed.disabled).toBeGreaterThan(0)
@@ -262,16 +284,18 @@ test('a field for an email address is not invalid while people type it, in no br
 test('no field lets the browser check it', async ({ page }) => {
   for (const route of ROUTES) {
     await page.goto(route)
-    const checked = await page.locator('main :is(.field-input, .field-checkbox, .field-radio)').evaluateAll((inputs) =>
-      inputs
-        .filter(
-          (input) =>
-            input instanceof HTMLInputElement &&
-            (input.required || input.hasAttribute('pattern') || input.hasAttribute('minlength') ||
-              ['email', 'url', 'number'].includes(input.type)),
-        )
-        .map((input) => input.id),
-    )
+    const checked = await page
+      .locator('main :is(.field-input, .field-dropdown-control, .field-checkbox, .field-radio)')
+      .evaluateAll((inputs) =>
+        inputs
+          .filter(
+            (input) =>
+              // `maxlength` belongs here too: it cuts off what people write or paste, without a word.
+              ['required', 'pattern', 'minlength', 'maxlength'].some((name) => input.hasAttribute(name)) ||
+              ['email', 'url', 'number'].includes((input as HTMLInputElement).type),
+          )
+          .map((input) => input.id),
+      )
     expect(checked, `${route}: fields that the browser checks`).toEqual([])
   }
 })
@@ -305,48 +329,54 @@ for (const colorScheme of ['light', 'dark'] as const) {
   })
 }
 
-test('text fields keep the size of body text, are 48 px high, and a field with a size is as wide as its answer', async ({
-  page,
-}) => {
-  await page.goto('/komponenten/text-field')
-  const fields = await page.locator('main .field-input').evaluateAll((inputs) =>
-    inputs.map((input) => {
-      const style = getComputedStyle(input)
-      // The digit 0 in the font of the input, which inherits the font of its field.
-      const probe = document.createElement('span')
-      probe.textContent = '0'
-      input.parentElement!.append(probe)
-      const zero = probe.getBoundingClientRect().width
-      probe.remove()
-      const box = input.getBoundingClientRect()
-      return {
-        id: input.id,
-        readonly: (input as HTMLInputElement).readOnly && !(input as HTMLInputElement).disabled,
-        fontSize: parseFloat(style.fontSize),
-        body: parseFloat(getComputedStyle(document.querySelector('main .field-hint')!).fontSize),
-        height: box.height,
-        width: box.width,
-        size: input.getAttribute('size'),
-        content: box.width - parseFloat(style.paddingInlineStart) - parseFloat(style.paddingInlineEnd)
-          - parseFloat(style.borderInlineStartWidth) - parseFloat(style.borderInlineEndWidth),
-        zero,
-      }
-    }),
-  )
-  expect(fields.length).toBeGreaterThan(3)
-  for (const field of fields) {
-    expect(field.fontSize, `font size of #${field.id}`).toBeGreaterThanOrEqual(16)
-    expect(field.fontSize, `font size of #${field.id}`).toBe(field.body)
-    // A read-only field looks like text: its height is tested with the other read-only checks.
-    if (!field.readonly) expect(field.height, `height of #${field.id}`).toBeGreaterThanOrEqual(48)
-    expect(field.width, `width of #${field.id}`).toBeGreaterThanOrEqual(44)
-    if (!field.size) continue
-    // Room for the characters of the answer and one more for the caret, measured in digits.
-    const characters = field.content / field.zero
-    expect(characters, `characters in #${field.id}`).toBeGreaterThanOrEqual(Number(field.size))
-    expect(characters, `characters in #${field.id}`).toBeLessThanOrEqual(Number(field.size) + 1.5)
-  }
-})
+for (const route of FIELD_ROUTES) {
+  test(`fields keep the size of body text, are 48 px high, and one with a size is as wide as its answer, on ${route}`, async ({
+    page,
+  }) => {
+    await page.goto(route)
+    const fields = await page.locator(FIELDS).evaluateAll((inputs) =>
+      inputs.map((input) => {
+        const style = getComputedStyle(input)
+        // The digit 0 in the font of the input, which inherits the font of its field.
+        const probe = document.createElement('span')
+        probe.textContent = '0'
+        input.parentElement!.append(probe)
+        const zero = probe.getBoundingClientRect().width
+        probe.remove()
+        const box = input.getBoundingClientRect()
+        return {
+          id: input.id,
+          readonly: (input as HTMLInputElement).readOnly && !(input as HTMLInputElement).disabled,
+          narrow: input.matches('.demo-column-window *'),
+          fontSize: parseFloat(style.fontSize),
+          body: parseFloat(getComputedStyle(document.querySelector('main .field-hint')!).fontSize),
+          height: box.height,
+          width: box.width,
+          // On a `<select>` the attribute `size` would open a list for good, so it takes `data-size`.
+          size: input.getAttribute('size') ?? input.getAttribute('data-size'),
+          // Between two paddings like that at the start: at its end a dropdown holds its symbol too, for
+          // which its number counts three characters.
+          content: box.width - 2 * (parseFloat(style.paddingInlineStart) + parseFloat(style.borderInlineStartWidth)),
+          zero,
+        }
+      }),
+    )
+    expect(fields.length).toBeGreaterThan(3)
+    for (const field of fields) {
+      expect(field.fontSize, `font size of #${field.id}`).toBeGreaterThanOrEqual(16)
+      expect(field.fontSize, `font size of #${field.id}`).toBe(field.body)
+      // A read-only field looks like text: its height is tested with the other read-only checks.
+      if (!field.readonly) expect(field.height, `height of #${field.id}`).toBeGreaterThanOrEqual(48)
+      expect(field.width, `width of #${field.id}`).toBeGreaterThanOrEqual(44)
+      // The picture of a narrow window stands in a column that is narrower than the answer.
+      if (!field.size || field.narrow) continue
+      // Room for the characters of the answer and one more for the caret, measured in digits.
+      const characters = field.content / field.zero
+      expect(characters, `characters in #${field.id}`).toBeGreaterThanOrEqual(Number(field.size))
+      expect(characters, `characters in #${field.id}`).toBeLessThanOrEqual(Number(field.size) + 1.5)
+    }
+  })
+}
 
 test('inputs without a size end on one edge, with or without an error, from 320 to 1440 px', async ({ page }) => {
   await page.goto('/komponenten/text-field')
@@ -403,52 +433,58 @@ for (const setting of BAR_SETTINGS) {
     const page = await context.newPage()
     if ('textSize' in setting) await setTextSize(page, setting.textSize)
     if ('print' in setting) await page.emulateMedia({ media: 'print' })
-    await page.goto('/komponenten/text-field')
-    if ('spacing' in setting) await page.addStyleTag({ content: TEXT_SPACING })
-    const bars = await page.locator('main .field:has(> .field-input[aria-invalid="true"])').evaluateAll((fields) =>
-      fields.map((field) => {
-        const bar = getComputedStyle(field, '::before')
-        const box = field.getBoundingClientRect()
-        const parent = field.parentElement!
-        const parentStyle = getComputedStyle(parent)
-        const contentStart =
-          parent.getBoundingClientRect().left + parseFloat(parentStyle.paddingInlineStart) + parseFloat(parentStyle.borderInlineStartWidth)
-        const stage = field.closest('.example-stage')!
-        // How far the focus indicator reaches out of an element: its halo, or in contrast themes
-        // the outline beyond its gap (the room of `.table-scroll`).
-        const probe = document.createElement('div')
-        probe.style.inlineSize = 'max(var(--dbf-focus-halo), var(--dbf-focus-outline) + var(--dbf-focus-gap))'
-        document.body.append(probe)
-        const focus = probe.getBoundingClientRect().width
-        probe.remove()
-        const left = box.left + parseFloat(bar.left)
-        const width = parseFloat(bar.borderInlineStartWidth)
-        return {
-          text: field.querySelector('.field-label')!.textContent?.trim(),
-          width,
-          color: bar.borderInlineStartColor,
-          background: getComputedStyle(document.body).backgroundColor,
-          left,
-          frame: stage.getBoundingClientRect().left,
-          gap: box.left - (left + width),
-          focus,
-          labelOffset: field.querySelector('.field-label')!.getBoundingClientRect().left - contentStart,
-          high: parseFloat(bar.height) >= box.height - 0.5,
-        }
-      }),
-    )
-    expect(bars.length).toBeGreaterThan(0)
-    for (const bar of bars) {
-      const where = `bar of „${bar.text}“: ${JSON.stringify(bar)}`
-      expect(bar.width, where).toBeGreaterThanOrEqual(4)
-      expect(bar.color, where).not.toBe(bar.background)
-      expect(bar.high, where).toBe(true)
-      expect(bar.left, where).toBeGreaterThanOrEqual(0)
-      // Further from the frame of its example than from its input, so that it reads as part of
-      // the field and not as a second frame line.
-      expect(bar.left - bar.frame, where).toBeGreaterThanOrEqual(bar.gap)
-      expect(bar.gap, where).toBeGreaterThan(bar.focus)
-      expect(Math.abs(bar.labelOffset), where).toBeLessThan(0.5)
+    for (const route of FIELD_ROUTES) {
+      await page.goto(route)
+      if ('spacing' in setting) await page.addStyleTag({ content: TEXT_SPACING })
+      // No example of a dropdown shows an error: the first one gets it here.
+      if (route === '/komponenten/dropdown')
+        await page.locator(FIELDS).first().evaluate((field) => field.setAttribute('aria-invalid', 'true'))
+      const invalid = 'main .field:has(> .field-input[aria-invalid="true"], > .field-dropdown > [aria-invalid="true"])'
+      const bars = await page.locator(invalid).evaluateAll((fields) =>
+        fields.map((field) => {
+          const bar = getComputedStyle(field, '::before')
+          const box = field.getBoundingClientRect()
+          const parent = field.parentElement!
+          const parentStyle = getComputedStyle(parent)
+          const contentStart =
+            parent.getBoundingClientRect().left + parseFloat(parentStyle.paddingInlineStart) + parseFloat(parentStyle.borderInlineStartWidth)
+          const stage = field.closest('.example-stage')!
+          // How far the focus indicator reaches out of an element: its halo, or in contrast themes
+          // the outline beyond its gap (the room of `.table-scroll`).
+          const probe = document.createElement('div')
+          probe.style.inlineSize = 'max(var(--dbf-focus-halo), var(--dbf-focus-outline) + var(--dbf-focus-gap))'
+          document.body.append(probe)
+          const focus = probe.getBoundingClientRect().width
+          probe.remove()
+          const left = box.left + parseFloat(bar.left)
+          const width = parseFloat(bar.borderInlineStartWidth)
+          return {
+            text: field.querySelector('.field-label')!.textContent?.trim(),
+            width,
+            color: bar.borderInlineStartColor,
+            background: getComputedStyle(document.body).backgroundColor,
+            left,
+            frame: stage.getBoundingClientRect().left,
+            gap: box.left - (left + width),
+            focus,
+            labelOffset: field.querySelector('.field-label')!.getBoundingClientRect().left - contentStart,
+            high: parseFloat(bar.height) >= box.height - 0.5,
+          }
+        }),
+      )
+      expect(bars.length).toBeGreaterThan(0)
+      for (const bar of bars) {
+        const where = `bar of „${bar.text}“: ${JSON.stringify(bar)}`
+        expect(bar.width, where).toBeGreaterThanOrEqual(4)
+        expect(bar.color, where).not.toBe(bar.background)
+        expect(bar.high, where).toBe(true)
+        expect(bar.left, where).toBeGreaterThanOrEqual(0)
+        // Further from the frame of its example than from its input, so that it reads as part of
+        // the field and not as a second frame line.
+        expect(bar.left - bar.frame, where).toBeGreaterThanOrEqual(bar.gap)
+        expect(bar.gap, where).toBeGreaterThan(bar.focus)
+        expect(Math.abs(bar.labelOffset), where).toBeLessThan(0.5)
+      }
     }
     await context.close()
   })

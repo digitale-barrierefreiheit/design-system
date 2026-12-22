@@ -47,7 +47,7 @@
   "control": {
     "$type": "dimension",
     "$description": "Sizes of controls that are not set by their text.",
-    "choice": { "$value": { "value": 1.5, "unit": "rem" }, "$description": "The box of a checkbox and the circle of a radio button, 24 CSS px. Their marks take their proportions from it, and so does the check mark of a toggle button or segment that is on (D-074)." }
+    "choice": { "$value": { "value": 1.5, "unit": "rem" }, "$description": "The box of a checkbox and the circle of a radio button, 24 CSS px, and the height of a switch, which is twice as wide (D-081). Their marks take their proportions from it, and so does every other check mark: on a toggle button or a segment that is on (D-074), in the open list of a dropdown and on a switch whose page chooses it (D-081)." }
   },
   "target": {
     "$type": "dimension",

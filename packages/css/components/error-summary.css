@@ -1,0 +1,39 @@
+/*
+ * Error Summary (docs/komponenten/error-summary.md): after a form was sent with errors, a notice at its
+ * top names them all, and each leads to its field. It is a notice of the type „Fehler“ (notice.css) that
+ * takes the focus.
+ *
+ * - `.error-summary`: together with `.notice` and `.notice-error`, with `tabindex="-1"`, so that it can
+ *   take the focus: by `autofocus` on a page that the server returns, by a script where the browser
+ *   checked the form. The heading and the list stand in a `<div role="alert">` inside it: with the role
+ *   on the element that takes the focus, JAWS read the heading alone.
+ *
+ * In a window narrower than 20 rem, as on a phone at 200 % text, the title takes the size of the text and
+ * the links stand without bullets where the title starts: with both, words such as „Anmeldung“ and
+ * „E-Mail-Adresse“ would break into syllables, in the text that people need most then. The list carries
+ * `role="list"`, because Safari takes a list without bullets for running text.
+ */
+@layer components {
+  /* As wide as the fields below it, so that both end on one edge. A script that inserts it scrolls to it:
+     the focus ring keeps its room at the edge of the window. */
+  .error-summary {
+    @apply max-w-reading scroll-mt-4;
+  }
+
+  .error-summary > div {
+    @apply flex flex-col gap-2 m-0;
+  }
+
+  /* What people need to know first after sending, so its title is larger than the words around it; the
+     word „Fehler“ then stands above it like a kicker. Not balanced: with two or three words to a line,
+     that would leave one of them alone. */
+  .error-summary .notice-title {
+    @apply text-lead text-pretty max-narrow:text-body;
+  }
+
+  /* The last link brings the room of a target below its words: taken back, the notice ends as far below
+     them as it begins above its first line. On paper links are no targets and bring none. */
+  .error-summary .link-list {
+    @apply -mb-2 print:mb-0 max-narrow:list-none max-narrow:ps-0;
+  }
+}

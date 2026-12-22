@@ -6,6 +6,8 @@
  *   `:root`, dark mode on screens by the system setting (`prefers-color-scheme`) or by the
  *   attribute `data-dbf-color-scheme` of the root element, which a switch of the page sets (D-064)
  *   and which contrast themes overrule, and print in `@media print`
+ * - packages/css/tokens.css: the same file, for the CSS package, which has to hold everything that it
+ *   needs: outside this repository there is no folder beside it
  * - packages/css/theme.css: the Tailwind CSS `@theme inline` block that maps the variables to
  *   utilities, so that semantic classes can `@apply` them
  * - packages/tokens/compose/DbfTokens.kt: Jetpack Compose values
@@ -14,7 +16,7 @@
  *
  * @module
  */
-import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -157,13 +159,15 @@ function identifier(path) {
 }
 
 /**
- * Writes a generated file and creates its folder.
+ * Writes a generated file and creates its folder. One that would stay the same is left alone, because
+ * other projects read it from here while they run (D-083).
  *
  * @param {string} relativePath - Path relative to the repository root.
  * @param {string} content - Content of the file.
  */
 function write(relativePath, content) {
   const file = join(root, relativePath)
+  if (existsSync(file) && readFileSync(file, 'utf8') === content) return
   mkdirSync(dirname(file), { recursive: true })
   writeFileSync(file, content)
 }
@@ -200,9 +204,7 @@ const webPrimitives = primitives.filter(
   (token) => !(token.value && typeof token.value === 'object' && ['dp', 'pt'].includes(token.value.unit)),
 )
 
-write(
-  'packages/tokens/css/tokens.css',
-  `/* ${GENERATED} */
+const tokensCss = `/* ${GENERATED} */
 
 :root {
 ${declarations(webPrimitives, '  ')}
@@ -240,8 +242,9 @@ ${declarations(roles.dark, '    ')}
 ${declarations(roles.print, '    ')}
   }
 }
-`,
-)
+`
+write('packages/tokens/css/tokens.css', tokensCss)
+write('packages/css/tokens.css', tokensCss)
 
 /**
  * Tailwind theme variables: which token groups become which utility namespaces. A mapping marked

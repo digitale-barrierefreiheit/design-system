@@ -103,16 +103,13 @@
       padding-inline: var(--dbf-toggle-room);
 
       &::before {
+        --dbf-check-mark: var(--dbf-toggle-mark);
+        @apply check-mark flex-none;
         content: '';
-        flex: none;
-        margin-inline: calc((var(--dbf-toggle-mark-box) - var(--dbf-toggle-mark) / 2) / 2);
-        inline-size: calc(var(--dbf-toggle-mark) / 2);
-        block-size: calc(var(--dbf-toggle-mark) / 4);
-        border-block-end: calc(var(--dbf-toggle-mark) / 8) solid currentColor;
-        border-inline-start: calc(var(--dbf-toggle-mark) / 8) solid currentColor;
-        translate: 0 calc(var(--dbf-toggle-mark) / -24);
-        rotate: -45deg;
-        scale: var(--dbf-reading-direction, 1) 1;
+        /* The box of the mark is as large as a checkbox. It takes only the room of a symbol in the row,
+           and never more height than a line of the words. */
+        margin-inline: calc((var(--dbf-toggle-mark-box) - var(--dbf-toggle-mark)) / 2);
+        margin-block: calc(var(--dbf-toggle-mark) / -4);
       }
     }
   }

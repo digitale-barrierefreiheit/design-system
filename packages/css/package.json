@@ -3,6 +3,13 @@
   "version": "0.1.0",
   "private": true,
   "description": "Tailwind CSS v4 design-system package of Digitale Barrierefreiheit e.V.: tokens, base styles, semantic bricks, component classes and symbols.",
+  "homepage": "https://design.digitale-barrierefreiheit.org/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/digitale-barrierefreiheit/design-system.git",
+    "directory": "packages/css"
+  },
+  "license": "SEE LICENSE IN LICENSE.md",
   "type": "module",
   "exports": {
     ".": "./index.css",

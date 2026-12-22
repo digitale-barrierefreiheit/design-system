@@ -8,8 +8,11 @@
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { Content, useData, useRoute, withBase } from 'vitepress'
 import ColorSchemeSwitch from './components/ColorSchemeSwitch.vue'
+import { countAfterReset, countOnInput, leaveCount, showCounts, watchCount } from './character-count'
 import { clearStatus, copyAsPlainCode, copyCode } from './code-copy'
 import { switchOnEnter } from './enter-key'
+import { goToField } from './error-summary'
+import { chooseOnTab } from './tab-key'
 
 /** A link of the chapter navigation. */
 interface ChapterLink {
@@ -339,7 +342,8 @@ function watchRegions(): void {
  */
 function enableField(box: HTMLInputElement): void {
   const field = document.getElementById(box.dataset.enables ?? '')
-  if (!(field instanceof HTMLInputElement)) return
+  if (!(field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement || field instanceof HTMLSelectElement))
+    return
   field.disabled = !box.checked
   if (box.checked) field.setAttribute('aria-invalid', 'false')
   else field.removeAttribute('aria-invalid')
@@ -354,6 +358,7 @@ function onChange({ target }: Event): void {
  */
 function restoreFields(): void {
   document.querySelectorAll<HTMLInputElement>('input[data-enables]').forEach(enableField)
+  showCounts()
 }
 
 onMounted(() => {
@@ -367,6 +372,12 @@ onMounted(() => {
   document.addEventListener('change', onChange)
   window.addEventListener('pageshow', restoreFields)
   document.addEventListener('keydown', switchOnEnter)
+  document.addEventListener('keydown', chooseOnTab)
+  document.addEventListener('click', goToField)
+  document.addEventListener('input', countOnInput)
+  document.addEventListener('focusin', watchCount)
+  document.addEventListener('focusout', leaveCount)
+  document.addEventListener('reset', countAfterReset)
   wideScreen = window.matchMedia('(min-width: 80rem)')
   wideScreen.addEventListener('change', placeOutline)
   window.addEventListener('scroll', onScroll, { passive: true })
@@ -389,6 +400,12 @@ onUnmounted(() => {
   window.removeEventListener('resize', fitChapterNavigationLater)
   chapterObserver?.disconnect()
   document.removeEventListener('keydown', switchOnEnter)
+  document.removeEventListener('keydown', chooseOnTab)
+  document.removeEventListener('click', goToField)
+  document.removeEventListener('input', countOnInput)
+  document.removeEventListener('focusin', watchCount)
+  document.removeEventListener('focusout', leaveCount)
+  document.removeEventListener('reset', countAfterReset)
   wideScreen?.removeEventListener('change', placeOutline)
   window.removeEventListener('scroll', onScroll)
   regionObserver?.disconnect()
@@ -398,6 +415,7 @@ watch(
   () =>
     nextTick(() => {
       clearStatus()
+      showCounts()
       placeOutline()
       findCurrentSection()
       watchRegions()

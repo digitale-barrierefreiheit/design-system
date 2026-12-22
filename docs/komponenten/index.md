@@ -20,7 +20,7 @@ Der [Status](#status) sagt dir, wie verlässlich die Seite einer Komponente ist.
 | --- | --- | --- |
 | [Card](/komponenten/card){lang=en} | Entwurf | Eine Fläche mit Titel und kurzem Text, wie eine Karteikarte. Steht mit weiteren Cards in einer Liste von zwei bis sechs. Zeigt einen Inhalt direkt auf der Seite oder führt mit ihrer ganzen Fläche zu einer anderen Seite. |
 | [Notice](/komponenten/notice){lang=en} | Entwurf | Meldet einen Fehler, eine Warnung, einen Hinweis, einen Erfolg oder etwas Wichtiges – immer mit Farbe, Symbol und Wort. |
-| <span lang="en">Error Summary</span> | geplant | Nennt oben im Formular alle Fehler und verlinkt auf ihre Felder. |
+| [Error Summary](/komponenten/error-summary){lang=en} | Entwurf | Nennt oben im Formular alle Fehler und verlinkt auf ihre Felder. |
 | <span lang="en">Disclosure</span> | geplant | Zeigt Zusatzinformationen auf Wunsch, in einem Bereich zum Ausklappen. |
 | <span lang="en">Accordion</span> | geplant | Mehrere Bereiche zum Ausklappen, untereinander. Nur einer ist offen (Standard), auf Wunsch auch mehrere. |
 | Tabs | geplant | Lassen dich zwischen Abschnitten einer Seite wechseln, wie zwischen den Blättern eines Registers. |
@@ -29,8 +29,6 @@ Der [Status](#status) sagt dir, wie verlässlich die Seite einer Komponente ist.
 | Tooltip | geplant | Zeigt den Namen eines Symbols ohne Wort als kleines Schild, wenn der Mauszeiger auf dem Symbol ruht oder der Fokus dort liegt. |
 | <span lang="en">Callout</span> | geplant | Zeigt mit einer Sprechblase auf eine Stelle der Seite und erklärt sie, etwa eine neue Funktion. |
 | <span lang="en">Popover</span> | geplant | Öffnet per Klick eine kleine Fläche neben einem Element, etwa mit einer Erklärung oder mit Einstellungen. Der Rest der Seite bleibt bedienbar. |
-| <span lang="en">Data Table</span> | geplant | Zeigt viele gleich aufgebaute Einträge in Zeilen und Spalten. Du kannst sie sortieren, filtern und auswählen. |
-| <span lang="en">Tree</span> | geplant | Zeigt verschachtelte Einträge zum Auf- und Zuklappen, etwa Ordner und Dateien. |
 
 {.component-table}
 
@@ -50,29 +48,33 @@ Der [Status](#status) sagt dir, wie verlässlich die Seite einer Komponente ist.
 | Komponente | Status | Zweck |
 | --- | --- | --- |
 | [Text Field](/komponenten/text-field){lang=en} | Entwurf | Nimmt eine Zeile Text auf, mit Beschriftung, Hilfetext und Fehlermeldung. |
-| <span lang="en">Text Area</span> | geplant | Nimmt längere Texte auf, etwa eine Nachricht. |
-| <span lang="en">Switch</span> | geplant | Schaltet eine Einstellung ein und aus, mit einem Knopf, den du hin- und herschiebst, wie in vielen Apps. |
+| [Text Area](/komponenten/text-area){lang=en} | Entwurf | Nimmt längere Texte auf, etwa eine Nachricht. |
+| [Switch](/komponenten/switch){lang=en} | Entwurf | Schaltet eine Einstellung sofort ein oder aus (Vorschlag D&#8209;081), mit einem Knopf, der hin- und hergleitet, wie in vielen Apps. |
 | [Checkbox](/komponenten/checkbox) | Entwurf | Lässt aus wenigen Möglichkeiten alle wählen, die zutreffen. Einzeln steht sie für eine freiwillige Wahl oder eine Einwilligung. |
-| [Toggle Button](/komponenten/toggle-button){lang=en} | Entwurf | Schaltet etwas ein und aus, das sofort gilt, etwa Untertitel. Sieht aus wie ein Button und bleibt eingeschaltet, bis du ihn ausschaltest. |
+| [Toggle Button](/komponenten/toggle-button){lang=en} | Entwurf | Schaltet direkt neben einem Inhalt etwas ein und aus (Vorschlag D&#8209;081), etwa die Untertitel eines Videos. Sieht aus wie ein Button und bleibt eingeschaltet, bis du ihn ausschaltest. |
 | [Segmented Button](/komponenten/segmented-button){lang=en} | Entwurf | Lässt eine von zwei bis vier kurzen Möglichkeiten wählen, etwa eine Ansicht als Liste oder als Kalender. Sieht aus wie ein Button aus mehreren Teilen. |
 | [Radio Button](/komponenten/radio-button){lang=en} | Entwurf | Lässt aus einer kleinen Gruppe genau eine Möglichkeit wählen. |
-| Dropdown | geplant | Klappt per Klick eine Liste auf, aus der du eine Möglichkeit wählst. Zugeklappt siehst du nur die gewählte. |
+| [Dropdown](/komponenten/dropdown) | Entwurf | Klappt per Klick eine Liste auf, aus der du eine Möglichkeit wählst. Zeigt zugeklappt nur die gewählte. |
 | <span lang="en">Selection List</span> | geplant | Zeigt dauerhaft eine längere Liste, aus der du eine oder mehrere Möglichkeiten wählst. |
 
 {.component-table}
 
 ### Zusammengesetzte Komponenten
 
+Diese Komponenten verbinden, was die anderen einzeln tun: Sie zeigen Inhalte, nehmen Eingaben auf und lösen Aktionen aus (Vorschlag D&#8209;082). Eine Tabelle, die du nur liest, gehört nicht dazu. Für sie gibt es einen Baustein: [Breite Tabellen](/digital/bausteine#breite-tabellen-table-scroll).
+
 | Komponente | Status | Zweck |
 | --- | --- | --- |
 | <span lang="en">Ribbon</span> | geplant | Leiste mit Tabs, Toolbars und weiteren Bedienelementen, wie in Textprogrammen. |
 | <span lang="en">Rich Text Editor</span> | geplant | Eingabefeld für Text, den du formatieren kannst (kurz <span lang="en">RTE</span>). |
+| <span lang="en">Data Table</span> | geplant | Zeigt viele gleich aufgebaute Einträge in Zeilen und Spalten. Du kannst sie sortieren, filtern und auswählen. |
+| <span lang="en">Tree</span> | geplant | Zeigt verschachtelte Einträge zum Auf- und Zuklappen, etwa Ordner und Dateien. |
 
 {.component-table}
 
 ## Was hier steht – und was nicht
 
-Diese Seiten sind Spezifikationen. Sie legen fest, wie eine Komponente aussieht, wie sie sich bedienen lässt und welche Schnittstelle sie hat. Sie enthalten keinen fertigen Code für Vue, Android oder iOS. Die Umsetzungen entstehen in einem eigenen Projekt, der Komponentenbibliothek, und halten sich an diese Seiten.
+Diese Seiten sind Spezifikationen. Sie legen fest, wie eine Komponente aussieht, wie sie sich bedienen lässt und welche Schnittstelle sie hat. Sie enthalten keinen fertigen Code für Vue, Android oder iOS. Die Umsetzungen entstehen in eigenen Projekten und halten sich an diese Seiten. Alle Umsetzungen zusammen nennen wir „Komponentenbibliothek“. Ihr erster Teil ist für Vue und Nuxt: `@digitale-barrierefreiheit/vue`. Er verwendet das CSS-Paket des Design-Systems (Entscheidung D&#8209;083). Der Code steht auf GitHub: [Bibliothek „InCL Vue“ (englisch)](https://github.com/digitale-barrierefreiheit/incl-vue). Auf npm, dem Verzeichnis für Pakete, ist er noch nicht veröffentlicht.
 
 Für das Web gibt es eine Ausnahme: Die CSS-Klassen der Komponenten sind Teil des Design-Systems. Du kannst sie sofort verwenden, wie die [Bausteine für Seiten](/digital/bausteine).
 
@@ -85,9 +87,18 @@ Die Bedienung folgt auf jeder Plattform den Gewohnheiten, die Menschen dort kenn
 | Plattform | Grundlage | Was das bedeutet |
 | --- | --- | --- |
 | Web (HTML und CSS) | CSS-Paket `@digitale-barrierefreiheit/css` | Sprechende Klassen wie `.button` auf nativen HTML-Elementen |
-| Vue und Nuxt | Vue&nbsp;3.5, Nuxt&nbsp;4 | Komponenten mit dem Präfix `Dbf`, zum Beispiel `DbfButton` |
+| Vue und Nuxt | Bibliothek `@digitale-barrierefreiheit/vue` für Vue&nbsp;3.5 und Nuxt&nbsp;4 | Komponenten mit dem Präfix `Dbf`, zum Beispiel `DbfButton` |
 | Android | Jetpack Compose mit Material&nbsp;3 | Material&nbsp;3 vollständig mit unseren Tokens eingefärbt |
 | iOS | SwiftUI | Eigene Stile auf Basis der Systemelemente |
+
+### Web: Tabulatortaste in Safari auf dem Mac
+
+In Safari auf dem Mac erreicht die Tabulatortaste nur Eingabefelder und Dropdowns, solange niemand etwas umstellt. Für alles andere gibt es zwei Einstellungen:
+
+- Für Buttons, Checkboxen, Radio Buttons und Switches schaltest du in den Systemeinstellungen unter „Tastatur“ die „Tastaturnavigation“ ein.
+- Für Links schaltest du in den Einstellungen von Safari unter „Erweitert“ die Option „Über Tabulator jedes Objekt auf einer Webseite hervorheben“ ein.
+
+Die Seiten der Komponenten beschreiben die Tabulatortaste mit beiden Einstellungen. Schalte sie ein, bevor du eine Website auf dem Mac mit der Tastatur testest.
 
 ### Android: Material 3 in unseren Farben
 
@@ -101,6 +112,7 @@ Seit iOS&nbsp;26 zeigt Apple viele Elemente mit „Liquid Glass“, einem durchs
 
 - Inhalte stehen immer auf deckenden Flächen in unseren Farben.
 - Nur die Leisten des Systems – Navigationsleiste, Tab-Leiste, Werkzeugleiste – dürfen Liquid Glass behalten.
+- Eine Ausnahme ist das [Menü eines Dropdowns in SwiftUI](/komponenten/dropdown#schnittstelle-swiftui): Es bleibt, wie iOS es zeichnet, auch auf Glas (Vorschlag D&#8209;081). Denn dieses Menü kennen die Menschen aus ihren anderen Apps.
 - Langer Text und Markenfarben stehen nie auf Glas.
 
 Schrift skaliert mit Dynamic Type, auch in den besonders großen Stufen. Jedes Bedienelement ist mindestens 44&#8239;×&#8239;44&#8239;pt groß.
@@ -133,7 +145,7 @@ Jeder Teil der Anatomie hat in Klammern einen englischen Namen. Benennen Klassen
 - Den Hauptinhalt einer Komponente, etwa den Text eines Buttons, eines Links oder einer Notice, übergibt Vue im Slot `default`. Compose nennt ihn wie Material `content` oder `text`, SwiftUI bei Buttons und Links wie Apple `title`.
 - Klassen, die viele Komponenten teilen, behalten ihren Namen, etwa `.visually-hidden` für den versteckten Text. Ebenso beginnen die Klassen aller Formularfelder mit `.field`, beim Text Field etwa `.field-label` und `.field-input`.
 - Der Parameter `file` von Link und Aufruf heißt nach der Datei, nicht nach dem Teil „Angaben zur Datei“. Er enthält Format und Größe in Byte, und die Komponente bildet daraus die Angaben in `.file-link-details`.
-- Parameter, die nur ja oder nein kennen, beginnen in SwiftUI mit `is`, wie Apple es vorsieht: Der Zusatz „(freiwillig)“ heißt dort `isOptional`, in Vue und Compose `optional`. Versteckt ein solcher Parameter etwas, das die Komponente sonst zeigt, beginnt er in Vue und Compose mit `hide` und endet in SwiftUI auf `Hidden` (Vorschlag). Beispiele sind `hideCheckMark` und `isCheckMarkHidden` beim Toggle Button.
+- Parameter, die nur ja oder nein kennen, beginnen in SwiftUI mit `is`, wie Apple es vorsieht: Der Zusatz „(freiwillig)“ heißt dort `isOptional`, in Vue und Compose `optional`. Versteckt ein solcher Parameter etwas, das die Komponente sonst zeigt, beginnt er in Vue und Compose mit `hide` und endet in SwiftUI auf `Hidden` (Vorschlag). Beispiele sind `hideCheckMark` und `isCheckMarkHidden` beim Toggle Button. Zeigt ein Parameter etwas, das sonst fehlt, beginnt er in Vue und Compose mit `show` (Vorschlag), etwa `showCheckMark` beim Switch.
 
 ## Status
 
@@ -155,11 +167,13 @@ Navigationen sind deshalb immer gegliederte Listen: ein `<nav>` mit einem eindeu
 - über die Seite des Bereichs, die ihre Unterseiten selbst als Liste zeigt
 - über einen Button, der eine Liste der Unterseiten per Klick, Tippen oder Tastatur aufklappt und wieder zuklappt (`aria-expanded`)
 
-Das geplante Dropdown ist kein Ausklappmenü für Unterseiten: Du wählst darin eine Möglichkeit und bleibst auf der Seite.
+Ein [Dropdown](/komponenten/dropdown) ist kein Ausklappmenü für Unterseiten: Du wählst darin eine Möglichkeit und bleibst auf der Seite.
 
 ## Quellen
 
 - GOV.UK Design System (2026): [Components](https://design-system.service.gov.uk/components/){lang=en} – Aufbau mit „<span lang="en">When to use</span>“, „<span lang="en">When not to use</span>“, „<span lang="en">How it works</span>“ und „<span lang="en">Accessibility</span>“.
+- Apple (2026): [Einstellungen „Tastatur“ auf dem Mac](https://support.apple.com/de-de/guide/mac-help/kbdm162/mac). Mac-Benutzerhandbuch, mit der „Tastaturnavigation“.
+- Apple (2026): [Ändern der Einstellungen „Erweitert“ in Safari auf dem Mac](https://support.apple.com/de-de/guide/safari/ibrw1075/mac). Safari-Benutzerhandbuch.
 - Google (2026): [Compose Material 3 – Release Notes](https://developer.android.com/jetpack/androidx/releases/compose-material3){lang=en}.
 - Apple Developer Forums (2025): [Diskussion zur Lesbarkeit von Liquid Glass, Thread 811219](https://developer.apple.com/forums/thread/811219).
 - Apple (2026): [`ColorSchemeContrast`](https://developer.apple.com/documentation/swiftui/colorschemecontrast) – Einstellung „Kontrast erhöhen“ in SwiftUI.

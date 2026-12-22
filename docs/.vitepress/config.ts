@@ -120,13 +120,17 @@ const sidebar = [
       { text: 'Übersicht', link: '/komponenten/' },
       { text: 'Card', link: '/komponenten/card', lang: 'en' },
       { text: 'Notice', link: '/komponenten/notice', lang: 'en' },
+      { text: 'Error Summary', link: '/komponenten/error-summary', lang: 'en' },
       { text: 'Link', link: '/komponenten/link' },
       { text: 'Button', link: '/komponenten/button' },
       { text: 'Text Field', link: '/komponenten/text-field', lang: 'en' },
+      { text: 'Text Area', link: '/komponenten/text-area', lang: 'en' },
+      { text: 'Switch', link: '/komponenten/switch', lang: 'en' },
       { text: 'Checkbox', link: '/komponenten/checkbox' },
       { text: 'Toggle Button', link: '/komponenten/toggle-button', lang: 'en' },
       { text: 'Segmented Button', link: '/komponenten/segmented-button', lang: 'en' },
       { text: 'Radio Button', link: '/komponenten/radio-button', lang: 'en' },
+      { text: 'Dropdown', link: '/komponenten/dropdown' },
     ],
   },
 ]
@@ -411,7 +415,8 @@ interface PageHeader {
 
 /**
  * Keeps together what German typography never separates at the end of a line: a spaced en dash
- * stays with the word before it („Wort – Wort“), a range of numbers stays whole („2001–2004“), a
+ * stays with the word before it („Wort – Wort“), and so do the points for words left out („dass …“),
+ * which would mean nothing alone at the start of a line; a range of numbers stays whole („2001–2004“), a
  * color stays with its step („Neutral 700“), a CMYK value with its parts („C100 M60 Y0 K50“), a
  * standard with its number („DIN 32975“, „DIN SPEC 33429“, „DIN 5008:2020-03“), a code with
  * the word before it („Leitfaden G003“), and a single capital with its hyphen stays with the word
@@ -429,6 +434,7 @@ interface PageHeader {
 function keepTogether(text: string, isName = false): string {
   const spaced = text
     .replace(/ – /g, '\u00a0– ')
+    .replace(/ …/g, '\u00a0…')
     .replace(/(?<=\b(?:Blau|Gelb|Neutral|Rot|Grün|Bernstein)) (?=\d)/g, '\u00a0')
     .replace(/(?<=\b[CMY]\d{1,3}) (?=[MYK]\d)/g, '\u00a0')
     .replace(/(?<=\bDIN) (?=(?:SPEC|EN|ISO)\b)/g, '\u00a0')

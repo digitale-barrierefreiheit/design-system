@@ -12,6 +12,8 @@ Run this loop before presenting work. Repeat until no "must fix" finding remains
    - `npx vitest run` (contrast of all color roles)
    - `npm run docs:build`
    - `npx playwright test` (axe-core, AAA contrast, reflow, structure on every page, light and dark, wide and 320 px)
+   - after a change to an interface, a sample or a class of a component: the tests of the library of Vue components (`AGENTS.md`, "Commands")
+   - `node scripts/pointing-words.mjs` after an edit of a German text: read each pair of sentences that it lists
 2. **Render** the changed pages: `node scripts/screenshots.mjs /route …` (all variants: light-wide, dark-wide, light-narrow, dark-narrow, print, and the light and dark contrast themes). Long screenshots can be sliced for viewing. A preview server started before the build still serves the old files: restart it after every build, or its renders show pages without styles. Look at every screenshot yourself. Read every caption of a new or changed figure in every variant: what it names – a surface, a shadow, a symbol, a color, a state – must be there, or the caption says what that variant shows instead (`.example-on-paper`, `.example-in-contrast-theme`).
 3. **Review** in parallel with the agents in `.claude/agents/`, giving each the exact screenshot paths and files:
    - `design-critic`: craft and AI-typical traits (threshold rule)

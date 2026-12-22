@@ -11,11 +11,11 @@
       },
       "surface-disabled": {
         "$value": "{color.neutral.100}",
-        "$description": "Surface of text fields, empty checkboxes, radio buttons, primary buttons and of toggle buttons and segments that are off, while they are not available (disabled, D-071): a pale gray, on which muted text keeps 6.5 : 1 in light mode and 7.6 : 1 in dark mode, although WCAG exempts disabled controls. Read-only fields have no surface; they look like text."
+        "$description": "Surface of text fields, text areas, dropdowns, empty checkboxes, radio buttons, primary buttons and of toggle buttons, segments and switches that are off, while they are not available (disabled, D-071): a pale gray, on which muted text keeps 6.5 : 1 in light mode and 7.6 : 1 in dark mode, although WCAG exempts disabled controls. Read-only fields have no surface; they look like text."
       },
       "surface-raised": {
         "$value": "{color.neutral.0}",
-        "$description": "Surface of a plain card (D-072): the page background in light mode and on paper; Neutral 900 in dark mode, a step lighter than the page (1.24 : 1); its frame (`border`) carries the edge."
+        "$description": "Surface of a plain card (D-072): the page background in light mode and on paper; Neutral 900 in dark mode, a step lighter than the page (1.24 : 1); its frame (`border`) carries the edge. Also of the open list of a dropdown, which lies above the page (D-081); its frame is `border-control`."
       },
       "surface-code": {
         "$value": "{color.neutral.50}",
@@ -100,23 +100,23 @@
       },
       "selected": {
         "$value": "{color.blue.700}",
-        "$description": "Surface of a toggle button or a segment that is on (D-074): the blue of the buttons, inside its own frame, with nothing between them. Blue is the color of „on“ throughout: the box of a checked checkbox, the dot of a radio button, the track of the planned switch. A role of its own beside `action`, so that apps can tell a chosen option from an action. It carries white words at 7.7 : 1 and stands out from the page by as much; the frame in the color of controls and the height of 44 px tell it from the primary button. No button without a direction, rounded at both ends like it, stands beside toggle buttons: a primary one would look almost like one that is on, a secondary one like one that is off (D-078, proposed). It prints where toggle buttons do, in forms and in the examples of the manual, because one with a symbol has no check mark."
+        "$description": "Surface of a toggle button or a segment that is on (D-074): the blue of the buttons, inside its own frame, with nothing between them. Also the track of a switch that is on and the surface of the chosen possibility in the open list of a dropdown (D-081). Blue is the color of „on“ throughout, as in the box of a checked checkbox and the dot of a radio button. A role of its own beside `action`, so that apps can tell a chosen option from an action. It carries white words at 7.7 : 1 and stands out from the page by as much; the frame in the color of controls and the height of 44 px tell it from the primary button. No button without a direction, rounded at both ends like it, stands beside toggle buttons: a primary one would look almost like one that is on, a secondary one like one that is off (D-078, proposed). It prints where these controls do, in forms and in the examples of the manual, because a toggle button with a symbol has no check mark, and neither has a switch unless its page chooses it."
       },
       "selected-hover": {
         "$value": "{color.blue.800}",
-        "$description": "A toggle button that is on, under a pointer: a step darker, in dark mode a step lighter, like the primary button. A chosen segment does not change, since choosing it again does nothing."
+        "$description": "A toggle button that is on, under a pointer: a step darker, in dark mode a step lighter, like the primary button; so does a switch (D-081, proposed). A chosen segment does not change, since choosing it again does nothing."
       },
       "on-selected": {
         "$value": "{color.neutral.0}",
-        "$description": "Words, symbol and check mark on a toggle button or a segment that is on."
+        "$description": "Words, symbol and check mark on a toggle button or a segment that is on and on the chosen possibility in the open list of a dropdown, knob and check mark of a switch that is on (D-081)."
       },
       "selected-disabled": {
         "$value": "{color.neutral.600}",
-        "$description": "Surface of a toggle button, a segment or a checkbox that is on but not available (D-078): the fill stays and loses its color. It stands out by 4.3 : 1 from one that is off and not available, in dark mode by 3.7 : 1, so that people see at a glance what was chosen, also without a check mark. On paper a checkbox has no fill."
+        "$description": "Surface of a toggle button, a segment or a checkbox that is on but not available (D-078), and of a switch (D-081, proposed): the fill stays and loses its color. It stands out by 4.3 : 1 from one that is off and not available, in dark mode by 3.7 : 1, so that people see at a glance what was chosen, also without a check mark. On paper a checkbox has no fill."
       },
       "on-selected-disabled": {
         "$value": "{color.neutral.0}",
-        "$description": "Words, symbol and check mark on a toggle button, a segment or a checkbox that is on but not available."
+        "$description": "Words, symbol and check mark on a toggle button, a segment or a checkbox that is on but not available, and knob and check mark of such a switch (D-081, proposed)."
       },
       "accent": {
         "$value": "{color.brand.yellow}"

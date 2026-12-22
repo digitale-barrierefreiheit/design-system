@@ -46,7 +46,7 @@ Logo, Name und Motive zeigen, dass etwas vom Verein kommt. Wer für den Verein g
 
 Das Symbol „Wichtig“ ist nach der Sprechblase gezeichnet, aber ein Symbol wie die anderen. Es steht unter der <span lang="en">MIT-</span>Lizenz.
 
-Das CSS-Paket zeigt den Ring aus dem Logo an zwei Stellen: im betonten Band (`.band-emphasis`) und im Button, während er lädt (`aria-busy`). Die Dateien dieses Rings stehen nicht unter der <span lang="en">MIT-</span>Lizenz. Du darfst sie trotzdem als Teil des Pakets verwenden und weitergeben, auch wenn du nicht für den Verein gestaltest. Dabei müssen sie unverändert bleiben, und der Ring darf nur an diesen beiden Stellen erscheinen (Entscheidung D&#8209;063). Außerhalb des Pakets bleibt der Ring dem Verein vorbehalten wie alle Motive.
+Das CSS-Paket zeigt den Ring aus dem Logo an zwei Stellen: im betonten Band (`.band-emphasis`) und im Button, während er lädt (`aria-busy`). Dieser Ring steht nicht unter der <span lang="en">MIT-</span>Lizenz. Du darfst ihn trotzdem als Teil des Pakets verwenden und weitergeben, auch wenn du nicht für den Verein gestaltest. Dabei muss seine Datei unverändert bleiben, und der Ring darf nur an diesen beiden Stellen erscheinen (Entscheidung D&#8209;063). Außerhalb des Pakets bleibt der Ring dem Verein vorbehalten wie alle Motive.
 
 ## Was von anderen stammt
 

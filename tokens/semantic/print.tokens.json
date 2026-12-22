@@ -2,7 +2,7 @@
   "color": {
     "role": {
       "$type": "color",
-      "$description": "Color roles on paper: no colored areas except the tinted surfaces of notices, whose color carries meaning, and the fill of toggle buttons and segments that are on, which is their value (D-074); links in text color.",
+      "$description": "Color roles on paper: no colored areas except the tinted surfaces of notices, whose color carries meaning, and the fill of toggle buttons and segments that are on, which is their value (D-074), and of switches (D-081, proposed); links in text color.",
       "background": {
         "$value": "{color.neutral.0}"
       },
@@ -89,7 +89,7 @@
       },
       "selected": {
         "$value": "{color.blue.700}",
-        "$description": "Unlike the buttons, a toggle button or a segment that is on keeps its fill on paper, where it prints in forms and in the examples of the manual: the fill is its value, and one with a symbol shows it in no other way."
+        "$description": "Unlike the buttons, a toggle button or a segment that is on keeps its fill on paper, where it prints in forms and in the examples of the manual: the fill is its value, and one with a symbol shows it in no other way. So does a switch (D-081, proposed): without the fill, only the place of its knob would say „on“."
       },
       "selected-hover": {
         "$value": "{color.blue.700}"

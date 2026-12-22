@@ -195,7 +195,7 @@ Viele Menschen mit Screenreader lassen sich alle Links einer Seite als Liste anz
 ### Kontraste
 
 | Paarung | Modus | Kontrast | Anforderung |
-| --- | --- | --- | --- |
+| --- | --- | ---: | --- |
 | Link `blue-700` auf Weiß `neutral-0` | hell | 7,7&#8239;:&#8239;1 | 7&#8239;:&#8239;1 (AAA) |
 | Link `blue-800` auf Weiß `neutral-0` (Zeiger darüber) | hell | 10,8&#8239;:&#8239;1 | 7&#8239;:&#8239;1 (AAA) |
 | Link `blue-800` auf dem ruhigen Band `blue-75` | hell | 9,6&#8239;:&#8239;1 | 7&#8239;:&#8239;1 (AAA) |
@@ -299,7 +299,7 @@ Führt ein Link zu einem Text in einer anderen Sprache, nennt `hreflang` die Spr
 
 ## Schnittstelle: Vue und Nuxt
 
-Die folgenden Beispiele beschreiben die Schnittstelle. Die Umsetzung entsteht in der Komponentenbibliothek.
+Die Abschnitte zu Vue, Jetpack Compose und SwiftUI beschreiben nur die Schnittstelle. Die Umsetzung entsteht in der Komponentenbibliothek.
 
 ### `DbfLink`
 
@@ -362,8 +362,6 @@ defineSlots<{
 
 ## Schnittstelle: Jetpack Compose
 
-Die folgenden Beispiele beschreiben die Schnittstelle. Die Umsetzung entsteht in der Komponentenbibliothek.
-
 ```kotlin
 Text(
     buildAnnotatedString {
@@ -411,8 +409,6 @@ fun DbfLink(
 - Jeder Link aus der App ins Web zeigt das Symbol des Systems für „Im Browser öffnen“ (Material Symbols `open_in_new`), auch ein Link auf die Websites des Vereins, und TalkBack sagt nach dem Linktext „öffnet sich im Browser“ (Entscheidung D&#8209;066).
 
 ## Schnittstelle: SwiftUI
-
-Die folgenden Beispiele beschreiben die Schnittstelle. Die Umsetzung entsteht in der Komponentenbibliothek.
 
 ```swift
 DbfText(markdown: "Die Regeln stehen in der "

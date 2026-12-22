@@ -471,9 +471,10 @@
 
   /* A form keeps at its start the room that the bar of an error needs (field.css, choice.css): on
      narrow screens the bar stands 12 px inside the frame and 8 px from the text, so that it reads
-     as part of the field, not as a second frame. */
+     as part of the field, not as a second frame. In a window narrower than 20 rem that room, which grows
+     with the text, would break words such as „Bundesland“: half of it holds the bar there. */
   .example-stage:has(:is(.field, .field-group)) {
-    @apply ps-6 sm:ps-8;
+    @apply ps-6 sm:ps-8 max-narrow:ps-3;
   }
 
   /* A band brings its own gutter: it runs to the frame of the example, so that long words on it
@@ -592,12 +593,22 @@
   .example-caption {
     @apply m-0 px-4 py-2 border-t border-border text-small text-text-muted text-pretty;
     padding-inline-end: max(calc(var(--spacing) * 4), 100% - var(--dbf-text-measure-reading) - var(--spacing) * 4);
+
+    /* As near to the edge as the example above, or long words break for the sake of the room. */
+    @variant max-narrow {
+      @apply px-2;
+    }
   }
 
   /* The part of a caption that describes the example on paper, where dark surfaces turn white and
      the logo switches to its light version. */
   .example-on-paper {
     @apply hidden print:inline;
+  }
+
+  /* The part of a caption that invites people to try the example, which paper cannot do. */
+  .example-on-screen {
+    @apply print:hidden;
   }
 
   /* The part of a caption that says what a contrast theme leaves out, such as the arc of the ring:
@@ -1014,6 +1025,53 @@
     }
   }
 
+  /* A picture of the open list of a dropdown, which no page can show open by itself. It takes the
+     utilities of the real list (packages/css/components/dropdown.css), so that it cannot drift away
+     from it (tests/e2e/dropdown.e2e.spec.ts compares both). It stands in an inert stage, below its
+     closed field and as wide as that. */
+  .demo-dropdown {
+    @apply grid grid-cols-1 w-fit max-w-full gap-2;
+  }
+
+  .demo-option-list {
+    @apply option-list;
+  }
+
+  .demo-option {
+    @apply option-item;
+
+    &::before {
+      content: '';
+      @apply option-mark invisible;
+    }
+  }
+
+  .demo-option-chosen {
+    @apply option-chosen;
+
+    &::before {
+      @apply visible;
+    }
+  }
+
+  /* „Bitte wählen“, which is no answer. */
+  .demo-option-prompt {
+    @apply text-text-muted;
+  }
+
+  /* States under a pointer, in an inert stage: they take the utilities of the real ones too. */
+  .demo-option.demo-pointer {
+    @apply option-pointer;
+  }
+
+  .field-dropdown-control.demo-pointer {
+    @apply dropdown-pointer;
+  }
+
+  .switch.demo-pointer > .switch-control {
+    @apply switch-pointer;
+  }
+
   /* Columns as narrow as on a phone or beside enlarged text, next to each other while there is room:
      they show how a component uses little space, which a wide window never shows by itself. A line
      whose ends point down to the column, as in a technical drawing, spans each one below its measure.
@@ -1026,6 +1084,13 @@
 
   .demo-column {
     @apply max-w-full;
+  }
+
+  /* The two sides of a comparison share the line, so that they stand further apart than anything inside
+     one of them: right behind the words of the one side, the switches of the other would seem to belong
+     to them. Columns with a measure keep their width, which is true to scale. */
+  .demo-columns:not(:has(.demo-column-measure, .demo-column-window)) > .demo-column {
+    @apply grow;
   }
 
   /* Below `container.segments-three` (30 rem): three segments with words stack. */
@@ -1046,6 +1111,28 @@
   /* Below `container.narrowest` (10 rem). */
   .demo-column-narrowest {
     @apply w-36;
+  }
+
+  /* In a window narrower than 20 rem (`container.narrow`): the layouts that controls take there, shown in
+     a column on a wide screen. It is as wide as the text column of a phone with 200 % text. */
+  .demo-column-window {
+    @apply w-40 max-w-full;
+
+    & .field-dropdown {
+      @apply dropdown-narrow;
+    }
+
+    & .field-dropdown-control {
+      @apply dropdown-control-narrow print:pb-2;
+    }
+
+    & .switch {
+      @apply switch-narrow;
+    }
+
+    & .field-choice-hint {
+      @apply ps-0;
+    }
   }
 
   .demo-column-measure {
@@ -1255,7 +1342,7 @@
     }
 
     & figcaption {
-      @apply sm:col-span-2 text-small text-text-muted;
+      @apply sm:col-span-2 mt-2 text-small text-text-muted;
     }
   }
 
@@ -1278,21 +1365,31 @@
 
   .construction-drawing-grid {
     @apply stroke-border;
+    /* Lines on whole pixels: between two of them a line gets twice as wide and half as strong. */
+    shape-rendering: crispEdges;
 
     @media (forced-colors: active) {
       stroke: GrayText;
     }
   }
 
-  /* Keylines are dashed, so that they read as guides and differ from the grid without color:
-     in contrast themes, where the grid turns gray, they keep the text color. */
+  /* Keylines are dashed, so that they read as guides and differ from the grid without color. The square
+     lies on lines of the grid, which show through its gaps: in contrast themes, where the grid is as strong
+     as the text, only wider lines with longer dashes stand out from it. */
   .construction-drawing-keyline {
     @apply stroke-text-muted;
     stroke-dasharray: var(--spacing) calc(var(--spacing) * 0.75);
 
     @media (forced-colors: active) {
       stroke: CanvasText;
+      stroke-width: calc(var(--dbf-border-control) * 1.5);
+      stroke-dasharray: calc(var(--spacing) * 2) calc(var(--spacing) * 1.5);
     }
+  }
+
+  /* The square alone: whole pixels would turn the circle into steps. */
+  rect.construction-drawing-keyline {
+    shape-rendering: crispEdges;
   }
 
   .construction-drawing-stroke {
@@ -1300,6 +1397,14 @@
 
     @media (forced-colors: active) {
       stroke: CanvasText;
+    }
+  }
+
+  .construction-drawing-fill {
+    @apply fill-current;
+
+    @media (forced-colors: active) {
+      fill: CanvasText;
     }
   }
 

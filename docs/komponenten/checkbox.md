@@ -25,7 +25,7 @@ Status: Entwurf. Aussehen und Schnittstelle können sich bis zur Prüfung durch 
 - Für eine Erklärung, die alle abgeben müssen, nimmst du keine Checkbox, etwa für die Zusage, den Mitgliedsbeitrag zu zahlen. Sie steht als Satz über dem Button, der das Formular abschickt: Wer abschickt, gibt sie ab. Eine Checkbox, die alle auswählen müssen, wäre nur ein Schritt mehr.
 - Eine Einwilligung ist nie eine solche Erklärung. Sie bleibt freiwillig und bekommt ihre eigene Checkbox (Artikel&nbsp;7 Absatz&nbsp;4 und Erwägungsgrund&nbsp;43 der Datenschutz-Grundverordnung).
 - Für kurze Möglichkeiten ohne Hilfetext, etwa Wochentage, kannst du auch [Toggle Buttons](/komponenten/toggle-button#in-einem-formular) nehmen (Vorschlag).
-- Schaltet man etwas ein und aus, das sofort gilt, etwa die Untertitel eines Videos, nimmst du einen [Toggle Button](/komponenten/toggle-button).
+- Für etwas, das sofort gilt, nimmst du keine Checkbox. Direkt neben einem Inhalt steht ein [Toggle Button](/komponenten/toggle-button) (Vorschlag D&#8209;081), etwa für die Untertitel eines Videos. In einer Liste von Einstellungen steht ein [Switch](/komponenten/switch) (Vorschlag D&#8209;081).
 - Frag nur, was du wirklich brauchst: Jede Frage kostet Zeit und Kraft.
 
 ## Anatomie
@@ -65,7 +65,7 @@ Muss man eine einzelne Checkbox auswählen, bekommt sie `aria-required="true"`, 
 | Maß | Wert |
 | --- | --- |
 | Kästchen | 24&#8239;×&#8239;24&#8239;px, Rahmen 2&#8239;px, Ecken ohne Rundung |
-| Häkchen | ein Winkel aus zwei Strichen, 6 und 12&#8239;px lang, 3&#8239;px stark |
+| Häkchen | 12&#8239;px breit und 10&#8239;px hoch, der Strich 3&#8239;px dick, mit runden Enden (Entscheidung D&#8209;081, siehe [Das Häkchen in Bedienelementen](/marke/symbole#das-häkchen-in-bedienelementen)) |
 | Abstand zwischen Kästchen und Beschriftung | 12&#8239;px |
 | Höhe einer Möglichkeit | mindestens 44&#8239;px, mit 8&#8239;px Innenabstand oben und unten |
 | Abstand vor der ersten Möglichkeit | 24&#8239;px zwischen ihren Wörtern und den Wörtern darüber, nach einer Fehlermeldung 32&#8239;px |
@@ -76,6 +76,8 @@ Muss man eine einzelne Checkbox auswählen, bekommt sie `aria-required="true"`, 
 | Größte Breite | die Lesebreite, etwa 70 Zeichen |
 
 Eine Möglichkeit ist nur so breit wie ihre Wörter. Ein Klick neben die Wörter wählt nichts aus. Die Schrift der Beschriftung ist so groß wie der Fließtext, 18&#8239;px. Bricht sie um, steht das Kästchen neben ihrer ersten Zeile.
+
+Auf Websites sieht das Häkchen überall gleich aus, in Checkboxen wie in der offenen Liste eines Dropdowns (Entscheidung D&#8209;081). Auch Toggle Buttons, Segmente und Switches zeigen dieses Häkchen, wenn sie eines haben.
 
 Wie ein Formular steht auch eine Gruppe nur auf dem Hintergrund der Seite, mit mindestens 1,25&#8239;rem Platz davor für die Leiste (siehe [Größen und Abstände des Text Fields](/komponenten/text-field#größen-und-abstände)).
 
@@ -98,7 +100,7 @@ Einen Zustand „teilweise ausgewählt“ gibt es noch nicht. Er wird erst gebra
 
 ### Fokus
 
-<figure class="example"><div class="example-stage" inert><fieldset class="field-group"><legend class="field-legend">Warum meldest du dich bei uns?</legend><div class="field-choices"><label class="field-choice"><input class="field-checkbox demo-focus" type="checkbox" name="anliegen-fokus" value="barriere" aria-invalid="false">Ich habe eine Barriere gefunden</label></div></fieldset></div><figcaption class="example-caption">Das Kästchen zeigt den Fokusrahmen dauerhaft, auch im Druck. An den Checkboxen der anderen Beispiele siehst du ihn mit der Tabulatortaste.</figcaption></figure>
+<figure class="example"><div class="example-stage" inert><fieldset class="field-group"><legend class="field-legend">Warum meldest du dich bei uns?</legend><div class="field-choices"><label class="field-choice"><input class="field-checkbox demo-focus" type="checkbox" name="anliegen-fokus" value="barriere" aria-invalid="false">Ich habe eine Barriere gefunden</label></div></fieldset></div><figcaption class="example-caption">Das Kästchen zeigt den Fokusrahmen dauerhaft, auch im Druck.<span class="example-on-screen"> An den Checkboxen der anderen Beispiele siehst du ihn mit der Tabulatortaste.</span></figcaption></figure>
 
 Erfolgskriterium 2.4.13 „Fokus-Darstellung“ verlangt einen Fokusrahmen, der mindestens so viel Fläche bedeckt wie ein Rahmen von 2&#8239;px um das Bedienelement. Als Bedienelement werten wir das Kästchen, denn es hat den Fokus. Ein solcher Rahmen hätte 192&#8239;px², schon die innere Linie des Fokusrahmens bedeckt 324&#8239;px².
 
@@ -139,7 +141,7 @@ Im Druck bleibt das Kästchen weiß, mit einem grauen Rahmen (Neutral 600). So k
 
 Ein Klick oder Fingertipp auf das Kästchen oder auf die Beschriftung wählt aus oder hebt die Auswahl auf. Eine Checkbox ändert nur ihren eigenen Zustand: Sie schickt nichts ab und öffnet nichts (3.2.2).
 
-Das Formular prüft eine Gruppe wie jedes Feld erst, wenn jemand es abschickt (Entscheidung D&#8209;068). Hat die Gruppe dann einen Fehler, zeigt sie ihre Fehlermeldung und die Leiste. Die Übersicht der Fehler oben im Formular, die Error Summary, verlinkt auf die erste verfügbare Checkbox der Gruppe. Ein Link der Übersicht setzt den Fokus auf sie und scrollt die Seite so, dass auch Frage und Fehlermeldung zu sehen sind.
+Das Formular prüft eine Gruppe wie jedes Feld erst, wenn jemand es abschickt (Entscheidung D&#8209;068). Hat die Gruppe dann einen Fehler, zeigt sie ihre Fehlermeldung und die Leiste. Die Übersicht der Fehler oben im Formular, die [Error Summary](/komponenten/error-summary), verlinkt auf die erste verfügbare Checkbox der Gruppe. Der Link setzt den Fokus auf diese Checkbox. Die Seite scrollt so, dass auch Frage und Fehlermeldung zu sehen sind (Vorschlag D&#8209;081).
 
 ## Barrierefreiheit
 
@@ -162,7 +164,7 @@ Jede Möglichkeit ist eine Trefferfläche von mindestens 44&#8239;px Höhe. Mit 
 ### Kontraste
 
 | Paarung | Modus | Kontrast | Anforderung |
-| --- | --- | --- | --- |
+| --- | --- | ---: | --- |
 | Beschriftung `anthracite` auf Weiß `neutral-0` | hell | 13,2&#8239;:&#8239;1 | 7&#8239;:&#8239;1 (AAA) |
 | Beschriftung `gray-light` auf `neutral-950` | dunkel | 13,7&#8239;:&#8239;1 | 7&#8239;:&#8239;1 (AAA) |
 | Rahmen `neutral-600` auf Weiß `neutral-0` | hell | 5,1&#8239;:&#8239;1 | 3&#8239;:&#8239;1 |
@@ -325,7 +327,7 @@ Die Klassen liegen im Paket `@digitale-barrierefreiheit/css`. Gruppenbeschriftun
 
 ## Schnittstelle: Vue und Nuxt
 
-Die folgenden Beispiele beschreiben die Schnittstelle. Die Umsetzung entsteht in der Komponentenbibliothek.
+Die Abschnitte zu Vue, Jetpack Compose und SwiftUI beschreiben nur die Schnittstelle. Die Umsetzung entsteht in der Komponentenbibliothek.
 
 ### `DbfCheckboxGroup` und `DbfCheckbox`
 
@@ -418,8 +420,6 @@ Eine `DbfCheckbox` steht immer in einer `DbfCheckboxGroup`. Statt der Checkboxen
 
 ## Schnittstelle: Jetpack Compose
 
-Die folgenden Beispiele beschreiben die Schnittstelle. Die Umsetzung entsteht in der Komponentenbibliothek.
-
 ```kotlin
 @Composable
 fun DbfCheckboxGroup(
@@ -467,18 +467,16 @@ DbfCheckboxGroup(
 }
 ```
 
-- `DbfCheckbox` zeichnet das Kästchen selbst: 24&#8239;dp groß, mit einem Rahmen von 2&#8239;dp (`DbfTokens.Sizes.borderControl`), Ecken ohne Rundung (`DbfTokens.Sizes.radiusControl`) und dem Häkchen wie im Web. `Checkbox` aus Material&nbsp;3 hat leicht gerundete Ecken und keinen Parameter für ihre Form (Entscheidung D&#8209;069).
+- `DbfCheckbox` zeichnet das Kästchen selbst: 24&#8239;dp groß, mit einem Rahmen von 2&#8239;dp (`DbfTokens.Sizes.borderControl`), Ecken ohne Rundung (`DbfTokens.Sizes.radiusControl`) und dem Häkchen wie im Web (`packages/icons/svg/check-mark.svg`, Vorschlag D&#8209;081). `Checkbox` aus Material&nbsp;3 hat leicht gerundete Ecken und keinen Parameter für ihre Form (Entscheidung D&#8209;069).
 - Die Farben kommen aus den Rollen, im hellen Modus aus `DbfTokens.LightRoles`, im dunklen aus `DbfTokens.DarkRoles`: `action` für die Fläche (etwa `DbfTokens.DarkRoles.action`), `onAction` für das Häkchen und `borderControl` für den Rahmen.
 - Die ganze Zeile ist die Trefferfläche: `Modifier.toggleable(value = checked, role = Role.Checkbox, onValueChange = onCheckedChange)` an der Zeile. Sie ist mindestens 48&#8239;dp hoch (`DbfTokens.Sizes.targetAndroid`). Ein Hilfetext zur Möglichkeit steht in der Zeile unter der Beschriftung. `toggleable` fasst alles in der Zeile zusammen, so liest TalkBack Beschriftung, Zustand und Hilfetext in einem.
 - Hat die Zeile den Fokus, etwa über eine Tastatur, zeigt das Kästchen den Fokusrahmen wie im Web: eine Linie in `focusInner` von 3&#8239;dp (`DbfTokens.Sizes.focusOutline`) mit einem Saum in `focusOuter` bis 6&#8239;dp (`DbfTokens.Sizes.focusHalo`, Entscheidung D&#8209;021).
-- Die Gruppenbeschriftung ist für TalkBack eine Überschrift (`Modifier.semantics { heading() }`). So findet man die Fragen eines Formulars schnell. Die Gruppe ist eine Einheit (`Modifier.semantics { isTraversalGroup = true }`), damit TalkBack ihre Teile nacheinander vorliest.
+- Die Gruppenbeschriftung ist für TalkBack eine Überschrift (`Modifier.semantics { heading() }`). So findet man die Fragen eines Formulars schnell. Die Gruppe ist eine Einheit (`Modifier.semantics { isTraversalGroup = true }`), damit TalkBack ihre Teile nacheinander vorliest. Zeigt die Gruppe einen Fehler, kann ihre Frage den Fokus bekommen (`Modifier.focusable(enabled = error != null)`). So führt die [Error Summary in Jetpack Compose](/komponenten/error-summary#schnittstelle-jetpack-compose) zu ihr.
 - Bei einem Fehler setzt die Komponente `Modifier.semantics { error(error) }` an jede Möglichkeit. Den sichtbaren Text der Fehlermeldung blendet sie für TalkBack aus (`Modifier.clearAndSetSemantics {}`), damit TalkBack ihn nicht noch einmal vorliest. Ob TalkBack den Fehler an jeder Möglichkeit ansagt und die Gruppenbeschriftung mit der ersten, ist auf einem Gerät noch zu prüfen.
 - Statt der Checkboxen können in der Gruppe auch `DbfToggleButton` stehen (Vorschlag, siehe [Schnittstelle des Toggle Buttons in Jetpack Compose](/komponenten/toggle-button#schnittstelle-jetpack-compose)).
 - Mit `enabled = false` ist eine Möglichkeit nicht verfügbar. Mit `toggleable(enabled = false)` wählt ein Fingertipp die Zeile nicht aus, und TalkBack meldet sie als nicht verfügbar. Ein leeres Kästchen bekommt die Fläche `surfaceDisabled` und den Rahmen `border`, ein ausgewähltes die Fläche `selectedDisabled` und das Häkchen `onSelectedDisabled`. Die Beschriftung steht in `textMuted`. Die halb durchsichtigen Farben von Material nehmen wir dafür nicht. Der Hilfetext der Möglichkeit sagt, warum sie nicht verfügbar ist. Einen Fehler setzt die Komponente an ihr nicht.
 
 ## Schnittstelle: SwiftUI
-
-Die folgenden Beispiele beschreiben die Schnittstelle. Die Umsetzung entsteht in der Komponentenbibliothek.
 
 ```swift
 DbfCheckboxGroup(
@@ -546,8 +544,8 @@ public struct DbfCheckbox: View {
 }
 ```
 
-- Eine Gruppe von Checkboxen zeigt ihre Möglichkeiten als Zeilen einer Liste. Eine ausgewählte Zeile zeigt ein Häkchen, so wie iOS eine Auswahl aus einer Liste zeigt, und VoiceOver sagt sie als ausgewählt an (`.accessibilityAddTraits(.isSelected)`). Switches, also Schalter mit einem Knopf zum Schieben, nimmt die Komponente dafür nicht. Apple sieht sie für Zustände vor, die man ein- und ausschaltet, nicht für eine Auswahl aus einer Liste (Entscheidung D&#8209;069).
-- Eine einzelne Checkbox ist ein `Toggle` mit einem eigenen Stil: ein Kästchen von 24&#8239;pt mit einem Rahmen von 2&#8239;pt (`DbfTokens.Sizes.borderControl`) und Ecken ohne Rundung (`DbfTokens.Sizes.radiusControl`). Ausgewählt füllt es sich in der Farbe für Aktionen und zeigt ein Häkchen. So beschreibt Apple die Checkbox auf dem Mac. iOS hat keine Checkbox: Dort ist das Kästchen ein eigenes Bedienelement, ein Button, der sich ein- und ausschalten lässt. Das empfiehlt Apple außerhalb einer Liste statt eines Switches (Entscheidung D&#8209;069). Wie VoiceOver sie ansagt, ist auf einem Gerät noch zu prüfen.
+- Eine Gruppe von Checkboxen zeigt ihre Möglichkeiten als Zeilen einer Liste. Eine ausgewählte Zeile zeigt ein Häkchen, so wie iOS eine Auswahl aus einer Liste zeigt, und VoiceOver sagt sie als ausgewählt an (`.accessibilityAddTraits(.isSelected)`). Switches, also Schalter mit einem Knopf, der hin- und hergleitet, nimmt die Komponente dafür nicht. Apple sieht sie für Zustände vor, die man ein- und ausschaltet, nicht für eine Auswahl aus einer Liste (Entscheidung D&#8209;069).
+- Eine einzelne Checkbox ist ein `Toggle` mit einem eigenen Stil: ein Kästchen von 24&#8239;pt mit einem Rahmen von 2&#8239;pt (`DbfTokens.Sizes.borderControl`) und Ecken ohne Rundung (`DbfTokens.Sizes.radiusControl`). Ausgewählt füllt es sich in der Farbe für Aktionen und zeigt das Häkchen wie im Web (`packages/icons/svg/check-mark.svg`, Vorschlag D&#8209;081). So beschreibt Apple die Checkbox auf dem Mac. iOS hat keine Checkbox: Dort ist das Kästchen ein eigenes Bedienelement, ein Button, der sich ein- und ausschalten lässt. Das empfiehlt Apple außerhalb einer Liste statt eines Switches (Entscheidung D&#8209;069). Wie VoiceOver die Checkbox ansagt, ist auf einem Gerät noch zu prüfen.
 - Gruppenbeschriftung, Hilfetext und Fehlermeldung stehen über den Möglichkeiten, wie im Web. Ein Hilfetext zu einer Möglichkeit steht unter ihrer Beschriftung und wird mit ihr vorgelesen. Bei einem Fehler liest VoiceOver nach der Beschriftung jeder Möglichkeit „Fehler:“ und die Fehlermeldung vor, wie beim Text Field. Ob VoiceOver die Gruppenbeschriftung mit der ersten Möglichkeit ansagt, ist auf einem Gerät noch zu prüfen.
 - Mit `style: .toggleButtons()` zeichnet die Gruppe ihre Möglichkeiten als Toggle Buttons (Vorschlag, siehe [Schnittstelle des Toggle Buttons in SwiftUI](/komponenten/toggle-button#schnittstelle-swiftui)). Nur dort steht vor der Beschriftung ein Symbol (`icon`).
 - Ohne `isOptional` muss man etwas auswählen. Eine Eigenschaft, mit der VoiceOver das ansagt, bietet SwiftUI nicht. Darum zeigt nur „(freiwillig)“ den Unterschied.
@@ -579,10 +577,11 @@ Mehr zu Tokens und Farbrollen auf der Seite [Design-Tokens](/digital/tokens).
 ## Verwandte Komponenten
 
 - [Radio Button](/komponenten/radio-button){lang=en} – für genau eine Möglichkeit
-- [Toggle Button](/komponenten/toggle-button){lang=en} – für kurze Möglichkeiten und für alles, was sofort gilt
+- [Toggle Button](/komponenten/toggle-button){lang=en} – für kurze Möglichkeiten und für etwas, das man neben einem Inhalt ein- und ausschaltet
+- [Switch](/komponenten/switch){lang=en} – für eine Einstellung, die sofort gilt
 - [Text Field](/komponenten/text-field){lang=en} – mit denselben Hilfetexten, Fehlermeldungen und Regeln für Pflichtangaben und freiwillige Angaben
 - [Button](/komponenten/button) – schickt das Formular ab
-- <span lang="en">Error Summary</span> – nennt oben im Formular alle Fehler und verlinkt auf ihre Felder (geplant)
+- [Error Summary](/komponenten/error-summary){lang=en} – nennt oben im Formular alle Fehler und verlinkt auf ihre Felder
 - [Alle Komponenten](/komponenten/) – Übersicht mit dem Status jeder Komponente
 
 ## Quellen

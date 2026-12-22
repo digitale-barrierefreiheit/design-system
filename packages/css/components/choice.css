@@ -121,6 +121,26 @@
     padding-inline-start: calc(var(--dbf-control-choice) + var(--spacing) * 3);
   }
 
+  /* After a hint the next possibility, or the next switch, keeps 8 px more, so that the hint reads with
+     the words above it. */
+  .field-choices > .field-choice-hint + :is(.field-choice, .switch) {
+    @apply mt-2;
+  }
+
+  /* The region below a switch, or below its hint, for a notice that its setting could not be saved
+     (switch.css). Until then it is empty and takes no room: it cancels one of the two gaps around it, and at
+     the end of the list its only one. Between a hint and the next switch both stay, which are the 8 px
+     more. */
+  .field-choices > .switch + [role='alert']:empty,
+  .field-choices > [role='alert']:empty:last-child {
+    @apply -mt-2;
+  }
+
+  /* A notice there belongs to the switch above it: 8 px below that one, 24 px above the next. */
+  .field-choices > :is(.notice, :has(> .notice)) + .switch {
+    @apply mt-4;
+  }
+
   .field-checkbox,
   .field-radio {
     /* The size of the control (`control.choice`), from which its marks take their proportions. */
@@ -143,19 +163,10 @@
       @apply bg-action border-action print:border-text;
     }
 
-    /* The check mark: two borders of a box half as wide and a quarter as high as the control,
-       turned like the chevron of a disclosure, in the color on actions; an eighth of the control
-       thick, and moved up by a 24th, so that the turned mark stands in the middle. Turned back in
-       right-to-left text, so that it never shows mirrored. */
     &:checked::before {
+      --dbf-check-mark: var(--dbf-choice-size);
+      @apply check-mark border-on-action;
       content: '';
-      inline-size: calc(var(--dbf-choice-size) / 2);
-      block-size: calc(var(--dbf-choice-size) / 4);
-      border-block-end: calc(var(--dbf-choice-size) / 8) solid var(--dbf-color-role-on-action);
-      border-inline-start: calc(var(--dbf-choice-size) / 8) solid var(--dbf-color-role-on-action);
-      translate: 0 calc(var(--dbf-choice-size) / -24);
-      rotate: -45deg;
-      scale: var(--dbf-reading-direction) 1;
     }
   }
 
@@ -210,24 +221,11 @@
     border-color: var(--dbf-color-role-text-muted);
   }
 
-  /* Contrast themes, which draw no fill, show what is not available in the system color for it. */
-  @media (forced-colors: active) {
-    .field-choice:has(> :disabled) {
-      color: GrayText;
-    }
-
-    :is(.field-checkbox, .field-radio):disabled,
-    :is(.field-checkbox, .field-radio):disabled:checked,
-    :is(.field-checkbox, .field-radio):disabled:checked::before {
-      border-color: GrayText;
-    }
-  }
-
   /* Under a pointer the border takes the color of text, and a checked control the darker color of
      actions; a possibility that is not available stays as it is. Only on screens: a pointer that
      rests on a checked possibility while the page prints would otherwise draw its border and dot in
      the color of actions under a pointer, which is white on paper. */
-  @media screen {
+  @media screen and (forced-colors: none) {
     .field-choice:hover > :is(.field-checkbox, .field-radio):not(:disabled) {
       @apply border-text;
 
@@ -244,4 +242,55 @@
       border-color: var(--dbf-color-role-action-hover);
     }
   }
+
+  /* Contrast themes draw no fill. The frame takes the color of text there and, under a pointer and with
+     the focus, the color of selection (D-067): the colors that the browser would choose itself, written
+     out, because Chromium does not always paint its own again and leaves the color of selection on a
+     control that people have clicked and left. What is not available takes the system color for it. */
+  @media (forced-colors: active) {
+    :is(.field-checkbox, .field-radio):enabled {
+      border-color: CanvasText;
+    }
+
+    .field-choice:has(> :disabled) {
+      color: GrayText;
+    }
+
+    :is(.field-checkbox, .field-radio):disabled,
+    :is(.field-checkbox, .field-radio):disabled:checked,
+    :is(.field-checkbox, .field-radio):disabled:checked::before {
+      border-color: GrayText;
+    }
+  }
+
+  @media screen and (forced-colors: active) {
+    .field-choice:hover > :is(.field-checkbox, .field-radio):enabled,
+    :is(.field-checkbox, .field-radio):enabled:focus-visible {
+      border-color: Highlight;
+    }
+  }
+}
+
+/*
+ * The check mark of every control that says „on“ or „chosen“ with one: checkboxes, toggle buttons and
+ * segments (toggle-button.css), switches (switch.css) and the open list of a dropdown (dropdown.css).
+ * A line with round ends, like those of our symbols, an eighth of the control thick, so that it stays
+ * strong at a small size (D-081). It is drawn once, in icons/own/check-mark.svg, on the grid of a box as
+ * large as the control (`--dbf-check-mark`, by default `control.choice`): a border fills that box, and
+ * `check-mark-shape` (icons.css) clips it to the line. A border prints, contrast themes draw it in their
+ * colors, and no security policy for images can take it away, as it could the mask of a symbol: on paper
+ * and in contrast themes this mark alone says that a checkbox is checked. It is one border, as high as the
+ * box: browsers round a border down to whole pixels, and four that meet in the middle would leave a hole
+ * there; this one leaves less than a pixel at the lower edge, below the line. The box is wider than the
+ * line, so a control with other things beside the mark takes that room back with margins. For a
+ * pseudo-element, which brings `content` itself. Its size holds its border: the reset says so for elements,
+ * `::before` and `::after`, but not for the `::checkmark` of an open list.
+ */
+@utility check-mark {
+  @apply check-mark-shape;
+  box-sizing: border-box;
+  inline-size: var(--dbf-check-mark, var(--dbf-control-choice));
+  block-size: var(--dbf-check-mark, var(--dbf-control-choice));
+  border: 0 solid currentColor;
+  border-block-start-width: var(--dbf-check-mark, var(--dbf-control-choice));
 }

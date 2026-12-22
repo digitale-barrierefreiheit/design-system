@@ -169,6 +169,12 @@ const WORDS: [route: string, language: string, word: RegExp, kind: keyof typeof 
   ['/marke/typografie', 'css', /font-variant-numeric/g, 'attribute'],
   ['/komponenten/toggle-button', 'js', /\.(?:toggle-button|segment)-control/g, 'own name'],
   ['/komponenten/toggle-button', 'js', /\b(?:const|if|return)\b/g, 'keyword'],
+  // Words that the grammar counts among the operators.
+  ['/komponenten/dropdown', 'js', /\b(?:new|of)\b/g, 'keyword'],
+  ['/komponenten/dropdown', 'js', /[!=]==?|\|\||=>/g, 'text'],
+  // A class that a script sets, and a text beside it that is none.
+  ['/komponenten/text-area', 'js', /(?<=')field-count-exceeded(?=')/g, 'own name'],
+  ['/komponenten/text-area', 'js', /'aria-live'|'polite'/g, 'value'],
 ]
 
 for (const colorScheme of ['light', 'dark'] as const) {
@@ -294,6 +300,10 @@ test('the names of the design system stand out in every sample, nothing else doe
       // In CSS and in the selectors of a script: a class of the package after its point.
       for (const { index, 0: selector } of text.matchAll(/(?<![\w)\]])\.[a-z][a-z0-9]*(?:-[a-z0-9]+)*(?![\w(-])/g)) {
         if (own[index] && CLASS_NAMES.has(selector.slice(1))) expect(index, selector)
+      }
+      // In a script also as a text of its own, such as the class that it sets.
+      for (const { index, 1: name } of text.matchAll(/'([a-z][a-z0-9]*(?:-[a-z0-9]+)+)'/g)) {
+        if (own[index + 1] && CLASS_NAMES.has(name)) expect(index + 1, name)
       }
       for (let index = 0; index < text.length; index++) {
         const around = `${route}: …${text.slice(Math.max(0, index - 10), index + 20).replaceAll('\n', ' ')}…`

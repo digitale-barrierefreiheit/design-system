@@ -27,7 +27,7 @@ Im Ordner `tokens/primitive/` stehen die Grundwerte, nach Art getrennt:
 | --- | --- |
 | `color.tokens.json` | Markenfarben, Farbskalen für Blau (50 bis 950) und Neutral (0 bis 950), gedämpftes Blau für besuchte Links, Gelb 700 und 800 für die Markierung, Statusfarben, vier Farbtöne für Codebeispiele, Diagrammfarben, die Deckkraft der Tönung unter dem Mauszeiger |
 | `typography.tokens.json` | Schriftfamilien, Schriftstärken, Schriftgrößen, Zeilenabstände |
-| `space.tokens.json` | Abstände auf einem 4-px-Raster, Seitenränder, Breiten, bei denen Komponenten ihr Layout ändern, die Größe von Checkbox und Radio Button, Mindestgrößen für Bedienelemente |
+| `space.tokens.json` | Abstände auf einem 4-px-Raster, Seitenränder, Breiten, bei denen Komponenten ihr Layout ändern, die Größe von Checkbox, Radio Button und Switch, Mindestgrößen für Bedienelemente |
 | `shape.tokens.json` | Ecken, Linienstärken, Fokusrahmen, Unterstreichung von Links, Schatten von Cards |
 | `motion.tokens.json` | Dauer und Kurven von Bewegungen |
 | `icon.tokens.json` | Größe der [Symbole](/marke/symbole) im Verhältnis zur Schrift daneben |
@@ -69,7 +69,8 @@ Das Skript `scripts/build-tokens.mjs` liest alle Dateien in `tokens/`, löst die
 
 | Ausgabe | Für wen |
 | --- | --- |
-| `packages/tokens/css/tokens.css` | Alle Websites: CSS-Variablen `--dbf-…` |
+| `packages/tokens/css/tokens.css` | Websites ohne unser CSS-Paket: CSS-Variablen `--dbf-…` |
+| `packages/css/tokens.css` | Websites mit unserem CSS-Paket: dieselben CSS-Variablen. Das Paket enthält sie schon. |
 | `packages/css/theme.css` | Tailwind CSS: macht die Variablen als Utilities verfügbar |
 | `packages/tokens/compose/DbfTokens.kt` | Android-Apps mit Jetpack Compose |
 | `packages/tokens/swift/DbfTokens.swift` | iOS-Apps mit SwiftUI |

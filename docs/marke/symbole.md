@@ -43,12 +43,13 @@ Ohne sichtbares Wort dürfen nur diese Symbole stehen:
 - Suchen, Drucken und Startseite: Lupe, Drucker und Haus kennen fast alle (siehe oben).
 - Schließen, aber nur oben in der Ecke eines Dialogs, einer Einblendung oder einer Notice. Dort ist das Kreuz seit Langem üblich. An anderen Stellen steht das Wort daneben.
 - Abspielen und Pause in einem Video- oder Audioplayer.
+- Aufklappen, aber nur am Ende eines [Dropdowns](/komponenten/dropdown) (Vorschlag D&#8209;081). Einen versteckten Namen hat das Symbol dort nicht: Dass sich eine Liste öffnet, sagt das Auswahlfeld den Screenreadern selbst.
 
 Alle anderen Symbole bekommen ein Wort, auch Teilen, Einstellungen, Merken, Filtern und „Mehr“. Eine Ausnahme hat der Verein beschlossen (Entscheidung D&#8209;075): Im [Umschalter für den hellen und dunklen Modus](/marke/farben#schalter-fur-den-hellen-und-dunklen-modus) stehen Sonne, Bildschirm und Mond ohne Wort. Das gilt für jede Website des Vereins, die beide Modi hat (Entscheidung D&#8209;078). Kleine Schilder (Tooltips) zeigen die Namen der drei Symbole, aber nicht auf Touchscreens. Das Symbol für das Menü steht immer mit dem Wort „Menü“. Für Apps gibt es eine kleine Ausnahme (siehe [In Apps](#in-apps)).
 
 <figure class="example"><div class="example-stage"><div class="actions"><button type="button" class="button-quiet"><span class="icon icon-close" aria-hidden="true"></span><span class="visually-hidden">Schließen</span></button><button type="button" class="button-quiet"><span class="icon icon-search" aria-hidden="true"></span><span class="visually-hidden">Suchen</span></button><button type="button" class="button-quiet"><span class="icon icon-print" aria-hidden="true"></span><span class="visually-hidden">Drucken</span></button><a class="button-quiet" href="/"><span class="icon icon-home" aria-hidden="true"></span><span class="visually-hidden">Startseite</span></a></div></div><figcaption class="example-caption">Vier Symbole, die ohne Wort stehen dürfen, jedes mit unsichtbarem Namen: Schließen, Suchen, Drucken, Startseite.</figcaption></figure>
 
-Auch ein Symbol ohne Wort hat einen Namen:
+Auch ein Symbol ohne Wort hat einen Namen. Nur „Aufklappen“ am Dropdown braucht keinen (Vorschlag D&#8209;081). Für die anderen gilt:
 
 - Schreib den Namen als Text in das Bedienelement und versteck ihn mit der Klasse `.visually-hidden`. Screenreader lesen ihn vor, Übersetzungsprogramme im Browser übersetzen ihn mit, und ohne CSS erscheint er als Text. Ein `aria-label` erfüllt die WCAG auch, wird aber nicht immer übersetzt (Roselli 2025).
 - Benenn die Aktion, nicht die Form: „Schließen“, nicht „X“.
@@ -76,6 +77,7 @@ Unter jeder Bedeutung steht ihre Klasse. Die Spalte „Form“ beschreibt, was d
 | <span class="icon icon-menu" aria-hidden="true"></span> Menü<br>`icon-menu` | drei waagrechte Striche (`menu-2`) | nur mit dem Wort „Menü“ |
 | <span class="icon icon-back" aria-hidden="true"></span> Zurück<br>`icon-back` | Winkel nach links (`chevron-left`) | folgt der Leserichtung, steht vor dem Wort |
 | <span class="icon icon-forward" aria-hidden="true"></span> Weiter<br>`icon-forward` | Winkel nach rechts (`chevron-right`) | folgt der Leserichtung, steht hinter dem Wort; auch der Pfeil des Aufrufs |
+| <span class="icon icon-expand" aria-hidden="true"></span> Aufklappen<br>`icon-expand` | Winkel nach unten (`chevron-down`) | steht am Ende eines [Dropdowns](/komponenten/dropdown), wo sich eine Liste öffnet (Vorschlag D&#8209;081) |
 | <span class="icon icon-external" aria-hidden="true"></span> Externer Link<br>`icon-external` | Pfeil nach rechts oben aus einem Kasten (`external-link`) | folgt der Leserichtung, steht hinter dem Linktext. Ausnahme: Hinter einem Link im Fließtext zeigt es immer nach rechts oben, auch in Arabisch oder Hebräisch |
 | <span class="icon icon-protected" aria-hidden="true"></span> Geschützter Bereich<br>`icon-protected` | geschlossenes Schloss (`lock`) | steht hinter dem Linktext eines Links in einen Bereich, für den man sich anmelden muss, auf einer anderen Website nach „Externer Link“. Bei einer Datei steht es an der Stelle von „Herunterladen“ (Entscheidung D&#8209;070) |
 | <span class="icon icon-download" aria-hidden="true"></span> Herunterladen<br>`icon-download` | Pfeil nach unten in eine Schale (`download`) | Format und Größe stehen im Linktext |
@@ -108,6 +110,7 @@ Unter jeder Bedeutung steht ihre Klasse. Die Spalte „Form“ beschreibt, was d
 | <span class="icon icon-braille" aria-hidden="true"></span> Brailleschrift<br>`icon-braille` | sechs Punkte in zwei Spalten, drei davon groß (`braille`) | Angebote in Brailleschrift |
 | <span class="icon icon-captions" aria-hidden="true"></span> Untertitel<br>`icon-captions` | Rahmen mit den Buchstaben „CC“ (`badge-cc`) | Videos mit Untertiteln |
 | <span class="icon icon-audio-description" aria-hidden="true"></span> Audiodeskription<br>`icon-audio-description` | Rahmen mit den Buchstaben „AD“ (`badge-ad`) | Videos mit Audiodeskription |
+| <span class="icon icon-sign-language" aria-hidden="true"></span> Gebärdensprache<br>`icon-sign-language` | zwei offene Hände übereinander, als gefüllte Form (eigenes, Entscheidung D&#8209;080) | Bedienelemente und Angaben zur Gebärdensprache (Vorschlag D&#8209;080), etwa unter einem Video, immer mit dem Wort. Noch nicht mit Menschen getestet (siehe [Zeichen für Barrierefreiheit](#zeichen-fur-barrierefreiheit)) |
 | <span class="icon icon-keyboard" aria-hidden="true"></span> Tastatur<br>`icon-keyboard` | Tastatur mit Tasten und Leertaste (`keyboard`) | Bedienung mit der Tastatur, Tastenkürzel |
 | <span class="icon icon-text-size" aria-hidden="true"></span> Schriftgröße<br>`icon-text-size` | ein großes und ein kleines T (`text-size`) | Schriftgröße einstellen |
 | <span class="icon icon-contrast" aria-hidden="true"></span> Kontrast<br>`icon-contrast` | Kreis, in seiner rechten Hälfte ein Halbkreis (`contrast`) | Kontrast einstellen |
@@ -142,7 +145,7 @@ Symbole wachsen mit der Schrift. Ihre Größe hängt darum an der Schriftgröße
 | In Notices vor dem Wort, das die Art nennt | 1,5&#8239;em | 24&#8239;px neben 16&#8239;px Schrift |
 | Im Fließtext, etwa in einem Link | 1,125&#8239;em | 20,25&#8239;px in 18&#8239;px Schrift |
 
-- Alle Symbole haben dieselbe Strichstärke: 2 von 24 Einheiten. Bei 1,25&#8239;em ist ihr Strich so dick wie der Grundstrich von Inter Medium. Weil Symbole aus langen, geschlossenen Linien bestehen, wirken sie kräftiger und passen so zu Beschriftungen in Semibold.
+- Alle Symbole aus Strichen haben dieselbe Strichstärke: 2 von 24 Einheiten. Bei 1,25&#8239;em ist ihr Strich so dick wie der Grundstrich von Inter Medium. Weil Symbole aus langen, geschlossenen Linien bestehen, wirken sie kräftiger und passen so zu Beschriftungen in Semibold.
 - Im Fließtext steht die Schrift in Regular, nicht in Semibold. Dort ist das Symbol etwas kleiner, damit es nicht schwerer wirkt als die Buchstaben. Das CSS regelt das selbst.
 - Kein Symbol ist kleiner als die Schrift daneben (1&#8239;em).
 - In Buttons und Beschriftungen steht das Symbol vor dem Wort. Symbole, die zeigen, wohin es geht, stehen hinter dem Wort: „Weiter“, „Externer Link“ und beim Aufruf zu einer Datei „Herunterladen“. Im Fließtext steht das Symbol am Ende des Links, damit es den Satz nicht unterbricht.
@@ -201,13 +204,13 @@ In Komponenten setzt das CSS ein Symbol ohne eigenes Element, etwa vor das Wort,
 - Wer unter Windows einen Kontrastmodus nutzt, sieht jedes Symbol in der Systemfarbe des Worts daneben: in Links in der Linkfarbe, in Buttons in der Buttonfarbe, sonst in der Textfarbe. In Bedienelementen, die nicht verfügbar sind, sind Symbol und Wort grau.
 - Im Druck erscheinen die Symbole auch dann, wenn im Druckdialog die Hintergrundgrafiken abgeschaltet sind.
 - Ohne CSS verschwinden die Symbole, die Wörter bleiben. Der versteckte Name eines Buttons erscheint dann als Text.
-- Die Symbole stecken als `data:`-Adressen im CSS. Erlaubt eine Website Bilder nur vom eigenen Server, braucht sie in ihrer Sicherheitsregel für Inhalte (Content Security Policy) die Angabe `img-src 'self' data:`.
+- Die Symbole stecken als `data:`-Adressen im CSS. Erlaubt eine Website Bilder nur vom eigenen Server, braucht sie in ihrer Sicherheitsregel für Inhalte (Content Security Policy) die Angabe `img-src 'self' data:`. Das [Häkchen in Bedienelementen](#das-häkchen-in-bedienelementen) erscheint auch ohne diese Angabe.
 
 ## In Apps
 
 Für Aktionen, die es in jeder App gibt, nehmen Apps die Symbole des Systems: SF Symbols auf iOS und Material Symbols in der runden Form (Rounded) auf Android. Menschen kennen sie aus anderen Apps. Unsere eigenen Symbole kommen nur für unsere Bedeutungen dazu: die Arten der Notice, Angaben zur Barrierefreiheit und Symbole aus dem Logo.
 
-| Aktion | Android (Material Symbols) | iOS (SF Symbols) |
+| Aktion oder Zustand | Android (Material Symbols) | iOS (SF Symbols) |
 | --- | --- | --- |
 | Zurück | `arrow_back` | zeichnet die Navigation selbst |
 | Schließen | `close` | `xmark` |
@@ -216,6 +219,8 @@ Für Aktionen, die es in jeder App gibt, nehmen Apps die Symbole des Systems: SF
 | Mehr | `more_vert` | `ellipsis` |
 | Löschen | `delete` | `trash` |
 | Im Browser öffnen | `open_in_new` | `arrow.up.right.square` |
+| Liste aufklappen, am Ende eines Dropdowns (Vorschlag D&#8209;081) | `arrow_drop_down` | `chevron.up.chevron.down` |
+| Ausgewählt: in der Liste eines Dropdowns und auf Android im Knopf eines Switches, der ein Häkchen zeigt (Vorschlag D&#8209;081), in iOS auch in einer Gruppe (Entscheidung D&#8209;069) | `check` | `checkmark` |
 
 - Auch in Apps steht das Wort daneben, wo Platz ist. In der oberen Leiste einer App dürfen außer Schließen, Suchen und Drucken auch Zurück, Teilen und Mehr ohne Wort stehen, so wie es die Systeme vorsehen. Jedes hat dann einen Namen: `contentDescription` in Jetpack Compose, `Label` mit `.labelStyle(.iconOnly)` in SwiftUI.
 - Löschen steht immer mit Wort, denn es vernichtet Daten.
@@ -250,7 +255,11 @@ Diese Zeichen nimmst du nicht:
 - Durchgestrichene Augen oder Personen als Zeichen für eine Einschränkung.
 - Die drei Punkte der Armbinde als Symbol. Sie sind ein Motiv, das wir mit Respekt verwenden (Entscheidung D&#8209;034).
 
-Ein Symbol für Gebärdensprache in Bedienelementen fehlt noch. Die Symbole großer Sammlungen zeigen meist Gebärden der Amerikanischen Gebärdensprache. Für Deutsche Gebärdensprache passen sie deshalb nicht. Wir entwerfen gerade ein eigenes Symbol. Wir nehmen es erst auf, wenn Menschen, die Deutsche Gebärdensprache nutzen, es ohne Wort erkennen und gut finden (Vorschlag D&#8209;080). Bis dahin steht in Bedienelementen nur das Wort „Gebärdensprache“. Wie wir das Symbol prüfen, steht unter [Ein neues Symbol aufnehmen](#ein-neues-symbol-aufnehmen).
+Wir haben ein eigenes Symbol für Gebärdensprache: zwei offene Hände übereinander (Entscheidung D&#8209;080). Es steht in Bedienelementen und in Angaben zur Gebärdensprache (Vorschlag D&#8209;080), etwa auf einem [Toggle Button](/komponenten/toggle-button) unter einem Video, und immer vor dem Wort „Gebärdensprache“. Unser Symbol ersetzt das Logo der BITV&nbsp;2.0 nicht (Vorschlag D&#8209;080): Videos und Seiten in Deutscher Gebärdensprache kennzeichnest du weiterhin mit diesem Logo. Die Symbole für Gebärdensprache aus großen Sammlungen nehmen wir nicht, denn sie zeigen meist Gebärden der Amerikanischen Gebärdensprache.
+
+<figure class="example"><div class="example-stage"><div class="actions"><label class="toggle-button"><input class="toggle-button-control" type="checkbox" checked><span class="icon icon-sign-language" aria-hidden="true"></span>Gebärdensprache</label><label class="toggle-button"><input class="toggle-button-control" type="checkbox"><span class="icon icon-captions" aria-hidden="true"></span>Untertitel</label></div></div><figcaption class="example-caption">Zwei Toggle Buttons: „Gebärdensprache“ ist an, „Untertitel“ ist aus. In einer schmalen Zeile fehlen beide Symbole.</figcaption></figure>
+
+Mit Menschen, die Deutsche Gebärdensprache nutzen, haben wir das Symbol noch nicht getestet. Du darfst es trotzdem schon verwenden (Vorschlag D&#8209;080). Auf Bildschirmen mit normaler Auflösung sind die Finger in einem Button kaum einzeln zu erkennen. Lass das Wort deshalb nie weg.
 
 ## Eigene Symbole
 
@@ -258,7 +267,7 @@ Fehlt ein Symbol, zeichnen wir es selbst, und zwar so, wie die Symbole von [Tabl
 
 <figure class="construction-drawing">
 <div class="construction-drawing-item">
-<svg viewBox="-0.5 -0.5 25 25" role="img" aria-label="Symbol „Hinweis“ auf dem Raster: ein i im Kreis mit Radius 9">
+<svg viewBox="0 0 24 24" role="img" aria-label="Symbol „Hinweis“ auf dem Raster: ein i im Kreis mit Radius 9">
 <path class="construction-drawing-margin" fill-rule="evenodd" d="M0 0H24V24H0ZM2 2V22H22V2Z"/>
 <path class="construction-drawing-grid" d="M0 0V24M1 0V24M2 0V24M3 0V24M4 0V24M5 0V24M6 0V24M7 0V24M8 0V24M9 0V24M10 0V24M11 0V24M12 0V24M13 0V24M14 0V24M15 0V24M16 0V24M17 0V24M18 0V24M19 0V24M20 0V24M21 0V24M22 0V24M23 0V24M24 0V24M0 0H24M0 1H24M0 2H24M0 3H24M0 4H24M0 5H24M0 6H24M0 7H24M0 8H24M0 9H24M0 10H24M0 11H24M0 12H24M0 13H24M0 14H24M0 15H24M0 16H24M0 17H24M0 18H24M0 19H24M0 20H24M0 21H24M0 22H24M0 23H24M0 24H24"/>
 <rect class="construction-drawing-keyline" x="2" y="2" width="20" height="20"/>
@@ -269,7 +278,7 @@ Fehlt ein Symbol, zeichnen wir es selbst, und zwar so, wie die Symbole von [Tabl
 <p>„Hinweis“: Der Kreis liegt auf der Hilfslinie.</p>
 </div>
 <div class="construction-drawing-item">
-<svg viewBox="-0.5 -0.5 25 25" role="img" aria-label="Symbol „Wichtig“ auf dem Raster: Ausrufezeichen in der Sprechblase aus dem Logo">
+<svg viewBox="0 0 24 24" role="img" aria-label="Symbol „Wichtig“ auf dem Raster: Ausrufezeichen in der Sprechblase aus dem Logo">
 <path class="construction-drawing-margin" fill-rule="evenodd" d="M0 0H24V24H0ZM2 2V22H22V2Z"/>
 <path class="construction-drawing-grid" d="M0 0V24M1 0V24M2 0V24M3 0V24M4 0V24M5 0V24M6 0V24M7 0V24M8 0V24M9 0V24M10 0V24M11 0V24M12 0V24M13 0V24M14 0V24M15 0V24M16 0V24M17 0V24M18 0V24M19 0V24M20 0V24M21 0V24M22 0V24M23 0V24M24 0V24M0 0H24M0 1H24M0 2H24M0 3H24M0 4H24M0 5H24M0 6H24M0 7H24M0 8H24M0 9H24M0 10H24M0 11H24M0 12H24M0 13H24M0 14H24M0 15H24M0 16H24M0 17H24M0 18H24M0 19H24M0 20H24M0 21H24M0 22H24M0 23H24M0 24H24"/>
 <rect class="construction-drawing-keyline" x="2" y="2" width="20" height="20"/>
@@ -292,9 +301,41 @@ So sind unsere Symbole gebaut:
 - Kreise mit Radius 9, Punkte als Strich der Länge null mit runden Enden;
 - die Farbe `currentColor`, also die Textfarbe.
 
+Zwei Zeichnungen weichen von dieser Bauweise ab:
+
+- „Gebärdensprache“ ist eine gefüllte Form ohne Strich (Entscheidung D&#8209;080). Das Symbol zeigt zehn Finger. Mit Strichen gezeichnet, würden die Finger ineinanderlaufen. Oben und unten reicht die Form eine halbe Einheit in den Rand (Vorschlag D&#8209;080). So sind die Finger etwas größer.
+- Das Häkchen in Bedienelementen hat einen Strich von 3 statt 2 Einheiten (Entscheidung D&#8209;081). So bleibt es auch in einer Checkbox von 24&#8239;px kräftig. Seine Enden sind rund wie bei allen Symbolen.
+
+<figure class="construction-drawing">
+<div class="construction-drawing-item">
+<svg viewBox="0 0 24 24" role="img" aria-label="Symbol „Gebärdensprache“ auf dem Raster: zwei offene Hände als gefüllte Form">
+<path class="construction-drawing-margin" fill-rule="evenodd" d="M0 0H24V24H0ZM2 2V22H22V2Z"/>
+<path class="construction-drawing-grid" d="M0 0V24M1 0V24M2 0V24M3 0V24M4 0V24M5 0V24M6 0V24M7 0V24M8 0V24M9 0V24M10 0V24M11 0V24M12 0V24M13 0V24M14 0V24M15 0V24M16 0V24M17 0V24M18 0V24M19 0V24M20 0V24M21 0V24M22 0V24M23 0V24M24 0V24M0 0H24M0 1H24M0 2H24M0 3H24M0 4H24M0 5H24M0 6H24M0 7H24M0 8H24M0 9H24M0 10H24M0 11H24M0 12H24M0 13H24M0 14H24M0 15H24M0 16H24M0 17H24M0 18H24M0 19H24M0 20H24M0 21H24M0 22H24M0 23H24M0 24H24"/>
+<rect class="construction-drawing-keyline" x="2" y="2" width="20" height="20"/>
+<g class="construction-drawing-fill"><path d="M7.74 22.19A.74 .74 0 0 0 8.77 22.37A.74 .74 0 0 0 8.96 21.34L6.87 18.23A.45 .45 0 0 1 6.95 17.64A.45 .45 0 0 1 7.55 17.67L10.86 20.97A.74 .74 0 0 0 11.91 20.97A.74 .74 0 0 0 11.91 19.92L8.67 16.69A.45 .45 0 0 1 8.65 16.08A.45 .45 0 0 1 9.25 16.01L13.33 18.92A.74 .74 0 0 0 14.37 18.74A.74 .74 0 0 0 14.19 17.7L10.35 14.96A.45 .45 0 0 1 10.23 14.37A.45 .45 0 0 1 10.81 14.2L14.72 16.11A.74 .74 0 0 0 15.71 15.76A.74 .74 0 0 0 15.37 14.77L9.75 12.03A.74 .74 0 0 1 9.34 11.31A.74 .74 0 0 1 9.85 10.65L11.13 10.24A.82 .82 0 0 0 11.65 9.2A.82 .82 0 0 0 10.61 8.69L3.49 11.11A1.93 1.93 0 0 0 2.36 12.12L2.08 12.71A1.93 1.93 0 0 0 2.27 14.67L3.4 16.22Z"/><path d="M21.62 11.05A.74 .74 0 0 0 22.06 10.1A.74 .74 0 0 0 21.11 9.64L17.57 10.86A.45 .45 0 0 1 17.02 10.63A.45 .45 0 0 1 17.2 10.06L21.25 7.72A.74 .74 0 0 0 21.52 6.7A.74 .74 0 0 0 20.5 6.43L16.54 8.72A.45 .45 0 0 1 15.95 8.59A.45 .45 0 0 1 16.04 7.99L19.9 4.8A.74 .74 0 0 0 20 3.75A.74 .74 0 0 0 18.96 3.65L15.31 6.65A.45 .45 0 0 1 14.71 6.62A.45 .45 0 0 1 14.69 6.01L17.55 2.73A.74 .74 0 0 0 17.47 1.68A.74 .74 0 0 0 16.42 1.76L13.22 5.44A1.27 1.27 0 0 1 11.91 5.82A1.27 1.27 0 0 1 11.02 4.78L10.88 3.78A.82 .82 0 0 0 10.06 3.08A.82 .82 0 0 0 9.25 3.8L8.81 7.45A.35 .35 0 0 0 9.27 7.82L10.21 7.5A2.07 2.07 0 0 1 12.73 8.54A2.07 2.07 0 0 1 12.04 11.17A.35 .35 0 0 0 12.08 11.78L15.24 13.31A.35 .35 0 0 0 15.51 13.33Z"/></g>
+</svg>
+<p>„Gebärdensprache“: eine gefüllte Form. Oben und unten ragt je ein Finger über die Hilfslinie.</p>
+</div>
+<div class="construction-drawing-item">
+<svg viewBox="0 0 24 24" role="img" aria-label="Häkchen auf dem Raster, mit einem Strich von drei Einheiten und runden Enden">
+<path class="construction-drawing-margin" fill-rule="evenodd" d="M0 0H24V24H0ZM2 2V22H22V2Z"/>
+<path class="construction-drawing-grid" d="M0 0V24M1 0V24M2 0V24M3 0V24M4 0V24M5 0V24M6 0V24M7 0V24M8 0V24M9 0V24M10 0V24M11 0V24M12 0V24M13 0V24M14 0V24M15 0V24M16 0V24M17 0V24M18 0V24M19 0V24M20 0V24M21 0V24M22 0V24M23 0V24M24 0V24M0 0H24M0 1H24M0 2H24M0 3H24M0 4H24M0 5H24M0 6H24M0 7H24M0 8H24M0 9H24M0 10H24M0 11H24M0 12H24M0 13H24M0 14H24M0 15H24M0 16H24M0 17H24M0 18H24M0 19H24M0 20H24M0 21H24M0 22H24M0 23H24M0 24H24"/>
+<rect class="construction-drawing-keyline" x="2" y="2" width="20" height="20"/>
+<g class="construction-drawing-stroke" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m7.4 12.75 2.5 2.5 6.7-6.7"/></g>
+<g class="construction-drawing-path" fill="none"><path d="m7.4 12.75 2.5 2.5 6.7-6.7"/></g>
+</svg>
+<p>Das Häkchen: Der Strich ist 3&nbsp;Einheiten breit, das Raster so groß wie das Kästchen einer Checkbox.</p>
+</div>
+<figcaption>Die beiden Ausnahmen auf demselben Raster.</figcaption>
+</figure>
+
 Spitze Formen wie das Dreieck von „Achtung“ dürfen mit der halben Strichbreite in den Rand ragen, damit sie nicht kleiner wirken als ein Kreis. Ihr Pfad, die Mitte des Strichs, reicht nie in den Rand.
 
 Ein Symbol aus der Form des Logos folgt dem Vorbild „Wichtig“: Es überträgt die Form vereinfacht auf das Raster. Im Logo steht der Fuß getrennt vom Ring. Im Symbol hängt er am Kreis, denn bei 18 bis 24&#8239;px schließt sich eine so schmale Lücke, oder der Fuß wirkt wie ein loser Strich. Das Logo selbst und die drei Punkte der Armbinde werden nie zum Symbol.
+
+### Das Häkchen in Bedienelementen
+
+Das Häkchen einer ausgewählten Checkbox gehört zum Bedienelement und ist kein Symbol, das du selbst neben ein Wort stellst. Dasselbe Häkchen steht in der offenen Liste eines [Dropdowns](/komponenten/dropdown) und in Toggle Buttons, Segmenten und Switches, wenn sie ein Häkchen zeigen (Entscheidung D&#8209;081). Wie es gezeichnet ist, siehst du im Abschnitt [Eigene Symbole](#eigene-symbole). Eine eigene Klasse für dein HTML hat das Häkchen nicht: Die Bedienelemente zeichnen es selbst. Willst du zeigen, dass etwas erledigt ist, nimmst du das Symbol „Erledigt“.
 
 ### Ein neues Symbol aufnehmen
 
@@ -310,13 +351,13 @@ Ein Symbol aus der Form des Logos folgt dem Vorbild „Wichtig“: Es überträg
 
 Die meisten Symbole zeichnen wir nicht selbst. Sie stammen aus [Tabler Icons](https://tabler.io/icons), einer freien Sammlung mit rund 5.700 Symbolen (Stand: Dezember 2026). Für Tabler spricht:
 
-- Unsere eigenen Symbole folgen derselben Bauweise: Raster aus 24 Einheiten, Strich 2, runde Enden, Kreise mit Radius 9. Unsere fünf Symbole für Status passen ohne Änderung dazu.
+- Bis auf „Gebärdensprache“ folgen unsere eigenen Symbole derselben Bauweise: Raster aus 24 Einheiten, Strich 2, runde Enden, Kreise mit Radius 9. Unsere fünf Symbole für Status passen ohne Änderung dazu.
 - Unter den Sammlungen mit Strichsymbolen hat Tabler die meisten Symbole zur Barrierefreiheit, etwa für Brailleschrift, Audiodeskription und Schriftgröße.
 - Die Lizenz ist frei (<span lang="en">MIT</span>), die Sammlung wird gepflegt, und es gibt sie als Paket für Vue.
 
 Die zweite Wahl wäre Lucide. Sie hat weniger Symbole zur Barrierefreiheit und größere Kreise, sodass unsere Symbole daneben kleiner wirken. Außerdem gehört Lucide zum Standardbaukasten vieler KI-Werkzeuge.
 
-Das CSS enthält nicht alle 5.700 Symbole, sondern nur die aus unserer Liste. Alle zusammen machen es komprimiert um etwa 2&#8239;KB größer. Die <span lang="en">MIT-</span>Lizenz verlangt, den Lizenzhinweis mitzuliefern. Das CSS-Paket und das Symbol-Paket legen ihn als `LICENSES/tabler-icons.txt` bei, und das CSS nennt Tabler in seinem ersten Kommentar. Neue Versionen schlägt das Werkzeug Dependabot jede Woche vor (Entscheidung D&#8209;031). Ändert sich dabei ein Symbol, zeigt der Test des Systems das an.
+Das CSS enthält nicht alle 5.700 Symbole, sondern nur die aus unserer Liste. Zusammen machen sie das komprimierte CSS um etwa 3&#8239;KB größer. Die <span lang="en">MIT-</span>Lizenz verlangt, den Lizenzhinweis mitzuliefern. Das CSS-Paket und das Symbol-Paket legen ihn als `LICENSES/tabler-icons.txt` bei, und das CSS nennt Tabler in seinem ersten Kommentar. Neue Versionen schlägt das Werkzeug Dependabot jede Woche vor (Entscheidung D&#8209;031). Ändert sich dabei ein Symbol, zeigt der Test des Systems das an.
 
 Der Verein hat beschlossen (Entscheidung D&#8209;048): Tabler als Bibliothek, die Symbole ohne Wort, die Größen und die Regeln für Apps.
 

@@ -22,18 +22,28 @@
  * not available stays filled, in a gray that differs from an empty one and from the page by 3 : 1
  * (D-078); on paper and in contrast themes, where no checkbox has a fill, its check mark remains, as
  * the dot of a radio button does everywhere. The bar beside a group with an error is one piece at
- * every scaling of the screen. What assistive technology receives is read from the browser's
- * accessibility tree.
+ * every scaling of the screen. Every control that shows a check mark – a checkbox, a toggle button, a
+ * segment, a switch whose author wants one and the open list of a dropdown – shows the same one, and a
+ * picture shows it as it is drawn, with round ends and without a hole. In contrast themes, where
+ * browsers color controls themselves, no checkbox, radio button, switch or field keeps the frame of the
+ * pointer or of the focus once both have left. What assistive technology receives is read from the
+ * browser's accessibility tree.
  *
  * @module
  */
+import { readFileSync } from 'node:fs'
 import { expect, test, type Locator, type Page } from '@playwright/test'
+import { checkPaintedMark } from './check-mark'
 import { computed, luminance, painted, ratio } from './contrast'
 import { setTextSize, TEXT_SPACING } from './reader-settings'
 import { ROUTES } from './routes'
+import { openWithStyles } from './samples'
 
 /** The pages that show groups of choices in their examples. */
 const CHOICE_ROUTES = ['/komponenten/checkbox', '/komponenten/radio-button']
+
+/** The page of the switch, whose rows are targets like those of a checkbox (switch.e2e.spec.ts tests the rest). */
+const SWITCH = '/komponenten/switch'
 
 /** Text as a screen reader gets it: whitespace collapsed, ends trimmed. */
 const normalize = (text: string | null | undefined) => (text ?? '').replace(/\s+/g, ' ').trim()
@@ -68,7 +78,8 @@ async function readGroups(page: Page) {
           error: text(group.querySelector(':scope > .field-error')),
           inputs: inputs.map((input, position) => ({
             position,
-            type: input.type,
+            // What a screen reader should announce: a switch is a checkbox with a role of its own.
+            type: input.getAttribute('role') ?? input.type,
             name: input.name,
             ariaRequired: input.getAttribute('aria-required') === 'true',
             ariaInvalid: input.getAttribute('aria-invalid'),
@@ -122,16 +133,18 @@ async function readGroups(page: Page) {
 test('every group of choices is named by its question, every choice by its words, and both are described by their hints', async ({
   page,
 }) => {
-  const seen = { checkbox: 0, radio: 0, errors: 0, single: 0, disabled: 0 }
+  const seen = { checkbox: 0, radio: 0, switch: 0, errors: 0, single: 0, disabled: 0 }
   for (const route of ROUTES) {
     await page.goto(route)
     if ((await page.locator('main .field-group').count()) === 0) continue
     for (const group of await readGroups(page)) {
       const where = `${route}: group „${group.legend}“`
-      const radios = group.inputs.every(({ type }) => type === 'radio')
       expect(group.inputs.length, where).toBeGreaterThan(0)
-      expect(radios || group.inputs.every(({ type }) => type === 'checkbox'), `${where}: one kind of input`).toBe(true)
-      const single = !radios && group.inputs.length === 1
+      const kind = group.inputs[0].type
+      expect(['checkbox', 'radio', 'switch'], `${where}: kind of its inputs`).toContain(kind)
+      expect(group.inputs.every(({ type }) => type === kind), `${where}: one kind of input`).toBe(true)
+      const radios = kind === 'radio'
+      const single = kind === 'checkbox' && group.inputs.length === 1
       expect(group.ax.role, where).toBe(radios ? 'radiogroup' : 'group')
       expect(group.ax.name, where).toBe(group.legend)
       // Only radio groups tell of an error themselves; a single checkbox carries everything. A group
@@ -149,6 +162,12 @@ test('every group of choices is named by its question, every choice by its words
         expect(group.ax.invalid, `${where}: invalid`).toBe(group.error ? 'true' : 'false')
         expect(new Set(group.inputs.map(({ name }) => name)).size, `${where}: one name for all`).toBe(1)
         seen.radio += 1
+      } else if (kind === 'switch') {
+        // Switches are settings, not questions (docs/komponenten/switch.md): nobody has to answer them,
+        // and nothing about them can be wrong.
+        expect(group.optional, `${where}: „(freiwillig)“`).toBe(false)
+        expect(group.error, `${where}: an error message`).toBe('')
+        seen.switch += 1
       } else {
         seen.checkbox += 1
       }
@@ -168,7 +187,8 @@ test('every group of choices is named by its question, every choice by its words
         }
         const description = radios || input.disabled ? [input.hint] : single ? [group.hint, group.error, input.hint] : [group.error, input.hint]
         expect(input.ax.description, `${choice}: description`).toBe(normalize(description.join(' ')))
-        if (!radios && !input.disabled) {
+        if (kind === 'switch') expect(input.ariaInvalid, `${choice}: aria-invalid`).toBeNull()
+        if (kind === 'checkbox' && !input.disabled) {
           // Every checkbox reports whether its group has an error, and says „false“ until then.
           expect(input.ariaInvalid, `${choice}: aria-invalid`).toBe(group.error ? 'true' : 'false')
           expect(input.ax.invalid, `${choice}: invalid in the tree`).toBe(group.error ? 'true' : 'false')
@@ -184,6 +204,7 @@ test('every group of choices is named by its question, every choice by its words
   }
   expect(seen.checkbox).toBeGreaterThan(1)
   expect(seen.radio).toBeGreaterThan(1)
+  expect(seen.switch).toBeGreaterThan(1)
   expect(seen.errors).toBeGreaterThan(1)
   expect(seen.single).toBeGreaterThan(0)
   expect(seen.disabled).toBeGreaterThan(1)
@@ -404,7 +425,7 @@ for (const mode of MODES) {
           return [
             style.backgroundColor,
             style.borderTopColor,
-            getComputedStyle(element, '::before').borderBottomColor,
+            getComputedStyle(element, '::before').borderTopColor,
             words.color,
             style.opacity,
             words.opacity,
@@ -471,14 +492,14 @@ for (const setting of TARGET_SETTINGS) {
     if ('textSize' in setting) await setTextSize(page, setting.textSize)
     let checked = 0
     let wrapped = 0
-    for (const route of CHOICE_ROUTES) {
+    for (const route of [...CHOICE_ROUTES, SWITCH]) {
       await page.goto(route)
       if ('spacing' in setting) await page.addStyleTag({ content: TEXT_SPACING })
       const lists = await page.locator('main .field-choices').evaluateAll((elements) =>
         elements
           .filter((list) => !list.closest('[inert]'))
           .map((list) =>
-            [...list.querySelectorAll(':scope > .field-choice')].map((label) => {
+            [...list.querySelectorAll(':scope > :is(.field-choice, .switch)')].map((label) => {
               // Points across the whole target: what a click there reaches. Each point is scrolled
               // into the window first, because a label with many lines can be taller than it.
               const covered = []
@@ -511,6 +532,9 @@ for (const setting of TARGET_SETTINGS) {
                 height: box.height,
                 covered,
                 offset: control.top + control.height / 2 - firstCenter,
+                // In a window narrower than 20 rem the words of a switch stand below its stripe.
+                stacked: label.matches('.switch') && matchMedia('(width < 20rem)').matches,
+                below: control.bottom <= top + 1,
                 lines: new Set(lines.map((rect) => Math.round(rect.top))).size,
               }
             }),
@@ -522,7 +546,8 @@ for (const setting of TARGET_SETTINGS) {
           expect(choice.height, `${where}: height`).toBeGreaterThanOrEqual(43.5)
           expect(choice.width, `${where}: width`).toBeGreaterThanOrEqual(43.5)
           expect(choice.covered, `${where}: points of the target that another element covers`).toEqual([])
-          expect(Math.abs(choice.offset), `${where}: control beside the first line`).toBeLessThanOrEqual(2)
+          if (choice.stacked) expect(choice.below, `${where}: words below the control`).toBe(true)
+          else expect(Math.abs(choice.offset), `${where}: control beside the first line`).toBeLessThanOrEqual(2)
           if (index > 0) expect(choice.top - list[index - 1].bottom, `${where}: room to the one before`).toBeGreaterThanOrEqual(7.5)
           if (choice.lines > 1) wrapped += 1
           checked += 1
@@ -551,10 +576,10 @@ async function readMarks(page: Page, hover = false) {
       return {
         background: style.backgroundColor,
         border: style.borderTopColor,
-        // The check mark is drawn by the borders at the end of the block and the start of the
-        // line, the dot by a border all around.
-        mark: mark.borderBottomColor,
-        markWidth: parseFloat(mark.borderBottomWidth),
+        // Borders draw both: one as high as its box, which a shape clips to the check mark, and one
+        // all around for the dot.
+        mark: mark.borderTopColor,
+        markWidth: parseFloat(mark.borderTopWidth),
         page: getComputedStyle(document.body).backgroundColor,
       }
     })
@@ -595,7 +620,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
         probe.remove()
         return {
           border: getComputedStyle(input).borderTopColor,
-          mark: getComputedStyle(input, '::before').borderBottomColor,
+          mark: getComputedStyle(input, '::before').borderTopColor,
           highlight,
           canvasText,
         }
@@ -620,5 +645,161 @@ for (const hover of [false, true]) {
       expect(mark.mark, where).not.toBe(mark.background)
       expect(mark.border, where).toBe(text)
     }
+  })
+}
+
+/** Every control that says „on“ or „chosen“ with a check mark: its page, itself and what draws the mark. */
+const CHECK_MARKS = [
+  { route: '/komponenten/checkbox', control: '.field-checkbox:checked', pseudo: '::before' },
+  {
+    route: '/komponenten/toggle-button',
+    control: '.toggle-button:has(> :checked):not(.toggle-button-without-check-mark, :has(> .icon))',
+    pseudo: '::before',
+  },
+  {
+    route: '/komponenten/segmented-button',
+    control:
+      '.segment:has(> :checked):not(.segmented-button-without-check-mark *, :has(> .icon, > .visually-hidden))',
+    pseudo: '::before',
+  },
+  { route: SWITCH, control: '.switch-with-check-mark > .switch-control:checked', pseudo: '::after' },
+  { route: '/komponenten/dropdown', control: '.demo-option-chosen', pseudo: '::before' },
+  { route: '/komponenten/dropdown', control: 'option:checked:not([value=""])', pseudo: '::checkmark' },
+]
+
+/** The outline of the check mark as the package writes it; a unit test holds it to the drawing. */
+const OUTLINE = readFileSync(new URL('../../packages/css/icons.css', import.meta.url), 'utf8').match(
+  /@utility check-mark-shape \{\s*clip-path: (polygon\([^)]*\));/,
+)![1]
+
+test('the check mark is painted as it is drawn, with round ends, and without a hole at any size', ({ browser, baseURL }) =>
+  checkPaintedMark(browser, baseURL))
+
+test('one check mark, equally large and strong, on every control that shows one', async ({ page }) => {
+  const drawn: string[] = []
+  for (const { route, control, pseudo } of CHECK_MARKS) {
+    await page.goto(route)
+    if (pseudo === '::checkmark') {
+      // The list draws its marks once it is open.
+      await page.locator('#dropdown-bundesland').selectOption({ index: 5 })
+      await page.locator('#dropdown-bundesland').focus()
+      await page.keyboard.press('Space')
+    }
+    const marks = await page.locator(`main :is(${control})`).evaluateAll(
+      (elements, name) =>
+        elements
+          .filter((element) => element.checkVisibility())
+          .map((element) => {
+            const style = getComputedStyle(element, name)
+            const size = parseFloat(getComputedStyle(document.documentElement).fontSize) * 1.5
+            const drawn = parseFloat(style.width)
+            const part = (value: string) => Math.round((parseFloat(value) / drawn) * 1000) / 1000
+            // Browsers round a border down to whole pixels.
+            const fills = drawn - parseFloat(style.borderTopWidth) < 1
+            return {
+              where: `„${(element.closest('label') ?? element).textContent!.trim().slice(0, 40)}“`,
+              whole: drawn === size,
+              // In a line as narrow as on a phone at 200 % text, toggle buttons and segments draw it smaller.
+              narrow: Boolean(element.closest('.demo-column-narrowest')),
+              shape: [
+                // Its width and height hold its border; if they did not, equal ones would draw it larger.
+                style.boxSizing,
+                `height ${part(style.height)}`,
+                // One border: several would meet in the middle, where rounding leaves a hole.
+                `one border ${fills ? 'fills it' : `of ${style.borderTopWidth}`}`,
+                `other sides ${style.borderBottomWidth} ${style.borderLeftWidth} ${style.borderRightWidth}`,
+                `turned ${style.rotate}`,
+                `drawn ${style.content !== 'none'}`,
+                style.clipPath,
+              ].join(', '),
+            }
+          }),
+      pseudo,
+    )
+    expect(marks.length, `${route}: ${control} with a check mark`).toBeGreaterThan(0)
+    for (const mark of marks) {
+      expect(mark.whole || mark.narrow, `${route}: ${mark.where} has a mark of full size`).toBe(true)
+      drawn.push(mark.shape)
+    }
+  }
+  // As the browser writes the outline of the package.
+  const outline = await page.evaluate((shape) => {
+    const probe = document.createElement('span')
+    probe.style.clipPath = shape
+    document.body.append(probe)
+    const { clipPath } = getComputedStyle(probe)
+    probe.remove()
+    return clipPath
+  }, OUTLINE)
+  expect([...new Set(drawn)], 'the shapes of all check marks').toEqual([
+    `border-box, height 1, one border fills it, other sides 0px 0px 0px, turned none, drawn true, ${outline}`,
+  ])
+})
+
+/** Every control whose frame the browser colors itself in contrast themes, on a page that does not scroll. */
+const CONTROLS = `
+  <main class="form" style="padding: 2rem">
+    <div class="field">
+      <label class="field-label" for="text">Name</label>
+      <input class="field-input" id="text">
+    </div>
+    <div class="field">
+      <label class="field-label" for="area">Nachricht</label>
+      <textarea class="field-input" id="area" rows="2"></textarea>
+    </div>
+    <div class="field-choices">
+      <label class="field-choice"><input class="field-checkbox" type="checkbox" id="checkbox">Programm</label>
+      <label class="field-choice"><input class="field-radio" type="radio" name="radio" id="radio">Vor Ort</label>
+      <label class="field-choice"><input class="field-radio" type="radio" name="radio">Per Videotelefonie</label>
+      <label class="switch"><input class="switch-control" type="checkbox" role="switch" id="switch">Untertitel</label>
+    </div>
+  </main>`
+
+for (const colorScheme of ['light', 'dark'] as const) {
+  test(`in a ${colorScheme} contrast theme no control keeps the frame of the pointer or of the focus once both have left`, async ({
+    browser,
+  }) => {
+    const context = await browser.newContext({ colorScheme, forcedColors: 'active' })
+    const page = await context.newPage()
+    let middle: [number, number] = [0, 0]
+    await openWithStyles(page, CONTROLS)
+    const deleted = () => page.keyboard.press('A').then(() => page.keyboard.press('Backspace'))
+    for (const [id, use] of [
+      ['text', deleted],
+      ['area', deleted],
+      // Switched on by the click below, and off again.
+      ['checkbox', () => page.mouse.click(...middle)],
+      ['switch', () => page.mouse.click(...middle)],
+      // Chosen by the click below; the next one takes its place.
+      ['radio', () => page.keyboard.press('ArrowDown')],
+    ] as [string, () => Promise<void>][]) {
+      const { x, y, width, height } = (await page.locator(`#${id}`).boundingBox())!
+      middle = [x + 12, y + 12]
+      // Only a picture shows it: the computed colors are right while Chromium still paints the old ones.
+      const picture = () =>
+        page.screenshot({
+          clip: { x: x - 4, y: y - 4, width: Math.min(width, 80) + 8, height: height + 8 },
+        })
+      const beside = () => page.mouse.click(2, 2)
+      await beside()
+      const rest = await picture()
+      const away = () => page.mouse.move(2, 2)
+      for (const [how, leave] of [
+        ['the Tab key, then the pointer', () => page.keyboard.press('Tab').then(picture).then(away)],
+        ['the pointer, then a click beside it', () => away().then(beside)],
+      ] as [string, () => Promise<void>][]) {
+        await beside()
+        await page.mouse.move(...middle)
+        await picture()
+        await page.mouse.click(...middle)
+        await use()
+        expect((await picture()).equals(rest), `${id}: it answers`).toBe(false)
+        await leave()
+        await expect
+          .poll(async () => (await picture()).equals(rest), `${id}: as before, left with ${how}`)
+          .toBe(true)
+      }
+    }
+    await context.close()
   })
 }

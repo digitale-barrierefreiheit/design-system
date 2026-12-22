@@ -56,6 +56,7 @@ test('an element inside a word leaves no gap: in a kicker as it is, in a control
       'toggle-button': `<div class="actions"><label class="toggle-button"><input class="toggle-button-control" type="checkbox" checked>${label}</label></div>`,
       segment: `<fieldset class="segmented-button"><legend>Für</legend><label class="segment"><input class="segment-control" type="radio" name="wort"><span class="icon icon-mail" aria-hidden="true"></span>${label}</label><label class="segment"><input class="segment-control" type="radio" name="wort"><span class="icon icon-phone" aria-hidden="true"></span>Vereine</label></fieldset>`,
       'field-choice': `<label class="field-choice"><input class="field-checkbox" type="checkbox">${label}</label>`,
+      switch: `<label class="switch"><input class="switch-control" type="checkbox" role="switch">${label}</label>`,
     }
     const found: Record<string, number> = {}
     for (const [name, html] of Object.entries(examples)) {
@@ -74,7 +75,7 @@ test('an element inside a word leaves no gap: in a kicker as it is, in a control
     }
     return found
   })
-  expect(Object.keys(gaps)).toHaveLength(8)
+  expect(Object.keys(gaps)).toHaveLength(9)
   // The drawn colon is about 0.3 em wide; the gap of a flex box would add at least 0.8 em.
   for (const [name, gap] of Object.entries(gaps)) {
     expect(gap, `${name}: from „Autor“ to „innen“ in em`).toBeGreaterThan(0.1)
@@ -144,9 +145,9 @@ for (const [width, textSize] of [
   })
 }
 
-test('a spaced en dash never starts a line', async ({ page }) => {
-  // The build joins the dash to the word before it with a no-break space, in Markdown and in raw
-  // HTML (config.ts); a plain space before it would let the dash start the next line.
+test('neither a spaced en dash nor the points for words left out start a line', async ({ page }) => {
+  // The build joins both to the word before them with a no-break space, in Markdown and in raw HTML
+  // (config.ts); a plain space before them would let them start the next line.
   for (const route of ROUTES) {
     await page.goto(route)
     const loose = await page.evaluate(() => {
@@ -155,12 +156,12 @@ test('a spaced en dash never starts a line', async ({ page }) => {
       for (let node = walker.nextNode(); node; node = walker.nextNode()) {
         if (node.parentElement?.closest('pre, code, script, style')) continue
         const text = node.textContent ?? ''
-        const index = text.indexOf(' \u2013 ')
+        const index = text.search(/ (?:\u2013 |\u2026)/)
         if (index >= 0) found.push(text.slice(Math.max(0, index - 20), index + 20))
       }
       return found
     })
-    expect(loose, `${route}: en dashes after a plain space`).toEqual([])
+    expect(loose, `${route}: en dashes and points after a plain space`).toEqual([])
   }
 })
 

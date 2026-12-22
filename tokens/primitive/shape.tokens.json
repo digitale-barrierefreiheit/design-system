@@ -3,15 +3,15 @@
     "$type": "dimension",
     "$description": "Corners. Most surfaces are crisp; roundness is reserved for things that are round in the logo (dots, stripe ends).",
     "none": { "$value": { "value": 0, "unit": "rem" } },
-    "control": { "$value": { "value": 0, "unit": "rem" }, "$description": "Text fields and checkboxes: crisp, like most surfaces (D-069)." },
-    "dot": { "$value": { "value": 999, "unit": "px" }, "$description": "Circles like the dots beside the stripes of the logo: radio buttons and their dot (D-069)." },
-    "stripe": { "$value": { "value": 999, "unit": "px" }, "$description": "The rounded end of the logo's stripes: a half circle at any height. The stripes of the kicker and of key figures round their leading end." },
+    "control": { "$value": { "value": 0, "unit": "rem" }, "$description": "Text fields, text areas, dropdowns and checkboxes: crisp, like most surfaces (D-069)." },
+    "dot": { "$value": { "value": 999, "unit": "px" }, "$description": "Circles like the dots beside the stripes of the logo: radio buttons and their dot (D-069), the knob of a switch (D-081, proposed)." },
+    "stripe": { "$value": { "value": 999, "unit": "px" }, "$description": "The rounded end of the logo's stripes: a half circle at any height. The stripes of the kicker and of key figures round their leading end; the track of a switch, which points in no direction, rounds both ends (D-081, proposed)." },
     "button-end": { "$value": { "value": 1.5, "unit": "rem" }, "$description": "The rounded end of buttons and calls to action, half their minimum height (3 rem): on one line a half circle like the end of a stripe, on several lines rounded corners that leave the words whole. Buttons round the end they point to (D-026): the trailing end by default, the leading end for backward actions, both ends for actions without a direction." }
   },
   "border": {
     "$type": "dimension",
     "hairline": { "$value": { "value": 1, "unit": "px" } },
-    "control": { "$value": { "value": 2, "unit": "px" }, "$description": "Borders of inputs and secondary buttons (≥ 3:1 contrast)." },
+    "control": { "$value": { "value": 2, "unit": "px" }, "$description": "Borders of inputs, switches and secondary buttons (≥ 3:1 contrast)." },
     "accent": { "$value": { "value": 4, "unit": "px" } }
   },
   "shadow": {

@@ -264,14 +264,34 @@ The association lets the agent draft one (D-080). What the drafts rest on:
 - **What Deaf people say about it.** In a small study with interviews, Deaf people preferred hands to the slashed ear: "use our hands as a symbol of sign language would be much better"; "hand symbols are more relevant" ([Swannack and Macdonald 2015](https://journals.uct.ac.za/index.php/UR/article/download/35/75), UR@UCT 1(1), [doi:10.15641/ur-at-uct.v1i1.35](https://doi.org/10.15641/ur-at-uct.v1i1.35)). Weak: nine interviews face to face and some online, most of them in South Africa, none said to be from Germany. The Canadian Association of the Deaf suggests "a pair of hands making the sign for “Sign”" ([position of 2015](https://web.archive.org/web/20230321211639/https://cad.ca/issues-positions/universal-symbols-of-access/); see 4.2).
 - **What the sets draw.** Health Icons calls its symbol `american-sign-language`; Material's `sign_language` draws each finger as one stroke and hides part of the second hand behind the first. The second idea solves the space problem at 24 units and is not tied to one language.
 
-**What failed.** A palm with five equal rays read as a sun, a flower or a hemp leaf; outlines around each finger closed at 24 px; two hands from the side with all fingers parallel ran together at 24 px. Two upright hands beside each other, our first draft, come close to the German sign for applause, two raised open hands that turn ([DGS-Korpus, type 15474](https://www.sign-lang.uni-hamburg.de/meinedgs/types/type15474_de.html); inference of the a11y-auditor): the number of hands alone does not carry the meaning, the way they are held does too. What works: each finger is one stroke of 2 units, all strokes keep at least 1 unit of room between them, the fingers of the two hands fan out at angles of their own, and the palm is an open contour.
+**What failed.** A palm with five equal rays read as a sun, a flower or a hemp leaf; outlines around each finger closed at 24 px; two hands from the side with all fingers parallel ran together at 24 px. Two upright hands beside each other, our first draft, come close to the German sign for applause, two raised open hands that turn ([DGS-Korpus, type 15474](https://www.sign-lang.uni-hamburg.de/meinedgs/types/type15474_de.html); inference of the a11y-auditor): the number of hands alone does not carry the meaning, the way they are held does too. What kept the lines apart: each finger one stroke of 2 units, at least 1 unit of room between all strokes, fingers that fan out at angles of their own, and a palm as an open contour. That made drafts A and B legible, but not good (see below).
 
-**Drafts** (`icons/proposals/`, on the grid of the set; no build reads them, and the manual does not show them):
+**The first two drafts**, both in lines, were rejected by the association on 22 December 2026 ("Both symbols aren't very well"); the git history keeps them (commit 3c54930):
 
-- **A, two hands** (`sign-language-two-hands.svg`): seen from the side, one above the other, both thumbs up; the front hand with five fingers, the back hand with the four that the front one leaves visible. Two open hands as in the signs, held as in the BITV logo and the ISO symbol – the lower hand in front, its thumb over the upper hand, with lines of its own –, and the offset hints at the movement. It never stands in the place of the BITV logo. Against it: many lines in a small space; in a button on a screen with one pixel per CSS px its fingers are hard to tell apart.
-- **B, one hand** (`sign-language-speech-bubble.svg`): its edge and palm take up the foot, the gap and part of the arc of the speech bubble of the logo. The easiest to read as a hand, at every size. Against it: it needs an exception, because the foot belongs to voices and to the one symbol „Wichtig“ (D-035, D-048), where it hangs on the circle; one raised hand can also mean „stop“ or „hello“ (in German Sign Language, too, one raised hand waves, [type 14910](https://www.sign-lang.uni-hamburg.de/meinedgs/types/type14910_de.html), or, with its fingers closed, says „Stopp“, [type 15376](https://www.sign-lang.uni-hamburg.de/meinedgs/types/type15376_de.html)), and sign language is not signed with one flat hand held still.
+- **A, two hands** (`sign-language-two-hands.svg`): seen from the side, one above the other, both thumbs up; the front hand with five fingers, the back hand with the four that the front one leaves visible. Each finger was one line, which makes a hand look like a rake (our reading; the association gave no reasons), and in a button on a screen with one pixel per CSS px the fingers were hard to tell apart.
+- **B, one hand** (`sign-language-speech-bubble.svg`): its edge and palm took up the foot, the gap and part of the arc of the speech bubble of the logo. The easiest to read as a hand, but one raised hand can also mean „stop“ or „hello“ (in German Sign Language, too, one raised hand waves, [type 14910](https://www.sign-lang.uni-hamburg.de/meinedgs/types/type14910_de.html), or, with its fingers closed, says „Stopp“, [type 15376](https://www.sign-lang.uni-hamburg.de/meinedgs/types/type15376_de.html)), and sign language is not signed with one flat hand held still.
 
-Both were redrawn after the review by the design-critic on the same day. Recommendation: A. No Deaf person has seen either draft; before one joins the set, people who use German Sign Language should recognize it without the word and find it good.
+**The third draft** follows the picture that the association sent instead: two open hands seen from the side, one above the other, solid, with fingers apart. The association adopted it the same day ("Looks good! We take it."); it is `icons/own/sign-language.svg` now, `icon-sign-language` in markup.
+
+- **Solid, because ten fingers leave no room for lines.** In outlines each finger needs a line on both sides and a gap to the next one. At 24 units they ran together, and what remained at the size of a button were two raised thumbs: a sign that people know, with another meaning. Solid fingers with gaps between them stay apart. All other symbols of the set are drawn in lines, so this one is an exception to D-048 (decided in D-080). The manifest marks it with `"drawing": "solid"` and the decision; `scripts/build-icons.mjs` lets nothing solid pass without one.
+- **A drawing of its own.** The author and the licence of the picture are unknown. Laid over each other in the same size, our first version in outlines shared 90 % of its area with it, far too close; it was discarded. The adopted drawing shares 55 %, no more than two hand symbols that have nothing to do with each other (60 %). What both have in common – two open hands from the side – is the pose of the signs themselves and of the official logos above.
+- **It never stands in the place of the BITV logo**, because we do not redraw signs of others.
+
+No Deaf person has seen the symbol yet. When people who use German Sign Language can be asked, also from Austria and Switzerland, whose sign languages differ, four questions wait for them in D-080. Until then the symbol never stands without its word.
+
+### 4.5 The check mark of controls (added 22 December 2026)
+
+The check mark of a checkbox had square ends, because two borders of a turned box drew it, while every symbol of the set has round ones. The association chose round ends (D-081). The check mark of the set (Tabler `check`) is too thin for that: its line of 2 units is 2 px in a checkbox of 24 px, where the frame alone is 2 px wide. Our own drawing, `icons/own/check-mark.svg`, stands on the same grid with a line of 3 units.
+
+Three ways to draw it with CSS, measured in Chrome on 22 December 2026:
+
+| | Prints without a setting | Contrast themes | Security policy without `img-src data:` |
+| --- | --- | --- | --- |
+| The border of a box, clipped to the outline of the mark (`clip-path: polygon()`) | yes | drawn in the system colors | shows |
+| A mask with the drawing, painted with a background | no, it needs `print-color-adjust: exact` | vanishes, it needs system colors in words | vanishes |
+| A background picture | no, it needs `print-color-adjust: exact` | keeps its color, dark on a dark theme | vanishes |
+
+The first way was taken, because on paper and in contrast themes the check mark alone says that a checkbox is checked: it must not depend on anything. The build computes the outline from the drawing, with a corner every 15° on its round parts; at 24 px it strays by 0.013 px from the circle. The box has one border, as high as the box. A first version had four that met in the middle, and because browsers round a border down to whole pixels, the fill showed through a hole there at a text size of 17 or 18 px, in all three engines, and in WebKit at a scaling of 80 %.
 
 ---
 
@@ -520,7 +540,7 @@ The manifest:
    - the ETR logo (with named proofreaders);
    - membership in the Netzwerk Leichte Sprache.
 6. **Licence of our own icons** and of the design system as a whole (for example MIT or CC BY 4.0), so others may reuse them.
-7. **A sign-language icon for the UI:** draw one with Deaf members, or use only the DGS logo? (2026-12-22: the association lets the agent draft one, D-080; drafts in 4.4.)
+7. **A sign-language icon for the UI:** draw one with Deaf members, or use only the DGS logo? (2026-12-22: the association lets the agent draft one, D-080. It rejected the first two drafts and adopted the third, two solid hands, 4.4.)
 8. **A test panel** of members to check the recognition of new icons (`ux-psychology.md`, open question 10).
 
 ---

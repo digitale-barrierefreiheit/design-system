@@ -240,6 +240,13 @@
         },
         "$description": "Leichte Sprache: at most about 45 characters per line."
       },
+      "setting": {
+        "$value": {
+          "value": 24,
+          "unit": "em"
+        },
+        "$description": "The widest row with its words at the start and its control at the end, such as a switch (D-081, proposed): 432 px at the default text size, as wide as on a large phone. Longer words wrap."
+      },
       "caption": {
         "$value": {
           "value": 22,

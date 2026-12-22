@@ -14,5 +14,7 @@ Check the material you were given for:
 - Motifs: used as documented in `docs/marke/motive.md` (roles, one motif per view, no gradients, glows, blur, distortion or dense patterns); the three dots of the armband treated respectfully.
 - Logo: unaltered paths, correct version per background, clear space, alt text.
 - Consistency between the manual's statements, the CSS and the tokens (e.g. a value named in the text equals the token).
+- Examples: also on a page about something else, an example follows the page of the component that it uses, above all its section on when not to use it.
+- What other projects get: the CSS package holds every file that it imports or names, and its readme and licence say the same as `README.md` and D-057, D-063 and D-083.
 
 Report inconsistencies most severe first with file and line and the fix. Do not edit any files.

@@ -15,7 +15,7 @@ Status: Entwurf. Aussehen und Verhalten hat der Verein im Dezember 2026 entschie
 
 ## Wann verwenden
 
-- Nimm einen Toggle Button für etwas, das du ein- und ausschaltest und das sofort gilt. Beispiele sind die Untertitel eines Videos und „Fett“ in einem Texteditor.
+- Nimm einen Toggle Button für etwas, das du ein- und ausschaltest und das sofort gilt. Beispiele sind „Untertitel“ unter einem Video und „Fett“ in einem Texteditor. Der Toggle Button steht direkt neben dem, was er ändert (Vorschlag D&#8209;081).
 - Stehen mehrere nebeneinander, gilt jeder für sich. Untertitel und Audiodeskription können beide eingeschaltet sein.
 - In einem Formular nimmst du Toggle Buttons für eine Frage mit wenigen kurzen Antworten, von denen mehrere zutreffen können, etwa Wochentage (Vorschlag, siehe [In einem Formular](#in-einem-formular)).
 
@@ -25,7 +25,7 @@ Status: Entwurf. Aussehen und Verhalten hat der Verein im Dezember 2026 entschie
 - Löst ein Klick eine Aktion aus, etwa „Speichern“ oder „Senden“, nimmst du einen [Button](/komponenten/button). Er springt nach seiner Aktion zurück.
 - Führt ein Klick auf eine andere Seite, nimmst du einen [Link](/komponenten/link).
 - Für lange Antworten, für Antworten mit einem Hilfetext und für Einwilligungen nimmst du [Checkboxen](/komponenten/checkbox) (Vorschlag).
-- Für eine Einstellung in einer Liste von Einstellungen, etwa „Benachrichtigungen“, ist ein Switch geplant. Er hat einen Knopf, den du hin- und herschiebst, wie in vielen Apps.
+- Für eine Einstellung in einer Liste von Einstellungen nimmst du einen [Switch](/komponenten/switch) (Vorschlag D&#8209;081), etwa für „Benachrichtigungen“.
 
 ## Anatomie
 
@@ -80,7 +80,7 @@ In einem Formular kannst du mit Toggle Buttons nach kurzen Antworten fragen, von
 | Innenabstand am Anfang und am Ende | je 16&#8239;px. Zeigt der Toggle Button ein Häkchen, wenn er an ist, sind es ausgeschaltet je 28&#8239;px. Der Platz des Häkchens verteilt sich dann auf beide Seiten. |
 | Innenabstand oben und unten | 8&#8239;px, damit umbrochene Wörter den Rahmen nicht berühren |
 | Symbol | 1,25&#8209;mal so groß wie die Schrift, 8&#8239;px vor der Beschriftung, wie bei Buttons |
-| Häkchen | wie in einer Checkbox: 12&#8239;px breit, 3&#8239;px dick. Es steht in der Mitte eines Platzes von 16&#8239;px Breite. Davor bleiben 16&#8239;px bis zum Rahmen, dahinter 8&#8239;px bis zur Beschriftung, wie bei einem Symbol. |
+| Häkchen | wie in einer Checkbox: 12&#8239;px breit, 3&#8239;px dick, mit runden Enden (Entscheidung D&#8209;081). Es steht in der Mitte eines Platzes von 16&#8239;px Breite. Davor bleiben 16&#8239;px bis zum Rahmen, dahinter 8&#8239;px bis zur Beschriftung, wie bei einem Symbol. |
 | Rahmen | 2&#8239;px, unter dem Mauszeiger 4&#8239;px, nach innen |
 | Rundung | ein Halbkreis an beiden Enden, wie bei Buttons ohne Richtung |
 | Nur Symbol | 44&#8239;×&#8239;44&#8239;px |
@@ -136,7 +136,7 @@ Ein [Button ohne Richtung](/komponenten/button#richtung) ist an beiden Enden abg
 
 ### Fokus
 
-<figure class="example"><div class="example-stage" inert><div class="actions"><label class="toggle-button"><input class="toggle-button-control demo-focus" type="checkbox" checked>Fett</label><label class="toggle-button"><input class="toggle-button-control" type="checkbox">Kursiv</label></div></div><figcaption class="example-caption">„Fett“ zeigt den Fokusrahmen dauerhaft, auch im Druck. An den Toggle Buttons der anderen Beispiele siehst du ihn mit der Tabulatortaste.</figcaption></figure>
+<figure class="example"><div class="example-stage" inert><div class="actions"><label class="toggle-button"><input class="toggle-button-control demo-focus" type="checkbox" checked>Fett</label><label class="toggle-button"><input class="toggle-button-control" type="checkbox">Kursiv</label></div></div><figcaption class="example-caption">„Fett“ zeigt den Fokusrahmen dauerhaft, auch im Druck.<span class="example-on-screen"> An den Toggle Buttons der anderen Beispiele siehst du ihn mit der Tabulatortaste.</span></figcaption></figure>
 
 Den Fokus bekommt das unsichtbare `<input>`. Es liegt über dem ganzen Toggle Button, auch über seinem Rahmen. Darum umgibt der Fokusrahmen den ganzen Toggle Button in dessen Form. Er ist derselbe wie bei allen Bedienelementen: Komponenten verändern ihn nie.
 
@@ -179,14 +179,14 @@ Was er einschaltet, gilt sofort, in einem Formular erst beim Absenden (Vorschlag
 
 ### Eingabetaste
 
-Ein Toggle Button sieht aus wie ein Button. Darum schaltet ihn auch die Eingabetaste um, wie die Leertaste. HTML sieht das bei einer Checkbox nicht vor: In einem Formular schickt die Eingabetaste dort das Formular ab. Deshalb gehört auf jede Seite mit Toggle Buttons oder [Segmented Buttons](/komponenten/segmented-button) dieses Skript:
+Ein Toggle Button sieht aus wie ein Button. Darum schaltet ihn auch die Eingabetaste um, wie die Leertaste. HTML sieht das bei einer Checkbox nicht vor: In einem Formular schickt die Eingabetaste dort das Formular ab. Deshalb gehört auf jede Seite mit Toggle Buttons, [Segmented Buttons](/komponenten/segmented-button) oder [Switches](/komponenten/switch) (Vorschlag D&#8209;081) dieses Skript:
 
 ```js
 document.addEventListener('keydown', (event) => {
   if (event.key !== 'Enter' || event.defaultPrevented) return
   if (event.ctrlKey || event.altKey || event.metaKey) return
   const control = event.target.closest?.(
-    '.toggle-button-control, .segment-control',
+    '.toggle-button-control, .segment-control, .switch-control',
   )
   if (!control) return
   event.preventDefault()
@@ -220,7 +220,7 @@ Jeder Toggle Button ist eine Trefferfläche von mindestens 44&#8239;×&#8239;44&
 ### Kontraste
 
 | Paarung | Modus | Kontrast | Anforderung |
-| --- | --- | --- | --- |
+| --- | --- | ---: | --- |
 | Beschriftung `anthracite` auf Weiß `neutral-0` | hell | 13,2&#8239;:&#8239;1 | 7&#8239;:&#8239;1 (AAA) |
 | Beschriftung `gray-light` auf `neutral-950` | dunkel | 13,7&#8239;:&#8239;1 | 7&#8239;:&#8239;1 (AAA) |
 | Rahmen `neutral-600` auf Weiß `neutral-0` | hell | 5,1&#8239;:&#8239;1 | 3&#8239;:&#8239;1 |
@@ -377,7 +377,7 @@ Damit auch die Eingabetaste schaltet, brauchst du außerdem das Skript aus dem A
 
 ## Schnittstelle: Vue und Nuxt
 
-Die folgenden Beispiele beschreiben die Schnittstelle. Die Umsetzung entsteht in der Komponentenbibliothek.
+Die Abschnitte zu Vue, Jetpack Compose und SwiftUI beschreiben nur die Schnittstelle. Die Umsetzung entsteht in der Komponentenbibliothek.
 
 ### `DbfToggleButton`
 
@@ -458,8 +458,6 @@ Auf die Eingabetaste reagiert die Komponente von selbst, ohne das Skript aus dem
 
 ## Schnittstelle: Jetpack Compose
 
-Die folgenden Beispiele beschreiben die Schnittstelle. Die Umsetzung entsteht in der Komponentenbibliothek.
-
 ```kotlin
 @Composable
 fun DbfToggleButton(
@@ -518,8 +516,6 @@ DbfCheckboxGroup(
 - Haben mehrere Toggle Buttons denselben Grund, zeigst du ihn selbst einmal unter ihrer Zeile (Vorschlag). Jeder bekommt ihn trotzdem als `hint`, dazu `hideHint = true` (Vorschlag). So nennt ihn TalkBack, und er steht nicht noch einmal da.
 
 ## Schnittstelle: SwiftUI
-
-Die folgenden Beispiele beschreiben die Schnittstelle. Die Umsetzung entsteht in der Komponentenbibliothek.
 
 ```swift
 DbfToggleButton(
@@ -597,7 +593,7 @@ Mehr zu Tokens und Farbrollen auf der Seite [Design-Tokens](/digital/tokens).
 - [Segmented Button](/komponenten/segmented-button){lang=en} – lässt eine von wenigen Möglichkeiten wählen
 - [Button](/komponenten/button) – löst eine Aktion aus und bleibt nicht eingeschaltet
 - [Checkbox](/komponenten/checkbox) – für lange Antworten, Antworten mit Hilfetext und Einwilligungen
-- <span lang="en">Switch</span> – schaltet eine Einstellung ein und aus, mit einem Knopf (geplant)
+- [Switch](/komponenten/switch){lang=en} – schaltet eine Einstellung ein und aus, mit einem Knopf, der hin- und hergleitet
 - Tooltip – zeigt den Namen eines Symbols ohne Wort (geplant)
 - [Alle Komponenten](/komponenten/) – Übersicht mit dem Status jeder Komponente
 

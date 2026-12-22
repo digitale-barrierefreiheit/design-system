@@ -19,8 +19,8 @@ Nimm ein Text Field für eine Antwort, die in eine Zeile passt und für die es k
 
 ## Wann nicht verwenden
 
-- Für längere Texte, etwa eine Nachricht, ist eine Text Area geplant, ein Eingabefeld mit mehreren Zeilen.
-- Für eine Auswahl aus wenigen Möglichkeiten nimmst du [Radio Buttons](/komponenten/radio-button) oder [Checkboxen](/komponenten/checkbox). Für eine längere Liste sind zwei Komponenten geplant: das Dropdown, das du aufklappst, und die Selection List, die immer offen ist.
+- Für längere Texte, etwa eine Nachricht, nimmst du eine [Text Area](/komponenten/text-area), ein Eingabefeld mit mehreren Zeilen.
+- Für eine Auswahl aus wenigen Möglichkeiten nimmst du [Radio Buttons](/komponenten/radio-button) oder [Checkboxen](/komponenten/checkbox). Für mehr als sechs Möglichkeiten nimmst du ein [Dropdown](/komponenten/dropdown), das du aufklappst (Vorschlag D&#8209;081). Geplant ist außerdem die Selection List, die immer offen ist.
 - Frag nur, was du wirklich wissen musst. Jedes Feld kostet Zeit und Kraft, und viele Menschen geben ungern mehr von sich preis als nötig.
 
 ## Anatomie
@@ -92,13 +92,13 @@ Die Schrift im Feld ist so groß wie der Fließtext, 18&#8239;px. Unter 16&#8239
 | Schreibgeschützt | Sieht aus wie Text: unter der Beschriftung der Wert in der Textfarbe, ohne Rahmen und ohne Fläche. Mit der Tabulatortaste erreichbar. |
 | Nicht verfügbar | Fläche in Neutral 100, Rahmen in Neutral 300, der Wert in der Farbe für Nebentext; im dunklen Modus Neutral 900 und Neutral 700. Der Hilfetext sagt, warum. Die Tabulatortaste überspringt das Feld. |
 
-Einen Zustand „Zeiger darüber“ gibt es nicht: Er würde nichts Neues zeigen.
+Einen Zustand „Zeiger darüber“ gibt es nicht. Über dem Feld wird der Mauszeiger von selbst zu einem senkrechten Strich, und der zeigt schon, dass man hier schreiben kann.
 
 Beide Zustände, in denen man nicht schreiben kann, sind selten. Steht ein Wert fest und gehört nicht in ein Formular, zeigst du ihn als Text. Braucht es ein Feld erst nach einer anderen Antwort, zeigst du es am besten erst dann.
 
 ### Fokus
 
-<figure class="example"><div class="example-stage" inert><div class="field"><label class="field-label" for="textfeld-fokus">Vorname</label><input class="field-input demo-focus" id="textfeld-fokus" autocomplete="given-name" spellcheck="false" aria-required="true" aria-invalid="false" value="Anna"></div></div><figcaption class="example-caption">Das Feld zeigt den Fokusrahmen dauerhaft, auch im Druck. An den Feldern der anderen Beispiele siehst du ihn mit der Tabulatortaste.</figcaption></figure>
+<figure class="example"><div class="example-stage" inert><div class="field"><label class="field-label" for="textfeld-fokus">Vorname</label><input class="field-input demo-focus" id="textfeld-fokus" autocomplete="given-name" spellcheck="false" aria-required="true" aria-invalid="false" value="Anna"></div></div><figcaption class="example-caption">Das Feld zeigt den Fokusrahmen dauerhaft, auch im Druck.<span class="example-on-screen"> An den Feldern der anderen Beispiele siehst du ihn mit der Tabulatortaste.</span></figcaption></figure>
 
 Ein Text Field zeigt den Fokusrahmen auch, wenn du hineinklickst. Dann blinkt die Schreibmarke, und der Rahmen zeigt, in welchem Feld sie steht.
 
@@ -112,7 +112,7 @@ Der Hilfetext sagt, warum sich der Wert nicht ändern lässt, und wenn es geht, 
 
 ### Nicht verfügbar
 
-Ein Feld, das auf eine andere Antwort wartet, kann nicht verfügbar sein (`disabled`). Es bekommt eine graue Fläche, einen blassen Rahmen und Schrift in der Farbe für Nebentext, und die Tabulatortaste überspringt es. Der Hilfetext sagt, was es freigibt. Die WCAG nehmen nicht verfügbare Felder von den Kontrastanforderungen aus. Der Wert in einem solchen Feld erreicht trotzdem 6,5&#8239;:&#8239;1, im dunklen Modus 7,6&#8239;:&#8239;1.
+Ein Feld, das auf eine andere Antwort wartet, kann nicht verfügbar sein (`disabled`). Es bekommt eine graue Fläche, einen blassen Rahmen und Schrift in der Farbe für Nebentext, und die Tabulatortaste überspringt es. Der Hilfetext sagt, wann es verfügbar ist. Die WCAG nehmen nicht verfügbare Felder von den Kontrastanforderungen aus. Der Wert in einem solchen Feld erreicht trotzdem 6,5&#8239;:&#8239;1, im dunklen Modus 7,6&#8239;:&#8239;1.
 
 Anders als beim Button nimmst du hier `disabled`, nicht `aria-disabled`: In ein Feld mit `aria-disabled` kann man trotzdem schreiben. Lässt sich das Feld erst zeigen, wenn es gebraucht wird, ist das besser: Dann muss niemand ein graues Feld lesen und verstehen.
 
@@ -136,9 +136,9 @@ Im dunklen Modus wird das Feld fast schwarz (Neutral 950), sein Rahmen grau (Neu
 
 Nach Entscheidung D&#8209;068 prüft ein Formular die Eingaben erst, wenn jemand es abschickt. Findet es Fehler, gilt:
 
-- Oben im Formular steht eine Übersicht der Fehler, die Error Summary, und der Fokus springt auf sie. Sie nennt jeden Fehler und verlinkt auf sein Feld (siehe [Verhalten der Notice](/komponenten/notice#verhalten)). Ein Link der Übersicht setzt den Fokus ins Feld und scrollt die Seite so, dass auch die Beschriftung zu sehen ist. Die Error Summary wird eine eigene Komponente.
+- Oben im Formular steht eine Übersicht der Fehler, die Error Summary, und der Fokus springt auf sie. Sie nennt jeden Fehler und verlinkt auf sein Feld. Ein Link der Übersicht setzt den Fokus ins Feld und scrollt die Seite so, dass auch die Beschriftung zu sehen ist (Vorschlag D&#8209;081). Wie das geht, zeigt der Abschnitt [Verhalten der Error Summary](/komponenten/error-summary#verhalten).
 - Der Titel der Seite beginnt mit „Fehler:“. So hört man schon beim Laden der Seite, dass etwas nicht stimmt.
-- Jedes Feld mit einem Fehler zeigt seine Fehlermeldung, mit denselben Worten wie in der Übersicht.
+- Jedes Feld mit einem Fehler zeigt seine Fehlermeldung, mit denselben Worten wie in der Übersicht (Vorschlag D&#8209;081).
 - Was jemand eingegeben hat, bleibt stehen, auch das Falsche. Niemand muss etwas zweimal schreiben.
 - Die Fehlermeldungen bleiben stehen, bis jemand das Formular wieder abschickt. So lange melden Screenreader das Feld als ungültig, auch wenn jemand den Fehler schon behoben hat.
 
@@ -169,12 +169,12 @@ Während jemand tippt oder von Feld zu Feld geht, erscheint keine Fehlermeldung.
 
 ### Zielgröße
 
-Das Eingabefeld ist mindestens 48&#8239;px hoch und auch mit `size="3"` über 70&#8239;px breit. Es ist damit größer als die 44&#8239;×&#8239;44&#8239;px, die Erfolgskriterium 2.5.5 für Ziele verlangt. Ein Klick auf die Beschriftung führt ebenfalls ins Feld.
+Das Eingabefeld ist mindestens 48&#8239;px hoch und auch mit `size="3"` über 60&#8239;px breit. Es ist damit größer als die 44&#8239;×&#8239;44&#8239;px, die Erfolgskriterium 2.5.5 für Ziele verlangt. Ein Klick auf die Beschriftung führt ebenfalls ins Feld.
 
 ### Kontraste
 
 | Paarung | Modus | Kontrast | Anforderung |
-| --- | --- | --- | --- |
+| --- | --- | ---: | --- |
 | Eingabe `anthracite` auf Weiß `neutral-0` | hell | 13,2&#8239;:&#8239;1 | 7&#8239;:&#8239;1 (AAA) |
 | Eingabe `gray-light` auf `neutral-950` | dunkel | 13,7&#8239;:&#8239;1 | 7&#8239;:&#8239;1 (AAA) |
 | Hilfetext `neutral-700` auf Weiß `neutral-0` | hell | 7,7&#8239;:&#8239;1 | 7&#8239;:&#8239;1 (AAA) |
@@ -238,10 +238,14 @@ Die Klassen liegen im Paket `@digitale-barrierefreiheit/css`.
 | `aria-invalid` | `false` ohne Fehler, `true` nach einem Fehler: Rahmen und Leiste in der Farbe für Fehler |
 | `aria-describedby` | Verbindet Hilfetext und Fehlermeldung mit dem Eingabefeld |
 | `readonly` | Schreibgeschützt: Das Feld sieht aus wie Text. Immer mit einem Hilfetext, der sagt, warum. |
-| `disabled` | Nicht verfügbar: graue Fläche, blasser Rahmen, Schrift in der Farbe für Nebentext. Immer mit einem Hilfetext, der sagt, was das Feld freigibt. |
+| `disabled` | Nicht verfügbar: graue Fläche, blasser Rahmen, Schrift in der Farbe für Nebentext. Immer mit einem Hilfetext, der sagt, warum. |
 
 ```html
-<form class="form" novalidate>
+<form
+  class="form"
+  action="/mitgliedsantrag"
+  method="post"
+  novalidate>
   <!-- Nach einer Prüfung mit Fehler -->
   <div class="field">
     <label class="field-label" for="email">
@@ -330,11 +334,11 @@ Die Klassen liegen im Paket `@digitale-barrierefreiheit/css`.
 </form>
 ```
 
-Das Formular bekommt `novalidate` (Entscheidung D&#8209;068). Dann prüft der Browser beim Absenden nicht, und das Formular zeigt seine Fehler selbst.
+Das Formular bekommt `novalidate` (Entscheidung D&#8209;068). Dann prüft der Browser beim Absenden nicht, und das Formular zeigt seine Fehler selbst. In `action` steht eine Adresse ohne `#`. Sonst bekommt die Error Summary nach einem Fehler nicht immer den Fokus (siehe [Fokus auf die Error Summary setzen](/komponenten/error-summary#fokus-setzen)).
 
 ## Schnittstelle: Vue und Nuxt
 
-Die folgenden Beispiele beschreiben die Schnittstelle. Die Umsetzung entsteht in der Komponentenbibliothek.
+Die Abschnitte zu Vue, Jetpack Compose und SwiftUI beschreiben nur die Schnittstelle. Die Umsetzung entsteht in der Komponentenbibliothek.
 
 ### `DbfTextField`
 
@@ -398,16 +402,14 @@ const value = defineModel<string>({ required: true })
 | `error` | Prop | `string` | – | Die Fehlermeldung ohne das Wort „Fehler:“, das die Komponente davorsetzt. Ist sie gesetzt, bekommt das Eingabefeld `aria-invalid="true"`, sonst `aria-invalid="false"`. |
 | `optional` | Prop | `boolean` | `false` | Setzt „(freiwillig)“ in die Beschriftung. Ohne `optional` bekommt das Feld `aria-required="true"` (Entscheidung D&#8209;068). |
 | `readonly` | Prop | `boolean` | `false` | [Schreibgeschützt](#schreibgeschützt): Das Feld sieht aus wie Text. Nur mit `hint`, der sagt, warum; fehlt er, warnt die Komponente beim Entwickeln. |
-| `disabled` | Prop | `boolean` | `false` | [Nicht verfügbar](#nicht-verfügbar). Nur mit `hint`, der sagt, was das Feld freigibt; fehlt er, warnt die Komponente beim Entwickeln. Mit `readonly` oder `disabled` bekommt das Feld weder `aria-required` noch `aria-invalid`. |
+| `disabled` | Prop | `boolean` | `false` | [Nicht verfügbar](#nicht-verfügbar). Nur mit `hint`, der sagt, warum; fehlt er, warnt die Komponente beim Entwickeln. Mit `readonly` oder `disabled` bekommt das Feld weder `aria-required` noch `aria-invalid`. |
 | `inputmode` | Prop | `'text' \| 'email' \| 'tel' \| 'url' \| 'numeric'` | `'text'` | Art der Eingabe; sie wählt auf dem Smartphone die Tastatur. Das Eingabefeld bleibt ein einfaches Feld für Text, das der Browser nicht prüft. Bei `email` und `url` setzt die Komponente auch `autocapitalize="none"`, `autocorrect="off"` und `spellcheck="false"`. |
 | `size` | Prop | `number` | – | Breite in Zeichen, für Antworten mit bekannter Länge |
 | `v-model` | Model | `string` | – | Pflicht. Der Text im Feld |
 
-Die Komponente vergibt die `id` des Eingabefelds selbst (`useId()`) und verbindet Beschriftung, Hilfetext und Fehlermeldung damit. Weitere Attribute wie `name`, `autocomplete` und `spellcheck` gibt sie an das `<input>` weiter, nicht an das äußere Element. Das gilt auch für eine Klasse wie `identifier`. Einen Prop `placeholder` gibt es bewusst nicht. Für Passwörter ist eine eigene Komponente geplant, mit einem Button, der das Passwort zeigt.
+Die Komponente vergibt die `id` des Eingabefelds selbst (`useId()`) und verbindet Beschriftung, Hilfetext und Fehlermeldung damit. Gibst du dem Feld eine `id`, nimmt die Komponente diese: Auf sie verlinkt die Error Summary. Weitere Attribute wie `name`, `autocomplete` und `spellcheck` gibt die Komponente an das `<input>` weiter, nicht an das äußere Element. Das gilt auch für eine Klasse wie `identifier`. Einen Prop `placeholder` gibt es bewusst nicht. Für Passwörter ist eine eigene Komponente geplant, mit einem Button, der das Passwort zeigt.
 
 ## Schnittstelle: Jetpack Compose
-
-Die folgenden Beispiele beschreiben die Schnittstelle. Die Umsetzung entsteht in der Komponentenbibliothek.
 
 ```kotlin
 @Composable
@@ -453,8 +455,6 @@ DbfTextField(
 - Mit `readOnly = true` ist das Feld schreibgeschützt, wie im Web: ohne Rahmen und ohne Fläche, der Wert in der Textfarbe. Man erreicht es weiterhin, etwa mit einer Tastatur, und kann den Wert markieren und kopieren. Wie TalkBack es ansagt, ist auf einem Gerät noch zu prüfen. Mit `enabled = false` ist das Feld nicht verfügbar: Die Komponente setzt die Farben `surfaceDisabled`, `border` und `textMuted` über `OutlinedTextFieldDefaults.colors()`, nicht die halb durchsichtigen Farben von Material. In beiden Fällen sagt der Hilfetext, warum.
 
 ## Schnittstelle: SwiftUI
-
-Die folgenden Beispiele beschreiben die Schnittstelle. Die Umsetzung entsteht in der Komponentenbibliothek.
 
 ```swift
 DbfTextField(
@@ -515,10 +515,11 @@ Mehr zu Tokens und Farbrollen auf der Seite [Design-Tokens](/digital/tokens).
 
 - [Button](/komponenten/button) – schickt das Formular ab
 - [Notice](/komponenten/notice){lang=en} – meldet, ob das Absenden geklappt hat
-- <span lang="en">Error Summary</span> – nennt oben im Formular alle Fehler und verlinkt auf ihre Felder (geplant)
-- <span lang="en">Text Area</span> – für längere Texte, etwa eine Nachricht (geplant)
+- [Error Summary](/komponenten/error-summary){lang=en} – nennt oben im Formular alle Fehler und verlinkt auf ihre Felder
+- [Text Area](/komponenten/text-area){lang=en} – für längere Texte, etwa eine Nachricht
 - [Checkbox](/komponenten/checkbox) und [Radio Button](/komponenten/radio-button){lang=en} – für eine Auswahl aus wenigen Möglichkeiten
-- Dropdown und <span lang="en">Selection List</span> – für eine Auswahl aus einer längeren Liste (geplant)
+- [Dropdown](/komponenten/dropdown) – für eine Auswahl aus einer längeren Liste
+- <span lang="en">Selection List</span> – für eine längere Liste, die immer offen ist (geplant)
 - [Alle Komponenten](/komponenten/) – Übersicht mit dem Status jeder Komponente
 
 ## Quellen

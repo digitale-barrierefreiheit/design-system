@@ -29,11 +29,11 @@ test('a button with a symbol only is named by its hidden text; other symbols sta
   const buttons = (nodes as AXNode[]).filter((node) => node.role?.value === 'button').map((node) => node.name?.value)
   expect(buttons).toContain('Schließen')
   // The symbols in the tables stand next to their words and are hidden: the only images of the
-  // page are the logo and the two construction drawings, all of them named.
+  // page are the logo and the four construction drawings, all of them named.
   const images = (nodes as AXNode[]).filter((node) => node.role?.value === 'image' && !node.ignored)
   expect(images.every((node) => node.name?.value)).toBe(true)
-  expect(images.filter((node) => node.name?.value?.includes('auf dem Raster'))).toHaveLength(2)
-  expect(images).toHaveLength(3)
+  expect(images.filter((node) => node.name?.value?.includes('auf dem Raster'))).toHaveLength(4)
+  expect(images).toHaveLength(5)
   // Drawn: every symbol has a shape and a size.
   const drawn = await page.locator('.icon').evaluateAll((icons) =>
     icons.map((icon) => {
@@ -66,6 +66,37 @@ for (const colorScheme of ['light', 'dark'] as const) {
       ]
     })
     for (const { selector, symbol, words } of pairs) expect(symbol, selector).toBe(words)
+    await context.close()
+  })
+}
+
+for (const colorScheme of ['light', 'dark'] as const) {
+  test(`in a ${colorScheme} contrast theme the dashed square of a construction drawing stands out from the grid lines below it by its width too`, async ({
+    browser,
+  }) => {
+    const context = await browser.newContext({ forcedColors: 'active', colorScheme })
+    const page = await context.newPage()
+    await page.goto('/marke/symbole')
+    const drawings = await page.locator('main .construction-drawing svg').evaluateAll((all) =>
+      all.map((drawing) => {
+        const line = (selector: string) => {
+          const style = getComputedStyle(drawing.querySelector(selector)!)
+          const dashes = style.strokeDasharray.split(',').map(parseFloat)
+          return { color: style.stroke, width: parseFloat(style.strokeWidth), dashes }
+        }
+        return {
+          grid: line('.construction-drawing-grid'),
+          square: line('rect.construction-drawing-keyline'),
+        }
+      }),
+    )
+    expect(drawings).toHaveLength(4)
+    for (const { grid, square } of drawings) {
+      expect(square.color).not.toBe(grid.color)
+      expect(square.width).toBeGreaterThanOrEqual(3 * grid.width)
+      // Dashes, not dots: longer than the line is wide, and so are the gaps between them.
+      for (const length of square.dashes) expect(length).toBeGreaterThan(1.5 * square.width)
+    }
     await context.close()
   })
 }
