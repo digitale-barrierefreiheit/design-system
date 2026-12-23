@@ -26,9 +26,14 @@ interface Built {
   files: string[]
 }
 
-/** Builds a page that uses the package as its readme says, in a project without a link to this repository. */
+/**
+ * Builds a page that uses the package as its readme says, in a project without a link to this repository.
+ * Its own style sheet applies a rule of the package, as the page of the Navigation tells people to do for a
+ * column that stays beside the text.
+ */
 async function buildWith(project: string): Promise<Built> {
-  writeFileSync(join(project, 'main.css'), `@import 'tailwindcss';\n@import '${name}';\n`)
+  const own = '@layer components {\n  .navigation:has(+ main) {\n    @apply lg:navigation-beside;\n  }\n}\n'
+  writeFileSync(join(project, 'main.css'), `@import 'tailwindcss';\n@import '${name}';\n${own}`)
   writeFileSync(join(project, 'index.html'), '<!doctype html><link rel="stylesheet" href="/main.css"><p class="lead">Text</p>')
   await build({ root: project, configFile: false, logLevel: 'error', plugins: [tailwindcss()], build: { assetsInlineLimit: 0 } })
   const files = readdirSync(join(project, 'dist', 'assets'))
@@ -101,6 +106,9 @@ describe('the CSS package', () => {
     for (const part of ['--dbf-color-role-text:', '.switch-control', '.icon-sign-language', '.field-checkbox', 'clip-path:polygon(', '@font-face']) {
       expect(css, part).toContain(part)
     }
+    const column = css.match(/\.navigation:has\(\+main\)\{[^}]*\}/)?.[0]
+    for (const part of ['position:sticky', 'overflow-y:auto', 'overflow-anchor:none', 'padding-inline-start:'])
+      expect(column, `a rule of the package in a style sheet of the project: ${part}`).toContain(part)
     expect(css, 'nothing left to import').not.toContain('@import')
     expect(css, 'nothing left to apply').not.toContain('@apply')
     for (const file of ['InterVariable', 'JetBrainsMono', 'ring']) {

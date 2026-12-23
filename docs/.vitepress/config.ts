@@ -118,11 +118,15 @@ const sidebar = [
   {
     text: 'Komponenten',
     items: [
-      { text: 'Übersicht', link: '/komponenten/' },
+      { text: 'Alle Komponenten', link: '/komponenten/' },
       { text: 'Card', link: '/komponenten/card', lang: 'en' },
       { text: 'Notice', link: '/komponenten/notice', lang: 'en' },
       { text: 'Error Summary', link: '/komponenten/error-summary', lang: 'en' },
+      { text: 'Disclosure', link: '/komponenten/disclosure', lang: 'en' },
+      { text: 'Accordion', link: '/komponenten/accordion', lang: 'en' },
       { text: 'Link', link: '/komponenten/link' },
+      { text: 'Navigation', link: '/komponenten/navigation' },
+      { text: 'Breadcrumbs', link: '/komponenten/breadcrumbs', lang: 'en' },
       { text: 'Button', link: '/komponenten/button' },
       { text: 'Text Field', link: '/komponenten/text-field', lang: 'en' },
       { text: 'Text Area', link: '/komponenten/text-area', lang: 'en' },

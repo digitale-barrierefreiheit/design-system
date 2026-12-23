@@ -42,7 +42,7 @@ Nimm nie einen Button, der per Skript nur eine Adresse aufruft, und nie einen Li
 
 - Wenn etwas passiert, nimmst du einen [Button](/komponenten/button): absenden, speichern, einen Dialog öffnen. Ein Link, der eine Aktion auslöst, überrascht alle, die mit Tastatur oder Screenreader arbeiten.
 - Für den wichtigsten nächsten Schritt eines Abschnitts nimmst du einen [Aufruf](/komponenten/button#varianten). Er ist ein Link, der wie ein Button aussieht.
-- Für die Navigation einer Website gibt es eine eigene Komponente. Sie ist noch in Planung: ein `<nav>` mit Namen und einer Liste von Links.
+- Für die Bereiche einer Website nimmst du die [Navigation](/komponenten/navigation).
 
 ## Anatomie
 
@@ -216,7 +216,7 @@ Die Linie dieses Rahmens hebt sich auf Weiß mit 17,6&#8239;:&#8239;1 ab, auf Fa
 
 ### Angestrebte Erfolgskriterien
 
-WCAG&nbsp;2.2: 1.4.1 Benutzung von Farbe, 1.4.6 Kontrast (erhöht), 2.1.1 Tastatur, 2.4.4 Linkzweck (im Kontext), 2.4.7 Fokus sichtbar, 2.4.9 Linkzweck (reiner Link), 2.4.13 Fokus-Darstellung, 2.5.3 Beschriftung im Namen, 2.5.5 Zielgröße (erweitert) für Links, die für sich stehen, 3.2.5 Änderung auf Anfrage, 4.1.2 Name, Rolle, Wert.
+WCAG&nbsp;2.2: 1.4.1 Benutzung von Farbe, 1.4.6 Kontrast (erhöht), 2.1.1 Tastatur, 2.4.4 Linkzweck (im Kontext), 2.4.7 Fokus sichtbar, 2.4.9 Linkzweck (reiner Link), 2.4.13 Fokus-Aussehen, 2.5.3 Beschriftung im Namen, 2.5.5 Zielgröße (erweitert) für Links, die für sich stehen, 3.2.5 Änderung auf Anfrage, 4.1.2 Name, Rolle, Wert.
 
 ## Inhaltliche Richtlinien
 
@@ -337,7 +337,7 @@ defineSlots<{
 | `signInRequired` | Prop | `boolean` | `false` | Macht den Link zum Link in einen geschützten Bereich: setzt `.link-protected` und den versteckten Text „(Anmeldung nötig)“, auf einer anderen Website „(externer Link, Anmeldung nötig)“. Auf Seiten, die nur angemeldete Menschen sehen, setzt die App den Wert auf `false`. |
 | `default` | Slot | – | – | Der Linktext |
 
-`DbfLink` rendert ein `<NuxtLink :to="to">`. Seiten der App öffnen sich so ohne Neuladen, alle anderen Ziele als normaler Link im selben Tab. Einen Seitenwechsel ohne Neuladen sagen Screenreader nicht von selbst an: Die App braucht dafür `<NuxtRouteAnnouncer>` und setzt den Fokus an den Anfang des neuen Inhalts. Bei Dateien setzt die Komponente `external`, damit der Browser die Datei lädt, statt dass die App sie als eigene Seite sucht. Liegt das Ziel auf einer anderen Website, setzt sie `.link-external` und den versteckten Text „(externer Link)“ selbst. Auch `data-followed-by` setzt sie: Sobald die Seite geladen ist, prüft sie, welches Zeichen hinter dem Link steht. Welche Adressen unsere eigenen sind, steht unter [Links auf andere Websites](/marke/sprache#links-auf-andere-websites). Einen Prop `target` gibt es bewusst nicht: Jeder Link öffnet sich im selben Tab (Entscheidung D&#8209;052).
+`DbfLink` rendert ein `<NuxtLink :to="to">`. Seiten der App öffnen sich so ohne Neuladen, alle anderen Ziele als normaler Link im selben Tab. Einen Seitenwechsel ohne Neuladen sagen Screenreader nicht von selbst an. Hat die Seite eine [`DbfNavigation`](/komponenten/navigation#schnittstelle-vue-und-nuxt), setzt diese den Fokus auf die Überschrift der neuen Seite (Vorschlag D&#8209;084). Sonst braucht die App für die Ansage `<NuxtRouteAnnouncer>` und setzt den Fokus selbst an den Anfang des neuen Inhalts. Bei Dateien setzt `DbfLink` den Prop `external`, damit der Browser die Datei lädt, statt dass die App sie als eigene Seite sucht. Liegt das Ziel auf einer anderen Website, setzt die Komponente `.link-external` und den versteckten Text „(externer Link)“ selbst. Auch `data-followed-by` setzt sie: Sobald die Seite geladen ist, prüft sie, welches Zeichen hinter dem Link steht. Welche Adressen unsere eigenen sind, steht unter [Links auf andere Websites](/marke/sprache#links-auf-andere-websites). Einen Prop `target` gibt es bewusst nicht: Jeder Link öffnet sich im selben Tab (Entscheidung D&#8209;052).
 
 ### `DbfLinkList`
 
@@ -476,7 +476,8 @@ Mehr zu Tokens und Farbrollen auf der Seite [Design-Tokens](/digital/tokens).
 ## Verwandte Komponenten
 
 - [Button](/komponenten/button) – für Aktionen und für den Aufruf
-- Navigation – führt durch die Bereiche einer Website (geplant)
+- [Navigation](/komponenten/navigation) – führt durch die Bereiche einer Website
+- [Breadcrumbs](/komponenten/breadcrumbs){lang=en} – zeigen den Weg von der Startseite zur aktuellen Seite
 - [Verzeichnis](/digital/bausteine#verzeichnis-entry-list) – Links mit einer kurzen Beschreibung, in zwei Spalten
 - [Linktexte](/marke/sprache#linktexte) – wie du Linktexte schreibst
 - [Symbole](/marke/symbole) – die Symbole „Herunterladen“, „Externer Link“ und „Geschützter Bereich“

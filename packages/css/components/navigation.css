@@ -1,0 +1,301 @@
+/*
+ * Navigation (docs/komponenten/navigation.md): links to the areas of a website, to the pages of an area or
+ * to the sections of a page, as a structured list in a `<nav>` with a name of its own. No submenu opens
+ * under a pointer or over the page (D-028).
+ *
+ * - `.navigation`: the `<nav>`. Its entries stand one below the other, each a target as wide as the column.
+ *   The current page (`aria-current`) shows a bar at its start and semibold words. Beside running text the
+ *   bar hangs into the margin, so that the words stay in line with the text: with the focus ring around it
+ *   it needs 1.25 rem there, as much as a form.
+ * - `.navigation-row`: together with `.navigation`: the entries stand in a row and wrap if they need more.
+ *   There the bar lies below the words, as people know it from many websites (D-084): thicker than the
+ *   underline of a link at every text size, wider than the words and further away from them. Entries of
+ *   second rank, and those under „Menü“, stand one below the other while the navigation is narrower than
+ *   40 rem. The `<nav>` is a container and takes no width from its entries: in a flex row that wraps, such
+ *   as the header of a page, `flex: 1 1 12rem` gives it the rest of the row, or a row of its own below the
+ *   logo where that would be too narrow.
+ * - `.navigation-secondary`: together with `.navigation`: small text, for a navigation of second rank, such
+ *   as the sections of the page or the legal links in the footer. In a row its links are underlined: there
+ *   they stand beside plain text of the same size, and nothing else says that they are links.
+ * - `.navigation-title`: the name of a group of entries above its list.
+ * - `.navigation-list`: the `<ul>` with the links. A list in a list or in a group moves in by 1 rem.
+ * - `.navigation-menu` with `.navigation-menu-title`: a `<details>` with its `<summary>` „Menü“ around the
+ *   lists. In a narrow row people open it with a click, and it moves the page down instead of covering it;
+ *   in a wide one it is always open and has no title. CSS alone does that, so the page never jumps when a
+ *   script arrives. Browsers that do not know `::details-content` keep the title and the click. A script
+ *   repeats it in the HTML, with `open` and `data-has-room`.
+ * - `.navigation-group` with `.navigation-group-title`: a `<details>` for a group of pages in a column,
+ *   which people open and close. While it is closed, its title marks the current page inside; for screen
+ *   readers `aria-current="true"` on the title says the same.
+ * - `.skip-link`: the first link of the page. It shows as soon as the Tab key reaches it and leads past
+ *   header and navigation to the content.
+ *
+ * On paper nobody follows a link in a navigation: it leaves them out.
+ */
+@layer components {
+  .skip-link {
+    @apply sr-only;
+
+    &:focus {
+      @apply skip-link-shown fixed top-4 inset-x-4 z-50;
+    }
+  }
+
+  .navigation {
+    @apply print:hidden;
+  }
+
+  .navigation-secondary {
+    @apply text-small;
+  }
+
+  .navigation-title {
+    @apply m-0 text-small font-semibold tracking-caps uppercase text-text-muted;
+    font-feature-settings: var(--dbf-font-feature-screen-text), 'case' 1;
+
+    /* In a window narrower than 20 rem long words stay whole without capitals and their spacing. */
+    @variant max-narrow {
+      @apply tracking-normal normal-case;
+      font-feature-settings: var(--dbf-font-feature-screen-text);
+    }
+
+    & + .navigation-list {
+      @apply mt-2;
+    }
+  }
+
+  .navigation-list {
+    @apply m-0 p-0 list-none;
+
+    & + .navigation-title {
+      @apply mt-8;
+    }
+  }
+
+  .navigation-list .navigation-list,
+  .navigation-group > .navigation-list {
+    @apply ps-4 max-narrow:ps-2;
+  }
+
+  /* An entry is a block with padding, not a flex box: that would set a word and the drawn colon in it
+     apart. Never underlined at rest: the frame of the navigation says that these are links. Bar and padding
+     hang into the margin, by no more than the focus ring leaves inside the margin of a page on a phone: the
+     words stay in line with the text at every text size, while the bar keeps its 4 px. In a window narrower
+     than 20 rem long words need all the room behind them. */
+  .navigation-list a:not(.call-to-action),
+  .navigation-group-title {
+    @apply block ps-2 pe-1 max-narrow:pe-0 border-s-(length:--dbf-border-accent) border-transparent no-underline text-text;
+    padding-block: max(0px, (var(--dbf-target-web) - 1lh) / 2);
+    margin-inline-start: calc(-1 * (var(--spacing) * 2 + var(--dbf-border-accent)));
+  }
+
+  .navigation-row.navigation-secondary .navigation-list a:not(.call-to-action) {
+    @apply link-underline text-link;
+  }
+
+  /* A call to action among the entries is as high as they are only in a row. */
+  .navigation-list .call-to-action {
+    @apply my-2;
+  }
+
+  /* `page` for the page itself, `true` for the area in which it lies, `location` for the section of the
+     page that people are reading. */
+  .navigation-list a:not(.call-to-action)[aria-current]:not([aria-current='false']),
+  .navigation-group:not([open]):has([aria-current]:not([aria-current='false'])) > .navigation-group-title {
+    @apply border-ornament font-semibold no-underline text-heading;
+  }
+
+  /* Under a pointer, not after a tap: a touchscreen keeps the pointer on what was tapped last. The current
+     entry answers too, because it can lead from a page to its area. */
+  @media screen and (hover: hover) {
+    .navigation-list a:not(.call-to-action):hover,
+    .navigation-list a:not(.call-to-action)[aria-current]:not([aria-current='false']):hover,
+    .navigation-row.navigation-secondary .navigation-list a:not(.call-to-action):hover {
+      @apply link-underline-hover text-link-hover;
+    }
+  }
+
+  /* The title of a group opens and closes it, like that of a disclosure (disclosure.css), and has the
+     weight of every title that opens something: so it stands out from the entries below it. */
+  .navigation-group-title {
+    @apply font-semibold cursor-pointer list-none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::after {
+      @apply disclosure-sign;
+    }
+  }
+
+  @media screen and (hover: hover) {
+    .navigation-group-title:hover {
+      @apply disclosure-pointer;
+    }
+  }
+
+  /* An open group ends before the next title. */
+  .navigation-group[open]:not(:last-child) {
+    @apply mb-4;
+  }
+
+  .navigation-group[open] > .navigation-group-title::after,
+  .navigation-menu[open] > .navigation-menu-title::after {
+    @apply icon-collapse;
+  }
+
+  /* „Menü“, framed like a control, because it stands alone between the logo and the page. Square, as every
+     title that opens an area below it (D-064): buttons are rounded where they point to. */
+  .navigation-menu-title {
+    /* The frame, and how far it grows inward under a pointer: the padding gives that room back, so that
+       the word stays where it is. */
+    --dbf-navigation-frame: var(--dbf-border-control);
+    --dbf-navigation-room: calc(var(--spacing) * 4);
+    @apply block w-fit max-w-full text-body font-semibold text-text cursor-pointer list-none;
+    @apply border-(length:--dbf-navigation-frame) border-border-control;
+    padding-block: calc((var(--spacing) * 12 - 1lh) / 2 - var(--dbf-navigation-frame));
+    padding-inline: calc(var(--dbf-navigation-room) + var(--dbf-border-control) - var(--dbf-navigation-frame));
+
+    /* In a window narrower than 20 rem the word needs the room more than its frame. */
+    @variant max-narrow {
+      --dbf-navigation-room: calc(var(--spacing) * 2);
+    }
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::after {
+      @apply disclosure-sign;
+    }
+  }
+
+  /* A name of a group needs more room below the title than an entry, whose target begins above its
+     words. */
+  .navigation-menu[open] > .navigation-menu-title {
+    @apply mb-2;
+
+    &:has(+ .navigation-title) {
+      @apply mb-4;
+    }
+  }
+
+  @media screen and (hover: hover) {
+    .navigation-menu-title:hover {
+      @apply navigation-menu-pointer;
+    }
+  }
+
+  /* `data-has-room` says that a script has opened the menu because its entries have room, not a person
+     (docs/komponenten/navigation.md). Once the room is gone, as when somebody turns a tablet, they are hidden
+     at once: until the script closes the menu, they would push the text below them down, and what people
+     read would leave the window. While the menu holds the focus, it stays open. Without weight, so that
+     every rule that shows the entries is stronger. */
+  .navigation-menu:where([data-has-room]:not(:focus-within))::details-content {
+    content-visibility: hidden;
+  }
+
+  .navigation-row {
+    @apply w-full;
+    container-type: inline-size;
+  }
+
+  /* Without „Menü“ the entries stand in a row at every width: up to four of them, which people then see at
+     once, also on a phone. */
+  .navigation-row:not(.navigation-secondary) > .navigation-list {
+    @apply navigation-entries-in-row;
+  }
+
+  @variant @navigation-row {
+    .navigation-row .navigation-list {
+      @apply navigation-entries-in-row;
+    }
+
+    .navigation-row > .navigation-menu {
+      @apply navigation-menu-open;
+    }
+  }
+
+  /* Contrast themes draw transparent borders in the color of the text: only the current entry keeps its
+     bar. */
+  @media (forced-colors: active) {
+    .navigation-list a:not(.call-to-action),
+    .navigation-group-title {
+      border-color: Canvas;
+    }
+
+    .navigation-list a:not(.call-to-action)[aria-current]:not([aria-current='false']),
+    .navigation-group:not([open]):has([aria-current]:not([aria-current='false'])) > .navigation-group-title {
+      border-color: CanvasText;
+    }
+
+    /* What opens and closes has the color of what answers a click, with its frame and its symbol.
+       Chromium takes it for the words by itself, and only for them. */
+    .navigation-group-title,
+    .navigation-menu-title {
+      color: LinkText;
+    }
+
+    .navigation-menu-title {
+      border-color: LinkText;
+    }
+  }
+}
+
+/* The skip link while it has the focus. As wide as its words, and never wider than the window: in one narrower
+   than 20 rem they need most of the padding. */
+@utility skip-link-shown {
+  @apply not-sr-only w-fit px-6 max-narrow:px-3 py-3 bg-background text-text font-semibold;
+}
+
+/* The entries of a list side by side, as high as the call to action beside them. The bar of the current one
+   takes its room below the words, and the same room above keeps them in the middle. The padding of an entry
+   hangs into the margin; a call to action keeps that distance, so that its edge stands in line with the
+   text where it begins a new line. In a window narrower than 20 rem the words need most of the padding.
+   Where the row wraps, the bar stands clearly closer to its own words than to what lies below it. A call to
+   action needs more room for that: it begins with its edge, not with its words, and has the color of the bar
+   in dark mode. */
+@utility navigation-entries-in-row {
+  --dbf-navigation-room: calc(var(--spacing) * 3);
+  /* The underline of a link grows with the text, so the bar does too, or it would be as thin as that one. */
+  --dbf-navigation-bar: max(var(--dbf-border-accent), var(--spacing));
+  @apply flex flex-wrap items-center gap-x-2 gap-y-4;
+  margin-inline-start: calc(-1 * var(--dbf-navigation-room));
+
+  &:has(.call-to-action) {
+    @apply gap-y-6;
+  }
+
+  @variant max-narrow {
+    --dbf-navigation-room: var(--spacing);
+  }
+
+  & a:not(.call-to-action) {
+    @apply ms-0 px-(--dbf-navigation-room) border-s-0 border-y-(length:--dbf-navigation-bar);
+    padding-block: calc((var(--spacing) * 12 - 1lh) / 2 - var(--dbf-navigation-bar));
+  }
+
+  & a:not(.call-to-action)[aria-current]:not([aria-current='false']) {
+    border-block-start-color: transparent;
+
+    @media (forced-colors: active) {
+      border-block-start-color: Canvas;
+    }
+  }
+
+  & .call-to-action {
+    @apply my-0 ms-(--dbf-navigation-room);
+  }
+}
+
+/* The title „Menü“ under a pointer: the frame takes the color of text and twice its width, like that of a
+   dropdown. */
+@utility navigation-menu-pointer {
+  --dbf-navigation-frame: calc(2 * var(--dbf-border-control));
+  @apply border-text;
+
+  @media (forced-colors: active) {
+    border-color: Highlight;
+  }
+}

@@ -1,0 +1,73 @@
+/*
+ * Breadcrumbs (docs/komponenten/breadcrumbs.md): the way from the home page down to the page that people
+ * are on, each step above it a link. It shows where a page belongs, above all to people who came from a
+ * search engine.
+ *
+ * - `.breadcrumbs`: the `<nav aria-label="Du bist hier">`.
+ * - `.breadcrumbs-list`: the `<ol>` with the steps and, at the end, the page itself: its name as text, with
+ *   `aria-current="page"`.
+ *
+ * The symbol „Weiter“ stands between the steps and before the page itself, so that a line that wraps begins
+ * with it and shows that it goes on. CSS draws it, and screen readers hear the numbered list instead.
+ */
+@layer components {
+  .breadcrumbs {
+    @apply text-small print:hidden;
+  }
+
+  .breadcrumbs-list {
+    @apply flex flex-wrap gap-y-2 m-0 p-0 list-none;
+
+    /* The room before the symbol belongs to the step before it, so that a new line begins with the symbol
+       right at its edge. */
+    & > li {
+      @apply flex min-w-0 not-last:me-3;
+    }
+
+    /* As wide as the angle itself, a third of the square in which it is drawn: the empty sides of that square
+       would move it away from the edge. */
+    & > li + li::before {
+      @apply icon-mask icon-forward me-3 text-text-muted;
+      content: '';
+      inline-size: calc(var(--dbf-icon-scale-default) * 1em / 3);
+      block-size: calc(var(--dbf-icon-scale-default) * 1em);
+      mask-size: auto 100%;
+      /* In the middle of the first line of a name that wraps. */
+      margin-block-start: calc((var(--dbf-target-web) - var(--dbf-icon-scale-default) * 1em) / 2);
+    }
+
+    /* In a window narrower than 20 rem every step has a line of its own, and the symbol hangs into the margin
+       of the page, like the bar of a navigation: so all names begin at one edge, and no word gives way to a
+       symbol. With its gap it needs 0.92 rem of that margin. */
+    @variant max-narrow {
+      & > li:not(:last-child) {
+        @apply me-0;
+      }
+
+      & > li + li {
+        @apply w-full;
+      }
+
+      /* Half of the gap is the padding of a step, which its focus ring needs beside the symbol. */
+      & > li + li::before {
+        @apply me-2;
+        margin-inline-start: calc(var(--dbf-icon-scale-default) * -1em / 3 - 0.5rem);
+      }
+    }
+
+    /* A step is a target of 44 × 44 CSS px, also with a short name. The padding at its sides keeps the focus
+       indicator off the letters; a negative margin keeps the words where they would stand without it. */
+    & :is(a, [aria-current]) {
+      @apply block;
+      padding-block: max(0px, (var(--dbf-target-web) - 1lh) / 2);
+    }
+
+    & a {
+      @apply min-w-(--dbf-target-web) px-1 -mx-1;
+    }
+
+    & [aria-current] {
+      @apply min-w-0;
+    }
+  }
+}

@@ -92,7 +92,7 @@ Wie ein Formular steht auch eine Gruppe nur auf dem Hintergrund der Seite, mit m
 
 <figure class="example"><div class="example-stage" inert><fieldset class="field-group" role="radiogroup" aria-required="true" aria-invalid="false"><legend class="field-legend">Wie nimmst du an der Mitgliederversammlung teil?</legend><div class="field-choices"><label class="field-choice"><input class="field-radio demo-focus" type="radio" name="teilnahme-fokus" value="vor-ort">Vor Ort</label></div></fieldset></div><figcaption class="example-caption">Der Kreis zeigt den Fokusrahmen dauerhaft, auch im Druck.<span class="example-on-screen"> An den Radio Buttons der anderen Beispiele siehst du ihn mit der Tabulatortaste.</span></figcaption></figure>
 
-Erfolgskriterium 2.4.13 „Fokus-Darstellung“ verlangt einen Fokusrahmen, der mindestens so viel Fläche bedeckt wie ein Rahmen von 2&#8239;px um das Bedienelement. Als Bedienelement werten wir den Kreis, denn er hat den Fokus. Ein solcher Rahmen hätte etwa 151&#8239;px², schon die innere Linie des Fokusrahmens bedeckt etwa 254&#8239;px².
+Erfolgskriterium 2.4.13 „Fokus-Aussehen“ verlangt einen Fokusrahmen, der mindestens so viel Fläche bedeckt wie ein Rahmen von 2&#8239;px um das Bedienelement. Als Bedienelement werten wir den Kreis, denn er hat den Fokus. Ein solcher Rahmen hätte etwa 151&#8239;px², schon die innere Linie des Fokusrahmens bedeckt etwa 254&#8239;px².
 
 ### Nicht verfügbar
 
@@ -168,7 +168,7 @@ Hilfetext und Fehlermeldung haben die Kontraste des Text Fields. Die Werte bezie
 
 ### Angestrebte Erfolgskriterien
 
-WCAG&nbsp;2.2: 1.3.1 Info und Beziehungen, 1.4.1 Benutzung von Farbe, 1.4.6 Kontrast (erhöht), 1.4.10 Umfluss, 1.4.11 Nicht-Text-Kontrast, 1.4.12 Textabstand, 2.1.1 Tastatur, 2.4.6 Überschriften und Beschriftungen, 2.4.7 Fokus sichtbar, 2.4.13 Fokus-Darstellung, 2.5.3 Beschriftung im Namen, 2.5.5 Zielgröße (erweitert), 2.5.8 Zielgröße (Minimum), 3.2.2 Bei Eingabe, 3.3.1 Fehlererkennung, 3.3.2 Beschriftungen oder Anweisungen, 3.3.3 Fehlerempfehlung, 4.1.2 Name, Rolle, Wert.
+WCAG&nbsp;2.2: 1.3.1 Info und Beziehungen, 1.4.1 Benutzung von Farbe, 1.4.6 Kontrast (erhöht), 1.4.10 Umfluss, 1.4.11 Nicht-Text-Kontrast, 1.4.12 Textabstand, 2.1.1 Tastatur, 2.4.6 Überschriften und Beschriftungen, 2.4.7 Fokus sichtbar, 2.4.13 Fokus-Aussehen, 2.5.3 Beschriftung im Namen, 2.5.5 Zielgröße (erweitert), 2.5.8 Zielgröße (Minimum), 3.2.2 Bei Eingabe, 3.3.1 Fehlererkennung, 3.3.2 Beschriftungen oder Anweisungen, 3.3.3 Fehlerempfehlung, 4.1.2 Name, Rolle, Wert.
 
 ## Inhaltliche Richtlinien
 

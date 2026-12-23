@@ -24,7 +24,7 @@ Die Unterscheidung betrifft die Bedienung. Screenreader sagen Buttons und Links 
 ## Wann nicht verwenden
 
 - Für Verweise mitten im Fließtext nimmst du einen [Link](/komponenten/link). Ein Button würde den Lesefluss unterbrechen.
-- Für die Navigation einer Website nimmst du die Navigation, keine Reihe von Buttons.
+- Für die Bereiche einer Website nimmst du die [Navigation](/komponenten/navigation), keine Reihe von Buttons.
 - Für eine Auswahl aus wenigen Möglichkeiten nimmst du [Radio Buttons](/komponenten/radio-button) oder [Checkboxen](/komponenten/checkbox).
 - Für etwas, das eingeschaltet bleibt, etwa die Untertitel eines Videos, nimmst du einen [Toggle Button](/komponenten/toggle-button).
 - Pro Ansicht gibt es nur einen Hauptbutton. Entscheide, was die wichtigste Aktion ist. Alle anderen werden Nebenbuttons.
@@ -231,7 +231,7 @@ Ein nicht verfügbarer Button ist von den Kontrastanforderungen ausgenommen. Sei
 
 ### Angestrebte Erfolgskriterien
 
-WCAG&nbsp;2.2: 1.4.6 Kontrast (erhöht), 1.4.11 Nicht-Text-Kontrast, 2.1.1 Tastatur, 2.4.7 Fokus sichtbar, 2.4.13 Fokus-Darstellung, 2.5.3 Beschriftung im Namen, 2.5.5 Zielgröße (erweitert), 4.1.2 Name, Rolle, Wert. Für Bewegung gilt außerdem 2.3.3 Animation durch Interaktionen.
+WCAG&nbsp;2.2: 1.4.6 Kontrast (erhöht), 1.4.11 Nicht-Text-Kontrast, 2.1.1 Tastatur, 2.4.7 Fokus sichtbar, 2.4.13 Fokus-Aussehen, 2.5.3 Beschriftung im Namen, 2.5.5 Zielgröße (erweitert), 4.1.2 Name, Rolle, Wert. Für Bewegung gilt außerdem 2.3.3 Animation durch Interaktionen.
 
 ## Inhaltliche Richtlinien
 
@@ -497,7 +497,7 @@ const emit = defineEmits<{
 }>()
 ```
 
-`DbfIconButton` ist der Button, der nur ein Symbol zeigt. `icon` lässt nur die drei Symbole zu, die als Button ohne Wort stehen dürfen. `label` ist Pflicht: Die Komponente schreibt den Namen als versteckten Text (`.visually-hidden`) in den Button und zeigt ihn als Tooltip, sobald es die Komponente Tooltip gibt. Der Link zur Startseite gehört zur Navigation, nicht zu dieser Komponente.
+`DbfIconButton` ist der Button, der nur ein Symbol zeigt. `icon` lässt nur die drei Symbole zu, die als Button ohne Wort stehen dürfen. `label` ist Pflicht: Die Komponente schreibt den Namen als versteckten Text (`.visually-hidden`) in den Button und zeigt ihn als Tooltip, sobald es die Komponente Tooltip gibt. Der Link zur Startseite ist ein `<a>` und gehört nicht zu dieser Komponente.
 
 ## Schnittstelle: Jetpack Compose
 

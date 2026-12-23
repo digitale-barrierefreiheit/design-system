@@ -1,6 +1,7 @@
 /**
- * What people get whose browser cannot yet read a number from an attribute in CSS – Safari before
- * 27.3, Firefox before 155 –, while the engines of these tests can. For such a browser a declaration
+ * What people get whose browser does not know something yet that the engines of these tests can.
+ *
+ * Some cannot read a number from an attribute in CSS: Safari before 27.3, Firefox before 155. For such a browser a declaration
  * with a function that it does not know is valid as long as a custom property stands beside it; only
  * when it computes the value does it drop it, and with it every earlier declaration of the same
  * property. So `min-block-size: 5lh` followed by a height from `rows` left an empty text area one line
@@ -12,6 +13,10 @@
  * - A dropdown has room for its longest possibility on one line, keeps its width with every choice, and
  *   leaves its open list to the browser.
  *
+ * Others cannot show a closed area by CSS (`::details-content`): Chrome and Edge before 131, Firefox before
+ * 143, Safari before 18.4. There a navigation keeps „Menü“ at every width, which opens it; without that
+ * title its entries would be lost. The manual opens its own navigations by script too.
+ *
  * Firefox and Safari's engine run where they are installed, as in engines.e2e.spec.ts.
  *
  * @module
@@ -19,6 +24,7 @@
 import { existsSync } from 'node:fs'
 import { chromium, expect, firefox, test, webkit, type Browser, type Page } from '@playwright/test'
 import { TEXT_SPACING } from './reader-settings'
+import { openWithStyles, samples } from './samples'
 
 /** Twelve lines, more than any text area of the examples has room for at first. */
 const LONG = Array.from({ length: 12 }, (_, line) => `Zeile ${line + 1}`).join('\n')
@@ -177,6 +183,73 @@ for (const engine of [chromium, firefox, webkit]) {
           expect(widths, `widths of #${id}${setting}`).toBe(1)
         }
       }
+    })
+  })
+}
+
+/**
+ * Turns the pseudo-element around the content of a `<details>` into one that no browser knows.
+ *
+ * @param page - The page, before it opens an address.
+ * @returns How many places were changed so far.
+ */
+async function withoutClosedAreas(page: Page): Promise<() => number> {
+  let changed = 0
+  await page.route(/\.css(\?.*)?$/, async (route) => {
+    const response = await route.fetch()
+    const body = (await response.text()).replaceAll('::details-content', () => {
+      changed += 1
+      return '::-dbf-unknown'
+    })
+    await route.fulfill({ response, body })
+  })
+  return () => changed
+}
+
+for (const engine of [chromium, firefox, webkit]) {
+  test.describe(`without CSS that shows a closed area, in ${engine.name()}`, () => {
+    test.skip(
+      engine !== chromium && !existsSync(engine.executablePath()),
+      `${engine.name()} is not installed`,
+    )
+
+    let browser: Browser
+    let page: Page
+    let changed: () => number
+    test.beforeAll(async () => {
+      browser = await engine.launch()
+    })
+    test.beforeEach(async ({ baseURL }) => {
+      page = await browser.newPage({ baseURL, viewport: { width: 1280, height: 900 } })
+      changed = await withoutClosedAreas(page)
+    })
+    test.afterEach(async () => {
+      expect(changed(), 'places in the style sheets that show a closed area').toBeGreaterThan(3)
+      await page.close()
+    })
+    test.afterAll(() => browser.close())
+
+    test('a wide row keeps „Menü“, which shows its entries, also with the script of the page', async () => {
+      const [header] = samples('komponenten/navigation', 'html')
+      const [script] = samples('komponenten/navigation', 'js')
+      await openWithStyles(page, `<div style="margin: 24px">${header}</div>`)
+      await page.addScriptTag({ content: script })
+      const title = page.locator('.navigation-menu-title')
+      const entries = page.locator('.navigation-list a')
+      await expect(title).toBeVisible()
+      await expect(entries.first()).toBeHidden()
+      await title.click()
+      for (const entry of await entries.all()) await expect(entry).toBeInViewport({ ratio: 1 })
+      await expect(title).toBeVisible()
+      await title.click()
+      await expect(entries.first()).toBeHidden()
+    })
+
+    test('the manual shows its chapters beside the content', async () => {
+      await page.goto('/marke/farben')
+      const chapters = page.getByRole('navigation', { name: 'Kapitel', exact: true })
+      await expect(chapters.locator('summary')).toBeVisible()
+      await expect(chapters.getByRole('link', { name: 'Farben', exact: true })).toBeVisible()
     })
   })
 }

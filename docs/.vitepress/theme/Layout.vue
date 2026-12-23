@@ -2,13 +2,16 @@
 /**
  * Frame of every page of the manual: a skip link, the header with the logo and the switch for
  * light and dark mode, the chapter navigation, the in-page navigation ("Auf dieser Seite"), the
- * content of the page and the footer with the legal links. Both navigations are native disclosures on narrow screens and plain lists
- * beside the content on wide screens, so that they work without JavaScript.
+ * content of the page and the footer with the legal links. Both navigations fold on narrow screens and
+ * stand open beside the content on wide ones. CSS alone does that (`navigation-menu-open` in the CSS
+ * package): they are closed in the HTML, work without JavaScript, and the page does not jump when the
+ * scripts arrive. A script only repeats it in the HTML (`tellWhatIsOpen()`).
  */
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
-import { Content, useData, useRoute, withBase } from 'vitepress'
+import { Content, useData, useRoute, useRouter, withBase } from 'vitepress'
 import ColorSchemeSwitch from './components/ColorSchemeSwitch.vue'
 import { clearStatus, copyAsPlainCode, copyCode } from './code-copy'
+import { focusText, rememberPage, restorePage, setOpen, type FoldingNavigation } from './page-return'
 
 /** A link of the chapter navigation. */
 interface ChapterLink {
@@ -45,43 +48,64 @@ interface Heading {
 /** Page data and the theme configuration of VitePress. */
 const { page, theme, frontmatter } = useData()
 const route = useRoute()
+const router = useRouter()
 
 /** Chapters of the manual, from the sidebar configuration. */
 const chapters = computed<Chapter[]>(() => theme.value.sidebar ?? [])
 
+/** From these widths on a navigation stands beside the content: the chapter and the in-page navigation. */
+const CHAPTERS_BESIDE = '(min-width: 64rem)'
+const OUTLINE_BESIDE = '(min-width: 80rem)'
+
+/** The chapter navigation, which people open and close on narrow screens. */
+const navigation = ref<HTMLDetailsElement>()
+onMounted(() => {
+  revealCurrentPage()
+  for (const width of [CHAPTERS_BESIDE, OUTLINE_BESIDE])
+    window.matchMedia(width).addEventListener('change', () => foldOrUnfold(width))
+})
+
 /**
- * Opens or closes one of the two navigations and keeps the content where the reader sees it: on a
- * phone, a link to a section led two windows too far in WebKit once the scripts had arrived and
- * closed the navigations above the content. Other browsers hold the place themselves
- * (`overflow-anchor`), but none of them moves the page again after this function has done it. At the
- * top of the page nothing scrolls, and the content moves up to the header.
+ * Says in the HTML too that a navigation beside the content is open. CSS alone shows its entries there,
+ * and nothing moves; but programs that check a page, such as axe, take the entries of a `<details>`
+ * without `open` for hidden.
  *
- * @param disclosure - The navigation, if the page shows it.
- * @param open - Whether it is open from now on.
+ * @param close - Whether to close a navigation that folds, as at the start of a page. Without it, one that
+ * people have opened before the scripts arrived stays open.
  */
-function setOpen(disclosure: HTMLDetailsElement | undefined, open: boolean): void {
-  if (!disclosure || disclosure.open === open) return
-  const content = document.getElementById('inhalt')
-  const before = content?.getBoundingClientRect().top ?? 0
-  disclosure.open = open
-  if (content) window.scrollBy({ top: content.getBoundingClientRect().top - before, behavior: 'instant' })
+function tellWhatIsOpen(close: boolean): void {
+  for (const [box, beside] of foldingNavigations()) setOpen(box, beside, !close && box.open)
 }
 
 /**
- * The chapter navigation is open in the HTML, so that it works without JavaScript. With
- * JavaScript, it starts closed on narrow screens, so that the content is not pushed far down.
+ * Opens a navigation that has got room beside the content, and folds it once it has none any more, as when
+ * people turn a tablet or enlarge the page. While it holds the focus it stays open and shows the entry with
+ * the focus: a closed one would drop the focus to the start of the page.
+ *
+ * @param beside - The width from which on the navigation stands beside the content.
  */
-const navigation = ref<HTMLDetailsElement>()
-onMounted(() => {
-  const narrow = window.matchMedia('(max-width: 63.99rem)')
-  const update = (): void => {
-    // On wide screens the summary is hidden, so the navigation must always be open there.
-    setOpen(navigation.value, !narrow.matches)
-    revealCurrentPage()
-  }
-  update()
-  narrow.addEventListener('change', update)
-})
+function foldOrUnfold(beside: string): void {
+  const box = foldingNavigations().find(([, width]) => width === beside)?.[0]
+  if (!box) return
+  const holdsFocus = box.contains(document.activeElement)
+  setOpen(box, beside, holdsFocus)
+  if (box === navigation.value) revealCurrentPage()
+  // Last, because the list has just moved to the current page.
+  if (holdsFocus) document.activeElement?.scrollIntoView({ block: 'nearest' })
+}
+
+/**
+ * Finds the navigations of the page that fold in a narrow window.
+ *
+ * @returns Each with the width from which on it stands beside the content.
+ */
+function foldingNavigations(): FoldingNavigation[] {
+  const all: [HTMLDetailsElement | undefined, string][] = [
+    [navigation.value, CHAPTERS_BESIDE],
+    [outlineDisclosure.value, OUTLINE_BESIDE],
+  ]
+  return all.filter((entry): entry is [HTMLDetailsElement, string] => !!entry[0])
+}
 
 /**
  * Keeps the link of the current page in view where the chapter navigation stands beside the
@@ -98,11 +122,11 @@ onMounted(() => {
 function revealCurrentPage(): void {
   const box = navigation.value
   const column = box?.parentElement
-  if (!box || !column || !window.matchMedia('(min-width: 64rem)').matches) return
-  box.style.removeProperty('--dbf-chapter-height')
+  if (!box || !column || !window.matchMedia(CHAPTERS_BESIDE).matches) return
+  box.style.removeProperty('--dbf-list-height')
   const start = column.getBoundingClientRect().top + window.scrollY + parseFloat(getComputedStyle(column).paddingTop)
   const overhang = Math.max(0, start - parseFloat(getComputedStyle(box).top))
-  box.style.setProperty('--dbf-chapter-room', `${overhang}px`)
+  box.style.setProperty('--dbf-list-room', `${overhang}px`)
   const link = box.querySelector('[aria-current="page"]')
   if (link) {
     const shown = Math.min(box.clientHeight, window.innerHeight - start)
@@ -112,26 +136,26 @@ function revealCurrentPage(): void {
     if (itemStart + 2 * item.height > box.scrollTop + shown) box.scrollTop = itemStart + 2 * item.height - shown
     else if (itemStart - item.height < box.scrollTop) box.scrollTop = Math.max(0, itemStart - item.height)
   }
-  fitChapterNavigation()
+  fitToEntries(box)
 }
 
 /**
- * Lets both edges of the chapter navigation lie between two entries while its list is longer than
- * its box: the lines there show that the list goes on, and a line through the letters of an entry
+ * Lets both edges of a navigation beside the content lie between two entries while its list is longer
+ * than its box: the lines there show that the list goes on, and a line through the letters of an entry
  * looks like a fault. The list moves on to the start of the next entry, by less than an entry, and
  * the box ends after the last entry that is whole. Scrolled by hand, the list stops where people
  * leave it.
+ *
+ * @param box - The chapter navigation or the in-page navigation.
  */
-function fitChapterNavigation(): void {
-  const box = navigation.value
-  if (!box || !window.matchMedia('(min-width: 64rem)').matches) return
-  box.style.removeProperty('--dbf-chapter-height')
+function fitToEntries(box: HTMLElement): void {
+  box.style.removeProperty('--dbf-list-height')
   const end = box.scrollHeight
   if (end <= box.clientHeight + 1) return
   const origin = box.getBoundingClientRect().top - box.scrollTop
   // The padding of the box holds the focus ring of an entry at its edge.
   const padding = parseFloat(getComputedStyle(box).paddingTop)
-  const entries = [...box.querySelectorAll('.chapter-title, .chapter a')].map((entry) => {
+  const entries = [...box.querySelectorAll('.navigation-title, .navigation-list a')].map((entry) => {
     const { top, bottom } = entry.getBoundingClientRect()
     return { start: top - origin - padding, end: bottom - origin + padding }
   })
@@ -140,20 +164,31 @@ function fitChapterNavigation(): void {
   const from = box.scrollTop > 0 && next ? next.start : box.scrollTop
   const last = entries.filter((entry) => entry.end <= from + box.clientHeight + 0.5).at(-1)
   const to = from + box.clientHeight >= end - 1 || !last ? end : last.end
-  box.style.setProperty('--dbf-chapter-height', `${to - from}px`)
+  box.style.setProperty('--dbf-list-height', `${to - from}px`)
   box.scrollTop = from
 }
 
 /**
- * Fits the chapter navigation again, at most once per frame: when the window changes its height, and
- * when an entry does, such as one that wraps until Inter arrives.
+ * Fits the navigations beside the content again, at most once per frame: when the window changes its
+ * height, and when a list does, such as one with an entry that wraps until Inter arrives.
  */
 let fitFrame = 0
-function fitChapterNavigationLater(): void {
+function fitNavigationsLater(): void {
   cancelAnimationFrame(fitFrame)
-  fitFrame = requestAnimationFrame(fitChapterNavigation)
+  fitFrame = requestAnimationFrame(() => {
+    for (const [box, width] of foldingNavigations())
+      if (window.matchMedia(width).matches) fitToEntries(box)
+  })
 }
-let chapterObserver: ResizeObserver | undefined
+
+/** Watches the lists of both navigations, whose heights change without the window. */
+let listObserver: ResizeObserver | undefined
+function watchLists(): void {
+  listObserver?.disconnect()
+  listObserver = new ResizeObserver(fitNavigationsLater)
+  for (const [box] of foldingNavigations())
+    for (const list of box.querySelectorAll(':scope > .navigation-list')) listObserver.observe(list)
+}
 
 /**
  * Places the list of the chapter navigation once more when the fonts are there. Before that, entries
@@ -211,8 +246,7 @@ const outline = computed<Heading[]>(() => limit((page.value.headers ?? []) as He
  * escaped like text in VitePress, which keeps entities as written in the Markdown.
  *
  * @param heading - A heading of the page.
- * @returns The title as HTML. It wraps in a span: the link is a flex box, which would make each
- *   of its children a box of its own.
+ * @returns The title as HTML.
  */
 function titleOf(heading: Heading): string {
   return (
@@ -232,7 +266,7 @@ const showOutline = computed(
     outline.value.length >= 3,
 )
 
-/** The in-page navigation, closed on narrow screens like the chapter navigation. */
+/** The in-page navigation, which folds on narrow screens like the chapter navigation. */
 const outlineDisclosure = ref<HTMLDetailsElement>()
 
 /** Fragment link of the section being read, marked in the in-page navigation. */
@@ -265,8 +299,21 @@ function revealCurrentLink(): void {
   const item = link.getBoundingClientRect()
   if (item.top < visible.top) box.scrollTop -= visible.top - item.top + item.height
   else if (item.bottom > visible.bottom) box.scrollTop += item.bottom - visible.bottom + item.height
+  else return
+  fitToEntries(box)
 }
 watch(currentSection, () => nextTick(revealCurrentLink))
+
+/**
+ * Brings an entry of a navigation that the Tab key reaches into view with its whole focus ring: at the edge
+ * of a list that scrolls on its own, Firefox shows only a part of it.
+ *
+ * @param event - The focus has come to an element of the page.
+ */
+function showWholeEntry({ target }: FocusEvent): void {
+  if (!(target instanceof Element) || !target.matches(':focus-visible')) return
+  if (foldingNavigations().some(([box]) => box.contains(target))) target.scrollIntoView({ block: 'nearest' })
+}
 
 /** Recomputes the current section at most once per frame while scrolling. */
 let scrollFrame = 0
@@ -274,13 +321,47 @@ function onScroll(): void {
   cancelAnimationFrame(scrollFrame)
   scrollFrame = requestAnimationFrame(findCurrentSection)
 }
-/**
- * Opens the in-page navigation where it stands beside the content (from 80 rem on) and closes it
- * on narrower screens, where it is a disclosure above the content. Without JavaScript it is open.
- */
+/** Whether the in-page navigation stands beside the content, where it can scroll on its own. */
 let wideScreen: MediaQueryList | undefined
-function placeOutline(): void {
-  if (wideScreen) setOpen(outlineDisclosure.value, wideScreen.matches)
+
+/**
+ * Starts a new page as if the browser had loaded it (docs/komponenten/navigation.md): the manual changes
+ * its pages without a reload, and the link that people have followed stays or disappears with the old
+ * page. On narrow screens both navigations close, so that the new page begins below the header. The
+ * focus moves to its title: screen readers read it, and the Tab key goes on from there. A link to a
+ * section moves the focus to the heading of that section itself (router of VitePress). A page that people
+ * have come back to is no new one: `restorePage()` shows it as they left it.
+ */
+function beginPage(): void {
+  if (isReturning) return
+  tellWhatIsOpen(true)
+  const title = document.querySelector<HTMLElement>('main h1')
+  if (title && !location.hash) focusText(title)
+}
+
+/** Whether people have come to the page with „Zurück“ or „Vorwärts“ and had left it by a link before. */
+let isReturning = false
+function noticeReturn({ state }: PopStateEvent): void {
+  isReturning = state?.scrollPosition !== undefined
+}
+
+/** Remembers each page that people leave by a link, and restores it when they come back. */
+function watchHistory(): void {
+  // Before the router, which listens to the same event and begins to change the page at once.
+  window.addEventListener('popstate', noticeReturn, { capture: true })
+  router.onBeforeRouteChange = (address) => {
+    isReturning = false
+    rememberPage(address, foldingNavigations())
+  }
+  router.onAfterRouteChange = async (address) => {
+    // Somebody who goes back twice, faster than the pages arrive, has left the first of them again.
+    const isLeft = normalize(new URL(address, location.href).pathname) !== normalize(location.pathname)
+    if (!isReturning || isLeft) return
+    // The router scrolls once the page has changed.
+    await nextTick()
+    restorePage(foldingNavigations())
+    isReturning = false
+  }
 }
 
 /**
@@ -336,25 +417,26 @@ onMounted(() => {
   }
   // A selection of code copies as the code it shows, in every browser.
   document.addEventListener('copy', copyAsPlainCode)
-  wideScreen = window.matchMedia('(min-width: 80rem)')
-  wideScreen.addEventListener('change', placeOutline)
+  wideScreen = window.matchMedia(OUTLINE_BESIDE)
+  tellWhatIsOpen(false)
+  watchHistory()
   window.addEventListener('scroll', onScroll, { passive: true })
-  window.addEventListener('resize', fitChapterNavigationLater)
-  chapterObserver = new ResizeObserver(fitChapterNavigationLater)
-  navigation.value?.querySelectorAll('.chapter').forEach((chapter) => chapterObserver?.observe(chapter))
+  window.addEventListener('resize', fitNavigationsLater)
+  watchLists()
   for (const use of ['wheel', 'touchstart', 'pointerdown', 'focusin'])
     navigation.value?.addEventListener(use, () => (chaptersInUse = true), { once: true, passive: true })
+  document.addEventListener('focusin', showWholeEntry)
   void document.fonts.ready.then(placeChapterNavigation)
-  placeOutline()
   findCurrentSection()
   watchRegions()
 })
 onUnmounted(() => {
+  window.removeEventListener('popstate', noticeReturn, { capture: true })
+  document.removeEventListener('focusin', showWholeEntry)
   document.removeEventListener('click', copyCode)
   document.removeEventListener('copy', copyAsPlainCode)
-  window.removeEventListener('resize', fitChapterNavigationLater)
-  chapterObserver?.disconnect()
-  wideScreen?.removeEventListener('change', placeOutline)
+  window.removeEventListener('resize', fitNavigationsLater)
+  listObserver?.disconnect()
   window.removeEventListener('scroll', onScroll)
   regionObserver?.disconnect()
 })
@@ -363,9 +445,10 @@ watch(
   () =>
     nextTick(() => {
       clearStatus()
-      placeOutline()
+      beginPage()
       findCurrentSection()
       watchRegions()
+      watchLists()
       revealCurrentPage()
     }),
 )
@@ -423,12 +506,12 @@ function isCurrent(link: string): boolean {
   </header>
 
   <div class="manual-body" :class="{ 'is-home': isHome }">
-    <nav class="chapter-navigation" aria-label="Kapitel">
-      <details ref="navigation" class="chapter-disclosure" open>
-        <summary>Kapitel</summary>
-        <div v-for="chapter in chapters" :key="chapter.text" class="chapter">
-          <p :id="chapterId(chapter.text)" class="chapter-title">{{ chapter.text }}</p>
-          <ul :aria-labelledby="chapterId(chapter.text)">
+    <nav class="navigation chapter-navigation" aria-label="Kapitel">
+      <details ref="navigation" class="navigation-menu">
+        <summary class="navigation-menu-title">Kapitel</summary>
+        <template v-for="chapter in chapters" :key="chapter.text">
+          <p :id="chapterId(chapter.text)" class="navigation-title">{{ chapter.text }}</p>
+          <ul class="navigation-list" :aria-labelledby="chapterId(chapter.text)">
             <li v-for="item in chapter.items" :key="item.link">
               <a
                 :href="withBase(item.link)"
@@ -438,23 +521,27 @@ function isCurrent(link: string): boolean {
               >
             </li>
           </ul>
-        </div>
+        </template>
       </details>
     </nav>
 
-    <nav v-if="showOutline" class="page-outline" aria-label="Auf dieser Seite">
-      <details ref="outlineDisclosure" class="page-outline-disclosure" open>
-        <summary>Auf dieser Seite</summary>
-        <p class="page-outline-title" aria-hidden="true">Auf dieser Seite</p>
-        <ul>
+    <nav v-if="showOutline" class="navigation navigation-secondary page-outline" aria-label="Auf dieser Seite">
+      <details ref="outlineDisclosure" class="navigation-menu">
+        <summary class="navigation-menu-title">Auf dieser Seite</summary>
+        <p class="navigation-title page-outline-title" aria-hidden="true">Auf dieser Seite</p>
+        <ul class="navigation-list">
           <li v-for="heading in outline" :key="heading.link">
-            <a :href="heading.link" :aria-current="currentSection === heading.link ? 'location' : undefined"
-              ><span v-html="titleOf(heading)"></span
+            <a
+              :href="heading.link"
+              :aria-current="currentSection === heading.link ? 'location' : undefined"
+              v-html="titleOf(heading)"
             ></a>
-            <ul v-if="heading.children.length">
+            <ul v-if="heading.children.length" class="navigation-list">
               <li v-for="child in heading.children" :key="child.link">
-                <a :href="child.link" :aria-current="currentSection === child.link ? 'location' : undefined"
-                  ><span v-html="titleOf(child)"></span
+                <a
+                  :href="child.link"
+                  :aria-current="currentSection === child.link ? 'location' : undefined"
+                  v-html="titleOf(child)"
                 ></a>
               </li>
             </ul>
@@ -474,8 +561,8 @@ function isCurrent(link: string): boolean {
         <!-- One line: Vue drops spaces between elements that a line break follows. -->
         <strong>Digitale Barrierefreiheit e.V.</strong> <span class="manual-footer-separator">&middot;</span> Design-System
       </p>
-      <nav aria-label="Rechtliches">
-        <ul>
+      <nav class="navigation navigation-row navigation-secondary" aria-label="Rechtliches">
+        <ul class="navigation-list">
           <li><a href="https://digitale-barrierefreiheit.org/legal-notice">Impressum</a></li>
           <li><a href="https://digitale-barrierefreiheit.org/privacy-policy">Datenschutz</a></li>
           <li>

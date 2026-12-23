@@ -22,6 +22,9 @@
 @import './bricks/content.css';
 @import './components/button.css';
 @import './components/notice.css';
+@import './components/disclosure.css';
+@import './components/navigation.css';
+@import './components/breadcrumbs.css';
 @import './components/field.css';
 @import './components/choice.css';
 @import './components/dropdown.css';

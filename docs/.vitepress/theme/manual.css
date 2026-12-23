@@ -1,16 +1,9 @@
 /*
- * Frame of the manual: skip link, header, chapter navigation, main content, footer and the
- * elements that only the manual needs (examples, color swatches).
+ * Frame of the manual: header, the place of its navigations, main content, footer and the elements
+ * that only the manual needs (examples, color swatches). Skip link and navigations are components of
+ * the CSS package (navigation.css).
  */
 @layer components {
-  .skip-link {
-    @apply sr-only;
-
-    &:focus {
-      @apply not-sr-only fixed top-4 inset-s-4 z-50 px-6 py-3 bg-background text-text font-semibold;
-    }
-  }
-
   .manual-header {
     @apply border-b border-border;
   }
@@ -182,10 +175,21 @@
    * 1366 px screen on, the width at which the emphasis band shows its ring in the examples.
    * Source order stays chapters, in-page navigation, content, so that "Zum Inhalt springen" skips
    * both navigations.
+   *
+   * While the text above changes its height, a browser keeps what people read in its place, also when they
+   * turn a tablet. It gives up as soon as padding, margin or width of an element around the text changes with
+   * the window. So the margins of the page and the distances between the columns are tracks of this grid, and
+   * the content keeps its padding at every width.
    */
   .manual-body {
-    @apply page-width grid gap-x-16 lg:grid-cols-[15rem_minmax(0,1fr)];
-    @apply xl:grid-cols-[15rem_minmax(0,1fr)_13rem] xl:gap-x-8 xl:max-w-page-wide;
+    --dbf-manual-gutter: var(--dbf-layout-gutter-narrow);
+    @apply mx-auto max-w-page-wide grid grid-cols-[var(--dbf-manual-gutter)_minmax(0,1fr)_var(--dbf-manual-gutter)];
+    @apply lg:grid-cols-[var(--dbf-manual-gutter)_15rem_4rem_minmax(0,1fr)_var(--dbf-manual-gutter)];
+    @apply xl:grid-cols-[var(--dbf-manual-gutter)_15rem_2rem_minmax(0,1fr)_2rem_13rem_var(--dbf-manual-gutter)];
+
+    @variant sm {
+      --dbf-manual-gutter: var(--dbf-layout-gutter);
+    }
   }
 
   /* While the text above changes its height, as when Inter arrives, a browser keeps what people read
@@ -197,179 +201,69 @@
     overflow-anchor: none;
   }
 
+  /* Beside the content both end clearly above the line of the footer. */
   .chapter-navigation {
-    @apply pt-6 lg:pt-12 lg:row-span-2 print:hidden;
+    @apply col-start-2 pt-6 lg:py-12 lg:row-span-2;
   }
 
   .page-outline {
-    @apply pt-4 lg:col-start-2 lg:pt-10 xl:col-start-3 xl:row-start-1 xl:pt-12 print:hidden;
+    @apply col-start-2 pt-4 lg:col-start-4 lg:pt-10 xl:col-start-6 xl:row-start-1 xl:py-12;
   }
 
-  .manual-main {
-    @apply lg:col-start-2 xl:row-start-1;
+  /* On phones both titles stand one below the other: as wide as each other, and further apart while the
+     chapters between them are open. */
+  :is(.chapter-navigation, .page-outline) > .navigation-menu > .navigation-menu-title {
+    @apply min-w-[min(100%,--spacing(52))];
   }
 
-  /*
-   * The disclosures of the manual look the same: the summaries of both navigations on narrow
-   * screens, square, because disclosures are no buttons of D-026 (D-064, item 7). A chevron shows
-   * that they open and close. Its borders follow the reading direction, and so does its turn, so that
-   * it points down, and up when open, in both directions. No specificity of their own (:where), so
-   * that each disclosure can hide itself where it is not needed.
-   */
-  :where(.chapter-disclosure > summary, .page-outline-disclosure > summary) {
-    @apply flex items-center justify-between gap-4 min-h-12 px-4 border-(length:--dbf-border-control) border-border-control;
-    @apply font-semibold cursor-pointer list-none;
-
-    &:hover {
-      @apply border-text;
-    }
-
-    &::after {
-      @apply size-[0.6em] border-e-2 border-b-2 border-current -translate-y-1/4;
-      @apply motion-safe:transition-transform motion-safe:duration-(--dbf-motion-duration-quick);
-      rotate: calc(45deg * var(--dbf-reading-direction));
-      content: '';
-    }
-
-    &::-webkit-details-marker {
-      display: none;
-    }
+  .chapter-navigation:has(> .navigation-menu[open]) {
+    @apply max-lg:pb-6;
   }
 
-  :where(.chapter-disclosure[open] > summary, .page-outline-disclosure[open] > summary)::after {
-    @apply translate-y-1/4;
-    rotate: calc(225deg * var(--dbf-reading-direction));
-  }
-
-  /*
-   * Beside the content, both navigations stay in view and scroll on their own when they are taller
-   * than the window. A scrolling box clips everything outside its padding, so the padding holds
-   * the bar of the current link, which hangs into the gutter, and the focus indicator (3 px
-   * outline, 6 px halo); the negative margins keep the text on the grid. A line at the top or
-   * the bottom of the chapter navigation shows that more entries follow there, as at the edge of
-   * a table that scrolls (layout.css): it lies on the edge where the box clips its entries, so
-   * that an entry cut there ends at the line and is never crossed by it. Covers in the background
-   * color move with the entries and hide a line once its end is reached; the cover at the bottom
-   * also spans the room after the last entry, so that no line promises entries where only that
-   * room follows. Layout.vue scrolls the link of the current page into view and shortens the box
-   * to whole entries (`--dbf-chapter-height`), so that both lines lie between two of them.
-   */
-  .chapter-disclosure {
-    @apply lg:sticky lg:top-4 lg:max-h-[min(100dvh-2rem,var(--dbf-chapter-height,100dvh))] lg:overflow-y-auto;
-    @apply lg:-my-2 lg:py-2 lg:-ms-6 lg:ps-6 lg:-me-2 lg:pe-2;
-
-    @variant lg {
-      --dbf-scroll-edge: linear-gradient(var(--dbf-color-role-border-control), var(--dbf-color-role-border-control));
-      --dbf-scroll-cover: linear-gradient(var(--dbf-color-role-background), var(--dbf-color-role-background));
-      background:
-        var(--dbf-scroll-cover) top / 100% calc(var(--spacing) * 2) no-repeat local,
-        var(--dbf-scroll-cover) bottom / 100% calc(var(--spacing) * 2 + var(--dbf-chapter-room, 0px)) no-repeat local,
-        var(--dbf-scroll-edge) top / 100% var(--dbf-border-control) no-repeat scroll,
-        var(--dbf-scroll-edge) bottom / 100% var(--dbf-border-control) no-repeat scroll;
-      background-origin: padding-box;
-    }
-
-    & > summary {
-      @apply lg:hidden;
-    }
+  /* The lists stay in view, not the navigations around them, which are as high as the text. */
+  .chapter-navigation > .navigation-menu {
+    @apply lg:navigation-menu-open lg:navigation-beside;
 
     /* Room at the end of the list, as much as the navigation reaches below the window at the top
        of a page; Layout.vue measures it. */
-    & > .chapter:last-child {
-      @apply lg:pb-(--dbf-chapter-room);
+    & > .navigation-list:last-child {
+      @apply lg:pb-(--dbf-list-room);
     }
   }
 
-  .page-outline-disclosure {
-    @apply xl:sticky xl:top-4 xl:max-h-[calc(100dvh-2rem)] xl:overflow-y-auto;
-    @apply xl:-my-2 xl:py-2 xl:-ms-6 xl:ps-6 xl:-me-2 xl:pe-2;
-
-    & > summary {
-      @apply xl:hidden;
-    }
-
-    & ul {
-      @apply m-0 mt-2 p-0 list-none;
-    }
-
-    & ul ul {
-      @apply mt-0 ps-4;
-    }
-
-    & a {
-      @apply flex items-center min-h-(--dbf-target-web) py-1 ps-3 -ms-4 border-s-(length:--dbf-border-accent) border-transparent text-small no-underline text-text;
-
-      &:hover {
-        @apply underline text-link-hover;
-      }
-
-      &[aria-current='location'] {
-        @apply border-ornament font-semibold text-heading;
-      }
-
-      /* Contrast themes draw transparent borders in the link color: only the current link keeps
-         its bar. */
-      @variant forced {
-        border-color: Canvas;
-
-        &[aria-current='location'] {
-          border-color: CanvasText;
-        }
-      }
-    }
+  .page-outline > .navigation-menu {
+    @apply xl:navigation-menu-open xl:navigation-beside;
   }
 
+  /* „Auf dieser Seite“ above the list, where the title of the folded navigation is missing. */
   .page-outline-title {
-    @apply hidden xl:block m-0 text-small font-semibold tracking-caps uppercase text-text-muted;
-  }
-
-  .chapter {
-    @apply mt-8 first-of-type:mt-4 lg:first-of-type:mt-0;
-
-    & ul {
-      @apply m-0 mt-2 p-0 list-none;
-    }
-
-    & a {
-      @apply flex items-center min-h-(--dbf-target-web) py-1 ps-3 -ms-4 border-s-(length:--dbf-border-accent) border-transparent no-underline text-text;
-
-      &:hover {
-        @apply underline text-link-hover;
-      }
-
-      &[aria-current='page'] {
-        @apply border-ornament font-semibold text-heading;
-      }
-
-      /* As in the in-page navigation: in contrast themes only the current link keeps its bar. */
-      @variant forced {
-        border-color: Canvas;
-
-        &[aria-current='page'] {
-          border-color: CanvasText;
-        }
-      }
-    }
-  }
-
-  .chapter-title {
-    @apply m-0 text-small font-semibold tracking-caps uppercase text-text-muted;
+    @apply hidden xl:block;
   }
 
   .manual-main {
-    @apply min-w-0 pt-10 pb-24 lg:pt-12 outline-none;
+    @apply col-start-2 min-w-0 pt-8 pb-24 lg:col-start-4 xl:row-start-1 outline-none;
+
+    /* More room at the top where the window is wide. */
+    &::before {
+      @apply block h-2 lg:h-4;
+      content: '';
+    }
   }
 
   /* With the in-page navigation above it, the content needs less space at the top. */
-  .page-outline + .manual-main {
-    @apply pt-8 lg:pt-10 xl:pt-12;
+  .page-outline + .manual-main::before {
+    @apply h-0 lg:h-2 xl:h-4;
   }
 
   .manual-body.is-home {
-    @apply block max-w-none px-0 overflow-x-clip;
+    @apply block max-w-none overflow-x-clip;
 
     & .manual-main {
       @apply p-0;
+
+      &::before {
+        @apply hidden;
+      }
     }
 
     & .chapter-navigation {
@@ -394,18 +288,13 @@
       @apply block sm:inline;
     }
 
-    /* On narrow screens one link per row, like every navigation list (D-028): four links in a
-       row would wrap into rows of two, one and one. */
-    & ul {
-      @apply m-0 p-0 flex flex-col sm:flex-row sm:flex-wrap gap-x-6 list-none;
+    /* The legal links stand at the end of the row where they fit beside the name, else below it. */
+    & > .navigation {
+      @apply basis-full xl:basis-0 xl:grow;
     }
 
-    & a {
-      @apply inline-flex items-center min-h-(--dbf-target-web);
-
-      &[aria-current='page'] {
-        @apply font-semibold text-heading no-underline;
-      }
+    & .navigation-list {
+      @apply xl:justify-end xl:ms-0 xl:-me-3;
     }
   }
 
@@ -467,9 +356,23 @@
   /* A form keeps at its start the room that the bar of an error needs (field.css, choice.css): on
      narrow screens the bar stands 12 px inside the frame and 8 px from the text, so that it reads
      as part of the field, not as a second frame. In a window narrower than 20 rem the bar hangs in the
-     margin of the page, as on a page without a frame. */
-  .example-stage:has(:is(.field, .field-group)) {
+     margin of the page, as on a page without a frame. The bar of the current entry in a navigation needs
+     the same room (navigation.css). */
+  .example-stage:has(:is(.field, .field-group, .navigation-list, .navigation-group-title)) {
     @apply ps-6 sm:ps-8 max-narrow:ps-0;
+  }
+
+  /* The entries of a navigation in a row stand side by side from 40 rem on (navigation.css). In a window
+     1280 px wide, where the in-page navigation takes its column, an example has that room only with less
+     room at its end. */
+  .example-stage:has(> .navigation-row),
+  .example-stage > .band:has(.navigation-row) > .page-content {
+    @apply sm:pe-4;
+  }
+
+  /* The foot of a website on a band: one line of links with some room above and below it. */
+  .example-footer {
+    @apply py-8;
   }
 
   /* A band brings its own gutter: it runs to the frame of the example, so that long words on it
@@ -637,11 +540,17 @@
      outline of the manual page stays right. They keep the size of their role on the real page:
      the title of the page and the headings of its sections. */
   .example-stage .example-page-title {
-    @apply heading-1;
+    @apply heading-1 font-bold;
   }
 
   .example-stage .example-section-title {
-    @apply heading-2;
+    @apply heading-2 font-bold;
+  }
+
+  /* A heading at the top of a manual page has to be one of level 2. In an example it would look like the first
+     chapter of that page, so it takes the size of a smaller one. */
+  .example-stage .example-subsection-title {
+    @apply heading-3;
   }
 
   /* The tables of all symbols share one grid, so that their columns line up from table to table:
@@ -991,6 +900,27 @@
     @apply print:flex;
   }
 
+  /* So do navigations and breadcrumbs, which paper leaves out everywhere else. A row that stands there on
+     its own is a row on paper too, whatever the width of the sheet, and nobody opens „Menü“ there. */
+  .example-stage :is(.navigation, .breadcrumbs) {
+    @apply print:block;
+  }
+
+  @media print {
+    .example-stage > .navigation-row .navigation-list {
+      @apply navigation-entries-in-row;
+    }
+
+    .example-stage > .navigation-row > .navigation-menu {
+      @apply navigation-menu-open;
+    }
+
+    /* The text beside an example explains its signs, which paper leaves out elsewhere. */
+    .example-stage :is(.navigation-menu-title, .navigation-group-title)::after {
+      @apply inline;
+    }
+  }
+
   /* Shows toggle buttons and segments as they look under a pointer
      (packages/css/components/toggle-button.css): a frame in the color of their words, twice as wide
      as their own, drawn over the divider, and a tint of that color on one that is off, a step deeper
@@ -1088,6 +1018,24 @@
     @apply switch-pointer;
   }
 
+  .demo-pointer:is(.disclosure-title, .navigation-group-title) {
+    @apply disclosure-pointer;
+  }
+
+  .navigation-menu-title.demo-pointer {
+    @apply navigation-menu-pointer;
+  }
+
+  .navigation-list a.demo-pointer,
+  .breadcrumbs a.demo-pointer {
+    @apply link-underline-hover text-link-hover;
+  }
+
+  /* The skip link, which a page shows only while it has the focus. */
+  .skip-link.demo-focus {
+    @apply skip-link-shown block w-fit;
+  }
+
   /* Columns as narrow as on a phone or beside enlarged text, next to each other while there is room:
      they show how a component uses little space, which a wide window never shows by itself. A line
      whose ends point down to the column, as in a technical drawing, spans each one below its measure.
@@ -1102,11 +1050,32 @@
     @apply max-w-full;
   }
 
-  /* The two sides of a comparison share the line, so that they stand further apart than anything inside
-     one of them: right behind the words of the one side, the switches of the other would seem to belong
-     to them. Columns with a measure keep their width, which is true to scale. */
-  .demo-columns:not(:has(.demo-column-measure, .demo-column-window)) > .demo-column {
-    @apply grow;
+  /* The sides of a comparison share the line in equal parts, so that they stand further apart than anything
+     inside one of them: right behind the words of the one side, the switches of the other would seem to
+     belong to them. And what is as wide as its column looks equally wide in each: a difference would read as
+     one of the thing shown. Columns with a measure keep their width, which is true to scale. */
+  .demo-columns:not(:has(.demo-column-measure, .demo-column-window, .demo-column-phone)) > .demo-column {
+    flex: 1 1 0;
+    min-inline-size: var(--dbf-demo-column-least, fit-content);
+  }
+
+  /* A title of several lines wraps in its column instead of pushing it onto a line of its own. No column is
+     narrower than an accordion that shows its signs at the end of the rows (`container.accordion-icons`,
+     18 rem): two of them fit in a window 1280 px wide only if they stand closer. */
+  .demo-columns-of-long-titles {
+    --dbf-demo-column-least: min(100%, calc(var(--spacing) * 72));
+    @apply gap-x-8;
+  }
+
+  /* Three sides stand closer, or „Unter dem Mauszeiger“ needs more than its part in a window 1280 px wide. */
+  .demo-columns:has(> .demo-column:nth-child(3)):not(:has(.demo-column-measure, .demo-column-window, .demo-column-phone)) {
+    @apply gap-x-8;
+  }
+
+  /* The text column of a phone 320 px wide with room at its sides: there a navigation in a row folds under
+     „Menü“. */
+  .demo-column-phone {
+    @apply w-70;
   }
 
   /* Below `container.segments-three` (30 rem): three segments with words stack. */

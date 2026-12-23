@@ -19,7 +19,7 @@ Wir klingen ruhig, kompetent und freundlich. Wir erklären, statt zu belehren, u
 
 ### Du oder Sie
 
-Wir sprechen unsere Leser:innen mit „du“ an, wie auf unserer Website. Das gilt auch für Beschriftungen, zum Beispiel „Du bist hier“ in der Brotkrumen-Navigation. Texte, die sich an Unternehmen richten, dürfen beim „Sie“ bleiben. Ein Beispiel ist die Einladung an Anbieter von Barrierefreiheitsprüfungen. Zitate behalten immer die Worte ihrer Quelle.
+Wir sprechen unsere Leser:innen mit „du“ an, wie auf unserer Website. Das gilt auch für Beschriftungen, zum Beispiel für „Du bist hier“, den Namen der [Breadcrumbs](/komponenten/breadcrumbs) für Screenreader (Vorschlag D&#8209;084). Texte, die sich an Unternehmen richten, dürfen beim „Sie“ bleiben. Ein Beispiel ist die Einladung an Anbieter von Barrierefreiheitsprüfungen. Zitate behalten immer die Worte ihrer Quelle.
 
 ## Einfach verständlich schreiben
 
@@ -36,7 +36,7 @@ Rund 6,2 Millionen Deutsch sprechende Erwachsene von 18&nbsp;bis&nbsp;64 Jahren 
 
 Komponenten tragen ihre englischen Namen, etwa Card, Notice und Toggle Button (Entscheidung D&#8209;076). So heißen sie im Handbuch, in den CSS-Klassen und in den Apps gleich. Alles, was sie beschreibt, bleibt Deutsch. Das gilt auch für jedes Wort, das Besucher:innen auf einer Seite lesen.
 
-In deutschen Sätzen stehen die Namen ohne Anführungszeichen. Ihr Artikel ist fest: die Card, die Notice, die Error Summary, das Text Field, die Text Area, das Dropdown, das Segment, der Radio Button, der Toggle Button, der Segmented Button und der Switch. Zusammensetzungen bekommen Bindestriche. Jede Seite sagt im ersten Satz auf Deutsch, was die Komponente ist.
+In deutschen Sätzen stehen die Namen ohne Anführungszeichen. Ihr Artikel ist fest: die Card, die Notice, die Error Summary, das Text Field, die Text Area, das Dropdown, das Segment, der Radio Button, der Toggle Button, der Segmented Button und der Switch. Neu sind die Disclosure, das Accordion, die Navigation und, immer in der Mehrzahl, die Breadcrumbs (Vorschlag D&#8209;084). Zusammensetzungen bekommen Bindestriche. Jede Seite sagt im ersten Satz auf Deutsch, was die Komponente ist.
 
 ### Leichte Sprache
 

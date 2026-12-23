@@ -289,6 +289,116 @@
 }
 
 /*
+ * A symbol behind the last word of a text, on the `::after` of its element: behind a link to another
+ * website (`.link-external`), the details of a file, the title of a disclosure. An inline box, not an
+ * inline block: an inline block may wrap alone to the next line, this box stays with the last word, and
+ * the underline of a link ends with the text. It holds a word joiner (U+2060), whose alternative text is
+ * empty, so that screen readers hear nothing of it: browsers then count the symbol as part of the last
+ * word. An empty box is left out of that count, and where the words just fit a line, the symbol hangs
+ * over its end, out of a card on a phone at 200 % text, instead of moving the last word to the next line
+ * (Chromium). An inline box can be neither mirrored nor turned: a symbol that points elsewhere is another
+ * symbol. In an element laid out as flex, such as an entry of `.entry-list`, the box becomes a flex item:
+ * there it takes its height from `block-size` and never shrinks; inline, both properties do nothing.
+ *
+ * It is as large as a symbol in running text; next to semibold words, as in a label, an element sets
+ * `--dbf-icon-behind` to the default size.
+ */
+@utility icon-behind {
+  /* Browsers that know no alternative text for generated content (Safari before 17.4, Firefox before
+     128) drop the second declaration and keep an empty box. */
+  content: '';
+  content: '\2060' / '';
+  flex-shrink: 0;
+  padding-inline-start: var(--dbf-icon-behind, calc(var(--dbf-icon-scale-inline) * 1em));
+  block-size: var(--dbf-icon-behind, calc(var(--dbf-icon-scale-inline) * 1em));
+  background-color: currentColor;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: var(--dbf-icon-behind, calc(var(--dbf-icon-scale-inline) * 1em));
+
+  /* Contrast themes: the symbol takes the system color of the words, also of a visited link. */
+  @media (forced-colors: active) {
+    forced-color-adjust: preserve-parent-color;
+    background-color: currentColor;
+  }
+}
+
+/*
+ * The one sign that a click on these words opens an area below them: „Aufklappen“, and once it is open
+ * `icon-collapse`, „Zuklappen“, in its place. Right behind the words, on the `::after` of a `<summary>`
+ * (disclosure.css, navigation.css), in the color of what answers a click, also behind words in another
+ * color; in contrast themes in that of the words. A dropdown shows the same symbol at the end of its field.
+ */
+@utility disclosure-sign {
+  --dbf-icon-behind: calc(var(--dbf-icon-scale-default) * 1em);
+  @apply icon-behind icon-expand ms-1.5 print:hidden;
+  background-color: var(--dbf-color-role-link);
+
+  @media (forced-colors: active) {
+    background-color: currentColor;
+  }
+}
+
+/*
+ * A folded navigation that is always open, without its title: on a `<details class="navigation-menu">`
+ * (navigation.css). A row applies it from 40 rem on; a page that shows a column beside its content applies
+ * it from the width on at which it does so. The element itself is closed in the HTML that the server sends; a
+ * script may repeat there that it is open (`data-has-room`). Browsers that do not know the pseudo-element keep
+ * the title and the click.
+ */
+@utility navigation-menu-open {
+  @supports selector(::details-content) {
+    &::details-content {
+      content-visibility: visible;
+      block-size: auto;
+    }
+
+    & > summary {
+      display: none;
+    }
+  }
+}
+
+/*
+ * A navigation beside the text that stays in view while the page scrolls: at most as high as the window, it
+ * scrolls on its own where it is higher, and a menu in it is always open. A page applies it to the `<nav>`
+ * from the width on at which it shows the column beside the text.
+ *
+ * - A box that scrolls clips everything outside its padding, so the padding holds the bar of the current
+ *   entry, which hangs into the margin, and the focus indicator (3 px outline, 6 px halo). Negative margins
+ *   keep the words where they would stand without it.
+ * - Browsers must not hold the place of the text by it, because it does not move with the text: in Chrome a
+ *   link to a section led up to 430 px too far. An element around it that is as high as the text needs
+ *   `overflow-anchor: none` as well.
+ * - A line at its top or bottom shows that more entries follow there. Covers in the background color move
+ *   with the entries and hide a line once its end is reached. The lines stay a hairline inside their covers
+ *   on every side, as at a table that scrolls (layout.css): browsers round the two differently where an edge
+ *   falls between two pixels, and a faint line, or a dot at each of its ends, would show where nothing
+ *   follows.
+ * - A script may shorten the box to whole entries (`--dbf-list-height`), so that both lines lie between two
+ *   of them, and give the list room at its end (`--dbf-list-room`), which the cover at the bottom spans too.
+ *   That of the manual does both (docs/.vitepress/theme/Layout.vue).
+ */
+@utility navigation-beside {
+  --dbf-scroll-edge: linear-gradient(var(--dbf-color-role-border-control), var(--dbf-color-role-border-control));
+  --dbf-scroll-cover: linear-gradient(var(--dbf-color-role-background), var(--dbf-color-role-background));
+  --dbf-scroll-line: calc(100% - 2 * var(--dbf-border-hairline)) var(--dbf-border-control);
+  @apply sticky top-4 self-start max-h-[min(100dvh-2rem,var(--dbf-list-height,100dvh))] overflow-y-auto;
+  @apply -my-2 py-2 -ms-5 ps-5 -me-2 pe-2;
+  overflow-anchor: none;
+  background:
+    var(--dbf-scroll-cover) top / 100% calc(var(--spacing) * 2) no-repeat local,
+    var(--dbf-scroll-cover) bottom / 100% calc(var(--spacing) * 2 + var(--dbf-list-room, 0px)) no-repeat local,
+    var(--dbf-scroll-edge) center top var(--dbf-border-hairline) / var(--dbf-scroll-line) no-repeat scroll,
+    var(--dbf-scroll-edge) center bottom var(--dbf-border-hairline) / var(--dbf-scroll-line) no-repeat scroll;
+  background-origin: padding-box;
+
+  & > .navigation-menu {
+    @apply navigation-menu-open;
+  }
+}
+
+/*
  * Color roles of the surfaces for the content on them. A surface overrides every role it changes
  * (tests/unit/contrast.spec.ts reads these blocks and follows `@apply`). Used by the bands and by
  * the notices.

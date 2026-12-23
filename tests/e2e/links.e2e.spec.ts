@@ -44,13 +44,15 @@ for (const route of ROUTES) {
     await page.evaluate(() => document.fonts.ready)
     const links = await page.locator('a[href]').evaluateAll(
       (anchors, own) => {
-        // The symbol every marked link must show, read from the symbol class itself.
+        // The symbol every marked link must show, read from the symbol class itself, without the
+        // empty layer that ends every mask (scripts/build-icons.mjs).
+        const drawing = (mask: string) => mask.replace(/, linear-gradient\(.*\)$/, '')
         const probe = document.createElement('span')
         probe.className = 'icon icon-external'
         document.body.append(probe)
-        const externalMask = getComputedStyle(probe).maskImage
+        const externalMask = drawing(getComputedStyle(probe).maskImage)
         probe.className = 'icon icon-protected'
-        const protectedMask = getComputedStyle(probe).maskImage
+        const protectedMask = drawing(getComputedStyle(probe).maskImage)
         probe.remove()
 
         return anchors.map((anchor) => {
@@ -66,7 +68,7 @@ for (const route of ROUTES) {
           const after = getComputedStyle(anchor, '::after')
           const drawn =
             after.display !== 'none' &&
-            after.maskImage === (isProtected ? `${externalMask}, ${protectedMask}` : externalMask) &&
+            drawing(after.maskImage) === (isProtected ? `${externalMask}, ${protectedMask}` : externalMask) &&
             (after.display === 'inline'
               ? parseFloat(after.paddingInlineStart) > 0
               : parseFloat(after.width) > 0 && parseFloat(after.height) > 0)
@@ -128,14 +130,16 @@ test('a link into a protected area shows the lock last, says so in its name, and
     for (const width of [320, 1280]) {
       await page.setViewportSize({ width, height: 900 })
       const links = await page.locator('main a.link-protected').evaluateAll((anchors) => {
+        // Without the empty layer that ends the mask of every single symbol.
+        const drawing = (mask: string) => mask.replace(/, linear-gradient\(.*\)$/, '')
         const probe = document.createElement('span')
         probe.className = 'icon icon-protected'
         document.body.append(probe)
-        const lock = getComputedStyle(probe).maskImage
+        const lock = drawing(getComputedStyle(probe).maskImage)
         probe.remove()
         return anchors.map((anchor) => {
           const after = getComputedStyle(anchor, '::after')
-          const layers = after.maskImage.split(/,\s*(?=url\()/)
+          const layers = drawing(after.maskImage).split(/,\s*(?=url\()/)
           const details = anchor.querySelector('.file-link-details')
           // On a call to action the symbols stand at the end, positioned: the visible words must
           // end before the first of them.

@@ -623,7 +623,7 @@ test('pictures with a dark source follow the choice, also on the next page', asy
 
   // A page loaded by the manual itself, without reloading.
   await page
-    .getByRole('navigation', { name: 'Kapitel' })
+    .getByRole('navigation', { name: 'Kapitel', exact: true })
     .getByRole('link', { name: 'Logo', exact: true })
     .click()
   await expect(page).toHaveURL(/\/marke\/logo$/)

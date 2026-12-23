@@ -133,7 +133,7 @@ Tabular lining figures (`tnum lnum`) align columns and suit tables, prices and t
 ### 3.6 Emphasis and links
 - **DO** emphasise with Semibold (600).
 - **DON'T** use italics for emphasis. Italics are for work titles, foreign terms and quotes; no more than one sentence of italic.
-- **DON'T** use all caps for anything longer than three words. Write it in normal case in the source and set it with `text-transform`, so screen readers don't spell it out.
+- **DON'T** use all caps for anything longer than three words. Write it in normal case in the source and set it with `text-transform`, so that the text stays right where it is copied, searched or shown without the style. That does not hide the capitals from screen readers (corrected on 2026-12-23): Chromium and WebKit hand on „MARKE“ (measured in their accessibility data), and a voice may spell out a short word in capitals. So only whole words take capitals, never abbreviations or names that could be read as one.
 - **Links:** always underlined in running text (`text-underline-offset: 0.2em`, thickness 1–2 px). Never underline anything that is not a link.
 
 ### 3.7 Character settings

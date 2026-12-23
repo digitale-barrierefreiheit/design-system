@@ -3,9 +3,13 @@
  * the focus, after which the page has to follow and people have to be able to type; `autofocus` on a form
  * that people send again; the count of a text area; the calls that bring a notice into view, below a switch
  * and at the end of a form, where some engines keep the place of the page and others do not; the check
- * mark, whose size each engine rounds in its own way; and the open list of a dropdown, which the browser
+ * mark, whose size each engine rounds in its own way; the symbols behind words, which one engine masked less
+ * than it had colored; and the open list of a dropdown, which the browser
  * places and scrolls and whose check mark and keys it brings along – also after somebody has come to its
- * field with the Tab key, because the engines scroll to a field in ways of their own. On 2026-12-22 an
+ * field with the Tab key, because the engines scroll to a field in ways of their own; and what unfolds: the
+ * sign behind its title, the row of a navigation that CSS alone shows although it is closed in the HTML, a
+ * link into a closed area, and paper, which shows it; and the navigations of the manual, which „Zurück“, a
+ * narrow window and the Tab key change in ways of their own. On 2026-12-22 an
  * Error Summary that a script inserts had the focus in WebKit 27 and stayed out of sight, the open list lost
  * its frame there as soon as it stood above its field, its check marks stood 3 px too high, because the
  * engine gives them a type of their own, the Tab key dropped the possibility with the focus, in five of 16
@@ -27,10 +31,31 @@ import {
   type Page,
 } from '@playwright/test'
 import { checkPaintedMark } from './check-mark'
+import {
+  checkEdgeLines,
+  checkPlaceWhenTurned,
+  checkReturn,
+  checkReturnWithoutLink,
+  checkTwoQuickReturns,
+  checkWholeEntries,
+  checkWidthChange,
+} from './manual-navigation'
 import { checkEnds, checkTab } from './open-list'
 import { openWithStyles, samples } from './samples'
 import { checkSentNotice } from './sent-notice'
 import { checkNotice } from './switch-notice'
+import { checkSymbolEdges } from './symbol-edges'
+import {
+  checkClosedAreaOnPaper,
+  checkFocusInFoldingRow,
+  checkFoldingRow,
+  checkLinkIntoArea,
+  checkPlaceBelowFoldingRow,
+  checkSigns,
+  checkSignsAtEnd,
+  checkTitleStays,
+  checkTitleStaysInBoxes,
+} from './unfolding'
 
 for (const engine of [firefox, webkit]) {
   test.describe(engine.name(), () => {
@@ -203,6 +228,64 @@ for (const engine of [firefox, webkit]) {
     test('the check mark is painted as it is drawn, with round ends, and without a hole at any size', ({
       baseURL,
     }) => checkPaintedMark(browser, baseURL))
+
+    test('a symbol behind words is painted without a line at its edges, wherever it stands', ({
+      baseURL,
+    }) => checkSymbolEdges(browser, baseURL))
+
+    test('the sign of a title that unfolds something stands right behind its last word', () =>
+      checkSigns(page))
+
+    test('the signs of an accordion stand at the end of the rows where its author wants it', async ({
+      baseURL,
+    }) => {
+      const fine = await browser.newPage({ baseURL, deviceScaleFactor: 4 })
+      await checkSignsAtEnd(fine)
+      await fine.close()
+    })
+
+    test('a row of a navigation shows its entries where they have room, and folds them below', () =>
+      checkFoldingRow(page))
+
+    test('a row of a navigation that gets narrow keeps the entry with the focus in view', () =>
+      checkFocusInFoldingRow(page))
+
+    test('a row of a navigation that folds leaves the text below it in its place', () =>
+      checkPlaceBelowFoldingRow(page))
+
+    test('a link that leads into a closed area opens it and shows its title', () =>
+      checkLinkIntoArea(page))
+
+    test('the title that people click in an accordion stays in its place while an area above closes', () =>
+      checkTitleStays(page))
+
+    test('the title of an accordion in a dialog or a column stays in view, and the page around it does not move', () =>
+      checkTitleStaysInBoxes(page))
+
+    test('paper shows a closed area', () => checkClosedAreaOnPaper(page))
+
+    test('„Zurück“ leads to the link and the place that people had left', () => checkReturn(page))
+
+    test('„Zurück“ leaves the focus in the window where the link is out of sight or not known any more', () =>
+      checkReturnWithoutLink(page))
+
+    test('two steps back, faster than the pages arrive, leave the focus in the window', () =>
+      checkTwoQuickReturns(page))
+
+    test('a navigation that holds the focus stays open when the window gets narrow', () =>
+      checkWidthChange(page))
+
+    test('people who turn a tablet keep their place in the text', () => checkPlaceWhenTurned(page))
+
+    test('the Tab key shows every entry of a navigation that scrolls on its own whole', () =>
+      checkWholeEntries(page))
+
+    test('a navigation that scrolls on its own shows no trace of its lines where no entries follow', ({
+      baseURL,
+    }) => {
+      test.slow() // 32 screenshots, which take longer on a busy computer
+      return checkEdgeLines(browser, baseURL)
+    })
 
     test('the Tab key takes the possibility with the focus in the open list of a dropdown', async () => {
       const { select, open, isOpen } = await openDropdowns()

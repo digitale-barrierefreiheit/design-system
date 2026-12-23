@@ -361,6 +361,11 @@ export function generateIcons() {
  * <span class="icon icon-download" aria-hidden="true"></span>
  * Each utility also holds its shape in the custom property --dbf-icon-<name>, so that one box can
  * draw two symbols as two layers of its mask.
+ *
+ * Every mask has a second, empty layer. With a single one, Safari masks an inline box, such as the symbol
+ * behind a link, only where the drawing lies, and thin lines in the color of the symbol stay at its edges
+ * where they fall between two pixels (WebKit, InlineBoxPainter::paintMask). The layer is a transparent
+ * gradient, not \`none\`: with that, Firefox draws no symbol at all.
  */
 @source inline("icon-{${manifest.icons.filter((icon) => !icon.status).map((icon) => icon.name).join(',')}}");
 `
@@ -373,7 +378,7 @@ export function generateIcons() {
     const proposal = icon.status ? { status: icon.status, decision: icon.decision } : {}
     metadata.push({ name: icon.name, de: icon.de, mirror: Boolean(icon.mirror), source: icon.source, ...exception, ...proposal, svg })
     const note = icon.status ? ` – proposed (${icon.decision}), not decided: only for the examples of the manual` : ''
-    css += `\n/* ${icon.de} (${icon.source})${note} */\n@utility icon-${icon.name} {\n  --dbf-icon-${icon.name}: ${dataUri(svg)};\n  mask-image: var(--dbf-icon-${icon.name});\n`
+    css += `\n/* ${icon.de} (${icon.source})${note} */\n@utility icon-${icon.name} {\n  --dbf-icon-${icon.name}: ${dataUri(svg)};\n  mask-image: var(--dbf-icon-${icon.name}), linear-gradient(transparent, transparent);\n`
     // A plain declaration, not a nested selector: it must also work on ::before and ::after.
     if (icon.mirror) css += `\n  /* Points the way: mirrored in right-to-left text (base.css). */\n  scale: var(--dbf-reading-direction, 1) 1;\n`
     css += '}\n'

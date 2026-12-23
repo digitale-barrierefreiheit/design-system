@@ -8,7 +8,7 @@ outline: [2, 3]
 
 <p class="lead">Komponenten sind die Bedienelemente unserer Websites und Apps: Buttons, Eingabefelder, Hinweise, Dialoge. Jede Seite in diesem Kapitel beschreibt, wie eine Komponente aussieht, wie sie sich verhält und wie sie in jeder Technik heißt.</p>
 
-## Alle Komponenten
+## Liste der Komponenten {#alle-komponenten}
 
 Die Namen der Komponenten sind englisch, wie in vielen anderen Design-Systemen, in unseren CSS-Klassen und in den Apps (Entscheidung D&#8209;076). So heißt eine Komponente überall gleich, und du findest sie leichter. Was sie ist, erklärt jede Seite im ersten Satz auf Deutsch.
 
@@ -21,8 +21,8 @@ Der [Status](#status) sagt dir, wie verlässlich die Seite einer Komponente ist.
 | [Card](/komponenten/card){lang=en} | Entwurf | Eine Fläche mit Titel und kurzem Text, wie eine Karteikarte. Steht mit weiteren Cards in einer Liste von zwei bis sechs. Zeigt einen Inhalt direkt auf der Seite oder führt mit ihrer ganzen Fläche zu einer anderen Seite. |
 | [Notice](/komponenten/notice){lang=en} | Entwurf | Meldet einen Fehler, eine Warnung, einen Hinweis, einen Erfolg oder etwas Wichtiges – immer mit Farbe, Symbol und Wort. |
 | [Error Summary](/komponenten/error-summary){lang=en} | Entwurf | Nennt oben im Formular alle Fehler und verlinkt auf ihre Felder. |
-| <span lang="en">Disclosure</span> | geplant | Zeigt Zusatzinformationen auf Wunsch, in einem Bereich zum Ausklappen. |
-| <span lang="en">Accordion</span> | geplant | Mehrere Bereiche zum Ausklappen, untereinander. Nur einer ist offen (Standard), auf Wunsch auch mehrere. |
+| [Disclosure](/komponenten/disclosure){lang=en} | Entwurf | Zeigt Zusatzinformationen auf Wunsch, in einem Bereich zum Ausklappen. |
+| [Accordion](/komponenten/accordion){lang=en} | Entwurf | Mehrere Bereiche zum Ausklappen, untereinander. Nur einer ist offen (Standard), auf Wunsch auch mehrere (Entscheidung D&#8209;084). |
 | Tabs | geplant | Lassen dich zwischen Abschnitten einer Seite wechseln, wie zwischen den Blättern eines Registers. |
 | <span lang="en">Carousel</span> | geplant | Zeigt mehrere Inhalte nacheinander an derselben Stelle. |
 | Dialog | geplant | Öffnet sich im Vordergrund und stellt eine Frage, etwa ob du etwas wirklich löschen willst. |
@@ -37,7 +37,9 @@ Der [Status](#status) sagt dir, wie verlässlich die Seite einer Komponente ist.
 | Komponente | Status | Zweck |
 | --- | --- | --- |
 | [Link](/komponenten/link) | Entwurf | Führt zu einer anderen Seite, zu einer Stelle auf derselben Seite, zu einer Datei, zu einer anderen Website oder in einen geschützten Bereich. |
-| Navigation | geplant | Führt durch die Bereiche einer Website oder App. Immer eine gegliederte Liste (`<nav>` mit `<ul>`), ohne Untermenüs, die sich beim Darüberfahren oder als Ausklappmenü öffnen. |
+| [Navigation](/komponenten/navigation) | Entwurf | Führt durch die Bereiche einer Website oder App. Immer eine gegliederte Liste (`<nav>` mit `<ul>`), ohne Untermenüs, die sich beim Darüberfahren oder als Ausklappmenü öffnen. |
+| [Breadcrumbs](/komponenten/breadcrumbs){lang=en} | Entwurf | Zeigen den Weg von der Startseite bis zur aktuellen Seite. |
+| <span lang="en">Pagination</span> | geplant | Lässt dich Seite für Seite durch eine lange Liste blättern, etwa durch Suchergebnisse. |
 | [Button](/komponenten/button) | Entwurf | Löst eine Aktion aus; als Aufruf führt er zu einer anderen Seite. |
 | Toolbar | geplant | Mehrere Buttons kombiniert in einer gemeinsamen Leiste. |
 
@@ -95,7 +97,7 @@ Die Bedienung folgt auf jeder Plattform den Gewohnheiten, die Menschen dort kenn
 
 ### Web: Tabulatortaste in Safari auf dem Mac
 
-In Safari auf dem Mac erreicht die Tabulatortaste nur Eingabefelder und Dropdowns, solange niemand etwas umstellt. Für alles andere gibt es zwei Einstellungen:
+In Safari auf dem Mac erreicht die Tabulatortaste nur Eingabefelder, Dropdowns und Titel, die etwas aufklappen, solange niemand etwas umstellt. Für alles andere gibt es zwei Einstellungen:
 
 - Für Buttons, Checkboxen, Radio Buttons und Switches schaltest du in den Systemeinstellungen unter „Tastatur“ die „Tastaturnavigation“ ein.
 - Für Links schaltest du in den Einstellungen von Safari unter „Erweitert“ die Option „Über Tabulator jedes Objekt auf einer Webseite hervorheben“ ein.
@@ -147,7 +149,7 @@ Jeder Teil der Anatomie hat in Klammern einen englischen Namen. Benennen Klassen
 - Den Hauptinhalt einer Komponente, etwa den Text eines Buttons, eines Links oder einer Notice, übergibt Vue im Slot `default`. Compose nennt ihn wie Material `content` oder `text`, SwiftUI bei Buttons und Links wie Apple `title`.
 - Klassen, die viele Komponenten teilen, behalten ihren Namen, etwa `.visually-hidden` für den versteckten Text. Ebenso beginnen die Klassen aller Formularfelder mit `.field`, beim Text Field etwa `.field-label` und `.field-input`.
 - Der Parameter `file` von Link und Aufruf heißt nach der Datei, nicht nach dem Teil „Angaben zur Datei“. Er enthält Format und Größe in Byte, und die Komponente bildet daraus die Angaben in `.file-link-details`.
-- Parameter, die nur ja oder nein kennen, beginnen in SwiftUI mit `is`, wie Apple es vorsieht: Der Zusatz „(freiwillig)“ heißt dort `isOptional`, in Vue und Compose `optional`. Versteckt ein solcher Parameter etwas, das die Komponente sonst zeigt, beginnt er in Vue und Compose mit `hide` und endet in SwiftUI auf `Hidden` (Vorschlag). Beispiele sind `hideCheckMark` und `isCheckMarkHidden` beim Toggle Button. Zeigt ein Parameter etwas, das sonst fehlt, beginnt er in Vue und Compose mit `show` (Vorschlag), etwa `showCheckMark` beim Switch.
+- Parameter, die nur ja oder nein kennen, beginnen in SwiftUI mit `is`, wie Apple es vorsieht: Der Zusatz „(freiwillig)“ heißt dort `isOptional`, in Vue und Compose `optional`. Versteckt ein solcher Parameter etwas, das die Komponente sonst zeigt, beginnt er in Vue und Compose mit `hide` und endet in SwiftUI auf `Hidden` (Vorschlag). Beispiele sind `hideCheckMark` und `isCheckMarkHidden` beim Toggle Button. Zeigt ein Parameter etwas, das sonst fehlt, beginnt er in Vue und Compose mit `show` (Vorschlag), etwa `showCheckMark` beim Switch. Erlaubt ein solcher Parameter etwas, beginnt er in SwiftUI mit `allows` (Vorschlag), etwa `allowsMultiple` beim Accordion.
 
 ## Status
 
@@ -167,7 +169,9 @@ Die Hauptnavigation hat keine Untermenüs, die sich beim Darüberfahren mit der 
 Navigationen sind deshalb immer gegliederte Listen: ein `<nav>` mit einem eindeutigen Namen und darin eine `<ul>`. Unterseiten erreichst du auf zwei Wegen:
 
 - über die Seite des Bereichs, die ihre Unterseiten selbst als Liste zeigt
-- über einen Button, der eine Liste der Unterseiten per Klick, Tippen oder Tastatur aufklappt und wieder zuklappt (`aria-expanded`)
+- über den Titel einer Gruppe, der eine Liste der Unterseiten per Klick, Tippen oder Tastatur aufklappt und wieder zuklappt
+
+Wie solche Gruppen aussehen, steht unter [Gruppen zum Aufklappen](/komponenten/navigation#gruppen-zum-aufklappen).
 
 Ein [Dropdown](/komponenten/dropdown) ist kein Ausklappmenü für Unterseiten: Du wählst darin eine Möglichkeit und bleibst auf der Seite.
 

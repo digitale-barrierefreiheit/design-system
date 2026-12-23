@@ -271,70 +271,29 @@
    * details give format and size. Details and download symbol stay together on one line; only in a
    * window narrower than 20 rem, such as a phone at 200 % text size, may the details wrap. The
    * symbol keeps its distance through a margin, not a space, so the underline ends with the text.
-   * Like the symbol of `.link-external`, it is an inline box around a word joiner, not an inline
-   * block: a punctuation mark after the link stays on its line instead of wrapping alone. It is
-   * drawn by CSS: screen readers read the text with format and size, which says enough. On paper,
-   * where nothing downloads, it is left out.
+   * It stays with the last word (`icon-behind`, reference.css), and so does a punctuation mark after
+   * the link. It is drawn by CSS: screen readers read the text with format and size, which says
+   * enough. On paper, where nothing downloads, it is left out.
    */
   .file-link-details {
     @apply whitespace-nowrap max-narrow:whitespace-normal;
   }
 
   .file-link-details::after {
-    @apply icon-download ms-1 print:hidden;
-    /* Browsers that know no alternative text for generated content (Safari before 17.4, Firefox
-       before 128) drop the second declaration and keep an empty box. */
-    content: '';
-    content: '\2060' / '';
-    padding-inline-start: calc(var(--dbf-icon-scale-inline) * 1em);
-    background-color: currentColor;
-    mask-repeat: no-repeat;
-    mask-position: center;
-    mask-size: calc(var(--dbf-icon-scale-inline) * 1em);
-    print-color-adjust: exact;
-
-    /* Contrast themes: the symbol takes the system color of the link, also of a visited one. */
-    @media (forced-colors: active) {
-      forced-color-adjust: preserve-parent-color;
-      background-color: currentColor;
-    }
+    @apply icon-behind icon-download ms-1 print:hidden;
   }
 
   /*
    * A link to another website (D-052): `<a class="link-external" href="https://…">WCAG 2.2<span
    * class="visually-hidden"> (externer Link)</span></a>`. It opens in the same tab like every link;
    * the symbol "Externer Link" after its text says that it leaves the association's websites, and
-   * the hidden text says the same to screen readers, also in their list of links. The symbol is an
-   * inline box, not an inline block: an inline block may wrap alone to the next line, this box
-   * stays with the last word, and the underline ends with the text. It holds a word joiner
-   * (U+2060), whose alternative text is empty, so that screen readers hear nothing of it: browsers
-   * then count the symbol as part of the last word. An empty box is left out of that count, and
-   * where the words just fit a line, the symbol hangs over its end, out of a card on a phone at
-   * 200 % text, instead of moving the last word to the next line (Chromium). An inline box cannot be
-   * mirrored, so the symbol keeps pointing to the end of a left-to-right line. In a link laid out
-   * as flex, such as an entry of `.entry-list`, the box becomes a flex item: there it takes its
-   * height from `block-size` and never shrinks; inline, both properties do nothing. A call to
-   * action shows the symbol instead of its arrow (button.css). On paper, where nothing is clicked,
-   * it is left out.
+   * the hidden text says the same to screen readers, also in their list of links. The symbol stays
+   * with the last word (`icon-behind`, reference.css). Nothing mirrors it there, so it keeps pointing
+   * to the end of a left-to-right line. A call to action shows the symbol instead of its arrow
+   * (button.css). On paper, where nothing is clicked, it is left out.
    */
   .link-external::after {
-    @apply icon-external ms-1 shrink-0 print:hidden;
-    /* Browsers that know no alternative text for generated content (Safari before 17.4, Firefox
-       before 128) drop the second declaration and keep an empty box. */
-    content: '';
-    content: '\2060' / '';
-    padding-inline-start: calc(var(--dbf-icon-scale-inline) * 1em);
-    block-size: calc(var(--dbf-icon-scale-inline) * 1em);
-    background-color: currentColor;
-    mask-repeat: no-repeat;
-    mask-position: center;
-    mask-size: calc(var(--dbf-icon-scale-inline) * 1em);
-
-    /* Contrast themes: the symbol takes the system color of the link, also of a visited one. */
-    @media (forced-colors: active) {
-      forced-color-adjust: preserve-parent-color;
-      background-color: currentColor;
-    }
+    @apply icon-behind icon-external ms-1 print:hidden;
   }
 
   /*
@@ -349,23 +308,7 @@
    * Link" does: format and size already say that a file follows. On paper it is left out.
    */
   .link-protected::after {
-    @apply icon-protected ms-1 shrink-0 print:hidden;
-    /* Browsers that know no alternative text for generated content (Safari before 17.4, Firefox
-       before 128) drop the second declaration and keep an empty box. */
-    content: '';
-    content: '\2060' / '';
-    padding-inline-start: calc(var(--dbf-icon-scale-inline) * 1em);
-    block-size: calc(var(--dbf-icon-scale-inline) * 1em);
-    background-color: currentColor;
-    mask-repeat: no-repeat;
-    mask-position: center;
-    mask-size: calc(var(--dbf-icon-scale-inline) * 1em);
-
-    /* Contrast themes: the symbol takes the system color of the link, also of a visited one. */
-    @media (forced-colors: active) {
-      forced-color-adjust: preserve-parent-color;
-      background-color: currentColor;
-    }
+    @apply icon-behind icon-protected ms-1 print:hidden;
   }
 
   /* Both symbols in one box, as two layers of its mask: "Externer Link" at the start, the lock at

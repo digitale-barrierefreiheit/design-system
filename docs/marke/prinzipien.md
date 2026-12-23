@@ -54,13 +54,13 @@ Die Prinzipien stützen sich auf Forschung zu Wahrnehmung, Bedienbarkeit und Ver
 
 Menschen mögen Seiten, die einfach aufgebaut sind und so funktionieren, wie sie es kennen. Neues gefällt nur, solange es vertraut bleibt. Deshalb bleiben Navigation, Formulare und Buttons konventionell. Unsere Eigenart zeigt sich in Motiven, Bildern, Typografie und Sprache.
 
-Eine Hauptnavigation hat keine Untermenüs, die sich beim Darüberfahren mit der Maus oder als Ausklappmenü öffnen. Solche Menüs sind schwer zu bedienen, wenn die Hand zittert, und wer mit starker Bildschirmvergrößerung arbeitet, bemerkt sie oft gar nicht. Navigationen sind immer gegliederte Listen (`<nav>` mit `<ul>`). Unterseiten erreichst du über die Seite des Bereichs oder über einen Button, der eine Liste per Klick oder Tastatur aufklappt.
+Eine Hauptnavigation hat keine Untermenüs, die sich beim Darüberfahren mit der Maus oder als Ausklappmenü öffnen. Solche Menüs sind schwer zu bedienen, wenn die Hand zittert, und wer mit starker Bildschirmvergrößerung arbeitet, bemerkt sie oft gar nicht. Navigationen sind immer gegliederte Listen (`<nav>` mit `<ul>`). Unterseiten erreichst du über die Seite des Bereichs oder über einen Titel, der eine Liste per Klick oder Tastatur aufklappt. Mehr dazu steht bei der [Navigation](/komponenten/navigation).
 
 Prüfe: Folgen Navigation und Formulare bekannten Mustern? Ist jede Navigation eine Liste ohne Untermenüs beim Darüberfahren? Zeigt jedes Medium mindestens ein Motiv aus dem Logo – und ist dieses Motiv nie selbst ein Bedienelement?
 
 ### 2. Eine Sache fällt auf
 
-Was sich abhebt, bleibt im Gedächtnis – aber nur, wenn alles andere ruhig ist. Konkurrieren mehrere Hervorhebungen, fällt keine mehr auf. Darum bekommt jede Ansicht höchstens eine Hauptaktion.
+Was sich abhebt, bleibt im Gedächtnis – aber nur, wenn alles andere ruhig ist. Konkurrieren mehrere Hervorhebungen, fällt keine mehr auf. Darum bekommt jede Ansicht höchstens eine Hauptaktion. Eine Ausnahme gibt es (Vorschlag D&#8209;084): Im Kopf einer Website darf zusätzlich ein [Aufruf](/komponenten/navigation#zeile-im-kopf) stehen, für das Wichtigste auf der ganzen Website.
 
 Prüfe: Gibt es höchstens einen Hauptbutton pro Ansicht? Bedeckt Gelb als Akzentfarbe höchstens 10&#8239;% der Fläche?
 

@@ -119,7 +119,7 @@ Auf einem Smartphone mit 320&#8239;px Breite geschieht das nur bei vergrößerte
 
 ### Warum Blau
 
-Der Verein hat verschiedene Arten verglichen, „an“ zu zeigen: einen Strich unter dem Wort, eine graue Fläche und eine blaue Fläche. Ein Strich unter einem Wort sieht aus wie die Unterstreichung eines Links, nicht wie ein Zustand. Für die blaue Fläche spricht:
+Der Verein hat verschiedene Arten verglichen, „an“ zu zeigen: einen Strich unter dem Wort, eine graue Fläche und eine blaue Fläche. Unter dem Wort eines Buttons sieht ein Strich aus wie die Unterstreichung eines Links, nicht wie ein Zustand. Für die blaue Fläche spricht:
 
 - Eine Studie mit 114 Personen empfiehlt eine kräftige Fläche, am besten in der Farbe der Buttons (Kuric 2022, siehe [Quellen](#quellen)).
 - Am Bildschirm ist damit überall blau, was „an“ zeigt: das Kästchen einer ausgewählten Checkbox, der Punkt eines ausgewählten Radio Buttons und die Fläche eines eingeschalteten Toggle Buttons.
@@ -244,7 +244,7 @@ Die Werte beziehen sich auf den Hintergrund der Seite. Toggle Buttons stehen nur
 
 ### Angestrebte Erfolgskriterien
 
-WCAG&nbsp;2.2: 1.3.1 Info und Beziehungen, 1.4.1 Benutzung von Farbe, 1.4.6 Kontrast (erhöht), 1.4.10 Umfluss, 1.4.11 Nicht-Text-Kontrast, 1.4.12 Textabstand, 1.4.13 Inhalt bei Überfahren mit dem Zeiger oder Tastaturfokus (nur mit Tooltip), 2.1.1 Tastatur, 2.3.1 Grenzwert von dreimaligem Blitzen oder weniger, 2.4.7 Fokus sichtbar, 2.4.11 Fokus nicht verdeckt (Minimum), 2.4.13 Fokus-Darstellung, 2.5.3 Beschriftung im Namen, 2.5.5 Zielgröße (erweitert), 2.5.8 Zielgröße (Minimum), 3.2.2 Bei Eingabe, 3.3.1 Fehlererkennung (in einem Formular), 4.1.2 Name, Rolle, Wert.
+WCAG&nbsp;2.2: 1.3.1 Info und Beziehungen, 1.4.1 Benutzung von Farbe, 1.4.6 Kontrast (erhöht), 1.4.10 Umfluss, 1.4.11 Nicht-Text-Kontrast, 1.4.12 Textabstand, 1.4.13 Inhalt bei Überfahren mit dem Zeiger oder Tastaturfokus (nur mit Tooltip), 2.1.1 Tastatur, 2.3.1 Grenzwert von dreimaligem Blitzen oder weniger, 2.4.7 Fokus sichtbar, 2.4.11 Fokus nicht verdeckt (Minimum), 2.4.13 Fokus-Aussehen, 2.5.3 Beschriftung im Namen, 2.5.5 Zielgröße (erweitert), 2.5.8 Zielgröße (Minimum), 3.2.2 Bei Eingabe, 3.3.1 Fehlererkennung (in einem Formular), 4.1.2 Name, Rolle, Wert.
 
 ## Inhaltliche Richtlinien
 

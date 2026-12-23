@@ -196,7 +196,7 @@ Die Werte beziehen sich auf den Hintergrund der Seite, denn nur dort stehen Form
 
 ### Angestrebte Erfolgskriterien
 
-WCAG&nbsp;2.2: 1.3.1 Info und Beziehungen, 1.3.5 Bestimmung des Eingabezwecks, 1.4.1 Benutzung von Farbe, 1.4.6 Kontrast (erhöht), 1.4.10 Umfluss, 1.4.11 Nicht-Text-Kontrast, 1.4.12 Textabstand, 2.4.6 Überschriften und Beschriftungen, 2.4.7 Fokus sichtbar, 2.4.13 Fokus-Darstellung, 2.5.3 Beschriftung im Namen, 2.5.5 Zielgröße (erweitert), 2.5.8 Zielgröße (Minimum), 3.2.2 Bei Eingabe, 3.3.1 Fehlererkennung, 3.3.2 Beschriftungen oder Anweisungen, 3.3.3 Fehlerempfehlung, 3.3.4 Fehlervermeidung (rechtlich, finanziell, Daten), 3.3.5 Hilfe, 3.3.6 Fehlervermeidung (alle), 3.3.7 Redundante Eingabe, 3.3.8 Barrierefreie Authentifizierung (Minimum), 4.1.2 Name, Rolle, Wert.
+WCAG&nbsp;2.2: 1.3.1 Info und Beziehungen, 1.3.5 Bestimmung des Eingabezwecks, 1.4.1 Benutzung von Farbe, 1.4.6 Kontrast (erhöht), 1.4.10 Umfluss, 1.4.11 Nicht-Text-Kontrast, 1.4.12 Textabstand, 2.4.6 Überschriften und Beschriftungen, 2.4.7 Fokus sichtbar, 2.4.13 Fokus-Aussehen, 2.5.3 Beschriftung im Namen, 2.5.5 Zielgröße (erweitert), 2.5.8 Zielgröße (Minimum), 3.2.2 Bei Eingabe, 3.3.1 Fehlererkennung, 3.3.2 Beschriftungen oder Anweisungen, 3.3.3 Fehlerempfehlung, 3.3.4 Fehlervermeidung (rechtlich, finanziell, Daten), 3.3.5 Hilfe, 3.3.6 Fehlervermeidung (alle), 3.3.7 Redundante Eingabe, 3.3.8 Barrierefreie Authentifizierung (Minimum), 4.1.2 Name, Rolle, Wert.
 
 ## Inhaltliche Richtlinien
 

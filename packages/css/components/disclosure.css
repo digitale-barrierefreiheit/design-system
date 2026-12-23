@@ -1,0 +1,178 @@
+/*
+ * Disclosure and Accordion (docs/komponenten/disclosure.md, docs/komponenten/accordion.md): a click on a
+ * title opens an area below it and closes it again. A native `<details>`: it works without a script, opens
+ * by itself when a link or a search in the page leads into it, and tells screen readers whether it is
+ * open. Nothing slides: the area is there at once.
+ *
+ * - `.disclosure`: a `<details>` with something that only some readers need.
+ * - `.disclosure-title`: its `<summary>`, with the symbol „Aufklappen“ right behind the last word, or
+ *   „Zuklappen“ when it is open. In the color of links, because it answers a click, but never underlined:
+ *   an underline says that a page follows. It holds no other control.
+ * - `.disclosure-content`: what the title opens. A line at its start shows where it ends.
+ * - `.accordion`: several disclosures one below the other, each a row between two lines, whose whole
+ *   width answers a click. Where the areas are sections of the page, each title holds its heading. One area
+ *   is open at a time where all sections carry the same `name`; without it several may be.
+ * - `.accordion-icons-at-end`, on the `.accordion`: the symbols stand one below the other at the end of the
+ *   rows, as in the lists of an app.
+ *
+ * The symbol stands at the words unless the author wants it at the end of the rows (D-084): people who
+ * enlarge the screen see only a part of a wide row, and there the words would show no sign that they open.
+ */
+@layer components {
+  /* A block, never `inline-block`: with that, VoiceOver on an iPhone did not say whether the area is open
+     (WebKit bug 230408, still open in December 2026). As wide as its words, so that nothing beside them
+     answers a click. The padding
+     makes it a target and holds the tint under a pointer; negative margins take it back, so that the words
+     stand where a line of the text would: in line with it, as wide as it and as far from it as another
+     paragraph. */
+  .disclosure-title {
+    --dbf-disclosure-room: max(0px, (var(--dbf-target-web) - 1lh) / 2);
+    @apply block w-fit px-2 -mx-2 font-semibold text-link cursor-pointer list-none;
+    padding-block: var(--dbf-disclosure-room);
+    margin-block-start: calc(-1 * var(--dbf-disclosure-room));
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::after {
+      @apply disclosure-sign;
+    }
+
+    /* On paper a title stays with the area below it. */
+    @media print {
+      --dbf-disclosure-room: 0px;
+      @apply break-after-avoid;
+    }
+  }
+
+  .disclosure:not([open]) > .disclosure-title {
+    margin-block-end: calc(-1 * var(--dbf-disclosure-room));
+  }
+
+  .disclosure[open] > .disclosure-title::after {
+    @apply icon-collapse;
+  }
+
+  /* A heading in the title keeps its level for screen readers and looks like the words around it. */
+  .disclosure-title > :is(h2, h3, h4, h5, h6) {
+    @apply inline m-0 tracking-normal text-current;
+    font: inherit;
+  }
+
+  /* Under a pointer, not after a tap: a touchscreen keeps the pointer on what was tapped last. */
+  @media screen and (hover: hover) {
+    .disclosure-title:hover {
+      @apply disclosure-pointer;
+    }
+  }
+
+  /* A link leads to an area by its `id`, and the browser opens it. The margin keeps the title above it in the
+     window, also one of three lines in an accordion: without it the area would begin at the top edge. */
+  .disclosure-content {
+    @apply my-2 ps-4 max-w-reading scroll-mt-28 border-s-(length:--dbf-border-control) border-border-control;
+
+    & > * {
+      @apply my-0;
+    }
+
+    & > * + * {
+      @apply mt-4;
+    }
+  }
+
+  /* On paper nobody can click: every area shows, also a closed one. In a rule of its own, because browsers
+     that do not know the pseudo-element drop the whole rule. */
+  @media print {
+    .disclosure::details-content {
+      content-visibility: visible;
+      block-size: auto;
+    }
+  }
+
+  .accordion {
+    @apply max-w-reading border-t border-border more-contrast:border-border-control;
+
+    & > .disclosure {
+      @apply border-b border-border more-contrast:border-border-control;
+    }
+
+    /* The words of a row stay in line with the text above, and its tint reaches a little further than the
+       lines. The title is the heading of its area, so it has the color of headings, also under a pointer, and
+       its lines are about equally long, like those of every heading; its symbol has the color of what answers
+       a click. */
+    & > .disclosure > .disclosure-title {
+      @apply w-auto my-0 text-heading text-balance;
+      padding-block: calc((var(--dbf-target-web) - 1lh) / 2 + var(--spacing));
+
+      @media print {
+        padding-block: calc(var(--spacing) * 2);
+      }
+    }
+
+    & > .disclosure > .disclosure-content {
+      @apply mt-1 mb-6 ps-0 border-s-0;
+    }
+  }
+
+  /* The tips of the symbols end with the lines: the drawing begins 5 of 24 units inside its box, so 19 of them
+     reach from there to its other edge. The words end as far before the symbol as they stand before it
+     otherwise: 1.5 steps, besides the two of the padding. Beside a title of several lines the symbol stands in
+     the middle. It lies over the padding of the title, which has to stay a block (see above). In an accordion
+     narrower than 18 rem long words need the whole line: there it stays behind them. The accordion is the
+     container that is asked, so it takes no width from its titles: as wide as its column, it keeps one in a
+     flex row too. Paper shows no symbol and needs no room for it. */
+  @media screen {
+    .accordion-icons-at-end {
+      @apply w-full;
+      container-type: inline-size;
+    }
+
+    .accordion-icons-at-end > .disclosure > .disclosure-title {
+      @variant @accordion-icons {
+        @apply relative;
+        padding-inline-end: calc(var(--spacing) * 3.5 + var(--dbf-icon-scale-default) * 1em * 19 / 24);
+
+        &::after {
+          @apply absolute inset-y-0 my-auto ms-0;
+          inset-inline-end: calc(var(--spacing) * 2 - var(--dbf-icon-behind) * 5 / 24);
+        }
+      }
+    }
+  }
+
+  /* Words and symbol of a title in the color of what answers a click, a heading in it too. Chromium takes
+     it for the words by itself, and only for them. */
+  @media (forced-colors: active) {
+    .disclosure-title,
+    .disclosure-title > :is(h2, h3, h4, h5, h6) {
+      color: LinkText;
+    }
+  }
+}
+
+/*
+ * The title of a disclosure or of a group in a navigation under a pointer: the tint of a secondary button
+ * (button.css), which shows how far the title reaches. Never an underline: that says that a page
+ * follows. Contrast themes draw no tint: there a frame in the color of selection shows it, and the symbol
+ * takes that color. A new color of the symbol alone would be easy to miss. With the focus the title keeps the
+ * ring instead.
+ */
+@utility disclosure-pointer {
+  background-color: color-mix(in oklab, var(--dbf-color-role-link) calc(var(--dbf-tint-hover) * 100%), transparent);
+  @apply text-link-hover;
+
+  &::after {
+    background-color: var(--dbf-color-role-link-hover);
+
+    @media (forced-colors: active) {
+      background-color: Highlight;
+    }
+  }
+
+  @media (forced-colors: active) {
+    &:not(:focus-visible) {
+      outline: var(--dbf-border-control) solid Highlight;
+    }
+  }
+}

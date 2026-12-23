@@ -21,7 +21,7 @@ Vertraute Symbole helfen Menschen mit kognitiven Einschränkungen, wenn die Symb
 
 - Stell ein Symbol neben ein Wort: bei Buttons und Links, in Notices, bei Kontaktangaben und Terminen, bei Dateien und bei Angaben zur Barrierefreiheit.
 - Nimm für eine Bedeutung immer dasselbe Symbol, überall: auf der Website, in Apps, auf Papier und in Leichter Sprache.
-- Lass das Symbol in der Farbe des Worts daneben. Nur in Notices bekommt es eine eigene Statusfarbe.
+- Lass das Symbol in der Farbe des Worts daneben. In Notices bekommt es eine eigene Statusfarbe. Hinter einem Titel, der etwas aufklappt, hat es die Farbe von Links, und in [Breadcrumbs](/komponenten/breadcrumbs) ist es grau (Vorschlag D&#8209;084).
 - Zeig, was es gibt, nicht was fehlt: „Untertitel“, „Audiodeskription“, „stufenloser Zugang“.
 - Prüf neue Symbole mit Menschen, die sie später nutzen (siehe [Ein neues Symbol aufnehmen](#ein-neues-symbol-aufnehmen)).
 
@@ -43,13 +43,15 @@ Ohne sichtbares Wort dürfen nur diese Symbole stehen:
 - Suchen, Drucken und Startseite: Lupe, Drucker und Haus kennen fast alle (siehe oben).
 - Schließen, aber nur oben in der Ecke eines Dialogs, einer Einblendung oder einer Notice. Dort ist das Kreuz seit Langem üblich. An anderen Stellen steht das Wort daneben.
 - Abspielen und Pause in einem Video- oder Audioplayer.
-- Aufklappen, aber nur am Ende eines [Dropdowns](/komponenten/dropdown) (Vorschlag D&#8209;081). Einen versteckten Namen hat das Symbol dort nicht: Dass sich eine Liste öffnet, sagt das Auswahlfeld den Screenreadern selbst.
+- Aufklappen am Ende eines [Dropdowns](/komponenten/dropdown) (Vorschlag D&#8209;081). Einen versteckten Namen hat das Symbol dort nicht: Dass sich eine Liste öffnet, sagt das Auswahlfeld den Screenreadern selbst.
+- Aufklappen und Zuklappen hinter einem Titel, der etwas öffnet (Vorschlag D&#8209;084). Auch dort sagt der Browser den Screenreadern selbst, ob der Bereich offen ist.
+- „Weiter“ zwischen den Stufen von [Breadcrumbs](/komponenten/breadcrumbs) (Vorschlag D&#8209;084). Screenreader erfahren die Reihenfolge aus der Liste.
 
 Alle anderen Symbole bekommen ein Wort, auch Teilen, Einstellungen, Merken, Filtern und „Mehr“. Eine Ausnahme hat der Verein beschlossen (Entscheidung D&#8209;075): Im [Umschalter für den hellen und dunklen Modus](/marke/farben#schalter-fur-den-hellen-und-dunklen-modus) stehen Sonne, Bildschirm und Mond ohne Wort. Das gilt für jede Website des Vereins, die beide Modi hat (Entscheidung D&#8209;078). Kleine Schilder (Tooltips) zeigen die Namen der drei Symbole, aber nicht auf Touchscreens. Das Symbol für das Menü steht immer mit dem Wort „Menü“. Für Apps gibt es eine kleine Ausnahme (siehe [In Apps](#in-apps)).
 
 <figure class="example"><div class="example-stage"><div class="actions"><button type="button" class="button-quiet"><span class="icon icon-close" aria-hidden="true"></span><span class="visually-hidden">Schließen</span></button><button type="button" class="button-quiet"><span class="icon icon-search" aria-hidden="true"></span><span class="visually-hidden">Suchen</span></button><button type="button" class="button-quiet"><span class="icon icon-print" aria-hidden="true"></span><span class="visually-hidden">Drucken</span></button><a class="button-quiet" href="/"><span class="icon icon-home" aria-hidden="true"></span><span class="visually-hidden">Startseite</span></a></div></div><figcaption class="example-caption">Vier Symbole, die ohne Wort stehen dürfen, jedes mit unsichtbarem Namen: Schließen, Suchen, Drucken, Startseite.</figcaption></figure>
 
-Auch ein Symbol ohne Wort hat einen Namen. Nur „Aufklappen“ am Dropdown braucht keinen (Vorschlag D&#8209;081). Für die anderen gilt:
+Auch ein Symbol ohne Wort hat einen Namen. Keinen brauchen nur „Aufklappen“, „Zuklappen“ und das „Weiter“ in Breadcrumbs (Vorschläge D&#8209;081 und D&#8209;084). Für die anderen gilt:
 
 - Schreib den Namen als Text in das Bedienelement und versteck ihn mit der Klasse `.visually-hidden`. Screenreader lesen ihn vor, Übersetzungsprogramme im Browser übersetzen ihn mit, und ohne CSS erscheint er als Text. Ein `aria-label` erfüllt die WCAG auch, wird aber nicht immer übersetzt (Roselli 2025).
 - Benenn die Aktion, nicht die Form: „Schließen“, nicht „X“.
@@ -74,10 +76,11 @@ Unter jeder Bedeutung steht ihre Klasse. Die Spalte „Form“ beschreibt, was d
 | <span class="icon icon-search" aria-hidden="true"></span> Suchen<br>`icon-search` | Lupe (`search`) | darf ohne Wort stehen |
 | <span class="icon icon-print" aria-hidden="true"></span> Drucken<br>`icon-print` | Drucker (`printer`) | darf ohne Wort stehen |
 | <span class="icon icon-home" aria-hidden="true"></span> Startseite<br>`icon-home` | Haus mit Tür (`home`) | darf ohne Wort stehen |
-| <span class="icon icon-menu" aria-hidden="true"></span> Menü<br>`icon-menu` | drei waagrechte Striche (`menu-2`) | nur mit dem Wort „Menü“ |
+| <span class="icon icon-menu" aria-hidden="true"></span> Menü<br>`icon-menu` | drei waagrechte Striche (`menu-2`) | nur mit dem Wort „Menü“. In der [Navigation](/komponenten/navigation) einer Website steht hinter dem Wort stattdessen das Symbol „Aufklappen“ (Vorschlag D&#8209;084). |
 | <span class="icon icon-back" aria-hidden="true"></span> Zurück<br>`icon-back` | Winkel nach links (`chevron-left`) | folgt der Leserichtung, steht vor dem Wort |
-| <span class="icon icon-forward" aria-hidden="true"></span> Weiter<br>`icon-forward` | Winkel nach rechts (`chevron-right`) | folgt der Leserichtung, steht hinter dem Wort; auch der Pfeil des Aufrufs |
-| <span class="icon icon-expand" aria-hidden="true"></span> Aufklappen<br>`icon-expand` | Winkel nach unten (`chevron-down`) | steht am Ende eines [Dropdowns](/komponenten/dropdown), wo sich eine Liste öffnet (Vorschlag D&#8209;081) |
+| <span class="icon icon-forward" aria-hidden="true"></span> Weiter<br>`icon-forward` | Winkel nach rechts (`chevron-right`) | folgt der Leserichtung, steht hinter dem Wort; auch der Pfeil des Aufrufs. In [Breadcrumbs](/komponenten/breadcrumbs) steht es zwischen den Stufen und vor der aktuellen Seite (Vorschlag D&#8209;084). |
+| <span class="icon icon-expand" aria-hidden="true"></span> Aufklappen<br>`icon-expand` | Winkel nach unten (`chevron-down`) | steht am Ende eines [Dropdowns](/komponenten/dropdown), wo sich eine Liste öffnet (Vorschlag D&#8209;081), und hinter einem Titel, der einen Bereich darunter öffnet (Entscheidung D&#8209;084), etwa in einer [Disclosure](/komponenten/disclosure). In einem [Accordion](/komponenten/accordion) kann es auch am Ende der Zeile stehen (Entscheidung D&#8209;084). |
+| <span class="icon icon-collapse" aria-hidden="true"></span> Zuklappen<br>`icon-collapse` | Winkel nach oben (`chevron-up`) | ersetzt „Aufklappen“ hinter einem Titel, solange der Bereich darunter offen ist (Vorschlag D&#8209;084) |
 | <span class="icon icon-external" aria-hidden="true"></span> Externer Link<br>`icon-external` | Pfeil nach rechts oben aus einem Kasten (`external-link`) | folgt der Leserichtung, steht hinter dem Linktext. Ausnahme: Hinter einem Link im Fließtext zeigt es immer nach rechts oben, auch in Arabisch oder Hebräisch |
 | <span class="icon icon-protected" aria-hidden="true"></span> Geschützter Bereich<br>`icon-protected` | geschlossenes Schloss (`lock`) | steht hinter dem Linktext eines Links in einen Bereich, für den man sich anmelden muss, auf einer anderen Website nach „Externer Link“. Bei einer Datei steht es an der Stelle von „Herunterladen“ (Entscheidung D&#8209;070) |
 | <span class="icon icon-download" aria-hidden="true"></span> Herunterladen<br>`icon-download` | Pfeil nach unten in eine Schale (`download`) | Format und Größe stehen im Linktext |
@@ -148,9 +151,9 @@ Symbole wachsen mit der Schrift. Ihre Größe hängt darum an der Schriftgröße
 - Alle Symbole aus Strichen haben dieselbe Strichstärke: 2 von 24 Einheiten. Bei 1,25&#8239;em ist ihr Strich so dick wie der Grundstrich von Inter Medium. Weil Symbole aus langen, geschlossenen Linien bestehen, wirken sie kräftiger und passen so zu Beschriftungen in Semibold.
 - Im Fließtext steht die Schrift in Regular, nicht in Semibold. Dort ist das Symbol etwas kleiner, damit es nicht schwerer wirkt als die Buchstaben. Das CSS regelt das selbst.
 - Kein Symbol ist kleiner als die Schrift daneben (1&#8239;em).
-- In Buttons und Beschriftungen steht das Symbol vor dem Wort. Symbole, die zeigen, wohin es geht, stehen hinter dem Wort: „Weiter“, „Externer Link“ und beim Aufruf zu einer Datei „Herunterladen“. Im Fließtext steht das Symbol am Ende des Links, damit es den Satz nicht unterbricht.
+- In Buttons und Beschriftungen steht das Symbol vor dem Wort. Symbole, die zeigen, wohin es geht, stehen hinter dem Wort: „Weiter“, „Externer Link“ und beim Aufruf zu einer Datei „Herunterladen“. Auch „Aufklappen“ und „Zuklappen“ stehen hinter dem Titel, der etwas öffnet (Entscheidung D&#8209;084). Im Fließtext steht das Symbol am Ende des Links, damit es den Satz nicht unterbricht.
 
-Ein Symbol übernimmt die Farbe des Worts daneben: im Link die Linkfarbe, im Button die Farbe der Beschriftung. Nur in Notices haben die Symbole für Status eigene Farben. In Tabellen und in Bestätigungen wie „Kopiert“ stehen auch sie in der Textfarbe. Die WCAG verlangen für Grafiken, die man zum Verstehen oder Bedienen braucht, einen Kontrast von 3&#8239;:&#8239;1 (Erfolgskriterium 1.4.11). Symbole in der Textfarbe erreichen mindestens 7&#8239;:&#8239;1, die Symbole der Notices auf ihren Flächen mindestens 6,2&#8239;:&#8239;1. Die Tests des Systems prüfen das für jede Farbrolle.
+Ein Symbol übernimmt die Farbe des Worts daneben: im Link die Linkfarbe, im Button die Farbe der Beschriftung. In Notices haben die Symbole für Status eigene Farben. In Tabellen und in Bestätigungen wie „Kopiert“ stehen auch sie in der Textfarbe. Die Winkel hinter Titeln, die etwas aufklappen, haben die Linkfarbe, und der Winkel in Breadcrumbs hat die Farbe von Nebentext (Vorschlag D&#8209;084). Die WCAG verlangen für Grafiken, die man zum Verstehen oder Bedienen braucht, einen Kontrast von 3&#8239;:&#8239;1 (Erfolgskriterium 1.4.11). Symbole in der Textfarbe erreichen mindestens 7&#8239;:&#8239;1, die Symbole der Notices auf ihren Flächen mindestens 6,2&#8239;:&#8239;1. Die Tests des Systems prüfen das für jede Farbrolle.
 
 ## Im Web
 
@@ -201,14 +204,14 @@ In Komponenten setzt das CSS ein Symbol ohne eigenes Element, etwa vor das Wort,
 
 ### Kontrastmodi, Druck und ohne CSS
 
-- Wer unter Windows einen Kontrastmodus nutzt, sieht jedes Symbol in der Systemfarbe des Worts daneben: in Links in der Linkfarbe, in Buttons in der Buttonfarbe, sonst in der Textfarbe. In Bedienelementen, die nicht verfügbar sind, sind Symbol und Wort grau.
-- Im Druck erscheinen die Symbole auch dann, wenn im Druckdialog die Hintergrundgrafiken abgeschaltet sind.
+- Wer unter Windows einen Kontrastmodus nutzt, sieht jedes Symbol in der Systemfarbe des Worts daneben: in Links in der Linkfarbe, in Buttons in der Buttonfarbe, sonst in der Textfarbe. Auch die Winkel in [Breadcrumbs](/komponenten/breadcrumbs) haben die Textfarbe (Vorschlag D&#8209;084), denn sie gehören zu keinem Link. In Bedienelementen, die nicht verfügbar sind, sind Symbol und Wort grau.
+- Im Druck erscheinen die Symbole auch dann, wenn im Druckdialog die Hintergrundgrafiken abgeschaltet sind. Auf Papier klickt aber niemand. Deshalb fehlen dort „Herunterladen“, „Externer Link“ und „Geschützter Bereich“ hinter Links. Auch „Aufklappen“ und „Zuklappen“ fehlen (Vorschläge D&#8209;081 und D&#8209;084).
 - Ohne CSS verschwinden die Symbole, die Wörter bleiben. Der versteckte Name eines Buttons erscheint dann als Text.
 - Die Symbole stecken als `data:`-Adressen im CSS. Erlaubt eine Website Bilder nur vom eigenen Server, braucht sie in ihrer Sicherheitsregel für Inhalte (Content Security Policy) die Angabe `img-src 'self' data:`. Das [Häkchen in Bedienelementen](#das-häkchen-in-bedienelementen) erscheint auch ohne diese Angabe.
 
 ## In Apps
 
-Für Aktionen, die es in jeder App gibt, nehmen Apps die Symbole des Systems: SF Symbols auf iOS und Material Symbols in der runden Form (Rounded) auf Android. Menschen kennen sie aus anderen Apps. Unsere eigenen Symbole kommen nur für unsere Bedeutungen dazu: die Arten der Notice, Angaben zur Barrierefreiheit und Symbole aus dem Logo.
+Für Aktionen, die es in jeder App gibt, nehmen Apps die Symbole des Systems: SF Symbols auf iOS und Material Symbols in der runden Form (Rounded) auf Android. Menschen kennen sie aus anderen Apps. Unsere eigenen Symbole kommen nur für unsere Bedeutungen dazu: die Arten der Notice, Angaben zur Barrierefreiheit und Symbole aus dem Logo. Auch die Bereiche in der [Navigation einer App](/komponenten/navigation) und die Antworten in einem [Segmented Button](/komponenten/segmented-button) tragen unsere Symbole (Vorschlag D&#8209;084). So hat dieselbe Sache auf der Website und in der App dasselbe Symbol.
 
 | Aktion oder Zustand | Android (Material Symbols) | iOS (SF Symbols) |
 | --- | --- | --- |
@@ -220,6 +223,7 @@ Für Aktionen, die es in jeder App gibt, nehmen Apps die Symbole des Systems: SF
 | Löschen | `delete` | `trash` |
 | Im Browser öffnen | `open_in_new` | `arrow.up.right.square` |
 | Liste aufklappen, am Ende eines Dropdowns (Vorschlag D&#8209;081) | `arrow_drop_down` | `chevron.up.chevron.down` |
+| Bereich aufklappen und zuklappen, am Ende der Zeile mit seinem Titel (Vorschlag D&#8209;084) | `keyboard_arrow_down`, `keyboard_arrow_up` | `chevron.forward`, `chevron.down` |
 | Ausgewählt: in der Liste eines Dropdowns und auf Android im Knopf eines Switches, der ein Häkchen zeigt (Vorschlag D&#8209;081), in iOS auch in einer Gruppe (Entscheidung D&#8209;069) | `check` | `checkmark` |
 
 - Auch in Apps steht das Wort daneben, wo Platz ist. In der oberen Leiste einer App dürfen außer Schließen, Suchen und Drucken auch Zurück, Teilen und Mehr ohne Wort stehen, so wie es die Systeme vorsehen. Jedes hat dann einen Namen: `contentDescription` in Jetpack Compose, `Label` mit `.labelStyle(.iconOnly)` in SwiftUI.

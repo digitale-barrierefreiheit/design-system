@@ -45,7 +45,7 @@ Manche Menschen kommen mit Dropdowns schwer zurecht. In Tests der britischen Reg
 - Können mehrere Möglichkeiten zutreffen, nimmst du [Checkboxen](/komponenten/checkbox). Für eine längere Liste, die immer offen bleibt, ist die Selection List geplant.
 - Was man auswendig weiß, etwa das eigene Geburtsjahr, ist in einem [Text Field](/komponenten/text-field) schneller geschrieben als in einer Liste gefunden.
 - Bei sehr langen Listen, etwa allen Ländern der Welt, frag zuerst etwas, das die Liste kürzer macht (Vorschlag). Ein Feld, das beim Schreiben passende Vorschläge zeigt, gibt es im Design-System noch nicht.
-- Ein Menü, das durch eine Website führt, ist kein Dropdown, sondern eine Liste von [Links](/komponenten/link) (Entscheidung D&#8209;028).
+- Ein Menü, das durch eine Website führt, ist kein Dropdown, sondern eine [Navigation](/komponenten/navigation), also eine Liste von Links (Entscheidung D&#8209;028).
 
 ## Anatomie
 
@@ -242,7 +242,7 @@ Hilfetext und Fehlermeldung haben die Kontraste des Text Fields.
 
 ### Angestrebte Erfolgskriterien
 
-WCAG&nbsp;2.2: 1.3.1 Info und Beziehungen, 1.3.5 Bestimmung des Eingabezwecks, 1.4.1 Benutzung von Farbe, 1.4.6 Kontrast (erhöht), 1.4.10 Umfluss, 1.4.11 Nicht-Text-Kontrast, 1.4.12 Textabstand, 2.1.1 Tastatur, 2.4.6 Überschriften und Beschriftungen, 2.4.7 Fokus sichtbar, 2.4.13 Fokus-Darstellung, 2.5.3 Beschriftung im Namen, 2.5.5 Zielgröße (erweitert), 2.5.8 Zielgröße (Minimum), 3.2.2 Bei Eingabe, 3.3.1 Fehlererkennung, 3.3.2 Beschriftungen oder Anweisungen, 3.3.3 Fehlerempfehlung, 4.1.2 Name, Rolle, Wert, 4.1.3 Statusmeldungen.
+WCAG&nbsp;2.2: 1.3.1 Info und Beziehungen, 1.3.5 Bestimmung des Eingabezwecks, 1.4.1 Benutzung von Farbe, 1.4.6 Kontrast (erhöht), 1.4.10 Umfluss, 1.4.11 Nicht-Text-Kontrast, 1.4.12 Textabstand, 2.1.1 Tastatur, 2.4.6 Überschriften und Beschriftungen, 2.4.7 Fokus sichtbar, 2.4.13 Fokus-Aussehen, 2.5.3 Beschriftung im Namen, 2.5.5 Zielgröße (erweitert), 2.5.8 Zielgröße (Minimum), 3.2.2 Bei Eingabe, 3.3.1 Fehlererkennung, 3.3.2 Beschriftungen oder Anweisungen, 3.3.3 Fehlerempfehlung, 4.1.2 Name, Rolle, Wert, 4.1.3 Statusmeldungen.
 
 ## Inhaltliche Richtlinien
 

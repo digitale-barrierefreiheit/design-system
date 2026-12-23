@@ -1,0 +1,480 @@
+/**
+ * What the scripts of the manual do with its two navigations, the chapter navigation and „Auf dieser Seite“,
+ * and what every engine does in a way of its own (docs/komponenten/navigation.md, D-084): after „Zurück“ the
+ * page is as people left it, with the focus in the window even where the link that they had followed is not
+ * known any more; a navigation that holds the focus stays open when the window gets narrow, one that folds
+ * leaves the text in its place, the Tab key shows every entry of a list that scrolls on its own whole, with
+ * its bar and its focus ring, and the lines at its edges leave no trace where no entries follow. Chromium runs these checks in
+ * navigation.e2e.spec.ts, the engines of Firefox and Safari in engines.e2e.spec.ts.
+ *
+ * @module
+ */
+import { expect, type Browser, type Locator, type Page } from '@playwright/test'
+
+/**
+ * Names the key that leads to the next link: in Safari the Tab key reaches links only with a setting of the
+ * person, and together with the option key without it.
+ *
+ * @param page - A page of any engine.
+ */
+export const tabKey = (page: Page): string =>
+  page.context().browser()?.browserType().name() === 'webkit' ? 'Alt+Tab' : 'Tab'
+
+/** Waits until the fonts are there and the page has been laid out with them. */
+async function settled(page: Page): Promise<void> {
+  await page.evaluate(async () => {
+    await document.fonts.ready
+    for (let frame = 0; frame < 3; frame++) await new Promise(requestAnimationFrame)
+  })
+}
+
+/**
+ * Checks that an element has the focus and that the window shows all of it, now and a moment later: a script
+ * that places the page last would take it out of sight again.
+ *
+ * @param element - The element.
+ * @param name - What has happened before, for the message of the test.
+ */
+async function expectFocusInView(element: Locator, name: string): Promise<void> {
+  for (const moment of ['at once', 'later']) {
+    await expect(element, `${name}, ${moment}`).toBeFocused()
+    await expect(element, `${name}, ${moment}`).toBeInViewport({ ratio: 0.95 })
+    await element.page().waitForTimeout(200)
+  }
+}
+
+/**
+ * Checks that „Zurück“ leads people to the place and to the link from which they had left a page, also when
+ * the link stands in a navigation that they had opened, and also on a page that had begun with a section;
+ * that the Tab key goes on from there; and that „Vorwärts“ shows a heading in the window with the focus.
+ *
+ * @param page - A page.
+ */
+export async function checkReturn(page: Page): Promise<void> {
+  const place = (): Promise<number> => page.evaluate(() => window.scrollY)
+  for (const { name, width, address, link, menu } of [
+    { name: 'a link in the text', width: 1440, link: 'main a[href*="/komponenten/disclosure"]' },
+    { name: 'a link on a phone', width: 390, link: 'main a[href*="/komponenten/disclosure"]' },
+    {
+      name: 'an entry of the open menu',
+      width: 390,
+      link: '.chapter-navigation a[href*="/komponenten/segmented-button"]',
+      menu: '.chapter-navigation',
+    },
+    {
+      name: 'a link on a page that began with a section',
+      width: 1440,
+      address: '#verhalten',
+      link: 'main a[href*="#name-rolle-und-zustand"]',
+    },
+  ] as { name: string; width: number; address?: string; link: string; menu?: string }[]) {
+    for (const way of ['a click', 'the keyboard']) {
+      const label = `${name}, left with ${way}`
+      await page.setViewportSize({ width, height: 800 })
+      await page.goto('about:blank')
+      await page.goto(`/komponenten/navigation${address ?? ''}`)
+      await settled(page)
+      if (menu) await page.locator(`${menu} summary`).click()
+      const origin = page.locator(link).first()
+      await origin.scrollIntoViewIfNeeded()
+      if (way === 'the keyboard') await origin.focus()
+      const left = await place()
+      expect(left, `${label}: the page was scrolled`).toBeGreaterThan(300)
+      if (way === 'a click') await origin.click()
+      else await page.keyboard.press('Enter')
+      const heading = page.locator('main :is(h1, h2, h3):focus')
+      await expect(heading, `${label}: the new page`).toBeInViewport()
+      await expect(page, label).not.toHaveURL(/komponenten\/navigation/)
+
+      await page.goBack()
+      await expectFocusInView(origin, `${label}, „Zurück“`)
+      expect(Math.abs((await place()) - left), `${label}: how far from the place`).toBeLessThan(3)
+      if (menu) await expect(page.locator(`${menu} details`), label).toHaveAttribute('open')
+
+      await page.keyboard.press(tabKey(page))
+      const next = page.locator(':focus')
+      await expect(next, `${label}: the next stop`).toBeInViewport()
+      expect(
+        await origin.evaluate(
+          (element) =>
+            !!(
+              element.compareDocumentPosition(document.activeElement!) &
+              Node.DOCUMENT_POSITION_FOLLOWING
+            ),
+        ),
+        `${label}: the Tab key goes on after the link`,
+      ).toBe(true)
+
+      await page.goForward()
+      await expect(page, label).not.toHaveURL(/komponenten\/navigation/)
+      await expect(heading, `${label}: „Vorwärts“`).toBeInViewport()
+    }
+  }
+}
+
+/**
+ * Reads what has the focus and how much of it the window shows.
+ *
+ * @param page - A page.
+ * @returns The name of the element; the page itself counts as out of view.
+ */
+const focused = (page: Page): Promise<{ name: string; inView: 'whole' | 'in part' | 'no' }> =>
+  page.evaluate(() => {
+    const element = document.activeElement!
+    const { top, bottom } = element.getBoundingClientRect()
+    const isSeen = element !== document.body && bottom > 0 && top < window.innerHeight
+    const isWhole = top >= 0 && bottom <= window.innerHeight
+    return { name: element.localName, inView: !isSeen ? 'no' : isWhole ? 'whole' : 'in part' }
+  })
+
+/**
+ * Checks the way back where the link that people had followed is out of sight at first or not known any more.
+ * An entry far up in a list that scrolls on its own has the focus again, in view. After a reload in between
+ * the focus stands on a text in the window: on a heading where one shows whole, else on another whole text,
+ * also inside a long code sample; inside an example that is higher than the window on the example. The Tab
+ * key goes on from there.
+ *
+ * @param page - A page.
+ */
+export async function checkReturnWithoutLink(page: Page): Promise<void> {
+  const entry = page.locator('.chapter-navigation a[href$="/marke/logo"]')
+  /** Opens the page, scrolls to a place in it and leaves it by an entry of the chapter navigation. */
+  const leave = async (height: number, target: Locator, top: number): Promise<number> => {
+    await page.setViewportSize({ width: 1440, height })
+    await page.goto('about:blank')
+    await page.goto('/komponenten/navigation')
+    await settled(page)
+    const left = await target.evaluate((element, top) => {
+      const by = element.getBoundingClientRect().top - top
+      window.scrollBy({ top: by, behavior: 'instant' })
+      return window.scrollY
+    }, top)
+    expect(left).toBeGreaterThan(300)
+    await entry.evaluate((link: HTMLElement) => {
+      link.closest('details')!.scrollTop = 0
+      link.focus({ preventScroll: true })
+    })
+    await page.keyboard.press('Enter')
+    await expect(page.locator('main h1:focus')).toBeInViewport()
+    await expect(page).toHaveURL(/marke\/logo/)
+    return left
+  }
+  const place = (): Promise<number> => page.evaluate(() => window.scrollY)
+
+  const section = page.locator('main h2#barrierefreiheit')
+  const left = await leave(600, section, -300)
+  await page.goBack()
+  await expectFocusInView(entry, 'an entry far up in the list, „Zurück“')
+  expect(Math.abs((await place()) - left)).toBeLessThan(3)
+
+  const sample = page
+    .locator('main .code-sample')
+    .filter({ hasText: 'aria-label="Kapitel"' })
+    .first()
+  const example = page
+    .locator('main figure.example')
+    .filter({ has: page.locator('[aria-label^="Beispiel: Kapitel"]') })
+    .first()
+  for (const { name, height, target, top, expected } of [
+    {
+      name: 'a heading in view',
+      height: 600,
+      target: section,
+      top: 200,
+      expected: ['h2', 'whole'],
+    },
+    {
+      name: 'a heading that only just shows',
+      height: 600,
+      target: section,
+      top: 570,
+      expected: ['', 'whole'],
+    },
+    {
+      name: 'inside a code sample',
+      height: 240,
+      target: sample,
+      top: -120,
+      expected: ['span', 'whole'],
+    },
+    {
+      name: 'inside an example',
+      height: 160,
+      target: example,
+      top: -40,
+      expected: ['figure', 'in part'],
+    },
+  ]) {
+    const left = await leave(height, target, top)
+    await page.reload()
+    await settled(page)
+    await page.goBack()
+    await expect(page).toHaveURL(/komponenten\/navigation/)
+    await expect.poll(async () => (await focused(page)).inView, name).toBe(expected[1])
+    await page.waitForTimeout(200)
+    const { name: element, inView } = await focused(page)
+    expect(inView, `${name}, later`).toBe(expected[1])
+    if (expected[0]) expect(element, name).toBe(expected[0])
+    else expect(element, name).not.toBe('h2')
+    expect(Math.abs((await place()) - left), `${name}: how far from the place`).toBeLessThan(3)
+
+    const text = await page.evaluateHandle(() => document.activeElement!)
+    await page.keyboard.press(tabKey(page))
+    await expect.poll(async () => (await focused(page)).inView, `${name}: next stop`).not.toBe('no')
+    expect(
+      await text.evaluate(
+        (text) =>
+          !!(
+            text.compareDocumentPosition(document.activeElement!) & Node.DOCUMENT_POSITION_FOLLOWING
+          ),
+      ),
+      `${name}: the Tab key goes on after the text`,
+    ).toBe(true)
+  }
+}
+
+/**
+ * Checks two steps back, the second before the page of the first has arrived: they lead to the place of the
+ * second one, with the focus in the window.
+ *
+ * @param page - A page.
+ */
+export async function checkTwoQuickReturns(page: Page): Promise<void> {
+  await page.setViewportSize({ width: 1440, height: 800 })
+  await page.goto('/komponenten/card')
+  await settled(page)
+  const places: number[] = []
+  for (const address of ['/komponenten/button', '/komponenten/link']) {
+    const link = page.locator(`main a[href$="${address}"]`).last()
+    // First, because WebKit scrolls to a new focus only a moment later.
+    await link.scrollIntoViewIfNeeded()
+    await link.focus()
+    places.push(await page.evaluate(() => window.scrollY))
+    await page.keyboard.press('Enter')
+    await expect(page).toHaveURL(new RegExp(`${address}$`))
+    await expect(page.locator('main h1:focus')).toBeInViewport()
+  }
+  expect(places[0], 'the first page was scrolled').toBeGreaterThan(1000)
+  // After a reload the browser has to fetch both pages again, and each takes a moment.
+  await page.reload()
+  await settled(page)
+  await page.route(/\/assets\/.*\.js(\?.*)?$/, async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 350))
+    await route.continue()
+  })
+  await page.evaluate(() => {
+    history.back()
+    setTimeout(() => history.back(), 120)
+  })
+  await expect(page).toHaveURL(/komponenten\/card$/)
+  await expect(page.locator('main h1')).toHaveText('Card')
+  await expect.poll(async () => (await focused(page)).inView).toBe('whole')
+  await page.waitForTimeout(300)
+  expect((await focused(page)).inView, 'later').toBe('whole')
+  expect(Math.abs((await page.evaluate(() => window.scrollY)) - places[0])).toBeLessThan(3)
+}
+
+/**
+ * Checks that a navigation beside the content stays open while it holds the focus when the window gets as
+ * narrow as at 200 % zoom, and shows the entry with the focus; and that the one without the focus folds.
+ *
+ * @param page - A page.
+ */
+export async function checkWidthChange(page: Page): Promise<void> {
+  const navigation = (name: string): Locator =>
+    page.getByRole('navigation', { name, exact: true, includeHidden: true })
+  const wide = { width: 1440, height: 900 }
+  const zoomed = { width: 720, height: 450 }
+  await page.setViewportSize(wide)
+  await page.goto('/komponenten/navigation')
+  await settled(page)
+  for (const [holder, entry, other] of [
+    ['Kapitel', 'Typografie', 'Auf dieser Seite'],
+    ['Kapitel', 'Switch', 'Auf dieser Seite'],
+    ['Auf dieser Seite', 'Varianten', 'Kapitel'],
+  ]) {
+    const link = navigation(holder).getByRole('link', { name: entry, exact: true })
+    await link.focus()
+    await page.setViewportSize(zoomed)
+    await expect(navigation(holder).locator('summary')).toBeVisible()
+    await expectFocusInView(link, `„${entry}“ at 200 %`)
+    await expect(navigation(other).locator('details')).not.toHaveAttribute('open')
+    await page.setViewportSize(wide)
+    await expect(navigation(holder).locator('summary')).toBeHidden()
+    await expectFocusInView(link, `„${entry}“ at 100 % again`)
+    await expect(navigation(other).locator('details')).toHaveAttribute('open')
+  }
+  // Without the focus inside, both fold.
+  await page.locator('main a').first().focus()
+  await page.setViewportSize(zoomed)
+  for (const name of ['Kapitel', 'Auf dieser Seite'])
+    await expect(navigation(name).locator('details')).not.toHaveAttribute('open')
+}
+
+/**
+ * Checks that people who turn a tablet keep their place in the text: the navigations that fold or unfold
+ * then do not push it away. Chromium and Firefox hold the place to the pixel, because nothing around the text
+ * changes its padding, margin or width with the window; WebKit does not hold it, and the heading moves there
+ * as far as the lines above it get longer or shorter.
+ *
+ * @param page - A page.
+ */
+export async function checkPlaceWhenTurned(page: Page): Promise<void> {
+  const holdsPlace = page.context().browser()?.browserType().name() !== 'webkit'
+  const heading = page.locator('main h2').nth(2)
+  const top = async (): Promise<number> => (await heading.boundingBox())!.y
+  for (const [long, short] of [
+    [1180, 820],
+    [1366, 1024],
+  ])
+    for (const [width, height] of [
+      [long, short],
+      [short, long],
+    ]) {
+      await page.setViewportSize({ width, height })
+      await page.goto('/komponenten/button')
+      await settled(page)
+      // A person has used the page: Chromium lays it out at another moment then.
+      await page.mouse.click(width / 2, 20)
+      await page.mouse.wheel(0, (await top()) - 120)
+      await expect.poll(top).toBeCloseTo(120, -1)
+      const before = await top()
+      await page.setViewportSize({ width: height, height: width })
+      await settled(page)
+      const moved = Math.abs((await top()) - before)
+      expect(moved, `from ${width} to ${height} px`).toBeLessThan(holdsPlace ? 5 : 400)
+    }
+}
+
+/**
+ * Walks with the Tab key through both navigations beside the content, forwards and backwards, in a window so
+ * low that both lists scroll on their own: each entry shows whole there, with its bar and its focus ring. The
+ * list clips what lies outside its padding, also at its sides (`navigation-beside` in the CSS package).
+ *
+ * @param page - A page.
+ */
+export async function checkWholeEntries(page: Page): Promise<void> {
+  await page.setViewportSize({ width: 1440, height: 500 })
+  await page.goto('/komponenten/toggle-button')
+  await settled(page)
+  const key = tabKey(page)
+  for (const column of ['.chapter-navigation', '.page-outline']) {
+    const entries = page.locator(`${column} a`)
+    const count = await entries.count()
+    expect(count).toBeGreaterThan(10)
+    expect(
+      await page.locator(`${column} > details`).evaluate((list) => list.scrollHeight > 600),
+      `${column} scrolls on its own`,
+    ).toBe(true)
+    for (const [way, press, first] of [
+      ['forwards', key, 0],
+      ['backwards', `Shift+${key}`, count - 1],
+    ] as const) {
+      await entries.nth(first).focus()
+      for (let step = 0; step < count; step++) {
+        const entry = await page.evaluate(async (column) => {
+          for (let frame = 0; frame < 2; frame++) await new Promise(requestAnimationFrame)
+          const focused = document.activeElement!
+          const ring = focused.getBoundingClientRect()
+          const list = focused.closest(`${column} > details`)?.getBoundingClientRect()
+          // The ring lies up to 6 px outside the entry (D-021).
+          return {
+            words: focused.textContent!.trim(),
+            above: list ? Math.max(list.top, 0) - (ring.top - 6) : NaN,
+            below: list ? ring.bottom + 6 - Math.min(list.bottom, window.innerHeight) : NaN,
+            before: list ? list.left - (ring.left - 6) : NaN,
+            after: list ? ring.right + 6 - list.right : NaN,
+          }
+        }, column)
+        const label = `${column}, ${way}, „${entry.words}“`
+        expect(entry.above, `${label}: cut at the top`).toBeLessThan(1)
+        expect(entry.below, `${label}: cut at the bottom`).toBeLessThan(1)
+        expect(entry.before, `${label}: cut at its start`).toBeLessThanOrEqual(0)
+        expect(entry.after, `${label}: cut at its end`).toBeLessThanOrEqual(0)
+        if (step < count - 1) await page.keyboard.press(press)
+      }
+    }
+  }
+}
+
+/**
+ * Checks that the lines at the edges of both navigations, which say that more entries follow, leave no trace
+ * where none do, wherever an edge falls between two pixels: on screens with 1, 1.25, 1.5 and 2 pixels for
+ * each CSS px, in a window of an even and of an odd width. Browsers round a line and the cover that hides it
+ * differently there: on 2026-12-23 „Auf dieser Seite“ had a faint line along its lower edge at 125 and 150 %,
+ * in WebKit also at 100 and 200 %, and a dot at each corner in a window of an odd width.
+ *
+ * @param browser - The browser.
+ * @param baseURL - The address of the manual.
+ */
+export async function checkEdgeLines(browser: Browser, baseURL?: string): Promise<void> {
+  const traces: string[] = []
+  let looked = 0
+  for (const deviceScaleFactor of [1, 1.25, 1.5, 2]) {
+    for (const width of [1440, 1441]) {
+      const page = await browser.newPage({
+        baseURL,
+        deviceScaleFactor,
+        viewport: { width, height: 1000 },
+      })
+      await page.goto('/komponenten/')
+      await settled(page)
+      for (const [shift, place] of [
+        [0, 'start'],
+        [0.25, 'end'],
+        [0.5, 'start'],
+        [0.75, 'end'],
+      ] as const) {
+        const edges = await page.evaluate(
+          async ({ shift, place }) => {
+            document.querySelector<HTMLElement>('.manual-body')!.style.marginBlockStart =
+              `${shift}px`
+            const boxes = ['.chapter-navigation', '.page-outline'].map((navigation) =>
+              document.querySelector(`${navigation} > .navigation-menu`)!,
+            )
+            boxes[0].scrollTop = place === 'start' ? 0 : boxes[0].scrollHeight
+            for (let frame = 0; frame < 2; frame++) await new Promise(requestAnimationFrame)
+            return boxes.flatMap((box) => {
+              const { left, right, top, bottom } = box.getBoundingClientRect()
+              const name = box.closest('nav')!.getAttribute('aria-label')
+              const rest = box.scrollHeight - box.clientHeight - box.scrollTop
+              return [
+                { name: `${name}, top`, left, right, y: top, more: box.scrollTop > 0 },
+                { name: `${name}, bottom`, left, right, y: bottom, more: rest > 1 },
+              ].filter(({ more }) => !more)
+            })
+          },
+          { shift, place },
+        )
+        const data = (await page.screenshot()).toString('base64')
+        const found = await page.evaluate(
+          async ({ data, edges, scale }) => {
+            const picture = await fetch(`data:image/png;base64,${data}`)
+            const bitmap = await createImageBitmap(await picture.blob())
+            const context = new OffscreenCanvas(bitmap.width, bitmap.height).getContext('2d')!
+            context.drawImage(bitmap, 0, 0)
+            return edges.flatMap(({ name, left, right, y }) => {
+              const start = Math.round((left - 2) * scale)
+              const end = Math.round((right + 2) * scale)
+              const above = Math.round((y - 4) * scale)
+              const rows = Math.round(8 * scale)
+              const { data: pixels } = context.getImageData(start, above, end - start, rows)
+              const isPage = (index: number) =>
+                [0, 1, 2].every((channel) => pixels[index + channel] === pixels[channel])
+              let odd = 0
+              for (let index = 0; index < pixels.length; index += 4) if (!isPage(index)) odd += 1
+              return odd ? [`${name}: ${odd} pixels`] : []
+            })
+          },
+          { data, edges, scale: deviceScaleFactor },
+        )
+        looked += edges.length
+        const where = `at ${deviceScaleFactor * 100} %, ${width} px wide, ${shift} px lower`
+        traces.push(...found.map((trace) => `${trace} ${where}`))
+      }
+      await page.close()
+    }
+  }
+  expect(looked, 'edges without more entries').toBeGreaterThan(90)
+  expect(traces).toEqual([])
+}

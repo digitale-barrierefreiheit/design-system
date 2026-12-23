@@ -1,0 +1,5 @@
+# The sitemap of the website of the association lists the pages of this manual too.
+User-agent: *
+Disallow:
+
+Sitemap: https://digitale-barrierefreiheit.org/sitemap.xml
