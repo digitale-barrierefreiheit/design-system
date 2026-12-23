@@ -69,6 +69,7 @@ fun DbfTheme(
 - Wer auf dem Gerät mehr Kontrast eingestellt hat, sieht von selbst die [Farben mit mehr Kontrast](/marke/farben#mehr-kontrast). Android nennt die Einstellung „Farbkontrast“. Sie hat drei Stufen, und unsere Farben ändern sich ab der mittleren (Vorschlag).
 - Deine App kann mehr Kontrast auch selbst anbieten (Entscheidung D&#8209;088). Das hilft vor allem auf Geräten mit Android&nbsp;14 oder älter, denn dort fehlen die drei Stufen meist noch. Die Wahl gibst du als `moreContrast` weiter (Vorschlag). Sie erhöht den Kontrast, senkt ihn aber nie: Was auf dem Gerät eingestellt ist, gilt immer (Vorschlag).
 - Auch Komponenten von Material&nbsp;3, die dieses Handbuch nicht beschreibt, bekommen unsere Farben und unsere Schrift. Ein Beispiel ist der Kalender, in dem man ein Datum wählt.
+- Mit Balken und Kreisen zeigt Material&nbsp;3, dass etwas lädt oder wie weit es ist. Gib ihnen `trackColor = Color.Transparent` mit (Vorschlag). Sonst haben der volle und der leere Teil dieselbe Farbe, und man kann sie kaum unterscheiden.
 - Farben aus dem Hintergrundbild des Geräts übernimmt das Theme nicht (siehe [Material&nbsp;3 in unseren Farben](/komponenten/#android-material-3-in-unseren-farben)).
 
 ### Hell oder dunkel wählen
@@ -112,6 +113,7 @@ CompositionLocalProvider(LocalDensity provides chosen) {
 
 - `textSize` ist die Wahl in deiner App, etwa `1.3f` für „Groß“. Mit `1f` ist die Schrift so groß wie auf dem Gerät.
 - Unsere Komponenten übernehmen diese Größe überall, auch in der offenen Liste eines Dropdowns.
+- Gerät und App zusammen können die Schrift auf mehr als 200&#8239;% vergrößern. Texte in unseren [Textstilen](#farben-schrift-und-symbole) wachsen auch dort gleichmäßig weiter (Vorschlag). Einen Text mit einer eigenen Größe vergrößert Jetpack Compose dort plötzlich viel stärker, eine Überschrift fast auf das Doppelte.
 - Ein Dialog von Material&nbsp;3 ist ein eigenes Fenster. Darin gilt wieder nur die Größe des Geräts. Gib seinem Inhalt darum die Größe deiner App noch einmal mit, ebenfalls über `LocalDensity`.
 
 ### Die erste Seite
