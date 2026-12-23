@@ -6,8 +6,49 @@
  *
  * @module
  */
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
 import { ROUTES } from './routes'
+
+/** A stretch of a page that is looked at from top to bottom, in CSS px from the start of the page. */
+interface Strip {
+  x: number
+  top: number
+  bottom: number
+}
+
+/**
+ * The colors in a strip 5 px wide. The window moves along it: a picture of the whole page would be
+ * up to 66,000 px high at a scaling of 200 %, and the browser stalled for seconds over it, in the
+ * online build until the time was up. The window stands at multiples of 4 px, whole pixels of the
+ * screen at every scaling of the test, so that an edge between two pixels stays between them.
+ */
+async function colorsAlong(page: Page, { x, top, bottom }: Strip): Promise<Set<string>> {
+  const found = new Set<string>()
+  const step = 896
+  for (let from = Math.floor(top / 4) * 4; from < bottom; from += step) {
+    const at = await page.evaluate((y) => {
+      window.scrollTo({ top: y, behavior: 'instant' })
+      return scrollY
+    }, from)
+    const [start, end] = [Math.max(from, top), Math.min(from + step, bottom)]
+    const picture = await page.screenshot({
+      clip: { x, y: start - at, width: 5, height: end - start },
+    })
+    const colors = await page.evaluate(async (data) => {
+      const file = await fetch(`data:image/png;base64,${data}`)
+      const bitmap = await createImageBitmap(await file.blob())
+      const drawing = new OffscreenCanvas(bitmap.width, bitmap.height).getContext('2d')!
+      drawing.drawImage(bitmap, 0, 0)
+      const { data: pixels } = drawing.getImageData(0, 0, bitmap.width, bitmap.height)
+      const colors = new Set<string>()
+      for (let pixel = 0; pixel < pixels.length; pixel += 4)
+        colors.add(pixels.slice(pixel, pixel + 3).join(','))
+      return [...colors]
+    }, picture.toString('base64'))
+    for (const color of colors) found.add(color)
+  }
+  return found
+}
 
 test('tables of records fit their column on tablets and laptops', async ({ page }) => {
   // Records are read row by row: a description cut off at the edge of the region hides exactly the
@@ -122,22 +163,8 @@ for (const scale of [1, 1.25, 1.5, 2]) {
             ['start', left - 1],
             ['end', right - 4],
           ] as const) {
-            const strip = await page.screenshot({
-              fullPage: true,
-              clip: { x, y: top - 4, width: 5, height: bottom - top + 8 },
-            })
-            const colors = await page.evaluate(async (data) => {
-              const picture = await fetch(`data:image/png;base64,${data}`)
-              const bitmap = await createImageBitmap(await picture.blob())
-              const drawing = new OffscreenCanvas(bitmap.width, bitmap.height).getContext('2d')!
-              drawing.drawImage(bitmap, 0, 0)
-              const { data: pixels } = drawing.getImageData(0, 0, bitmap.width, bitmap.height)
-              const found = new Set<string>()
-              for (let at = 0; at < pixels.length; at += 4)
-                found.add(pixels.slice(at, at + 3).join(','))
-              return [...found]
-            }, strip.toString('base64'))
-            expect(colors, `${route}: ${name}, its ${side} at ${width} px`).toHaveLength(1)
+            const colors = await colorsAlong(page, { x, top: top - 4, bottom: bottom + 4 })
+            expect([...colors], `${route}: ${name}, its ${side} at ${width} px`).toHaveLength(1)
           }
         }
       }
