@@ -400,13 +400,46 @@ fun DbfLink(
 )
 ```
 
+<figure class="example"><div class="example-stage"><picture><source srcset="/android/link_dark.png" media="screen and (prefers-color-scheme: dark)"><img src="/android/link_light.png" alt="Ein Text mit einem Link, darunter drei Links untereinander" width="360" height="292"></picture></div><figcaption class="example-caption">Ein Link im Text und drei <code>DbfLink</code> in einer Android-App. Den letzten öffnet nur, wer sich anmeldet.</figcaption></figure>
+
 - Links im Text sind `LinkAnnotation.Url` in einem `AnnotatedString`. `dbfLinkStyles()` gibt ihnen die Unterstreichung (`TextDecoration.Underline`) und die Linkfarbe der Fläche, auf der sie stehen. Auf welcher Fläche ein Text steht, sagt `LocalDbfSurface`. Danach wählt `dbfLinkStyles()` die Farbe: auf der Seite `link`, auf dem ruhigen Band und in Notices `calmLink`, auf dem betonten Band `emphasisLink`. Bänder und Notices setzen den Wert für ihren Inhalt, so wie sie im Web die Farbrollen neu setzen.
 - Im Fokus bekommt ein Link im Text eine Fläche (`focusedStyle`, Entscheidung D&#8209;073): `focusInText` mit der Schrift `onFocusInText`, auf dem betonten Band `emphasisFocusInText` mit `emphasisOnFocusInText`. Beide erreichen 14,2&#8239;:&#8239;1. Den Rahmen, den ein Link im Text auf Websites bekommt, kann Compose nicht zeigen: `SpanStyle` zeichnet keine Linie um ein Stück Text.
 - `hoveredStyle` bleibt leer. Eine Farbe für den Zeiger würde den Hintergrund im Fokus überdecken, sobald ein Zeiger auf einem Link im Fokus steht. Eine stärkere Unterstreichung kann `SpanStyle` nicht zeichnen. In Compose zeigt ein Link deshalb keinen Zustand „Zeiger darüber“.
-- `DbfLink` steht für sich, etwa in einer Liste. Die Zeile ist mindestens 48&#8239;dp hoch (`DbfTokens.Sizes.targetAndroid`). Ihr Text ist eine einzige `LinkAnnotation.Url`. Ein Tippen auf die übrige Fläche der Zeile gibt dieselbe Adresse an den `UriHandler`. TalkBack liest Text und Zeile als ein Element. Compose kennt keine Rolle „Link“. Wie TalkBack die Zeile ansagt, ist auf einem Gerät noch zu prüfen. Mit `file` hängt die Komponente Format und Größe an den Text an, wie im Web.
+- `DbfLink` steht für sich, etwa in einer Liste. Die Zeile ist mindestens 48&#8239;dp hoch (`DbfTokens.Sizes.targetAndroid`). Ein Tippen auf die Zeile gibt die Adresse an den `UriHandler`. Für TalkBack ist ihr Text eine einzige `LinkAnnotation.Url`. TalkBack liest Text und Zeile als ein Element. Compose kennt keine Rolle „Link“. Wie TalkBack die Zeile ansagt, ist auf einem Gerät noch zu prüfen. Mit `file` hängt die Komponente Format und Größe an den Text an, wie im Web.
 - Links öffnet der `UriHandler`: Er gibt sie an den Browser oder an die zuständige App weiter.
 - Mit `signInRequired = true` steht hinter dem Text das Schloss (Material Symbols `lock`, `contentDescription = null`), und der Text, den TalkBack liest, endet mit „(Anmeldung nötig)“ (Entscheidung D&#8209;070).
 - Jeder Link aus der App ins Web zeigt das Symbol des Systems für „Im Browser öffnen“ (Material Symbols `open_in_new`), auch ein Link auf die Websites des Vereins, und TalkBack sagt nach dem Linktext „öffnet sich im Browser“ (Entscheidung D&#8209;066).
+
+Auf manchen Geräten fehlt eine App für die Adresse, etwa zum Telefonieren auf einem Tablet. Dann passiert nach dem Tippen nichts, und niemand erfährt, warum. Gib deiner App deshalb ganz außen einen eigenen `UriHandler` (Vorschlag D&#8209;086):
+
+```kotlin
+class LinkHandler(
+    private val device: UriHandler,
+    private val onFailure: (url: String) -> Unit,
+) : UriHandler {
+    override fun openUri(uri: String) {
+        try {
+            device.openUri(uri)
+        } catch (_: IllegalArgumentException) {
+            onFailure(uri)
+        }
+    }
+}
+```
+
+```kotlin
+val device = LocalUriHandler.current
+val links = remember(device) {
+    LinkHandler(device, onFailure = viewModel::showAddress)
+}
+
+CompositionLocalProvider(LocalUriHandler provides links) {
+    App()
+}
+```
+
+- Er gilt für `DbfLink`, für Links im Text und für Cards mit `url`.
+- Klappt das Öffnen nicht, zeigst du die Adresse in einer [`DbfNotice` in Jetpack Compose](/komponenten/notice#schnittstelle-jetpack-compose). So kann man sie abschreiben oder auf einem anderen Gerät öffnen.
 
 ## Schnittstelle: SwiftUI
 

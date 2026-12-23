@@ -13,7 +13,8 @@ The manual itself is written in German; this repository's documents are in Engli
 | design a flyer, post, slide deck, video or web page | the manual, online or in `docs/` |
 | build a website or web app | the CSS package (`packages/css/`, `@digitale-barrierefreiheit/css`): semantic classes you combine like bricks |
 | build one with Vue or Nuxt | the components of `@digitale-barrierefreiheit/vue`, a library in [a project of its own](https://github.com/digitale-barrierefreiheit/incl-vue) that builds on the CSS package; not on npm yet (D-083). You can try many of them in the examples of the manual |
-| build an Android or iOS app | the component specifications in the manual and the generated tokens (`packages/tokens/`) |
+| build an Android app | the page "Android-Apps" of the manual: it describes a library of components in a project of its own, [InCL Android](https://github.com/digitale-barrierefreiheit/incl-android) (D-086), without a release yet |
+| build an iOS app | the component specifications in the manual and the generated tokens (`packages/tokens/`) |
 | write a letter or document | the Microsoft 365 templates (`brand/office/`) |
 | use the logo | `brand/logo/` and the logo chapter of the manual |
 | use symbols (icons) | the symbol classes of the CSS package, the SVGs in `packages/icons/` and the chapter "Symbole" of the manual |

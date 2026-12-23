@@ -9,7 +9,7 @@ This repository holds the **design system of Digitale Barrierefreiheit e.V.**, a
 1. **The manual** (`docs/`, German): explains to humans and technical actors how to design for the association – brand, logo, color, typography, motifs, imagery, language, layout, components, print, digital media, marketing.
 2. **Design tokens** (`tokens/`): the single source of all design values, compiled for CSS/Tailwind, Jetpack Compose and SwiftUI.
 3. **The CSS** (`packages/css/`): domain, business and semantic classes built from Tailwind CSS utilities with `@apply`. Humans assemble layouts from these classes like bricks; utility classes never appear in markup.
-4. **The UI component specification**: for every component its CSS classes, sample usage, sample rendering and the API definitions for Vue/Nuxt, Jetpack Compose and SwiftUI. **The framework implementations are not part of this project**; they live in projects of their own – for Vue and Nuxt the sibling checkout `../incl-vue` (`@digitale-barrierefreiheit/vue`, D-083). This repository specifies how components look and behave and delivers their CSS (`@digitale-barrierefreiheit/css`).
+4. **The UI component specification**: for every component its CSS classes, sample usage, sample rendering and the API definitions for Vue/Nuxt, Jetpack Compose and SwiftUI. **The framework implementations are not part of this project**; they live in projects of their own – for Vue and Nuxt the sibling checkout `../incl-vue` (`@digitale-barrierefreiheit/vue`, D-083) and for Android the sibling checkout `../incl-android` (D-086), whose tests compare the interfaces for Jetpack Compose in the manual with its code. This repository specifies how components look and behave and delivers their CSS (`@digitale-barrierefreiheit/css`).
 
 Audience of the association: German-speaking persons with disabilities, politics, organizations, education and science. **Every barrier in a design undermines the association's credibility.** Accessibility is never traded for aesthetics, convenience or speed.
 
@@ -128,6 +128,8 @@ docs/                VitePress manual (German) with a custom theme; theme/manual
                      redirects.ts keeps every published address leading to its page;
                      public/robots.txt names the sitemap of the website, which lists the pages of the manual
                      (D-039);
+                     public/android/ holds the pictures of the components in apps, which
+                     `../incl-android` takes on an emulator, each in light and dark mode;
                      theme/Layout.vue says in the HTML too that a navigation beside the content is open
                      (`tellWhatIsOpen()`), begins a page that changes without a reload like a new one, with
                      both navigations closed on phones and the focus on its title (`beginPage()`), ends the

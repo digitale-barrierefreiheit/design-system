@@ -76,7 +76,7 @@ Diese Komponenten verbinden, was die anderen einzeln tun: Sie zeigen Inhalte, ne
 
 ## Was hier steht – und was nicht
 
-Diese Seiten sind Spezifikationen. Sie legen fest, wie eine Komponente aussieht, wie sie sich bedienen lässt und welche Schnittstelle sie hat. Sie enthalten keinen fertigen Code für Vue, Android oder iOS. Die Umsetzungen entstehen in eigenen Projekten und halten sich an diese Seiten. Alle Umsetzungen zusammen nennen wir „Komponentenbibliothek“. Ihr erster Teil ist für Vue und Nuxt: `@digitale-barrierefreiheit/vue`. Er verwendet das CSS-Paket des Design-Systems (Entscheidung D&#8209;083). Der Code steht auf GitHub: [Bibliothek „InCL Vue“ (englisch)](https://github.com/digitale-barrierefreiheit/incl-vue). Auf npm, dem Verzeichnis für Pakete, ist er noch nicht veröffentlicht.
+Diese Seiten sind Spezifikationen. Sie legen fest, wie eine Komponente aussieht, wie sie sich bedienen lässt und welche Schnittstelle sie hat. Sie enthalten keinen fertigen Code für Vue, Android oder iOS. Die Umsetzungen entstehen in eigenen Projekten und halten sich an diese Seiten. Alle Umsetzungen zusammen nennen wir „Komponentenbibliothek“. Ihr erster Teil ist für Vue und Nuxt: `@digitale-barrierefreiheit/vue`. Er verwendet das CSS-Paket des Design-Systems (Entscheidung D&#8209;083). Der Code steht auf GitHub: [Bibliothek „InCL Vue“ (englisch)](https://github.com/digitale-barrierefreiheit/incl-vue). Auf npm, dem Verzeichnis für Pakete, ist er noch nicht veröffentlicht. Für Android-Apps gibt es einen weiteren Teil. Auch sein Code steht auf GitHub: [Bibliothek „InCL Android“ (englisch)](https://github.com/digitale-barrierefreiheit/incl-android). Davon ist noch keine Version erschienen. Wie du die Bibliothek später verwendest, steht auf der Seite [Android-Apps](/digital/android).
 
 Für das Web gibt es eine Ausnahme: Die CSS-Klassen der Komponenten sind Teil des Design-Systems. Du kannst sie sofort verwenden, wie die [Bausteine für Seiten](/digital/bausteine).
 
@@ -92,7 +92,7 @@ Die Bedienung folgt auf jeder Plattform den Gewohnheiten, die Menschen dort kenn
 | --- | --- | --- |
 | Web (HTML und CSS) | CSS-Paket `@digitale-barrierefreiheit/css` | Sprechende Klassen wie `.button` auf nativen HTML-Elementen |
 | Vue und Nuxt | Bibliothek `@digitale-barrierefreiheit/vue` für Vue&nbsp;3.5 und Nuxt&nbsp;4 | Komponenten mit dem Präfix `Dbf`, zum Beispiel `DbfButton` |
-| Android | Jetpack Compose mit Material&nbsp;3 | Material&nbsp;3 vollständig mit unseren Tokens eingefärbt |
+| Android | Bibliothek [„InCL Android“](/digital/android) für Jetpack Compose, ab Android&nbsp;8 (Vorschlag) | Material&nbsp;3 vollständig mit unseren Tokens eingefärbt |
 | iOS | SwiftUI | Eigene Stile auf Basis der Systemelemente |
 
 ### Web: Tabulatortaste in Safari auf dem Mac

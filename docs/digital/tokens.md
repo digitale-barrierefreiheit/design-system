@@ -74,7 +74,7 @@ Das Skript `scripts/build-tokens.mjs` liest alle Dateien in `tokens/`, löst die
 | `packages/tokens/css/tokens.css` | Websites ohne unser CSS-Paket: CSS-Variablen `--dbf-…` |
 | `packages/css/tokens.css` | Websites mit unserem CSS-Paket: dieselben CSS-Variablen. Das Paket enthält sie schon. |
 | `packages/css/theme.css` | Tailwind CSS: macht die Variablen als Utilities verfügbar |
-| `packages/tokens/compose/DbfTokens.kt` | Android-Apps mit Jetpack Compose |
+| `packages/tokens/compose/DbfTokens.kt` | Android-Apps mit Jetpack Compose. Unsere [Bibliothek für Android](/digital/android) enthält die Werte schon. |
 | `packages/tokens/swift/DbfTokens.swift` | iOS-Apps mit SwiftUI |
 | `packages/tokens/json/tokens.json` | Andere Werkzeuge: Figma, Office-Vorlagen, Tests |
 

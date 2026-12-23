@@ -230,7 +230,7 @@ Für Aktionen, die es in jeder App gibt, nehmen Apps die Symbole des Systems: SF
 - Löschen steht immer mit Wort, denn es vernichtet Daten.
 - Das Symbol „Im Browser öffnen“ steht nach einem Link, der die App verlässt. Das gilt für jeden Link ins Web, auch für Links auf die Websites des Vereins, denn wichtig ist, dass man die App verlässt (Entscheidung D&#8209;066).
 - Symbole neben Text wachsen mit der Schriftgröße. In SwiftUI tun SF Symbols das von selbst. In Jetpack Compose bekommt ein solches Symbol seine Größe in `sp` statt in `dp`.
-- Unsere eigenen Symbole liegen bis auf Weiteres als SVG in `packages/icons/svg/`. Dateien für Jetpack Compose (`ImageVector`) und eigene SF Symbols erzeugt das System in einer späteren Etappe.
+- Unsere eigenen Symbole liegen bis auf Weiteres als SVG in `packages/icons/svg/`. Unsere [Bibliothek für Android](/digital/android) enthält sie schon, als `DbfIcons`. Dateien für Jetpack Compose (`ImageVector`) und eigene SF Symbols erzeugt das System in einer späteren Etappe.
 
 ## Auf Papier
 

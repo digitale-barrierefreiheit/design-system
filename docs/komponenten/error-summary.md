@@ -363,9 +363,12 @@ DbfRadioGroup(
 }
 ```
 
+<figure class="example"><div class="example-stage"><picture><source srcset="/android/error-summary_dark.png" media="screen and (prefers-color-scheme: dark)"><img src="/android/error-summary_light.png" alt="Kasten mit zwei Links, darunter ein Feld und eine Frage mit Fehlermeldungen" width="360" height="781"></picture></div><figcaption class="example-caption">Ein Formular in einer Android-App nach dem Absenden. Die Error Summary hat den Fokus.</figcaption></figure>
+
 - Grundlage ist [`DbfNotice` in Jetpack Compose](/komponenten/notice#schnittstelle-jetpack-compose) mit `DbfNoticeType.Error`. Ist `errors` leer, zeigt die Komponente nichts.
 - Erscheint die Error Summary, scrollt die Komponente zu ihr und setzt den Fokus darauf (`Modifier.focusable()` und ein eigener `FocusRequester`). Ob TalkBack dann Titel und Fehler vorliest, ist auf einem Gerät noch zu prüfen.
-- Jeder Fehler ist eine Zeile von mindestens 48&#8239;dp (`DbfTokens.Sizes.targetAndroid`), unterstrichen wie ein Link. Für TalkBack ist sie ein Button (`Role.Button`). Ein Fingertipp ruft `requestFocus()` am `FocusRequester` des Felds auf. Compose scrollt das Feld dann in den sichtbaren Bereich.
+- Dasselbe geschieht, wenn sich `errors` ändert. Findet ein neuer Versuch dieselben Fehler, muss die App die Error Summary neu aufbauen. Dafür steht sie in `key(attempts) { … }`, und `attempts` zählt die Versuche (Vorschlag D&#8209;086).
+- Jeder Fehler ist eine Zeile von mindestens 48&#8239;dp (`DbfTokens.Sizes.targetAndroid`), unterstrichen wie ein Link. Für TalkBack ist sie ein Button (`Role.Button`). Ein Fingertipp ruft `requestFocus()` am `FocusRequester` des Felds auf. Compose scrollt das Feld dann in den sichtbaren Bereich. Das klappt nur, wenn die Seite in einer `Column` scrollt und nicht in einer `LazyColumn` (siehe [Formular in Android-Apps](/digital/android#formular-dbfform-und-dbfformsection)).
 - Bei einer Gruppe geht der Fokus zu ihrer Frage. Radio Buttons und Checkboxen nehmen ihn in Compose nach einem Fingertipp nicht an. Darum macht die Gruppe ihre Frage fokussierbar, solange sie einen Fehler hat (`Modifier.focusable(enabled = error != null)`).
 
 ## Schnittstelle: SwiftUI

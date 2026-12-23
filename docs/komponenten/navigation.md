@@ -566,9 +566,13 @@ DbfNavigation(
 }
 ```
 
+<figure class="example"><div class="example-stage"><picture><source srcset="/android/navigation_dark.png" media="screen and (prefers-color-scheme: dark)"><img src="/android/navigation_light.png" alt="Unten eine Leiste mit Start, Termine und Kontakt, „Termine“ ist markiert" width="360" height="400"></picture></div><figcaption class="example-caption">Das Beispiel auf einem Smartphone. Die Leiste liegt am unteren Rand.</figcaption></figure>
+
+<figure class="example"><div class="example-stage"><picture><source srcset="/android/navigation-tablet_dark.png" media="screen and (prefers-color-scheme: dark)"><img src="/android/navigation-tablet_light.png" alt="Links eine Leiste mit Start, Termine und Kontakt, „Termine“ ist markiert" width="1024" height="400"></picture></div><figcaption class="example-caption">Dasselbe Beispiel auf einem Tablet. Die Leiste liegt an der Seite.</figcaption></figure>
+
 - In einer App führt die Navigation zu drei bis fünf gleich wichtigen Bereichen (Vorschlag). So empfiehlt es Material&nbsp;3.
-- Grundlage ist `NavigationSuiteScaffold`. In einem schmalen Fenster liegt die Leiste am unteren Rand (`NavigationSuiteType.NavigationBar`), in einem breiten an der Seite (`NavigationSuiteType.NavigationRail`).
-- Jeder Bereich hat ein Symbol und ein Wort, und das Wort ist immer zu sehen (Vorschlag). Die Symbole der Bereiche kommen aus [unserem Satz](/marke/symbole#in-apps), nicht vom System (Vorschlag).
+- Grundlage ist `NavigationSuiteScaffold`. In einem schmalen Fenster liegt die Leiste am unteren Rand (`NavigationSuiteType.NavigationBar`), in einem breiten an der Seite (`NavigationSuiteType.NavigationRail`). Breit ist ein Fenster ab 640&#8239;dp (Vorschlag D&#8209;086). Bei großer Schrift muss es breiter sein. In einem niedrigen Fenster, etwa auf einem Smartphone im Querformat, bleibt die Leiste unten, wie Material&nbsp;3 es empfiehlt.
+- Jeder Bereich hat ein Symbol und ein Wort, und das Wort ist immer zu sehen (Vorschlag). Bei großer Schrift ist jeder Bereich so breit wie sein längstes Wort. Passen dann nicht alle auf den Bildschirm, scrollt die Leiste (Vorschlag D&#8209;086). Die Symbole der Bereiche kommen aus [unserem Satz](/marke/symbole#in-apps), nicht vom System (Vorschlag).
 - Der aktuelle Bereich hat eine Fläche in `selected` hinter dem Symbol, das Symbol steht in `onSelected` und das Wort in Semibold (Vorschlag).
 - TalkBack erfährt von Material, welcher Bereich ausgewählt ist. Wie es das ansagt, ist auf einem Gerät noch zu prüfen.
 - Die Seiten eines Bereichs zeigt die App als Liste mit Zeilen von mindestens 48&#8239;dp Höhe (`DbfTokens.Sizes.targetAndroid`), nicht als zweite Leiste (Vorschlag).

@@ -402,11 +402,16 @@ DbfDropdown(
 )
 ```
 
-- Grundlage ist `ExposedDropdownMenuBox` aus Material&nbsp;3 mit demselben `OutlinedTextField` wie beim [Text Field in Jetpack Compose](/komponenten/text-field#schnittstelle-jetpack-compose), hier mit `readOnly = true`. Es bekommt `Modifier.menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)`: Beim Öffnen geht der Fokus in die Liste.
-- Am Ende steht das Symbol von Material (`ExposedDropdownMenuDefaults.TrailingIcon`), ohne eigenen Namen. Die Rolle `Role.DropdownList` sagt TalkBack, was das Feld ist.
-- Jede Möglichkeit ist ein `DropdownMenuItem`, mindestens 48&#8239;dp hoch (`DbfTokens.Sizes.targetAndroid`). Die gewählte steht auf der Farbe `selected`, mit dem Häkchen von Material als `leadingIcon` (Vorschlag). Sie meldet TalkBack ihren Zustand (`Modifier.semantics { selected = true }`).
+<figure class="example"><div class="example-stage"><picture><source srcset="/android/dropdown_dark.png" media="screen and (prefers-color-scheme: dark)"><img src="/android/dropdown_light.png" alt="Zwei Dropdowns, das erste zeigt „Berlin“, das zweite eine Fehlermeldung" width="360" height="332"></picture></div><figcaption class="example-caption">Ein Dropdown in einer Android-App, mit einer Antwort und nach einer Prüfung ohne Antwort.</figcaption></figure>
+
+<figure class="example"><div class="example-stage"><picture><source srcset="/android/dropdown-open_dark.png" media="screen and (prefers-color-scheme: dark)"><img src="/android/dropdown-open_light.png" alt="Offene Liste mit sieben Wochentagen, „Dienstag“ hat ein Häkchen" width="360" height="620"></picture></div><figcaption class="example-caption">Ein offenes Dropdown. Die gewählte Möglichkeit steht auf einer Fläche und hat ein Häkchen.</figcaption></figure>
+
+- Grundlage ist `ExposedDropdownMenuBox` aus Material&nbsp;3. Das Feld sieht aus wie ein [Text Field in Jetpack Compose](/komponenten/text-field#schnittstelle-jetpack-compose), ist aber keines (Vorschlag D&#8209;086). Sonst wäre es für TalkBack ein Eingabefeld, in das man nichts schreiben kann. Es bekommt `Modifier.menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)`: Beim Öffnen geht der Fokus in die Liste, zur gewählten Möglichkeit.
+- Am Ende steht das Symbol von Material (`ExposedDropdownMenuDefaults.TrailingIcon`), ohne eigenen Namen. Die Rolle `Role.DropdownList` sagt TalkBack, was das Feld ist. Hat ein langes Wort daneben keinen Platz, etwa bei großer Schrift auf einem Smartphone, steht das Symbol unter den Wörtern (Vorschlag D&#8209;086).
+- Jede Möglichkeit ist ein `DropdownMenuItem`, mindestens 48&#8239;dp hoch (`DbfTokens.Sizes.targetAndroid`). Die gewählte steht auf der Farbe `selected`, mit dem Häkchen von Material als `leadingIcon` (Vorschlag). Sie meldet TalkBack ihren Zustand (`Modifier.semantics { selected = true }`). Hat ein Wort der Liste neben dem Häkchen keinen Platz, beginnen die Möglichkeiten am Rand der Liste (Vorschlag D&#8209;086). Nur die gewählte rückt für ihr Häkchen ein. Hat auch sie daneben keinen Platz, steht das Häkchen über ihren Wörtern.
 - Die Liste hat einen Rahmen in `borderControl`, Ecken ohne Rundung (`DbfTokens.Sizes.radiusControl`) und keinen Schatten (`shadowElevation = 0.dp`), wie auf Websites (Vorschlag).
 - Ohne `setting` steht „Bitte wählen“ als erste Zeile in der Liste (Vorschlag). Diese Zeile setzt die Auswahl auf `null`.
+- Eine [Einstellung](#einstellung) darf in einer App sofort gelten (Vorschlag). Klappt das Speichern nicht, bekommt `selected` wieder den alten Wert (Vorschlag D&#8209;086). Eine [`DbfNotice` in Jetpack Compose](/komponenten/notice#schnittstelle-jetpack-compose) sagt dann, was gilt, und kommt von selbst ins Bild (Entscheidung D&#8209;081).
 
 ## Schnittstelle: SwiftUI
 

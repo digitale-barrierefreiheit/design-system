@@ -113,6 +113,7 @@ const sidebar = [
     items: [
       { text: 'Bausteine für Seiten', link: '/digital/bausteine' },
       { text: 'Design-Tokens', link: '/digital/tokens' },
+      { text: 'Android-Apps', link: '/digital/android' },
     ],
   },
   {
@@ -178,6 +179,8 @@ const CODE_LANGUAGES: Record<string, string> = {
   js: 'JavaScript',
   json: 'JSON',
   kotlin: 'Kotlin',
+  // Scripts of Gradle. They tell an app which packages it needs, and are no samples of components.
+  kts: 'Kotlin',
   swift: 'Swift',
   ts: 'TypeScript',
   vue: 'Vue',

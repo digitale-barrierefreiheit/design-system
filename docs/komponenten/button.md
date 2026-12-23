@@ -529,14 +529,20 @@ DbfButton(
 }
 ```
 
-- Grundlage sind die Material-3-Komponenten `Button` (Primary), `OutlinedButton` (Secondary) und `TextButton` (Quiet), eingefärbt über das Theme des Vereins.
+<figure class="example"><div class="example-stage"><picture><source srcset="/android/button_dark.png" media="screen and (prefers-color-scheme: dark)"><img src="/android/button_light.png" alt="Drei Buttons untereinander: gefüllt, umrahmt und unterstrichen" width="360" height="216"></picture></div><figcaption class="example-caption">Die Varianten in einer Android-App: <code>Primary</code>, <code>Secondary</code> und <code>Quiet</code>.</figcaption></figure>
+
+<figure class="example"><div class="example-stage"><picture><source srcset="/android/button-states_dark.png" media="screen and (prefers-color-scheme: dark)"><img src="/android/button-states_light.png" alt="Ein Button mit einem Ring und ein Button mit einer Begründung darunter" width="360" height="252"></picture></div><figcaption class="example-caption">Oben lädt der Button (<code>loading</code>), unten ist er nicht verfügbar (<code>disabledReason</code>).</figcaption></figure>
+
+- Grundlage ist für alle drei Varianten `Button` aus Material&nbsp;3. Fläche, Rahmen und Unterstreichung einer Variante setzt die Komponente selbst (Vorschlag D&#8209;086).
 - Die Form ist für `Forward` `RoundedCornerShape(topEnd = r, bottomEnd = r)`, für `Backward` `RoundedCornerShape(topStart = r, bottomStart = r)` und für `None` `RoundedCornerShape(r)`, mit `r` gleich `DbfTokens.Sizes.radiusButtonEnd` (24&#8239;dp, die halbe Mindesthöhe). Auf einer Zeile ist das Ende ein Halbkreis, auf mehreren Zeilen hat es runde Ecken. `Start` und `End` folgen der Leserichtung; in Sprachen mit Schrift von rechts nach links wechselt die Rundung also die Seite.
 - Die Mindesthöhe ist 48&#8239;dp (`DbfTokens.Sizes.targetAndroid`); `minimumInteractiveComponentSize()` sichert die Trefferfläche.
-- Die Beschriftung verwendet einen Textstil in `sp` und darf umbrechen. Der Button wächst mit der Schriftgröße bis 200&#8239;%.
+- Die Beschriftung verwendet einen Textstil in `sp` und darf umbrechen. Der Button wächst mit der Schriftgröße bis 200&#8239;%. Stehen mehrere Buttons nebeneinander, setzt du sie in `DbfActions` (siehe [Buttons nebeneinander in Android-Apps](/digital/android#buttons-nebeneinander-dbfactions)). Reicht der Platz nicht, rutschen sie dort in die nächste Zeile.
 - Mit dem Fokus, etwa über eine Tastatur, zeigt der Button den Fokusrahmen wie im Web (Entscheidung D&#8209;021). Das ist eine Linie in `focusInner` von 3&#8239;dp (`DbfTokens.Sizes.focusOutline`) mit einem Saum in `focusOuter` bis 6&#8239;dp (`DbfTokens.Sizes.focusHalo`).
 - `loading = true` zeigt den Ring aus dem Logo und setzt `Modifier.semantics { stateDescription = "Wird geladen" }`. Klicks werden ignoriert. Der Ring dreht sich höchstens 5 Sekunden lang; ist „Animationen entfernen“ in den Bedienungshilfen aktiv, steht er von Anfang an still. Was passiert, meldet ein Statustext mit `liveRegion = LiveRegionMode.Polite`.
-- `disabledReason` macht den Button nicht verfügbar und zeigt die Begründung sichtbar unter ihm, wie `disabledReason` in Vue. Einen Parameter `enabled` gibt es bewusst nicht. Der Button bleibt fokussierbar, nimmt keine Klicks an und bekommt `Modifier.semantics { disabled() }` und die Farben `surfaceDisabled`, `borderDisabled` und `textDisabled`. Die Begründung folgt ihm in der Lesereihenfolge. Wie TalkBack beides ansagt, ist auf einem Gerät noch zu prüfen.
-- Ein Symbol neben der Beschriftung steht in `content`: ein `Icon` mit `contentDescription = null` vor dem `Text`, für den nächsten Schritt dahinter, 8&#8239;dp entfernt. Es ist 1,25&#8209;mal so groß wie die Schrift, also in `sp` gemessen, und wächst mit ihr.
+- Unter dem Mauszeiger, etwa auf einem Tablet mit Maus, ändert sich der Button wie im Web, auch mit mehr Kontrast.
+- `disabledReason` macht den Button nicht verfügbar und zeigt die Begründung sichtbar unter ihm, wie `disabledReason` in Vue: mit 8&#8239;dp Abstand und in der Farbe von Hilfetexten (`textMuted`). In `DbfActions` steht sie unter der ganzen Zeile (Vorschlag). Einen Parameter `enabled` gibt es bewusst nicht. Der Button bleibt fokussierbar, nimmt keine Klicks an und bekommt `Modifier.semantics { disabled() }` und die Farben `surfaceDisabled`, `borderDisabled` und `textDisabled`. TalkBack würde die Begründung erst beim Weiterwischen vorlesen. Deshalb nennt der Button sie auch in seiner Zustandsbeschreibung (`stateDescription`, Vorschlag D&#8209;086). Wie TalkBack beides ansagt, ist auf einem Gerät noch zu prüfen.
+- Ein Symbol neben der Beschriftung steht in `content`: ein [`DbfIcon`](/digital/android#farben-schrift-und-symbole) vor dem `Text`, für den nächsten Schritt dahinter. Den Abstand von 8&#8239;dp setzt der Button. Das Symbol ist 1,25&#8209;mal so groß wie die Schrift, also in `sp` gemessen, und wächst mit ihr.
+- In einem schmalen Fenster mit großer Schrift stehen der Ring, das Symbol und die Beschriftung untereinander (Vorschlag D&#8209;086). So hat die Beschriftung die ganze Zeile, und Wörter bleiben eher ganz.
 
 ```kotlin
 enum class DbfIconButtonSymbol { Close, Search, Print }
@@ -549,6 +555,8 @@ fun DbfIconButton(
     modifier: Modifier = Modifier,
 )
 ```
+
+<figure class="example"><div class="example-stage"><picture><source srcset="/android/icon-button_dark.png" media="screen and (prefers-color-scheme: dark)"><img src="/android/icon-button_light.png" alt="Drei Symbole nebeneinander: Lupe, Drucker und Kreuz" width="360" height="88"></picture></div><figcaption class="example-caption"><code>DbfIconButton</code> für Suchen, Drucken und Schließen.</figcaption></figure>
 
 - `DbfIconButton` zeigt nur ein Symbol. Grundlage ist `IconButton` aus Material&nbsp;3 mit 48&#8239;dp Trefferfläche und dem Symbol des Systems aus Material Symbols Rounded.
 - `label` ist Pflicht. Er wird die `contentDescription` des Symbols und der Text eines `PlainTooltip` in einer `TooltipBox`, der bei langem Drücken und mit der Maus erscheint.

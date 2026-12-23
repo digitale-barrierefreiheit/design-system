@@ -117,7 +117,7 @@ Nach einer Aktion gilt außerdem:
 - Hat jemand nach der Aktion schon weitergeschrieben, gescrollt oder den Fokus bewegt, bleibt die Seite stehen (Vorschlag D&#8209;081). Sonst verliert man die Stelle, an der man gerade ist.
 - Bleibt beim Scrollen eine Leiste am Rand des Fensters stehen, bekommt `<html>` ein `scroll-padding` in der Höhe dieser Leiste (Vorschlag D&#8209;081). Sonst verdeckt sie die Notice.
 
-In Vue übernimmt die Komponente das Scrollen (Vorschlag D&#8209;081, siehe [Schnittstelle für Vue und Nuxt](#schnittstelle-vue-und-nuxt)). Auf einer Website ohne Vue nimmst du dieses Skript:
+In Vue übernimmt die Komponente das Scrollen (Vorschlag D&#8209;081, siehe [Schnittstelle für Vue und Nuxt](#schnittstelle-vue-und-nuxt)), in Android-Apps ebenso (Vorschlag D&#8209;086, siehe [Schnittstelle für Jetpack Compose](#schnittstelle-jetpack-compose)). Auf einer Website ohne Vue nimmst du dieses Skript:
 
 ```js
 // Worauf jemand zuletzt geklickt hat: ein Button,
@@ -412,7 +412,8 @@ fun DbfNotice(
     title: String? = null,
     label: String = dbfNoticeLabel(type),
     liveRegion: LiveRegionMode? = null,
-    actions: (@Composable RowScope.() -> Unit)? = null,
+    unprompted: Boolean = false,
+    actions: (@Composable () -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
 )
 ```
@@ -435,10 +436,16 @@ DbfNotice(
 }
 ```
 
+<figure class="example"><div class="example-stage"><picture><source srcset="/android/notice_dark.png" media="screen and (prefers-color-scheme: dark)"><img src="/android/notice_light.png" alt="Notice „Der Antrag wurde nicht gesendet.“ mit einem Button" width="360" height="284"></picture></div><figcaption class="example-caption">Die Notice aus dem Beispiel in einer Android-App.</figcaption></figure>
+
 - Material&nbsp;3 hat keine Komponente für Meldungen. `DbfNotice` baut auf `Surface` auf, mit den Farben aus den Tokens, etwa `DbfTokens.LightRoles.errorSurface` und `DbfTokens.DarkRoles.errorSurface`.
 - Die Leiste ist 4&#8239;dp breit (`DbfTokens.Sizes.borderAccent`) und steht am Anfang. `Start` folgt der Leserichtung.
 - `liveRegion` lässt TalkBack Änderungen vorlesen: `Polite` für die meisten Notices, `Assertive` nur für dringende Fehler.
-- Erscheint eine Notice nach einer Aktion, scrollt die App wie im Web zuerst zum Button oder Feld und dann zur Notice (Entscheidung D&#8209;081), mit `BringIntoViewRequester`. Es gelten dieselben Regeln wie in den Abschnitten [Zur Notice scrollen](#zur-notice-scrollen) und [Der nächste Versuch](#der-nächste-versuch) (Vorschlag D&#8209;081).
+- Mit `liveRegion` kommt eine Notice nach einer Aktion auch von selbst ins Bild (Entscheidung D&#8209;081). Es gelten dieselben Regeln wie im Abschnitt [Zur Notice scrollen](#zur-notice-scrollen) (Vorschlag D&#8209;081). Die Komponente merkt sich, was jemand zuletzt benutzt hat: einen Button, eine Checkbox, einen Radio Button, einen Switch oder ein Dropdown mit einer [Einstellung](/komponenten/dropdown#einstellung). Sie scrollt zuerst dorthin und dann zur Notice.
+- Compose verschiebt die Seite dabei mit einer kurzen Bewegung, wie bei einem Element, das den Fokus bekommt (Vorschlag D&#8209;086). Hat jemand auf dem Gerät Animationen entfernt, steht die Seite sofort an ihrer neuen Stelle.
+- Für eine Notice, die von selbst erscheint, setzt du `unprompted = true` (Vorschlag D&#8209;086). Dann bleibt die Seite stehen.
+- Buttons, die nicht aus unserer Bibliothek stammen, kennt die Komponente nicht. Ein Beispiel ist ein Button in der `TopAppBar` von Material&nbsp;3. Löst jemand damit etwas aus, holt deine App die Notice selbst ins Bild, mit `BringIntoViewRequester` (Vorschlag D&#8209;086).
+- Für den [nächsten Versuch](#der-nächste-versuch) gelten dieselben Regeln wie im Web (Vorschlag D&#8209;081). Ändert sich der Titel einer offenen Notice, scrollt die Komponente wieder zu ihr. Den Fokus setzt deine App zurück, mit einem `FocusRequester`.
 - Wort der Art und Titel bilden zusammen die Überschrift: ein Element um beide mit `Modifier.semantics(mergeDescendants = true) { heading() }`. Das Symbol hat `contentDescription = null`, denn das Wort der Art steht im Text.
 - Das Symbol ist 1,5&#8209;mal so groß wie die Schrift der Art (`DbfTokens.Icon.scaleStatus`), also in `sp`, damit es mit der Schrift wächst. Es kommt als `ImageVector` aus denselben SVG-Dateien wie im Web.
 - Die Schrift ist in `sp` gesetzt und wächst bis 200&#8239;%. Die Notice hat keine feste Höhe.

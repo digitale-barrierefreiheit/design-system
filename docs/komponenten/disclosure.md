@@ -244,9 +244,11 @@ DbfDisclosure(
 }
 ```
 
+<figure class="example"><div class="example-stage"><picture><source srcset="/android/disclosure_dark.png" media="screen and (prefers-color-scheme: dark)"><img src="/android/disclosure_light.png" alt="Zwei Fragen, unter der zweiten steht die Antwort" width="360" height="516"></picture></div><figcaption class="example-caption">Eine Disclosure in einer Android-App, geschlossen und offen. Das Symbol steht am Ende der Zeile.</figcaption></figure>
+
 - Material&nbsp;3 hat dafür keine fertige Komponente. Der Titel ist eine Zeile mit `Modifier.clickable(role = Role.Button)`, mindestens 48&#8239;dp hoch (`DbfTokens.Sizes.targetAndroid`).
 - Damit TalkBack den Zustand kennt, setzt die Zeile die Aktionen `expand` oder `collapse` in `Modifier.semantics`. Wie TalkBack das ansagt, ist auf einem Gerät noch zu prüfen.
-- Das Symbol steht in Apps am Ende der Zeile (Vorschlag), wie in den Listen von Android: Material Symbols `keyboard_arrow_down`, offen `keyboard_arrow_up`, mit `contentDescription = null`.
+- Das Symbol steht in Apps am Ende der Zeile (Vorschlag), wie in den Listen von Android: Material Symbols `keyboard_arrow_down`, offen `keyboard_arrow_up`, mit `contentDescription = null`. Hat ein langes Wort daneben keinen Platz, steht es unter den Wörtern (Vorschlag D&#8209;086). Das kommt bei großer Schrift auf einem Smartphone vor und in einer schmalen Spalte.
 - Der Titel steht in Semibold und in der Farbe `link` (Vorschlag), auf Bändern und in Notices in der Linkfarbe der Fläche (`LocalDbfSurface`).
 - Der Bereich erscheint ohne Bewegung (Vorschlag), also ohne `AnimatedVisibility`.
 

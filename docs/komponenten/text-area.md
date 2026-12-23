@@ -404,10 +404,12 @@ DbfTextArea(
 )
 ```
 
-- Grundlage ist dasselbe `OutlinedTextField` wie beim [Text Field in Jetpack Compose](/komponenten/text-field#schnittstelle-jetpack-compose), mit `lineLimits = TextFieldLineLimits.MultiLine(minHeightInLines = rows)`. Das Feld wächst mit dem Text, egal wie lang er wird (Vorschlag).
+<figure class="example"><div class="example-stage"><picture><source srcset="/android/text-area_dark.png" media="screen and (prefers-color-scheme: dark)"><img src="/android/text-area_light.png" alt="Zwei Text Areas, unter der zweiten steht „Noch 38 Zeichen“" width="360" height="480"></picture></div><figcaption class="example-caption">Eine Text Area in einer Android-App, ohne und mit Zähler (<code>limit</code>).</figcaption></figure>
+
+- Grundlage ist dasselbe `BasicTextField` wie beim [Text Field in Jetpack Compose](/komponenten/text-field#schnittstelle-jetpack-compose), mit `lineLimits = TextFieldLineLimits.MultiLine(minHeightInLines = rows)`. Das Feld wächst mit dem Text, egal wie lang er wird (Vorschlag).
 - Die Eingabetaste der Bildschirmtastatur beginnt eine neue Zeile. Eine Aktion wie „Senden“ bekommt sie nicht.
 - Auf einer angeschlossenen Tastatur führt die Tabulatortaste zum nächsten Element. In einem mehrzeiligen Feld von Compose schreibt sie sonst einen Tabulator in den Text. Aus dem Feld kommt man dann nur rückwärts wieder heraus (Erfolgskriterium 2.1.2). Die Komponente fängt die Taste deshalb ab: mit `Modifier.onPreviewKeyEvent` und `focusManager.moveFocus(FocusDirection.Next)`.
-- Mit `limit` steht unter dem Feld der Zähler (Vorschlag), im Slot `supportingText`. `InputTransformation.maxLength` setzt die Komponente nicht (Vorschlag), denn damit nimmt das Feld ab der Grenze keine Zeichen mehr an.
+- Mit `limit` steht unter dem Feld der Zähler (Vorschlag). `InputTransformation.maxLength` setzt die Komponente nicht (Vorschlag), denn damit nimmt das Feld ab der Grenze keine Zeichen mehr an.
 - Für TalkBack hat der Zähler `liveRegion = LiveRegionMode.Polite`. Die Komponente ändert den angesagten Text erst nach einer Pause von mindestens drei Sekunden (Vorschlag). Wie TalkBack ihn beim Schreiben vorliest, ist auf einem Gerät noch zu prüfen.
 
 ## Schnittstelle: SwiftUI

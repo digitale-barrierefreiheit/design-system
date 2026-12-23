@@ -401,6 +401,10 @@ DbfCardList {
 }
 ```
 
+<figure class="example"><div class="example-stage"><picture><source srcset="/android/card_dark.png" media="screen and (prefers-color-scheme: dark)"><img src="/android/card_light.png" alt="Zwei Cards untereinander, jede mit einem Titel und einem kurzen Text" width="360" height="504"></picture></div><figcaption class="example-caption">Zwei Cards in einer Android-App. Beide führen zu einer anderen Seite.</figcaption></figure>
+
+<figure class="example"><div class="example-stage"><picture><source srcset="/android/card-emphasis_dark.png" media="screen and (prefers-color-scheme: dark)"><img src="/android/card-emphasis_light.png" alt="Vier Cards untereinander, verbunden zu einer Fläche" width="360" height="644"></picture></div><figcaption class="example-caption">Betonte Cards (<code>emphasis</code>) in einer Liste, die sie verbindet (<code>joined</code>).</figcaption></figure>
+
 - Ohne `emphasis` ist die Card eine schlichte Card. Grundlage ist `OutlinedCard` aus Material&nbsp;3 mit Ecken ohne Rundung (`RectangleShape`), der Fläche `surfaceRaised` und dem Rahmen in `border`, 1&#8239;dp stark (`DbfTokens.Sizes.borderHairline`).
 - Mit `onClick` führt die Card zu einem Ziel in der App, mit `url` zu einer Adresse im Web; dann bekommt `OutlinedCard` das `onClick`. Beide zusammen sind ein Fehler, ebenso eines der beiden mit `emphasis = true`.
 - Die Adresse aus `url` öffnet der `UriHandler`, wie bei `DbfLink`. Hinter dem Titel steht dann das Symbol des Systems für „Im Browser öffnen“ (Entscheidung D&#8209;066).
@@ -411,7 +415,7 @@ DbfCardList {
 - Mit `emphasis = true` ist die Card eine betonte Card: `Card` mit Ecken ohne Rundung (`RectangleShape`), der Fläche `surfaceEmphasis` und der Schrift `emphasisText`, ohne Rahmen. Sie setzt `LocalDbfSurface` auf `DbfSurface.Emphasis`, damit Links in ihrem Text die Farbe des betonten Bands bekommen.
 - Der Titel ist eine Überschrift (`Modifier.semantics { heading() }`) in der Größe `textSizeLead`. TalkBack liest eine Card, die zu einem Ziel führt, als ein Element, mit Titel und Text. Ob TalkBack den Titel dabei als Überschrift anbietet, ist auf einem Gerät noch zu prüfen.
 - Mit `signInRequired = true` steht hinter dem Titel das Schloss, wie bei `DbfLink` (Entscheidung D&#8209;070).
-- `DbfCardList` ordnet die Cards in Spalten, nach denselben Regeln wie im Web. Die Breiten, ab denen sie Spalten öffnet, sind `DbfTokens.Sizes.containerCardsTwo`, `containerCardsThree` und `containerCardsFour`: 608, 928 und 1.152&#8239;sp, also 38, 58 und 72&#8239;rem. In sp wachsen sie mit der Schriftgröße. Mit `joined = true` verbindet sie betonte Cards mit Fugen von 4&#8239;dp (`DbfTokens.Sizes.space1`), ohne Schatten. Sonst stehen die Cards 24&#8239;dp auseinander (`space6`), jede mit ihrem Schatten. `joined` mit Cards ohne `emphasis` ist ein Fehler.
+- `DbfCardList` ordnet die Cards in Spalten, nach denselben Regeln wie im Web. Die Breiten, ab denen sie Spalten öffnet, sind `DbfTokens.Sizes.containerCardsTwo`, `containerCardsThree` und `containerCardsFour`: 608, 928 und 1.152&#8239;sp, also 38, 58 und 72&#8239;rem. Bei großer Schrift braucht jede Spalte mehr Platz. Android vergrößert Werte ab 100&#8239;sp aber nicht. Darum misst die Liste ihre Breite an der Größe, die Fließtext auf dem Gerät hat (Vorschlag D&#8209;086). Mit `joined = true` verbindet sie betonte Cards mit Fugen von 4&#8239;dp (`DbfTokens.Sizes.space1`), ohne Schatten. Sonst stehen die Cards 24&#8239;dp auseinander (`space6`), jede mit ihrem Schatten. `joined` mit Cards ohne `emphasis` ist ein Fehler.
 - Der Innenabstand ist 24&#8239;dp (`layoutCardNarrow`), ab 38&#8239;rem Breite der Liste 32&#8239;dp (`layoutCard`), unter `containerNarrow` (320&#8239;sp) 16&#8239;dp (`space4`) und unter `containerNarrowest` (160&#8239;sp) 8&#8239;dp (`space2`). Die Schrift ist in `sp` gesetzt, die Card hat keine feste Höhe.
 
 ## Schnittstelle: SwiftUI

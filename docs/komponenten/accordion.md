@@ -358,11 +358,13 @@ DbfAccordion {
 }
 ```
 
-- `DbfAccordion` ist eine `Column`. Sie zeichnet die Linien über, zwischen und unter den Abschnitten (`HorizontalDivider` in der Farbe `border`).
+<figure class="example"><div class="example-stage"><picture><source srcset="/android/accordion_dark.png" media="screen and (prefers-color-scheme: dark)"><img src="/android/accordion_light.png" alt="Überschrift und drei Fragen zwischen Linien, die zweite Frage ist offen" width="360" height="376"></picture></div><figcaption class="example-caption">Ein Accordion in einer Android-App. Die Symbole stehen am Ende der Zeilen.</figcaption></figure>
+
+- `DbfAccordion` ist eine `Column`. Sie zeichnet die Linien über, zwischen und unter den Abschnitten (`HorizontalDivider` in der Farbe `border`, die [mit mehr Kontrast](/marke/farben#mehr-kontrast) deutlicher ist). Die Zeile mit einem Titel ist mindestens 56&#8239;dp hoch (Vorschlag D&#8209;086).
 - In einem `DbfAccordion` ist der Titel einer [`DbfDisclosure` in Jetpack Compose](/komponenten/disclosure#schnittstelle-jetpack-compose) auch eine Überschrift (Vorschlag), gesetzt mit `Modifier.semantics { heading() }`. TalkBack kennt in Apps beides zugleich: den Button und die Überschrift. Wie es das ansagt, ist auf einem Gerät noch zu prüfen.
 - Der Titel steht in der Farbe `heading`, das Symbol in der Farbe `link` (Vorschlag), auf Bändern in den Farben der Fläche (`LocalDbfSurface`).
 - Auch in einer App ist normalerweise höchstens ein Bereich offen (Vorschlag). Welcher das ist, merkt sich die App (Vorschlag). Dürfen mehrere offen sein, merkt sie sich alle offenen Bereiche.
-- Schließt sich ein Bereich weiter oben, bleibt der angetippte Titel im Fenster (Vorschlag).
+- Schließt sich ein Bereich weiter oben, bleibt der angetippte Titel im Fenster (Vorschlag). Dafür sorgt `DbfAccordion` selbst: Es scrollt die `Column` oder `LazyColumn`, in der es steht.
 
 ## Schnittstelle: SwiftUI
 

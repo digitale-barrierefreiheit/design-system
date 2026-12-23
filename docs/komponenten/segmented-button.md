@@ -529,6 +529,8 @@ DbfRadioGroup(
 }
 ```
 
+<figure class="example"><div class="example-stage"><picture><source srcset="/android/segmented-button_dark.png" media="screen and (prefers-color-scheme: dark)"><img src="/android/segmented-button_light.png" alt="Zwei Segmented Buttons mit je zwei Segmenten" width="360" height="240"></picture></div><figcaption class="example-caption">Beide Beispiele in einer Android-App: oben mit Häkchen, unten mit Symbolen.</figcaption></figure>
+
 - `legend` ist Pflicht, außer in einer `DbfRadioGroup` (Vorschlag): Dort stellt die Gruppe die Frage.
 - Die Gruppenbeschriftung ist für TalkBack eine Überschrift (`Modifier.semantics { heading() }`), und der Segmented Button ist eine Einheit (`isTraversalGroup = true`), wie eine Gruppe von [Radio Buttons](/komponenten/radio-button). Mit `hideLegend = true` ist die Gruppenbeschriftung nicht zu sehen und wird die `contentDescription` dieser Einheit. Ob TalkBack sie dann vor dem ersten Segment vorliest, ist auf einem Gerät noch zu prüfen.
 - Mit `hideLabel = true` zeigt ein Segment nur sein Symbol. `label` wird dann die `contentDescription` des Symbols und der Text eines Tooltips, wie beim `DbfIconButton`.

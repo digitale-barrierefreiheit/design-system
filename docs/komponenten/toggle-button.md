@@ -495,10 +495,7 @@ DbfCheckboxGroup(
     hint = "Wähle alle Tage aus, die passen.",
     optional = true,
 ) {
-    FlowRow(
-        horizontalArrangement = Arrangement.spacedBy(DbfTokens.Sizes.space4),
-        verticalArrangement = Arrangement.spacedBy(DbfTokens.Sizes.space4),
-    ) {
+    DbfActions {
         DbfToggleButton(
             checked = Day.Monday in model.days,
             onCheckedChange = { model.toggle(Day.Monday) },
@@ -509,18 +506,22 @@ DbfCheckboxGroup(
 }
 ```
 
+<figure class="example"><div class="example-stage"><picture><source srcset="/android/toggle-button_dark.png" media="screen and (prefers-color-scheme: dark)"><img src="/android/toggle-button_light.png" alt="Vier Toggle Buttons: zwei an, einer aus, einer nicht verfügbar" width="360" height="288"></picture></div><figcaption class="example-caption">Toggle Buttons in einer Android-App, mit Symbol, mit Häkchen und nicht verfügbar.</figcaption></figure>
+
 - Grundlage ist `ToggleButton` aus Material&nbsp;3 (Vorschlag). Er ist auch dort eine Checkbox (`Role.Checkbox`), und TalkBack sagt ihn so an, wie im Web.
 - Material ändert die Form des Buttons, wenn er gedrückt oder eingeschaltet ist. Bei uns bleibt sie gleich (Vorschlag): Alle drei Formen in `ToggleButtonShapes` sind die eines Buttons ohne Richtung.
 - Die Farben kommen aus den Rollen, über `ToggleButtonDefaults.colors()`, im hellen Modus aus `DbfTokens.LightRoles`, im dunklen aus `DbfTokens.DarkRoles`: ausgeschaltet `background` und `text`, eingeschaltet `selected` und `onSelected`. Der Rahmen ist `BorderStroke(DbfTokens.Sizes.borderControl, …)` in `borderControl`.
-- Ein Symbol steht im Platz `icon`, eingeschaltet wie ausgeschaltet. Ohne Symbol zeichnet die Komponente das Häkchen dorthin, außer mit `hideCheckMark = true`. Es hat dieselben Maße wie im Web: `DbfTokens.Sizes.space4` zum Rahmen und `DbfTokens.Sizes.space2` zur Beschriftung. Ausgeschaltet verteilt sich dieser Platz auf beide Seiten, damit der Toggle Button gleich breit bleibt.
+- Ein Symbol steht vor der Beschriftung, eingeschaltet wie ausgeschaltet. Ohne Symbol zeichnet die Komponente das Häkchen dorthin, außer mit `hideCheckMark = true`. Es hat dieselben Maße wie im Web: `DbfTokens.Sizes.space4` zum Rahmen und `DbfTokens.Sizes.space2` zur Beschriftung. Ausgeschaltet verteilt sich dieser Platz auf beide Seiten, damit der Toggle Button gleich breit bleibt. In einem Fenster unter 264&#8239;dp Breite fehlt das Symbol, wie im Web in einer schmalen Zeile (Vorschlag D&#8209;086). Bei großer Schrift liegt die Grenze höher.
 - Mit `hideLabel = true` zeigt er nur sein Symbol. `label` wird dann die `contentDescription` des Symbols und der Text eines `PlainTooltip` in einer `TooltipBox`, der bei langem Drücken und mit der Maus erscheint, wie beim `DbfIconButton`.
 - Er ist mindestens 48&#8239;dp hoch (`DbfTokens.Sizes.targetAndroid`), nicht 40&#8239;dp wie bei Material.
 - Leertaste und Eingabetaste schalten von selbst um, beide erst beim Loslassen. Ein Skript wie im Web ist nicht nötig.
-- Unter dem Mauszeiger, etwa auf einem Tablet mit Maus, bekommt ein ausgeschalteter Toggle Button 8&#8239;% der Textfarbe (`DbfTokens.Tint.hover`, die Deckkraft der Zustandsebene von Material&nbsp;3), ein eingeschalteter die Fläche `selectedHover`. Der Rahmen nimmt `text` an und wird nach innen doppelt so breit, `2 * DbfTokens.Sizes.borderControl`, wie im Web.
+- Unter dem Mauszeiger, etwa auf einem Tablet mit Maus, bekommt ein ausgeschalteter Toggle Button 8&#8239;% der Textfarbe (`DbfTokens.Tint.hover`, die Deckkraft der Zustandsebene von Material&nbsp;3), ein eingeschalteter die Fläche `selectedHover`. Der Rahmen nimmt `text` an und wird nach innen doppelt so breit, `2 * DbfTokens.Sizes.borderControl`, wie im Web. Mit mehr Kontrast bekommt ein eingeschalteter Toggle Button innen am Rahmen eine zweite Linie in `onSelected`, ebenfalls wie im Web.
 - Mit dem Fokus, etwa über eine Tastatur, zeigt er den Fokusrahmen wie im Web: eine Linie in `focusInner` von 3&#8239;dp (`DbfTokens.Sizes.focusOutline`) mit einem Saum in `focusOuter` bis 6&#8239;dp (`DbfTokens.Sizes.focusHalo`, Entscheidung D&#8209;021).
 - Mit `enabled = false` ist er nicht verfügbar. Ausgeschaltet hat er die Fläche `surfaceDisabled`, den Rahmen `borderDisabled` und die Beschriftung `textDisabled`. Eingeschaltet hat er die Fläche `selectedDisabled` und die Beschriftung `onSelectedDisabled`. Die halb durchsichtigen Farben von Material nehmen wir dafür nicht.
-- Warum er nicht verfügbar ist, sagt sein Hilfetext (`hint`), der unter ihm steht. TalkBack würde ihn dort erst beim Weiterwischen vorlesen. Deshalb nennt die Komponente Zustand und Hilfetext auch in der Zustandsbeschreibung (`stateDescription`), etwa „ausgeschaltet, …“. Wie TalkBack das ansagt, ist auf einem Gerät noch zu prüfen. Fehlt `hint`, warnt die Komponente beim Entwickeln (Vorschlag).
-- Haben mehrere Toggle Buttons denselben Grund, zeigst du ihn selbst einmal unter ihrer Zeile (Vorschlag). Jeder bekommt ihn trotzdem als `hint`, dazu `hideHint = true` (Vorschlag). So nennt ihn TalkBack, und er steht nicht noch einmal da.
+- Mehrere Toggle Buttons stellst du mit [`DbfActions`](/digital/android#buttons-nebeneinander-dbfactions) nebeneinander.
+- Warum er nicht verfügbar ist, sagt sein Hilfetext (`hint`). Er steht 8&#8239;dp unter dem Toggle Button, in `DbfActions` unter der ganzen Zeile (Vorschlag, siehe [Buttons nebeneinander in Android-Apps](/digital/android#buttons-nebeneinander-dbfactions)). TalkBack würde ihn dort erst beim Weiterwischen vorlesen. Deshalb nennt die Komponente Zustand und Hilfetext auch in der Zustandsbeschreibung (`stateDescription`), etwa „ausgeschaltet, …“. Wie TalkBack das ansagt, ist auf einem Gerät noch zu prüfen. Fehlt `hint`, warnt die Komponente beim Entwickeln (Vorschlag).
+- Haben mehrere Toggle Buttons in `DbfActions` denselben Grund, bekommt jeder denselben `hint`. Unter der Zeile steht er dann nur einmal (Vorschlag).
+- Ordnest du die Toggle Buttons selbst an, zeigst du einen gemeinsamen Grund selbst einmal darunter. Jeder bekommt ihn trotzdem als `hint`, dazu `hideHint = true` (Vorschlag). So nennt ihn TalkBack, und er steht nicht noch einmal da.
 
 ## Schnittstelle: SwiftUI
 
