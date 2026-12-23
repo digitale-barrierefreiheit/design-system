@@ -495,7 +495,7 @@ public struct DbfTextField: View {
 - Ohne `isOptional` ist das Feld ein Pflichtfeld. Eine Eigenschaft, mit der VoiceOver ein Feld als erforderlich ansagt, bietet SwiftUI nicht. Darum zeigt nur „(freiwillig)“ den Unterschied.
 - Das Feld ist mindestens 44&#8239;pt hoch (`DbfTokens.Sizes.targetIos`). Die Schrift wächst mit <span lang="en">Dynamic Type</span>.
 - `textContentType` sagt dem automatischen Ausfüllen von iOS, was ins Feld gehört, wie `autocomplete` im Web.
-- Mit `isReadOnly: true` zeigt die Komponente den Wert als Text (`Text` mit `.textSelection(.enabled)`), unter Beschriftung und Hilfetext wie im Web. Einen schreibgeschützten Zustand hat `TextField` nicht. Die Komponente fasst Beschriftung und Wert für VoiceOver zu einem Element zusammen, und man kann den Wert kopieren. Nicht verfügbar wird das Feld mit `.disabled(true)`, wie jede Ansicht in SwiftUI. Die Komponente liest das aus der Umgebung (`isEnabled`) und setzt die Farben `surfaceDisabled`, `border` und `textMuted`. In beiden Fällen sagt der Hilfetext, warum.
+- Mit `isReadOnly: true` zeigt die Komponente den Wert als Text (`Text` mit `.textSelection(.enabled)`), unter Beschriftung und Hilfetext wie im Web. Einen schreibgeschützten Zustand hat `TextField` nicht. Die Komponente fasst Beschriftung und Wert für VoiceOver zu einem Element zusammen, und man kann den Wert kopieren. Nicht verfügbar wird das Feld mit `.disabled(true)`, wie jede Ansicht in SwiftUI. Die Komponente liest das aus der Umgebung (`isEnabled`) und setzt die Farben `surfaceDisabled`, `borderDisabled` und `textDisabled`. In beiden Fällen sagt der Hilfetext, warum.
 
 ## Verwendete Design-Tokens
 
@@ -503,8 +503,8 @@ public struct DbfTextField: View {
 | --- | --- |
 | `--dbf-color-role-text`, `--dbf-color-role-background` | Schrift und Fläche des Eingabefelds |
 | `--dbf-color-role-border-control` | Rahmen des Eingabefelds |
-| `--dbf-color-role-text-muted` | Hilfetext, Wert eines nicht verfügbaren Felds |
-| `--dbf-color-role-surface-disabled`, `--dbf-color-role-border` | Fläche und Rahmen eines nicht verfügbaren Felds |
+| `--dbf-color-role-text-muted` | Hilfetext |
+| `--dbf-color-role-surface-disabled`, `--dbf-color-role-border-disabled`, `--dbf-color-role-text-disabled` | Fläche, Rahmen und Wert eines nicht verfügbaren Felds |
 | `--dbf-color-role-error` | Fehlermeldung, Symbol, Rahmen und Leiste bei einem Fehler |
 | `--dbf-text-size-body` | Schrift im Feld, 18&#8239;px |
 | `--dbf-border-control`, `--dbf-radius-control` | Rahmen von 2&#8239;px, Ecken ohne Rundung |

@@ -91,10 +91,10 @@
   }
 
   .accordion {
-    @apply max-w-reading border-t border-border more-contrast:border-border-control;
+    @apply max-w-reading border-t border-border;
 
     & > .disclosure {
-      @apply border-b border-border more-contrast:border-border-control;
+      @apply border-b border-border;
     }
 
     /* The words of a row stay in line with the text above, and its tint reaches a little further than the

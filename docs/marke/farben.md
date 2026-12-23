@@ -3,6 +3,10 @@ title: Farben
 description: Die Farben des Vereins – Markenfarben aus dem Logo, Abstufungen, Farbrollen für hell, dunkel und Druck, Kontraste, Status- und Diagrammfarben, Druckfarben.
 ---
 
+<script setup>
+import RoleSwatch from '../.vitepress/theme/components/RoleSwatch.vue'
+</script>
+
 # Farben
 
 <p class="lead">Blau, Gelb und Anthrazit aus dem Logo tragen unseren Auftritt. Diese Seite zeigt, welche Farbe auf welcher Fläche lesbar bleibt – am Bildschirm und auf Papier.</p>
@@ -93,9 +97,11 @@ Die Farben des Logos sind feste Punkte der Skalen: Blau ist Blau 600, Anthrazit 
 Ein besuchter Link nimmt einen gedämpften Zwilling seines Blaus an: gleich hell, aber mit weniger als der Hälfte der Farbigkeit. So behält er den Kontrast eines neuen Links und sieht doch nicht grau aus wie Nebentext oder ein Bedienelement, das nicht verfügbar ist (Entscheidung D&#8209;066).
 
 <ul class="swatches">
+  <li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-blue-muted-200)"></div><div class="swatch-text"><p><strong>Blau 200 gedämpft</strong></p><p><code>#ccdbe9</code></p><p>1,4&#8239;:&#8239;1 zu&nbsp;Weiß</p><p>12,5&#8239;:&#8239;1 zu&nbsp;Neutral&nbsp;950</p><p>Besuchte Links im dunklen Modus mit mehr Kontrast (Vorschlag D&#8209;088)</p></div></li>
   <li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-blue-muted-300)"></div><div class="swatch-text"><p><strong>Blau 300 gedämpft</strong></p><p><code>#aac0d3</code></p><p>1,9&#8239;:&#8239;1 zu&nbsp;Weiß</p><p>9,4&#8239;:&#8239;1 zu&nbsp;Neutral&nbsp;950</p><p>Besuchte Links im dunklen Modus</p></div></li>
   <li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-blue-muted-700)"></div><div class="swatch-text"><p><strong>Blau 700 gedämpft</strong></p><p><code>#3f556b</code></p><p>7,7&#8239;:&#8239;1 zu&nbsp;Weiß</p><p>2,3&#8239;:&#8239;1 zu&nbsp;Neutral&nbsp;950</p><p>Besuchte Links auf hellem Grund</p></div></li>
-  <li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-blue-muted-800)"></div><div class="swatch-text"><p><strong>Blau 800 gedämpft</strong></p><p><code>#2b3f54</code></p><p>10,8&#8239;:&#8239;1 zu&nbsp;Weiß</p><p>1,6&#8239;:&#8239;1 zu&nbsp;Neutral&nbsp;950</p><p>Besuchte Links auf dem ruhigen Band und in Notices</p></div></li>
+  <li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-blue-muted-800)"></div><div class="swatch-text"><p><strong>Blau 800 gedämpft</strong></p><p><code>#2b3f54</code></p><p>10,8&#8239;:&#8239;1 zu&nbsp;Weiß</p><p>1,6&#8239;:&#8239;1 zu&nbsp;Neutral&nbsp;950</p><p>Besuchte Links auf dem ruhigen Band und in Notices; mit mehr Kontrast stattdessen auf hellem Grund (Vorschlag D&#8209;088)</p></div></li>
+  <li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-blue-muted-900)"></div><div class="swatch-text"><p><strong>Blau 900 gedämpft</strong></p><p><code>#1e2c3b</code></p><p>14,2&#8239;:&#8239;1 zu&nbsp;Weiß</p><p>1,2&#8239;:&#8239;1 zu&nbsp;Neutral&nbsp;950</p><p>Besuchte Links auf dem ruhigen Band und in Notices mit mehr Kontrast (Vorschlag D&#8209;088)</p></div></li>
 </ul>
 
 ### Neutral
@@ -120,7 +126,7 @@ Für Warnung, Fehler und Erfolg gibt es außerdem einzelne Stufen in Bernstein, 
 
 ## Farbrollen: Farben nach ihrer Aufgabe
 
-In Gestaltungen und im Code verwendest du keine Farbe direkt, sondern eine Rolle. Die Rolle sagt, wofür eine Farbe da ist: Text, Link, Rahmen. Welcher Farbwert dahintersteht, hängt vom Modus ab. So stimmt der Kontrast im hellen und im dunklen Modus und auf Papier, ohne dass du etwas umstellen musst.
+In Gestaltungen und im Code verwendest du keine Farbe direkt, sondern eine Rolle. Die Rolle sagt, wofür eine Farbe da ist: Text, Link, Rahmen. Welcher Farbwert dahintersteht, hängt vom Modus ab. So stimmt der Kontrast im hellen und im dunklen Modus und auf Papier, ohne dass du etwas umstellen musst. Viele Rollen haben noch eine zweite Farbe für Menschen, die auf ihrem Gerät mehr Kontrast einstellen (siehe [Mehr Kontrast](#mehr-kontrast)).
 
 Im Code heißen die Rollen `--dbf-color-role-…`, also zum Beispiel `--dbf-color-role-text`.
 
@@ -140,13 +146,15 @@ Im Code heißen die Rollen `--dbf-color-role-…`, also zum Beispiel `--dbf-colo
 | `code-attribute`<br>Attribute, Eigenschaften und Parameter in Codebeispielen | Braun 700 | Braun 300 | Anthrazit |
 | `code-value`<br>Texte und Zahlen in Codebeispielen | Moosgrün 700 | Moosgrün 300 | Anthrazit |
 | `text`<br>Fließtext | Anthrazit | Hellgrau | Anthrazit |
-| `text-muted`<br>Nebentext wie Datum, Quelle, Bildunterschrift und Kommentare in Codebeispielen, Schrift nicht verfügbarer Bedienelemente, Zwischentitel einer Navigation und der Winkel in Breadcrumbs (Vorschlag D&#8209;084) | Neutral 700 | Neutral 300 | Neutral 700 |
+| `text-muted`<br>Nebentext wie Datum, Quelle, Bildunterschrift und Kommentare in Codebeispielen, Zwischentitel einer Navigation und der Winkel in Breadcrumbs (Vorschlag D&#8209;084) | Neutral 700 | Neutral 300 | Neutral 700 |
+| `text-disabled`<br>Schrift und Symbol von Bedienelementen, die nicht verfügbar sind, auch der Punkt eines Radio Buttons (Entscheidung D&#8209;071). Üblicher Farbwert wie `text-muted`, [mit mehr Kontrast](#mehr-kontrast) unverändert (Entscheidung D&#8209;088) | Neutral 700 | Neutral 300 | Neutral 700 |
 | `heading`<br>Überschriften, auch die Titel in einem [Accordion](/komponenten/accordion) und der aktuelle Eintrag einer [Navigation](/komponenten/navigation) (Vorschlag D&#8209;084) | Blau 800 | Neutral 50 | Anthrazit |
 | `link`<br>Links im Text und in Linklisten, immer unterstrichen. Ohne Unterstreichung: der Titel einer [Disclosure](/komponenten/disclosure) und die Winkel hinter Titeln, die etwas aufklappen (Vorschlag D&#8209;084) | Blau 700 | Blau 300 | Anthrazit |
 | `link-hover`<br>Link unter dem Mauszeiger | Blau 800 | Weiß | Anthrazit |
 | `link-visited`<br>Besuchter Link im Text und in Linklisten (Entscheidung D&#8209;066) | Blau 700 gedämpft | Blau 300 gedämpft | Anthrazit |
-| `border`<br>Trennlinien zur Gliederung, Rahmen nicht verfügbarer Bedienelemente und schlichter Cards | Neutral 300 | Neutral 700 | Neutral 300 |
-| `border-control`<br>Rahmen und Linien, die man sehen muss (mindestens 3&#8239;:&#8239;1): an Eingabefeldern, Bedienelementen und umbrochenen Codezeilen, vor dem Bereich einer Disclosure (Vorschlag D&#8209;084), bei mehr Kontrast im System auch an Cards und zwischen den Abschnitten eines Accordions (Vorschlag D&#8209;084) | Neutral 600 | Neutral 400 | Neutral 600 |
+| `border`<br>Trennlinien zur Gliederung und Rahmen schlichter Cards | Neutral 300 | Neutral 700 | Neutral 300 |
+| `border-disabled`<br>Rahmen von Bedienelementen, die nicht verfügbar sind (Entscheidung D&#8209;071). Mit mehr Kontrast wird er nicht so kräftig wie eine Trennlinie (Entscheidung D&#8209;088) | Neutral 300 | Neutral 700 | Neutral 300 |
+| `border-control`<br>Rahmen und Linien, die man sehen muss (mindestens 3&#8239;:&#8239;1): an Eingabefeldern, Bedienelementen und umbrochenen Codezeilen sowie vor dem Bereich einer Disclosure (Vorschlag D&#8209;084) | Neutral 600 | Neutral 400 | Neutral 600 |
 | `action`<br>Fläche des Hauptbuttons, ausgewählte Checkboxen und Radio Buttons | Blau 700 | Blau 300 | Weiß |
 | `action-hover`<br>Hauptbutton, ausgewählte Checkboxen und Radio Buttons unter dem Mauszeiger | Blau 800 | Blau 200 | Weiß |
 | `on-action`<br>Schrift auf dem Hauptbutton, Häkchen einer ausgewählten Checkbox | Weiß | Neutral 950 | Anthrazit |
@@ -163,7 +171,7 @@ Im Code heißen die Rollen `--dbf-color-role-…`, also zum Beispiel `--dbf-colo
 | `focus-in-text`<br>Link im Text mit dem Fokus: auf Websites die Linie um ihn (Entscheidung D&#8209;077), in Android-Apps seine Fläche (Entscheidung D&#8209;073) | Neutral 950 | Gelb | Neutral 950 |
 | `on-focus-in-text`<br>Link im Text mit dem Fokus: auf Websites der Saum um die Linie (Entscheidung D&#8209;077), in Android-Apps seine Schrift (Entscheidung D&#8209;073) | Gelb | Neutral 950 | Gelb |
 
-Auf dem betonten Band gelten eigene Rollen (`emphasis-text`, `emphasis-link`, `emphasis-action`, `emphasis-marker` und weitere). Schrift und Links sind dort weiß, Buttons Blau 300 mit dunkler Schrift. Die Markierung ist dort Gelb 700 `#6e5600`. Hat ein Link im Text den Fokus, umgibt ihn dort auch im hellen Modus eine gelbe Linie mit dunklem Saum (`emphasis-focus-in-text`, Entscheidung D&#8209;077). In Android-Apps bekommt er eine gelbe Fläche mit dunkler Schrift (Entscheidung D&#8209;073). Das Band setzt diese Rollen selbst, eine betonte Card ebenso. Du schreibst einfach Text hinein.
+Auf dem betonten Band gelten eigene Rollen (`emphasis-text`, `emphasis-link`, `emphasis-action`, `emphasis-marker` und weitere). Schrift und Links sind dort weiß, Buttons Blau 300 mit dunkler Schrift. Linien sind ein gedämpftes Blau, das nur dort vorkommt (`emphasis-border`, `#6986a4`, im dunklen Modus `#54718e`). Ein Button, der nicht verfügbar ist, hat dort keine Fläche (Entscheidung D&#8209;088). Das blasse Grau, das er sonst hat, würde auf dem dunklen Blau blenden. Der Rahmen des Buttons hat die Farbe der Linien, die Schrift ist Neutral 300 (`emphasis-text-disabled`, Entscheidung D&#8209;088). Die Markierung ist dort Gelb 700 `#6e5600`. Hat ein Link im Text den Fokus, umgibt ihn dort auch im hellen Modus eine gelbe Linie mit dunklem Saum (`emphasis-focus-in-text`, Entscheidung D&#8209;077). In Android-Apps bekommt er eine gelbe Fläche mit dunkler Schrift (Entscheidung D&#8209;073). Das Band setzt diese Rollen selbst, eine betonte Card ebenso. Du schreibst einfach Text hinein.
 
 Die Spalte „Druck“ gilt, wenn jemand eine Webseite ausdruckt. Dann entfallen farbige Flächen, und Links stehen in Textfarbe. Die Notices behalten ihre blasse Fläche, denn ihre Farbe trägt Bedeutung (siehe [Statusfarben](#statusfarben)). Ebenso bleiben eingeschaltete Toggle Buttons und gewählte Segmente blau, wo sie gedruckt werden: Die Fläche zeigt, was an ist (Entscheidung D&#8209;074). Auch die Bahn eingeschalteter Switches bleibt blau (Vorschlag D&#8209;081). Gestaltete Drucksachen wie Flyer und Berichte verwenden die [Druckfarben](#druckfarben) weiter unten.
 
@@ -372,7 +380,84 @@ Für den Umschalter gilt:
 - Ersetzt ein Kontrastmodus die Farben, fehlt der Umschalter, und die Bilder bekommen ihre ursprüngliche Bedingung zurück. Sonst stünde zum Beispiel das Logo für dunkle Flächen auf dem hellen Grund eines Kontrastdesigns und wäre kaum zu sehen. Das Skript achtet auch darauf, ob jemand den Kontrastmodus erst einschaltet, während die Seite offen ist.
 - Das Skript speichert die Wahl im Browser, nicht in einem Cookie. Der Browser speichert sie für jede Website getrennt: Eine Wahl im Handbuch gilt deshalb nicht auf der Website des Vereins.
 
-Apps folgen der Einstellung des Geräts. Android-Apps können die Wahl auch selbst anbieten. Google empfiehlt dafür dieselben drei Möglichkeiten. Voreingestellt ist wie bei uns die Einstellung des Geräts (siehe [Implement dark theme](https://developer.android.com/develop/ui/views/theming/darktheme){lang=en}). Apple rät iOS-Apps von einem eigenen Umschalter ab (siehe [Dark Mode](https://developer.apple.com/design/human-interface-guidelines/dark-mode){lang=en}). Wir folgen beiden Empfehlungen: Android-Apps bieten die drei Möglichkeiten in ihren Einstellungen an, iOS-Apps keine.
+Apps folgen der Einstellung des Geräts. Android-Apps können die Wahl auch selbst anbieten. Google empfiehlt dafür dieselben drei Möglichkeiten. Voreingestellt ist wie bei uns die Einstellung des Geräts (siehe [Implement dark theme](https://developer.android.com/develop/ui/views/theming/darktheme){lang=en}). Apple rät iOS-Apps von einem eigenen Umschalter ab (siehe [Dark Mode](https://developer.apple.com/design/human-interface-guidelines/dark-mode){lang=en}). Wir folgen beiden Empfehlungen: Android-Apps bieten die drei Möglichkeiten in ihren Einstellungen an, iOS-Apps keine. Eine Ausnahme ist die App des Vereins: Sie bietet die Wahl auch unter iOS an (Entscheidung D&#8209;064).
+
+## Mehr Kontrast
+
+Kontrast ist der Unterschied zwischen Hell und Dunkel, etwa zwischen einer Schrift und ihrem Hintergrund. Zahlen wie 7&#8239;:&#8239;1 sagen, wie groß dieser Unterschied ist: 1&#8239;:&#8239;1 heißt kein Unterschied, Schwarz auf Weiß erreicht 21&#8239;:&#8239;1. Manche Menschen brauchen mehr Kontrast und stellen das auf ihrem Gerät ein. Für sie gibt es den hellen und den dunklen Modus noch einmal mit Farben, die sich stärker vom Hintergrund abheben (Entscheidung D&#8209;088). Der Aufbau einer Seite bleibt dabei gleich (Vorschlag). Was der Verein noch nicht entschieden hat, trägt hier den Zusatz „(Vorschlag)“ und steht ebenfalls in D&#8209;088.
+
+<figure class="example"><div class="example-stage" inert><div class="contrast-panel-names"><p class="contrast-panel-name">Übliche Farben</p><p class="contrast-panel-name">Mehr Kontrast</p></div><div v-for="mode in ['light', 'dark']" :key="mode" class="contrast-panel" :class="`contrast-panel-${mode}`"><div v-for="[contrast, name] in [['standard', 'Übliche Farben'], ['more', 'Mehr Kontrast']]" :key="contrast" class="stack" :class="`contrast-panel-${contrast}`"><p class="contrast-panel-name">{{ name }}</p><p class="contrast-panel-title">Barriere melden</p><p>Hast du eine Barriere gefunden? Schreib uns hier oder <a href="mailto:verein@digitale-barrierefreiheit.org">per E-Mail</a>.</p><hr><div class="field"><label class="field-label" :for="`barriere-${mode}-${contrast}`">Was hat nicht geklappt?</label><p class="field-hint" :id="`barriere-${mode}-${contrast}-hint`">Nenne auch die Seite.</p><textarea class="field-input" rows="3" :id="`barriere-${mode}-${contrast}`" :aria-describedby="`barriere-${mode}-${contrast}-hint`"></textarea></div><div class="actions"><button type="button" class="button">Meldung senden</button><button type="button" class="button-secondary">Abbrechen</button></div></div></div></div><figcaption class="example-caption">Derselbe Ausschnitt in den üblichen Farben und mit mehr Kontrast, hell und dunkel. Am größten ist der Unterschied bei der Trennlinie und den Rahmen.</figcaption></figure>
+
+Menschen mit Seheinschränkungen brauchen zum Lesen oft mehr Kontrast als andere. In einer Untersuchung lasen 19 Menschen mit Seheinschränkungen Texte mit unterschiedlich starkem Kontrast (Rubin und Legge 1989). Die Forschenden suchten für jede Person den Kontrast, bei dem sie nur noch halb so schnell las wie beim höchsten Kontrast. Bei 16 der 19 Menschen lag diese Grenze höher als bei Menschen ohne Seheinschränkung, im Durchschnitt rund viermal so hoch.
+
+Unser Fließtext hat schon in den üblichen Farben viel Kontrast: 13,2&#8239;:&#8239;1 im hellen und 13,7&#8239;:&#8239;1 im dunklen Modus. Deshalb ändert sich vor allem, was sonst weniger Kontrast hat: Trennlinien, Rahmen, Nebentext und Links. Wir haben die Farben noch nicht mit Menschen getestet, die mehr Kontrast eingestellt haben.
+
+### Wer die Farben mit mehr Kontrast sieht
+
+Websites folgen der Einstellung des Geräts (Vorschlag):
+
+- Auf iPhone und iPad schaltest du „Kontrast erhöhen“ ein: Einstellungen, Bedienungshilfen, Anzeige &amp; Textgröße.
+- Auf dem Mac heißt die Einstellung ebenso. Du findest sie unter Systemeinstellungen, Bedienungshilfen, Anzeige.
+- Auf Android heißt sie „Farbkontrast“ und hat drei Stufen. Seit Android&nbsp;15 steht sie in den Einstellungen unter „Display“, je nach Hersteller auch an anderer Stelle. Websites zeigen die Farben mit mehr Kontrast nur in zwei Fällen: auf der höchsten Stufe oder wenn „Text mit hohem Kontrast“ eingeschaltet ist. Ab Android&nbsp;16 heißt diese zweite Einstellung „Text mit Kontur“.
+- Windows hat keine solche Einstellung, nur Kontrastdesigns, die alle Farben ersetzen (siehe [Erzwungene Farben im Kontrastmodus](#erzwungene-farben-und-hoher-kontrast)). Wer keines einschaltet, sieht die üblichen Farben.
+- Unter Linux übernehmen Chromium und Firefox die Einstellung der Desktop-Umgebung, zum Beispiel von GNOME.
+
+Einen eigenen Umschalter für mehr Kontrast haben unsere Websites bisher nicht. Auch dieses Handbuch hat keinen: Es folgt der Einstellung deines Geräts.
+
+Auch Apps folgen der Einstellung des Geräts (Vorschlag). Das verlangt die europäische Norm EN&nbsp;301&nbsp;549 in Abschnitt&nbsp;11.7. Android-Apps zeigen die Farben mit mehr Kontrast ab der mittleren der drei Stufen (Vorschlag). Eine App kann diese Farben außerdem selbst anbieten (Entscheidung D&#8209;088). Das hilft vor allem auf Geräten mit Android&nbsp;14 oder älter, denn dort fehlen die drei Stufen meist noch. Die Wahl in der App kann den Kontrast erhöhen, aber nie senken (Vorschlag). Ist auf dem Gerät mehr Kontrast eingestellt, zeigt die App immer die Farben mit mehr Kontrast (Vorschlag).
+
+### Was sich ändert
+
+Im hellen Modus werden Schrift, Buttons, Rahmen und Trennlinien dunkler, im dunklen Modus heller (Entscheidung D&#8209;088). Links und Buttons rücken auf ihrer Farbskala um eine Stufe weiter, Rahmen von Bedienelementen um zwei, Trennlinien um drei (Entscheidung D&#8209;088). Nebentext rückt ebenfalls um eine Stufe weiter (Vorschlag). Trennlinien ändern sich am stärksten, denn sie haben sonst am wenigsten Kontrast. Was eine Stufe ist, steht unter [Abstufungen von Blau und Neutral](#abstufungen-von-blau-und-neutral).
+
+Die Tabelle nennt die neue Farbe und ihren Kontrast zum Hintergrund der Seite (Entscheidung D&#8209;088). Wo die Farbe noch ein Vorschlag ist, steht es dabei. Hinter „statt“ steht der übliche Wert. Im Farbmuster siehst du links die übliche Farbe und rechts die neue.
+
+<div class="contrast-table">
+
+| Rolle | Hell | Dunkel |
+| --- | --- | --- |
+| `text`<br>Fließtext | <RoleSwatch of="text" mode="light" />Neutral 950<br>17,6 statt 13,2&#8239;:&#8239;1 | <RoleSwatch of="text" mode="dark" />Neutral 50<br>16,1 statt 13,7&#8239;:&#8239;1 |
+| `text-muted`<br>Nebentext (Vorschlag) | <RoleSwatch of="text-muted" mode="light" />Neutral 800<br>10,8 statt 7,7&#8239;:&#8239;1 | <RoleSwatch of="text-muted" mode="dark" />Neutral 200<br>12,4 statt 9,4&#8239;:&#8239;1 |
+| `heading`<br>Überschriften | <RoleSwatch of="heading" mode="light" />Blau 900<br>14,2 statt 10,8&#8239;:&#8239;1 | <RoleSwatch of="heading" mode="dark" />Weiß<br>17,6 statt 16,1&#8239;:&#8239;1 |
+| `link`, `action`, `selected`<br>Links, Hauptbuttons und alles, was eingeschaltet oder gewählt ist | <RoleSwatch of="link" mode="light" />Blau 800<br>10,8 statt 7,7&#8239;:&#8239;1 | <RoleSwatch of="link" mode="dark" />Blau 200<br>12,6 statt 9,4&#8239;:&#8239;1 |
+| `action-hover`, `selected-hover`<br>Hauptbuttons und alles, was eingeschaltet oder gewählt ist, unter dem Mauszeiger (Vorschlag) | <RoleSwatch of="action-hover" mode="light" />Blau 900<br>14,2 statt 10,8&#8239;:&#8239;1 | <RoleSwatch of="action-hover" mode="dark" />Blau 50<br>16,2 statt 12,6&#8239;:&#8239;1 |
+| `link-hover`<br>Link unter dem Mauszeiger (Vorschlag) | <RoleSwatch of="link-hover" mode="light" />Blau 900<br>14,2 statt 10,8&#8239;:&#8239;1 | <span class="unchanged">unverändert</span> |
+| `link-visited`<br>Besuchter Link (Vorschlag) | <RoleSwatch of="link-visited" mode="light" />Blau 800 gedämpft<br>10,8 statt 7,7&#8239;:&#8239;1 | <RoleSwatch of="link-visited" mode="dark" />Blau 200 gedämpft<br>12,5 statt 9,4&#8239;:&#8239;1 |
+| `border`<br>Trennlinien und Rahmen von Cards | <RoleSwatch of="border" mode="light" />Neutral 600<br>5,1 statt 1,9&#8239;:&#8239;1 | <RoleSwatch of="border" mode="dark" />Neutral 400<br>6,6 statt 2,3&#8239;:&#8239;1 |
+| `border-control`<br>Rahmen von Bedienelementen | <RoleSwatch of="border-control" mode="light" />Neutral 800<br>10,8 statt 5,1&#8239;:&#8239;1 | <RoleSwatch of="border-control" mode="dark" />Neutral 200<br>12,4 statt 6,6&#8239;:&#8239;1 |
+| `border-disabled`<br>Rahmen von Bedienelementen, die nicht verfügbar sind | <RoleSwatch of="border-disabled" mode="light" />Neutral 500<br>3,8 statt 1,9&#8239;:&#8239;1 | <RoleSwatch of="border-disabled" mode="dark" />Neutral 500<br>4,6 statt 2,3&#8239;:&#8239;1 |
+| `surface-emphasis`<br>Fläche des betonten Bands und betonter Cards, mit weißer Schrift | <RoleSwatch of="surface-emphasis" mode="light" />Blau 900<br>14,2 statt 10,8&#8239;:&#8239;1 | <span class="unchanged">unverändert</span> |
+| `on-accent`<br>Schrift auf gelbem Grund, mit ihrem Kontrast zum Gelb (Vorschlag) | <RoleSwatch of="on-accent" mode="light" />Neutral 950<br>14,2 statt 10,6&#8239;:&#8239;1 | <span class="unchanged">unverändert</span> |
+| `error`<br>Fehlermeldungen, dazu Leiste und Symbol der Notice „Fehler“ (Vorschlag) | <RoleSwatch of="error" mode="light" />Rot 800<br>10,8 statt 7,5&#8239;:&#8239;1 | <span class="unchanged">unverändert</span> |
+
+</div>
+
+Auch an anderen Stellen ändern sich Farben:
+
+- Auf dem ruhigen Band und in Notices rücken Links, Buttons, Rahmen und Trennlinien um ebenso viele Stufen weiter wie auf der Seite (Vorschlag).
+- Auf dem betonten Band und in betonten Cards bleiben Schrift und Links weiß. Trennlinien heben sich dort in beiden Modi mit 5,3&#8239;:&#8239;1 ab (Entscheidung D&#8209;088). Üblich sind im hellen Modus 2,9&#8239;:&#8239;1 und im dunklen 2,8&#8239;:&#8239;1. Buttons werden eine Stufe heller (Entscheidung D&#8209;088). Der Bogen des Rings auf dem Band wird im hellen Modus dunkler (Vorschlag).
+- Streifen vor Dachzeilen, Linien neben Zitaten, Listenpunkte, Ziffern von Schritten und der Balken des aktuellen Eintrags einer Navigation rücken eine Stufe weiter (Vorschlag). Auf dem betonten Band bleiben sie gelb (Vorschlag).
+- Die fünf [Farben für Code](/marke/typografie#schrift-und-farben-fur-code) rücken ebenfalls eine Stufe weiter (Vorschlag).
+
+An einigen Stellen ändert sich mehr als die Farbe:
+
+- Auf Websites zeigt ein [Switch](/komponenten/switch), der an ist, immer ein Häkchen (Entscheidung D&#8209;081), in Android-Apps ebenso (Vorschlag).
+- Betonte Cards bekommen im dunklen Modus einen sichtbaren Rahmen (Entscheidung D&#8209;072).
+- Unter dem Mauszeiger wird der Rahmen doppelt so breit: bei einer [Card mit Link](/komponenten/card) (Entscheidung D&#8209;072) und bei Checkboxen, Radio Buttons, ausgeschalteten Switches und Nebenbuttons (Vorschlag). Eine neue Farbe allein sähe man dort kaum, denn mit mehr Kontrast ist der Rahmen schon ohne Mauszeiger kräftig.
+- Ein eingeschalteter [Toggle Button](/komponenten/toggle-button) bekommt unter dem Mauszeiger innen am Rahmen eine zweite Linie (Vorschlag).
+
+### Was gleich bleibt
+
+- Der Hintergrund der Seite (Entscheidung D&#8209;088). Auch mit mehr Kontrast ist die Seite im dunklen Modus nie rein schwarz (Entscheidung D&#8209;088). Fließtext ist nur auf dem betonten Band und in betonten Cards rein weiß (Entscheidung D&#8209;088). Bei zu hartem Kontrast kann helle Schrift überstrahlen (siehe [Dunkler Modus](#dunkler-modus)).
+- Die Flächen des ruhigen Bands, schlichter Cards, der Notices und der Codebeispiele, dazu alle Schatten (Vorschlag).
+- Die Flächen des betonten Bands und betonter Cards im dunklen Modus (Entscheidung D&#8209;088). Im hellen Modus werden beide Flächen dunkler (Entscheidung D&#8209;088), denn ihre Schrift ist schon weiß.
+- Schrift und Fläche von Bedienelementen, die nicht verfügbar sind (Entscheidung D&#8209;088). Würde beides kräftiger, sähen diese Bedienelemente aus, als könnte man sie benutzen. Darum wird auch ihr Rahmen nicht so kräftig wie eine Trennlinie (Entscheidung D&#8209;088).
+- Die Markierung hinter Text (Entscheidung D&#8209;088). Eine dunklere Markierung würde sich im dunklen Modus noch weniger vom Hintergrund der Seite abheben. Die Schrift darauf hebt sich dort trotzdem besser ab als sonst, denn sie wird heller: 8,3 statt 7,1&#8239;:&#8239;1.
+- Leiste und Symbol der Notices „Achtung“, „Hinweis“, „Erledigt“ und „Wichtig“, im dunklen Modus auch „Fehler“ (Vorschlag). Auf ihrer eigenen Fläche erreichen sie schon mindestens 6,2&#8239;:&#8239;1, im dunklen Modus 7,3&#8239;:&#8239;1. Noch dunkler oder heller wären die Farben einander ähnlicher.
+- Der Fokusrahmen, das Logo und der Streifen unter Kennzahlen (Vorschlag).
+- Alles auf Papier (Vorschlag).
+
+Die Farben und Kontrastwerte, die dieses Handbuch nennt, sind die üblichen, wenn nichts anderes dabeisteht. Wie du die Farben mit mehr Kontrast in CSS und in Apps verwendest, steht unter [Mehr Kontrast in Design-Tokens](/digital/tokens#mehr-kontrast).
 
 ## Druckfarben
 
@@ -403,7 +488,7 @@ Für das Logo gibt es bisher keine offiziellen Druckwerte. Wir haben sie aus den
 - Vor jeder neuen Papiersorte gibt es einen Andruck.
 - Lange Berichte und E-Books bekommen keinen eigenen Papierton: Ihre Dateien bleiben reinweiß (Entscheidung D&#8209;061). Soll ein Druck wärmer wirken, wählt die Druckerei ein warmes Papier.
 
-## Erzwungene Farben und hoher Kontrast
+## Erzwungene Farben im Kontrastmodus {#erzwungene-farben-und-hoher-kontrast}
 
 Manche Menschen stellen in Windows einen Kontrastmodus ein, in Windows 11 heißt er „Kontrastdesigns“. Dann ersetzt der Browser unsere Farben durch die Systemfarben der Person. Hintergrundfarben und Schatten verschwinden. Unsere Gestaltung muss trotzdem verständlich bleiben:
 
@@ -412,7 +497,7 @@ Manche Menschen stellen in Windows einen Kontrastmodus ein, in Windows 11 heißt
 - Keine Information steckt nur in einer Hintergrundfarbe, die der Kontrastmodus entfernt. Die gelbe Markierung wird dort zu einer Unterstreichung. Eingeschaltete Toggle Buttons und gewählte Segmente behalten eine Fläche, und zwar in der Hervorhebungsfarbe des Systems (Entscheidung D&#8209;074).
 - Nur Logo und Farbmuster behalten ihre eigenen Farben (`forced-color-adjust: none`). Symbole erscheinen in der Systemfarbe des Worts daneben, die Winkel in [Breadcrumbs](/komponenten/breadcrumbs) in der Textfarbe (Vorschlag D&#8209;084). Auch die Streifen vor Dachzeilen und unter Kennzahlen nehmen die Farbe der Schrift an, ebenso die Linie neben Zitaten. Motive wie der Bogen des Rings sind Schmuck und verschwinden im Kontrastmodus.
 
-„Kontrast erhöhen“ in macOS und iOS und die Kontrasteinstellungen von Android ersetzen die Farben einer Website dagegen nicht. Mit ihnen bleibt der [Umschalter für den hellen und dunklen Modus](#schalter-fur-den-hellen-und-dunklen-modus) (Entscheidung D&#8209;064), und deine Wahl gilt. Auf Websites richten sich schon drei Komponenten nach diesen Einstellungen. Eine [Card](/komponenten/card) bekommt einen deutlicheren Rahmen (Entscheidung D&#8209;072). Ein [Accordion](/komponenten/accordion) bekommt deutlichere Linien (Vorschlag D&#8209;084). Ein [Switch](/komponenten/switch), der an ist, zeigt immer ein Häkchen (Entscheidung D&#8209;081). Auf Android erfährt eine Website aber nur von der höchsten der drei Kontraststufen und von der Einstellung für Text mit hohem Kontrast. Eine eigene Farbfassung für Menschen, die mehr Kontrast eingestellt haben, fehlt bisher. Unser Forschungsbericht zu Farbe und Kontrast empfiehlt sie.
+„Kontrast erhöhen“ in macOS und iOS und die Kontrasteinstellungen von Android ersetzen die Farben einer Website dagegen nicht. Für diese Einstellungen haben wir eigene [Farben mit mehr Kontrast](#mehr-kontrast). Der [Umschalter für den hellen und dunklen Modus](#schalter-fur-den-hellen-und-dunklen-modus) bleibt dabei, und deine Wahl gilt (Entscheidung D&#8209;064).
 
 ## Quellen
 
@@ -426,9 +511,13 @@ Manche Menschen stellen in Windows einen Kontrastmodus ein, in Windows 11 heißt
 - Pokorny, Smith und Lutze (1987): [Aging of the human lens](https://doi.org/10.1364/AO.26.001437){lang=en}. <span lang="en">Applied Optics</span> 26(8).
 - Piepenbrock, Mayr, Mund und Buchner (2013): [Positive display polarity is advantageous for both younger and older adults](https://doi.org/10.1080/00140139.2013.790485){lang=en}. <span lang="en">Ergonomics</span> 56(7).
 - Legge, Rubin, Pelli und Schleske (1985): [Psychophysics of reading – II. Low vision](https://doi.org/10.1016/0042-6989(85)90118-X){lang=en}. <span lang="en">Vision Research</span> 25(2).
+- Rubin und Legge (1989): [Psychophysics of reading – VI. The role of contrast in low vision](https://doi.org/10.1016/0042-6989(89)90175-2){lang=en}. <span lang="en">Vision Research</span> 29(1), 79–91.
 - Forschungsbericht „<span lang="en">Color, contrast and accessibility</span>“ dieses Design-Systems (2026): Abschnitt 2.6 „<span lang="en">Forced colors, increase contrast, OS settings</span>“, `research/color-contrast.md`.
 - Google (2026): [Implement dark theme](https://developer.android.com/develop/ui/views/theming/darktheme){lang=en}. <span lang="en">Android Developers</span>, Abschnitt <span lang="en">Change themes in-app</span>.
 - Chromium (2026): [Quelltext von Chromium zu den Bedienungshilfen von Android (englisch)](https://github.com/chromium/chromium/blob/main/ui/accessibility/android/java/src/org/chromium/ui/accessibility/AccessibilityStateDelegateImpl.java), Mozilla (2026): [Quelltext von Firefox zu den Einstellungen von Android (englisch)](https://github.com/mozilla-firefox/firefox/blob/main/mobile/android/geckoview/src/main/java/org/mozilla/gecko/GeckoSystemStateListener.java) – von welchen Kontrasteinstellungen eine Website auf Android erfährt.
+- ETSI, CEN und CENELEC (2026): [<span lang="en">Accessibility requirements for ICT products and services</span> <span class="file-link-details">(PDF, 3,8&#8239;MB)</span>](https://www.etsi.org/deliver/etsi_en/301500_301599/301549/04.01.01_60/en_301549v040101p.pdf){.file-link}, EN&nbsp;301&nbsp;549 V4.1.1, Abschnitt&nbsp;11.7 „<span lang="en">User preferences</span>“.
+- Google (2026): [UiModeManager](https://developer.android.com/reference/android/app/UiModeManager){lang=en}. <span lang="en">Android Developers</span>, `getContrast()` – welchen Kontrast jemand auf dem Gerät eingestellt hat.
+- Apple (2026): [Sufficient Contrast evaluation criteria](https://developer.apple.com/help/app-store-connect/manage-app-accessibility/sufficient-contrast-evaluation-criteria/){lang=en}. <span lang="en">App Store Connect Help</span> – eigene Einstellungen für Kontrast in einer App.
 - Apple (2026): [Dark Mode](https://developer.apple.com/design/human-interface-guidelines/dark-mode){lang=en}. <span lang="en">Human Interface Guidelines</span>, Abschnitt <span lang="en">Best practices</span>.
 - Okabe und Ito (2008): [Color Universal Design (CUD): How to make figures and presentations that are friendly to colorblind people](https://jfly.uni-koeln.de/color/){lang=en}.
 - Crameri, Shephard und Heron (2020): [The misuse of colour in science communication](https://doi.org/10.1038/s41467-020-19160-7){lang=en}. <span lang="en">Nature Communications</span> 11.

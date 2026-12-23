@@ -195,7 +195,7 @@
     }
 
     &:disabled {
-      @apply bg-surface-disabled border-border text-text-muted cursor-not-allowed opacity-100;
+      @apply bg-surface-disabled border-border-disabled text-text-disabled cursor-not-allowed opacity-100;
       /* Safari paints the value of a disabled input in a color of its own. */
       -webkit-text-fill-color: currentColor;
 

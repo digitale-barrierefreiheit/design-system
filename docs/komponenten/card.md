@@ -43,7 +43,7 @@ Eine schlichte Card hat fünf Teile:
 4. Titel (<span lang="en">title</span>): eine Überschrift, so groß und kräftig wie eine Überschrift der vierten Ebene. Führt die Card zu einer anderen Seite, ist er ihr Link, und seine Trefferfläche reicht über die ganze Card.
 5. Text (<span lang="en">content</span>): ein bis drei Sätze. Führt die Card zu einer anderen Seite, sagen sie, was dort steht.
 
-Eine betonte Card hat Fläche, Titel und Text, aber keinen Rahmen: Ihren Umriss zeigt ihre Fläche. Einen sichtbaren Rahmen bekommt sie am Bildschirm nur in einem Kontrastmodus und im dunklen Modus, wenn jemand im System mehr Kontrast einstellt. Auf Papier hat jede Card einen. Einen Schatten hat sie nur, wenn sie mit Abstand zu den anderen Cards steht.
+Eine betonte Card hat Fläche, Titel und Text, aber keinen Rahmen: Ihren Umriss zeigt ihre Fläche. Einen sichtbaren Rahmen bekommt sie am Bildschirm nur in einem Kontrastmodus und im dunklen Modus, wenn jemand auf dem Gerät mehr Kontrast einstellt. Auf Papier hat jede Card einen. Einen Schatten hat sie nur, wenn sie mit Abstand zu den anderen Cards steht.
 
 ## Varianten
 
@@ -131,7 +131,8 @@ Auf dem Bildschirm kannst du die Zustände der Tabelle an den Cards im ersten Be
 - Im dunklen Modus ist die schlichte Card Neutral 900, eine Stufe heller als die Seite. Ihr Rahmen ist Neutral 700, ihr Schatten Neutral 800 und damit heller als die Card selbst. Die Fläche allein hebt sich mit 1,24&#8239;:&#8239;1 kaum von der Seite ab. Den Umriss zeigt der Rahmen.
 - Betonte Cards sind im dunklen Modus Blau 900. Ihre Fläche hebt sich mit 1,24&#8239;:&#8239;1 nur leise von der Seite ab, und ebenso leise zeigen sich die Fugen zwischen verbundenen Cards. Jede Card erkennt man trotzdem an ihrem Titel. Stehen sie mit Abstand, zeigt ihr Schatten rechts und unten eine hellere Kante in Blau 800, eine Stufe heller als ihre Fläche.
 - In den Kontrastmodi von Windows entfallen Flächen und Schatten. Jede Card hat dort einen Rahmen in der Textfarbe des Systems. Führt sie zu einer anderen Seite, nimmt ihr Rahmen unter dem Mauszeiger, beim Drücken und mit dem Fokus die Hervorhebungsfarbe des Systems an und wird doppelt so breit: Eine neue Farbe allein wäre kaum zu sehen. Den Fokus zeigt zudem der Fokusrahmen um den Titel. Verbundene Cards bilden einen Block, geteilt durch Linien in der Textfarbe des Systems.
-- Wer im System mehr Kontrast einstellt, etwa mit „Kontrast erhöhen“ in macOS und iOS, sieht einen deutlicheren Rahmen. Er bleibt so schmal wie sonst und nimmt die Farbe des Rahmens eines Text Fields an: Neutral 600, im dunklen Modus Neutral 400. Im dunklen Modus haben dann auch betonte Cards diesen Rahmen, so sieht man dort jede Card und jede Fuge deutlich. Im hellen Modus hebt sich ihr Marineblau mit 10,8&#8239;:&#8239;1 ohnehin klar von der Seite ab, ein grauer Rahmen würde den Rand nur weicher machen; dort hat ihr Rahmen ihre eigene Farbe. Unter dem Mauszeiger wird der Rahmen einer Card mit Link dann 2&#8239;px breit, denn die Farbe der Links hebt sich vom dunkleren Rahmen kaum ab.
+- Wer auf dem Gerät mehr Kontrast einstellt, etwa mit „Kontrast erhöhen“ in macOS und iOS, sieht einen deutlicheren Rahmen (siehe [Farben mit mehr Kontrast](/marke/farben#mehr-kontrast)). Der Rahmen ist dann Neutral 600, im dunklen Modus Neutral 400 (Entscheidung D&#8209;088), und bleibt so schmal wie sonst. Im dunklen Modus bekommen auch betonte Cards diesen Rahmen. So sieht man dort jede Card und jede Fuge deutlich. Im hellen Modus werden betonte Cards Blau 900 (Entscheidung D&#8209;088) und heben sich mit 14,2&#8239;:&#8239;1 klar von der Seite ab. Ein grauer Rahmen würde ihren Rand nur weicher machen. Deshalb hat der Rahmen einer betonten Card im hellen Modus dieselbe Farbe wie ihre Fläche.
+- Mit mehr Kontrast wird der Rahmen einer Card mit Link auch unter dem Mauszeiger 2&#8239;px breit (Entscheidung D&#8209;072). Denn die Farbe der Links allein hebt sich vom Grau des Rahmens nur mit rund 2&#8239;:&#8239;1 ab.
 - Auf Papier werden alle Flächen weiß, und kein Schatten wird gedruckt. Jede Card ist dort ein weißer Block mit grauem Rahmen. Betonte Cards haben dort Schrift in Anthrazit, verbundene bilden einen Block, geteilt durch graue Linien. Ein Seitenumbruch teilt nie eine Card.
 
 ## Verhalten
@@ -177,7 +178,7 @@ Auf dem Bildschirm kannst du die Zustände der Tabelle an den Cards im ersten Be
 | Schatten der betonten Card `blue-800` auf der Seite `neutral-950` | dunkel | 1,6&#8239;:&#8239;1 | keine |
 | Rahmen der betonten Card bei mehr Kontrast `neutral-400` auf der Seite `neutral-950` | dunkel | 6,6&#8239;:&#8239;1 | keine |
 
-Den Link erkennt man am unterstrichenen Titel. Rahmen und Schatten braucht man dafür nicht. Deshalb verlangt das Erfolgskriterium 1.4.11 für sie keinen Kontrast. Die Erläuterung des W3C nennt beide Fälle in den Abschnitten „<span lang="en">Boundaries</span>“ und „<span lang="en">Hover states</span>“. Ein Bedienelement braucht keinen sichtbaren Rand um seine Trefferfläche, wenn ein sichtbarer Inhalt es erkennbar macht. Und was sich unter dem Mauszeiger außerdem ändert, ist nur ein zusätzlicher Hinweis. Wer im System mehr Kontrast einstellt, sieht den Rahmen deutlicher. Unter dem Mauszeiger, beim Drücken und mit dem Fokus hebt er sich mit mindestens 7,6&#8239;:&#8239;1 ab.
+Den Link erkennt man am unterstrichenen Titel. Rahmen und Schatten braucht man dafür nicht. Deshalb verlangt das Erfolgskriterium 1.4.11 für sie keinen Kontrast. Die Erläuterung des W3C nennt beide Fälle in den Abschnitten „<span lang="en">Boundaries</span>“ und „<span lang="en">Hover states</span>“. Ein Bedienelement braucht keinen sichtbaren Rand um seine Trefferfläche, wenn ein sichtbarer Inhalt es erkennbar macht. Und was sich unter dem Mauszeiger außerdem ändert, ist nur ein zusätzlicher Hinweis. Wer auf dem Gerät mehr Kontrast einstellt, sieht den Rahmen deutlicher. Unter dem Mauszeiger, beim Drücken und mit dem Fokus hebt er sich mit mindestens 7,6&#8239;:&#8239;1 ab.
 
 Die Fläche einer schlichten Card hebt sich im dunklen Modus nur mit 1,24&#8239;:&#8239;1 von der Seite ab. Den Umriss zeigt dort der Rahmen. Die Werte der Tabelle prüfen die automatischen Tests bei jeder Änderung, ebenso den Fokusrahmen auf der Fläche der Card.
 
@@ -325,6 +326,8 @@ const { joined = false } = defineProps<{
   joined?: boolean
 }>()
 
+defineSlots<{ default(): any }>()
+
 // DbfCard
 const {
   headingLevel,
@@ -347,6 +350,7 @@ defineSlots<{
 | Name | Art | Typ | Standard | Beschreibung |
 | --- | --- | --- | --- | --- |
 | `joined` | Prop von `DbfCardList` | `boolean` | `false` | Verbindet betonte Cards zu einer Fläche, ohne Schatten. Nur mit betonten Cards. |
+| `default` | Slot von `DbfCardList` | – | – | Zwei bis sechs `DbfCard` |
 | `headingLevel` | Prop | `2 \| 3 \| 4` | – | Pflicht. Ebene des Titels, eine Ebene unter der Überschrift über der Liste |
 | `emphasis` | Prop | `boolean` | `false` | Macht die Card zur betonten Card. Ohne `emphasis` ist sie eine schlichte Card. |
 | `to` | Prop | `string` | – | Nur ohne `emphasis`: Die Card führt zu diesem Ziel, ihr Titel wird ein `DbfLink`. Ohne `to` informiert sie nur. |
@@ -354,7 +358,7 @@ defineSlots<{
 | `title` | Slot | – | – | Der Titel, ohne Link. Den Link setzt die Komponente. |
 | `default` | Slot | – | – | Der Text, ein bis drei Sätze |
 
-`DbfCardList` rendert eine `<ul class="card-list" role="list">`, mit `joined` zusätzlich mit `.card-list-joined`. In ihrem Slot stehen zwei bis sechs `DbfCard`, alle mit `emphasis` oder alle ohne. Cards ohne `emphasis` haben alle ein `to` oder keine. Beim Entwickeln warnt die Komponente, wenn das nicht so ist oder wenn `joined` Cards ohne `emphasis` verbinden soll.
+`DbfCardList` rendert eine `<ul class="card-list" role="list">`, mit `joined` zusätzlich mit `.card-list-joined`. In einer Liste haben entweder alle Cards `emphasis` oder keine. Cards ohne `emphasis` haben entweder alle ein `to` oder keine. Beim Entwickeln warnt die Komponente, wenn Cards gemischt sind oder wenn `joined` Cards ohne `emphasis` verbinden soll.
 
 `DbfCard` rendert ein `<li class="card">`, mit `emphasis` als `.card-emphasis`, sonst als `.card-raised`. Mit `to` setzt sie den Titel in einen [`DbfLink`](/komponenten/link#dbflink). Er tut alles, was ein Link tut: Ein Ziel auf einer anderen Website bekommt das Symbol und den versteckten Text, und Seiten der App öffnen sich ohne Neuladen. Einen Prop für einen Button gibt es bewusst nicht: Eine Card, die zu einer anderen Seite führt, hat genau einen Link.
 
@@ -402,7 +406,7 @@ DbfCardList {
 - Die Adresse aus `url` öffnet der `UriHandler`, wie bei `DbfLink`. Hinter dem Titel steht dann das Symbol des Systems für „Im Browser öffnen“ (Entscheidung D&#8209;066).
 - Material zeichnet Schatten weich (`elevation`). Die Card setzt `elevation` auf 0&#8239;dp und zeichnet ihren Schatten selbst, mit `Modifier.drawBehind` vor der Card. Der Schatten ist ein Rechteck in `shadow`, um `DbfTokens.Sizes.shadowOffset` (4&#8239;dp) nach rechts unten versetzt. Jede Card in einer Liste ohne `joined` hat ihn, auch eine betonte. Deren Schatten hat die Farbe `emphasisShadow`.
 - Führt die Card zu einem Ziel, wird ihr Schatten unter einem Zeiger, beim Drücken und mit dem Fokus `shadowOffsetHover` (8&#8239;dp) tief. Ihr Rahmen nimmt dann die Farbe `link` an. Beim Drücken und mit dem Fokus wird er zudem 2&#8239;dp breit (`DbfTokens.Sizes.borderControl`). Die Zustände liest die Card aus ihrer `interactionSource`.
-- Ab Android&nbsp;14 folgt der Rahmen der Einstellung für Kontrast: Liefert `UiModeManager.getContrast()` einen Wert über 0, hat der Rahmen die Farbe `borderControl`, wie im Web bei mehr Kontrast, und unter einem Zeiger ist er 2&#8239;dp breit. Im dunklen Modus bekommen dann auch betonte Cards einen Rahmen in dieser Farbe, im hellen Modus einen in ihrer eigenen Farbe `surfaceEmphasis`. Von einer Änderung erfährt die Card über `addContrastChangeListener`.
+- Mit mehr Kontrast nimmt die Card ihre Farben aus `LightRolesMoreContrast` oder `DarkRolesMoreContrast` (siehe [Farben mit mehr Kontrast](/marke/farben#mehr-kontrast)). Ihr Rahmen in `border` ist dann deutlicher, wie im Web, und unter einem Zeiger ist er 2&#8239;dp breit. Im dunklen Modus bekommen dann auch betonte Cards einen Rahmen in der Farbe `border` der Seite, im hellen Modus einen in ihrer eigenen Farbe `surfaceEmphasis`. Ab Android&nbsp;14 nennt `UiModeManager.getContrast()` die Einstellung des Geräts, und von einer Änderung erfährt die App über `addContrastChangeListener`.
 - In der App bekommt die ganze Card den Fokus. Hat sie ihn, etwa über eine Tastatur, wird ihr Schatten ebenso tief und ihr Rahmen 2&#8239;dp breit. Zudem zeigt sie denselben Fokusrahmen wie im Web, aber um die ganze Card: eine Linie in `focusInner` von 3&#8239;dp (`DbfTokens.Sizes.focusOutline`) mit einem Saum in `focusOuter` bis 6&#8239;dp (`DbfTokens.Sizes.focusHalo`, Entscheidung D&#8209;021). Der Fokusrahmen ersetzt die getönte Schicht (<span lang="en">state layer</span>), die Material im Fokus über eine Card legt. Diese Schicht hebt sich zu wenig ab.
 - Mit `emphasis = true` ist die Card eine betonte Card: `Card` mit Ecken ohne Rundung (`RectangleShape`), der Fläche `surfaceEmphasis` und der Schrift `emphasisText`, ohne Rahmen. Sie setzt `LocalDbfSurface` auf `DbfSurface.Emphasis`, damit Links in ihrem Text die Farbe des betonten Bands bekommen.
 - Der Titel ist eine Überschrift (`Modifier.semantics { heading() }`) in der Größe `textSizeLead`. TalkBack liest eine Card, die zu einem Ziel führt, als ein Element, mit Titel und Text. Ob TalkBack den Titel dabei als Überschrift anbietet, ist auf einem Gerät noch zu prüfen.
@@ -447,7 +451,7 @@ public struct DbfCard<Content: View>: View {
 
 - Ohne `isEmphasized` ist die Card eine schlichte Card. Mit `destination` führt sie zu einem Ziel: Sie baut dann auf `Link` auf und öffnet das Ziel über `openURL`, wie `DbfLink`. `destination` mit `isEmphasized: true` ist ein Fehler. Die ganze Card ist die Trefferfläche. VoiceOver liest Titel und Text als ein Element (`.accessibilityElement(children: .combine)`), das als Link gilt. Ob der Titel dabei im Rotor unter den Überschriften erscheint, ist auf einem Gerät noch zu prüfen.
 - Führt `destination` aus der App ins Web, steht hinter dem Titel das Symbol des Systems für „Im Browser öffnen“, wie bei `DbfLink` (Entscheidung D&#8209;066).
-- Den scharfen Schatten zeichnet der Hintergrund: `surfaceRaised.shadow(.drop(color: shadow, radius: 0, x: offset, y: offset))`. Mit dem Radius 0 hat er keine Unschärfe. Der Rahmen in `border` liegt als `.overlay` mit `strokeBorder` darüber. Mit „Kontrast erhöhen“ (`colorSchemeContrast == .increased`) hat er die Farbe `borderControl`, wie im Web bei mehr Kontrast, und unter dem Zeiger ist er 2&#8239;pt breit. Im dunklen Modus bekommen ihn dann auch betonte Cards, im hellen Modus einen Rahmen in ihrer eigenen Farbe `surfaceEmphasis`. Jede Card in einer Liste ohne `isJoined` hat den Schatten, auch eine betonte. Deren Schatten hat die Farbe `emphasisShadow`.
+- Den scharfen Schatten zeichnet der Hintergrund: `surfaceRaised.shadow(.drop(color: shadow, radius: 0, x: offset, y: offset))`. Mit dem Radius 0 hat er keine Unschärfe. Der Rahmen in `border` liegt als `.overlay` mit `strokeBorder` darüber. Mit „Kontrast erhöhen“ (`colorSchemeContrast == .increased`) nimmt die Card ihre Farben aus `LightRolesMoreContrast` oder `DarkRolesMoreContrast` (siehe [Farben mit mehr Kontrast](/marke/farben#mehr-kontrast)). Der Rahmen ist dann deutlicher, wie im Web, und unter dem Zeiger ist er 2&#8239;pt breit. Im dunklen Modus bekommen dann auch betonte Cards einen Rahmen in der Farbe `border` der Seite, im hellen Modus einen in ihrer eigenen Farbe `surfaceEmphasis`. Jede Card in einer Liste ohne `isJoined` hat den Schatten, auch eine betonte. Deren Schatten hat die Farbe `emphasisShadow`.
 - Führt die Card zu einem Ziel, wird ihr Schatten unter dem Zeiger am iPad (`.onHover`), beim Drücken und mit dem Fokus doppelt so tief. Ihr Rahmen nimmt dann die Farbe `link` an. Beim Drücken und mit dem Fokus wird er zudem 2&#8239;pt breit (`DbfTokens.Sizes.borderControl`).
 - Mit `isEmphasized: true` ist die Card eine betonte Card und setzt `dbfSurface` auf `.emphasis`, damit Links in ihrem Text die Farbe des betonten Bands bekommen.
 - Führt die Card nicht zu einem Ziel, bekommt ihr Titel `.accessibilityAddTraits(.isHeader)`.
@@ -461,8 +465,7 @@ public struct DbfCard<Content: View>: View {
 | Token | Verwendung |
 | --- | --- |
 | `--dbf-color-role-surface-raised` (über `roles-raised`) | Fläche der schlichten Card |
-| `--dbf-color-role-border` | Rahmen der schlichten Card, auf Papier der Rahmen jeder Card |
-| `--dbf-color-role-border-control` | Rahmen jeder Card bei mehr Kontrast im System; betonten Cards im dunklen Modus reicht die Liste ihn von der Seite weiter |
+| `--dbf-color-role-border` | Rahmen der schlichten Card, auf Papier der Rahmen jeder Card. Mit mehr Kontrast bekommen im dunklen Modus auch betonte Cards diesen Rahmen. Die Liste reicht ihnen dafür die Farbe weiter, die Linien auf der Seite haben. |
 | `--dbf-color-role-shadow` | Schatten der schlichten Card. Bei betonten Cards setzt `roles-emphasis` hier `emphasis-shadow` ein. |
 | `--dbf-color-role-emphasis-shadow` | Schatten der betonten Card, die mit Abstand steht: Neutral 200, im dunklen Modus Blau 800 |
 | `--dbf-color-role-surface-emphasis`, `--dbf-color-role-emphasis-text`, `--dbf-color-role-emphasis-link` (über `roles-emphasis`) | Fläche der betonten Card, im hellen Modus auch ihr Rahmen bei mehr Kontrast; Schrift und Links darauf |

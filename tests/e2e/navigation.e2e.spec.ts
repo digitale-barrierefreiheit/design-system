@@ -21,7 +21,7 @@
  * @module
  */
 import { expect, test, type Page } from '@playwright/test'
-import { checkEdgeLines, checkPlaceWhenTurned, checkReturn, checkReturnWithoutLink, checkTwoQuickReturns, checkWholeEntries, checkWidthChange } from './manual-navigation'
+import { checkEdgeLines, checkLastEntry, checkPlaceWhenTurned, checkReturn, checkReturnWithoutLink, checkTwoQuickReturns, checkWholeEntries, checkWidthChange } from './manual-navigation'
 import { ROUTES } from './routes'
 import { TEXTS } from '../../docs/.vitepress/theme/page-return'
 
@@ -510,6 +510,8 @@ test('a navigation that holds the focus stays open when the window gets narrow',
 test('people who turn a tablet keep their place in the text', ({ page }) => checkPlaceWhenTurned(page))
 
 test('the Tab key shows every entry of a navigation that scrolls on its own whole', ({ page }) => checkWholeEntries(page))
+
+test('the last entry of the chapters is in view on its own page', ({ page }) => checkLastEntry(page))
 
 test('a page opened by its address leaves the focus where the browser puts it', async ({ page }) => {
   await page.goto('/komponenten/button')

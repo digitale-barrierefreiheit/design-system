@@ -107,7 +107,7 @@ Zwei Zeichen zeigen, dass die Einstellung an ist: die blaue Fläche und der Knop
 | --- | --- |
 | Aus | Leere Bahn mit grauem Rahmen, grauer Knopf am Anfang |
 | An | Blau gefüllte Bahn, Knopf am Ende. Zeigt der Switch ein Häkchen, steht es am Anfang der Bahn. Knopf und Häkchen sind weiß, im dunklen Modus fast schwarz. |
-| Zeiger darüber | Ist der Switch aus, bekommen Rahmen und Knopf die Textfarbe, und die leere Bahn wird etwas dunkler, im dunklen Modus etwas heller: 8&#8239;% der Textfarbe (Vorschlag). Ist er an, wird das Blau dunkler, im dunklen Modus heller (Vorschlag). Nur bei Geräten mit Maus. |
+| Zeiger darüber | Ist der Switch aus, bekommen Rahmen und Knopf die Textfarbe, und die leere Bahn wird etwas dunkler, im dunklen Modus etwas heller: 8&#8239;% der Textfarbe (Vorschlag). Ist er an, wird das Blau dunkler, im dunklen Modus heller (Vorschlag). Mit [mehr Kontrast](/marke/farben#mehr-kontrast) wird der Rahmen eines ausgeschalteten Switches außerdem nach außen doppelt so breit (Vorschlag D&#8209;088). Nur bei Geräten mit Maus. |
 | Fokus | Der Fokusrahmen um die Bahn |
 | Nicht verfügbar | Ausgeschaltet: blassgraue Fläche und blasser Rahmen. Eingeschaltet: Die Bahn bleibt gefüllt, aber in Grau (Vorschlag). Die Beschriftung steht in der Farbe für Nebentext. Der Hilfetext sagt, warum der Switch nicht verfügbar ist. |
 | Schreibgeschützt | Gibt es nicht. Eine Einstellung, die feststeht, zeigst du als Text (Entscheidung D&#8209;071). |
@@ -154,7 +154,7 @@ Lässt sich eine Einstellung nicht speichern, springt der Switch zurück, und ei
 <figure class="example"><div class="example-stage"><DbfSwitchGroup legend="Einstellungen für Videos"><DbfSwitch :model-value="false">Untertitel<template #notice><DbfNotice type="error" title="Untertitel sind weiterhin aus.">Wir konnten die Änderung nicht speichern. Versuch es noch einmal.</DbfNotice></template></DbfSwitch><DbfSwitch :model-value="true">Gebärdensprache</DbfSwitch></DbfSwitchGroup></div><figcaption class="example-caption">„Untertitel“ ließ sich nicht einschalten. Der Switch ist wieder aus, und die Notice darunter sagt, was gilt.</figcaption></figure>
 
 - Die Notice steht direkt unter dem Switch, um den es geht, oder unter seinem Hilfetext (Vorschlag). So bleibt der Switch an seinem Platz.
-- Liegt die Notice nicht ganz im Fenster, scrollt dein Skript sie ins Bild (Vorschlag), mit `scrollIntoView({ block: 'nearest' })`. Sonst übersieht man sie leicht, wenn der Switch am unteren Rand des Fensters steht oder die Seite stark vergrößert ist.
+- Liegt die Notice nicht ganz im Fenster, scrollt dein Skript sie ins Bild (Entscheidung D&#8209;081), mit `scrollIntoView({ block: 'nearest' })`. Sonst übersieht man sie leicht, wenn der Switch am unteren Rand des Fensters steht oder die Seite stark vergrößert ist.
 - Die Notice sagt, was gilt, was nicht geklappt hat und was man tun kann (Vorschlag).
 - Für die Notice hat jeder Switch einen eigenen Bereich mit `role="alert"` (Vorschlag). Dieser Bereich steht schon beim Laden leer auf der Seite. So lesen Screenreader die Notice vor, sobald das Skript sie hineinschreibt. Der Fokus bleibt auf dem Switch.
 - Solange die Seite speichert, bleibt der Switch bedienbar (Vorschlag). Es gilt, was man zuletzt gewählt hat (Vorschlag).
@@ -342,7 +342,7 @@ defineSlots<{
 | `default` | Slot des Switches | – | – | Die Beschriftung. Enthält sie mehr als Text, setzt die Komponente sie in ein `<span>`. Reiner Text bekommt keins, weil Chrome ihn sonst doppelt an Screenreader weitergibt. |
 | `notice` | Slot des Switches | – | – | Platz für eine [`DbfNotice`](/komponenten/notice#schnittstelle-vue-und-nuxt) unter dem Switch (Vorschlag). Mit `live="assertive"` lesen Screenreader sie vor. |
 
-Klappt das Speichern nicht, setzt du das Model auf den alten Wert zurück und öffnest die Notice (Vorschlag). Liegt die Notice nicht ganz im Fenster, scrollt die Komponente sie ins Bild (Vorschlag). Auf die Eingabetaste reagiert die Komponente von selbst (Vorschlag). Einen Prop `error` gibt es nicht: Ein Switch ist keine Frage, die man falsch beantworten kann.
+Klappt das Speichern nicht, setzt du das Model auf den alten Wert zurück und öffnest die Notice (Vorschlag). Liegt die Notice nicht ganz im Fenster, scrollt die Komponente sie ins Bild (Entscheidung D&#8209;081). Auf die Eingabetaste reagiert die Komponente von selbst (Vorschlag). Einen Prop `error` gibt es nicht: Ein Switch ist keine Frage, die man falsch beantworten kann.
 
 ## Schnittstelle: Jetpack Compose
 
@@ -371,8 +371,8 @@ DbfSwitch(
 - Die ganze Zeile ist die Trefferfläche: `Modifier.toggleable(value = checked, role = Role.Switch, onValueChange = onCheckedChange)` an der Zeile, `onCheckedChange = null` am Switch. Sie ist mindestens 48&#8239;dp hoch (`DbfTokens.Sizes.targetAndroid`). TalkBack liest Beschriftung, Hilfetext und Zustand in einem vor.
 - Auch in Android-Apps zeigt ein Switch normalerweise kein Häkchen (Vorschlag). Mit `showCheckMark = true` steht im Knopf eines eingeschalteten Switches das Häkchen von Material (Vorschlag), über `thumbContent` und in der Größe `SwitchDefaults.IconSize`. TalkBack liest es nicht vor (`contentDescription = null`), denn den Zustand nennt schon der Switch. Material hat im Knopf Platz für das Häkchen, auf Websites steht es neben dem Knopf. Ab Android&nbsp;14 gilt: Hat jemand auf dem Gerät mehr Kontrast eingestellt, zeigt der Switch das Häkchen auch mit `showCheckMark = false` (Vorschlag). `UiModeManager.getContrast()` liefert dann einen Wert über 0.
 - Die Farben setzt die Komponente über `SwitchDefaults.colors()`: eingeschaltet `selected` für die Bahn und das Häkchen und `onSelected` für den Knopf, ausgeschaltet `borderControl` für Rahmen und Knopf.
-- Mit `enabled = false` nimmt die Komponente nicht die halb durchsichtigen Farben von Material (Vorschlag). Ist der Switch an, nimmt sie `selectedDisabled` für die Bahn und das Häkchen und `onSelectedDisabled` für den Knopf (Vorschlag). Ist er aus, nimmt sie `surfaceDisabled` und `border`.
-- Klappt das Speichern nicht, bekommt `checked` wieder den alten Wert (Vorschlag). Direkt unter der Zeile des Switches steht dann eine [`DbfNotice` in Jetpack Compose](/komponenten/notice#schnittstelle-jetpack-compose) (Vorschlag), mit `DbfNoticeType.Error` und `liveRegion = LiveRegionMode.Assertive`. Liegt die Notice nicht ganz auf dem Bildschirm, scrollt die App zu ihr (Vorschlag), mit `BringIntoViewRequester`.
+- Mit `enabled = false` nimmt die Komponente nicht die halb durchsichtigen Farben von Material (Vorschlag). Ist der Switch an, nimmt sie `selectedDisabled` für die Bahn und das Häkchen und `onSelectedDisabled` für den Knopf (Vorschlag). Ist er aus, nimmt sie `surfaceDisabled` und `borderDisabled`.
+- Klappt das Speichern nicht, bekommt `checked` wieder den alten Wert (Vorschlag). Direkt unter der Zeile des Switches steht dann eine [`DbfNotice` in Jetpack Compose](/komponenten/notice#schnittstelle-jetpack-compose) (Vorschlag), mit `DbfNoticeType.Error` und `liveRegion = LiveRegionMode.Assertive`. Liegt die Notice nicht ganz auf dem Bildschirm, scrollt die App zu ihr (Entscheidung D&#8209;081), mit `BringIntoViewRequester`.
 
 ## Schnittstelle: SwiftUI
 
@@ -401,7 +401,7 @@ public struct DbfSwitch: View {
 - Form und Knopf zeichnet iOS (Vorschlag). Die Komponente setzt nur die Farbe der eingeschalteten Bahn (`.tint()`): im hellen Modus `DbfTokens.LightRoles.selected` (Blau 700), im dunklen `DbfTokens.Colors.blue500` (Vorschlag). Nur hier nehmen wir eine Farbe direkt statt einer Rolle, denn der Knopf ist in iOS immer weiß. Auf dem Hellblau, das sonst im dunklen Modus „an“ bedeutet, wäre er kaum zu sehen (1,9&#8239;:&#8239;1). Auf Blau 500 erreicht er 3,8&#8239;:&#8239;1.
 - Ein Häkchen zeigt der Switch von iOS nicht. Wer ein Zeichen für „an“ und „aus“ braucht, schaltet es in iOS ein: Einstellungen, Bedienungshilfen, Anzeige &amp; Textgröße, „Ein/Aus-Beschriftungen“.
 - Ist der Switch aus, zeichnet iOS die Bahn sehr blass. Nach unserer Rechnung hebt sie sich im hellen Modus nur mit etwa 1,2&#8239;:&#8239;1 von Weiß ab. Wie gut man sie sieht, ist auf einem Gerät noch zu prüfen.
-- Klappt das Speichern nicht, setzt die App `isOn` zurück und zeigt direkt unter dem Switch eine [`DbfNotice` in SwiftUI](/komponenten/notice#schnittstelle-swiftui) der Art `.error` (Vorschlag). VoiceOver liest sie sofort vor, als Ansage mit hoher Priorität. Liegt die Notice nicht ganz auf dem Bildschirm, scrollt die App zu ihr (Vorschlag), mit `ScrollViewReader`.
+- Klappt das Speichern nicht, setzt die App `isOn` zurück und zeigt direkt unter dem Switch eine [`DbfNotice` in SwiftUI](/komponenten/notice#schnittstelle-swiftui) der Art `.error` (Vorschlag). VoiceOver liest sie sofort vor, als Ansage mit hoher Priorität. Liegt die Notice nicht ganz auf dem Bildschirm, scrollt die App zu ihr (Entscheidung D&#8209;081), mit `ScrollViewReader`.
 - Der Hilfetext steht unter der Beschriftung, und VoiceOver liest ihn nach ihr vor.
 - Nicht verfügbar wird der Switch mit `.disabled(true)`, wie jede Ansicht in SwiftUI. Der Hilfetext sagt, warum.
 - Die Zeile ist mindestens 44&#8239;pt hoch (`DbfTokens.Sizes.targetIos`). Die Schrift wächst mit <span lang="en">Dynamic Type</span>.
@@ -415,8 +415,9 @@ public struct DbfSwitch: View {
 | `--dbf-color-role-text` | Beschriftung. Rahmen und Knopf unter dem Mauszeiger, wenn die Einstellung aus ist |
 | `--dbf-tint-hover` | Anteil der Textfarbe, 0,08, in der Fläche der leeren Bahn unter dem Mauszeiger |
 | `--dbf-color-role-border-control` | Rahmen und Knopf, wenn die Einstellung aus ist |
-| `--dbf-color-role-selected-disabled`, `--dbf-color-role-on-selected-disabled` | Nicht verfügbar, an |
-| `--dbf-color-role-surface-disabled`, `--dbf-color-role-border` | Nicht verfügbar, aus |
+| `--dbf-color-role-selected-disabled`, `--dbf-color-role-on-selected-disabled` | Nicht verfügbar, an: Bahn, Knopf und Häkchen |
+| `--dbf-color-role-surface-disabled`, `--dbf-color-role-border-disabled`, `--dbf-color-role-selected-disabled` | Nicht verfügbar, aus: Bahn, Rahmen und Knopf |
+| `--dbf-color-role-text-disabled` | Beschriftung, wenn der Switch nicht verfügbar ist |
 | `--dbf-control-choice` | Höhe der Bahn, 24&#8239;px. Daraus ergeben sich auch ihre Breite, das Doppelte, und die Maße des Häkchens. |
 | `--dbf-radius-stripe`, `--dbf-radius-dot` | Runde Enden der Bahn, runder Knopf |
 | `--dbf-target-web` | Mindesthöhe der Trefferfläche, 44&#8239;px |

@@ -20,13 +20,6 @@ const FOLDER = fileURLToPath(new URL('../../../incl-vue/', import.meta.url))
 const ENTRY = `${FOLDER}src/index.ts`
 
 /**
- * What leads a link of an Error Summary to its field. Two examples need it that are plain HTML
- * (theme/field-links.ts). The library uses it itself and does not export it yet (D-083): once it does, the
- * examples import it like the components, and this path goes.
- */
-const FIELD_NAVIGATION = `${FOLDER}src/notices/field-navigation.ts`
-
-/**
  * Lets Vite find the library. Vue comes from this repository alone: with a second copy, from the
  * dependencies of the library, its groups would not find what they share with their controls.
  *
@@ -40,11 +33,7 @@ export function vueLibrary(): UserConfig {
         `git clone https://github.com/digitale-barrierefreiheit/incl-vue.git ${FOLDER}`,
     )
   return {
-    // The longer name first: Vite takes the first one that the name of an import begins with.
-    resolve: {
-      alias: { [`${NAME}/field-navigation`]: FIELD_NAVIGATION, [NAME]: ENTRY },
-      dedupe: ['vue'],
-    },
+    resolve: { alias: { [NAME]: ENTRY }, dedupe: ['vue'] },
     server: { fs: { allow: [FOLDER] } },
   }
 }

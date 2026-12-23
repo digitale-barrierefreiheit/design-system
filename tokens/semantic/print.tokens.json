@@ -43,6 +43,9 @@
       "text-muted": {
         "$value": "{color.neutral.700}"
       },
+      "text-disabled": {
+        "$value": "{color.neutral.700}"
+      },
       "heading": {
         "$value": "{color.brand.anthracite}"
       },
@@ -68,6 +71,13 @@
       },
       "border": {
         "$value": "{color.neutral.300}"
+      },
+      "border-disabled": {
+        "$value": "{color.neutral.300}"
+      },
+      "emphasis-border": {
+        "$value": "{color.neutral.300}",
+        "$description": "The emphasis surface prints white: its lines take the gray of all others."
       },
       "emphasis-shadow": {
         "$value": "{color.neutral.200}"
@@ -149,6 +159,9 @@
       },
       "emphasis-link": {
         "$value": "{color.brand.anthracite}"
+      },
+      "emphasis-text-disabled": {
+        "$value": "{color.neutral.700}"
       },
       "emphasis-action": {
         "$value": "{color.neutral.0}"

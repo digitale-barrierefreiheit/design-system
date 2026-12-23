@@ -6,7 +6,7 @@
  *
  * @module
  */
-import { goToField } from '@digitale-barrierefreiheit/vue/field-navigation'
+import { goToField } from '@digitale-barrierefreiheit/vue'
 import { onMounted, onUnmounted } from 'vue'
 
 /**

@@ -1,8 +1,9 @@
 /**
- * Examples of the manual (D-083): a control that needs a script to do what its page says – to answer the
- * Enter key, to count, to take a possibility with the Tab key, to free a field – comes from the library of
- * Vue components wherever people can use it. As plain HTML it would look right and do less than its page
- * says. Only pictures, which nobody can use, hold such a control as plain HTML.
+ * Examples of the manual (D-083): what needs a script to do what its page says – to answer the Enter key, to
+ * count, to take a possibility with the Tab key, to free a field, to hold the title of an accordion in its
+ * place, to tell screen readers that a menu with room is open – comes from the library of Vue components
+ * wherever people can use it. As plain HTML it would look right and do less than its page says. Only
+ * pictures, which nobody can use, hold it as plain HTML.
  *
  * @module
  */
@@ -14,9 +15,13 @@ import { describe, expect, it } from 'vitest'
 /** Folder of the manual's pages. */
 const DOCS = fileURLToPath(new URL('../../docs/', import.meta.url))
 
-/** What gives a control away that needs a script: its class, or the attribute that a script reads. */
+/**
+ * What gives away that a script is needed: a class, or the attribute that a script reads. A row that folds
+ * under a menu needs one where it has room for all entries, as in the whole width of a stage; in a column as
+ * narrow as on a phone its menu is always there.
+ */
 const NEEDS_SCRIPT =
-  /class="[^"]*\b(?:toggle-button-control|segment-control|switch-control|field-dropdown-control)\b|\sdata-(?:limit|enables)=/
+  /class="[^"]*(?:\b(?:toggle-button-control|segment-control|switch-control|field-dropdown-control)\b|(?<=[" ])accordion[" ])|\sdata-(?:limit|enables)=|stage"><nav class="navigation navigation-row"[^>]*><details/
 
 /** The start tag of a stage, and whether people can use what it holds. */
 const STAGE = /<div class="example-stage[^>]*>/
@@ -53,7 +58,7 @@ async function readExamples(): Promise<Example[]> {
 }
 
 describe('the examples of the manual', () => {
-  it('hold a control that needs a script only as a component of the library or in a picture', async () => {
+  it('hold what needs a script only as a component of the library or in a picture', async () => {
     const examples = await readExamples()
     const plain = examples.filter(({ html }) => NEEDS_SCRIPT.test(html))
     expect(plain.length).toBeGreaterThan(0)

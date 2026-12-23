@@ -21,7 +21,8 @@
  *   leads somewhere. A button that stays on until it is switched off is a toggle button, and one of
  *   several of which one is on a segment of a segmented button (toggle-button.css, D-074): a
  *   `<label>` drawn like a button without a direction, around a checkbox or a radio button.
- * - `.actions`: a row of buttons and calls to action that wraps on narrow screens.
+ * - `.actions`: a row of buttons and calls to action that wraps on narrow screens. A paragraph in it says why
+ *   one of them, or all, are not available: it stands below the row.
  * - States: `:hover`, `:active`, `:focus-visible`, `:disabled` / `[aria-disabled="true"]`,
  *   `[aria-busy="true"]` (loading). A button that is not available keeps the look of its variant
  *   in gray and does not answer a pointer: no hover color, no sinking when pressed. Calls to action
@@ -66,10 +67,10 @@
       @apply motion-safe:translate-y-px;
     }
 
-    /* Not available: the pale surface and the frame of a disabled field, with muted words. */
+    /* Not available: surface, frame and gray words of a disabled field. */
     &:disabled,
     &[aria-disabled='true'] {
-      @apply bg-surface-disabled border-border text-text-muted;
+      @apply bg-surface-disabled border-border-disabled text-text-disabled;
     }
 
     @variant forced {
@@ -86,9 +87,19 @@
       background-color: color-mix(in oklab, var(--dbf-color-role-link) calc(var(--dbf-tint-hover) * 100%), transparent);
     }
 
+    /* With more contrast (D-088) the frame at rest is close to the color of links (1.3 : 1, in dark mode
+       1.4 : 1): there it also grows to twice its width under a pointer, inward, but not after a tap. With the
+       focus, the outline is the ring. */
+    @media (hover: hover) and (prefers-contrast: more) and (forced-colors: none) {
+      &:hover:not(:disabled, [aria-disabled='true'], :focus-visible) {
+        outline: calc(2 * var(--dbf-border-control)) solid var(--dbf-color-role-link-hover);
+        outline-offset: calc(-2 * var(--dbf-border-control));
+      }
+    }
+
     &:disabled,
     &[aria-disabled='true'] {
-      @apply bg-transparent text-text-muted border-border;
+      @apply bg-transparent text-text-disabled border-border-disabled;
     }
   }
 
@@ -102,7 +113,7 @@
     /* Gray like the words of the other variants; the underline stays, thin, in the same gray. */
     &:disabled,
     &[aria-disabled='true'] {
-      @apply text-text-muted link-underline;
+      @apply text-text-disabled link-underline;
     }
   }
 
@@ -297,6 +308,18 @@
 
   .actions {
     @apply flex flex-wrap items-center gap-4;
+  }
+
+  /* Why a button, or a toggle button, is not available (D-071, D-078) stands right after it in the HTML, where
+     screen readers come to it. In the row it would stand between two buttons, and nobody would see to which of
+     them it belongs: it goes below all of them, on a line of its own, and names what is not available. Several
+     keep the order of their buttons, and one for all of them comes last. In the color of hints and 8 px from
+     the row, half of what stands between two buttons, it reads as a remark on the row and not as its next item.
+     The room at its end keeps the reading measure; a `max-width` would let two hints share a line. A status
+     region says what is going on and keeps its place. On paper, which leaves out the buttons, it goes too. */
+  .actions > p:not([role]) {
+    @apply order-1 basis-full -mt-2 text-text-muted print:hidden;
+    padding-inline-end: max(0px, 100% - var(--dbf-text-measure-reading));
   }
 
   .button[aria-busy='true'] {

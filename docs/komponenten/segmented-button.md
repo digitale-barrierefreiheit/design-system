@@ -99,6 +99,7 @@ In einem Formular kannst du mit einem Segmented Button eine Frage stellen, auf d
 | Rundung | ein Halbkreis an den beiden äußeren Enden, wie bei Buttons |
 | Abstand zwischen den Segmenten | keiner, sie stoßen aneinander |
 | Abstand unter der Gruppenbeschriftung, in einem Formular auch unter Hilfetext und Fehlermeldung (Vorschlag) | 8&#8239;px |
+| Abstand zwischen dem Segmented Button und dem Hilfetext darunter (Vorschlag) | 8&#8239;px |
 | Schrift | so groß wie der Fließtext, 18&#8239;px, in Semibold, wie bei Buttons |
 
 Ein Segment bleibt gleich breit, ob es gewählt ist oder nicht. So verschiebt sich beim Wählen nichts.
@@ -540,7 +541,7 @@ DbfRadioGroup(
 - Jedes Segment ist mindestens 48&#8239;dp hoch (`DbfTokens.Sizes.targetAndroid`).
 - Unter dem Mauszeiger, etwa auf einem Tablet mit Maus, bekommt ein Segment, das nicht gewählt ist, 8&#8239;% der Textfarbe (`DbfTokens.Tint.hover`) und einen Rahmen in `text`, nach innen doppelt so breit.
 - Mit dem Fokus, etwa über eine Tastatur, zeigt ein Segment den Fokusrahmen wie im Web: eine Linie in `focusInner` von 3&#8239;dp (`DbfTokens.Sizes.focusOutline`) mit einem Saum in `focusOuter` bis 6&#8239;dp (`DbfTokens.Sizes.focusHalo`, Entscheidung D&#8209;021).
-- Mit `enabled = false` ist ein Segment oder der ganze Segmented Button nicht verfügbar: Fläche `surfaceDisabled`, Rahmen `border`, Beschriftung `textMuted`, das gewählte Segment mit der Fläche `selectedDisabled` und der Beschriftung `onSelectedDisabled`. Der Hilfetext (`hint`) steht unter dem Segmented Button. TalkBack würde ihn dort erst nach allen Segmenten vorlesen. Deshalb nennt ihn die Komponente auch in der Zustandsbeschreibung des Segments (`stateDescription`), nach seinem Zustand. Wie TalkBack das ansagt, ist auf einem Gerät noch zu prüfen. Haben mehrere Segmente denselben Hilfetext, steht er nur einmal da (Vorschlag).
+- Mit `enabled = false` ist ein Segment oder der ganze Segmented Button nicht verfügbar: Fläche `surfaceDisabled`, Rahmen `borderDisabled`, Beschriftung `textDisabled`, das gewählte Segment mit der Fläche `selectedDisabled` und der Beschriftung `onSelectedDisabled`. Der Hilfetext (`hint`) steht unter dem Segmented Button. TalkBack würde ihn dort erst nach allen Segmenten vorlesen. Deshalb nennt ihn die Komponente auch in der Zustandsbeschreibung des Segments (`stateDescription`), nach seinem Zustand. Wie TalkBack das ansagt, ist auf einem Gerät noch zu prüfen. Haben mehrere Segmente denselben Hilfetext, steht er nur einmal da (Vorschlag).
 - Beim Entwickeln warnt die Komponente in denselben Fällen wie in Vue (Vorschlag).
 
 ## Schnittstelle: SwiftUI
@@ -611,7 +612,7 @@ public struct DbfSegmentedButton<Value: Hashable>: View {
 | `--dbf-color-role-text`, `--dbf-color-role-background` | Beschriftung und Symbol, Fläche eines Segments, das nicht gewählt ist; Rahmen und Tönung unter dem Mauszeiger |
 | `--dbf-color-role-border-control` | Rahmen und Trennlinien |
 | `--dbf-color-role-selected`, `--dbf-color-role-on-selected` | Fläche des gewählten Segments, im Blau der Buttons; seine Beschriftung, sein Symbol und sein Häkchen |
-| `--dbf-color-role-surface-disabled`, `--dbf-color-role-border`, `--dbf-color-role-text-muted` | Fläche, Rahmen und Beschriftung eines Segments, das nicht verfügbar ist |
+| `--dbf-color-role-surface-disabled`, `--dbf-color-role-border-disabled`, `--dbf-color-role-text-disabled` | Fläche, Rahmen und Beschriftung eines Segments, das nicht verfügbar ist |
 | `--dbf-color-role-selected-disabled`, `--dbf-color-role-on-selected-disabled` | Fläche und Beschriftung des gewählten Segments, wenn der ganze Segmented Button nicht verfügbar ist |
 | `--dbf-tint-hover` | Anteil der Textfarbe, 0,08, in der Fläche eines Segments unter dem Mauszeiger |
 | `--dbf-color-role-focus-inner`, `--dbf-color-role-focus-outer` | Fokusrahmen |

@@ -214,19 +214,30 @@ test('people who have zoomed in with two fingers still see the title, also near 
   await phone.close()
 })
 
-test('the titles of the examples on the page of the accordion stay in their place too', async ({
+test('the examples on the page of the accordion are the components of the library, whose titles stay in their place too', async ({
   page,
 }) => {
   await page.goto(ACCORDION)
-  const titles = page
-    .locator('main .example-stage:not([inert]) .accordion')
-    .first()
-    .locator('summary')
+  const accordions = page.locator('main .example-stage:not([inert]) .accordion')
+  // The library gives the areas of an accordion a name that no author would write.
+  const names = await accordions
+    .locator('details[name]')
+    .evaluateAll((areas) => areas.map((area) => area.getAttribute('name')!))
+  expect(names.length).toBeGreaterThan(8)
+  expect(names.filter((name) => !/^v-/.test(name))).toEqual([])
+  const titles = accordions.first().locator('summary')
+  /** Two frames later a click has had its whole effect: until then the script holds the clicked title. */
+  const settle = () =>
+    page.evaluate(
+      () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))),
+    )
   await titles.nth(0).click()
+  await settle()
   await titles.nth(1).evaluate((title) => {
     window.scrollBy({ top: title.getBoundingClientRect().top - 300, behavior: 'instant' })
   })
   for (const next of [1, 2]) {
+    await settle()
     const area = titles.nth(next - 1).locator('xpath=following-sibling::*')
     const { height } = (await area.boundingBox())!
     expect(height, 'the area that closes').toBeGreaterThan(40)
@@ -449,10 +460,17 @@ test('the lines of an accordion are clearer for people who want more contrast', 
     for (const contrast of ['no-preference', 'more'] as const) {
       await page.emulateMedia({ colorScheme, contrast })
       await page.goto(ACCORDION)
-      const [quiet, clear] = await computed(page, [
+      const [line, background] = await computed(page, [
         'var(--dbf-color-role-border)',
-        'var(--dbf-color-role-border-control)',
+        'var(--dbf-color-role-background)',
       ])
+      const [drawn, surface] = [
+        await painted(page, [background, line]),
+        await painted(page, [background]),
+      ]
+      const strength = ratio(luminance(drawn), luminance(surface))
+      if (contrast === 'more') expect(strength, colorScheme).toBeGreaterThanOrEqual(4.5)
+      else expect(strength, colorScheme).toBeLessThan(3)
       const lines = await page
         .locator('main .accordion')
         .first()
@@ -460,8 +478,7 @@ test('the lines of an accordion are clearer for people who want more contrast', 
           getComputedStyle(accordion).borderTopColor,
           ...[...accordion.children].map((row) => getComputedStyle(row).borderBottomColor),
         ])
-      const expected = contrast === 'more' ? clear : quiet
-      expect(new Set(lines), `${colorScheme}, ${contrast}`).toEqual(new Set([expected]))
+      expect(new Set(lines), `${colorScheme}, ${contrast}`).toEqual(new Set([line]))
     }
   }
 })
@@ -546,8 +563,11 @@ test('in an accordion each title holds a heading one level below the one above i
   for (const heading of headings) expect(heading).toMatchObject({ role: 'heading' })
   const wrong = await page.locator('main .accordion').evaluateAll((accordions) =>
     accordions.flatMap((accordion) => {
-      const all = [...document.querySelectorAll('main :is(h1, h2, h3, h4, h5, h6)')]
       const first = accordion.querySelector('summary :is(h2, h3, h4, h5)')!
+      // In a comparison the titles of the other side come right before: only a heading of the page counts.
+      const all = [...document.querySelectorAll('main :is(h1, h2, h3, h4, h5, h6)')].filter(
+        (heading) => heading === first || !heading.closest('summary'),
+      )
       const above = all[all.indexOf(first) - 1]
       const levels = [...accordion.querySelectorAll('summary :is(h2, h3, h4, h5)')].map((node) =>
         Number(node.tagName[1]),

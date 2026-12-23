@@ -25,7 +25,7 @@ Im Ordner `tokens/primitive/` stehen die Grundwerte, nach Art getrennt:
 
 | Datei | Inhalt |
 | --- | --- |
-| `color.tokens.json` | Markenfarben, Farbskalen für Blau (50 bis 950) und Neutral (0 bis 950), gedämpftes Blau für besuchte Links, Gelb 700 und 800 für die Markierung, Statusfarben, vier Farbtöne für Codebeispiele, Diagrammfarben, die Deckkraft der Tönung unter dem Mauszeiger |
+| `color.tokens.json` | Markenfarben, Farbskalen für Blau (50 bis 950) und Neutral (0 bis 950), gedämpftes Blau für besuchte Links, Gelb 700, 800 und 900 für die Markierung, Statusfarben, vier Farbtöne für Codebeispiele, Diagrammfarben, die Deckkraft der Tönung unter dem Mauszeiger |
 | `typography.tokens.json` | Schriftfamilien, Schriftstärken, Schriftgrößen, Zeilenabstände |
 | `space.tokens.json` | Abstände auf einem 4-px-Raster, Seitenränder, Breiten, bei denen Komponenten ihr Layout ändern, die Größe von Checkbox, Radio Button und Switch, Mindestgrößen für Bedienelemente |
 | `shape.tokens.json` | Ecken, Linienstärken, Fokusrahmen, Unterstreichung von Links, Schatten von Cards |
@@ -59,9 +59,11 @@ Im Ordner `tokens/semantic/` stehen die Farbrollen, eine Datei pro Modus: `light
 
 Im dunklen Modus verweist dieselbe Rolle auf `{color.blue.300}`, im Druck auf Anthrazit. Die Rollen sind die eigentliche Schnittstelle: Text, Fläche, Link, Rahmen, Aktion, Fokus, Code und die Statusfarben für Fehler, Warnung, Hinweis, Erfolg und „Wichtig“.
 
+Zwei weitere Dateien gelten für Menschen, die mehr Kontrast eingestellt haben: `light-more-contrast.tokens.json` und `dark-more-contrast.tokens.json`. Diese Dateien enthalten nur die Rollen, die dann eine andere Farbe bekommen (siehe [Mehr Kontrast](#mehr-kontrast)).
+
 <ul class="swatches"><li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-role-action)"></div><div class="swatch-text"><p><strong>Aktion</strong></p><p><code class="token-name"><span>--dbf-color-role-</span><span>action</span></code></p><p>Hell: <code>blue-700</code></p><p>Dunkel: <code>blue-300</code></p></div></li><li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-role-surface-calm)"></div><div class="swatch-text"><p><strong>Ruhiges Band</strong></p><p><code class="token-name"><span>--dbf-color-role-</span><span>surface-calm</span></code></p><p>Hell: <code>blue-75</code></p><p>Dunkel: <code>neutral-900</code></p></div></li><li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-role-surface-emphasis)"></div><div class="swatch-text"><p><strong>Betontes Band</strong></p><p><code class="token-name"><span>--dbf-color-role-</span><span>surface-emphasis</span></code></p><p>Hell: <code>blue-800</code></p><p>Dunkel: <code>blue-900</code></p></div></li></ul>
 
-Diese Felder zeigen die Rollen im Modus, in dem du diese Seite gerade siehst. Wählst du oben auf der Seite einen anderen Modus (Entscheidung D&#8209;064), ändern sich auch die Farben der Felder. Ohne JavaScript folgen sie der Einstellung deines Geräts. Auf Papier sind alle drei weiß.
+Diese Felder zeigen die Rollen im Modus, in dem du diese Seite gerade siehst. Wählst du oben auf der Seite einen anderen Modus (Entscheidung D&#8209;064), ändern sich auch die Farben der Felder. Ohne JavaScript folgen sie der Einstellung deines Geräts. Hast du auf deinem Gerät mehr Kontrast eingestellt, zeigen „Aktion“ und „Betontes Band“ andere Farben als die, die hier stehen. Bei „Betontes Band“ gilt das nur im hellen Modus. Auf Papier sind alle drei Felder weiß.
 
 ## Der Generator
 
@@ -189,9 +191,55 @@ public enum DbfTokens {
 }
 ```
 
+### Mehr Kontrast
+
+Viele Rollen haben eine zweite Farbe für Menschen, die auf ihrem Gerät oder in einer App mehr Kontrast eingestellt haben (Entscheidung D&#8209;088). Welche Rollen das sind, steht unter [Farben mit mehr Kontrast](/marke/farben#mehr-kontrast).
+
+Auf Websites musst du nichts tun, wenn du die Farbrollen nutzt. `tokens.css` setzt sie neu, sobald auf dem Gerät mehr Kontrast eingestellt ist:
+
+```css
+@media screen and (forced-colors: none)
+  and (prefers-contrast: more) {
+  :root {
+    --dbf-color-role-link: var(--dbf-color-blue-800);
+  }
+}
+```
+
+Für den dunklen Modus enthält `tokens.css` weitere Regeln mit helleren Farben.
+
+Eine eigene Regel schreibst du nur, wenn sich mehr ändern soll als eine Farbe, etwa die Breite einer Linie. Dafür gibt es im CSS-Paket die Variante `more-contrast:`. Sie wirkt auch auf Papier. Eine Regel, die nur am Bildschirm gelten soll, schreibst du deshalb in `@media screen`. Auch in den meisten Kontrastmodi von Windows wirkt die Variante.
+
+Die Dateien für Apps enthalten vier vollständige Sätze von Rollen: `LightRoles` und `DarkRoles` mit den üblichen Farben, `LightRolesMoreContrast` und `DarkRolesMoreContrast` mit mehr Kontrast. Deine App wählt den Satz nach dem Modus und nach der Einstellung des Geräts (Vorschlag D&#8209;088). Kann man mehr Kontrast auch in der App einschalten, genügt eines von beiden: die Einstellung des Geräts oder die Wahl in der App (Vorschlag D&#8209;088). In Compose fragst du beides so ab:
+
+```kotlin
+val moreContrast = chosenInApp ||
+    Build.VERSION.SDK_INT >= 34 &&
+    uiModeManager.contrast > 0f
+val link =
+    if (moreContrast) DbfTokens.LightRolesMoreContrast.link
+    else DbfTokens.LightRoles.link
+```
+
+In SwiftUI liest du die Einstellung des Geräts aus der Umgebung (`@Environment`):
+
+```swift
+@Environment(\.colorSchemeContrast) private var contrast
+
+var link: Color {
+    chosenInApp || contrast == .increased
+        ? DbfTokens.LightRolesMoreContrast.link
+        : DbfTokens.LightRoles.link
+}
+```
+
+Die Seiten der Komponenten nennen oft nur `LightRoles` und `DarkRoles`. Mit mehr Kontrast kommen dieselben Rollen aus `LightRolesMoreContrast` und `DarkRolesMoreContrast` (Vorschlag D&#8209;088).
+
+Android hat außerdem eine Einstellung für Text mit hohem Kontrast. Ist sie eingeschaltet, gibt Android der Schrift von sich aus mehr Kontrast. Abfragen musst du diese Einstellung nur, wenn deine App ihre Schrift selbst zeichnet (Google 2026).
+
 ### JSON für andere Werkzeuge
 
-`tokens.json` enthält alle Grundwerte und die Rollen der drei Modi als flache Liste mit Punkt-Namen. Daraus lassen sich Farbfelder für Figma oder Office-Designs anlegen, und Tests lesen die Werte von hier.
+`tokens.json` enthält alle Grundwerte und die Rollen der drei Modi als flache Liste mit Punkt-Namen. Auch die Rollen für mehr Kontrast stehen dort. Daraus lassen sich Farbfelder für Figma oder Office-Designs anlegen, und Tests lesen die Werte von hier.
 
 ```json
 {
@@ -202,7 +250,9 @@ public enum DbfTokens {
       "color.role.surface-emphasis": "#0d3f6b"
     },
     "dark": { "…": "…" },
-    "print": { "…": "…" }
+    "print": { "…": "…" },
+    "light-more-contrast": { "…": "…" },
+    "dark-more-contrast": { "…": "…" }
   }
 }
 ```
@@ -226,8 +276,9 @@ Eine Fläche mit eigener Hintergrundfarbe bestimmt die Farbrollen für alles, wa
      Links, auch unter dem Mauszeiger und besucht,
      die Farbe von Aktionen unter dem Mauszeiger,
      den Fokus eines Links im Text,
-     Rahmen, Ornamente, Markierung
-     und den Schatten */
+     Linien, Rahmen, Ornamente, Markierung,
+     den Schatten und alles,
+     was nicht verfügbar ist */
 }
 
 /* packages/css/bricks/layout.css, Auszug */
@@ -242,12 +293,12 @@ Ein Button, ein Link oder eine Überschrift im Band muss davon nichts wissen. Je
 
 ## Ein Token ändern
 
-1. Ändere den Wert in der JSON-Datei unter `tokens/`. Ein neuer Grundwert gehört nach `tokens/primitive/`, eine neue Rolle in alle drei Dateien unter `tokens/semantic/`.
+1. Ändere den Wert in der JSON-Datei unter `tokens/`. Ein neuer Grundwert gehört nach `tokens/primitive/`, eine neue Rolle in die drei Dateien für hell, dunkel und Druck unter `tokens/semantic/`. Soll die Rolle eine andere Farbe haben, wenn mehr Kontrast eingestellt ist, trägst du diese Farbe in `light-more-contrast.tokens.json`, in `dark-more-contrast.tokens.json` oder in beide ein.
 2. Schreib in `$description` auf Englisch, wofür der Wert da ist und wofür nicht.
 3. Gilt ein Wert nur für Websites, schreib unter `$extensions` dazu: `"org.digitale-barrierefreiheit": { "platforms": ["web"] }`. Dann fehlt er in den Dateien für Compose und SwiftUI. So ist es beim Abstand des Fokusrahmens im Kontrastmodus (`focus.gap`, Entscheidung D&#8209;067), denn Apps kennen keinen Kontrastmodus, der Farben ersetzt. Auch der Fokusrahmen um einen Link im Text gilt nur für Websites (`focus.text*`, Entscheidung D&#8209;077): Compose zeichnet keine Linie um ein Stück Text. Ebenso ist es bei der Unterstreichung von Links (`link.underline*`): Apps zeichnen die Unterstreichung ihres Systems.
 4. Erzeuge die Ausgaben neu mit `npm run tokens:build`. Der Befehl kopiert auch die Logos und Motive für das Handbuch.
-5. Führe die Tests aus. Die Kontrasttests rechnen für jede Paarung aus Schrift und Fläche das Kontrastverhältnis nach WCAG aus – im hellen und dunklen Modus und im Druck. Fließtext braucht 7&#8239;:&#8239;1, große Schrift 4,5&#8239;:&#8239;1, Rahmen, Symbole und der Fokusrahmen 3&#8239;:&#8239;1.
-6. Sieh dir die Änderung im Handbuch an, im hellen und dunklen Modus und in der Druckansicht.
+5. Führe die Tests aus. Die Kontrasttests rechnen für jede Paarung aus Schrift und Fläche das Kontrastverhältnis nach WCAG aus – im hellen und dunklen Modus und im Druck. Fließtext braucht 7&#8239;:&#8239;1, große Schrift 4,5&#8239;:&#8239;1, Rahmen, Symbole und der Fokusrahmen 3&#8239;:&#8239;1. Mit mehr Kontrast sind es 13&#8239;:&#8239;1 für Fließtext, 9&#8239;:&#8239;1 für andere Schrift und 4,5&#8239;:&#8239;1 für Linien, Rahmen und Symbole (Vorschlag D&#8209;088). Weniger genügt dann nur für Schrift auf der Markierung (7&#8239;:&#8239;1) und für alles, was nicht verfügbar ist (Vorschlag D&#8209;088).
+6. Sieh dir die Änderung im Handbuch an, im hellen und dunklen Modus, auch mit mehr Kontrast, und in der Druckansicht.
 
 Ändert sich ein Markenwert, etwa eine Farbe des Logos, entscheidet darüber der Verein. Schreib einen Vorschlag in `DECISIONS.md` und warte auf die Entscheidung.
 
@@ -258,3 +309,4 @@ Ein Button, ein Link oder eine Überschrift im Band muss davon nichts wissen. Je
 - Tailwind Labs (2026): [Theme variables](https://tailwindcss.com/docs/theme){lang=en} – `@theme` und `inline`.
 - W3C (2023): [WCAG 2.2](https://www.w3.org/TR/WCAG22/), Erfolgskriterien 1.4.6, 1.4.11 und 2.4.13.
 - Google (2026): [Compose Material 3 – Release Notes](https://developer.android.com/jetpack/androidx/releases/compose-material3){lang=en}.
+- Google (2026): [AccessibilityManager](https://developer.android.com/reference/android/view/accessibility/AccessibilityManager){lang=en}. <span lang="en">Android Developers</span>, `isHighContrastTextEnabled()` – wann eine App diese Einstellung abfragen muss.

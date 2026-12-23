@@ -1,6 +1,7 @@
 /**
  * Names of tokens in the manual: every custom property `--dbf-…` that a page names exists in the
- * CSS package, in the generated tokens or in the manual's own theme, and every token of the apps
+ * CSS package, in the generated tokens or in the manual's own theme, or the package reads it with a
+ * fallback, because a script of the page sets it (`--dbf-list-room`), and every token of the apps
  * (`DbfTokens.Sizes.targetAndroid`) exists in the generated outputs for Compose and SwiftUI. So
  * no page sends a reader to a token that is not there.
  *
@@ -33,12 +34,16 @@ const PAGES = files('docs', '.md').map((page) => {
   return { page, text, plain: text.replaceAll(/<[^>]+>/g, '') }
 })
 
-/** Every custom property that the CSS package, the generated tokens or the manual's theme declares. */
-const DECLARED = new Set(
-  [...files('packages', '.css'), ...files('docs/.vitepress/theme', '.css', '.vue', '.ts')].flatMap((file) =>
+/** Every custom property that the CSS package, the generated tokens or the manual's theme declares, and those
+    that the package takes from a script: it reads them with a fallback. */
+const DECLARED = new Set([
+  ...[...files('packages', '.css'), ...files('docs/.vitepress/theme', '.css', '.vue', '.ts')].flatMap((file) =>
     [...read(file).matchAll(/(--dbf-[a-z0-9-]*[a-z0-9])\s*:/g)].map(([, name]) => name),
   ),
-)
+  ...files('packages/css', '.css').flatMap((file) =>
+    [...read(file).matchAll(/var\((--dbf-[a-z0-9-]*[a-z0-9])\s*,/g)].map(([, name]) => name),
+  ),
+])
 
 /** The text between the braces of the first block that the pattern opens; the pattern ends with `{`. */
 function block(source: string, opening: RegExp): string | undefined {

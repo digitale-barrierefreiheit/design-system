@@ -220,15 +220,10 @@
     @apply max-lg:pb-6;
   }
 
-  /* The lists stay in view, not the navigations around them, which are as high as the text. */
+  /* The lists stay in view, not the navigations around them, which are as high as the text. How far the
+     chapters reach below the window at the top of a page (`--dbf-list-room`), Layout.vue measures. */
   .chapter-navigation > .navigation-menu {
     @apply lg:navigation-menu-open lg:navigation-beside;
-
-    /* Room at the end of the list, as much as the navigation reaches below the window at the top
-       of a page; Layout.vue measures it. */
-    & > .navigation-list:last-child {
-      @apply lg:pb-(--dbf-list-room);
-    }
   }
 
   .page-outline > .navigation-menu {
@@ -461,7 +456,8 @@
   }
 
   /* A word in one of the colors of code on the surface of code samples, for the table of these
-     colors: in those of light or of dark mode, whatever the mode of the page. Like a swatch it keeps
+     colors: in those of light or of dark mode, whatever the mode of the page, and never with more
+     contrast, because the name and the values of the color stand beside it. Like a swatch it keeps
      them in contrast themes and on paper. Screen readers skip it: the first column names the word. */
   .code-specimen {
     @apply block w-fit mb-2 px-2 py-1 border border-border bg-surface-code;
@@ -489,11 +485,116 @@
   }
 
   .code-specimen-light {
-    @apply roles-light;
+    @apply roles-light-standard-contrast;
   }
 
   .code-specimen-dark {
-    @apply roles-dark;
+    @apply roles-dark-standard-contrast;
+  }
+
+  /* The colors with more contrast (D-088) beside the usual ones: the same extract of a page four times, in a
+     panel for light and one for dark mode, each with both sets side by side, so that people see the
+     difference without scrolling. Their names stand once above both columns, as in the head of a table. The
+     panels keep their colors, whatever mode the page has and whatever contrast the device asks for. On paper
+     and in contrast themes other colors hold, so there the whole example is missing. */
+  .example:has(.contrast-panel) {
+    @apply print:hidden forced:hidden;
+
+    /* On a phone it runs to both edges of the window, like a band, so that words stay whole in two columns. */
+    @apply max-sm:-mx-(--dbf-layout-gutter-narrow) max-sm:border-x-0;
+
+    & > .example-stage {
+      @apply p-0;
+    }
+
+    & > .example-caption {
+      @apply max-sm:px-(--dbf-layout-gutter-narrow);
+    }
+  }
+
+  .contrast-panel,
+  .contrast-panel-names {
+    @apply grid grid-cols-2 gap-x-4 sm:gap-x-12 px-(--dbf-layout-gutter-narrow) sm:px-8;
+  }
+
+  .contrast-panel-names {
+    @apply py-3 border-b border-border max-narrow:hidden;
+  }
+
+  .contrast-panel-name {
+    @apply m-0 font-semibold;
+  }
+
+  .contrast-panel {
+    @apply py-6 sm:py-8 bg-background text-text;
+
+    & .contrast-panel-name {
+      @apply hidden;
+    }
+
+    /* A title of the size that it would have on a page, and a line as thin as those of a table. */
+    & .contrast-panel-title {
+      @apply heading-3 font-bold leading-heading text-heading;
+    }
+
+    & hr {
+      @apply border-t-(length:--dbf-border-hairline);
+    }
+
+    /* Room for the words of a button in half a phone. In a window narrower than 20 rem a button takes even
+       less by itself. */
+    & :is(.button, .button-secondary) {
+      @apply narrow:max-sm:px-4;
+    }
+  }
+
+  /* In a window narrower than 20 rem the extracts stand one below the other, further apart than anything
+     inside them, and each has its name above it. */
+  @variant max-narrow {
+    .contrast-panel {
+      @apply grid-cols-1 gap-y-16;
+
+      & .contrast-panel-name {
+        @apply block;
+      }
+    }
+  }
+
+  .contrast-panel-light,
+  .role-swatch-light > .role-swatch-usual {
+    @apply roles-light-standard-contrast;
+  }
+
+  .contrast-panel-light > .contrast-panel-more,
+  .role-swatch-light > .role-swatch-more {
+    @apply roles-light-more-contrast;
+  }
+
+  .contrast-panel-dark,
+  .role-swatch-dark > .role-swatch-usual {
+    @apply roles-dark-standard-contrast;
+  }
+
+  .contrast-panel-dark > .contrast-panel-more,
+  .role-swatch-dark > .role-swatch-more {
+    @apply roles-dark-more-contrast;
+  }
+
+  .contrast-panel-more {
+    @apply text-text;
+  }
+
+  /* The usual color of a role and the one with more contrast, side by side in a frame, before the name of the
+     color (components/RoleSwatch.vue). They keep their colors in contrast themes and on paper. */
+  .role-swatch {
+    @apply inline-flex me-2 align-[-0.2em] border-(length:--dbf-border-hairline) border-border-control;
+    print-color-adjust: exact;
+
+    /* Narrower on a phone, where it shares its line with the name of the color. */
+    & > * {
+      @apply h-5 w-3 sm:w-5;
+      forced-color-adjust: none;
+    }
   }
 
   /* Its line spans the example, its text keeps the reading measure. */
@@ -553,6 +654,13 @@
     @apply heading-3;
   }
 
+  /* The title of one side of a comparison: a paragraph, because it stands for no part of the page. It stands
+     16 px above its side, much closer than to the side above it on a phone (`.demo-columns`), and leaves room
+     for a focus ring. */
+  .example-stage .example-side-title {
+    @apply text-lead font-semibold -mb-2;
+  }
+
   /* The tables of all symbols share one grid, so that their columns line up from table to table:
      the meaning with its class (whose longest name, icon-color-scheme-device, needs the first
      width), the shape, the note. In a region narrower than 36 rem the rows stack (layout.css). */
@@ -566,6 +674,41 @@
 
       & :is(th, td):nth-child(2) {
         @apply w-52;
+      }
+    }
+  }
+
+  /* The table of the colors with more contrast: every cell with a color has two lines, the pair of swatches
+     with the name of the color and both contrasts, so the two columns with colors keep the width for „Blau 800
+     gedämpft“. „unverändert“ is quiet, because nothing happens there. */
+  .contrast-table .unchanged {
+    @apply text-text-muted;
+  }
+
+  @variant @table-columns {
+    .contrast-table table {
+      @apply table-fixed;
+
+      & :is(th, td):nth-child(n + 2) {
+        @apply w-[31%];
+      }
+    }
+  }
+
+  /* Where the rows stack, the role stands above its colors like a title, and light and dark mode share a
+     line. */
+  @variant @max-table-columns {
+    .contrast-table .table-scroll table:has(td[data-label]) {
+      & tr {
+        @apply grid grid-cols-2 gap-x-4 max-narrow:grid-cols-1;
+      }
+
+      & td:nth-child(1) {
+        @apply col-span-full;
+
+        &::before {
+          @apply hidden;
+        }
       }
     }
   }
@@ -900,6 +1043,12 @@
     @apply print:flex;
   }
 
+  /* And so does what says why one of them is not available. */
+  .example-stage .actions > p:not([role]),
+  .example-stage .segmented-button:not(.color-scheme) + :is(p, [role='status']) {
+    @apply print:block;
+  }
+
   /* So do navigations and breadcrumbs, which paper leaves out everywhere else. A row that stands there on
      its own is a row on paper too, whatever the width of the sheet, and nobody opens „Menü“ there. */
   .example-stage :is(.navigation, .breadcrumbs) {
@@ -944,6 +1093,13 @@
 
     .demo-pointer.toggle-button:has(> :checked):not(:has(> :disabled)) {
       @apply bg-selected-hover;
+    }
+  }
+
+  @media screen and (prefers-contrast: more) and (forced-colors: none) {
+    .demo-pointer.toggle-button:has(> :checked):not(:has(> :disabled))::after {
+      border-width: var(--dbf-border-control);
+      box-shadow: inset 0 0 0 var(--dbf-border-control) var(--dbf-color-role-on-selected);
     }
   }
 
@@ -1046,6 +1202,11 @@
     @apply flex flex-wrap items-start gap-x-12 gap-y-8 max-narrow:gap-x-8;
   }
 
+  /* Below each other, as on a phone, the titles of the sides keep apart from the side above. */
+  .demo-columns:has(> .demo-column > .example-side-title) {
+    @apply gap-y-10;
+  }
+
   .demo-column {
     @apply max-w-full;
   }
@@ -1136,6 +1297,11 @@
     @apply focus-ring;
   }
 
+  /* On a phone the ring around the last element would almost touch the line above the caption. */
+  .example-stage:has(.demo-focus) {
+    @apply max-sm:pb-6;
+  }
+
   /* A link in running text shows the ring at the size of text (D-077). */
   a.demo-focus {
     @apply in-running-text:focus-ring-in-text;
@@ -1164,6 +1330,14 @@
   .card-raised:has(.demo-focus) {
     outline: var(--dbf-border-control) solid var(--dbf-color-role-link);
     outline-offset: calc(-1 * var(--dbf-border-control));
+  }
+
+  /* With more contrast the frame grows under a pointer too. */
+  @media (prefers-contrast: more) {
+    .card-raised.demo-pointer {
+      outline: var(--dbf-border-control) solid var(--dbf-color-role-link);
+      outline-offset: calc(-1 * var(--dbf-border-control));
+    }
   }
 
   .card-raised.demo-pointer .card-title a {

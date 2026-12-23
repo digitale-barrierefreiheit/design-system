@@ -742,6 +742,7 @@ for (const [width, textSize, spacing] of [
             thinEnd * (boxes[last].height + thin + strong)
 
           // A character that touches the link lies under the ring; the manual puts a word between.
+          // A link right behind a line break begins its line and touches nothing.
           const range = document.createRange()
           range.setStart(block, 0)
           range.setEndBefore(link)
@@ -758,7 +759,7 @@ for (const [width, textSize, spacing] of [
             missed,
             large: area >= needed,
             free: Math.min(...free),
-            touches: /\S$/.test(range.toString()),
+            touches: link.previousSibling?.nodeName !== 'BR' && /\S$/.test(range.toString()),
           }
         }),
       )

@@ -81,7 +81,7 @@ Wie ein Formular steht auch eine Gruppe nur auf dem Hintergrund der Seite, mit m
 | Zustand | Aussehen |
 | --- | --- |
 | Normal | Kreis in der Farbe der Seite mit einem Rahmen in Neutral 600, im dunklen Modus Neutral 400 |
-| Zeiger darüber | Der Rahmen nimmt die Textfarbe an. Ist der Radio Button ausgewählt, werden Rahmen und Punkt dunkler: Blau 800, im dunklen Modus heller: Blau 200. |
+| Zeiger darüber | Der Rahmen nimmt die Textfarbe an. Ist der Radio Button ausgewählt, werden Rahmen und Punkt dunkler: Blau 800, im dunklen Modus heller: Blau 200. Mit [mehr Kontrast](/marke/farben#mehr-kontrast) wird der Rahmen außerdem nach außen doppelt so breit (Vorschlag D&#8209;088). |
 | Fokus | Der Fokusrahmen um den Kreis, wie bei Buttons und Links: eine dunkle Linie mit gelbem Saum, im dunklen Modus umgekehrt. In den Kontrastmodi von Windows eine Linie in der Hervorhebungsfarbe des Systems, 2&#8239;px vom Kreis entfernt (Entscheidung D&#8209;067). |
 | Ausgewählt | Rahmen und Punkt in der Farbe für Aktionen, Blau 700, im dunklen Modus Blau 300. Dazwischen bleibt die Farbe der Seite. |
 | Fehler | Leiste und Fehlermeldung an der Gruppe. Die Kreise bleiben, wie sie sind. |
@@ -424,7 +424,7 @@ DbfRadioGroup(
 - Bei einem Fehler setzt die Komponente `Modifier.semantics { error(error) }` an jede Möglichkeit. Den sichtbaren Text der Fehlermeldung blendet sie für TalkBack aus (`Modifier.clearAndSetSemantics {}`), damit TalkBack ihn nicht noch einmal vorliest. Ob TalkBack den Fehler an jeder Möglichkeit ansagt und die Gruppenbeschriftung mit der ersten, ist auf einem Gerät noch zu prüfen.
 - Statt der Radio Buttons kann in der Gruppe auch ein `DbfSegmentedButton` stehen (Vorschlag, siehe [Schnittstelle des Segmented Buttons in Jetpack Compose](/komponenten/segmented-button#schnittstelle-jetpack-compose)).
 - Ohne `optional` muss man eine Möglichkeit wählen. Eine Eigenschaft dafür bietet die Semantik von Compose noch nicht an, wie beim Text Field. Bis dahin zeigt nur „(freiwillig)“ den Unterschied.
-- Mit `enabled = false` ist eine Möglichkeit nicht verfügbar. Mit `selectable(enabled = false)` wählt ein Fingertipp die Zeile nicht aus, und TalkBack meldet sie als nicht verfügbar. Der Kreis bekommt die Farbe `border` (`disabledUnselectedColor`), die Beschriftung `textMuted`, nicht die halb durchsichtigen Farben von Material. Ihr Hilfetext sagt, warum.
+- Mit `enabled = false` ist eine Möglichkeit nicht verfügbar. Mit `selectable(enabled = false)` wählt ein Fingertipp die Zeile nicht aus, und TalkBack meldet sie als nicht verfügbar. Der Kreis bekommt die Farbe `borderDisabled` (`disabledUnselectedColor`), die Beschriftung `textDisabled`, nicht die halb durchsichtigen Farben von Material. Ihr Hilfetext sagt, warum.
 
 ## Schnittstelle: SwiftUI
 
@@ -482,7 +482,7 @@ public struct DbfRadioGroup<Value: Hashable>: View {
 - Gruppenbeschriftung, Hilfetext und Fehlermeldung stehen über den Möglichkeiten, wie im Web. Ein Hilfetext zu einer Möglichkeit steht unter ihrer Beschriftung und wird mit ihr vorgelesen. Bei einem Fehler liest VoiceOver nach der Beschriftung jeder Möglichkeit „Fehler:“ und die Fehlermeldung vor, wie beim Text Field. Ob VoiceOver die Gruppenbeschriftung mit der ersten Möglichkeit ansagt, ist auf einem Gerät noch zu prüfen.
 - Mit `style: .segmentedButton()` zeichnet die Gruppe ihre Möglichkeiten als Segmented Button (Vorschlag, siehe [Schnittstelle des Segmented Buttons in SwiftUI](/komponenten/segmented-button#schnittstelle-swiftui)). Nur dort steht vor der Beschriftung ein Symbol (`icon`).
 - Ohne `isOptional` muss man eine Möglichkeit wählen. Eine Eigenschaft, mit der VoiceOver das ansagt, bietet SwiftUI nicht. Darum zeigt nur „(freiwillig)“ den Unterschied.
-- Eine Möglichkeit mit `isDisabled: true` ist nicht verfügbar: Ihre Zeile bekommt `.disabled(true)` und Schrift in der Farbe `textMuted`. Ihr Hilfetext sagt, warum. Ob `Picker` eine einzelne Zeile so ausgraut und VoiceOver sie dann als nicht verfügbar ansagt, ist auf einem Gerät noch zu prüfen. Sonst zeichnet die Komponente die Zeilen selbst.
+- Eine Möglichkeit mit `isDisabled: true` ist nicht verfügbar: Ihre Zeile bekommt `.disabled(true)` und Schrift in der Farbe `textDisabled`. Ihr Hilfetext sagt, warum. Ob `Picker` eine einzelne Zeile so ausgraut und VoiceOver sie dann als nicht verfügbar ansagt, ist auf einem Gerät noch zu prüfen. Sonst zeichnet die Komponente die Zeilen selbst.
 - Jede Zeile ist mindestens 44&#8239;pt hoch (`DbfTokens.Sizes.targetIos`). Die Schrift wächst mit <span lang="en">Dynamic Type</span>.
 
 ## Verwendete Design-Tokens
@@ -493,8 +493,9 @@ public struct DbfRadioGroup<Value: Hashable>: View {
 | `--dbf-color-role-border-control` | Rahmen des Kreises |
 | `--dbf-color-role-action` | Rahmen und Punkt eines ausgewählten Radio Buttons |
 | `--dbf-color-role-action-hover` | Rahmen und Punkt eines ausgewählten Radio Buttons unter dem Mauszeiger |
-| `--dbf-color-role-text-muted` | Hilfetexte, Beschriftung einer Möglichkeit, die nicht verfügbar ist |
-| `--dbf-color-role-surface-disabled`, `--dbf-color-role-border` | Fläche und Rahmen des Kreises einer Möglichkeit, die nicht verfügbar ist |
+| `--dbf-color-role-text-muted` | Hilfetexte |
+| `--dbf-color-role-text-disabled` | Beschriftung und Punkt einer Möglichkeit, die nicht verfügbar ist |
+| `--dbf-color-role-surface-disabled`, `--dbf-color-role-border-disabled` | Fläche und Rahmen des Kreises einer Möglichkeit, die nicht verfügbar ist |
 | `--dbf-color-role-error` | Fehlermeldung, Symbol und Leiste |
 | `--dbf-border-control`, `--dbf-radius-dot` | Rahmen von 2&#8239;px, Kreis und Punkt |
 | `--dbf-border-accent` | Leiste von 4&#8239;px |

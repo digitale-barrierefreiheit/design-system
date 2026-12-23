@@ -5,19 +5,13 @@ status: entwurf
 platforms: [web, vue, compose, swiftui]
 ---
 
-<script setup>
-import { useTitlesThatStay } from '../.vitepress/theme/accordion-titles'
-
-useTitlesThatStay()
-</script>
-
 # <span lang="en">Accordion</span>
 
 <p class="lead">Ein Accordion besteht aus mehreren Titeln untereinander. Klickst du auf einen Titel, öffnet sich darunter ein Bereich mit Text. So siehst du auf einen Blick, worum es geht, und öffnest nur, was dich interessiert.</p>
 
 Status: Entwurf. Aussehen und Schnittstelle können sich bis zur Prüfung durch den Verein noch ändern. Einige Regeln sind schon entschieden und tragen den Zusatz „(Entscheidung …)“. Die meisten anderen sind Vorschläge und tragen den Zusatz „(Vorschlag)“. Die Vorschläge stehen gesammelt in D&#8209;084.
 
-<figure class="example"><div class="example-stage"><div class="stack"><h2 class="example-subsection-title">Fragen zu Videos</h2><div class="accordion"><details class="disclosure" name="beispiel-videos"><summary class="disclosure-title"><h3>Wem helfen Untertitel?</h3></summary><div class="disclosure-content"><p>Untertitel helfen Menschen, die gehörlos oder schwerhörig sind. Sie helfen auch allen, die ein Video ohne Ton ansehen, etwa in der Bahn.</p></div></details><details class="disclosure" name="beispiel-videos"><summary class="disclosure-title"><h3>Was ist eine Audiodeskription?</h3></summary><div class="disclosure-content"><p>Eine Stimme beschreibt in den Pausen zwischen den Dialogen, was im Bild zu sehen ist. So bekommen auch blinde Menschen mit, was passiert.</p></div></details><details class="disclosure" name="beispiel-videos"><summary class="disclosure-title"><h3>Was steht in einem Transkript?</h3></summary><div class="disclosure-content"><p>Ein Transkript enthält als Text, was im Video gesagt wird und was zu sehen ist. Du liest es in deinem eigenen Tempo.</p></div></details></div></div></div><figcaption class="example-caption">Ein Accordion mit drei Fragen und ihren Antworten.<span class="example-on-screen"> Öffne die Antwort, die dich interessiert.</span></figcaption></figure>
+<figure class="example"><div class="example-stage"><div class="stack"><h2 class="example-subsection-title">Fragen zu Videos</h2><DbfAccordion :heading-level="3"><DbfDisclosure title="Wem helfen Untertitel?"><p>Untertitel helfen Menschen, die gehörlos oder schwerhörig sind. Sie helfen auch allen, die ein Video ohne Ton ansehen, etwa in der Bahn.</p></DbfDisclosure><DbfDisclosure title="Was ist eine Audiodeskription?"><p>Eine Stimme beschreibt in den Pausen zwischen den Dialogen, was im Bild zu sehen ist. So bekommen auch blinde Menschen mit, was passiert.</p></DbfDisclosure><DbfDisclosure title="Was steht in einem Transkript?"><p>Ein Transkript enthält als Text, was im Video gesagt wird und was zu sehen ist. Du liest es in deinem eigenen Tempo.</p></DbfDisclosure></DbfAccordion></div></div><figcaption class="example-caption">Ein Accordion mit drei Fragen und ihren Antworten.<span class="example-on-screen"> Öffne die Antwort, die dich interessiert.</span></figcaption></figure>
 
 ## Wann verwenden
 
@@ -36,7 +30,7 @@ Status: Entwurf. Aussehen und Schnittstelle können sich bis zur Prüfung durch 
 
 ## Anatomie
 
-<figure class="example"><div class="example-stage"><div class="stack"><h3>Fragen zu Videos</h3><div class="accordion"><details class="disclosure" name="beispiel-anatomie"><summary class="disclosure-title"><h4>Wem helfen Untertitel?</h4></summary><div class="disclosure-content"><p>Untertitel helfen Menschen, die gehörlos oder schwerhörig sind.</p></div></details><details class="disclosure" name="beispiel-anatomie" open><summary class="disclosure-title"><h4>Was ist eine Audiodeskription?</h4></summary><div class="disclosure-content"><p>Eine Stimme beschreibt in den Pausen zwischen den Dialogen, was im Bild zu sehen ist.</p></div></details></div></div></div><figcaption class="example-caption">Eine Überschrift und darunter ein Accordion mit zwei Abschnitten.<span class="example-on-screen"> Der zweite ist offen.</span></figcaption></figure>
+<figure class="example"><div class="example-stage"><div class="stack"><h3>Fragen zu Videos</h3><DbfAccordion :heading-level="4"><DbfDisclosure title="Wem helfen Untertitel?"><p>Untertitel helfen Menschen, die gehörlos oder schwerhörig sind.</p></DbfDisclosure><DbfDisclosure title="Was ist eine Audiodeskription?" open><p>Eine Stimme beschreibt in den Pausen zwischen den Dialogen, was im Bild zu sehen ist.</p></DbfDisclosure></DbfAccordion></div></div><figcaption class="example-caption">Eine Überschrift und darunter ein Accordion mit zwei Abschnitten.<span class="example-on-screen"> Der zweite ist offen.</span></figcaption></figure>
 
 1. Überschrift: nennt das Thema aller Abschnitte. Sie steht über dem Accordion (Vorschlag) und gehört nicht zur Komponente.
 2. Titel (<span lang="en">title</span>): eine Überschrift, die sagt, was der Bereich enthält. Deshalb hat der Titel die Farbe der Überschriften (Vorschlag).
@@ -52,14 +46,14 @@ Titel und Bereich zusammen nennen wir Abschnitt.
 
 Normalerweise ist höchstens ein Bereich offen (Entscheidung D&#8209;084). Öffnet man einen anderen, schließt sich der bisher offene. So bleibt die Seite kurz, und die anderen Titel sind schnell zu erreichen.
 
-Steht der bisher offene Bereich weiter oben, rückt beim Schließen alles darunter nach oben. War der Bereich lang, ist der angeklickte Titel danach nicht mehr im Fenster. Deshalb hält ein [Skript](#titel-an-seinem-platz-halten) den Titel an seinem Platz (Vorschlag). Den Sprung haben wir im Dezember 2026 gemessen, mit den Engines von Chrome, Firefox und Safari. Eine Engine ist der Teil des Browsers, der die Seiten darstellt.
+Steht der bisher offene Bereich weiter oben, rückt beim Schließen alles darunter nach oben. War der Bereich lang, ist der angeklickte Titel danach nicht mehr im Fenster. Deshalb hält ein [Skript](#titel-an-seinem-platz-halten) den Titel an seinem Platz (Vorschlag). Diesen Sprung haben wir im Dezember 2026 gemessen, mit den Engines von Chrome, Firefox und Safari. Eine Engine ist der Teil des Browsers, der die Seiten darstellt.
 
 Google und die <span lang="en">Nielsen Norman Group</span> raten dazu, mehrere offene Bereiche zu erlauben (siehe [Quellen](#quellen)). Auch das kannst du festlegen (Entscheidung D&#8209;084). Sinnvoll ist es, wenn mindestens einer dieser Punkte zutrifft (Vorschlag):
 
 - Menschen wollen zwei Abschnitte vergleichen.
 - Viele brauchen mehr als einen Abschnitt.
 
-<figure class="example example-screen-only"><div class="example-stage"><div class="demo-columns"><div class="demo-column stack"><h4>Nur einer offen</h4><div class="accordion"><details class="disclosure" name="beispiel-nur-einer"><summary class="disclosure-title"><h5>Untertitel</h5></summary><div class="disclosure-content"><p>Text zum Mitlesen</p></div></details><details class="disclosure" name="beispiel-nur-einer" open><summary class="disclosure-title"><h5>Audiodeskription</h5></summary><div class="disclosure-content"><p>Beschreibung zum Hören</p></div></details><details class="disclosure" name="beispiel-nur-einer"><summary class="disclosure-title"><h5>Transkript</h5></summary><div class="disclosure-content"><p>Alles zum Nachlesen</p></div></details></div></div><div class="demo-column stack"><h4>Mehrere offen</h4><div class="accordion"><details class="disclosure" open><summary class="disclosure-title"><h5>Untertitel</h5></summary><div class="disclosure-content"><p>Text zum Mitlesen</p></div></details><details class="disclosure" open><summary class="disclosure-title"><h5>Audiodeskription</h5></summary><div class="disclosure-content"><p>Beschreibung zum Hören</p></div></details><details class="disclosure"><summary class="disclosure-title"><h5>Transkript</h5></summary><div class="disclosure-content"><p>Alles zum Nachlesen</p></div></details></div></div></div></div><figcaption class="example-caption">Zweimal dieselben Abschnitte. Öffne in beiden Accordions das Transkript und vergleiche, was mit den anderen Bereichen passiert.</figcaption></figure>
+<figure class="example example-screen-only"><div class="example-stage"><div class="demo-columns"><div class="demo-column stack"><p class="example-side-title">Nur einer offen</p><DbfAccordion :heading-level="4"><DbfDisclosure title="Untertitel"><p>Text zum Mitlesen</p></DbfDisclosure><DbfDisclosure title="Audiodeskription" open><p>Beschreibung zum Hören</p></DbfDisclosure><DbfDisclosure title="Transkript"><p>Alles zum Nachlesen</p></DbfDisclosure></DbfAccordion></div><div class="demo-column stack"><p class="example-side-title">Mehrere offen</p><DbfAccordion :heading-level="4" multiple><DbfDisclosure title="Untertitel" open><p>Text zum Mitlesen</p></DbfDisclosure><DbfDisclosure title="Audiodeskription" open><p>Beschreibung zum Hören</p></DbfDisclosure><DbfDisclosure title="Transkript"><p>Alles zum Nachlesen</p></DbfDisclosure></DbfAccordion></div></div></div><figcaption class="example-caption">Zweimal dieselben Abschnitte. Öffne in beiden Accordions das Transkript und vergleiche, was mit den anderen Bereichen passiert.</figcaption></figure>
 
 Im HTML tragen alle Abschnitte eines Accordions denselben Namen (Attribut `name`). Jedes Accordion einer Seite braucht einen eigenen. Dürfen mehrere Bereiche offen sein, lässt du das Attribut weg. Chrome und Edge verstehen es ab Version&nbsp;120, Firefox ab Version&nbsp;130 und Safari ab Version&nbsp;17.2. In älteren Browsern bleiben mehrere Bereiche offen.
 
@@ -72,7 +66,7 @@ Du kannst die Symbole auch ans Ende der Zeilen stellen (Entscheidung D&#8209;084
 - Menschen kennen dieselben Inhalte aus unserer App. Dort stehen die Symbole immer am Ende der Zeile (Vorschlag).
 - Das Accordion steht in einer schmalen Spalte. Dort ist der Weg vom Titel zum Symbol immer kurz.
 
-<figure class="example example-screen-only"><div class="example-stage"><div class="demo-columns demo-columns-of-long-titles"><div class="demo-column stack"><h4>Hinter dem Titel</h4><div class="accordion"><details class="disclosure" name="beispiel-symbol-dahinter"><summary class="disclosure-title"><h5>Untertitel für gehörlose und schwerhörige Menschen</h5></summary><div class="disclosure-content"><p>Text zum Mitlesen</p></div></details><details class="disclosure" name="beispiel-symbol-dahinter" open><summary class="disclosure-title"><h5>Audiodeskription</h5></summary><div class="disclosure-content"><p>Beschreibung zum Hören</p></div></details><details class="disclosure" name="beispiel-symbol-dahinter"><summary class="disclosure-title"><h5>Transkript</h5></summary><div class="disclosure-content"><p>Alles zum Nachlesen</p></div></details></div></div><div class="demo-column stack"><h4>Am Ende der Zeile</h4><div class="accordion accordion-icons-at-end"><details class="disclosure" name="beispiel-symbol-am-ende"><summary class="disclosure-title"><h5>Untertitel für gehörlose und schwerhörige Menschen</h5></summary><div class="disclosure-content"><p>Text zum Mitlesen</p></div></details><details class="disclosure" name="beispiel-symbol-am-ende" open><summary class="disclosure-title"><h5>Audiodeskription</h5></summary><div class="disclosure-content"><p>Beschreibung zum Hören</p></div></details><details class="disclosure" name="beispiel-symbol-am-ende"><summary class="disclosure-title"><h5>Transkript</h5></summary><div class="disclosure-content"><p>Alles zum Nachlesen</p></div></details></div></div></div></div><figcaption class="example-caption">Zweimal dieselben Abschnitte. Ist wenig Platz, steht das Symbol in beiden Fällen hinter dem Titel.</figcaption></figure>
+<figure class="example example-screen-only"><div class="example-stage"><div class="demo-columns demo-columns-of-long-titles"><div class="demo-column stack"><p class="example-side-title">Hinter dem Titel</p><DbfAccordion :heading-level="4"><DbfDisclosure title="Untertitel für gehörlose und schwerhörige Menschen"><p>Text zum Mitlesen</p></DbfDisclosure><DbfDisclosure title="Audiodeskription" open><p>Beschreibung zum Hören</p></DbfDisclosure><DbfDisclosure title="Transkript"><p>Alles zum Nachlesen</p></DbfDisclosure></DbfAccordion></div><div class="demo-column stack"><p class="example-side-title">Am Ende der Zeile</p><DbfAccordion :heading-level="4" icons-at-end><DbfDisclosure title="Untertitel für gehörlose und schwerhörige Menschen"><p>Text zum Mitlesen</p></DbfDisclosure><DbfDisclosure title="Audiodeskription" open><p>Beschreibung zum Hören</p></DbfDisclosure><DbfDisclosure title="Transkript"><p>Alles zum Nachlesen</p></DbfDisclosure></DbfAccordion></div></div></div><figcaption class="example-caption">Zweimal dieselben Abschnitte. Ist wenig Platz, steht das Symbol in beiden Fällen hinter dem Titel.</figcaption></figure>
 
 Sollen die Symbole am Ende der Zeilen stehen, gibst du dem Accordion die Zusatzklasse `.accordion-icons-at-end` (Vorschlag). Dann gilt:
 
@@ -84,7 +78,7 @@ Sollen die Symbole am Ende der Zeilen stehen, gibst du dem Accordion die Zusatzk
 
 Ein Accordion steht auf dem Hintergrund der Seite oder auf einem Band, nicht in einer [Card](/komponenten/card) oder einer [Notice](/komponenten/notice) (Vorschlag). Auf einem Band passen sich die Farben von selbst an.
 
-<figure class="example"><div class="example-stage"><div class="band band-calm"><div class="section page-content stack"><h4 class="example-section-title">Fragen zur Leichten Sprache</h4><div class="accordion"><details class="disclosure" name="beispiel-leichte-sprache" open><summary class="disclosure-title"><h5>Für wen ist Leichte Sprache?</h5></summary><div class="disclosure-content"><p>Für Menschen mit Lernschwierigkeiten, für Menschen mit Demenz und für alle, die Deutsch lernen oder nicht gut lesen können.</p></div></details><details class="disclosure" name="beispiel-leichte-sprache"><summary class="disclosure-title"><h5>Wer prüft einen Text in Leichter Sprache?</h5></summary><div class="disclosure-content"><p>Menschen mit Lernschwierigkeiten lesen ihn und sagen, was sie nicht verstehen.</p></div></details></div></div></div></div><figcaption class="example-caption">Ein Accordion auf dem ruhigen Band.<span class="example-in-contrast-theme"> Im Kontrastmodus entfällt die Fläche.</span><span class="example-on-paper"> Auf Papier ist das Band weiß.</span></figcaption></figure>
+<figure class="example"><div class="example-stage"><div class="band band-calm"><div class="section page-content stack"><h3 class="example-section-title">Fragen zur Leichten Sprache</h3><DbfAccordion :heading-level="4"><DbfDisclosure title="Für wen ist Leichte Sprache?" open><p>Für Menschen mit Lernschwierigkeiten, für Menschen mit Demenz und für alle, die Deutsch lernen oder nicht gut lesen können.</p></DbfDisclosure><DbfDisclosure title="Wer prüft einen Text in Leichter Sprache?"><p>Menschen mit Lernschwierigkeiten lesen ihn und sagen, was sie nicht verstehen.</p></DbfDisclosure></DbfAccordion></div></div></div><figcaption class="example-caption">Ein Accordion auf dem ruhigen Band.<span class="example-in-contrast-theme"> Im Kontrastmodus entfällt die Fläche.</span><span class="example-on-paper"> Auf Papier ist das Band weiß.</span></figcaption></figure>
 
 ## Größen und Abstände
 
@@ -119,7 +113,7 @@ Im dunklen Modus sind die Titel fast weiß (Neutral 50) und die Symbole hellblau
 
 In den Kontrastmodi von Windows haben Titel und Symbol die Systemfarbe für Links (Vorschlag), denn ein Klick darauf bewirkt etwas. Unter dem Zeiger steht um die Zeile ein Rahmen von 2&#8239;px in der Hervorhebungsfarbe (Vorschlag).
 
-Hat jemand auf dem Gerät mehr Kontrast eingestellt, sind die Linien so deutlich wie der Rahmen eines Text Fields (Vorschlag).
+Hat jemand auf dem Gerät mehr Kontrast eingestellt, sind die Linien deutlicher (Vorschlag, siehe [Farben mit mehr Kontrast](/marke/farben#mehr-kontrast)).
 
 Auf Papier sind alle Bereiche offen, und die Symbole fehlen (Vorschlag). Welche Browser das können, steht unter [Disclosure auf Papier](/komponenten/disclosure#dunkler-modus-kontrastmodi-und-druck).
 
@@ -236,7 +230,7 @@ Wie bei der Disclosure steht vor `</summary>` kein Leerzeichen und kein Zeilenum
 
 ### Titel an seinem Platz halten
 
-Öffnet man einen Bereich, schließt sich oft einer weiter oben. Auf Websites ohne Vue hält das folgende Skript den angeklickten Titel dann an seinem Platz im Fenster (Vorschlag). Es gilt für jedes Accordion, dessen Abschnitte ein `name` haben, auch in einem Dialog oder in einer Spalte, die für sich scrollt.
+Öffnet man einen Bereich, schließt sich oft einer weiter oben. Auf Websites ohne Vue hält das folgende Skript den angeklickten Titel dann an seinem Platz im Fenster (Vorschlag). Es gilt für jedes Accordion, dessen Abschnitte ein `name` haben, auch in einem Dialog oder in einer Spalte, die selbst scrollt.
 
 ```js
 // Scrollt um den Titel herum, bis er wieder an seinem Platz
@@ -283,7 +277,7 @@ document.addEventListener('click', (event) => {
 })
 ```
 
-Steht ein Accordion weit oben, lässt sich die Seite oder der Dialog dafür manchmal nicht weit genug scrollen. Dann rückt der Titel nach oben, bleibt aber sichtbar.
+Steht ein Accordion weit oben, lässt sich die Seite oder der Dialog manchmal nicht weit genug scrollen, um den Titel an seinem Platz zu halten. Dann rückt der Titel nach oben, bleibt aber sichtbar.
 
 Ohne JavaScript bleibt der Sprung. Sind die Bereiche lang und muss die Seite auch ohne JavaScript gut funktionieren, erlaubst du deshalb mehrere offene Bereiche (Vorschlag).
 
@@ -317,7 +311,7 @@ const {
   multiple = false,
   iconsAtEnd = false,
 } = defineProps<{
-  headingLevel: 2 | 3 | 4
+  headingLevel: 2 | 3 | 4 | 5 | 6
   multiple?: boolean
   iconsAtEnd?: boolean
 }>()
@@ -327,7 +321,7 @@ defineSlots<{ default(): unknown }>()
 
 | Name | Art | Typ | Standard | Beschreibung |
 | --- | --- | --- | --- | --- |
-| `headingLevel` | Prop | `2 \| 3 \| 4` | – | Pflicht. Die Ebene der Überschriften in den Titeln, eine tiefer als die Überschrift über dem Accordion (Vorschlag), nach einer `<h2>` also `3` |
+| `headingLevel` | Prop | `2 \| 3 \| 4 \| 5 \| 6` | – | Pflicht. Die Ebene der Überschriften in den Titeln, eine tiefer als die Überschrift über dem Accordion (Vorschlag), nach einer `<h2>` also `3` |
 | `multiple` | Prop | `boolean` | `false` | Mit `true` dürfen mehrere Bereiche gleichzeitig offen sein (Entscheidung D&#8209;084). Sonst gibt die Komponente allen Abschnitten denselben `name`, und höchstens ein Bereich ist offen. |
 | `iconsAtEnd` | Prop | `boolean` | `false` | Mit `true` stehen die Symbole am Ende der Zeilen (Entscheidung D&#8209;084). |
 | `default` | Slot | – | – | Zwei oder mehr [`DbfDisclosure` in Vue](/komponenten/disclosure#schnittstelle-vue-und-nuxt) |
@@ -406,7 +400,7 @@ DbfAccordion {
 | `--dbf-color-role-heading` | Titel |
 | `--dbf-color-role-link`, `--dbf-color-role-link-hover` | Symbol, auch unter dem Zeiger |
 | `--dbf-tint-hover` | Anteil der Linkfarbe, 0,08, in der Zeile unter dem Zeiger |
-| `--dbf-color-role-border`, `--dbf-color-role-border-control` | Linien, die zweite Farbe bei mehr Kontrast im System |
+| `--dbf-color-role-border` | Linien |
 | `--dbf-target-web`; in Compose `DbfTokens.Sizes.targetAndroid` (48&#8239;dp), in SwiftUI `DbfTokens.Sizes.targetIos` (44&#8239;pt) | Grundlage für die Höhe der Zeile |
 | `--dbf-text-measure-reading` | Größte Breite |
 | `--dbf-container-accordion-icons` | Breite des Accordions, ab der die Symbole auf Wunsch am Ende der Zeilen stehen, 18&#8239;rem |

@@ -122,11 +122,17 @@
 
   /* Not available (D-071): gray like a checkbox, on and off, unchanged under a pointer. */
   .switch:has(> :disabled) {
-    @apply text-text-muted cursor-not-allowed;
+    @apply text-text-disabled cursor-not-allowed;
   }
 
   .switch-control:disabled {
-    @apply bg-surface-disabled border-border;
+    @apply bg-surface-disabled border-border-disabled;
+
+    /* The knob of one that is off takes the gray that fills one that is on: in the color of frames, which
+       gets stronger with more contrast, it would look available. */
+    &::before {
+      @apply border-selected-disabled;
+    }
 
     &:checked {
       @apply bg-selected-disabled border-selected-disabled;
@@ -208,7 +214,9 @@
 /* A switch under a pointer, on its control. In contrast themes its frame grows to twice its width, as that
    of a toggle button does, outward, because the knob stands 2 px inside it: an outline that covers half of
    the frame, so that no line runs between them. Off, the frame also takes the color of selection; on, it
-   keeps the color of text, or it would melt into the fill. With the focus, the outline is the focus ring. */
+   keeps the color of text, or it would melt into the fill. With the focus, the outline is the focus ring.
+   With more contrast (D-088) the frame of one that is off grows in the same way, because its color at rest is
+   close to that of text there. */
 @utility switch-pointer {
   @media (forced-colors: none) {
     @apply border-text;
@@ -223,6 +231,13 @@
 
       &::before {
         border-color: var(--dbf-color-role-on-selected);
+      }
+    }
+
+    @media (prefers-contrast: more) {
+      &:not(:checked, :focus-visible) {
+        outline: calc(1.5 * var(--dbf-border-control)) solid var(--dbf-color-role-text);
+        outline-offset: calc(-0.5 * var(--dbf-border-control));
       }
     }
   }

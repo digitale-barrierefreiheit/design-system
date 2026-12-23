@@ -1,0 +1,86 @@
+{
+  "color": {
+    "role": {
+      "$type": "color",
+      "$description": "Color roles in dark mode for people who ask for more contrast, on their device or in an app (D-088): only the roles that change. The build takes every other role from dark.tokens.json. Words, controls and lines move further from their background, by one to three steps of their scale; surfaces stay, and the page never turns pure black. The colors of errors, warnings, success and information stay: they have 9 : 1 or more on the page already, and a step further their hues would be hard to tell apart. The marker behind words stays as well, because a darker one would sink into the page, and so do the words of a control that is not available, which must not look available.",
+      "code-keyword": {
+        "$value": "{color.code-violet.200}"
+      },
+      "code-name": {
+        "$value": "{color.code-raspberry.200}"
+      },
+      "code-attribute": {
+        "$value": "{color.code-brown.200}"
+      },
+      "code-value": {
+        "$value": "{color.code-moss.200}"
+      },
+      "code-own-name": {
+        "$value": "{color.blue.200}"
+      },
+      "text": {
+        "$value": "{color.neutral.50}",
+        "$description": "Not white: long texts in white on a dark page seem to glow for some people. Only headings are white."
+      },
+      "text-muted": {
+        "$value": "{color.neutral.200}"
+      },
+      "heading": {
+        "$value": "{color.neutral.0}"
+      },
+      "link": {
+        "$value": "{color.blue.200}"
+      },
+      "link-visited": {
+        "$value": "{color.blue-muted.200}"
+      },
+      "calm-link": {
+        "$value": "{color.blue.200}"
+      },
+      "calm-link-visited": {
+        "$value": "{color.blue-muted.200}"
+      },
+      "border": {
+        "$value": "{color.neutral.400}",
+        "$description": "Separators and the frames of cards take the gray that the frames of controls have otherwise: 6.6 : 1 instead of 2.3 : 1."
+      },
+      "border-control": {
+        "$value": "{color.neutral.200}",
+        "$description": "Two steps, so that the frame of a control stays clearly stronger than a separator."
+      },
+      "border-disabled": {
+        "$value": "{color.neutral.500}",
+        "$description": "Two steps: people see where a control stands that is not available (4.6 : 1), and its frame stays far weaker than that of one that is (2.7 : 1 between the two)."
+      },
+      "emphasis-border": {
+        "$value": "{color.blue-muted.400}",
+        "$description": "5.3 : 1 on Blau 900: as clear as a separator on the page, and far quieter than the white words."
+      },
+      "action": {
+        "$value": "{color.blue.200}"
+      },
+      "action-hover": {
+        "$value": "{color.blue.50}",
+        "$description": "Two steps from `action`, because the lightest steps lie closer together: a button under a pointer changes as visibly as it does otherwise."
+      },
+      "selected": {
+        "$value": "{color.blue.200}"
+      },
+      "selected-hover": {
+        "$value": "{color.blue.50}"
+      },
+      "ornament": {
+        "$value": "{color.blue.200}"
+      },
+      "ornament-text": {
+        "$value": "{color.blue.200}"
+      },
+      "emphasis-action": {
+        "$value": "{color.blue.200}"
+      },
+      "emphasis-action-hover": {
+        "$value": "{color.blue.50}"
+      }
+    }
+  }
+}

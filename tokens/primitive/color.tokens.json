@@ -24,10 +24,15 @@
       "950": { "$value": "#061c31" }
     },
     "blue-muted": {
-      "$description": "Washed-out twins of the link blues for visited links (D-066): the hue and lightness of their twin with less than half of its chroma (OKLCH), so that a visited link keeps the contrast of a new one and cannot be taken for gray, secondary or unavailable text.",
+      "$description": "Washed-out twins of the blues: the hue and lightness of their twin with less than half of its chroma (OKLCH). The steps 200, 300 and 700 to 900 are for visited links (D-066), so that a visited link keeps the contrast of a new one and cannot be taken for gray, secondary or unavailable text; the steps 400 to 600 are for lines on the emphasis surface (D-088).",
+      "200": { "$value": "#ccdbe9", "$description": "Visited links in dark mode with more contrast (12.5:1 on Neutral 950)." },
       "300": { "$value": "#aac0d3", "$description": "Visited links in dark mode (9.4:1 on Neutral 950, 7.6:1 on Neutral 900)." },
+      "400": { "$value": "#87a1bd", "$description": "Lines on the emphasis surface with more contrast (5.3:1 on Blau 900)." },
+      "500": { "$value": "#6986a4", "$description": "Lines on the emphasis surface in light mode (2.9:1 on Blau 800)." },
+      "600": { "$value": "#54718e", "$description": "Lines on the emphasis surface in dark mode (2.8:1 on Blau 900)." },
       "700": { "$value": "#3f556b", "$description": "Visited links on light backgrounds (7.7:1 on white)." },
-      "800": { "$value": "#2b3f54", "$description": "Visited links on the calm surface and in notices (9.6:1 on Blau 75)." }
+      "800": { "$value": "#2b3f54", "$description": "Visited links on the calm surface and in notices (9.6:1 on Blau 75)." },
+      "900": { "$value": "#1e2c3b", "$description": "Visited links on the calm surface and in notices with more contrast (12.6:1 on Blau 75)." }
     },
     "neutral": {
       "0": { "$value": "#ffffff" },
@@ -58,7 +63,8 @@
       "100": { "$value": "#ffedeb" },
       "300": { "$value": "#f8a49d" },
       "600": { "$value": "#cc2827" },
-      "700": { "$value": "#a51e24" }
+      "700": { "$value": "#a51e24" },
+      "800": { "$value": "#7b1217", "$description": "Errors on light backgrounds with more contrast (10.8:1 on white)." }
     },
     "green": {
       "100": { "$value": "#e2faee" },
@@ -67,21 +73,29 @@
       "700": { "$value": "#02684a" }
     },
     "code-violet": {
-      "$description": "The hues of highlighted code samples (D-079): violet, raspberry, brown and moss green, for nothing else. Each is as light as Blau 700 or Blau 300 (OKLCH), so that it reaches 7:1 on the surface of code, and calmer than the usual themes of editors, so that the names of the design system in the blue of the logo stand out.",
+      "$description": "The hues of highlighted code samples (D-079): violet, raspberry, brown and moss green, for nothing else. Each is as light as Blau 700 or Blau 300 (OKLCH), so that it reaches 7:1 on the surface of code, and calmer than the usual themes of editors, so that the names of the design system in the blue of the logo stand out. The steps 200 and 800 are for more contrast (D-088); 200 stays just above 9:1, because lighter colors turn pale and hard to tell apart.",
+      "200": { "$value": "#d9c6ff", "$description": "Keywords in code samples in dark mode with more contrast (9.1:1 on Neutral 900)." },
       "300": { "$value": "#cbb2fb", "$description": "Keywords in code samples in dark mode (7.6:1 on Neutral 900)." },
-      "700": { "$value": "#653d9d", "$description": "Keywords in code samples on light backgrounds (7.1:1 on Neutral 50)." }
+      "700": { "$value": "#653d9d", "$description": "Keywords in code samples on light backgrounds (7.1:1 on Neutral 50)." },
+      "800": { "$value": "#4c2d77", "$description": "Keywords in code samples on light backgrounds with more contrast (9.9:1 on Neutral 50)." }
     },
     "code-raspberry": {
+      "200": { "$value": "#ffbdd0", "$description": "Elements, types and functions in code samples in dark mode with more contrast (9.1:1 on Neutral 900)." },
       "300": { "$value": "#f6a9c0", "$description": "Elements, types and functions in code samples in dark mode (7.7:1 on Neutral 900)." },
-      "700": { "$value": "#922c54", "$description": "Elements, types and functions in code samples on light backgrounds (7.1:1 on Neutral 50)." }
+      "700": { "$value": "#922c54", "$description": "Elements, types and functions in code samples on light backgrounds (7.1:1 on Neutral 50)." },
+      "800": { "$value": "#6e203e", "$description": "Elements, types and functions in code samples on light backgrounds with more contrast (9.9:1 on Neutral 50)." }
     },
     "code-brown": {
+      "200": { "$value": "#efc89a", "$description": "Attributes, properties and parameters in code samples in dark mode with more contrast (9.1:1 on Neutral 900)." },
       "300": { "$value": "#deb78a", "$description": "Attributes, properties and parameters in code samples in dark mode (7.6:1 on Neutral 900)." },
-      "700": { "$value": "#79460f", "$description": "Attributes, properties and parameters in code samples on light backgrounds (7.1:1 on Neutral 50)." }
+      "700": { "$value": "#79460f", "$description": "Attributes, properties and parameters in code samples on light backgrounds (7.1:1 on Neutral 50)." },
+      "800": { "$value": "#5b340a", "$description": "Attributes, properties and parameters in code samples on light backgrounds with more contrast (9.9:1 on Neutral 50)." }
     },
     "code-moss": {
+      "200": { "$value": "#a7dbb1", "$description": "Texts and numbers in code samples in dark mode with more contrast (9.1:1 on Neutral 900)." },
       "300": { "$value": "#96caa0", "$description": "Texts and numbers in code samples in dark mode (7.6:1 on Neutral 900)." },
-      "700": { "$value": "#1c5e30", "$description": "Texts and numbers in code samples on light backgrounds (7.1:1 on Neutral 50)." }
+      "700": { "$value": "#1c5e30", "$description": "Texts and numbers in code samples on light backgrounds (7.1:1 on Neutral 50)." },
+      "800": { "$value": "#144623", "$description": "Texts and numbers in code samples on light backgrounds with more contrast (10.0:1 on Neutral 50)." }
     },
     "chart": {
       "$description": "Categorical chart colors (Okabe–Ito, association edition), in order of use. Always label directly; never green next to purple.",

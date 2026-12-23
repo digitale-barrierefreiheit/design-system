@@ -18,9 +18,14 @@
   --dbf-color-blue-800: #0d3f6b;
   --dbf-color-blue-900: #0a2c4b;
   --dbf-color-blue-950: #061c31;
+  --dbf-color-blue-muted-200: #ccdbe9;
   --dbf-color-blue-muted-300: #aac0d3;
+  --dbf-color-blue-muted-400: #87a1bd;
+  --dbf-color-blue-muted-500: #6986a4;
+  --dbf-color-blue-muted-600: #54718e;
   --dbf-color-blue-muted-700: #3f556b;
   --dbf-color-blue-muted-800: #2b3f54;
+  --dbf-color-blue-muted-900: #1e2c3b;
   --dbf-color-neutral-0: #ffffff;
   --dbf-color-neutral-50: #f4f5f7;
   --dbf-color-neutral-100: #eaebed;
@@ -43,18 +48,27 @@
   --dbf-color-red-300: #f8a49d;
   --dbf-color-red-600: #cc2827;
   --dbf-color-red-700: #a51e24;
+  --dbf-color-red-800: #7b1217;
   --dbf-color-green-100: #e2faee;
   --dbf-color-green-300: #79dbb2;
   --dbf-color-green-600: #038660;
   --dbf-color-green-700: #02684a;
+  --dbf-color-code-violet-200: #d9c6ff;
   --dbf-color-code-violet-300: #cbb2fb;
   --dbf-color-code-violet-700: #653d9d;
+  --dbf-color-code-violet-800: #4c2d77;
+  --dbf-color-code-raspberry-200: #ffbdd0;
   --dbf-color-code-raspberry-300: #f6a9c0;
   --dbf-color-code-raspberry-700: #922c54;
+  --dbf-color-code-raspberry-800: #6e203e;
+  --dbf-color-code-brown-200: #efc89a;
   --dbf-color-code-brown-300: #deb78a;
   --dbf-color-code-brown-700: #79460f;
+  --dbf-color-code-brown-800: #5b340a;
+  --dbf-color-code-moss-200: #a7dbb1;
   --dbf-color-code-moss-300: #96caa0;
   --dbf-color-code-moss-700: #1c5e30;
+  --dbf-color-code-moss-800: #144623;
   --dbf-color-chart-1: var(--dbf-color-brand-blue);
   --dbf-color-chart-2: #e69f00;
   --dbf-color-chart-3: #56b4e9;
@@ -182,6 +196,7 @@
   --dbf-color-role-surface-emphasis: var(--dbf-color-blue-800);
   --dbf-color-role-text: var(--dbf-color-brand-anthracite);
   --dbf-color-role-text-muted: var(--dbf-color-neutral-700);
+  --dbf-color-role-text-disabled: var(--dbf-color-neutral-700);
   --dbf-color-role-heading: var(--dbf-color-blue-800);
   --dbf-color-role-link: var(--dbf-color-blue-700);
   --dbf-color-role-link-hover: var(--dbf-color-blue-800);
@@ -190,6 +205,8 @@
   --dbf-color-role-calm-link-hover: var(--dbf-color-blue-900);
   --dbf-color-role-calm-link-visited: var(--dbf-color-blue-muted-800);
   --dbf-color-role-border: var(--dbf-color-neutral-300);
+  --dbf-color-role-border-disabled: var(--dbf-color-neutral-300);
+  --dbf-color-role-emphasis-border: var(--dbf-color-blue-muted-500);
   --dbf-color-role-emphasis-shadow: var(--dbf-color-neutral-200);
   --dbf-color-role-shadow: var(--dbf-color-neutral-200);
   --dbf-color-role-border-control: var(--dbf-color-neutral-600);
@@ -215,6 +232,7 @@
   --dbf-color-role-on-focus-in-text: var(--dbf-color-brand-yellow);
   --dbf-color-role-emphasis-text: var(--dbf-color-neutral-0);
   --dbf-color-role-emphasis-link: var(--dbf-color-neutral-0);
+  --dbf-color-role-emphasis-text-disabled: var(--dbf-color-neutral-300);
   --dbf-color-role-emphasis-action: var(--dbf-color-blue-300);
   --dbf-color-role-emphasis-action-hover: var(--dbf-color-blue-200);
   --dbf-color-role-emphasis-on-action: var(--dbf-color-neutral-950);
@@ -230,6 +248,46 @@
   --dbf-color-role-info-surface: var(--dbf-color-blue-75);
   --dbf-color-role-important: var(--dbf-color-blue-800);
   --dbf-color-role-important-surface: var(--dbf-color-neutral-50);
+}
+
+/*
+ * More contrast, on screens only, for people who have asked their device for it (D-088): the roles
+ * that change in light mode. Those of dark mode follow below, after dark mode itself. A contrast
+ * theme of the system decides alone, as it does between light and dark.
+ */
+@media screen and (forced-colors: none) and (prefers-contrast: more) {
+  :root {
+    --dbf-color-role-code-keyword: var(--dbf-color-code-violet-800);
+    --dbf-color-role-code-name: var(--dbf-color-code-raspberry-800);
+    --dbf-color-role-code-attribute: var(--dbf-color-code-brown-800);
+    --dbf-color-role-code-value: var(--dbf-color-code-moss-800);
+    --dbf-color-role-code-own-name: var(--dbf-color-blue-800);
+    --dbf-color-role-surface-emphasis: var(--dbf-color-blue-900);
+    --dbf-color-role-text: var(--dbf-color-neutral-950);
+    --dbf-color-role-text-muted: var(--dbf-color-neutral-800);
+    --dbf-color-role-heading: var(--dbf-color-blue-900);
+    --dbf-color-role-link: var(--dbf-color-blue-800);
+    --dbf-color-role-link-hover: var(--dbf-color-blue-900);
+    --dbf-color-role-link-visited: var(--dbf-color-blue-muted-800);
+    --dbf-color-role-calm-link: var(--dbf-color-blue-900);
+    --dbf-color-role-calm-link-hover: var(--dbf-color-blue-950);
+    --dbf-color-role-calm-link-visited: var(--dbf-color-blue-muted-900);
+    --dbf-color-role-border: var(--dbf-color-neutral-600);
+    --dbf-color-role-border-control: var(--dbf-color-neutral-800);
+    --dbf-color-role-border-disabled: var(--dbf-color-neutral-500);
+    --dbf-color-role-emphasis-border: var(--dbf-color-blue-muted-400);
+    --dbf-color-role-action: var(--dbf-color-blue-800);
+    --dbf-color-role-action-hover: var(--dbf-color-blue-900);
+    --dbf-color-role-selected: var(--dbf-color-blue-800);
+    --dbf-color-role-selected-hover: var(--dbf-color-blue-900);
+    --dbf-color-role-on-accent: var(--dbf-color-neutral-950);
+    --dbf-color-role-ornament: var(--dbf-color-blue-700);
+    --dbf-color-role-ornament-text: var(--dbf-color-blue-800);
+    --dbf-color-role-emphasis-ring: var(--dbf-color-blue-800);
+    --dbf-color-role-emphasis-action: var(--dbf-color-blue-200);
+    --dbf-color-role-emphasis-action-hover: var(--dbf-color-blue-50);
+    --dbf-color-role-error: var(--dbf-color-red-800);
+  }
 }
 
 /*
@@ -254,6 +312,7 @@
     --dbf-color-role-surface-emphasis: var(--dbf-color-blue-900);
     --dbf-color-role-text: var(--dbf-color-brand-gray-light);
     --dbf-color-role-text-muted: var(--dbf-color-neutral-300);
+    --dbf-color-role-text-disabled: var(--dbf-color-neutral-300);
     --dbf-color-role-heading: var(--dbf-color-neutral-50);
     --dbf-color-role-link: var(--dbf-color-blue-300);
     --dbf-color-role-link-hover: var(--dbf-color-neutral-0);
@@ -262,6 +321,8 @@
     --dbf-color-role-calm-link-hover: var(--dbf-color-neutral-0);
     --dbf-color-role-calm-link-visited: var(--dbf-color-blue-muted-300);
     --dbf-color-role-border: var(--dbf-color-neutral-700);
+    --dbf-color-role-border-disabled: var(--dbf-color-neutral-700);
+    --dbf-color-role-emphasis-border: var(--dbf-color-blue-muted-600);
     --dbf-color-role-emphasis-shadow: var(--dbf-color-blue-800);
     --dbf-color-role-shadow: var(--dbf-color-neutral-800);
     --dbf-color-role-border-control: var(--dbf-color-neutral-400);
@@ -287,6 +348,7 @@
     --dbf-color-role-on-focus-in-text: var(--dbf-color-neutral-950);
     --dbf-color-role-emphasis-text: var(--dbf-color-neutral-0);
     --dbf-color-role-emphasis-link: var(--dbf-color-neutral-0);
+    --dbf-color-role-emphasis-text-disabled: var(--dbf-color-neutral-300);
     --dbf-color-role-emphasis-action: var(--dbf-color-blue-300);
     --dbf-color-role-emphasis-action-hover: var(--dbf-color-blue-200);
     --dbf-color-role-emphasis-on-action: var(--dbf-color-neutral-950);
@@ -320,6 +382,7 @@
     --dbf-color-role-surface-emphasis: var(--dbf-color-blue-900);
     --dbf-color-role-text: var(--dbf-color-brand-gray-light);
     --dbf-color-role-text-muted: var(--dbf-color-neutral-300);
+    --dbf-color-role-text-disabled: var(--dbf-color-neutral-300);
     --dbf-color-role-heading: var(--dbf-color-neutral-50);
     --dbf-color-role-link: var(--dbf-color-blue-300);
     --dbf-color-role-link-hover: var(--dbf-color-neutral-0);
@@ -328,6 +391,8 @@
     --dbf-color-role-calm-link-hover: var(--dbf-color-neutral-0);
     --dbf-color-role-calm-link-visited: var(--dbf-color-blue-muted-300);
     --dbf-color-role-border: var(--dbf-color-neutral-700);
+    --dbf-color-role-border-disabled: var(--dbf-color-neutral-700);
+    --dbf-color-role-emphasis-border: var(--dbf-color-blue-muted-600);
     --dbf-color-role-emphasis-shadow: var(--dbf-color-blue-800);
     --dbf-color-role-shadow: var(--dbf-color-neutral-800);
     --dbf-color-role-border-control: var(--dbf-color-neutral-400);
@@ -353,6 +418,7 @@
     --dbf-color-role-on-focus-in-text: var(--dbf-color-neutral-950);
     --dbf-color-role-emphasis-text: var(--dbf-color-neutral-0);
     --dbf-color-role-emphasis-link: var(--dbf-color-neutral-0);
+    --dbf-color-role-emphasis-text-disabled: var(--dbf-color-neutral-300);
     --dbf-color-role-emphasis-action: var(--dbf-color-blue-300);
     --dbf-color-role-emphasis-action-hover: var(--dbf-color-blue-200);
     --dbf-color-role-emphasis-on-action: var(--dbf-color-neutral-950);
@@ -386,6 +452,7 @@
     --dbf-color-role-surface-emphasis: var(--dbf-color-blue-900);
     --dbf-color-role-text: var(--dbf-color-brand-gray-light);
     --dbf-color-role-text-muted: var(--dbf-color-neutral-300);
+    --dbf-color-role-text-disabled: var(--dbf-color-neutral-300);
     --dbf-color-role-heading: var(--dbf-color-neutral-50);
     --dbf-color-role-link: var(--dbf-color-blue-300);
     --dbf-color-role-link-hover: var(--dbf-color-neutral-0);
@@ -394,6 +461,8 @@
     --dbf-color-role-calm-link-hover: var(--dbf-color-neutral-0);
     --dbf-color-role-calm-link-visited: var(--dbf-color-blue-muted-300);
     --dbf-color-role-border: var(--dbf-color-neutral-700);
+    --dbf-color-role-border-disabled: var(--dbf-color-neutral-700);
+    --dbf-color-role-emphasis-border: var(--dbf-color-blue-muted-600);
     --dbf-color-role-emphasis-shadow: var(--dbf-color-blue-800);
     --dbf-color-role-shadow: var(--dbf-color-neutral-800);
     --dbf-color-role-border-control: var(--dbf-color-neutral-400);
@@ -419,6 +488,7 @@
     --dbf-color-role-on-focus-in-text: var(--dbf-color-neutral-950);
     --dbf-color-role-emphasis-text: var(--dbf-color-neutral-0);
     --dbf-color-role-emphasis-link: var(--dbf-color-neutral-0);
+    --dbf-color-role-emphasis-text-disabled: var(--dbf-color-neutral-300);
     --dbf-color-role-emphasis-action: var(--dbf-color-blue-300);
     --dbf-color-role-emphasis-action-hover: var(--dbf-color-blue-200);
     --dbf-color-role-emphasis-on-action: var(--dbf-color-neutral-950);
@@ -437,6 +507,65 @@
   }
 }
 
+/* Dark mode with more contrast: the same two ways into dark mode, after both of them. */
+@media screen and (forced-colors: none) and (prefers-contrast: more) and (prefers-color-scheme: dark) {
+  :root:where(:not([data-dbf-color-scheme='light'])) {
+    --dbf-color-role-code-keyword: var(--dbf-color-code-violet-200);
+    --dbf-color-role-code-name: var(--dbf-color-code-raspberry-200);
+    --dbf-color-role-code-attribute: var(--dbf-color-code-brown-200);
+    --dbf-color-role-code-value: var(--dbf-color-code-moss-200);
+    --dbf-color-role-code-own-name: var(--dbf-color-blue-200);
+    --dbf-color-role-text: var(--dbf-color-neutral-50);
+    --dbf-color-role-text-muted: var(--dbf-color-neutral-200);
+    --dbf-color-role-heading: var(--dbf-color-neutral-0);
+    --dbf-color-role-link: var(--dbf-color-blue-200);
+    --dbf-color-role-link-visited: var(--dbf-color-blue-muted-200);
+    --dbf-color-role-calm-link: var(--dbf-color-blue-200);
+    --dbf-color-role-calm-link-visited: var(--dbf-color-blue-muted-200);
+    --dbf-color-role-border: var(--dbf-color-neutral-400);
+    --dbf-color-role-border-control: var(--dbf-color-neutral-200);
+    --dbf-color-role-border-disabled: var(--dbf-color-neutral-500);
+    --dbf-color-role-emphasis-border: var(--dbf-color-blue-muted-400);
+    --dbf-color-role-action: var(--dbf-color-blue-200);
+    --dbf-color-role-action-hover: var(--dbf-color-blue-50);
+    --dbf-color-role-selected: var(--dbf-color-blue-200);
+    --dbf-color-role-selected-hover: var(--dbf-color-blue-50);
+    --dbf-color-role-ornament: var(--dbf-color-blue-200);
+    --dbf-color-role-ornament-text: var(--dbf-color-blue-200);
+    --dbf-color-role-emphasis-action: var(--dbf-color-blue-200);
+    --dbf-color-role-emphasis-action-hover: var(--dbf-color-blue-50);
+  }
+}
+
+@media screen and (forced-colors: none) and (prefers-contrast: more) {
+  :root:where([data-dbf-color-scheme='dark']) {
+    --dbf-color-role-code-keyword: var(--dbf-color-code-violet-200);
+    --dbf-color-role-code-name: var(--dbf-color-code-raspberry-200);
+    --dbf-color-role-code-attribute: var(--dbf-color-code-brown-200);
+    --dbf-color-role-code-value: var(--dbf-color-code-moss-200);
+    --dbf-color-role-code-own-name: var(--dbf-color-blue-200);
+    --dbf-color-role-text: var(--dbf-color-neutral-50);
+    --dbf-color-role-text-muted: var(--dbf-color-neutral-200);
+    --dbf-color-role-heading: var(--dbf-color-neutral-0);
+    --dbf-color-role-link: var(--dbf-color-blue-200);
+    --dbf-color-role-link-visited: var(--dbf-color-blue-muted-200);
+    --dbf-color-role-calm-link: var(--dbf-color-blue-200);
+    --dbf-color-role-calm-link-visited: var(--dbf-color-blue-muted-200);
+    --dbf-color-role-border: var(--dbf-color-neutral-400);
+    --dbf-color-role-border-control: var(--dbf-color-neutral-200);
+    --dbf-color-role-border-disabled: var(--dbf-color-neutral-500);
+    --dbf-color-role-emphasis-border: var(--dbf-color-blue-muted-400);
+    --dbf-color-role-action: var(--dbf-color-blue-200);
+    --dbf-color-role-action-hover: var(--dbf-color-blue-50);
+    --dbf-color-role-selected: var(--dbf-color-blue-200);
+    --dbf-color-role-selected-hover: var(--dbf-color-blue-50);
+    --dbf-color-role-ornament: var(--dbf-color-blue-200);
+    --dbf-color-role-ornament-text: var(--dbf-color-blue-200);
+    --dbf-color-role-emphasis-action: var(--dbf-color-blue-200);
+    --dbf-color-role-emphasis-action-hover: var(--dbf-color-blue-50);
+  }
+}
+
 @media print {
   :root {
     --dbf-color-role-background: var(--dbf-color-neutral-0);
@@ -452,6 +581,7 @@
     --dbf-color-role-surface-emphasis: var(--dbf-color-neutral-0);
     --dbf-color-role-text: var(--dbf-color-brand-anthracite);
     --dbf-color-role-text-muted: var(--dbf-color-neutral-700);
+    --dbf-color-role-text-disabled: var(--dbf-color-neutral-700);
     --dbf-color-role-heading: var(--dbf-color-brand-anthracite);
     --dbf-color-role-link: var(--dbf-color-brand-anthracite);
     --dbf-color-role-link-hover: var(--dbf-color-brand-anthracite);
@@ -460,6 +590,8 @@
     --dbf-color-role-calm-link-hover: var(--dbf-color-brand-anthracite);
     --dbf-color-role-calm-link-visited: var(--dbf-color-brand-anthracite);
     --dbf-color-role-border: var(--dbf-color-neutral-300);
+    --dbf-color-role-border-disabled: var(--dbf-color-neutral-300);
+    --dbf-color-role-emphasis-border: var(--dbf-color-neutral-300);
     --dbf-color-role-emphasis-shadow: var(--dbf-color-neutral-200);
     --dbf-color-role-shadow: var(--dbf-color-neutral-200);
     --dbf-color-role-border-control: var(--dbf-color-neutral-600);
@@ -485,6 +617,7 @@
     --dbf-color-role-on-focus-in-text: var(--dbf-color-brand-yellow);
     --dbf-color-role-emphasis-text: var(--dbf-color-brand-anthracite);
     --dbf-color-role-emphasis-link: var(--dbf-color-brand-anthracite);
+    --dbf-color-role-emphasis-text-disabled: var(--dbf-color-neutral-700);
     --dbf-color-role-emphasis-action: var(--dbf-color-neutral-0);
     --dbf-color-role-emphasis-action-hover: var(--dbf-color-neutral-0);
     --dbf-color-role-emphasis-on-action: var(--dbf-color-brand-anthracite);

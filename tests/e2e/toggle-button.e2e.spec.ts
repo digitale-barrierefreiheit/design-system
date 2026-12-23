@@ -44,7 +44,9 @@
  * a flex row. The examples of narrow lines on both pages show what their measures say, at every width
  * of the window.
  *
- * In a form both stand in a group 8 px below its question, hint or error message, with nothing
+ * What says why toggle buttons are not available stands below their row, each sentence on a line of its
+ * own, in the order of the buttons and in the reading measure; below a segmented button in a form it
+ * keeps 8 px. In a form both stand in a group 8 px below its question, hint or error message, with nothing
  * chosen, and print; elsewhere they print only in the examples of the manual. The Enter key switches
  * them like the space bar, once per press however long it is held, and sends no form: in the examples,
  * which the library of Vue components builds (D-083), and with the script that the page shows for
@@ -57,6 +59,7 @@ import { expect, test, type Locator, type Page } from '@playwright/test'
 import { computed, luminance, painted, ratio } from './contrast'
 import { setTextSize, TEXT_SPACING } from './reader-settings'
 import { ROUTES } from './routes'
+import { openWithStyles } from './samples'
 
 declare global {
   interface Window {
@@ -815,7 +818,8 @@ for (const [width, textSize] of [
     await setTextSize(page, textSize)
     for (const [route, columns] of Object.entries(expected)) {
       await page.goto(route)
-      const shown = await page.locator('.demo-column').evaluateAll((elements) => {
+      const columnsOfAMeasure = page.locator('.demo-column:has(> .demo-column-measure)')
+      const shown = await columnsOfAMeasure.evaluateAll((elements) => {
         const rem = parseFloat(getComputedStyle(document.documentElement).fontSize)
         return elements.map((column) => {
           const box = column.getBoundingClientRect()
@@ -1829,18 +1833,21 @@ for (const textSize of [16, 32]) {
 
 // Also where the segments stack, as on a phone at 200 % text: the line beside a segment that is on
 // runs along the bottom of its fill there.
-for (const [mode, width, textSize] of [
-  ['light', 1280, 16],
-  ['dark', 1280, 16],
-  ['forced', 1280, 16],
-  ['forced', 320, 32],
+for (const [mode, width, textSize, contrast] of [
+  ['light', 1280, 16, 'no-preference'],
+  ['dark', 1280, 16, 'no-preference'],
+  ['light', 1280, 16, 'more'],
+  ['dark', 1280, 16, 'more'],
+  ['forced', 1280, 16, 'no-preference'],
+  ['forced', 320, 32, 'no-preference'],
 ] as const) {
-  test(`the demonstrations under a pointer look like real buttons under a pointer, ${mode === 'forced' ? 'in contrast themes' : `in ${mode} mode`}${width === 320 ? ', where the segments stack' : ''}`, async ({
+  test(`the demonstrations under a pointer look like real buttons under a pointer, ${mode === 'forced' ? 'in contrast themes' : `in ${mode} mode`}${contrast === 'more' ? ' with more contrast' : ''}${width === 320 ? ', where the segments stack' : ''}`, async ({
     browser,
   }) => {
     const context = await browser.newContext({
       colorScheme: mode === 'dark' ? 'dark' : 'light',
       forcedColors: mode === 'forced' ? 'active' : 'none',
+      contrast,
       viewport: { width, height: 900 },
     })
     const page = await context.newPage()
@@ -1913,16 +1920,20 @@ for (const [mode, width, textSize] of [
   })
 }
 
-test('on paper, both print in the examples of the manual and as the answer of a form, and nowhere else', async ({
+test('on paper, both print in the examples of the manual and as the answer of a form, and nowhere else, with what says why they are not available', async ({
   page,
 }) => {
   await page.emulateMedia({ media: 'print' })
+  const reasons = '.actions > p, .segmented-button + :is(p, [role="status"]):not(:empty)'
   for (const [route, selector] of [
     [TOGGLE, '.toggle-button'],
     [SEGMENTED, '.segmented-button'],
   ]) {
     await page.goto(route)
     for (const label of await page.locator(LIVE).all()) await expect(label).toBeVisible()
+    const said = page.locator('main .example-stage').locator(reasons)
+    expect(await said.count(), `${route}: examples with a reason`).toBeGreaterThan(1)
+    for (const reason of await said.all()) await expect(reason).toBeVisible()
     const printed = await page.evaluate((selector) => {
       const copy = document.querySelector(`main .example-stage ${selector}`)!.cloneNode(true)
       const main = document.querySelector('main')!
@@ -1939,6 +1950,24 @@ test('on paper, both print in the examples of the manual and as the answer of a 
     }, selector)
     expect(printed, selector).toEqual({ alone: false, inForm: true })
   }
+  // Without its button nobody would know what a reason is about.
+  const toggle =
+    '<label class="toggle-button"><input type="checkbox" disabled>Fett</label><p>Warum</p>'
+  const segments = (state: string) =>
+    `<div class="segmented-button"><input type="radio" ${state}></div>`
+  const reason = `${segments('disabled')}<p>Warum</p>${segments('')}<div role="status"><p>Warum</p></div>`
+  await openWithStyles(
+    page,
+    `<main><div class="actions">${toggle}</div><div class="actions"><button type="button" class="button" aria-disabled="true">Senden</button><p>Warum</p></div>${reason}` +
+      `<fieldset class="field-group"><div class="actions">${toggle}</div>${reason}</fieldset>${segments('')}<p>Ein Satz im Text</p></main>`,
+  )
+  const shown = await page
+    .locator(reasons)
+    .evaluateAll((all) => all.map((reason) => getComputedStyle(reason).display !== 'none'))
+  expect(shown, 'four alone, three in a form, and a text that is no reason').toEqual([
+    ...Array(4).fill(false),
+    ...Array(4).fill(true),
+  ])
 })
 
 for (const [width, textSize] of [
@@ -1989,6 +2018,112 @@ for (const [width, textSize] of [
     // is the answer of somebody, and its caption says so.
     await page.goto(SEGMENTED)
     await expect(page.locator('main .field-group input:checked')).toHaveCount(0)
+  })
+}
+
+for (const [width, textSize] of [
+  [1280, 16],
+  [360, 16],
+  [320, 32],
+] as const) {
+  test(`why buttons are not available stands 8 px below their row in the color of hints, each reason on a line of its own, in a narrow column below its own button, and 8 px below a segmented button, at ${width} px and ${textSize} px text`, async ({
+    page,
+  }) => {
+    const toggle = (words: string, more = '') =>
+      `<label class="toggle-button"><input class="toggle-button-control" type="checkbox" ${more}>${words}</label>`
+    const segments = ['', 'disabled']
+      .map(
+        (state) =>
+          `<label class="segment"><input class="segment-control" type="radio" name="s" ${state}>Telefon</label>`,
+      )
+      .join('')
+    const long = 'Die Audiodeskription zu diesem Video entsteht noch. '.repeat(4)
+    await page.setViewportSize({ width, height: 900 })
+    await openWithStyles(
+      page,
+      `<main style="padding: 16px"><div class="actions" id="own">${toggle('Untertitel', 'disabled')}<p>Untertitel: Sie entstehen noch.</p>${toggle('Fett', 'disabled')}<p>${long}</p>${toggle('Kursiv')}</div>` +
+        `<div class="actions" id="shared">${toggle('Fett', 'disabled')}${toggle('Kursiv', 'disabled')}<p>In einer Überschrift geht das nicht.</p></div>` +
+        `<div class="actions" id="plain"><button type="button" class="button" aria-disabled="true">Senden</button><p>${long}</p><button type="button" class="button-secondary">Zurück</button></div>` +
+        `<div class="stack" id="paragraph"><div class="segmented-button">${segments}</div><p>Ab Januar.</p></div>` +
+        `<div class="stack" id="region"><div class="segmented-button">${segments}</div><div role="status"><p>Ab Januar.</p></div></div>` +
+        `<div class="stack" id="text"><div class="segmented-button">${segments.replaceAll('disabled', '')}</div><p>${long}</p></div>` +
+        `<fieldset class="field-group" id="filled"><legend class="field-legend">Frage</legend><div class="segmented-button">${segments}</div><div role="status"><p>Ab Januar.</p></div></fieldset>` +
+        `<fieldset class="field-group" id="empty"><legend class="field-legend">Frage</legend><div class="segmented-button">${segments}</div><div role="status"></div></fieldset>` +
+        `<p id="reading" style="max-width: var(--dbf-text-measure-reading)">${long}</p><p class="field-hint" id="hint">Hinweis</p></main>`,
+    )
+    await setTextSize(page, textSize)
+    const colors = await page.evaluate(() => {
+      const color = (selector: string) =>
+        [...document.querySelectorAll(selector)].map((node) => getComputedStyle(node).color)
+      const hints = color('.actions p, #paragraph p, .segmented-button + [role] > p')
+      return { hints, hint: color('#hint')[0], text: color('#reading, #text p') }
+    })
+    expect(colors.hint, 'a hint is quieter than the text').not.toBe(colors.text[0])
+    expect(colors.hints).toEqual(Array(7).fill(colors.hint))
+    expect(colors.text[1], 'a text below segments that are all available').toBe(colors.text[0])
+    const found = await page.evaluate(() => {
+      const box = (node: Element) => node.getBoundingClientRect()
+      const words = (node: Element) => {
+        const range = document.createRange()
+        range.selectNodeContents(node)
+        return range.getBoundingClientRect()
+      }
+      const rows = ['own', 'shared', 'plain'].map((id) => {
+        const row = document.getElementById(id)!
+        const buttons = [...row.querySelectorAll('.toggle-button, button')].map(box)
+        const hints = [...row.querySelectorAll('p')]
+        const below = Math.max(...buttons.map(({ bottom }) => bottom))
+        // Where every toggle button has a line of its own, a hint follows its button there, as in the HTML.
+        const own =
+          id !== 'plain' && row.clientWidth < 10 * parseFloat(getComputedStyle(row).fontSize)
+        return {
+          own,
+          gaps: hints.map((hint, index) =>
+            Math.round(
+              box(hint).top -
+                (own
+                  ? box(hint.previousElementSibling!).bottom
+                  : index
+                    ? box(hints[index - 1]).bottom
+                    : below),
+            ),
+          ),
+          toNext: hints
+            .filter((hint) => own && hint.nextElementSibling)
+            .map((hint) => Math.round(box(hint.nextElementSibling!).top - box(hint).bottom)),
+          starts: hints.map((hint) => Math.round(words(hint).left - box(row).left)),
+          widest: Math.max(...hints.map((hint) => words(hint).width)),
+          // Side by side wherever two of them fit on one line.
+          lines: new Set(buttons.map(({ top }) => Math.round(top))).size,
+        }
+      })
+      const groups = ['filled', 'empty', 'text', 'paragraph', 'region'].map((id) => {
+        const group = document.getElementById(id)!
+        const button = group.querySelector('.segmented-button')!
+        return {
+          toHint: box(button.nextElementSibling!).top - box(button).bottom,
+          toEnd: box(group).bottom - box(button).bottom,
+        }
+      })
+      const rem = parseFloat(getComputedStyle(document.documentElement).fontSize)
+      return { rows, groups, rem, reading: box(document.getElementById('reading')!).width }
+    })
+    const [own, shared, plain] = found.rows
+    expect(own.own, 'a narrow column at 200 % text on a phone').toBe(textSize === 32)
+    expect(own.gaps, 'the row and its two hints').toEqual([found.rem / 2, found.rem / 2])
+    expect(own.toNext, 'further from the next button than from its own').toEqual(
+      own.own ? [found.rem, found.rem] : [],
+    )
+    expect(shared.gaps, 'one hint for all').toEqual([found.rem / 2])
+    expect(plain.gaps, 'a button that starts an action').toEqual([found.rem / 2])
+    expect([...own.starts, ...shared.starts, ...plain.starts]).toEqual([0, 0, 0, 0])
+    expect(own.widest, 'the reading measure').toBeLessThanOrEqual(found.reading + 1)
+    if (width === 1280) expect([own.lines, shared.lines]).toEqual([1, 1])
+    const [filled, empty, plainText, ...alone] = found.groups
+    expect(plainText.toHint, 'a text, as far away as in any stack').toBeCloseTo(1.5 * found.rem, 0)
+    for (const { toHint } of [filled, ...alone])
+      expect(toHint, 'below the segmented button').toBeCloseTo(found.rem / 2, 0)
+    expect(empty.toEnd, 'an empty region takes no room').toBeCloseTo(0, 0)
   })
 }
 

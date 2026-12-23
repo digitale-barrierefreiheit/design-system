@@ -133,7 +133,7 @@ Stehen mehrere Buttons nebeneinander, halte mindestens 8&#8239;px Abstand. Auf s
 | Zustand | Aussehen |
 | --- | --- |
 | Normal | Fläche in der Aktionsfarbe (`blue-700` hell, `blue-300` dunkel), Beschriftung in der Gegenfarbe |
-| Zeiger darüber | Fläche eine Stufe dunkler (hell) oder heller (dunkel). Nur bei Geräten mit Maus. |
+| Zeiger darüber | Fläche eine Stufe dunkler (hell) oder heller (dunkel). Beim Nebenbutton ändern sich so Schrift und Rahmen, und seine Fläche bekommt eine blasse Tönung. Mit [mehr Kontrast](/marke/farben#mehr-kontrast) wird der Rahmen des Nebenbuttons außerdem nach innen doppelt so breit (Vorschlag D&#8209;088). Nur bei Geräten mit Maus. |
 | Gedrückt | Der Button sinkt um einen Pixel nach unten, nur wenn Bewegung erlaubt ist |
 | Fokus | Zweifarbiger Fokusrahmen: 3&#8239;px breite Linie in Neutral 950 mit gelbem Saum, im dunklen Modus umgekehrt (gelbe Linie, dunkler Saum). In den Kontrastmodi von Windows eine Linie in der Hervorhebungsfarbe des Systems, 2&#8239;px vom Button entfernt (Entscheidung D&#8209;067). |
 | Nicht verfügbar | Grau statt in der Aktionsfarbe, ohne Wirkung unter dem Mauszeiger, Mauszeiger „nicht erlaubt“, mit sichtbarer Begründung. Ein Aufruf ist ein Link und hat diesen Zustand nicht. |
@@ -154,11 +154,11 @@ Der Fokusrahmen reicht 6&#8239;px über den Rand des Buttons hinaus. Liegt der B
 Ein Button, der gerade nicht funktioniert, sagt, warum. Ein grauer Button ohne Erklärung lässt Menschen ratlos zurück. Deshalb gilt:
 
 - Nimm lieber `aria-disabled="true"` als `disabled`. Der Button bleibt dann mit der Tastatur erreichbar, und Screenreader lesen ihn und seine Begründung vor. Mit `disabled` überspringt die Tastatur den Button, und die Begründung geht verloren.
-- Schreib die Begründung sichtbar neben den Button und verknüpfe sie mit `aria-describedby`.
+- Schreib die Begründung sichtbar zum Button und verknüpfe sie mit `aria-describedby`. In einer Zeile mit Buttons (`.actions`) steht sie unter der ganzen Zeile, in der Farbe von Hilfetexten (Vorschlag D&#8209;078).
 - Mit `aria-disabled` muss das Skript die Aktion selbst verhindern. Das Attribut allein blockiert nichts.
 - Oft ist es besser, den Button aktiv zu lassen und beim Absenden zu erklären, was fehlt. Das ist bei Formularen der Normalfall. Nicht verfügbar ist ein Button nur, solange etwas fehlt, das die Person nicht selbst ändern kann, etwa die Verbindung zum Internet.
 
-<figure class="example"><div class="example-stage"><div class="stack"><p><button type="button" class="button" aria-disabled="true" aria-describedby="button-grund-beispiel">Nachricht senden</button></p><p id="button-grund-beispiel">Gerade gibt es keine Verbindung zum Internet. Sobald sie wieder steht, kannst du die Nachricht senden.</p></div></div><figcaption class="example-caption">Nicht verfügbar mit sichtbarer Begründung, die mit dem Button verknüpft ist.</figcaption></figure>
+<figure class="example"><div class="example-stage"><div class="actions"><button type="button" class="button" aria-disabled="true" aria-describedby="button-grund-beispiel">Nachricht senden</button><p id="button-grund-beispiel">Gerade gibt es keine Verbindung zum Internet. Sobald sie wieder steht, kannst du die Nachricht senden.</p></div></div><figcaption class="example-caption">Nicht verfügbar mit sichtbarer Begründung, die mit dem Button verknüpft ist.</figcaption></figure>
 
 Alle drei Arten von Buttons werden grau, wenn sie nicht verfügbar sind. Der Hauptbutton bekommt die hellgraue Fläche und den grauen Rahmen eines nicht verfügbaren Text Fields. Nebenbutton und leiser Button bekommen graue Schrift und einen grauen Rahmen oder eine graue Unterstreichung. Die Form bleibt, damit man den Button wiedererkennt.
 
@@ -274,9 +274,9 @@ Die Klassen liegen im Paket `@digitale-barrierefreiheit/css`. Sie funktionieren 
 | `.file-link` mit `.file-link-details` | Zusatz für Aufrufe zu einer Datei: Symbol „Herunterladen“ statt des Pfeils, Format und Größe in Regular |
 | `.button-backward` | Zusatz: am Anfang abgerundet, für Aktionen zurück; beim Aufruf zeigt der Pfeil zurück und steht vor dem Text |
 | `.button-nondirectional` | Zusatz für Buttons: an beiden Enden abgerundet, für Aktionen ohne Richtung (nicht der Standard). Nie beim Aufruf, denn er führt immer irgendwohin. |
-| `.actions` | Reihe aus Buttons und Aufrufen, bricht auf schmalen Bildschirmen um |
+| `.actions` | Reihe aus Buttons und Aufrufen, bricht auf schmalen Bildschirmen um. Ein `<p>` darin sagt, warum etwas nicht verfügbar ist, und erscheint unter der ganzen Reihe (Vorschlag D&#8209;078). |
 | `aria-disabled="true"` | Nicht verfügbar (bevorzugt), mit `aria-describedby` auf die Begründung |
-| `disabled` | Nur wo `aria-disabled` nicht geht, etwa in einem `<fieldset disabled>`: Die Tabulatortaste überspringt den Button dann. Die Begründung steht trotzdem sichtbar daneben (Entscheidung D&#8209;071). |
+| `disabled` | Nur wo `aria-disabled` nicht geht, etwa in einem `<fieldset disabled>`: Die Tabulatortaste überspringt den Button dann. Die Begründung steht trotzdem sichtbar dabei (Entscheidung D&#8209;071). |
 | `aria-busy="true"` | Lädt: Ring vor der Beschriftung (nur `.button`) |
 
 Steht in der Beschriftung ein weiteres Element, etwa ein Wort mit `lang`, setzt du die ganze Beschriftung in ein `<span>`. Sonst rücken ihre Teile auseinander.
@@ -338,18 +338,20 @@ Steht in der Beschriftung ein weiteres Element, etwa ein Wort mit `lang`, setzt 
 </button>
 
 <!-- Nicht verfügbar, mit Begründung -->
-<button
-  type="button"
-  class="button"
-  aria-disabled="true"
-  aria-describedby="grund">
-  Nachricht senden
-</button>
-<p id="grund">
-  Gerade gibt es keine Verbindung zum Internet.
-  Sobald sie wieder steht, kannst du die
-  Nachricht senden.
-</p>
+<div class="actions">
+  <button
+    type="button"
+    class="button"
+    aria-disabled="true"
+    aria-describedby="grund">
+    Nachricht senden
+  </button>
+  <p id="grund">
+    Gerade gibt es keine Verbindung zum Internet.
+    Sobald sie wieder steht, kannst du die
+    Nachricht senden.
+  </p>
+</div>
 
 <!-- Lädt -->
 <button type="submit" class="button" aria-busy="true">
@@ -533,7 +535,7 @@ DbfButton(
 - Die Beschriftung verwendet einen Textstil in `sp` und darf umbrechen. Der Button wächst mit der Schriftgröße bis 200&#8239;%.
 - Mit dem Fokus, etwa über eine Tastatur, zeigt der Button den Fokusrahmen wie im Web (Entscheidung D&#8209;021). Das ist eine Linie in `focusInner` von 3&#8239;dp (`DbfTokens.Sizes.focusOutline`) mit einem Saum in `focusOuter` bis 6&#8239;dp (`DbfTokens.Sizes.focusHalo`).
 - `loading = true` zeigt den Ring aus dem Logo und setzt `Modifier.semantics { stateDescription = "Wird geladen" }`. Klicks werden ignoriert. Der Ring dreht sich höchstens 5 Sekunden lang; ist „Animationen entfernen“ in den Bedienungshilfen aktiv, steht er von Anfang an still. Was passiert, meldet ein Statustext mit `liveRegion = LiveRegionMode.Polite`.
-- `disabledReason` macht den Button nicht verfügbar und zeigt die Begründung sichtbar unter ihm, wie `disabledReason` in Vue. Einen Parameter `enabled` gibt es bewusst nicht. Der Button bleibt fokussierbar, nimmt keine Klicks an und bekommt `Modifier.semantics { disabled() }` und die Farben `surfaceDisabled`, `border` und `textMuted`. Die Begründung folgt ihm in der Lesereihenfolge. Wie TalkBack beides ansagt, ist auf einem Gerät noch zu prüfen.
+- `disabledReason` macht den Button nicht verfügbar und zeigt die Begründung sichtbar unter ihm, wie `disabledReason` in Vue. Einen Parameter `enabled` gibt es bewusst nicht. Der Button bleibt fokussierbar, nimmt keine Klicks an und bekommt `Modifier.semantics { disabled() }` und die Farben `surfaceDisabled`, `borderDisabled` und `textDisabled`. Die Begründung folgt ihm in der Lesereihenfolge. Wie TalkBack beides ansagt, ist auf einem Gerät noch zu prüfen.
 - Ein Symbol neben der Beschriftung steht in `content`: ein `Icon` mit `contentDescription = null` vor dem `Text`, für den nächsten Schritt dahinter, 8&#8239;dp entfernt. Es ist 1,25&#8209;mal so groß wie die Schrift, also in `sp` gemessen, und wächst mit ihr.
 
 ```kotlin
@@ -616,7 +618,7 @@ DbfIconButton(.close, label: "Schließen") { dismiss() }
 | `--dbf-link-underline`, `--dbf-link-underline-hover`, `--dbf-link-underline-offset` (über `link-underline` und `link-underline-hover`) | Unterstreichung des leisen Buttons: Stärke, Stärke beim Darüberfahren und Abstand zur Grundlinie |
 | `--dbf-color-role-border-control` | Rahmen des Nebenbuttons |
 | `--dbf-tint-hover` | Deckkraft der Tönung des Nebenbuttons unter dem Mauszeiger |
-| `--dbf-color-role-surface-disabled`, `--dbf-color-role-border`, `--dbf-color-role-text-muted` | Nicht verfügbar: Fläche des Hauptbuttons, Rahmen, Schrift |
+| `--dbf-color-role-surface-disabled`, `--dbf-color-role-border-disabled`, `--dbf-color-role-text-disabled` | Nicht verfügbar: Fläche des Hauptbuttons, Rahmen, Schrift |
 | `--dbf-color-role-focus-inner`, `--dbf-color-role-focus-outer` | Fokusrahmen |
 | `--dbf-radius-button-end` | Rundung am Ende (beziehungsweise am Anfang oder an beiden Enden): die halbe Mindesthöhe |
 | `--dbf-border-control` (über `border-control`) | Rahmenstärke 2&#8239;px |

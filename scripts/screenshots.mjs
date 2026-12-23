@@ -46,6 +46,9 @@ const TYPES = {
 const VARIANTS = [
   { name: 'light-wide', scheme: 'light', width: 1440 },
   { name: 'dark-wide', scheme: 'dark', width: 1440 },
+  // For people who have asked their device for more contrast (D-088).
+  { name: 'light-more-contrast', scheme: 'light', width: 1440, contrast: 'more' },
+  { name: 'dark-more-contrast', scheme: 'dark', width: 1440, contrast: 'more' },
   { name: 'light-narrow', scheme: 'light', width: 320 },
   { name: 'dark-narrow', scheme: 'dark', width: 320 },
   // Print at the printable width of A4 (210 mm less the browser's margins of about 10 mm).
@@ -114,6 +117,7 @@ try {
     const context = await browser.newContext({
       viewport: { width: variant.width, height: 900 },
       colorScheme: variant.scheme,
+      contrast: variant.contrast ?? 'no-preference',
       // Emulated per context: page.emulateMedia does not apply the forced palette reliably.
       forcedColors: variant.forced ? 'active' : 'none',
     })

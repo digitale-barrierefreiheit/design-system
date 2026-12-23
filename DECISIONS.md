@@ -7,7 +7,7 @@ Since 2026-12-22 the components carry English names (D-076). Older entries keep 
 | ID | Date | Status |
 | --- | --- | --- |
 | D-001 – D-012 | 2026-12-17 | decided by the association |
-| D-013 – D-021 | 2026-12-17 | proposed by the agent; decided at Review 1 (D-014, D-015, D-017 – D-021 as proposed; D-013 changed by D-031; D-016 replaced by D-026) |
+| D-013 – D-021 | 2026-12-17 | proposed by the agent; decided at Review 1 (D-014, D-015, D-017 – D-021 as proposed; D-013 changed by D-031; D-016 replaced by D-026); D-017 with an exception for headings in apps, decided on 2026-12-23 |
 | D-022 – D-028 | 2026-12-17 | decided by the association (feedback on the first draft) |
 | D-029 | 2026-12-17 | proposed by the agent; revised on 2026-12-18 after Review 1; decided at Review 1b on 2026-12-18 (print and PDF only) |
 | D-030 – D-039 | 2026-12-17 | decided by the association at Review 1 (D-039 confirmed on 2026-12-22: no change to the website before the design system is complete; the agent asks nothing about it until then; since 2026-12-23 with one exception, its sitemap, which follows the pages of the manual) |
@@ -20,26 +20,28 @@ Since 2026-12-22 the components carry English names (D-076). Older entries keep 
 | D-059, D-060 | 2026-12-18 | decided by the association (the open questions of the typography page; D-060 as the agent recommended) |
 | D-061, D-062 | 2026-12-19 | proposed by the agent; decided by the association on 2026-12-19 (D-061 as proposed; D-062 with the association's own wording of the label) |
 | D-063 | 2026-12-19 | decided by the association (the licence questions left open by D-057) |
-| D-064 | 2026-12-19 | proposed by the agent in batch 2a of M2 (the association's wish for a switch at Review 1b); decided by the association on 2026-12-19, as built (a three-part button as an alternative to try, proposed in D-075) |
+| D-064 | 2026-12-19 | proposed by the agent in batch 2a of M2 (the association's wish for a switch at Review 1b); decided by the association on 2026-12-19, as built (a three-part button as an alternative to try, proposed in D-075); on 2026-12-23 item 4 changed for the association's app, which offers the choice on iOS as well |
 | D-065 | 2026-12-19 | proposed by the agent in batch 2a of M2 (accessibility review of the code samples); decided by the association on 2026-12-19 ((b), as recommended) |
 | D-066 | 2026-12-19 | proposed by the agent in batch 2a of M2 (the link component); decided by the association on 2026-12-19, as recommended (item 4 recorded as D-073) |
 | D-067 | 2026-12-19 | proposed by the agent in batch 2a of M2 (the focus indicator in contrast themes, built with the link component); decided by the association on 2026-12-19 ((a), as recommended) |
 | D-068 | 2026-12-19 | proposed by the agent in batch 2a of M2 (the text field); decided by the association on 2026-12-19 (as recommended, by guidelines and research: (d) with „freiwillig“, and (a)) |
 | D-069 | 2026-12-19 | proposed by the agent in batch 2a of M2 (corners of controls, after the brand review of the checkbox); decided by the association on 2026-12-19 ((a), as recommended) |
-| D-070, D-071 | 2026-12-19 | decided by the association (feedback on batch 2a of M2: links into protected areas; disabled and read-only states); D-071 changed on 2026-12-22 for a checked checkbox that is not available (D-078, item 11) |
+| D-070, D-071 | 2026-12-19 | decided by the association (feedback on batch 2a of M2: links into protected areas; disabled and read-only states); D-071 changed on 2026-12-22 for a checked checkbox that is not available (D-078, item 11); on 2026-12-23 color roles of its own for what is not available, and a repair on the emphasis band |
 | D-072 | 2026-12-19 | proposed by the agent in batch 2a of M2 (the association's wish for cards with a shadow); decided by the association on 2026-12-19 (the quiet shadow; emphasis cards joined or apart; cards with a shadow also without a link) and on 2026-12-22 (the frame under a pointer, the dark edge of emphasis cards, the name „schlichte Karte“ and three rules) |
 | D-073 | 2026-12-19 | decided by the association (D-066, item 4): the focus of links in running text, replacing D-021 there |
 | D-074 | 2026-12-19 | decided by the association on 2026-12-19 (one concept for the state „on“, checkboxes and radio buttons, a blue fill inside the frame, the symbol kept, the check mark the author's choice) and on 2026-12-22 (the names, the check mark by default, symbols and words in a group, forms, the Enter key and the other rules); item 12 replaced by the gray fill of D-078 (item 1, decided on 2026-12-22) |
 | D-075 | 2026-12-19 | proposed by the agent in batch 2a of M2; decided by the association on 2026-12-22 (the compact switch in the header, an exception to D-048 for its three symbols); on the same day extended to every website of the association that has both modes (D-078, item 10) |
 | D-076 | 2026-12-22 | proposed by the agent (the association's question whether components keep their English names); decided by the association on 2026-12-22 (English names for all); on the same day Data Table and Tree moved to the composite components, after a question of the association |
 | D-077 | 2026-12-22 | proposed by the agent (the association's question whether links in running text can take the focus ring of the navigation); decided by the association on 2026-12-22 (as built); replaces D-073 on websites and, for these links, the outline of D-067 in contrast themes |
-| D-078 | 2026-12-22 | proposed by the agent (details of toggle buttons and segmented buttons that follow from the answers to D-074); partly decided by the association on 2026-12-22 (1 the gray fill, 10 the switch for light and dark mode on every website, 11 checkboxes with the gray fill); 2 to 9 and 12 to 14 open |
+| D-078 | 2026-12-22 | proposed by the agent (details of toggle buttons and segmented buttons that follow from the answers to D-074); partly decided by the association on 2026-12-22 (1 the gray fill, 10 the switch for light and dark mode on every website, 11 checkboxes with the gray fill); 2 to 9 and 12 to 16 open |
 | D-079 | 2026-12-22 | decided by the association on 2026-12-22 (code samples highlighted by grammar, own names in a color of their own, and the colors as the agent proposed them) |
 | D-080 | 2026-12-22 | partly decided by the association on 2026-12-22 (pictures of people drawn or generated, no photos for now; a disability is never the showpiece of a picture; AI pictures may show people with disabilities, compared with real photos of their aids where nobody who lives with the disability can be found to check them; a symbol for sign language may be drafted); both first drafts of the symbol rejected and the third, two solid hands, adopted by the association on the same day and used from now on, before people who sign have tested it; where else it stands, what comes first in pictures and the rules for AI pictures proposed by the agent |
-| D-081 | 2026-12-22 | proposed by the agent in batch 2b of M2 (Text Area, Dropdown, Error Summary, Switch); partly decided by the association on 2026-12-22 (2 the page draws the open list of a dropdown, 17 the switch without a check mark by default and with one as a variant, 18 the switch before its words, at the end of the row possible, 24 the check mark with round ends; and for people who have asked their device for more contrast every switch that is on shows its check mark); the other items open |
+| D-081 | 2026-12-22 | proposed by the agent in batch 2b of M2 (Text Area, Dropdown, Error Summary, Switch); partly decided by the association on 2026-12-22 (2 the page draws the open list of a dropdown, 17 the switch without a check mark by default and with one as a variant, 18 the switch before its words, at the end of the row possible, 24 the check mark with round ends; and for people who have asked their device for more contrast every switch that is on shows its check mark) and on 2026-12-23 (a notice that appears after an action comes into view by itself, one that appears on its own never moves the page); the other items open |
 | D-082 | 2026-12-22 | proposed by the agent (which group of the overview a component stands in), after a question of the association (D-076) |
 | D-083 | 2026-12-22 | decided by the association on 2026-12-22 (the library of Vue and Nuxt components, the names of both packages, its components in the examples of the manual, scripts of components rather in the library than here; the online build fetches it from GitHub, the four scripts of the manual go, and those who build the library write the scripts for the navigation); proposed by the agent: always the newest state of the library, the order of a change, the scripts of later components, and TypeScript 6; its demo and npm are open |
 | D-084 | 2026-12-22 | proposed by the agent in batch 2b of M2 (Disclosure, Accordion, Navigation, Breadcrumbs); partly decided by the association on 2026-12-23 (2 the sign right behind the words, at the end of the row as a variant, 9 at most one section of an accordion open, several as a variant, 12 the bar of the current page below its word, 27 the names „Breadcrumbs“ and „Pagination“); the other items open |
+| D-088 | 2026-12-23 | decided by the association on 2026-12-23 (the design system adds colors with more contrast, which an app can also switch on itself; the colors of what a picture showed, among them what is not available); proposed by the agent: all other colors, what changes beyond colors, who sees them; open: whether our websites get a switch for them |
+| D-089 | 2026-12-23 | decided by the association on 2026-12-23 (the text size of an app adds to that of the device); how people choose it is open |
 
 ## Decided
 
@@ -126,6 +128,8 @@ Replaced by D-026 on 2026-12-17.
 Text on screen is not hyphenated automatically (`hyphens: manual`, soft hyphens where needed), as on the website: browser hyphenation in German is uneven and splits words that screen-reader users and people with dyslexia read worse. Print hyphenates with care (minimum 3 + 3 letters, at most two consecutive lines). **Alternative from the research:** `hyphens: auto` with `lang="de"` for narrow columns.
 
 Decided by the association at Review 1 on 2026-12-17, as proposed.
+
+**Exception for headings in apps, decided by the association on 2026-12-23.** Its answer to the agent that works on its app was "ok". The agent of the design system asked again, because the answer goes against this entry ("Long words in app headings may be hyphenated automatically (so far never on screens)"), and the association confirmed it ("yes"). At the size of a title, „Behindertengleichstellungsgesetzes“ takes about 630 dp, almost twice the 320 dp between the margins of a phone, and broke between any two letters, without a hyphen (`research/app-requirements.md`, No. 6). Websites and all other text in apps stay as they are. Open, with the frames of apps in batch 2c: whether the titles of cards, notices and rows count as headings here, and how short a part of a word may be.
 
 ### D-018 Class names without prefix
 
@@ -452,6 +456,8 @@ Sources: Apple, Human Interface Guidelines: [Dark Mode](https://developer.apple.
 
 **Decided by the association on 2026-12-19** ("Current style is ok. If you want to try a (compacted) alternative, it could be a three-parted button (rounded on left and right side; so in fact it is a joint button of left directional, not rounded and right directional button). First (left) part would be a sun icon, second (middle) part a system icon and third (right) part an moon icon."): the switch as built. Items 1 to 4 as proposed; item 7: disclosure buttons stay square, like the summaries of the navigations, and the accordion of batch 2b follows them. Items 5 and 6 – the privacy notices and whether the website takes over the switch – are left for the handover in Milestone 4 (D-039). The association offers a compact alternative to try: one control of three joined parts – a sun for „Hell“, a symbol of the device for „Wie dein Gerät“ and a moon for „Dunkel“ – rounded at its two outer ends, like a backward button, a square button and a forward button joined into one (D-026).
 
+**Item 4 changed for the association's app, decided by the association on 2026-12-23.** The app offers the choice between light and dark mode on iOS as well. The answer to the agent that works on the app: "We want to have the setting on both platforms. So we should keep it. Apple accepted it in review." The agent of the design system asked again, because the answer goes against item 4, and the association confirmed it ("yes"). It names this app only: whether other iOS apps may offer the choice too is open.
+
 ### D-065 Long lines in code samples: scroll or wrap
 
 **Proposal** (from the accessibility review of the code samples in batch 2a). Now a line longer than its sample scrolls sideways inside the sample; the page itself never does. A block that scrolls is a named region in the tab order („Codebeispiel in HTML, Abschnitt „Varianten““), so that keyboard users can scroll it with the arrow keys; a block with nothing to scroll is not. On paper, code wraps. Since the lines of the samples were kept to about 60 characters, 5 of the manual's 68 blocks scroll at 1024 px and 4 at 1440 px (before: 45 and 21); at 320 CSS px 67 still do, many almost line by line (measured on 2026-12-19). The question is now mainly one of phones and enlarged text. WCAG 1.4.10 exempts content that needs two dimensions, such as data tables; code is not among its examples. Readers with a screen magnifier or on a phone see the start of each line, and only a cut letter shows that it goes on: the line at the edge that wide tables show would double the frame of a sample.
@@ -570,6 +576,13 @@ Applied on the pages „Button“, „Link“, „Textfeld“, „Checkbox“, �
 
 Applied later the same day, after the second round of the critics: the examples no longer show a fully booked workshop, an offer that the association does not make, but the deadline of the statute for additions to the agenda of the general assembly (§ 13 (3)); a real case of the association can replace it. A disabled primary button and a checked disabled checkbox keep the surface `surface-disabled` with the frame `border` instead of a fill in the color of separators, on which muted text reached only 4.1 : 1; their words now reach 6.5 : 1 in light mode and 7.6 : 1 in dark mode. In contrast themes disabled buttons take `GrayText` like fields, which a rule of the same specificity had prevented.
 
+**Repaired on 2026-12-23,** while the colors with more contrast were built (D-088). On the page everything looks as decided, but for one detail in dark mode: the knob of a switch that is off and not available is a step darker, in the gray that fills one that is on (Neutral 500).
+
+- **Words and frame of what is not available have color roles of their own,** `text-disabled` and `border-disabled`, with the grays that they had before. They had shared the roles of secondary text and of lines, which get stronger with more contrast (D-088, item 8).
+- **On the emphasis band a button that is not available could not be read:** white words on the pale gray, 1.2 : 1. Those who build the libraries for Android and iOS had found it as well. There such a button has no fill now, and its words are gray: 5.8 : 1, in dark mode 7.6 : 1.
+- **On the calm band and in notices the words of such a button are gray again.** They had taken the color of running text there, as secondary text does, and looked as if people could use the button.
+- **Open:** the words of a quiet button that is not available differ from those of one that is by their hue alone (blue and gray, 1.0 : 1 on the page). The reason beside the button says it in words, as this entry asks. A dashed underline would show it without a color (a11y-auditor). It is not built, because the association knows the present look.
+
 ### D-073 The focus of links in running text: a fill
 
 Decided by the association on 2026-12-19 (D-066, item 4 (b): "We follow your recommendation / scientific approaches"). It replaces D-021 for links in running text on websites; D-021 stays for every other element. A link in running text shows its focus as a fill instead of the ring: Neutral 950 with yellow text on light surfaces, yellow with Neutral 950 text on dark ones – in dark mode and on the emphasis band – (14.2 : 1), its underline in the color of its text. The fill stays within the link, so punctuation right before and after it stays readable; the ring covered it while the link had the focus, and in the manual 233 of 289 links in running text are followed directly by punctuation (D-066). The fill turns the whole box of the link from the color of the surface to a color of high contrast and so meets 2.4.13 as the ring does. A link that wraps fills each of its lines. Contrast themes drop fills: there the outline of D-067 marks the link. Links in link lists, calls to action, buttons, cards and every other element keep the ring. The base styles of the CSS package define both forms once, and components change neither. In Compose, links in running text show the same fill (D-066, item 3).
@@ -610,6 +623,8 @@ Sources: Pickering (2018): [Cards](https://inclusive-components.design/cards/), 
 2. The edge of emphasis cards that stand apart stays Blue 800 in dark mode.
 3. The card with a shadow is called „schlichte Karte“, with D-076 „schlichte Card“, the counterpart of „betonte Card“; its class stays `.card-raised`.
 4. The three rules hold: only emphasis cards join; on one page all cards with a shadow lead to another page or none does; and a page shows at most one list of emphasis cards, never directly beside the emphasis band.
+
+**Repaired on 2026-12-23** (D-088): on paper an emphasis card has a gray line around it. For people who have asked their device for more contrast it was missing, because the frame in the card's own surface also went to the printer, where that surface is white. This frame is for screens only now. With more contrast the gray frames of cards take the role `border`, in the same two grays as before.
 
 ### D-074 Switch buttons and their „on“ state
 
@@ -889,6 +904,10 @@ Found on the way, for those who build the library:
 
 Open: the demo below `/demo/`, and npm with the first release.
 
+**On 2026-12-23** those who build the library put the components of D-084 on GitHub and settled three of the four points above: what people choose before the scripts have arrived stays, also after „Zurück“; a label of plain text has no `<span>` any more; and the package exports `goToField()`. So the manual now takes `goToField()` from the package. The accordions that people can use on the page of the Accordion and the first example on the page of the Navigation are components. They look as before, pixel by pixel, in light and dark mode, at 320 px, on paper and in a contrast theme; only the headings inside three examples moved up by one level, because the interface of the component ends at level 4. The script that held a clicked title in its place there (`docs/.vitepress/theme/accordion-titles.ts`) is gone. The fourth point, the notice, is to be decided (D-081).
+
+What they find in our pages and in the CSS stands in `research/vue-library-findings.md`, each finding with the page or the decision that settled it.
+
 ## Proposed
 
 Proposals wait for the association's decision at the next milestone review.
@@ -940,6 +959,16 @@ Items 2 to 9 stood in the report as one question, which got no answer: they stay
 12. **The switch in words.** On touchscreens no tooltip shows the names of the three symbols, so every website with the switch also explains them in words, for example in its accessibility statement; the manual does so on the page „Farben“.
 13. **The place of the switch:** at the end of the header, as in the manual, so that people find it in the same place everywhere.
 14. **Hints of checkboxes that change while the page is open** stand in a status region, as (7) proposes it for segments.
+
+**Proposed on 2026-12-23,** with the findings of those who build the library for Vue (`research/vue-library-findings.md`, No. 4 and 5), marked on the pages:
+
+15. **The hint of a toggle button that is not available stands below its whole row,** on a line of its own. Until now it was one more item of the row: between two buttons nobody saw to which of them it belongs.
+    - It stands 8 px from the row, half of what stands between two buttons, in the color of hints. So it reads as a remark on the row and not as its next item (design-critic; the first build had 16 px and the color of text).
+    - Its place does not say to which button it belongs, so its words do: they name what is not available, as in „Die Audiodeskription zu diesem Video entsteht noch.“
+    - Several hints stand each on a line of its own, in the order of the buttons. With different reasons each begins with the words of its button: „Untertitel: Sie entstehen noch.“ One that holds for several buttons stands once.
+    - In a row narrower than 10 rem every button has a line of its own, and the hint stands directly below its button.
+    - A hint holds no link. In the HTML it keeps its place right behind its button, where screen readers come to it, and one for several stands at the end of the row; the CSS moves them. The focus would jump below the row and back.
+16. **What says why something else is not available looks the same** (design-critic): 8 px below, in the color of hints. That holds below a segmented button, in a form or not, and below a row of buttons that start an action (`.actions`). Until now the hint touched the segmented button in a form. Elsewhere it stood 24 px away in the color of text. Paper leaves such a hint out together with its buttons.
 
 ### D-080 Pictures of people: drawn or generated
 
@@ -1088,6 +1117,33 @@ What the agent concludes from it (proposed):
 
 Also proposed, found with the form that people can send on the page of the Error Summary: **a notice about a whole form,** such as a lost connection, is as wide as the fields, so that both end on one edge, and the empty region that waits for it takes no room; and **a notice that appears after an action,** wherever it stands, is brought into view by the script if it is not fully in the window, as item 22 asks below a switch – first the button or field with which people started the action, then the notice, so that both are in view where the window holds both; one that appears by itself, such as when the connection breaks, moves nothing, because whoever is typing would lose the place; if it is still there when people send the form, the page scrolls to it then. In apps the same holds. In this form it lay out of sight on a phone: when everything is right, the summary and the messages above the button go, and button and notice move up by their height (design-critic, 2026-12-22).
 
+**To decide, proposed on 2026-12-23: a notice that appears while people use a page comes into view by itself.** This changes who does what the last paragraph asks for, not what people see. It comes from the findings of those who build the library for Vue (`research/vue-library-findings.md`, No. 1): `DbfNotice` cannot know whether an action came before it. So it scrolls by itself only below a switch; everywhere else each app has to write the calls, and where somebody forgets them, people on a phone do not learn that something has failed. The agent takes up what the library recommends:
+
+1. **By itself is the usual case.** As soon as a notice opens on a page that people already use (`v-model:open` becomes `true`), the component scrolls, first to the field with the focus, or else to the button that people have pressed last, and then to the notice. It remembers the button when it is pressed, because Safari gives it no focus. A notice that is there when the page loads scrolls nothing.
+2. **A notice that appears on its own says so,** such as one about a lost connection, with a prop that is off by default (`unprompted`). The page then stays where it is, because whoever is typing would lose the place.
+3. **With every attempt the app closes the notice, and opens it again if that fails too.** Screen readers read a status region again only when something in it changes. This replaces the rule that the page scrolls to a notice that is still there when people send the form: it closes then and opens anew. The agent adds that it opens without `unprompted` then, because now an action came before it.
+
+The a11y-auditor supports it and names conditions, which are part of the proposal:
+
+- **Only the answer to the last action comes into view.** The component forgets the button as soon as people type, scroll or press something else; a notice that opens after that leaves the page where it is. A field in which somebody types always wins: if it and the notice do not fit into the window together, nothing scrolls.
+- **The page moves only if the notice is out of view,** at once and without sliding (`behavior: 'instant'`), and never behind an open dialog. Of a notice higher than the window it shows the beginning.
+- **To close and to open need a moment between them,** or screen readers notice no change. A notice stays open while a button inside it is at work.
+- **While an app is being developed, the component warns** when a notice opens without `live`, because screen readers would say nothing then.
+- **A notice belongs right below the control that it answers.** The less the page has to move, the less anybody loses the place.
+
+Open: a notice with `unprompted` can stay out of sight on a phone. Screen readers read it out, but people who look at the page learn nothing of it. A short line at the edge of the window that leads to the notice could tell them; nothing of that is designed yet.
+
+For it: nobody can forget it. And to forget `unprompted` does less harm than to forget the calls: as soon as somebody types, the component has forgotten the button, and the page stays where it is. Against it: the page moves without the app having asked for it. The alternative is a prop with the event or the button. It is more exact, but every app would have to pass it on, and nothing shows that one has forgotten it.
+
+The agent recommends it. Once it is decided, the page of the Notice names the prop, the special case below a switch and the calls in the form of the manual go, and those who build the libraries for Android and iOS check whether their notices can do the same. Until then the pages stay as they are.
+
+**Decided by the association on 2026-12-23** ("yes"). The question, with a picture of a form on a phone whose button is out of view after a failed attempt: "Should a message that appears after a tap scroll into view by itself?" The agent recommended yes "for all websites and apps. Messages that appear on their own would not move the page."
+
+- **A notice that appears after an action comes into view by itself,** together with the button or field that has started the action, as far as the window holds both. That goes for every website and every app of the association.
+- **A notice that appears on its own never moves the page.**
+
+How the components do it stays a proposal: the three points above with the name `unprompted`, and the conditions of the a11y-auditor. The pages mark the rule as decided. The prop follows on the page of the Notice, then in the libraries.
+
 ### D-082 The group that a component stands in
 
 **Proposal** (2026-12-22, from the association's question about Data Table and Tree, D-076; `docs/komponenten/index.md` follows it): the overview groups components by what people do with them. One that shows contents, takes input and triggers actions at once stands under „Zusammengesetzte Komponenten“. A table that people only read is no component but a brick for pages (`table-scroll`). Tabs, Carousel and Toolbar stay in the groups in which the association has put them: people use them to see one part of a content at a time, or to find several buttons in one place. ARIA alone does not decide it, because it also counts tabs and a group of radio buttons among the composite widgets.
@@ -1171,3 +1227,56 @@ What the agent concludes from the answers (proposed):
 - **Names:** the class `accordion-icons-at-end` on the accordion; `multiple` and `iconsAtEnd` on `DbfAccordion` in Vue; `allowsMultiple` on `DbfAccordion` in SwiftUI.
 
 Not taken up: a button that opens all sections of an accordion at once. GOV.UK has one, and the Nielsen Norman Group recommends it. On paper all sections print anyway, and in newer browsers the search in the page opens closed ones by itself. It can come when an accordion of the association needs it. Groups in the chapter menu of this manual, whose list is long on a phone, are an idea for batch 2c.
+
+**Proposed on 2026-12-23,** with the findings of those who build the library for Vue (`research/vue-library-findings.md`, No. 2 and 3), measured in the engines of Chrome, Firefox and Safari and marked on the page of the Navigation. Both belong to a column that stays beside the text (item 22):
+
+- **Room at its end.** At the top of a page such a column begins below the header, so it reaches below the window by as much, and its last entries could not scroll into view. Item 22 promised that the current one is in view when the page loads; for the last entries that did not hold. A script measures the difference and writes it into `--dbf-list-room`, and `navigation-beside` adds that room at the end of the column. Until now only the manual had the rule, in CSS of its own.
+- **An entry with the focus shows as a whole,** with its focus ring. Firefox scrolls only to what is completely out of sight and cut off up to 14 of its 44 px. The script calls `scrollIntoView({ block: 'nearest' })`, as that of the manual did already.
+
+In the examples of the manual the component of the library now does what item 9 asks of a script; the page still prints one for websites without Vue.
+
+### D-088 Colors with more contrast
+
+**Decided by the association on 2026-12-23,** after the needs of its app (`research/app-requirements.md`, No. 5): "the design system adds colors with more contrast (No. 5)". No. 5 asks for colors "that an app can also switch on itself".
+
+What the agent concludes from it (**proposed**, built on the same day; `docs/marke/farben.md`, section „Mehr Kontrast“, with a picture of both sets and a table of the most important values):
+
+1. **Colors change, the layout does not.** Light and dark mode each have a second set of color roles for screens: 30 of the 65 roles change in light mode, 24 in dark mode (`tokens/semantic/light-more-contrast.tokens.json` and `dark-more-contrast.tokens.json`). Layout, sizes and symbols stay. On paper there is one set, and contrast themes decide alone, as they do between light and dark (D-064).
+2. **How strong they are.** Running text reaches at least 13 : 1, all other words at least 9 : 1, lines and shapes at least 4.5 : 1, on every surface, and none of them gets weaker than usual (tested). Three things stay below that on purpose: words on the marker and the segment of the ring on the emphasis band (item 3), and what is not available (item 8). On our scales that is one step for links, buttons and secondary text (in light mode from 7.7 to 10.8 : 1), two for the frames of controls (from 5.1 to 10.8) and three for lines and the frames of cards (from 1.9 to 5.1). What is quiet otherwise moves furthest, because our text is strong already. This comes close to what Google asks for at the highest level of Material 3 or exceeds it, except for running text, which Material turns black or white.
+3. **What stays.**
+   - The page and all other surfaces, except the emphasis surface in light mode: its words are white already, so it turns from Blue 800 to Blue 900. In dark mode the page never gets black and running text never white, because light letters can blur on black (`research/color-contrast.md`, sections 2.4 and 3.3).
+   - The colors of warnings, success, information and „Wichtig“. On the page they have at least 6.8 : 1 in light and 9.4 : 1 in dark mode.
+   - The color of errors in dark mode (9.0 : 1). In light mode it moves, because the message of a field is a text in this color: it reaches 10.8 : 1. The others stay so that errors do not come closer to warnings. In light mode the two are 0.124 apart now (OKLab, usually 0.105); if both had moved, it would be 0.088. In dark mode it is 0.125; if both had moved, 0.087.
+   - The marker behind words. In dark mode its words reach 8.3 instead of 7.1 : 1. A darker marker would bring them to 9 : 1, but would stand out from the page by only 1.6 instead of 1.9 : 1.
+   - Focus ring, logo and shadows. Motifs keep their shape and place, and those that take a color role move with it. The segment of the ring on the emphasis band gets a little quieter that way, 1.3 instead of 1.4 : 1.
+
+   One difference gets smaller: visited links lie closer to new ones than usual, 0.047 instead of 0.068 in light and 0.034 instead of 0.049 in dark mode. Both kinds stay underlined.
+4. **Websites follow the device alone** (`prefers-contrast: more`): „Kontrast erhöhen“ in macOS and iOS; on Android the highest of three levels or the setting for high-contrast text, because browsers do not report the others; on Linux the setting of the desktop, in Chromium and Firefox. Windows has no such setting, only contrast themes; whoever uses none sees the usual colors, which reach AAA. A switch of our own, beside the one for light and dark mode, would reach these people too and would be one more control in every header. That is open and belongs to the headers of batch 2c.
+5. **Apps follow the device too,** on Android from the medium level on (`UiModeManager.getContrast()` above 0). EN 301 549 V4.1.1 asks for it in clause 11.7: the user interface of an app "shall follow the values of the user preference settings for documented platform accessibility features". A choice in the app only adds contrast: where the device asks for more, the app shows it, whatever somebody has chosen there.
+6. **What goes beyond colors stays with the components.** Most of them need nothing. Cards and accordions had taken the frame of a text field for their lines; now the role `border` itself is stronger. Cards look as decided in D-072: with more contrast their frames keep Neutral 600 in light and Neutral 400 in dark mode. On the emphasis surface lines reach 5.3 : 1, usually 2.9 in light and 2.8 in dark mode. Four things need more than a color:
+   - Every switch that is on shows its check mark (D-081).
+   - Emphasis cards have a frame in dark mode, and the frame of a card with a link doubles under a pointer (both D-072).
+   - The frames of checkboxes, radio buttons, secondary buttons and switches that are off double under a pointer too. At rest they are so strong now that the color of a pointer hardly differs: 1.3 to 1.6 : 1, usually 2.1 to 2.7 : 1. Around a checkbox, a radio button and a switch the frame grows outward, because check mark, dot and knob stand close inside it (design-critic).
+   - A toggle button that is on gets a second line inside its frame under a pointer, because its fill is almost as dark as that frame, in dark mode almost as light.
+7. **Names.** The sets are called `light-more-contrast` and `dark-more-contrast`, in the outputs for Compose and SwiftUI `LightRolesMoreContrast` and `DarkRolesMoreContrast`. In the CSS the variant `more-contrast:` holds what goes beyond colors, and `roles-light-standard-contrast`, `roles-light-more-contrast` and their two siblings for dark mode keep one set, whatever the device asks for. 14 steps of our scales are new, and four roles: `text-disabled`, `border-disabled`, `emphasis-border` and `emphasis-text-disabled`.
+8. **What is not available stays quiet,** or it looks as if people could use it. In the first build it shared its two roles with secondary text and with lines, and both got stronger: a button that is not available looked almost like one that is (design-critic and a11y-auditor). Now it has roles of its own, whose usual colors are those of D-071.
+   - Its words stay as they are: 7.7 : 1 on the page in light and 9.4 : 1 in dark mode, 6.5 and 7.6 : 1 on their own surface.
+   - Its frame gets stronger, to 3.8 and 4.6 : 1, so that people see where the control stands, but stays weaker than a line. It differs from the frame of an available control by 2.7 to 2.9 : 1, as much as usual.
+   - The gray fill of what is on (D-078) stays as it is, with 5.1 and 4.6 : 1 for the words on it. In the first build it moved by a step for the sake of these words, to 7.7 and 6.6 : 1. But that brought it closer to the blue fill of what is available than usual: 1.4 instead of 1.5 : 1, in dark mode 1.9 instead of 2.0. Now the two are 2.1 and 2.7 : 1 apart, and nobody loses anything compared with the usual colors (design-critic). The other way would have the stronger words. Either way the hint that says why never goes.
+
+The evidence stands in `research/color-contrast.md`, section 2.6. That many people with low vision need more contrast than others is measured; how much a set of colors for them needs is not, so the limits of item 2 are ours. Nobody who uses these settings has tried the colors yet.
+
+To decide: items 2, 3 and 8, with the picture on the page. The agent recommends them as built.
+
+**The colors are decided by the association on 2026-12-23** ("yes"). The question was: "Are the colors right as in the picture? I recommend yes. What isn't available stays quiet on purpose, or it would look usable." The picture showed both sets side by side, in light and in dark mode: a heading, running text with a link and the marker, a line, a text field, a primary and a secondary button, one that is not available, and running text, a line and both kinds of buttons on the emphasis band.
+
+- **Decided** are the colors of these parts, the backgrounds behind them, and that what is not available stays quiet, as items 2, 3 and 8 describe it.
+- **Still proposed** is what the picture did not show, although it follows the same steps: secondary text, visited links, colors under a pointer, status colors, text on yellow, the calm band and notices, code, ornaments and the segment of the ring, and the gray fill of what is on. So are the limits that the tests check (item 2), and items 1 and 4 to 7.
+
+### D-089 The text size of an app
+
+**Decided by the association on 2026-12-23,** after the needs of its app (`research/app-requirements.md`, No. 7): "the app's text size adds to the device's". An app may let people choose a text size of its own. It adds to the one that they have set on their device and never replaces it: who has set large text there sees the same size in the app or a larger one.
+
+People set a size on their device because they need it. EN 301 549 V4.1.1 asks apps in clause 11.7 to follow such settings; an app may offer further values as long as one follows the device (notes 5 and 6). `docs/marke/typografie.md` says it in the section „Schriftgrößen am Bildschirm“.
+
+Open: how people choose the size and in which words, and how the settings for light and dark mode (D-064), contrast (D-088) and text size belong together. That comes with the frames of apps in batch 2c. What is known so far stands in `research/app-requirements.md`, No. 7.

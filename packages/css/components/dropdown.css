@@ -72,12 +72,12 @@
     }
 
     &:disabled {
-      @apply bg-surface-disabled border-border text-text-muted cursor-not-allowed opacity-100;
+      @apply bg-surface-disabled border-border-disabled text-text-disabled cursor-not-allowed opacity-100;
     }
   }
 
   .field-dropdown:has(> :disabled)::after {
-    @apply text-text-muted;
+    @apply text-text-disabled;
   }
 
   /* In a window narrower than 20 rem, as on a phone at 200 % text, the symbol stands below the words:
@@ -155,11 +155,11 @@
            below it – and a hairline, because browsers round where they scroll to –, wherever the window
            holds them together with the field and the margin above it (field.css). In a lower window it keeps
            none, or the question would leave the window. */
-        --dbf-list-room: calc(var(--dbf-list-five) + var(--dbf-list-margins) + var(--dbf-border-hairline));
+        --dbf-list-below: calc(var(--dbf-list-five) + var(--dbf-list-margins) + var(--dbf-border-hairline));
         scroll-margin-block-end: clamp(
           var(--spacing) * 2,
-          (100svh - var(--dbf-list-room) - var(--spacing) * 44) * 999,
-          var(--dbf-list-room)
+          (100svh - var(--dbf-list-below) - var(--spacing) * 44) * 999,
+          var(--dbf-list-below)
         );
       }
 
@@ -239,7 +239,7 @@
         }
 
         &:disabled {
-          @apply text-text-muted cursor-not-allowed;
+          @apply text-text-disabled cursor-not-allowed;
         }
       }
     }

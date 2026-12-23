@@ -32,6 +32,9 @@
   }
 }
 @custom-variant forced (@media (forced-colors: active));
+/* For people who have asked their device for more contrast (D-088): only for what goes beyond colors, because the
+   color roles follow by themselves, on screens. Unlike them the variant also holds on paper and in contrast
+   themes: a rule for screens alone stands in `@media screen` (card.css). */
 @custom-variant more-contrast (@media (prefers-contrast: more));
 
 /*
@@ -375,16 +378,23 @@
  *   on every side, as at a table that scrolls (layout.css): browsers round the two differently where an edge
  *   falls between two pixels, and a faint line, or a dot at each of its ends, would show where nothing
  *   follows.
- * - A script may shorten the box to whole entries (`--dbf-list-height`), so that both lines lie between two
- *   of them, and give the list room at its end (`--dbf-list-room`), which the cover at the bottom spans too.
- *   That of the manual does both (docs/.vitepress/theme/Layout.vue).
+ * - At the top of a page the column begins below the header and reaches below the window, by as much as it
+ *   begins lower than where it sticks: its last entries could not scroll into the window. A script measures
+ *   that and writes it into `--dbf-list-room`. So much room follows the last entry, and the cover at the
+ *   bottom spans it too.
+ * - An entry that takes the focus at the edge comes into the window together with the next one
+ *   (`scroll-padding`): Firefox scrolls only until its words are in view and cuts off the rest.
+ * - A script may also shorten the box to whole entries (`--dbf-list-height`), so that both lines lie between
+ *   two of them. That of the manual does both (docs/.vitepress/theme/Layout.vue).
  */
 @utility navigation-beside {
   --dbf-scroll-edge: linear-gradient(var(--dbf-color-role-border-control), var(--dbf-color-role-border-control));
   --dbf-scroll-cover: linear-gradient(var(--dbf-color-role-background), var(--dbf-color-role-background));
   --dbf-scroll-line: calc(100% - 2 * var(--dbf-border-hairline)) var(--dbf-border-control);
   @apply sticky top-4 self-start max-h-[min(100dvh-2rem,var(--dbf-list-height,100dvh))] overflow-y-auto;
-  @apply -my-2 py-2 -ms-5 ps-5 -me-2 pe-2;
+  @apply -my-2 pt-2 -ms-5 ps-5 -me-2 pe-2;
+  padding-block-end: calc(var(--spacing) * 2 + var(--dbf-list-room, 0px));
+  scroll-padding-block: calc(var(--dbf-target-web) + var(--spacing) * 2);
   overflow-anchor: none;
   background:
     var(--dbf-scroll-cover) top / 100% calc(var(--spacing) * 2) no-repeat local,
@@ -408,7 +418,8 @@
   --dbf-color-role-link: var(--dbf-color-role-calm-link);
   --dbf-color-role-link-hover: var(--dbf-color-role-calm-link-hover);
   --dbf-color-role-link-visited: var(--dbf-color-role-calm-link-visited);
-  /* Muted text reaches only 6.9 : 1 on the calm surface; text keeps AAA there. */
+  /* Muted text reaches only 6.9 : 1 on the calm surface; text keeps AAA there. The words of what is not
+     available keep their gray (`text-disabled`): in the color of text they would look available. */
   --dbf-color-role-text-muted: var(--dbf-color-role-text);
 }
 
@@ -423,7 +434,11 @@
   --dbf-color-role-action: var(--dbf-color-role-emphasis-action);
   --dbf-color-role-action-hover: var(--dbf-color-role-emphasis-action-hover);
   --dbf-color-role-on-action: var(--dbf-color-role-emphasis-on-action);
-  --dbf-color-role-border: color-mix(in oklab, var(--dbf-color-role-emphasis-text) 35%, transparent);
+  --dbf-color-role-border: var(--dbf-color-role-emphasis-border);
+  /* Not available (D-071): no pale gray, which would glare here, only gray words and the frame of a line. */
+  --dbf-color-role-surface-disabled: var(--dbf-color-role-surface-emphasis);
+  --dbf-color-role-text-disabled: var(--dbf-color-role-emphasis-text-disabled);
+  --dbf-color-role-border-disabled: var(--dbf-color-role-emphasis-border);
   --dbf-color-role-text-muted: var(--dbf-color-role-emphasis-text);
   --dbf-color-role-border-control: var(--dbf-color-role-emphasis-link);
   --dbf-color-role-ornament: var(--dbf-color-role-emphasis-ornament);

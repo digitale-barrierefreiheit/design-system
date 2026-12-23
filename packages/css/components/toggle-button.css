@@ -10,14 +10,16 @@
  * - `.toggle-button`: a `<label>` around its `.toggle-button-control` and its words, a symbol
  *   (`.icon`, `aria-hidden`) and its words, or a symbol and its words in `.visually-hidden`.
  *   Rounded at both ends, like a button without a direction (D-026), framed like a text field.
- *   Toggle buttons stand in `.actions`, like buttons.
+ *   Toggle buttons stand in `.actions`, like buttons. A paragraph after them, which says why one of them or
+ *   all are not available, stands below the row (button.css).
  * - `.toggle-button-control`, `.segment-control`: the `<input type="checkbox">` or
  *   `<input type="radio">`. It lies over the whole button, invisible: a click, a tap and the finger
  *   of a screen reader on a touchscreen find it there, and it draws the focus ring of the base
  *   styles around the button.
  * - `.segmented-button`: the segments, which touch, rounded at the two outer ends only (the
  *   association's sketch, D-064). A `<fieldset role="radiogroup">` named by its `<legend>`; in a
- *   form a `<div>` in a `.field-group` (choice.css), which brings question, hint and error message.
+ *   form a `<div>` in a `.field-group` (choice.css), which brings question, hint and error message. Where a
+ *   segment, or all, are not available, the paragraph or the status region right after it says why.
  * - `.segment`: one alternative, a `<label>` like a toggle button. All segments of a segmented
  *   button are built alike: words, a symbol and words, or only symbols.
  * - `.segmented-button-equal`: an element around the segments, inside the segmented button, that
@@ -143,12 +145,21 @@
     }
   }
 
+  /* With more contrast (D-088), as in contrast themes below: on a fill that is almost as dark as text, in
+     dark mode almost as light, a line in the color of its words runs inside the frame. */
+  @media screen and (hover: hover) and (prefers-contrast: more) and (forced-colors: none) {
+    .toggle-button:has(> :checked):not(:has(> :disabled)):hover::after {
+      border-width: var(--dbf-border-control);
+      box-shadow: inset 0 0 0 var(--dbf-border-control) var(--dbf-color-role-on-selected);
+    }
+  }
+
   /* Not available (D-071): gray like a disabled field and unchanged under a pointer. One that is on
      keeps its fill, in gray, so that people see what was chosen before it became unavailable: on the
      pale gray of one that is off, a button with a symbol, or without a check mark, would look the
      same as one that is off (D-078). */
   :is(.toggle-button, .segment):has(> :disabled) {
-    @apply bg-surface-disabled border-border text-text-muted cursor-not-allowed;
+    @apply bg-surface-disabled border-border-disabled text-text-disabled cursor-not-allowed;
 
     & > :disabled {
       @apply cursor-not-allowed;
@@ -346,6 +357,20 @@
     inline-size: 100%;
   }
 
+  /* Why a segment is not available stands right below the segmented button and looks as it does below a row of
+     buttons, also in a stack, which keeps its blocks further apart. A paragraph is such a reason only below a
+     segment that is not available; anywhere else it is a text like any other. While there is nothing to say,
+     the region is empty and takes no room. */
+  .segmented-button:has(:disabled) + p,
+  .segmented-button + [role='status']:not(:empty) {
+    @apply mt-2 text-text-muted max-w-reading;
+  }
+
+  .stack > .segmented-button:has(:disabled) + p,
+  .stack > .segmented-button + [role='status']:not(:empty) {
+    @apply -mt-4;
+  }
+
   /* Narrower than 15 rem, which on a phone of 320 px happens only with enlarged text, a toggle
      button leaves its symbol out, on and off, which says nothing that its words do not, and stays as
      wide as its words: a long word keeps the room of the symbol. No check mark takes the place of the
@@ -378,6 +403,11 @@
       @apply toggle-full;
     }
 
+    /* With every button on a line of its own, a hint stands right below its button. */
+    .actions:not(:has(> .toggle-button > .visually-hidden)) > .toggle-button ~ p {
+      @apply order-none;
+    }
+
     .segmented-button:not(:has(.segment > .visually-hidden)) .segment > .icon {
       display: none;
     }
@@ -396,10 +426,16 @@
   }
 
   /* On paper nothing can be switched, as nothing can be pressed (button.css). In a form they print,
-     like its other fields: there they hold an answer. */
+     like its other fields: there they hold an answer. What says why they are not available goes with them. */
   @media print {
-    :is(.toggle-button, .segmented-button):not(.field-group *) {
+    :is(.toggle-button, .segmented-button):not(.field-group *),
+    .segmented-button:has(:disabled):not(.field-group *) + p,
+    .segmented-button:not(.field-group *) + [role='status'] {
       @apply hidden;
+    }
+
+    .field-group > .actions > p:not([role]) {
+      @apply block;
     }
   }
 
@@ -528,7 +564,7 @@
 
   /* After a segment that is not available, the divider below it keeps the frame of controls. */
   &:has(> :disabled):has(+ .segment > :enabled) {
-    border-inline-end-color: var(--dbf-color-role-border);
+    border-inline-end-color: var(--dbf-color-role-border-disabled);
     border-block-end-color: var(--dbf-color-role-border-control);
 
     @media (forced-colors: active) {

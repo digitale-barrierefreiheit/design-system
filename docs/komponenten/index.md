@@ -132,7 +132,7 @@ Jede Komponentenseite hat denselben Aufbau. So findest du dich schnell zurecht, 
 3. Anatomie: die Teile der Komponente und ihre Namen
 4. Varianten
 5. Größen und Abstände
-6. Zustände: normal, Zeiger darüber, gedrückt, Fokus, nicht verfügbar, schreibgeschützt, lädt, Fehler, ausgewählt – auch im dunklen Modus, in Kontrastmodi und im Druck
+6. Zustände: normal, Zeiger darüber, gedrückt, Fokus, nicht verfügbar, schreibgeschützt, lädt, Fehler, ausgewählt – auch im dunklen Modus, in Kontrastmodi und im Druck; bei [mehr Kontrast](/marke/farben#mehr-kontrast) nur, was sich außer den Farben ändert
 7. Verhalten: Tastatur, Bedienung mit dem Finger, schmale Bildschirme, Bewegung
 8. Barrierefreiheit: Rolle, Name, Tastatur, Ansage im Screenreader, Kontraste, Zielgrößen
 9. Inhaltliche Richtlinien: Wortwahl und Länge

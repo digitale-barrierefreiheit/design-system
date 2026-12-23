@@ -398,6 +398,24 @@ export async function checkWholeEntries(page: Page): Promise<void> {
 }
 
 /**
+ * Opens the page of the last chapter entry in a low window. At its top the navigation begins below the header
+ * and reaches below the window, so its last entries only come into view because the list has room at its end
+ * (`--dbf-list-room`, `navigation-beside` in the CSS package).
+ *
+ * @param page - A page.
+ */
+export async function checkLastEntry(page: Page): Promise<void> {
+  await page.setViewportSize({ width: 1280, height: 640 })
+  await page.goto('/')
+  const last = page.locator('.chapter-navigation .navigation-list a').last()
+  await page.goto((await last.getAttribute('href'))!)
+  await settled(page)
+  await expect(last).toHaveAttribute('aria-current', 'page')
+  await expect(last).toBeInViewport({ ratio: 1 })
+  expect(await page.evaluate(() => window.scrollY), 'the page has not moved').toBe(0)
+}
+
+/**
  * Checks that the lines at the edges of both navigations, which say that more entries follow, leave no trace
  * where none do, wherever an edge falls between two pixels: on screens with 1, 1.25, 1.5 and 2 pixels for
  * each CSS px, in a window of an even and of an odd width. Browsers round a line and the cover that hides it

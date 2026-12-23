@@ -191,12 +191,12 @@
 
   /* Not available: gray like a disabled button, on the pale surface of disabled fields. */
   .field-choice:has(> :disabled) {
-    @apply text-text-muted cursor-not-allowed;
+    @apply text-text-disabled cursor-not-allowed;
   }
 
   .field-checkbox:disabled,
   .field-radio:disabled {
-    @apply bg-surface-disabled border-border;
+    @apply bg-surface-disabled border-border-disabled;
   }
 
   /* A checkbox that is checked and not available keeps its fill, which loses only its color, like a
@@ -204,21 +204,21 @@
      dark mode by 3.7 : 1, so that people see at a glance what is chosen. On paper no checkbox has a
      fill, so there it keeps the lighter border and a gray check mark. */
   .field-checkbox:disabled:checked {
-    @apply bg-selected-disabled border-selected-disabled print:bg-surface-disabled print:border-border;
+    @apply bg-selected-disabled border-selected-disabled print:bg-surface-disabled print:border-border-disabled;
 
     &::before {
       border-color: var(--dbf-color-role-on-selected-disabled);
 
       @media print {
-        border-color: var(--dbf-color-role-text-muted);
+        border-color: var(--dbf-color-role-text-disabled);
       }
     }
   }
 
-  /* The mark of a radio button is a dot, not a fill: it turns to muted text on the pale surface, at
-     6.5 : 1 in light mode and 7.6 : 1 in dark mode. */
+  /* The mark of a radio button is a dot, not a fill: it takes the gray of its words on the pale surface,
+     at 6.5 : 1 in light mode and 7.6 : 1 in dark mode. */
   .field-radio:disabled:checked::before {
-    border-color: var(--dbf-color-role-text-muted);
+    border-color: var(--dbf-color-role-text-disabled);
   }
 
   /* Under a pointer the border takes the color of text, and a checked control the darker color of
@@ -240,6 +240,21 @@
 
     .field-choice:hover > .field-radio:checked:not(:disabled)::before {
       border-color: var(--dbf-color-role-action-hover);
+    }
+
+    /* With more contrast (D-088) the border at rest is close to the color of text (1.6 : 1, in dark mode
+       1.3 : 1): there it also grows to twice its width, but not after a tap, where no pointer rests on it.
+       Outward, as on a switch: inward the frame of a chosen radio button would almost touch its dot, and that
+       of a checked checkbox would vanish in its fill. With the focus, the outline is the ring. */
+    @media (hover: hover) and (prefers-contrast: more) {
+      .field-choice:hover > :is(.field-checkbox, .field-radio):not(:disabled, :focus-visible) {
+        outline: calc(2 * var(--dbf-border-control)) solid var(--dbf-color-role-text);
+        outline-offset: calc(-1 * var(--dbf-border-control));
+
+        &:checked {
+          outline-color: var(--dbf-color-role-action-hover);
+        }
+      }
     }
   }
 

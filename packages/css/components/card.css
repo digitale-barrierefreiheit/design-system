@@ -44,12 +44,12 @@
  * card takes a surface a step lighter than the page, and the offset is lighter than both: there it
  * reads as a lighter edge of the layer rather than a shadow, and the light of „Ebenen“ does not
  * apply: a darker shadow would vanish on Neutral 950. The shadow no longer says
- * that a card can be clicked; the link of a card is known by the underline of its title. People who
- * ask their system for more contrast get a frame in the color of a text field's frame on the page
- * (`border-control`), as narrow as before, around every card: in dark mode also around emphasis
- * cards, whose navy differs from the page by only 1.24 : 1, as the seams of joined cards do. In
- * light mode their navy stands out from the page by 10.8 : 1 on its own, and a gray frame would
- * only blur that edge: there it takes the card's own surface.
+ * that a card can be clicked; the link of a card is known by the underline of its title. For people who
+ * have asked their device for more contrast, lines are much clearer (D-088), and so is the frame around
+ * every card, as narrow as before: in dark mode also around emphasis cards, whose navy differs from
+ * the page by only 1.24 : 1, as the seams of joined cards do. In light mode their navy stands out from
+ * the page by 14.2 : 1 on its own then, and a gray frame would only blur that edge: there it takes the
+ * card's own surface.
  *
  * Cards stand on the page background only, never on a band or in a notice: a navy card would
  * vanish on the emphasis band, and a shadow needs the page to fall on. On paper, where surfaces turn
@@ -62,10 +62,10 @@
     @apply grid grid-cols-1 auto-cols-fr gap-(--dbf-space-6) m-0 p-0 list-none;
     /* The columns follow the width of the list, not the screen's: also in narrow columns. */
     container-type: inline-size;
-    /* The color of a text field's frame on the page, for the frame of an emphasis card with more
-       contrast in dark mode: the card's own roles would turn it white. Resolved here, on the page,
-       and inherited as a color. */
-    --dbf-card-frame-more-contrast: var(--dbf-color-role-border-control);
+    /* The color of lines on the page, for the frame of an emphasis card with more contrast in dark
+       mode: the card's own roles hold the color of lines on its navy. Resolved here, on the page, and
+       inherited as a color. */
+    --dbf-card-frame-more-contrast: var(--dbf-color-role-border);
   }
 
   /* Joined emphasis cards are the parts of one whole: they join like the segments of the ring. */
@@ -104,23 +104,26 @@
   .card-emphasis {
     @apply roles-emphasis bg-surface-emphasis;
     /* More contrast, where the system asks for it: in dark mode, where the navy differs from the
-       page by only 1.24 : 1, a frame in the color of a text field's frame on the page (6.6 : 1),
+       page by only 1.24 : 1, a frame in the color that lines have on the page then (6.6 : 1),
        around every card and so along every seam of joined cards. In light mode the navy differs
-       from the page by 10.8 : 1, and a gray frame of 5.1 : 1 would blur its edge and double the
+       from the page by 14.2 : 1 then, and a gray frame of 5.1 : 1 would blur its edge and double the
        seams: there the frame takes the card's own surface, so that the card keeps its shape and
-       light and dark mode differ in color only. */
-    @apply more-contrast:border-(length:--dbf-border-hairline) more-contrast:border-surface-emphasis;
-    @apply dark:more-contrast:border-(--dbf-card-frame-more-contrast);
+       light and dark mode differ in color only. On screens only: paper asks for more contrast too, and
+       there the surface is white, so this frame would take away the gray line around the card. */
+    @media screen {
+      @apply more-contrast:border-(length:--dbf-border-hairline) more-contrast:border-surface-emphasis;
+      @apply dark:more-contrast:border-(--dbf-card-frame-more-contrast);
+    }
   }
 
   .card-raised {
+    /* Its frame follows the color of lines, which is much clearer with more contrast (5.1 : 1 instead of
+       1.9 : 1, in dark mode 6.6 : 1 instead of 2.3 : 1, D-088). */
     @apply roles-raised bg-surface-raised border-(length:--dbf-border-hairline) border-border;
-    /* More contrast, where the system asks for it: the color of a text field's frame (5 : 1). */
-    @apply more-contrast:border-border-control;
 
     /* A card that leads to another page: under a pointer anywhere on it, while a finger or a button
        presses it, and with the focus on its title, the shadow grows and the frame takes the color
-       of links (D-072 (f), for review). The title takes the color of links under a pointer, and
+       of links (D-072). The title takes the color of links under a pointer, and
        keeps its own otherwise. On screens only: on paper a card has no states. */
     @media screen {
       &:has(.card-title a:is(:hover, :active, :focus-visible)) {
@@ -135,9 +138,9 @@
         outline-offset: calc(-1 * var(--dbf-border-control));
       }
 
-      /* With more contrast the frame at rest is already dark (`border-control`), and the color of
-         links differs from it by only 1.5 : 1: there the frame grows to 2 px under a pointer too.
-         The ring around the title keeps the focus the stronger state. */
+      /* With more contrast the frame at rest is already clear, and the color of links differs from it by
+         only about 2 : 1: there the frame grows to 2 px under a pointer too. The ring around the title
+         keeps the focus the stronger state. */
       @media (prefers-contrast: more) {
         &:has(.card-title a:hover) {
           outline: var(--dbf-border-control) solid var(--dbf-color-role-link);

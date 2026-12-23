@@ -121,7 +121,8 @@ test('in a window narrower than 20 rem, the words of a kicker have the whole lin
 
 /* Lines and room at the sides of an example took 1.25 rem from every line there: „Anmeldung“ broke in the
    example, though it stays whole on a page. A band has a margin of its own and runs to both edges of the
-   window, as on a page: „Werde Mitglied im Verein“ broke three times between two margins. A stage with a
+   window, as on a page: „Werde Mitglied im Verein“ broke three times between two margins. So do the panels
+   that compare the usual colors with those with more contrast. A stage with a
    surface of its own keeps its room, because a logo on it needs its clear space: a quarter of the width of
    its mark (page „Logo“). */
 test('in a window narrower than 20 rem, an example is as wide as its column, a band as the window, and a logo keeps its clear space on its surface', async ({
@@ -134,7 +135,7 @@ test('in a window narrower than 20 rem, an example is as wide as its column, a b
   let bands = 0
   for (const route of ROUTES) {
     await page.goto(route)
-    const ends = await page.locator('main .example-stage > .band').evaluateAll((elements) =>
+    const ends = await page.locator('main .example-stage > :is(.band, .contrast-panel)').evaluateAll((elements) =>
       elements.map((band) => {
         const { left, right } = band.getBoundingClientRect()
         return [left, right]
@@ -145,7 +146,7 @@ test('in a window narrower than 20 rem, an example is as wide as its column, a b
     const lost = await page.locator('main .example > .example-stage').evaluateAll(
       (elements, own) =>
         elements
-          .filter((stage) => !stage.matches(`${own}, :has(> .band)`))
+          .filter((stage) => !stage.matches(`${own}, :has(> .band, > .contrast-panel)`))
           .map((stage) => {
             const { paddingInlineStart, paddingInlineEnd } = getComputedStyle(stage)
             const inside =

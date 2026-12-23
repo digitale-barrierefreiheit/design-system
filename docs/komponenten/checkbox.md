@@ -86,7 +86,7 @@ Wie ein Formular steht auch eine Gruppe nur auf dem Hintergrund der Seite, mit m
 | Zustand | Aussehen |
 | --- | --- |
 | Normal | Kästchen in der Farbe der Seite mit einem Rahmen in Neutral 600, im dunklen Modus Neutral 400 |
-| Zeiger darüber | Der Rahmen nimmt die Textfarbe an. Ist das Kästchen ausgewählt, wird seine Fläche dunkler: Blau 800, im dunklen Modus heller: Blau 200. |
+| Zeiger darüber | Der Rahmen nimmt die Textfarbe an. Ist das Kästchen ausgewählt, wird seine Fläche dunkler: Blau 800, im dunklen Modus heller: Blau 200. Mit [mehr Kontrast](/marke/farben#mehr-kontrast) wird der Rahmen außerdem nach außen doppelt so breit (Vorschlag D&#8209;088). |
 | Fokus | Der Fokusrahmen um das Kästchen, wie bei Buttons und Links: eine dunkle Linie mit gelbem Saum, im dunklen Modus umgekehrt. In den Kontrastmodi von Windows eine Linie in der Hervorhebungsfarbe des Systems, 2&#8239;px vom Kästchen entfernt (Entscheidung D&#8209;067). |
 | Ausgewählt | Fläche und Rahmen in der Farbe für Aktionen, Blau 700, im dunklen Modus Blau 300. Darin ein Häkchen in Weiß, im dunklen Modus in Neutral 950. |
 | Fehler | Leiste und Fehlermeldung an der Gruppe. Die Kästchen bleiben, wie sie sind. |
@@ -474,7 +474,7 @@ DbfCheckboxGroup(
 - Die Gruppenbeschriftung ist für TalkBack eine Überschrift (`Modifier.semantics { heading() }`). So findet man die Fragen eines Formulars schnell. Die Gruppe ist eine Einheit (`Modifier.semantics { isTraversalGroup = true }`), damit TalkBack ihre Teile nacheinander vorliest. Zeigt die Gruppe einen Fehler, kann ihre Frage den Fokus bekommen (`Modifier.focusable(enabled = error != null)`). So führt die [Error Summary in Jetpack Compose](/komponenten/error-summary#schnittstelle-jetpack-compose) zu ihr.
 - Bei einem Fehler setzt die Komponente `Modifier.semantics { error(error) }` an jede Möglichkeit. Den sichtbaren Text der Fehlermeldung blendet sie für TalkBack aus (`Modifier.clearAndSetSemantics {}`), damit TalkBack ihn nicht noch einmal vorliest. Ob TalkBack den Fehler an jeder Möglichkeit ansagt und die Gruppenbeschriftung mit der ersten, ist auf einem Gerät noch zu prüfen.
 - Statt der Checkboxen können in der Gruppe auch `DbfToggleButton` stehen (Vorschlag, siehe [Schnittstelle des Toggle Buttons in Jetpack Compose](/komponenten/toggle-button#schnittstelle-jetpack-compose)).
-- Mit `enabled = false` ist eine Möglichkeit nicht verfügbar. Mit `toggleable(enabled = false)` wählt ein Fingertipp die Zeile nicht aus, und TalkBack meldet sie als nicht verfügbar. Ein leeres Kästchen bekommt die Fläche `surfaceDisabled` und den Rahmen `border`, ein ausgewähltes die Fläche `selectedDisabled` und das Häkchen `onSelectedDisabled`. Die Beschriftung steht in `textMuted`. Die halb durchsichtigen Farben von Material nehmen wir dafür nicht. Der Hilfetext der Möglichkeit sagt, warum sie nicht verfügbar ist. Einen Fehler setzt die Komponente an ihr nicht.
+- Mit `enabled = false` ist eine Möglichkeit nicht verfügbar. Mit `toggleable(enabled = false)` wählt ein Fingertipp die Zeile nicht aus, und TalkBack meldet sie als nicht verfügbar. Ein leeres Kästchen bekommt die Fläche `surfaceDisabled` und den Rahmen `borderDisabled`, ein ausgewähltes die Fläche `selectedDisabled` und das Häkchen `onSelectedDisabled`. Die Beschriftung steht in `textDisabled`. Die halb durchsichtigen Farben von Material nehmen wir dafür nicht. Der Hilfetext der Möglichkeit sagt, warum sie nicht verfügbar ist. Einen Fehler setzt die Komponente an ihr nicht.
 
 ## Schnittstelle: SwiftUI
 
@@ -549,7 +549,7 @@ public struct DbfCheckbox: View {
 - Gruppenbeschriftung, Hilfetext und Fehlermeldung stehen über den Möglichkeiten, wie im Web. Ein Hilfetext zu einer Möglichkeit steht unter ihrer Beschriftung und wird mit ihr vorgelesen. Bei einem Fehler liest VoiceOver nach der Beschriftung jeder Möglichkeit „Fehler:“ und die Fehlermeldung vor, wie beim Text Field. Ob VoiceOver die Gruppenbeschriftung mit der ersten Möglichkeit ansagt, ist auf einem Gerät noch zu prüfen.
 - Mit `style: .toggleButtons()` zeichnet die Gruppe ihre Möglichkeiten als Toggle Buttons (Vorschlag, siehe [Schnittstelle des Toggle Buttons in SwiftUI](/komponenten/toggle-button#schnittstelle-swiftui)). Nur dort steht vor der Beschriftung ein Symbol (`icon`).
 - Ohne `isOptional` muss man etwas auswählen. Eine Eigenschaft, mit der VoiceOver das ansagt, bietet SwiftUI nicht. Darum zeigt nur „(freiwillig)“ den Unterschied.
-- Eine Möglichkeit mit `isDisabled: true` ist nicht verfügbar. Ihre Zeile bekommt `.disabled(true)`, Schrift und Häkchen stehen in der Farbe `textMuted`. VoiceOver sagt an, dass man die Möglichkeit nicht wählen kann, und ihr Hilfetext sagt, warum. Eine einzelne Checkbox wird mit `.disabled(true)` nicht verfügbar, wie jede Ansicht in SwiftUI. Leer bekommt ihr Kästchen dann die Farben `surfaceDisabled` und `border`, ausgewählt die Farben `selectedDisabled` und `onSelectedDisabled`.
+- Eine Möglichkeit mit `isDisabled: true` ist nicht verfügbar. Ihre Zeile bekommt `.disabled(true)`, Schrift und Häkchen stehen in der Farbe `textDisabled`. VoiceOver sagt an, dass man die Möglichkeit nicht wählen kann, und ihr Hilfetext sagt, warum. Eine einzelne Checkbox wird mit `.disabled(true)` nicht verfügbar, wie jede Ansicht in SwiftUI. Leer bekommt ihr Kästchen dann die Farben `surfaceDisabled` und `borderDisabled`, ausgewählt die Farben `selectedDisabled` und `onSelectedDisabled`.
 - Jede Zeile ist mindestens 44&#8239;pt hoch (`DbfTokens.Sizes.targetIos`). Die Schrift wächst mit <span lang="en">Dynamic Type</span>.
 
 ## Verwendete Design-Tokens
@@ -560,8 +560,9 @@ public struct DbfCheckbox: View {
 | `--dbf-color-role-border-control` | Rahmen des Kästchens |
 | `--dbf-color-role-action`, `--dbf-color-role-on-action` | Fläche und Häkchen einer ausgewählten Checkbox |
 | `--dbf-color-role-action-hover` | Fläche einer ausgewählten Checkbox unter dem Mauszeiger |
-| `--dbf-color-role-text-muted` | Hilfetexte, Beschriftung einer Möglichkeit, die nicht verfügbar ist |
-| `--dbf-color-role-surface-disabled`, `--dbf-color-role-border` | Fläche und Rahmen eines leeren Kästchens, das nicht verfügbar ist |
+| `--dbf-color-role-text-muted` | Hilfetexte |
+| `--dbf-color-role-text-disabled` | Beschriftung einer Möglichkeit, die nicht verfügbar ist |
+| `--dbf-color-role-surface-disabled`, `--dbf-color-role-border-disabled` | Fläche und Rahmen eines leeren Kästchens, das nicht verfügbar ist |
 | `--dbf-color-role-selected-disabled`, `--dbf-color-role-on-selected-disabled` | Fläche und Häkchen eines ausgewählten Kästchens, das nicht verfügbar ist |
 | `--dbf-color-role-error` | Fehlermeldung, Symbol und Leiste |
 | `--dbf-border-control`, `--dbf-radius-control` | Rahmen von 2&#8239;px, Ecken ohne Rundung |

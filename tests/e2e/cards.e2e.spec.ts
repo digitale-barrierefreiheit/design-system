@@ -11,9 +11,9 @@
  * casts the shadow, emphasis cards in their own role `emphasis-shadow`; the cards of a row are
  * equally wide and high, with no card alone in a row. A plain card takes the surface
  * `surface-raised`, a frame in `border` and its quiet shadow in `shadow`, in light and dark mode;
- * where the system asks for more contrast every card has a frame in the color of a text field's
- * frame on the page, except an emphasis card in light mode, whose frame takes its own surface, and
- * the frame of a card with a link grows to 2 px under a pointer.
+ * where the device asks for more contrast every card has a frame in the color that lines have on the
+ * page then, at least 4.5 : 1 from it, except an emphasis card in light mode, whose frame takes its
+ * own surface, and the frame of a card with a link grows to 2 px under a pointer.
  * Contrast themes draw a frame in the system text color around every card and no shadow, the system
  * color of selection, 2 px wide, under a pointer, while pressed and with the focus, and joined
  * emphasis cards as one block divided by lines; paper
@@ -24,6 +24,7 @@
  * @module
  */
 import { expect, test, type Locator, type Page } from '@playwright/test'
+import { luminance, painted, ratio } from './contrast'
 import { setTextSize } from './reader-settings'
 import { ROUTES } from './routes'
 
@@ -312,17 +313,21 @@ test('in a contrast theme, cards have frames in the system text color, emphasis 
 })
 
 for (const colorScheme of ['light', 'dark'] as const) {
-  test(`in ${colorScheme} mode with more contrast, every card has a frame in the color of a text field's frame on the page${colorScheme === 'light' ? ', an emphasis card in its own surface' : ''}`, async ({
+  test(`in ${colorScheme} mode with more contrast, every card has a frame in the color of lines on the page${colorScheme === 'light' ? ', an emphasis card in its own surface' : ''}`, async ({
     page,
   }) => {
     await page.emulateMedia({ colorScheme, contrast: 'more' })
     await page.goto('/komponenten/card')
     // Resolved on the page: the roles of an emphasis card would turn the color white.
-    const line = `solid 1px ${await resolve(page, 'var(--dbf-color-role-border-control)')}`
-    // In light mode the navy stands out by 10.8 : 1 on its own; a gray frame would blur its edge.
-    const emphasis = colorScheme === 'light' ? `solid 1px ${await resolve(page, 'var(--dbf-color-role-surface-emphasis)')}` : line
+    const color = await resolve(page, 'var(--dbf-color-role-border)')
+    const surface = await resolve(page, 'var(--dbf-color-role-background)')
+    const [line, ground] = await Promise.all([painted(page, [surface, color]), painted(page, [surface])])
+    expect(ratio(luminance(line), luminance(ground)), 'lines on the page').toBeGreaterThanOrEqual(4.5)
+    const plain = `solid 1px ${color}`
+    // In light mode the navy stands out by 14.2 : 1 on its own; a gray frame would blur its edge.
+    const emphasis = colorScheme === 'light' ? `solid 1px ${await resolve(page, 'var(--dbf-color-role-surface-emphasis)')}` : plain
     for (const [selector, expected] of [
-      ['main .card-raised', line],
+      ['main .card-raised', plain],
       ['main .card-list:not(.card-list-joined) > .card-emphasis', emphasis],
       ['main .card-list-joined > .card-emphasis', emphasis],
     ] as const) {
@@ -330,7 +335,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
       expect(frame.sides, `frame of ${selector} with more contrast`).toEqual([expected, expected, expected, expected])
     }
     // Under a pointer the frame of a card with a link grows to 2 px: the color of links differs from
-    // the darker frame by only 1.5 : 1.
+    // the darker frame by only about 2 : 1.
     const raised = page.locator('main .card-raised').first()
     const link = await raised.evaluate((card) => {
       const probe = document.createElement('span')
@@ -355,13 +360,20 @@ for (const colorScheme of ['light', 'dark'] as const) {
   })
 }
 
-for (const mode of ['light', 'dark', 'forced'] as const) {
-  test(`in ${mode === 'forced' ? 'a contrast theme' : `${mode} mode`}, the demonstrations of a card under a pointer and with the focus look like the real states`, async ({
+for (const [mode, contrast] of [
+  ['light', 'no-preference'],
+  ['dark', 'no-preference'],
+  ['light', 'more'],
+  ['dark', 'more'],
+  ['forced', 'no-preference'],
+] as const) {
+  test(`in ${mode === 'forced' ? 'a contrast theme' : `${mode} mode`}${contrast === 'more' ? ' with more contrast' : ''}, the demonstrations of a card under a pointer and with the focus look like the real states`, async ({
     browser,
   }) => {
     const context = await browser.newContext({
       colorScheme: mode === 'dark' ? 'dark' : 'light',
       forcedColors: mode === 'forced' ? 'active' : 'none',
+      contrast,
     })
     const page = await context.newPage()
     await page.setViewportSize({ width: 1280, height: 900 })
@@ -405,10 +417,11 @@ for (const mode of ['light', 'dark', 'forced'] as const) {
   })
 }
 
-test('on paper, a card has no shadow and no state and does not break across pages, and joined emphasis cards form one block', async ({
+for (const contrast of ['no-preference', 'more'] as const)
+test(`on paper, a card has no shadow and no state and does not break across pages, and joined emphasis cards form one block${contrast === 'more' ? ', also with more contrast' : ''}`, async ({
   page,
 }) => {
-  await page.emulateMedia({ media: 'print' })
+  await page.emulateMedia({ media: 'print', contrast })
   await page.goto('/komponenten/card')
   // Someone prints while the pointer rests on one card and another has the focus: on paper neither
   // shows a state.
@@ -442,12 +455,10 @@ test('on paper, a card has no shadow and no state and does not break across page
     .locator('.card-title a')
     .evaluate((element) => `${getComputedStyle(element).outlineStyle} | ${getComputedStyle(element).boxShadow}`)
   expect(ring, 'focus indicator of a title on paper').toBe('none | none')
-  // An emphasis card that stands apart: a frame of its own on every side, not in the color of text.
+  // An emphasis card that stands apart: the same gray frame on every side. With more contrast it was white once.
   const apart = page.locator('main .card-list:not(.card-list-joined) > .card-emphasis').first()
   const frame = (await lines(apart)).sides
-  const ink = await apart.evaluate((element) => getComputedStyle(element).color)
-  expect(new Set(frame).size, 'one frame around an emphasis card that stands apart').toBe(1)
-  expect(frame[0].startsWith('solid 1px ') && !frame[0].endsWith(ink), 'a gray frame of 1 px').toBe(true)
+  expect(frame, 'the gray frame around an emphasis card that stands apart').toEqual([line, line, line, line])
   // Joined emphasis cards: every line of the block in one color, which is not the color of the text.
   const list = page.locator('main .card-list-joined').first()
   const block = await lines(list)

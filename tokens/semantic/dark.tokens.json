@@ -42,6 +42,9 @@
       "text-muted": {
         "$value": "{color.neutral.300}"
       },
+      "text-disabled": {
+        "$value": "{color.neutral.300}"
+      },
       "heading": {
         "$value": "{color.neutral.50}"
       },
@@ -67,6 +70,12 @@
       },
       "border": {
         "$value": "{color.neutral.700}"
+      },
+      "border-disabled": {
+        "$value": "{color.neutral.700}"
+      },
+      "emphasis-border": {
+        "$value": "{color.blue-muted.600}"
       },
       "emphasis-shadow": {
         "$value": "{color.blue.800}"
@@ -144,6 +153,9 @@
       },
       "emphasis-link": {
         "$value": "{color.neutral.0}"
+      },
+      "emphasis-text-disabled": {
+        "$value": "{color.neutral.300}"
       },
       "emphasis-action": {
         "$value": "{color.blue.300}"

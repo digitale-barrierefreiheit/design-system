@@ -34,6 +34,7 @@ import { checkPaintedMark } from './check-mark'
 import {
   checkEdgeLines,
   checkPlaceWhenTurned,
+  checkLastEntry,
   checkReturn,
   checkReturnWithoutLink,
   checkTwoQuickReturns,
@@ -279,6 +280,8 @@ for (const engine of [firefox, webkit]) {
 
     test('the Tab key shows every entry of a navigation that scrolls on its own whole', () =>
       checkWholeEntries(page))
+
+    test('the last entry of the chapters is in view on its own page', () => checkLastEntry(page))
 
     test('a navigation that scrolls on its own shows no trace of its lines where no entries follow', ({
       baseURL,

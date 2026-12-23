@@ -39,11 +39,11 @@ function isExternal(href: string): boolean {
  * they are (it rewrites Markdown links, and Vite rewrites the sources of images).
  *
  * @param html - Raw HTML of the manual's Markdown.
- * @returns The HTML with every `<a href="/…">` below the base path.
+ * @returns The HTML with every `<a href="/…">`, and every component with `to="/…"`, below the base path.
  */
 function withBaseInHtml(html: string): string {
   if (base === '/') return html
-  return html.replace(/(<a\b[^>]*?\shref=")\/(?!\/)/g, `$1${base}`)
+  return html.replace(/(<(?:a\b[^>]*?\shref|Dbf\w+\b[^>]*?\sto)=")\/(?!\/)/g, `$1${base}`)
 }
 
 /** Tags that end the text of a link's block: what stands behind them follows no link. */
@@ -518,8 +518,9 @@ function isScript({ type, content }: { type: string; content: string }): boolean
  * Prepares a Markdown table for stacking on narrow screens (.table-scroll in bricks/layout.css):
  * each cell gets the name of its column in data-label, and each element its table role, because
  * browsers may drop the semantics of a table whose display changes. A matrix, which only works as
- * a grid, is marked with {.table-matrix} below the table and keeps scrolling. Runs when the table
- * is rendered, after every plugin has set its attributes.
+ * a grid, is marked with {.table-matrix} below the table and keeps scrolling. The name leaves out the
+ * mark of a proposal, which the sentence before the table carries as well: stacked rows would repeat it in
+ * every cell. Runs when the table is rendered, after every plugin has set its attributes.
  *
  * @param tokens - Tokens of the page.
  * @param start - Index of the table_open token.
@@ -541,7 +542,7 @@ function labelTable(tokens: TableToken[], start: number): void {
         token.attrSet('role', 'row')
         break
       case 'th_open':
-        labels.push(plainText(tokens[index + 1], 'drawn'))
+        labels.push(plainText(tokens[index + 1], 'drawn').replace(/ \(Vorschlag\)$/, ''))
         token.attrSet('role', 'columnheader')
         break
       case 'td_open':

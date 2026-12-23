@@ -80,7 +80,7 @@ Schickt jemand das Formular mit Fehlern ab, passiert das:
 3. Jedes Feld mit einem Fehler zeigt seine Fehlermeldung.
 4. Ein Link in der Error Summary führt zu seinem Feld. Die Seite scrollt so, dass auch Beschriftung und Fehlermeldung zu sehen sind (Vorschlag), und der Fokus steht im Feld. Bei Radio Buttons und Checkboxen steht er auf der ersten Möglichkeit, die verfügbar ist.
 5. Die Error Summary bleibt stehen, bis jemand das Formular wieder abschickt (Entscheidung D&#8209;068). Dann nennt sie nur, was noch nicht stimmt.
-6. Stimmt alles, verschwinden die Error Summary und alle Fehlermeldungen. Bleibt das Formular danach auf der Seite, sagt darunter eine [Notice der Art „Erledigt“](/komponenten/notice#varianten), dass es gesendet ist (Vorschlag). Das Formular ist dann kürzer, und sein Ende rückt nach oben. Darum scrollt die Seite zuerst zum Button zum Absenden oder zu dem Feld, in dem jemand die Eingabetaste gedrückt hat, und dann zur Notice (Vorschlag).
+6. Stimmt alles, verschwinden die Error Summary und alle Fehlermeldungen. Bleibt das Formular danach auf der Seite, sagt darunter eine [Notice der Art „Erledigt“](/komponenten/notice#varianten), dass es gesendet ist (Vorschlag). Das Formular ist dann kürzer, und sein Ende rückt nach oben. Darum scrollt die Seite zuerst zum Button zum Absenden oder zu dem Feld, in dem jemand die Eingabetaste gedrückt hat, und dann zur Notice (Entscheidung D&#8209;081).
 
 <p class="example-with-script">Hier kannst du ausprobieren, was beim Abschicken passiert. Beim Öffnen der Seite ist im Formular eine Angabe falsch, und eine fehlt.</p>
 

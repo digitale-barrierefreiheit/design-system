@@ -1,13 +1,17 @@
 /**
  * Contrast of the color roles in every mode: each pair of a foreground role on the surface it is
  * used on must reach its WCAG 2.2 minimum. Body text and links aim for AAA (7:1), status text and
- * large text for 4.5:1, borders, focus indicators and accents for 3:1 (1.4.11, 2.4.13).
+ * large text for 4.5:1, borders, focus indicators and accents for 3:1 (1.4.11, 2.4.13). With more
+ * contrast (D-088) the minimums are higher, also those of lines that only divide.
  *
  * @module
  */
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { wcagContrast } from 'culori'
+import { differenceEuclidean, wcagContrast } from 'culori'
+
+/** How far two colors are from each other in OKLab: 0 for the same, 1 for black and white. */
+const apart = differenceEuclidean('oklab')
 
 /** Resolved tokens as written by scripts/build-tokens.mjs. */
 const tokens = JSON.parse(
@@ -98,9 +102,10 @@ const SCREEN_PAIRS: Pair[] = [
   ['text', 'info-surface', AAA_TEXT],
   ['text', 'important-surface', AAA_TEXT],
   ['important', 'important-surface', AAA_TEXT],
-  // Disabled controls are exempt from contrast (1.4.3, 1.4.11), but their values stay readable:
-  // the muted value on the surface of a disabled text field (field.css).
-  ['text-muted', 'surface-disabled', AA_TEXT],
+  // Disabled controls are exempt from contrast (1.4.3, 1.4.11), but their words stay readable: on the
+  // surface of a disabled text field (field.css) and beside it, as in a secondary button.
+  ['text-disabled', 'surface-disabled', AA_TEXT],
+  ['text-disabled', 'background', AA_TEXT],
   ['border-control', 'background', NON_TEXT],
   ['border-control', 'surface-calm', NON_TEXT],
   // The hairline beside the rows that continue a line of code: in code indented by two spaces it
@@ -133,6 +138,7 @@ const PRINT_PAIRS: Pair[] = [
   ['on-selected', 'selected', AAA_TEXT],
   ['selected', 'background', NON_TEXT],
   ...DISABLED_SELECTED_PAIRS,
+  ['text-disabled', 'surface-disabled', AA_TEXT],
   ['text', 'important-surface', AAA_TEXT],
   ['important', 'important-surface', NON_TEXT],
 ]
@@ -191,6 +197,11 @@ const SURFACE_PAIRS: Pair[] = [
   ['on-focus-in-text', 'focus-in-text', AAA_TEXT],
   ['focus-in-text', 'background', NON_TEXT],
   ['text', 'on-focus-in-text', AAA_TEXT],
+  // Buttons that are not available, with and without a surface of their own: exempt from contrast, but
+  // people read what they could do here. White words on the pale gray of the page had 1.2 : 1 on the
+  // emphasis surface.
+  ['text-disabled', 'surface-disabled', AA_TEXT],
+  ['text-disabled', 'background', AA_TEXT],
 ]
 
 const SURFACES = [
@@ -214,9 +225,31 @@ const FOCUS_SURFACES = [
   'action',
 ]
 
+/**
+ * What has to look different, although every one of the colors is easy to see: a set of colors in which
+ * all lines and words are strong enough can still make a button that is not available look like one that
+ * is (D-088).
+ *
+ * @param color - The color of a role on the surface in question.
+ * @returns The pairs that come too close, with their contrast; none when all is well.
+ */
+function differences(color: (role: string) => string): string[] {
+  const pairs: [string, string, number][] = [
+    // The frame of a control and that of one that is not available: as far apart as the usual colors.
+    ['border-control', 'border-disabled', 2.5],
+    ['text', 'text-disabled', 1.4],
+  ]
+  return pairs
+    .map(([one, other, minimum]) => ({ one, other, minimum, measured: wcagContrast(color(one), color(other)) }))
+    .filter(({ measured, minimum }) => measured < minimum)
+    .map(({ one, other, measured }) => `${one} and ${other}: ${measured.toFixed(2)}`)
+}
+
 for (const [mode, pairs] of [
   ['light', SCREEN_PAIRS],
+  ['light-more-contrast', SCREEN_PAIRS],
   ['dark', SCREEN_PAIRS],
+  ['dark-more-contrast', SCREEN_PAIRS],
   ['print', PRINT_PAIRS],
 ] as const) {
   describe(`color roles in ${mode} mode`, () => {
@@ -232,9 +265,18 @@ for (const [mode, pairs] of [
     })
 
     if (mode !== 'print') {
+      it('what is not available looks unlike what is', () => {
+        expect(differences(color)).toEqual([])
+      })
+
       for (const surface of SURFACES) {
         const overrides = surfaceOverrides(surface)
         const effective = (role: string): string => color(overrides.get(role) ?? role)
+
+        it(`with ${surface}: what is not available looks unlike what is`, () => {
+          expect(differences(effective)).toEqual([])
+        })
+
         it.each(SURFACE_PAIRS)(`with ${surface}: %s on %s reaches %d:1`, (foreground, background, minimum) => {
           expect(wcagContrast(effective(foreground), effective(background))).toBeGreaterThanOrEqual(
             minimum,
@@ -288,5 +330,151 @@ for (const [mode, pairs] of [
         expect(best).toBeGreaterThanOrEqual(NON_TEXT)
       })
     }
+  })
+}
+
+/** Minimum contrasts with more contrast (D-088): running text, all other words, lines and shapes. */
+const MORE_RUNNING_TEXT = 13
+const MORE_TEXT = 9
+const MORE_NON_TEXT = 4.5
+/**
+ * Words of what is not available: WCAG exempts them, but people read what they could do here. On the gray
+ * fill of what is on they keep what they have, because a stronger gray would come closer to the blue of what
+ * is available.
+ */
+const MORE_DISABLED_TEXT = 6.4
+
+/** The surfaces on which text stands, with the utility that sets the roles there, if there is one. */
+const TEXT_SURFACES: [name: string, utility?: string][] = [
+  ['background'],
+  ['surface-code'],
+  ...SURFACES.map((utility): [string, string] => [utility, utility]),
+]
+
+/** Pairs of words that are none: bars and symbols of notices. Only `error` is a text, on the page. */
+const NO_WORDS = new Set([
+  ...['error', 'warning', 'success', 'info'].map((status) => `${status} on ${status}-surface`),
+  ...['warning', 'success', 'info'].map((status) => `${status} on background`),
+])
+
+/**
+ * What a pair must reach with more contrast.
+ *
+ * @param name - The pair as the tests name it.
+ * @param foreground - Role of the words or lines.
+ * @param background - Role of the surface behind them.
+ * @param minimum - What the pair must reach otherwise.
+ * @returns The higher limit; a lower one for what is not available, which must not look available, and
+ *   7 : 1 on the marker, which would sink into its surface if it were darker.
+ */
+function strongLimit(name: string, foreground: string, background: string, minimum: number): number {
+  if (background === 'selected-disabled') return minimum
+  if (foreground.endsWith('-disabled')) return minimum === AA_TEXT ? MORE_DISABLED_TEXT : minimum
+  if (background.endsWith('marker')) return AAA_TEXT
+  return minimum === NON_TEXT || NO_WORDS.has(name) ? MORE_NON_TEXT : MORE_TEXT
+}
+
+/** Which roles change with more contrast, as the source names them. */
+const changedRoles = (mode: string): string[] => {
+  const file = new URL(`../../tokens/semantic/${mode}-more-contrast.tokens.json`, import.meta.url)
+  const source = JSON.parse(readFileSync(file, 'utf8')) as { color: { role: Record<string, unknown> } }
+  return Object.keys(source.color.role).filter((name) => !name.startsWith('$'))
+}
+
+for (const mode of ['light', 'dark'] as const) {
+  describe(`the roles with more contrast in ${mode} mode`, () => {
+    const before = (role: string): string => tokens.roles[mode][`color.role.${role}`]
+    const after = (role: string): string => tokens.roles[`${mode}-more-contrast`][`color.role.${role}`]
+    const contrast = (color: typeof after, foreground: string, background: string): number =>
+      wcagContrast(color(foreground), color(background))
+
+    it('change only what their file names, and nothing there to the same value', () => {
+      const changed = Object.keys(tokens.roles[mode])
+        .map((path) => path.replace('color.role.', ''))
+        .filter((role) => before(role) !== after(role))
+      expect(changed.sort()).toEqual(changedRoles(mode).sort())
+    })
+
+    // Every pair of the test above, on the page and with the roles of every surface.
+    const pairs = [
+      ...SCREEN_PAIRS.map(([foreground, background, minimum]) => ({
+        name: `${foreground} on ${background}`,
+        foreground,
+        background,
+        minimum,
+      })),
+      ...SURFACES.flatMap((surface) => {
+        const overrides = surfaceOverrides(surface)
+        const effective = (role: string): string => overrides.get(role) ?? role
+        return SURFACE_PAIRS.map(([foreground, background, minimum]) => ({
+          name: `with ${surface}: ${foreground} on ${background}`,
+          foreground: effective(foreground),
+          background: effective(background),
+          minimum,
+        }))
+      }),
+    ]
+
+    it.each(pairs)('$name is no weaker than without it, and strong', ({ name, foreground, background, minimum }) => {
+      const measured = contrast(after, foreground, background)
+      expect(measured).toBeGreaterThanOrEqual(strongLimit(name, foreground, background, minimum))
+      expect(measured).toBeGreaterThanOrEqual(contrast(before, foreground, background))
+    })
+
+    it.each(TEXT_SURFACES)('running text and lines on %s', (name, utility) => {
+      const overrides = utility ? surfaceOverrides(utility) : new Map<string, string>()
+      const effective = (role: string): string => after(overrides.get(role) ?? role)
+      const surface = utility ? effective('background') : after(name)
+      expect(wcagContrast(effective('text'), surface), 'running text').toBeGreaterThanOrEqual(MORE_RUNNING_TEXT)
+      // Lines that only divide are quiet otherwise (1.9 : 1). Here they reach what frames of controls have,
+      // and stay clearly quieter than the frame of a control beside them.
+      expect(wcagContrast(effective('border'), surface), 'lines').toBeGreaterThanOrEqual(MORE_NON_TEXT)
+      expect(wcagContrast(effective('border-control'), effective('border')), 'control and line').toBeGreaterThan(1.8)
+    })
+
+    it('keep apart what is a control, what divides and what is not available', () => {
+      expect(contrast(after, 'text', 'text-muted')).toBeGreaterThan(1.25)
+      // One that is on, available and not: a color and a gray, clearly further apart than otherwise.
+      expect(contrast(after, 'selected', 'selected-disabled')).toBeGreaterThan(contrast(before, 'selected', 'selected-disabled') * 1.3)
+      // The words of a quiet button have no frame beside them: blue and gray.
+      expect(apart(after('link'), after('text-disabled'))).toBeGreaterThan(apart(before('link'), before('text-disabled')))
+    })
+
+    it('keep visited links apart from new ones, a little closer than usual', () => {
+      for (const prefix of ['', 'calm-']) {
+        const distance = (color: typeof after): number => apart(color(`${prefix}link-visited`), color(`${prefix}link`))
+        expect(distance(after), `${prefix}link`).toBeGreaterThan(0.03)
+        expect(distance(after), `${prefix}link`).toBeGreaterThan(0.6 * distance(before))
+      }
+    })
+
+    it('leave the marker behind words at least as strong against its surface', () => {
+      for (const [marker, surface] of [
+        ['marker', 'background'],
+        ['emphasis-marker', 'surface-emphasis'],
+      ])
+        expect(contrast(after, marker, surface), marker).toBeGreaterThanOrEqual(contrast(before, marker, surface))
+    })
+
+    it.each([
+      ['action', 'action-hover'],
+      ['selected', 'selected-hover'],
+      ['emphasis-action', 'emphasis-action-hover'],
+    ])('%s changes under a pointer about as visibly as without it', (role, hover) => {
+      expect(contrast(after, hover, role)).toBeGreaterThan(contrast(before, hover, role) * 0.93)
+    })
+
+    it('keep the page as it is, never pure black, and running text on a dark page never pure white', () => {
+      expect(after('background')).toBe(before('background'))
+      expect(after('background')).not.toBe('#000000')
+      if (mode === 'dark') expect(after('text')).not.toBe('#ffffff')
+    })
+
+    it('keep the hues of errors, warnings, success and information apart', () => {
+      const status = ['error', 'warning', 'success', 'info']
+      for (const [index, one] of status.entries())
+        for (const other of status.slice(index + 1))
+          expect(apart(after(one), after(other)), `${one} and ${other}`).toBeGreaterThan(0.08)
+    })
   })
 }

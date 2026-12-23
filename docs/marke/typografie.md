@@ -65,6 +65,8 @@ Fließtext ist 18&#8239;px groß, das sind 1,125&#8239;rem (Entscheidung D&#8209
 
 Wer größere Schrift braucht, vergrößert sie im Browser. Darum muss jede Seite auch mit doppelt so großer Schrift funktionieren.
 
+Eine App kann in ihren eigenen Einstellungen eine größere Schrift anbieten. Diese Wahl kommt zur Schriftgröße des Geräts hinzu und ersetzt sie nie (Entscheidung D&#8209;089). Wer auf dem Gerät große Schrift eingestellt hat, sieht in der App also dieselbe oder eine noch größere. Auch die europäische Norm EN&nbsp;301&nbsp;549 verlangt, dass Apps solchen Einstellungen folgen (Abschnitt&nbsp;11.7).
+
 Große Überschriften wachsen mit der Breite des Bildschirms. Wer im Browser die Schrift vergrößert, vergrößert auch die Überschriften: auf schmalen Bildschirmen so stark wie den Fließtext, auf breiten weniger.
 
 | Stufe | Größe schmal bis breit | Zeilenhöhe | Wofür |
@@ -176,6 +178,8 @@ Am Bildschirm bleiben Wörter ganz, so wie auf unserer Website. Der Browser tren
 
 Dass Wörter am Bildschirm ganz bleiben, hat der Verein entschieden (Entscheidung D&#8209;017). Die Forschung für dieses Design-System hätte auch die automatische Trennung (`hyphens: auto`) mit korrekter Sprachangabe erlaubt. Browser trennen deutsche Wörter aber ungleichmäßig, und ganze Wörter lesen sich mit Screenreader, Braillezeile und bei Legasthenie leichter. Setze weiche Trennzeichen deshalb sparsam: Manche Kombinationen aus Screenreader und Braillezeile zeigen sie an.
 
+Für Apps gibt es eine Ausnahme: Dort darf das Gerät lange Wörter in Überschriften automatisch trennen (Entscheidung D&#8209;017). Als Titel ist „Behindertengleichstellungsgesetzes“ fast doppelt so breit wie die Textspalte auf einem Smartphone. Ohne automatische Trennung bricht das Wort an einer beliebigen Stelle um, ohne Trennstrich. Alle anderen Texte in Apps werden nicht getrennt. Ob die Ausnahme auch für die Titel von Cards und Notices gilt und wie kurz ein abgetrennter Teil sein darf, ist noch offen.
+
 ## Eine Serifenschrift für besondere Fälle
 
 Oft heißt es, lange gedruckte Texte lese man in einer Schrift mit Serifen leichter. Die Forschung bestätigt das nicht. Studien finden beim Lesetempo und beim Verstehen keinen Unterschied zwischen Schriften mit und ohne Serifen. Das gilt auf Papier wie am Bildschirm, und eine systematische Übersichtsarbeit kommt zum selben Ergebnis. Entscheidend sind Schriftgröße, Zeilenabstand, Zeilenlänge, eine große x-Höhe (die Höhe der Kleinbuchstaben), ein geringer Kontrast zwischen dicken und dünnen Strichen und Buchstaben, die sich deutlich unterscheiden. Der DBSV empfiehlt für Menschen, die schlecht sehen, sogar serifenlose Schriften für alle Textarten. Lange Texte setzt du deshalb in Facit.
@@ -219,7 +223,7 @@ Die Tabelle zeigt jede Farbe auf der Fläche von Codebeispielen und nennt ihre [
 | Attribute, Eigenschaften und Parameter, etwa `href` und `font-size` | `code-attribute` | <code class="code-specimen code-specimen-light" style="color: var(--dbf-color-role-code-attribute)" aria-hidden="true">href</code>Braun 700<br>`#79460f`, 7,1&#8239;:&#8239;1 | <code class="code-specimen code-specimen-dark" style="color: var(--dbf-color-role-code-attribute)" aria-hidden="true">href</code>Braun 300<br>`#deb78a`, 7,6&#8239;:&#8239;1 |
 | Texte und Zahlen, etwa `"submit"` und `16` | `code-value` | <code class="code-specimen code-specimen-light" style="color: var(--dbf-color-role-code-value)" aria-hidden="true">"submit"</code>Moosgrün 700<br>`#1c5e30`, 7,1&#8239;:&#8239;1 | <code class="code-specimen code-specimen-dark" style="color: var(--dbf-color-role-code-value)" aria-hidden="true">"submit"</code>Moosgrün 300<br>`#96caa0`, 7,6&#8239;:&#8239;1 |
 
-Kommentare stehen in Grau (`text-muted`), alles andere in der Farbe des Fließtexts (`text`).
+Kommentare stehen in Grau (`text-muted`), alles andere in der Farbe des Fließtexts (`text`). Wer [mehr Kontrast](/marke/farben#mehr-kontrast) eingestellt hat, sieht die fünf Farben der Tabelle eine Stufe dunkler: 800 statt 700 (Vorschlag D&#8209;088). Im dunklen Modus sind sie eine Stufe heller: 200 statt 300 (Vorschlag D&#8209;088).
 
 Diese beiden Beispiele zeigen zusammen alle Farben. Das erste ist eine Regel aus dem CSS-Paket für Zellen mit Zahlen, das zweite eine solche Zelle:
 
@@ -264,6 +268,7 @@ Passt eine Zeile nicht in das Beispiel, bricht sie um, am Bildschirm wie auf Pap
 - Minakata und andere (2023): [The effect of serifs and stroke contrast on low vision reading](https://doi.org/10.1016/j.actpsy.2022.103810){lang=en}. <span lang="en">Acta Psychologica</span> 232, 103810.
 - <span lang="en">British Dyslexia Association</span> (2023): [Dyslexia Style Guide](https://www.bdadyslexia.org.uk/advice/employers/creating-a-dyslexia-friendly-workplace/dyslexia-friendly-style-guide){lang=en}.
 - W3C (2023): WCAG&nbsp;2.2, Erfolgskriterien 1.4.8 [Visual Presentation](https://www.w3.org/WAI/WCAG22/Understanding/visual-presentation.html){lang=en} und 1.4.12 [Text Spacing](https://www.w3.org/WAI/WCAG22/Understanding/text-spacing.html){lang=en}.
+- ETSI, CEN und CENELEC (2026): [<span lang="en">Accessibility requirements for ICT products and services</span> <span class="file-link-details">(PDF, 3,8&#8239;MB)</span>](https://www.etsi.org/deliver/etsi_en/301500_301599/301549/04.01.01_60/en_301549v040101p.pdf){.file-link}, EN&nbsp;301&nbsp;549 V4.1.1, Abschnitt&nbsp;11.7 „<span lang="en">User preferences</span>“.
 - DIN (2024): [DIN 1450:2024-11 Schriften – Leserlichkeit](https://www.dinmedia.de/de/norm/din-1450/384386718).
 - DBSV: [leserlich.info](https://www.leserlich.info), besonders [Strichstärke](https://leserlich.info/zeichen/strichstaerke).
 - Forschungsbericht „<span lang="en">Serif typeface</span>“ dieses Design-Systems (2026): Abschnitt „<span lang="en">Review 1: thin strokes and stroke contrast</span>“ mit eigenen Messungen, `research/serif-typeface.md`.

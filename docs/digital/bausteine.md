@@ -20,7 +20,7 @@ Dein Projekt bindet Tailwind CSS selbst ein, und zwar genau einmal. In die zentr
 @import '@digitale-barrierefreiheit/css';
 ```
 
-Danach stehen Schriften, Farben, Abstände, Fokusrahmen und alle Bausteine bereit. Heller und dunkler Modus, Druck und Kontrastmodi von Windows sind schon eingebaut. Für einen Umschalter zwischen hellem und dunklem Modus liest das Paket das Attribut `data-dbf-color-scheme` am Element `html` (Entscheidung D&#8209;064). Worauf du beim Umschalter selbst achten musst, steht unter [Umschalter für den hellen und dunklen Modus](/marke/farben#schalter-fur-den-hellen-und-dunklen-modus).
+Danach stehen Schriften, Farben, Abstände, Fokusrahmen und alle Bausteine bereit. Heller und dunkler Modus, Farben mit mehr Kontrast, Druck und Kontrastmodi von Windows sind schon eingebaut. Für einen Umschalter zwischen hellem und dunklem Modus liest das Paket das Attribut `data-dbf-color-scheme` am Element `html` (Entscheidung D&#8209;064). Worauf du beim Umschalter selbst achten musst, steht unter [Umschalter für den hellen und dunklen Modus](/marke/farben#schalter-fur-den-hellen-und-dunklen-modus).
 
 Das Paket steht unter der <span lang="en">MIT-</span>Lizenz, einer kurzen, weit verbreiteten Lizenz für Software. Du darfst es auch für eigene Projekte verwenden. Eine Ausnahme ist der Ring aus dem Logo im betonten Band und im Ladezeichen des Buttons: Er steht nicht unter dieser Lizenz. Du darfst ihn trotzdem als Teil des Pakets verwenden und weitergeben, aber nur unverändert und nur dort, wo das Paket ihn zeigt. Was sonst gilt, etwa für die Schriften, steht unter [Lizenzen](/lizenzen).
 
@@ -53,6 +53,8 @@ Braucht dein Projekt etwas, das es hier nicht gibt, schreibst du eine eigene Kla
 Farben nimmst du immer über die Farbrollen, also `text-text`, `text-text-muted`, `bg-background`, `bg-action` oder `border-border`. Dann folgt deine Klasse automatisch dem dunklen Modus, dem Druck und den Flächen, auf denen sie steht. Feste Farbwerte oder Pixelmaße schreibst du nie ins CSS – sie kommen aus den [Design-Tokens](/digital/tokens).
 
 Brauchst du doch eine Regel nur für den dunklen Modus, nimmst du die Variante `dark:`. Sie steht immer vor `before:` und `after:`. `dark:before:…` wirkt, `before:dark:…` verwirft der Browser stillschweigend. Schreibst du eine Regel direkt für `::before` oder `::after`, wirkt `dark:` darin nie. Dort nimmst du nur Farbrollen.
+
+Auch wenn jemand auf dem Gerät [mehr Kontrast](/marke/farben#mehr-kontrast) eingestellt hat, reichen die Farbrollen fast immer: Sie bekommen dann von selbst andere Farben. Soll sich noch mehr ändern als die Farbe, etwa die Breite einer Linie, nimmst du die Variante `more-contrast:`. Sie wirkt auch auf Papier. Eine Regel nur für den Bildschirm schreibst du deshalb in `@media screen`.
 
 Zeichnest du einen Streifen der Marke als Hintergrund, wie den Streifen vor einer Dachzeile, ergänzt du `ornament-fill`. Denn Browser drucken Hintergründe in der Grundeinstellung nicht, und im Kontrastmodus verschwinden sie. Mit `ornament-fill` erscheint der Streifen auch auf Papier, und im Kontrastmodus nimmt er die Farbe der Schrift daneben an.
 

@@ -21,7 +21,8 @@
  * accessibility tree has them. Breadcrumbs show their symbol between the steps and at the start of every
  * new line, also from right to left, clear of the focus ring; in a window narrower than 20 rem it hangs in
  * the margin, so that no word breaks that would fit without it. On paper all of it is missing except in the
- * examples. The sides of a comparison are equally wide on every page.
+ * examples. The sides of a comparison are equally wide on every page, and below each other the title of a side
+ * stands closest to its own.
  *
  * @module
  */
@@ -912,6 +913,33 @@ test('the sides of a comparison that share a line are equally wide on every page
     }
   }
   expect(compared).toBeGreaterThan(15)
+})
+
+test('the title of a side stands much closer to what it names than to the side above, on every page on a phone', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 900 })
+  let titles = 0
+  for (const route of ROUTES) {
+    await page.goto(route)
+    const found = await page.locator('main .demo-column > .example-side-title').evaluateAll((all) =>
+      all.map((title) => {
+        const { top, bottom } = title.getBoundingClientRect()
+        const above = title.parentElement!.previousElementSibling
+        return {
+          name: title.textContent,
+          own: title.nextElementSibling!.getBoundingClientRect().top - bottom,
+          above: above ? top - above.getBoundingClientRect().bottom : Infinity,
+        }
+      }),
+    )
+    for (const { name, own, above } of found) {
+      expect(own, `${route}: „${name}“`).toBeGreaterThan(8)
+      expect(above, `${route}: „${name}“`).toBeGreaterThan(2 * own)
+      titles++
+    }
+  }
+  expect(titles).toBeGreaterThanOrEqual(12)
 })
 
 for (const direction of ['ltr', 'rtl'] as const) {

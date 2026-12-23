@@ -1,0 +1,105 @@
+{
+  "color": {
+    "role": {
+      "$type": "color",
+      "$description": "Color roles in light mode for people who ask for more contrast, on their device or in an app (D-088): only the roles that change. The build takes every other role from light.tokens.json. Words, controls and lines move further from their background, by one to three steps of their scale; surfaces and shadows stay, except the navy surface. The marker behind words stays, and so do the words of a control that is not available, which must not look available, and the bars and symbols of warnings, success, information and important notices: darker, their hues would be hard to tell apart.",
+      "code-keyword": {
+        "$value": "{color.code-violet.800}"
+      },
+      "code-name": {
+        "$value": "{color.code-raspberry.800}"
+      },
+      "code-attribute": {
+        "$value": "{color.code-brown.800}"
+      },
+      "code-value": {
+        "$value": "{color.code-moss.800}"
+      },
+      "code-own-name": {
+        "$value": "{color.blue.800}"
+      },
+      "surface-emphasis": {
+        "$value": "{color.blue.900}",
+        "$description": "The one surface that changes: its words are white already, so more contrast can only come from a darker navy."
+      },
+      "text": {
+        "$value": "{color.neutral.950}"
+      },
+      "text-muted": {
+        "$value": "{color.neutral.800}"
+      },
+      "heading": {
+        "$value": "{color.blue.900}"
+      },
+      "link": {
+        "$value": "{color.blue.800}"
+      },
+      "link-hover": {
+        "$value": "{color.blue.900}"
+      },
+      "link-visited": {
+        "$value": "{color.blue-muted.800}"
+      },
+      "calm-link": {
+        "$value": "{color.blue.900}"
+      },
+      "calm-link-hover": {
+        "$value": "{color.blue.950}"
+      },
+      "calm-link-visited": {
+        "$value": "{color.blue-muted.900}"
+      },
+      "border": {
+        "$value": "{color.neutral.600}",
+        "$description": "Separators and the frames of cards take the gray that the frames of controls have otherwise: 5.1 : 1 instead of 1.9 : 1, the largest step of all roles."
+      },
+      "border-control": {
+        "$value": "{color.neutral.800}",
+        "$description": "Two steps, so that the frame of a control stays clearly stronger than a separator."
+      },
+      "border-disabled": {
+        "$value": "{color.neutral.500}",
+        "$description": "Two steps: people see where a control stands that is not available (3.8 : 1), and its frame stays far weaker than that of one that is (2.9 : 1 between the two)."
+      },
+      "emphasis-border": {
+        "$value": "{color.blue-muted.400}",
+        "$description": "5.3 : 1 on Blau 900: as clear as a separator on the page, and far quieter than the white words."
+      },
+      "action": {
+        "$value": "{color.blue.800}"
+      },
+      "action-hover": {
+        "$value": "{color.blue.900}"
+      },
+      "selected": {
+        "$value": "{color.blue.800}"
+      },
+      "selected-hover": {
+        "$value": "{color.blue.900}"
+      },
+      "on-accent": {
+        "$value": "{color.neutral.950}"
+      },
+      "ornament": {
+        "$value": "{color.blue.700}"
+      },
+      "ornament-text": {
+        "$value": "{color.blue.800}"
+      },
+      "emphasis-ring": {
+        "$value": "{color.blue.800}"
+      },
+      "emphasis-action": {
+        "$value": "{color.blue.200}"
+      },
+      "emphasis-action-hover": {
+        "$value": "{color.blue.50}",
+        "$description": "Two steps from `emphasis-action`, because the lightest steps lie closer together: a button under a pointer changes as visibly as it does otherwise."
+      },
+      "error": {
+        "$value": "{color.red.800}",
+        "$description": "The one color of a status that is also a text, the error message of a field (10.8 : 1)."
+      }
+    }
+  }
+}

@@ -557,7 +557,10 @@ test('below a switch at the lower edge of the window, the notice comes into view
  */
 const rowsAtEnd = (page: Page, longWords = '') =>
   page.locator('main .switches-at-end').evaluate((list, longWords) => {
-    if (longWords) list.querySelector('.switch:last-child')!.lastChild!.textContent = longWords
+    if (longWords) {
+      const last = list.querySelector('.switch:last-child')!
+      last.replaceChildren(last.querySelector('.switch-control')!, longWords)
+    }
     const hint = document.createElement('p')
     hint.className = 'field-choice-hint'
     hint.textContent = 'Eine Stimme beschreibt, was im Bild zu sehen ist.'
@@ -673,8 +676,10 @@ test('in a window enlarged four times, the Tab key brings a switch at the end of
       const { offsetLeft: left, width } = visualViewport!
       const share = (box: DOMRect) =>
         Math.max(0, Math.min(box.right, left + width) - Math.max(box.left, left)) / box.width
+      // The words follow the control, between the comments that Vue leaves around them.
       const words = document.createRange()
-      words.selectNodeContents(input.closest('label')!.lastChild!)
+      words.setStartAfter(input)
+      words.setEndAfter(input.closest('label')!.lastChild!)
       return {
         control: Math.round(100 * share(input.getBoundingClientRect())),
         words: Math.round(100 * share(words.getBoundingClientRect())),
@@ -698,12 +703,14 @@ test('at the end of the row, a click between the words and the switch switches i
   const on = await control.isChecked()
   // Short words beside longer ones: a gap stands between them and their switch.
   const between = await label.evaluate((element) => {
+    const input = element.querySelector('.switch-control')!
     const words = document.createRange()
-    words.selectNodeContents(element.lastChild!)
+    words.setStartAfter(input)
+    words.setEndAfter(element.lastChild!)
     const row = element.getBoundingClientRect()
     const [start, end] = [
       words.getBoundingClientRect().right - row.left,
-      element.querySelector('.switch-control')!.getBoundingClientRect().left - row.left,
+      input.getBoundingClientRect().left - row.left,
     ]
     return { gap: end - start, x: (start + end) / 2, y: row.height / 2 }
   })
@@ -773,9 +780,11 @@ for (const [width, media] of [
       all.map((figure) => {
         const [left, right] = [...figure.children].map((side) =>
           [...side.querySelectorAll('.switch')].map((label) => {
+            const input = label.querySelector('input')!
             const words = document.createRange()
-            words.selectNode(label.lastChild!)
-            const [first, second] = [words, label.querySelector('input')!]
+            words.setStartAfter(input)
+            words.setEndAfter(label.lastChild!)
+            const [first, second] = [words, input]
               .map((part) => part.getBoundingClientRect())
               .sort((a, b) => a.left - b.left)
             const name = label.textContent!.trim()
