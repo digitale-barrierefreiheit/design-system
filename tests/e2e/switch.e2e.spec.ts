@@ -15,8 +15,8 @@
  * every one reports its state as a switch. The notice after a change that could not be saved stands right
  * below its switch, or below its hint, so that no switch above it moves; every switch of the sample has a
  * region of its own for it, which takes no room while it is empty. Both hold wherever the switches stand.
- * Where the switch stands at the lower edge of the window, the call that the page names brings the notice into
- * view. In a very narrow window the words stand below the control, as a picture shows. Where the page
+ * Where the switch stands at the lower edge of the window, the script that the page names brings the notice
+ * into view. In a very narrow window the words stand below the control, as a picture shows. Where the page
  * compares two forms, the two sides stand further apart than a switch and its words.
  *
  * @module
@@ -544,7 +544,7 @@ test('every switch of the sample brings an empty region for its notice, below it
   for (const place of regions) expect(place).toEqual({ role: 'alert', empty: true })
 })
 
-test('below a switch at the lower edge of the window, the notice comes into view with the call that the page names', ({
+test('below a switch at the lower edge of the window, the notice comes into view with the script that the page names', ({
   page,
 }) => checkNotice(page))
 

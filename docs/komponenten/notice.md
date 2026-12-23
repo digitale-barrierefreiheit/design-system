@@ -75,7 +75,7 @@ Das Symbol ist 24&#8239;px groß und wächst mit der Schrift. Eine Notice hat ke
 
 Eine Notice selbst hat keine Zustände wie „Zeiger darüber“ oder „gedrückt“, und weder „nicht verfügbar“ noch „schreibgeschützt“: Sie ist Text, den man nur liest. Links und Buttons in ihr haben ihre eigenen Zustände und passen sich der Fläche an. Links sind auf allen fünf Flächen marineblau (Blau 800), im dunklen Modus Blau 300. Unter dem Mauszeiger werden sie dunkler (Blau 900), im dunklen Modus weiß, und ihre Unterstreichung wird stärker.
 
-Eine Notice bleibt stehen, bis ihr Anlass vorbei ist. Eine Notice der Art „Fehler“ verschwindet, wenn der Fehler behoben ist, bei einem Switch schon beim nächsten Versuch (Vorschlag D&#8209;081). Nur eine [Error Summary](/komponenten/error-summary) bleibt stehen, bis jemand das Formular wieder abschickt (Entscheidung D&#8209;068). Ein Button zum Schließen für Hinweise und Erfolgsmeldungen ist geplant, zusammen mit dem Tooltip für Buttons, die nur ein Symbol zeigen.
+Eine Notice bleibt stehen, bis ihr Anlass vorbei ist. Eine Notice der Art „Fehler“ verschwindet, wenn der Fehler behoben ist oder jemand es noch einmal versucht (Vorschlag D&#8209;081, siehe [Der nächste Versuch](#der-nächste-versuch)). Eine [Error Summary](/komponenten/error-summary) bleibt dagegen stehen, bis jemand das Formular wieder abschickt, auch wenn alle Fehler schon behoben sind (Entscheidung D&#8209;068). Ein Button zum Schließen für Hinweise und Erfolgsmeldungen ist geplant, zusammen mit dem Tooltip für Buttons, die nur ein Symbol zeigen.
 
 ### Dunkler Modus, Kontrastmodi und Druck
 
@@ -99,12 +99,96 @@ Dann muss der Screenreader sie vorlesen, ohne dass jemand danach sucht:
 - Alle anderen Notices stehen in einem Bereich mit `role="status"`. Der Screenreader liest sie vor, sobald er fertig ist.
 - Der Bereich steht schon beim Laden leer im HTML. Das Skript schreibt die Notice erst hinein, wenn sie gebraucht wird. Fügt das Skript den Bereich zusammen mit der Notice ein, lesen manche Screenreader sie nicht vor.
 - Der Fokus bleibt, wo er ist. Wer gerade tippt, wird nicht herausgerissen.
+- Löst jemand die Aktion in einem Dialog aus, steht der Bereich in diesem Dialog (Vorschlag D&#8209;081). Was hinter einem offenen Dialog erscheint, lesen Screenreader nicht vor.
 
-Auch wer auf den Bildschirm schaut, muss die Notice bemerken. Oft ist sie aber nicht ganz zu sehen, vor allem auf einem Smartphone und bei großer Schrift. Dann scrollt das Skript zuerst zum Button oder Feld, mit dem jemand die Aktion ausgelöst hat, und danach zur Notice (Entscheidung D&#8209;081). Nimm dafür beide Male `scrollIntoView({ block: 'nearest' })`. So ist auch der Button oder das Feld zu sehen, wenn das Fenster hoch genug ist.
+Die Notice steht direkt unter dem Button oder Feld, mit dem jemand die Aktion ausgelöst hat (Vorschlag D&#8209;081). Dort schaut man zuerst hin, und die Seite muss kaum scrollen.
 
-Steht der Fokus in einem Feld, hat jemand dort die Eingabetaste gedrückt, und du scrollst zu diesem Feld. Sonst nennt dir das Ereignis den Button, beim Abschicken etwa `event.submitter`. Auf den Fokus allein kannst du dich nicht verlassen: In Safari bekommt ein Button keinen, wenn man ihn anklickt oder antippt.
+### Zur Notice scrollen
 
-Erscheint eine Notice dagegen von selbst, etwa weil beim Schreiben die Verbindung abbricht, scrollt die Seite nicht (Entscheidung D&#8209;081). Sonst könnte das Feld, in dem jemand gerade tippt, aus dem Bild rutschen. Ist die Notice beim nächsten Abschicken noch da, scrollt die Seite zu ihr (Vorschlag D&#8209;081).
+Wer auf den Bildschirm schaut, soll die Notice sofort bemerken. Oft ist sie aber nicht ganz zu sehen, vor allem auf einem Smartphone und bei großer Schrift. Nach einer Aktion scrollt die Seite deshalb zuerst zum Button oder Feld, mit dem jemand die Aktion ausgelöst hat, und dann zur Notice (Entscheidung D&#8209;081). Ist das Fenster hoch genug, sieht man beides.
+
+Erscheint eine Notice dagegen von selbst, etwa weil beim Schreiben die Verbindung abbricht, scrollt die Seite nicht (Entscheidung D&#8209;081). Sonst könnte das Feld, in dem jemand gerade tippt, aus dem Bild rutschen.
+
+Nach einer Aktion gilt außerdem:
+
+- Sieht man die Notice und den Button oder das Feld schon ganz, bewegt sich nichts (Vorschlag D&#8209;081).
+- Die Seite scrollt sofort und ohne Animation (Vorschlag D&#8209;081).
+- Ist die Notice höher als das Fenster, sieht man ihren Anfang (Vorschlag D&#8209;081).
+- Hat jemand nach der Aktion schon weitergeschrieben, gescrollt oder den Fokus bewegt, bleibt die Seite stehen (Vorschlag D&#8209;081). Sonst verliert man die Stelle, an der man gerade ist.
+- Bleibt beim Scrollen eine Leiste am Rand des Fensters stehen, bekommt `<html>` ein `scroll-padding` in der Höhe dieser Leiste (Vorschlag D&#8209;081). Sonst verdeckt sie die Notice.
+
+In Vue übernimmt die Komponente das Scrollen (Vorschlag D&#8209;081, siehe [Schnittstelle für Vue und Nuxt](#schnittstelle-vue-und-nuxt)). Auf einer Website ohne Vue nimmst du dieses Skript:
+
+```js
+// Worauf jemand zuletzt geklickt hat: ein Button,
+// eine Checkbox oder ein Radio Button
+const controls =
+  'button, [type="submit"], [type="checkbox"], [type="radio"]'
+let pressed = null
+let focused = null
+const remember = ({ target }) => {
+  pressed = target.closest?.(controls)
+  focused = document.activeElement
+}
+document.addEventListener('click', remember, true)
+
+// Wer nach dem Klick tippt, scrollt oder den Fokus
+// bewegt, macht schon weiter. Dann bleibt die Seite
+// stehen. Zoomen und andere Tasten zählen nicht.
+const moves = /^(Tab|Arrow|Page|Home|End| )/
+const forget = ({ key, ctrlKey, touches }) => {
+  const zooms = ctrlKey || touches?.length > 1
+  if (key ? moves.test(key) : !zooms) pressed = null
+}
+for (const type of [
+  'keydown',
+  'beforeinput',
+  'wheel',
+  'touchmove',
+]) {
+  document.addEventListener(type, forget, {
+    capture: true,
+    passive: true,
+  })
+}
+
+// Scrollt zur Notice. Ruf die Funktion auf, wenn die
+// Notice in ihrem Bereich steht.
+function scrollToNotice(notice) {
+  const now = document.activeElement
+  const isField = now?.matches('input, select, textarea')
+  const isNew = isField && ![focused, pressed].includes(now)
+  if (!pressed || isNew) return
+  const show = (element, block) =>
+    element.scrollIntoView({ block, behavior: 'instant' })
+  show(isField ? now : pressed, 'nearest')
+  // Von einer hohen Notice zählt der Anfang
+  const isHigh = notice.offsetHeight > innerHeight
+  show(notice, isHigh ? 'start' : 'nearest')
+}
+```
+
+Schreib die Notice in ihren Bereich (`role="status"` oder `role="alert"`) und übergib sie danach an `scrollToNotice()`. Erscheint eine Notice von selbst, rufst du die Funktion nicht auf.
+
+So findet das Skript den Button oder das Feld:
+
+- Das Skript merkt sich den Button beim Klick. Auf den Fokus allein kann es sich nicht verlassen: In Safari bekommt ein Button keinen Fokus, wenn man ihn anklickt oder antippt.
+- Drückt jemand in einem Feld die Eingabetaste, meldet der Browser ebenfalls einen Klick auf den Button zum Absenden. Der Fokus steht dann noch im Feld, und das Skript scrollt zu diesem Feld.
+- Links zählen nicht. Ein Link führt zu einem Ziel und löst nichts aus.
+- Das Skript bemerkt, wenn jemand mit dem Rad, dem Finger oder den Tasten scrollt. Die Bildlaufleiste bemerkt es nicht.
+
+### Der nächste Versuch
+
+Hat etwas nicht geklappt, versuchen es viele noch einmal. Die Notice verschwindet, sobald der neue Versuch beginnt (Vorschlag D&#8209;081). Klappt es wieder nicht, erscheint sie neu, und die Seite scrollt wieder zu ihr (Vorschlag D&#8209;081). Der Titel sagt dann, der wievielte Versuch es war (Vorschlag D&#8209;081), etwa: „Der Antrag wurde wieder nicht gesendet (Versuch&nbsp;2).“ Mit denselben Wörtern würde man kaum merken, dass auch dieser Versuch nicht geklappt hat.
+
+Auch eine Notice, die von selbst erschienen ist, verschwindet beim nächsten Versuch (Vorschlag D&#8209;081), etwa wenn jemand das Formular abschickt. Klappt das Abschicken nicht, gehört die neue Notice zu dieser Aktion, und die Seite scrollt zur neuen Notice (Vorschlag D&#8209;081).
+
+Anders ist es, wenn der Button für den neuen Versuch in der Notice steht, etwa „Noch einmal senden“:
+
+- Die Notice bleibt stehen, solange der neue Versuch läuft (Vorschlag D&#8209;081). Sonst verschwindet der Button, auf dem der Fokus steht. Der Button zeigt, dass er [lädt](/komponenten/button#ladt).
+- Klappt es wieder nicht, ändert sich nur der Titel, und die Seite scrollt so, dass man ihn sieht (Vorschlag D&#8209;081). Ohne neue Wörter würden Screenreader die Notice nicht noch einmal vorlesen.
+- Klappt es, geht der Fokus zurück zu dem Button oder Feld, das jemand zuletzt vor der Notice benutzt hat (Vorschlag D&#8209;081). Erst danach verschwindet die Notice, und die nächste erscheint (Vorschlag D&#8209;081). So unterbricht der Fokus den Screenreader nicht beim Vorlesen.
+- Gibt es den Button oder das Feld nicht mehr, weil die Seite jetzt etwas anderes zeigt, geht der Fokus auf die Überschrift des neuen Inhalts (Vorschlag D&#8209;081).
 
 ### Das Formular wurde mit Fehlern abgeschickt
 
@@ -146,7 +230,7 @@ Diese Werte prüfen die automatischen Tests bei jeder Änderung, für alle fünf
 
 ### Angestrebte Erfolgskriterien
 
-WCAG&nbsp;2.2: 1.3.1 Info und Beziehungen, 1.4.1 Benutzung von Farbe, 1.4.6 Kontrast (erhöht), 1.4.11 Nicht-Text-Kontrast, 2.2.1 Zeiteinteilung anpassbar, 2.2.4 Unterbrechungen, 3.3.1 Fehlererkennung, 3.3.3 Fehlerempfehlung, 4.1.3 Statusmeldungen.
+WCAG&nbsp;2.2: 1.3.1 Info und Beziehungen, 1.4.1 Benutzung von Farbe, 1.4.6 Kontrast (erhöht), 1.4.11 Nicht-Text-Kontrast, 2.2.1 Zeiteinteilung anpassbar, 2.2.4 Unterbrechungen, 2.3.3 Animation durch Interaktionen, 2.4.3 Fokus-Reihenfolge, 2.4.11 Fokus nicht verdeckt (Minimum), 3.2.2 Bei Eingabe, 3.2.5 Änderung auf Anfrage, 3.3.1 Fehlererkennung, 3.3.3 Fehlerempfehlung, 4.1.3 Statusmeldungen.
 
 ## Inhaltliche Richtlinien
 
@@ -164,7 +248,8 @@ WCAG&nbsp;2.2: 1.3.1 Info und Beziehungen, 1.4.1 Benutzung von Farbe, 1.4.6 Kont
 | --- | --- |
 | „Fehler“ mit Symbol und Titel „Der Antrag wurde nicht gesendet.“ | Nur ein roter Rahmen um das Formular |
 | Eine Notice, die drei Fehler zusammenfasst | Drei Notices übereinander |
-| Die Notice bleibt stehen, bis der Fehler behoben ist | Die Notice verschwindet nach fünf Sekunden |
+| Die Notice bleibt stehen, bis der Fehler behoben ist oder jemand es noch einmal versucht (Vorschlag D&#8209;081) | Die Notice verschwindet nach fünf Sekunden |
+| Nach einer Aktion scrollt die Seite zur Notice (Entscheidung D&#8209;081) | Die Notice erscheint unterhalb des Fensters, und niemand sieht sie |
 | Ein leerer Bereich mit `role="status"` steht im HTML, das Skript füllt ihn | Das Skript fügt den Bereich samt Notice ein |
 | `role="alert"` nur für dringende Fehler | `role="alert"` für jede Erfolgsmeldung |
 | „Wichtig“ für eine verlegte Mitgliederversammlung | „Wichtig“ für einen Spendenaufruf |
@@ -244,11 +329,17 @@ Die Abschnitte zu Vue, Jetpack Compose und SwiftUI beschreiben nur die Schnittst
   v-model:open="sendFailed"
   type="error"
   live="assertive"
-  title="Der Antrag wurde nicht gesendet.">
+  :title="attempts > 1
+    ? 'Der Antrag wurde wieder nicht gesendet '
+      + `(Versuch ${attempts}).`
+    : 'Der Antrag wurde nicht gesendet.'">
   Die Verbindung ist abgebrochen.
   Deine Eingaben bleiben erhalten.
   <template #actions>
-    <DbfButton variant="secondary" @click="send">
+    <DbfButton
+      variant="secondary"
+      :loading="isSending"
+      @click="send">
       Noch einmal senden
     </DbfButton>
   </template>
@@ -262,6 +353,7 @@ const {
   label,
   headingLevel,
   live = 'off',
+  unprompted = false,
 } = defineProps<{
   type:
     'error' | 'warning' | 'info' | 'success' | 'important'
@@ -269,6 +361,7 @@ const {
   label?: string
   headingLevel?: 2 | 3 | 4
   live?: 'off' | 'polite' | 'assertive'
+  unprompted?: boolean
 }>()
 
 const open = defineModel<boolean>('open', { default: true })
@@ -286,11 +379,18 @@ defineSlots<{
 | `label` | Prop | `string` | Wort der Art | Ein genaueres Wort, etwa „Gespeichert“ statt „Erledigt“. Es muss die Art eindeutig nennen. |
 | `headingLevel` | Prop | `2 \| 3 \| 4` | – | Macht den Titel zur Überschrift `<h2>` bis `<h4>`, wenn die Notice für sich steht. Das Wort der Art steht dann in der Überschrift. |
 | `live` | Prop | `'off' \| 'polite' \| 'assertive'` | `'off'` | `polite` ergibt `role="status"`, `assertive` ergibt `role="alert"` auf einem Bereich um die Notice |
+| `unprompted` | Prop | `boolean` | `false` | Für eine Notice, die von selbst erscheint, etwa weil die Verbindung abbricht (Vorschlag D&#8209;081). Die Seite scrollt dann nicht. |
 | `open` | Model | `boolean` | `true` | Ob die Notice zu sehen ist. Mit `live` bleibt der Bereich auch bei `false` im DOM; nur die Notice darin erscheint und verschwindet. |
 | `default` | Slot | – | – | Der Text |
 | `actions` | Slot | – | – | Buttons oder Links unter dem Text |
 
 Steuere eine Notice mit `live` über `v-model:open`, nicht mit `v-if` an der Komponente. Mit `v-if` würde der Bereich zusammen mit der Notice eingefügt, und manche Screenreader würden sie nicht vorlesen.
+
+Öffnet sich die Notice nach einer Aktion, scrollt die Komponente nach den Regeln im Abschnitt [Zur Notice scrollen](#zur-notice-scrollen) (Vorschlag D&#8209;081). Das Skript aus diesem Abschnitt brauchst du dann nicht. Ist die Notice schon beim Laden zu sehen, scrollt die Komponente nicht (Vorschlag D&#8209;081).
+
+Bei einem [neuen Versuch](#der-nächste-versuch) schließt du die Notice und öffnest sie erst wieder, wenn auch dieser Versuch nicht geklappt hat (Vorschlag D&#8209;081). Dazwischen muss Vue das DOM einmal aktualisieren, sonst ändert sich auf der Seite nichts. Steht das Ergebnis sofort fest, etwa nach einer Prüfung im Browser, wartest du vor dem Öffnen mit `await nextTick()`. Steht der Button für den neuen Versuch in der Notice, lässt du die Notice offen (Vorschlag D&#8209;081).
+
+Schließt du die Notice, nachdem jemand einen Button in ihr gedrückt hat, setzt die Komponente den Fokus zurück (Vorschlag D&#8209;081). Er geht zu dem Button oder Feld, das jemand zuletzt vor der Notice benutzt hat. Beim Entwickeln warnt die Komponente, wenn sich eine Notice ohne `live` öffnet (Vorschlag D&#8209;081). Screenreader würden die Notice dann nicht vorlesen.
 
 Einen Timer, der die Notice schließt, gibt es bewusst nicht.
 
@@ -338,7 +438,7 @@ DbfNotice(
 - Material&nbsp;3 hat keine Komponente für Meldungen. `DbfNotice` baut auf `Surface` auf, mit den Farben aus den Tokens, etwa `DbfTokens.LightRoles.errorSurface` und `DbfTokens.DarkRoles.errorSurface`.
 - Die Leiste ist 4&#8239;dp breit (`DbfTokens.Sizes.borderAccent`) und steht am Anfang. `Start` folgt der Leserichtung.
 - `liveRegion` lässt TalkBack Änderungen vorlesen: `Polite` für die meisten Notices, `Assertive` nur für dringende Fehler.
-- Erscheint eine Notice nach einer Aktion, scrollt die App wie im Web zuerst zum Button oder Feld und dann zur Notice (Entscheidung D&#8209;081), mit `BringIntoViewRequester`.
+- Erscheint eine Notice nach einer Aktion, scrollt die App wie im Web zuerst zum Button oder Feld und dann zur Notice (Entscheidung D&#8209;081), mit `BringIntoViewRequester`. Es gelten dieselben Regeln wie in den Abschnitten [Zur Notice scrollen](#zur-notice-scrollen) und [Der nächste Versuch](#der-nächste-versuch) (Vorschlag D&#8209;081).
 - Wort der Art und Titel bilden zusammen die Überschrift: ein Element um beide mit `Modifier.semantics(mergeDescendants = true) { heading() }`. Das Symbol hat `contentDescription = null`, denn das Wort der Art steht im Text.
 - Das Symbol ist 1,5&#8209;mal so groß wie die Schrift der Art (`DbfTokens.Icon.scaleStatus`), also in `sp`, damit es mit der Schrift wächst. Es kommt als `ImageVector` aus denselben SVG-Dateien wie im Web.
 - Die Schrift ist in `sp` gesetzt und wächst bis 200&#8239;%. Die Notice hat keine feste Höhe.
@@ -383,7 +483,7 @@ public struct DbfNotice<
 - Die Leiste liegt mit `.overlay(alignment: .leading)` am Anfang. `Leading` folgt der Leserichtung.
 - Wort der Art und Titel bilden zusammen die Überschrift: `.accessibilityElement(children: .combine)` und `.accessibilityAddTraits(.isHeader)` um beide. Das Symbol bekommt `.accessibilityHidden(true)`.
 - Erscheint eine Notice nach einer Aktion, liest VoiceOver sie über `AccessibilityNotification.Announcement` vor, mit dem Wort der Art am Anfang: „Fehler: Der Antrag wurde nicht gesendet.“ Dringende Fehler bekommen dabei die hohe Priorität (`accessibilitySpeechAnnouncementPriority = .high`).
-- Erscheint eine Notice nach einer Aktion, scrollt die App wie im Web zuerst zum Button oder Feld und dann zur Notice (Entscheidung D&#8209;081), mit `ScrollViewReader`.
+- Erscheint eine Notice nach einer Aktion, scrollt die App wie im Web zuerst zum Button oder Feld und dann zur Notice (Entscheidung D&#8209;081), mit `ScrollViewReader`. Es gelten dieselben Regeln wie in den Abschnitten [Zur Notice scrollen](#zur-notice-scrollen) und [Der nächste Versuch](#der-nächste-versuch) (Vorschlag D&#8209;081).
 - Schrift und Symbol wachsen mit <span lang="en">Dynamic Type</span>, das Symbol über `@ScaledMetric(relativeTo: .body)`.
 
 ## Verwendete Design-Tokens

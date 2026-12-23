@@ -24,6 +24,7 @@ When an entry is settled, name the page or the decision in its section. New find
 
 Written on 2026-12-23 by the agent that builds the design system; all of it is proposed.
 
+- **`DbfNotice` comes into view by itself** and takes `unprompted` (No. 1, at its end). Until it does, the test of its interface fails, and the form on the page of the Error Summary keeps its own calls.
 - **`headingLevel` of `DbfAccordion` takes 2 to 6,** because an accordion can stand below an `<h5>` too. Until its type follows, the test of its interface fails; with No. 6 these are two of your 509.
 - **`DbfNavigation` measures `--dbf-list-room`** (No. 2) and shows an entry with the focus as a whole (No. 3).
 - **The reason of a `DbfButton` looks like a hint inside `.actions`:** 8 px below the whole row, in the color of hints (D-078, item 16). Nothing has to change for that, because the component puts the paragraph right beside its button. Elsewhere the paragraph keeps the look of a text, so a single button with a reason belongs in `.actions` too.
@@ -48,6 +49,14 @@ The special case inside `DbfSwitch` and the calls in the form of the manual woul
 **Asked of the association on 2026-12-23** as you recommend it (D-081, the last paragraph), with one addition: a notice with `unprompted` that is still there when people send the form closes then and opens again without it, because now an action came before it. The a11y-auditor supports it and names conditions, above all that only the answer to the last action comes into view; they stand in D-081 as well. The page of the Notice stays as it is until the answer.
 
 **Answered on the same day: yes,** for all websites and apps; a notice that appears on its own never moves the page. The page of the Notice names the prop and the conditions next; the component follows it, and then the calls in the form of the manual go.
+
+**Settled on the page since 2026-12-23** (`docs/komponenten/notice.md`, sections „Zur Notice scrollen“ and „Der nächste Versuch“, and the interface; the reasons stand in D-081). What the component needs:
+
+- `unprompted`, `false` by default, and no scrolling for a notice that is open when the page loads.
+- The rules of the script that the page prints, also in `DbfSwitch`, in place of the call in `src/notices/notice-reveal.ts`: which clicks count, what makes it forget them, first the button or field and then the notice, and the beginning of a notice higher than the window. The test `tests/e2e/notice-into-view.ts` holds all the cases, with one fault for each condition tried against it.
+- When the notice closes after somebody has pressed a button in it, the focus goes back to what people used before the notice, if that is still there and available.
+- A warning while an app is being developed, when a notice opens without `live`.
+- In the engine of Safari on Linux a title whose words alone changed raised no event for screen readers; a new element did. It may be worth a `:key` on the title. Not tried in Safari itself.
 
 ## 2 The last entries of a long column lie below the window
 

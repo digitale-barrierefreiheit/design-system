@@ -125,7 +125,7 @@ Part 1 – finding a page and what unfolds (built on 2026-12-22 and 23; partly d
 - ☑ Symbols behind words show no thin lines at their edges in Safari any more (found on 2026-12-22, also in the published manual)
 - ☑ Report on part 1 with four questions (2026-12-23), three of them with a picture: the place of the sign, one open area or several, the place of the bar (D-084, items 2, 9 and 12), and the names „Breadcrumbs“ and „Pagination“; answered and applied the same day
 - ☑ Those who build the library have written `DbfDisclosure`, `DbfAccordion`, `DbfNavigation` with its parts and `DbfBreadcrumbs` (2026-12-23). The accordions that people can use on the page of the Accordion and the first example of the Navigation are components now and look as before, compared pixel by pixel; `docs/.vitepress/theme/accordion-titles.ts` is gone
-- ◐ Findings of those who build the library (association's wish of 2026-12-23): six entries in `research/vue-library-findings.md`, each with a recommendation. Five are applied since the same day: the hints of toggle buttons below their row and that of a segmented button 8 px below it (D-078, items 15 and 16), room at the end of a long column and its entry with the focus as a whole (D-084), and the slot of `DbfCardList` on its page. No. 1 is decided: a notice that appears after an action comes into view by itself (D-081); next, the page of the Notice names the prop for the exception, and then the libraries follow
+- ◐ Findings of those who build the library (association's wish of 2026-12-23): six entries in `research/vue-library-findings.md`, each with a recommendation. Five are applied since the same day: the hints of toggle buttons below their row and that of a segmented button 8 px below it (D-078, items 15 and 16), room at the end of a long column and its entry with the focus as a whole (D-084), and the slot of `DbfCardList` on its page. No. 1 is decided: a notice that appears after an action comes into view by itself (D-081). The page of the Notice says how since the same day (proposed), with the prop for the exception and a script for websites without Vue; the libraries follow
 - ☐ Checks that need devices or people: VoiceOver, NVDA, JAWS and TalkBack with a disclosure, an accordion and its headings, and the current entry of a navigation; whether people recognize the sign right behind the words as something to click, and the bar below the words as „you are here“ and not as the underline of a link; the menu that pushes the page down with a real screen magnifier; whether Safari on an iPad and an iPhone keeps the place in the text when the device is turned
 
 Part 2 – switching within a page, and the manual itself ☐:
@@ -153,7 +153,7 @@ Part 2 – switching within a page, and the manual itself ☐:
 
 **Step 4 – data and composite components ☐**
 
-- Data table that sorts, filters and selects; tree; selection list; progress; badge; toolbar, ribbon, rich text editor and carousel, as the association lists them
+- Data table that sorts, filters and selects, with a class of its own that says what it lists: the rules for tables today ask `table:has(td[data-label])`, with which a browser styles the whole table anew after every change inside it (1,311 elements at 100 rows, measured on 2026-12-23); tree; selection list; progress; badge; toolbar, ribbon, rich text editor and carousel, as the association lists them
 
 ### Batch 2c – Layouts and mobile patterns ☐
 

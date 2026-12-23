@@ -13,7 +13,7 @@ export default defineConfig({
   // Many tests visit every page, and with each new page they take longer: on a busy computer more than the
   // 30 seconds that Playwright gives a test by itself.
   timeout: 60_000,
-  reporter: [['list']],
+  reporter: [['list'], ['./tests/slow-tests.ts']],
   use: {
     baseURL: 'http://localhost:4173',
   },

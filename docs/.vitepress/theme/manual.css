@@ -503,13 +503,15 @@
     /* On a phone it runs to both edges of the window, like a band, so that words stay whole in two columns. */
     @apply max-sm:-mx-(--dbf-layout-gutter-narrow) max-sm:border-x-0;
 
-    & > .example-stage {
-      @apply p-0;
-    }
-
     & > .example-caption {
       @apply max-sm:px-(--dbf-layout-gutter-narrow);
     }
+  }
+
+  /* The stage asks for itself: as `.example:has(…) > .example-stage` the rule made browsers style every
+     example of the manual anew after each change inside it, which took six times as long. */
+  .example-stage:has(> .contrast-panel) {
+    @apply p-0;
   }
 
   .contrast-panel,

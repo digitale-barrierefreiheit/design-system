@@ -1,7 +1,7 @@
 /**
  * What works in Chromium and can still fail in the engines of Firefox and Safari: a script that moves
  * the focus, after which the page has to follow and people have to be able to type; `autofocus` on a form
- * that people send again; the count of a text area; the calls that bring a notice into view, below a switch
+ * that people send again; the count of a text area; the script that brings a notice into view, below a switch
  * and at the end of a form, where some engines keep the place of the page and others do not; the check
  * mark, whose size each engine rounds in its own way; the symbols behind words, which one engine masked less
  * than it had colored; and the open list of a dropdown, which the browser
@@ -41,6 +41,7 @@ import {
   checkWholeEntries,
   checkWidthChange,
 } from './manual-navigation'
+import { checkNoticeIntoView, checkRetriedNotice } from './notice-into-view'
 import { checkEnds, checkTab } from './open-list'
 import { openWithStyles, samples } from './samples'
 import { checkSentNotice } from './sent-notice'
@@ -218,8 +219,14 @@ for (const engine of [firefox, webkit]) {
       }
     }
 
-    test('the notice below a switch comes into view with the call that the page names', () =>
+    test('the notice below a switch comes into view with the script that the page names', () =>
       checkNotice(page))
+
+    test('the script of the page of the Notice brings a notice into view after an action, and leaves the page alone when people have gone on', () =>
+      checkNoticeIntoView(page))
+
+    test('a notice whose own button starts the next attempt shows its new title, also in a window lower than the notice', () =>
+      checkRetriedNotice(page))
 
     test('the notice that a form is right comes into view in the window of a phone', async () => {
       await page.setViewportSize({ width: 320, height: 568 })
