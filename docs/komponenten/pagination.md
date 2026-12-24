@@ -9,7 +9,7 @@ platforms: [web, vue]
 
 <p class="lead">Eine Pagination ist eine Reihe von Links unter einer langen Liste, die auf mehrere Seiten verteilt ist, etwa unter Suchergebnissen. Mit „Nächste Seite“ und „Vorige Seite“ blätterst du weiter und zurück. Die Zahlen dazwischen führen direkt zu einer bestimmten Seite.</p>
 
-Status: Entwurf. Den Namen „Pagination“ hat der Verein im Dezember 2026 entschieden (Entscheidung D&#8209;084). Aussehen und Schnittstelle können sich bis zur Prüfung durch den Verein noch ändern. Die Regeln auf dieser Seite sind Vorschläge und tragen den Zusatz „(Vorschlag)“. Sie stehen gesammelt in D&#8209;090. Die Beispiele sind noch Bilder, die man nicht bedienen kann.
+Status: Entwurf. Den Namen „Pagination“ hat der Verein im Dezember 2026 entschieden (Entscheidung D&#8209;084), den Balken unter der aktuellen Seite ebenfalls (Entscheidung D&#8209;090). Alles andere kann sich bis zur Prüfung durch den Verein noch ändern. Regeln, über die er noch nicht entschieden hat, tragen den Zusatz „(Vorschlag)“. Auch sie stehen in D&#8209;090. Die Beispiele sind noch Bilder, die man nicht bedienen kann.
 
 <figure class="example"><div class="example-stage" inert><div class="stack"><ul class="link-list"><li><a href="/marke/farben">Farben</a></li><li><a href="/marke/typografie">Typografie</a></li></ul><nav class="pagination" aria-label="Bild: Seiten der Suchergebnisse"><a class="pagination-previous" href="/komponenten/pagination?seite=4">Vorige Seite</a><ul class="pagination-list"><li><a href="/komponenten/pagination?seite=1"><span class="visually-hidden">Seite </span>1</a></li><li class="pagination-gap" aria-hidden="true">…</li><li><a href="/komponenten/pagination?seite=4"><span class="visually-hidden">Seite </span>4</a></li><li><a href="/komponenten/pagination?seite=5" aria-current="page"><span class="visually-hidden">Seite </span>5</a></li><li><a href="/komponenten/pagination?seite=6"><span class="visually-hidden">Seite </span>6</a></li><li class="pagination-gap" aria-hidden="true">…</li><li><a href="/komponenten/pagination?seite=12"><span class="visually-hidden">Seite </span>12</a></li></ul><a class="pagination-next" href="/komponenten/pagination?seite=6">Nächste Seite</a></nav></div></div><figcaption class="example-caption">Das Ende einer Seite mit Suchergebnissen, Seite 5 von 12. „…“ steht für Seiten, die hier fehlen.</figcaption></figure>
 
@@ -33,13 +33,15 @@ Die Pagination im Beispiel oben hat fünf Teile:
 
 1. „Vorige Seite“ und „Nächste Seite“ (<span lang="en">previous, next</span>): zwei Links mit den Symbolen „Zurück“ und „Weiter“ (Vorschlag). Diese beiden Links sind das Wichtigste, denn die meisten Menschen blättern mit ihnen (siehe [Quellen](#quellen)).
 2. Zahl (<span lang="en">page number</span>): ein Link zu einer bestimmten Seite.
-3. Aktuelle Seite (<span lang="en">current page</span>): ihre Zahl in Semibold und mit einem Balken darunter (Vorschlag). So sieht auch der aktuelle Eintrag in der Zeile einer [Navigation](/komponenten/navigation) aus. Wie dort ist die Zahl ein Link (Vorschlag).
+3. Aktuelle Seite (<span lang="en">current page</span>): ihre Zahl in Semibold und mit einem Balken darunter (Entscheidung D&#8209;090). So sieht auch der aktuelle Eintrag in der Zeile einer [Navigation](/komponenten/navigation) aus. Wie dort ist die Zahl ein Link (Vorschlag).
 4. Lücke (<span lang="en">gap</span>): „…“ steht für mindestens zwei Seiten, die fehlen (Vorschlag).
 5. Linie (<span lang="en">line</span>): trennt die Pagination von der Liste darüber (Vorschlag).
 
 ## Varianten
 
-Eine Pagination gibt es nur in einer Form. Sie passt sich an den Platz an.
+Normalerweise liegt unter der Zahl der aktuellen Seite ein Balken. In einer Variante steht diese Zahl stattdessen in einem gefüllten Kästchen (Entscheidung D&#8209;090). Diese Variante ist noch nicht fertig.
+
+In beiden Formen passt sich die Pagination an den Platz an.
 
 ### Welche Zahlen zu sehen sind
 
@@ -91,7 +93,7 @@ Alles wächst mit der Schrift, nur die Linie bleibt 1&#8239;px stark. In einem F
 | Normal | „Vorige Seite“ und „Nächste Seite“ sind unterstrichen wie Links im Text. Die Zahlen haben die Linkfarbe, aber keine Unterstreichung (Vorschlag). Neben lauter unterstrichenen Zahlen fiele der Balken der aktuellen Seite kaum auf. |
 | Zeiger darüber | Die Farbe ändert sich wie bei [anderen Links](/komponenten/link#zustande), und eine Zahl wird unterstrichen (Vorschlag). Nur bei Geräten mit Maus. |
 | Fokus | Der Fokusrahmen um die ganze Trefferfläche |
-| Aktuelle Seite | Die Zahl steht in Semibold in der Farbe der Überschriften und hat einen Balken (Vorschlag). |
+| Aktuelle Seite | Die Zahl steht in Semibold in der Farbe der Überschriften und hat einen Balken (Entscheidung D&#8209;090). |
 | Besucht | Sieht aus wie vor dem Besuch (Vorschlag), wie in jeder Navigation (Entscheidung D&#8209;066). |
 | Nicht verfügbar, schreibgeschützt | Gibt es nicht (Vorschlag). Ein Link, der nirgendwohin führt, fehlt. |
 

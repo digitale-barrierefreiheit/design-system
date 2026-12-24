@@ -133,7 +133,7 @@ Im Code heißen die Rollen `--dbf-color-role-…`, also zum Beispiel `--dbf-colo
 | Rolle | Hell | Dunkel | Druck |
 | --- | --- | --- | --- |
 | `background`<br>Grundfläche der Seite | Weiß | Neutral 950 | Weiß |
-| `surface-calm`<br>Ruhiges Band: Abschnitte, die sich leise absetzen. Auch [Tabs](/komponenten/tabs), die nicht gewählt sind, haben diese Fläche (Vorschlag D&#8209;090) | Blau 75 | Neutral 900 | Weiß |
+| `surface-calm`<br>Ruhiges Band: Abschnitte, die sich leise absetzen. Auch [Tabs](/komponenten/tabs), die nicht gewählt sind, haben diese Fläche (Entscheidung D&#8209;090) | Blau 75 | Neutral 900 | Weiß |
 | `surface-emphasis`<br>Betontes Band und [betonte Cards](/komponenten/card#betonte-karten): Flächen, die auffallen sollen | Blau 800 | Blau 900 | Weiß |
 | `surface-disabled`<br>Fläche von Bedienelementen, die nicht verfügbar sind: Text Fields, Text Areas, Dropdowns, leere Checkboxen, Radio Buttons, nicht gewählte Segmente, Hauptbuttons sowie ausgeschaltete Toggle Buttons und Switches (siehe [nicht verfügbares Text Field](/komponenten/text-field#nicht-verfügbar)) | Neutral 100 | Neutral 900 | Weiß |
 | `surface-code`<br>Fläche von Codebeispielen | Neutral 50 | Neutral 900 | Weiß |
@@ -148,13 +148,13 @@ Im Code heißen die Rollen `--dbf-color-role-…`, also zum Beispiel `--dbf-colo
 | `text`<br>Fließtext | Anthrazit | Hellgrau | Anthrazit |
 | `text-muted`<br>Nebentext wie Datum, Quelle, Bildunterschrift und Kommentare in Codebeispielen, Zwischentitel einer Navigation und der Winkel in Breadcrumbs (Vorschlag D&#8209;084) | Neutral 700 | Neutral 300 | Neutral 700 |
 | `text-disabled`<br>Schrift und Symbol von Bedienelementen, die nicht verfügbar sind, auch der Punkt eines Radio Buttons (Entscheidung D&#8209;071). Üblicher Farbwert wie `text-muted`, [mit mehr Kontrast](#mehr-kontrast) unverändert (Entscheidung D&#8209;088) | Neutral 700 | Neutral 300 | Neutral 700 |
-| `heading`<br>Überschriften, auch die Titel in einem [Accordion](/komponenten/accordion) und der aktuelle Eintrag einer [Navigation](/komponenten/navigation) (Vorschlag D&#8209;084). Ebenso der Name des gewählten Tabs und die Zahl der aktuellen Seite in einer [Pagination](/komponenten/pagination) (Vorschlag D&#8209;090) | Blau 800 | Neutral 50 | Anthrazit |
+| `heading`<br>Überschriften, auch die Titel in einem [Accordion](/komponenten/accordion) und der aktuelle Eintrag einer [Navigation](/komponenten/navigation) (Vorschlag D&#8209;084). Ebenso der Name des gewählten Tabs und die Zahl der aktuellen Seite in einer [Pagination](/komponenten/pagination) (Entscheidung D&#8209;090) | Blau 800 | Neutral 50 | Anthrazit |
 | `link`<br>Links im Text und in Linklisten, immer unterstrichen. Ohne Unterstreichung: der Titel einer [Disclosure](/komponenten/disclosure) und die Winkel hinter Titeln, die etwas aufklappen (Vorschlag D&#8209;084), außerdem die Zahlen einer Pagination (Vorschlag D&#8209;090) | Blau 700 | Blau 300 | Anthrazit |
 | `link-hover`<br>Link unter dem Mauszeiger | Blau 800 | Weiß | Anthrazit |
 | `link-visited`<br>Besuchter Link im Text und in Linklisten (Entscheidung D&#8209;066) | Blau 700 gedämpft | Blau 300 gedämpft | Anthrazit |
-| `border`<br>Trennlinien zur Gliederung und Rahmen schlichter Cards, dazu der feine Rahmen der Tabs, die nicht gewählt sind (Vorschlag D&#8209;090) | Neutral 300 | Neutral 700 | Neutral 300 |
+| `border`<br>Trennlinien zur Gliederung und Rahmen schlichter Cards, dazu der feine Rahmen der Tabs, die nicht gewählt sind (Entscheidung D&#8209;090) | Neutral 300 | Neutral 700 | Neutral 300 |
 | `border-disabled`<br>Rahmen von Bedienelementen, die nicht verfügbar sind (Entscheidung D&#8209;071). Mit mehr Kontrast wird er nicht so kräftig wie eine Trennlinie (Entscheidung D&#8209;088) | Neutral 300 | Neutral 700 | Neutral 300 |
-| `border-control`<br>Rahmen und Linien, die man sehen muss (mindestens 3&#8239;:&#8239;1): an Eingabefeldern, Bedienelementen und umbrochenen Codezeilen sowie vor dem Bereich einer Disclosure (Vorschlag D&#8209;084). Auch der Rahmen um den gewählten Tab und seinen Abschnitt hat diese Farbe (Vorschlag D&#8209;090) | Neutral 600 | Neutral 400 | Neutral 600 |
+| `border-control`<br>Rahmen und Linien, die man sehen muss (mindestens 3&#8239;:&#8239;1): an Eingabefeldern, Bedienelementen und umbrochenen Codezeilen sowie vor dem Bereich einer Disclosure (Vorschlag D&#8209;084). Auch der Rahmen um den gewählten Tab und seinen Abschnitt hat diese Farbe (Entscheidung D&#8209;090) | Neutral 600 | Neutral 400 | Neutral 600 |
 | `action`<br>Fläche des Hauptbuttons, ausgewählte Checkboxen und Radio Buttons | Blau 700 | Blau 300 | Weiß |
 | `action-hover`<br>Hauptbutton, ausgewählte Checkboxen und Radio Buttons unter dem Mauszeiger | Blau 800 | Blau 200 | Weiß |
 | `on-action`<br>Schrift auf dem Hauptbutton, Häkchen einer ausgewählten Checkbox | Weiß | Neutral 950 | Anthrazit |

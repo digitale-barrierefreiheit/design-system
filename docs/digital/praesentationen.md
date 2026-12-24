@@ -10,11 +10,11 @@ outline: [2, 3]
 
 Wie du den Vortrag hältst, was du im Raum brauchst und wie du die Folien weitergibst, steht auf der Seite [Vorträge](/digital/vortraege).
 
-Über die Regeln, die nur auf dieser Seite stehen, hat der Verein noch nicht entschieden. Sie tragen den Zusatz „(Vorschlag)“ und stehen gesammelt im Vorschlag D&#8209;091. Regeln aus anderen Kapiteln gelten hier so, wie sie dort stehen.
+Über die meisten Regeln, die nur auf dieser Seite stehen, hat der Verein noch nicht entschieden. Sie tragen den Zusatz „(Vorschlag)“ und stehen gesammelt in D&#8209;091. Regeln aus anderen Kapiteln gelten hier so, wie sie dort stehen.
 
 ## Bis es eine Vorlage gibt
 
-Eine fertige Vorlage für PowerPoint gibt es noch nicht. Die Folien auf dieser Seite sind gezeichnet. Bis die Vorlage fertig ist, baust du deine Folien so:
+Eine fertige Vorlage für PowerPoint gibt es noch nicht. Sie entsteht gerade, und du findest sie später in Microsoft&nbsp;365 (Entscheidung D&#8209;091). Die Folien auf dieser Seite sind gezeichnet. Bis die Vorlage fertig ist, baust du deine Folien so:
 
 1. Lade die Schrift [Inter](https://rsms.me/inter/) herunter. Sie kostet nichts, die Seite ist auf Englisch. Öffne die ZIP-Datei, darin den Ordner „extras“ und darin den Ordner „ttf“. Öffne dort „Inter-Regular.ttf“ und danach „Inter-Bold.ttf“ und wähl jedes Mal „Installieren“.
 2. Stell Inter für die ganze Datei ein (Vorschlag). Das geht unter „Entwurf“, „Varianten“, „Schriftarten“ und „Schriftarten anpassen“. Trag die Schrift dort in beide Felder ein.
@@ -53,7 +53,7 @@ Folien sieht man am Bildschirm oder an der Wand, nicht auf Papier. Deshalb steht
 
 ## Alle Layouts auf einen Blick
 
-Zehn Layouts genügen für die Vorträge des Vereins (Vorschlag). Für ihr Aussehen gibt es drei Entwürfe. Diese Seite zeigt einen davon, der Verein entscheidet noch (Vorschlag D&#8209;091).
+Zehn Layouts genügen für die Vorträge des Vereins (Vorschlag). Für ihr Aussehen hat der Verein im Dezember 2026 aus drei Entwürfen zwei gewählt (Entscheidung D&#8209;091). Normalerweise nimmst du den mit dem Ring aus unserem Logo, den diese Seite zeigt. Der andere arbeitet mit den Punkten und Streifen aus dem Logo. Du kannst ihn als Variante wählen, sobald er fertig ist.
 
 <ul class="link-list slide-overview" role="list">
 <li><a href="#titelfolie"><img class="slide-picture" src="/slides/title.png" alt="" width="720" height="405">Titelfolie</a></li>
@@ -71,7 +71,7 @@ Zehn Layouts genügen für die Vorträge des Vereins (Vorschlag). Für ihr Ausse
 Mit „Folien mit Inhalt“ meinen wir alle außer Titelfolie, neuem Teil, Zitat und Schlussfolie. Für die Layouts gelten vier Dinge:
 
 - Titel, Inhalt und Quelle beginnen auf Folien mit Inhalt möglichst an derselben Stelle (Vorschlag). So muss beim Wechsel niemand suchen.
-- Der Ring aus unserem Logo ist der einzige große Schmuck (Vorschlag). Er steht nur auf Folien, die sonst fast leer sind (Vorschlag). Schrift liegt nie auf seinen Segmenten (Vorschlag).
+- Der Ring aus unserem Logo ist der einzige große Schmuck (Entscheidung D&#8209;091). Er steht nur auf Folien, die sonst fast leer sind (Vorschlag). Schrift liegt nie auf seinen Segmenten (Vorschlag).
 - Auf Folien mit Inhalt steht über dem Titel, zu welchem Teil des Vortrags sie gehören (Vorschlag). Links neben dem Namen des Teils liegt ein kurzer Streifen, der am Rand der Folie beginnt und rechts rund endet (Vorschlag).
 - Unten stehen die Foliennummer und der Name des Vereins (Vorschlag). „3&nbsp;von&nbsp;13“ sagt auch, wie viele Folien es gibt. Das hilft allen, die auf dem eigenen Gerät mitlesen. Bei einem neuen Teil steht dort nur die Nummer, auf Titelfolie und Schlussfolie nichts (Vorschlag).
 
@@ -104,7 +104,7 @@ Die Titelfolie sagt, worum es geht, wer spricht und bei welchem Anlass.
 
 <figure class="example"><div class="example-stage"><div class="demo-columns demo-columns-of-long-titles"><div class="demo-column"><p class="example-side-title">Kurzer Titel</p><img class="slide-picture" src="/slides/title.png" alt="Titel „Inklusion beginnt online“ in der Öffnung eines großen Rings" width="720" height="405"></div><div class="demo-column"><p class="example-side-title">Titel mit langen Wörtern</p><img class="slide-picture" src="/slides/title-long.png" alt="Titel „Barrierefreie Dokumente in der Verwaltung“ in kleinerer Schrift" width="720" height="405"></div></div></div><figcaption class="example-caption">Der kurze Titel steht in Schriftgröße 80, der lange in 56. Der Ring bleibt gleich.</figcaption></figure>
 
-In unserem Logo treten Punkte und Streifen durch die Öffnung des Rings nach außen, wie die Zeilen einer Liste. Auf der Titelfolie steht an dieser Stelle der Titel (Vorschlag). Er hat die größte Schrift auf der Folie (Vorschlag). So lesen ihn alle zuerst.
+In unserem Logo treten Punkte und Streifen durch die Öffnung des Rings nach außen, wie die Zeilen einer Liste. Auf der Titelfolie steht an dieser Stelle der Titel (Entscheidung D&#8209;091). Er hat die größte Schrift auf der Folie (Vorschlag). So lesen ihn alle zuerst.
 
 Der Name des Vereins steht hier als Text, nicht als Logo (Vorschlag). Denn im Logo steckt derselbe Ring noch einmal, und auf einer Folie steht [höchstens ein großes Motiv](/marke/motive#regeln-fur-alle-motive).
 
@@ -118,7 +118,7 @@ Diese Folie sagt, welcher Teil beginnt und wie viele es gibt.
 
 <figure class="example"><div class="example-stage"><img class="slide-picture" src="/slides/section.png" alt="In einem Ring steht „2 von 3 Teilen“, daneben „Wen Barrieren treffen“" width="720" height="405"></div><figcaption class="example-caption">Der Ring zählt vom oberen Ende links herum: Hellblau ist vorbei, Gelb beginnt jetzt, das dunklere Blau kommt noch.</figcaption></figure>
 
-Der Ring zeigt, wie weit der Vortrag ist (Vorschlag). Dasselbe steht als Zahl im Ring (Vorschlag). Denn nicht alle Menschen können die Farben sehen oder unterscheiden.
+Der Ring zeigt, wie weit der Vortrag ist (Entscheidung D&#8209;091). Dasselbe steht als Zahl im Ring (Vorschlag). Denn nicht alle Menschen können die Farben sehen oder unterscheiden.
 
 Die Vorlage bekommt Ringe für zwei, drei und vier Teile (Vorschlag). Bei mehr als vier Teilen hat der ganze Ring das dunklere Blau (Vorschlag). Dann zeigt nur die Zahl darin, wo du bist.
 
@@ -204,7 +204,7 @@ Ein Zitat zeigt, was andere gesagt oder geschrieben haben.
 
 <figure class="example"><div class="example-stage"><div class="demo-columns demo-columns-of-long-titles"><div class="demo-column"><p class="example-side-title">Kurzes Zitat</p><img class="slide-picture" src="/slides/quotation.png" alt="„Nichts über uns ohne uns“ an einem Ring mit blauem Fuß" width="720" height="405"></div><div class="demo-column"><p class="example-side-title">Längeres Zitat</p><img class="slide-picture" src="/slides/quotation-long.png" alt="„Niemand darf wegen seiner Behinderung benachteiligt werden“, am selben Ring" width="720" height="405"></div></div></div><figcaption class="example-caption">Mit dem blauen Fuß wird der Ring zur Sprechblase, wie im Logo. Der Fuß zeigt auf die Zeile, in der steht, woher das Zitat kommt.</figcaption></figure>
 
-Den Fuß bekommt der Ring nur auf diesem Layout (Vorschlag). Denn hier sprechen andere. Zitiere nur, was jemand wirklich gesagt oder geschrieben hat.
+Den Fuß bekommt der Ring nur auf diesem Layout (Entscheidung D&#8209;091). Denn hier sprechen andere. Zitiere nur, was jemand wirklich gesagt oder geschrieben hat.
 
 **Platz:** zwei Zeilen mit je etwa 13&nbsp;Zeichen in Schriftgröße 80 oder drei Zeilen mit je etwa 20&nbsp;Zeichen in 56 (Vorschlag). Ist ein Zitat länger, kürzt du es und zeigst die Lücke mit „[…]“ (Vorschlag).
 

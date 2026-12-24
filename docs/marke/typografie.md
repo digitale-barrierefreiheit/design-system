@@ -57,7 +57,7 @@ Das Token dafür heißt `--dbf-font-feature-screen-data`, die Klasse dazu `.iden
 
 Nie verwendest du die Stilsätze `ss02` und `ss04` von Inter. Sie ändern „l“ und „I“ ähnlich, tauschen aber zusätzlich das ß gegen eine ungewohnte Form aus.
 
-In Grafik- und Videowerkzeugen stellst du dieselben Varianten ein, wenn das Werkzeug OpenType-Funktionen anbietet. Werkzeuge ohne diese Einstellung, etwa PowerPoint, zeigen Inter ohne die Varianten. Das nimmt der Verein hin (Entscheidung D&#8209;037).
+In Grafik- und Videowerkzeugen stellst du dieselben Varianten ein, wenn das Werkzeug OpenType-Funktionen anbietet. Werkzeuge ohne diese Einstellung, etwa PowerPoint, zeigen Inter ohne die Varianten. Für Microsoft&nbsp;365 bauen wir deshalb eine eigene Schriftdatei, in der „l“ und „I“ von Anfang an die deutlichen Formen haben (Entscheidung D&#8209;091). Bis sie in PowerPoint erprobt ist, nimmt der Verein die einfachen Formen hin (Entscheidung D&#8209;037).
 
 ## Schriftgrößen am Bildschirm
 

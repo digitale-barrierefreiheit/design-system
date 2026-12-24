@@ -9,7 +9,7 @@ platforms: [web, vue, compose]
 
 <p class="lead">Tabs sind die Namen mehrerer Abschnitte in einer Reihe, wie die Reiter eines Registers. Klickst du auf einen Namen, erscheint darunter sein Abschnitt. So siehst du nur, was du brauchst, etwa die Anleitung für dein Gerät.</p>
 
-Status: Entwurf. Aussehen und Schnittstelle können sich bis zur Prüfung durch den Verein noch ändern. Die Regeln auf dieser Seite sind Vorschläge und tragen den Zusatz „(Vorschlag)“. Sie stehen gesammelt in D&#8209;090. Die Beispiele mit Tabs sind noch Bilder, die man nicht bedienen kann.
+Status: Entwurf. Wie Tabs aussehen, hat der Verein im Dezember 2026 entschieden (Entscheidung D&#8209;090). Alles andere kann sich bis zur Prüfung durch den Verein noch ändern. Regeln, über die er noch nicht entschieden hat, tragen den Zusatz „(Vorschlag)“. Auch sie stehen in D&#8209;090. Die Beispiele mit Tabs sind noch Bilder, die man nicht bedienen kann.
 
 <figure class="example"><div class="example-stage" inert><div class="stack"><h2 class="example-subsection-title">Mehr Kontrast einstellen</h2><div class="tabs demo-tabs-as-cards" data-has-script><ul class="tabs-list" role="tablist" aria-label="Dein Gerät"><li role="none"><a class="tab" href="#bild-mac" role="tab" aria-selected="true" data-words="Mac">Mac</a></li><li role="none"><a class="tab" href="#bild-mac" role="tab" aria-selected="false" data-words="iPad">iPad</a></li></ul><section class="tab-panel" id="bild-mac" role="tabpanel"><h3 class="example-panel-title">Mehr Kontrast auf dem Mac</h3><p>Öffne die Systemeinstellungen, dann „Bedienungshilfen“ und „Anzeige“. Schalte „Kontrast erhöhen“ ein.</p></section></div></div></div><figcaption class="example-caption">Eine Anleitung für zwei Geräte. Gewählt ist „Mac“, deshalb ist nur sein Abschnitt zu sehen.</figcaption></figure>
 
@@ -34,10 +34,10 @@ Status: Entwurf. Aussehen und Schnittstelle können sich bis zur Prüfung durch 
 
 Die Tabs im Beispiel oben haben vier Teile:
 
-1. Tab (<span lang="en">tab</span>): der Name eines Abschnitts auf einer blassen Fläche mit einem feinen Rahmen (Vorschlag). Den Text in einem Tab nennen wir auf dieser Seite immer „Name“.
-2. Gewählter Tab (<span lang="en">selected tab</span>): der Name des Abschnitts, den man sieht. Dieser Tab hat die Farbe der Seite und einen Balken an der Oberkante, sein Name steht in Semibold (Vorschlag). Einen solchen Balken hat auch der aktuelle Eintrag einer [Navigation](/komponenten/navigation).
+1. Tab (<span lang="en">tab</span>): der Name eines Abschnitts auf einer blassen Fläche mit einem feinen Rahmen (Entscheidung D&#8209;090). Den Text in einem Tab nennen wir auf dieser Seite immer „Name“.
+2. Gewählter Tab (<span lang="en">selected tab</span>): der Name des Abschnitts, den man sieht. Dieser Tab hat die Farbe der Seite und einen Balken an der Oberkante, sein Name steht in Semibold (Entscheidung D&#8209;090). Einen solchen Balken hat auch der aktuelle Eintrag einer [Navigation](/komponenten/navigation).
 3. Abschnitt (<span lang="en">panel</span>): eine Überschrift und ihr Text.
-4. Rahmen (<span lang="en">frame</span>): eine Linie um den gewählten Tab und seinen Abschnitt (Vorschlag). Zwischen Tab und Abschnitt fehlt diese Linie. So sieht man, dass beide zusammengehören.
+4. Rahmen (<span lang="en">frame</span>): eine Linie um den gewählten Tab und seinen Abschnitt (Entscheidung D&#8209;090). Zwischen Tab und Abschnitt fehlt diese Linie. So sieht man, dass beide zusammengehören.
 
 ## Varianten
 
@@ -80,8 +80,8 @@ Alles wächst mit der Schrift. Nur der Rahmen bleibt 1&#8239;px stark. Hat ein N
 
 | Zustand | Aussehen |
 | --- | --- |
-| Nicht gewählt | Der Name steht in der Textfarbe auf einer blassen Fläche mit einem feinen Rahmen, ohne Unterstreichung (Vorschlag). |
-| Gewählt | Der Tab hat einen kräftigen Rahmen und einen Balken, und sein Name steht in Semibold (Vorschlag). |
+| Nicht gewählt | Der Name steht in der Textfarbe auf einer blassen Fläche mit einem feinen Rahmen, ohne Unterstreichung (Entscheidung D&#8209;090). |
+| Gewählt | Der Tab hat einen kräftigen Rahmen und einen Balken, und sein Name steht in Semibold (Entscheidung D&#8209;090). |
 | Zeiger darüber | Ein Tab, der nicht gewählt ist, bekommt einen Hauch der Linkfarbe, 8&#8239;% (Vorschlag). Sein Name nimmt die Farbe an, die ein Link unter dem Zeiger hat (Vorschlag). Nur bei Geräten mit Maus. |
 | Fokus | Der Fokusrahmen um den ganzen Tab. Er steht fast immer am gewählten, denn die Pfeiltasten wählen sofort. Hat der Abschnitt den Fokus, steht der Fokusrahmen um den ganzen Abschnitt. |
 | Besucht | Sieht aus wie vor dem Besuch (Vorschlag), auch in einer schmalen Spalte, wo die Namen Links sind. |
