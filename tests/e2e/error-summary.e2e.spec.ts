@@ -272,7 +272,7 @@ for (const { width, textSize } of [
         `keyboard, ${summary}`,
       )
     }
-    expect(new URL(page.url()).hash, 'the address stays').toBe('')
+    expect(await page.evaluate(() => location.hash), 'the address stays').toBe('')
   })
 }
 
@@ -336,7 +336,7 @@ test('people can send the form of the page: it names what is wrong, then only wh
   await expect(region).toBeEmpty()
   // Nothing has left the page, and its title and address stay, as the caption says.
   expect(await page.title()).toBe(title)
-  expect(new URL(page.url()).hash).toBe('')
+  expect(await page.evaluate(() => location.hash)).toBe('')
   expect(said, 'messages of the browser').toEqual([])
 })
 
@@ -625,7 +625,7 @@ test('with the script that the page shows, a link leads past a possibility that 
   await expect(page.locator('[id="straße"]')).toBeFocused()
   // Without the script the browser finds the field too, but writes the address.
   await expect(page.locator('[for="straße"]')).toBeInViewport()
-  expect(new URL(page.url()).hash, 'the script has led there').toBe('')
+  expect(await page.evaluate(() => location.hash), 'the script has led there').toBe('')
 })
 
 /** The settings in which people come back to a form with errors: with and without JavaScript. */
@@ -658,7 +658,7 @@ for (const javaScriptEnabled of [true, false]) {
       }),
     )
     await summary.getByRole('link').click()
-    expect(new URL(page.url()).hash).toBe('#email')
+    expect(await page.evaluate(() => location.hash)).toBe('#email')
     await page.locator('#email').press('Enter')
     await page.waitForURL('**/anmeldung', { timeout: 5000 })
     await expect(summary, 'the second time').toBeFocused()

@@ -372,7 +372,7 @@ Eine Spalte, die beim Scrollen neben dem Text stehen bleibt, bekommt in deinem C
 Passen nicht immer alle Einträge ins Fenster, etwa auf einem kleinen Bildschirm, brauchst du außerdem ein Skript. Es hat zwei Aufgaben:
 
 - Es zeigt den aktuellen Eintrag, wenn die Seite lädt (Vorschlag). Oben auf der Seite beginnt die Spalte erst unter dem Kopf. Deshalb reicht sie unten über das Fenster hinaus, und ihre letzten Einträge lassen sich nicht ins Fenster scrollen. Das Skript misst, um wie viel die Spalte am Anfang der Seite tiefer steht als später beim Scrollen. Diesen Wert schreibt es in `--dbf-list-room`. So viel Platz bekommt die Spalte an ihrem Ende (Vorschlag). Danach scrollt das Skript die Spalte zum aktuellen Eintrag. Die Seite bewegt sich dabei nicht.
-- Es sorgt dafür, dass der Eintrag mit dem Fokus ganz zu sehen ist (Vorschlag). Firefox schneidet einen solchen Eintrag am Rand der Spalte sonst manchmal ab. Bekommt ein Eintrag den Fokus, ruft das Skript für diesen Eintrag `scrollIntoView({ block: 'nearest' })` auf.
+- Es sorgt dafür, dass der Eintrag mit dem Fokus ganz zu sehen ist (Vorschlag). Firefox schneidet einen solchen Eintrag am Rand der Spalte sonst manchmal ab. Erreicht jemand mit der Tastatur einen Eintrag (`:focus-visible`), ruft das Skript für diesen Eintrag `scrollIntoView({ block: 'nearest' })` auf. Bei einem Klick scrollt das Skript die Spalte nicht (Vorschlag). Sonst rutscht der Eintrag unter dem Mauszeiger weg, und der Klick geht verloren.
 
 Steht um das `<nav>` noch ein Element, das so hoch ist wie der Text, gibst du diesem Element `overflow-anchor: none`. Sonst kann ein Link zu einem Abschnitt an der falschen Stelle enden.
 
@@ -644,7 +644,8 @@ DbfNavigation(
 - [Breadcrumbs](/komponenten/breadcrumbs){lang=en} – zeigen, wo eine Seite in der Website liegt
 - [Link](/komponenten/link) – ein einzelner Link im Text und die Linkliste
 - [Disclosure](/komponenten/disclosure){lang=en} – klappt Text auf statt Links
-- Tabs – wechseln zwischen Abschnitten an derselben Stelle (geplant)
+- [Tabs](/komponenten/tabs) – wechseln zwischen Abschnitten an derselben Stelle
+- [Pagination](/komponenten/pagination){lang=en} – führt Seite für Seite durch eine lange Liste
 - [Alle Komponenten](/komponenten/) – Übersicht mit dem Status jeder Komponente
 
 ## Quellen

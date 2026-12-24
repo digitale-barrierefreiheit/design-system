@@ -4,7 +4,7 @@
  * @module
  */
 import { readFileSync } from 'node:fs'
-import type { Page } from '@playwright/test'
+import { expect, type Page } from '@playwright/test'
 
 /**
  * Reads the samples of one language from the Markdown of a page, in their order.
@@ -30,8 +30,24 @@ export async function withoutManualScripts(page: Page): Promise<void> {
 }
 
 /**
+ * Waits until a page shows its words in their own typefaces. A place that a test measures earlier is another
+ * one once they are there, and a picture that the browser takes waits for them by itself. It asks again and
+ * again, because `document.fonts.ready` never answers in Firefox on a page without JavaScript.
+ *
+ * @param page - The page, after it has loaded.
+ */
+export async function untilFontsAreThere(page: Page): Promise<void> {
+  const state = () => {
+    // A browser fetches a font only when it places words that need it.
+    document.body.getBoundingClientRect()
+    return document.fonts.status
+  }
+  await expect.poll(() => page.evaluate(state), 'fonts of the page').toBe('loaded')
+}
+
+/**
  * Opens a page of a test's own, such as a sample of the manual, with the styles of the manual and no
- * script but its own.
+ * script but its own, and waits for its fonts.
  *
  * @param page - The page.
  * @param body - HTML of its body.
@@ -48,4 +64,5 @@ export async function openWithStyles(page: Page, body: string): Promise<void> {
     }),
   )
   await page.goto('/page-of-a-test')
+  await untilFontsAreThere(page)
 }

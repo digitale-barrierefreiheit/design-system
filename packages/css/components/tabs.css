@@ -1,0 +1,242 @@
+/*
+ * Tabs (docs/komponenten/tabs.md): two to four sections of a page of which most people need only one, such as
+ * the same instructions for different devices. One is in view, and a click on a name changes it.
+ *
+ * - `.tabs`: around the names and the sections.
+ * - `.tabs-list`: the `<ul role="list">` with one link for each section, named by `aria-label`.
+ * - `.tab`: each of these links, with the name of its section, once more in `data-words`.
+ * - `.tab-panel`: each `<section>`, with an `id` and a heading that is clear without its name.
+ *
+ * Links and sections alone are a text below a list of its contents. People get that where no script runs and in
+ * a column too narrow for the names: each needs 9 rem, so two of them fit beside each other on most phones, four
+ * only in a column of text. Where they fit, CSS draws the names as index cards and shows one section, from the
+ * first paint on: the first, or the one to which the address leads as soon as the browser knows it – Firefox at
+ * once, Chrome and Safari when all deferred scripts of the page are there. A script adds what CSS cannot, the
+ * roles for screen readers and the arrow keys (docs/komponenten/tabs.md), and keeps the place of people who are
+ * reading while the names turn into links or back. It asks `--dbf-tabs` which of both people see, and says with
+ * `data-has-script` that it runs.
+ *
+ * Paper shows every section and leaves the names out.
+ */
+@layer components {
+  /* As wide as the text around it, like an accordion: a frame across a wide page would hold half a line of air. */
+  .tabs {
+    @apply w-full max-w-reading;
+    container-type: inline-size;
+  }
+
+  /* One link in each row, like every list of links (`.link-list`): short names in one row look like a line of
+     text that has come apart. */
+  .tabs-list {
+    @apply grid justify-items-start gap-2 m-0 ps-6 list-disc print:hidden;
+
+    & > li::marker {
+      @apply text-ornament;
+    }
+  }
+
+  .tab {
+    @apply block w-fit min-w-(--dbf-target-web) px-1 -ms-1 link-underline;
+    padding-block: max(0px, (var(--dbf-target-web) - 1lh) / 2);
+  }
+
+  .tab-panel {
+    @apply mt-8 scroll-mt-4;
+
+    & > * {
+      @apply my-0;
+    }
+
+    & > * + * {
+      @apply mt-4;
+    }
+
+    & > * + :is(h2, h3, h4, h5, h6) {
+      @apply mt-8;
+    }
+  }
+
+  /* 9 rem a name. Without a script the names stay links to sections that are all in view. The number of names stands
+     in `:where()`, which adds no weight: rules for two or three would otherwise beat the one for a closed section
+     below and give it its frame and its room back. */
+  @media screen and (scripting: enabled) {
+    @variant @tabs-two {
+      .tabs-list:where(:not(:has(> :nth-child(3)))) {
+        @apply tabs-as-cards tabs-before-script;
+      }
+    }
+
+    @variant @tabs-three {
+      .tabs-list:where(:not(:has(> :nth-child(4)))) {
+        @apply tabs-as-cards tabs-before-script;
+      }
+    }
+
+    @variant @tabs-four {
+      .tabs-list {
+        @apply tabs-as-cards tabs-before-script;
+      }
+    }
+  }
+
+  /* A closed section takes no room, but the search of a browser finds its words and opens it (`until-found`).
+     On paper it stands below the others. */
+  .tab-panel[hidden] {
+    @media screen {
+      @apply m-0 p-0 border-0;
+    }
+
+    @media print {
+      @apply block;
+      content-visibility: visible;
+    }
+  }
+}
+
+/* What becomes of the list, and of the sections that follow it, where the names fit beside each other. */
+@utility tabs-as-cards {
+  --dbf-tabs: 1;
+  @apply tabs-in-row;
+
+  & > li > .tab {
+    @apply tab-card;
+  }
+
+  & ~ .tab-panel {
+    @apply tab-panel-framed;
+  }
+
+  & > li > .tab[aria-selected='true'] {
+    @apply tab-card-open;
+  }
+
+  /* Under a pointer, not after a tap: a touchscreen keeps the pointer on what was tapped last. */
+  @media (hover: hover) {
+    & > li > .tab:not([aria-selected='true']):hover {
+      @apply tab-card-pointer;
+    }
+  }
+}
+
+/* Until the script runs, the address decides which section shows, or the first one does; where it never arrives,
+   each name is a link that shows its section. Once it runs, nothing here hides a section, not even in the moment
+   in which a column gets wide and the script has not answered yet: Chrome and Edge would take the focus from a
+   link inside it. */
+@utility tabs-before-script {
+  .tabs:not([data-has-script]) > & {
+    & ~ .tab-panel:not(:target, :has(:target)) {
+      @apply hidden;
+    }
+
+    &:not(:has(~ :target, ~ * :target)) + .tab-panel {
+      @apply block;
+    }
+
+    /* A name belongs to its section by its place: the second to the second. */
+    &:not(:has(~ :target, ~ * :target)) > :first-child > .tab,
+    &:has(~ :nth-of-type(1):target, ~ :nth-of-type(1) :target) > :nth-child(1) > .tab,
+    &:has(~ :nth-of-type(2):target, ~ :nth-of-type(2) :target) > :nth-child(2) > .tab,
+    &:has(~ :nth-of-type(3):target, ~ :nth-of-type(3) :target) > :nth-child(3) > .tab,
+    &:has(~ :nth-of-type(4):target, ~ :nth-of-type(4) :target) > :nth-child(4) > .tab {
+      @apply tab-card-open;
+    }
+  }
+}
+
+/* Each name takes the room of its words. Where they have too little together, the longest give way first, so
+   that „Mac“ beside long names stays whole. */
+@utility tabs-in-row {
+  @apply grid-flow-col justify-start justify-items-stretch gap-1 ps-0 list-none;
+  grid-auto-columns: minmax(0, max-content);
+}
+
+/* A name that is not chosen: a tinted card behind the one that is, with a quiet frame for people who do not see
+   the tint. Its words may wrap inside it. With more contrast the frame gets as strong as that of a control. */
+@utility tab-card {
+  @apply relative w-auto h-full min-h-12 ms-0 px-5 py-2;
+  @apply border border-border border-b-0 bg-surface-calm no-underline text-text cursor-pointer;
+  align-content: center;
+  overflow-wrap: anywhere;
+
+  /* The room that the words take in semibold, so that no name moves when another one is chosen. */
+  &::after {
+    @apply block h-0 overflow-hidden invisible font-semibold;
+    content: '';
+    content: attr(data-words) / '';
+  }
+
+  /* The names beside it stand closer than the ring is wide and would cover it: the chosen one lies higher, the next
+     one comes later. */
+  &:focus-visible {
+    @apply z-2;
+  }
+
+  @media (prefers-contrast: more) {
+    border-color: var(--dbf-color-role-border-control);
+  }
+}
+
+/* The chosen one: in the color of the page, with the bar that marks the current entry of a navigation, here at
+   its upper edge. The upper line of its frame is the beginning of that bar. */
+@utility tab-card-open {
+  @apply z-1 border-border-control bg-background font-semibold text-heading;
+  border-block-start-color: var(--dbf-color-role-ornament);
+
+  /* The rest of the bar, which grows with the text like that of a navigation, and the color of the page over the
+     line below, so that the card is open to its section. It reaches further than that line is strong: browsers
+     round lines to whole pixels of the screen, and at 80 % zoom a pixel of the line would show otherwise. */
+  &::before {
+    @apply absolute inset-x-0 top-0 -bottom-1 -z-1 bg-background;
+    border-block-start: calc(max(var(--dbf-border-accent), var(--spacing)) - var(--dbf-border-hairline)) solid var(--dbf-color-role-ornament);
+    content: '';
+  }
+
+  &:focus-visible {
+    @apply tab-card-in-ring;
+  }
+
+  @media (forced-colors: active) {
+    border-color: CanvasText;
+    color: CanvasText;
+
+    &::before {
+      border-color: CanvasText;
+    }
+  }
+}
+
+/* The chosen one with the focus: its ring covers that line, and the color of the page would lie over a part of the
+   ring. Contrast themes draw the ring further out, so there the card stays open inside it. */
+@utility tab-card-in-ring {
+  @media not (forced-colors: active) {
+    &::before {
+      @apply bottom-0;
+    }
+  }
+}
+
+/* The colors of a link on the calm surface, on which the card lies. */
+@utility tab-card-pointer {
+  background-color: color-mix(in oklab, var(--dbf-color-role-calm-link) calc(var(--dbf-tint-hover) * 100%), var(--dbf-color-role-surface-calm));
+  @apply text-calm-link-hover;
+
+  @media (prefers-contrast: more), (forced-colors: active) {
+    box-shadow: inset 0 0 0 var(--dbf-border-hairline) var(--dbf-color-role-border-control);
+  }
+
+  @media (forced-colors: active) {
+    outline: var(--dbf-border-control) solid Highlight;
+    outline-offset: calc(-1 * var(--dbf-border-control));
+  }
+}
+
+/* Right below the names, whose lower edge is its upper line. A link to a section shows the names above it too, also
+   in two lines: that is the room before it. */
+@utility tab-panel-framed {
+  @apply relative m-0 px-5 py-6 border border-border-control scroll-mt-20;
+
+  /* The chosen name would cover a piece of the ring. */
+  &:focus-visible {
+    @apply z-2;
+  }
+}

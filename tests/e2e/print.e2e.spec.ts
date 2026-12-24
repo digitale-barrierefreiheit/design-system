@@ -77,3 +77,26 @@ test('on paper, figures, swatches and table rows stay whole, and headings and se
     }
   }
 })
+
+test('every figure fits on one page of A4, or paper tears it from its caption', async ({ page }) => {
+  // `break-inside: avoid` cannot help a figure that is higher than a page: browsers leave the rest of the page
+  // before it empty and tear it apart on the next one, as they did with the narrow example of the Tabs
+  // (2026-12-23). A page of A4 less the margins that browsers leave is 277 mm high, 1047 CSS px.
+  await page.emulateMedia({ media: 'print' })
+  await page.setViewportSize({ width: A4_WIDTHS[0], height: 1000 })
+  const tooHigh: string[] = []
+  let figures = 0
+  for (const route of ROUTES) {
+    await page.goto(route)
+    await page.evaluate(() => document.fonts.ready)
+    const heights = await page
+      .locator('main figure')
+      .evaluateAll((all) => all.map((figure) => Math.round(figure.getBoundingClientRect().height)))
+    figures += heights.length
+    heights.forEach((height, index) => {
+      if (height > 1047) tooHigh.push(`${route}, figure ${index + 1}: ${height} px`)
+    })
+  }
+  expect(figures).toBeGreaterThan(100)
+  expect(tooHigh).toEqual([])
+})

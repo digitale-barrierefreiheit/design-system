@@ -76,6 +76,11 @@
       @apply mt-4;
     }
 
+    /* Any closer, the bar of the chosen tab would look like the underline of the heading. */
+    & > :is(h2, h3, h4) + .tabs {
+      @apply mt-6;
+    }
+
     & ul:not([class]) {
       @apply list-disc ps-6 space-y-2;
     }

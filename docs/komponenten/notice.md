@@ -124,13 +124,24 @@ In Vue übernimmt die Komponente das Scrollen (Vorschlag D&#8209;081, siehe [Sch
 // eine Checkbox oder ein Radio Button
 const controls =
   'button, [type="submit"], [type="checkbox"], [type="radio"]'
+const fields = 'input, select, textarea'
 let pressed = null
 let focused = null
+
+// Was jemand zuletzt außerhalb einer Notice benutzt hat
+let lastUsed = null
+
 const remember = ({ target }) => {
   pressed = target.closest?.(controls)
   focused = document.activeElement
+  if (!pressed || pressed.closest('.notice')) return
+  lastUsed = focused?.matches(fields) ? focused : pressed
+}
+const rememberField = ({ target }) => {
+  lastUsed = target
 }
 document.addEventListener('click', remember, true)
+document.addEventListener('input', rememberField, true)
 
 // Wer nach dem Klick tippt, scrollt oder den Fokus
 // bewegt, macht schon weiter. Dann bleibt die Seite
@@ -152,23 +163,39 @@ for (const type of [
   })
 }
 
+const bringIntoView = (element, block) =>
+  element.scrollIntoView({ block, behavior: 'instant' })
+
 // Scrollt zur Notice. Ruf die Funktion auf, wenn die
 // Notice in ihrem Bereich steht.
 function scrollToNotice(notice) {
   const now = document.activeElement
-  const isField = now?.matches('input, select, textarea')
+  const isField = now?.matches(fields)
   const isNew = isField && ![focused, pressed].includes(now)
   if (!pressed || isNew) return
-  const show = (element, block) =>
-    element.scrollIntoView({ block, behavior: 'instant' })
-  show(isField ? now : pressed, 'nearest')
+  bringIntoView(isField ? now : pressed, 'nearest')
   // Von einer hohen Notice zählt der Anfang
   const isHigh = notice.offsetHeight > innerHeight
-  show(notice, isHigh ? 'start' : 'nearest')
+  bringIntoView(notice, isHigh ? 'start' : 'nearest')
+}
+
+// Gibt den Fokus zurück. Ruf die Funktion auf, bevor du
+// eine Notice entfernst, in der jemand einen Button
+// gedrückt hat.
+function returnFocus(notice) {
+  const now = document.activeElement
+  // In Safari hat nach einem Klick nichts den Fokus
+  const isLost = notice.contains(now) || now?.contains(notice)
+  if (!lastUsed || !isLost) return
+  lastUsed.focus({ preventScroll: true })
+  // Macht jemand schon weiter, bleibt die Seite stehen
+  if (!pressed) return
+  pressed = focused = lastUsed
+  bringIntoView(lastUsed, 'nearest')
 }
 ```
 
-Schreib die Notice in ihren Bereich (`role="status"` oder `role="alert"`) und übergib sie danach an `scrollToNotice()`. Erscheint eine Notice von selbst, rufst du die Funktion nicht auf.
+Schreib die Notice in ihren Bereich (`role="status"` oder `role="alert"`) und übergib sie danach an `scrollToNotice()`. Erscheint eine Notice von selbst, rufst du die Funktion nicht auf. Hat die Notice einen Button, brauchst du außerdem `returnFocus()` (siehe [Der nächste Versuch](#der-nächste-versuch)).
 
 So findet das Skript den Button oder das Feld:
 
@@ -187,8 +214,11 @@ Anders ist es, wenn der Button für den neuen Versuch in der Notice steht, etwa 
 
 - Die Notice bleibt stehen, solange der neue Versuch läuft (Vorschlag D&#8209;081). Sonst verschwindet der Button, auf dem der Fokus steht. Der Button zeigt, dass er [lädt](/komponenten/button#ladt).
 - Klappt es wieder nicht, ändert sich nur der Titel, und die Seite scrollt so, dass man ihn sieht (Vorschlag D&#8209;081). Ohne neue Wörter würden Screenreader die Notice nicht noch einmal vorlesen.
-- Klappt es, geht der Fokus zurück zu dem Button oder Feld, das jemand zuletzt vor der Notice benutzt hat (Vorschlag D&#8209;081). Erst danach verschwindet die Notice, und die nächste erscheint (Vorschlag D&#8209;081). So unterbricht der Fokus den Screenreader nicht beim Vorlesen.
+- Klappt es, geht der Fokus zurück zu dem Button oder Feld, das jemand zuletzt vor der Notice benutzt hat, und die Seite scrollt dorthin (Vorschlag D&#8209;081). Erst danach verschwindet die Notice, und die nächste erscheint (Vorschlag D&#8209;081). So unterbricht der Fokus den Screenreader nicht beim Vorlesen. Firefox meldet Screenreadern die nächste Notice trotzdem vor dem Fokus. Ob das beim Vorlesen stört, ist noch zu prüfen.
 - Gibt es den Button oder das Feld nicht mehr, weil die Seite jetzt etwas anderes zeigt, geht der Fokus auf die Überschrift des neuen Inhalts (Vorschlag D&#8209;081).
+- Steht der Fokus inzwischen außerhalb der Notice, bleibt er, wo er ist (Vorschlag D&#8209;081).
+
+Auf einer Website ohne Vue übergibst du die alte Notice an `returnFocus()`, bevor du sie entfernst. Die Funktion steht im Skript unter [Zur Notice scrollen](#zur-notice-scrollen). Setzt du den Fokus ohne diese Funktion auf ein Feld, nimmt das Skript an, dass jemand schon weitergemacht hat. Dann kommt die nächste Notice nicht ins Bild.
 
 ### Das Formular wurde mit Fehlern abgeschickt
 

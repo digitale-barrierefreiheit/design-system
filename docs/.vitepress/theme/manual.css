@@ -365,6 +365,18 @@
     @apply sm:pe-4;
   }
 
+  /* So do the parts of a pagination, which share a row from 38 rem on (pagination.css). Its line shows that both
+     sides are equal. */
+  .example-stage:has(.pagination) {
+    @apply sm:px-6 print:px-4;
+  }
+
+  /* On a phone its numbers use the room at the sides of the example, which they only seem to leave: a figure stands
+     in the middle of its target. So they fit in one row there, as on a page. */
+  .example-stage .pagination-list {
+    @apply max-sm:-mx-4 max-narrow:mx-0;
+  }
+
   /* The foot of a website on a band: one line of links with some room above and below it. */
   .example-footer {
     @apply py-8;
@@ -653,7 +665,13 @@
   /* A heading at the top of a manual page has to be one of level 2. In an example it would look like the first
      chapter of that page, so it takes the size of a smaller one. */
   .example-stage .example-subsection-title {
-    @apply heading-3;
+    @apply heading-3 font-bold;
+  }
+
+  /* The title of a section below such a heading, one step smaller again: in the size of an `<h4>`, and on phones,
+     where the heading has that size, in the size of the text. */
+  .example-stage .example-panel-title {
+    @apply text-lead font-semibold max-sm:text-body;
   }
 
   /* The title of one side of a comparison: a paragraph, because it stands for no part of the page. It stands
@@ -1057,6 +1075,53 @@
     @apply print:block;
   }
 
+  .example-stage .pagination {
+    @apply print:grid;
+  }
+
+  /* On paper real Tabs are a text without the names of its sections. An example shows them as on a screen: as
+     cards, with the closed ones in a frame, because paper has no tint, or as a list of links in a column as
+     narrow as on a phone. */
+  .example-stage .tabs-list {
+    @apply print:grid;
+  }
+
+  @media print {
+    @variant @tabs-four {
+      .example-stage .tabs-list {
+        @apply tabs-as-cards;
+      }
+    }
+  }
+
+  /* A picture shows the section of its first name, as long as its names are cards. */
+  @media print, (scripting: enabled) {
+    @variant @tabs-four {
+      .example-stage[inert] .tab-panel ~ .tab-panel {
+        @apply hidden;
+      }
+    }
+  }
+
+  /* Two or three short names as cards in a column of any width, on paper and without a script too: so everybody
+     sees what the words beside the picture describe, also on a small phone, where real ones are links. It holds the
+     section of the chosen name alone. */
+  .demo-tabs-as-cards > .tabs-list {
+    @apply tabs-as-cards;
+
+    /* In a window narrower than 20 rem the room at the sides goes to the words, so that names as short as „Mac“ and
+       „iPad“ stay whole, and the text of the section still begins below the first of them. */
+    & > li > .tab,
+    & ~ .tab-panel {
+      @apply max-narrow:px-1.5;
+    }
+
+    /* There is no room for a third name there. The one in the middle shows no state and gives way. */
+    & > li:not(:first-child, :last-child) {
+      @apply max-narrow:hidden;
+    }
+  }
+
   @media print {
     .example-stage > .navigation-row .navigation-list {
       @apply navigation-entries-in-row;
@@ -1185,8 +1250,22 @@
   }
 
   .navigation-list a.demo-pointer,
-  .breadcrumbs a.demo-pointer {
+  .breadcrumbs a.demo-pointer,
+  .pagination a.demo-pointer {
     @apply link-underline-hover text-link-hover;
+  }
+
+  .pagination-list a.demo-focus {
+    @apply relative z-1;
+  }
+
+  /* A name of Tabs as a card, as strong as the rules of a card (`tabs-as-cards`). */
+  .demo-tabs-as-cards > .tabs-list > li > .tab.demo-pointer {
+    @apply tab-card-pointer no-underline;
+  }
+
+  .demo-tabs-as-cards > .tabs-list > li > .tab.demo-focus {
+    @apply tab-card-in-ring;
   }
 
   /* The skip link, which a page shows only while it has the focus. */

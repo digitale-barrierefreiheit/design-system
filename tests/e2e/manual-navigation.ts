@@ -398,6 +398,49 @@ export async function checkWholeEntries(page: Page): Promise<void> {
 }
 
 /**
+ * Clicks an entry that the lower or the upper edge of the window cuts off, in both navigations beside the
+ * content. A mouse gives an entry the focus as its button goes down: if the script brought the entry into view
+ * then, it would slip away under the pointer, and the click would reach no link.
+ *
+ * @param page - A page.
+ */
+export async function checkCutOffEntries(page: Page): Promise<void> {
+  await page.setViewportSize({ width: 1440, height: 500 })
+  for (const column of ['.chapter-navigation', '.page-outline'])
+    for (const edge of ['lower', 'upper'] as const)
+      for (const inView of [6, 24]) {
+        const label = `${column}, ${inView} px in view at the ${edge} edge`
+        await page.goto('/komponenten/toggle-button')
+        await settled(page)
+        const { x, y, href, isThere } = await page.evaluate(
+          ([column, edge, inView]) => {
+            const list = document.querySelector(`${column} > details`)!
+            // Far enough from the end of the list that it can scroll there.
+            const entry = [...list.querySelectorAll('a')].at(edge === 'lower' ? -4 : 3)!
+            const seen = list.getBoundingClientRect()
+            const top = Math.max(seen.top, 0)
+            const bottom = Math.min(seen.bottom, innerHeight)
+            const box = entry.getBoundingClientRect()
+            list.scrollTop +=
+              edge === 'lower' ? box.top + inView - bottom : box.bottom - inView - top
+            const x = box.left + 20
+            const y = edge === 'lower' ? bottom - inView / 2 : top + inView / 2
+            const isThere = entry.contains(document.elementFromPoint(x, y))
+            return { x, y, href: entry.href, isThere }
+          },
+          [column, edge, inView] as const,
+        )
+        expect(isThere, `${label}: under the pointer`).toBe(true)
+        await page.mouse.move(x, y)
+        await page.mouse.down()
+        // As long as a hand takes: what the script does as the focus arrives has happened by then.
+        await page.evaluate(() => new Promise((done) => setTimeout(done, 80)))
+        await page.mouse.up()
+        await expect.poll(() => page.evaluate(() => location.href), label).toBe(href)
+      }
+}
+
+/**
  * Opens the page of the last chapter entry in a low window. At its top the navigation begins below the header
  * and reaches below the window, so its last entries only come into view because the list has room at its end
  * (`--dbf-list-room`, `navigation-beside` in the CSS package).

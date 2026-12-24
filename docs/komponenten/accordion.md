@@ -175,7 +175,7 @@ WCAG&nbsp;2.2: 1.3.1 Info und Beziehungen, 1.4.1 Benutzung von Farbe, 1.4.6 Kont
 - Der Titel sagt, was der Bereich enthält, in wenigen Wörtern (Vorschlag). Er hat höchstens 75 Zeichen (Vorschlag). Ein längerer Titel ist auf einem Smartphone nicht ganz zu sehen, wenn man über einen Link zum Bereich darunter kommt.
 - Alle Titel sind gleich gebaut (Vorschlag): entweder lauter Fragen oder lauter Stichwörter.
 - Zuerst kommt, was die meisten suchen (Vorschlag).
-- In einem Bereich stehen kurze Absätze, Listen und Links, aber kein weiteres Accordion und keine Disclosure (Vorschlag).
+- In einem Bereich stehen kurze Absätze, Listen und Links, aber kein weiteres Accordion und keine Disclosure (Vorschlag). Auch Tabs gehören nicht hinein (Vorschlag D&#8209;090).
 - Findest du keinen klaren Titel, ist oft der Text falsch aufgeteilt. Ordne ihn dann neu.
 
 ## So und nicht so
@@ -412,7 +412,7 @@ DbfAccordion {
 
 - [Disclosure](/komponenten/disclosure){lang=en} – für einen einzelnen Bereich
 - [Schritte](/digital/bausteine#schritte-steps) – für Anleitungen, die man der Reihe nach liest
-- Tabs – zeigen einen von mehreren Abschnitten an derselben Stelle (geplant)
+- [Tabs](/komponenten/tabs) – zeigen einen von mehreren Abschnitten an derselben Stelle
 - [Navigation](/komponenten/navigation) – mit eigenen Gruppen zum Aufklappen
 - [Alle Komponenten](/komponenten/) – Übersicht mit dem Status jeder Komponente
 

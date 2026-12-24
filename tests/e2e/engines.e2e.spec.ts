@@ -9,7 +9,9 @@
  * field with the Tab key, because the engines scroll to a field in ways of their own; and what unfolds: the
  * sign behind its title, the row of a navigation that CSS alone shows although it is closed in the HTML, a
  * link into a closed area, and paper, which shows it; and the navigations of the manual, which „Zurück“, a
- * narrow window and the Tab key change in ways of their own. On 2026-12-22 an
+ * narrow window and the Tab key change in ways of their own; and Tabs, whose closed sections the browser leaves
+ * in the page for its search, and where the engine of Safari does not keep the place of a text below them. On
+ * 2026-12-22 an
  * Error Summary that a script inserts had the focus in WebKit 27 and stayed out of sight, the open list lost
  * its frame there as soon as it stood above its field, its check marks stood 3 px too high, because the
  * engine gives them a type of their own, the Tab key dropped the possibility with the focus, in five of 16
@@ -32,6 +34,7 @@ import {
 } from '@playwright/test'
 import { checkPaintedMark } from './check-mark'
 import {
+  checkCutOffEntries,
   checkEdgeLines,
   checkPlaceWhenTurned,
   checkLastEntry,
@@ -41,12 +44,23 @@ import {
   checkWholeEntries,
   checkWidthChange,
 } from './manual-navigation'
-import { checkNoticeIntoView, checkRetriedNotice } from './notice-into-view'
+import { checkNoticeIntoView, checkRetriedNotice, checkReturnedFocus } from './notice-into-view'
 import { checkEnds, checkTab } from './open-list'
 import { openWithStyles, samples } from './samples'
 import { checkSentNotice } from './sent-notice'
 import { checkNotice } from './switch-notice'
 import { checkSymbolEdges } from './symbol-edges'
+import {
+  checkTabKeys,
+  checkTabsAddress,
+  checkTabsBeforeScript,
+  checkTabsBelowChanges,
+  checkTabsFocus,
+  checkTabsInDialog,
+  checkTabsOnPaper,
+  checkTabsWidth,
+  checkTextAboveTabs,
+} from './tabs'
 import {
   checkClosedAreaOnPaper,
   checkFocusInFoldingRow,
@@ -112,7 +126,7 @@ for (const engine of [firefox, webkit]) {
         }),
       )
       await summary.getByRole('link').click()
-      expect(new URL(page.url()).hash).toBe('#email')
+      expect(await page.evaluate(() => location.hash)).toBe('#email')
       const field = page.locator('#email')
       await field.click()
       await field.press('Enter')
@@ -228,6 +242,9 @@ for (const engine of [firefox, webkit]) {
     test('a notice whose own button starts the next attempt shows its new title, also in a window lower than the notice', () =>
       checkRetriedNotice(page))
 
+    test('when the button in a notice has succeeded, the focus goes back and the next notice comes into view', () =>
+      checkReturnedFocus(page))
+
     test('the notice that a form is right comes into view in the window of a phone', async () => {
       await page.setViewportSize({ width: 320, height: 568 })
       await checkSentNotice(page)
@@ -272,6 +289,31 @@ for (const engine of [firefox, webkit]) {
 
     test('paper shows a closed area', () => checkClosedAreaOnPaper(page))
 
+    test('Tabs show one section before a script runs, or links above all of them in a narrow place', () =>
+      checkTabsBeforeScript(page))
+
+    test('the keys of Tabs choose a section, and the Tab key reaches the open one alone', () =>
+      checkTabKeys(page))
+
+    test('the address names the chosen section of Tabs, and a link to a closed one opens it', () =>
+      checkTabsAddress(page))
+
+    test('Tabs that get narrow become links, and people keep the place where they read', () =>
+      checkTabsWidth(page))
+
+    test('the text above Tabs stays for whoever has gone back to it', () =>
+      checkTextAboveTabs(page))
+
+    test('what appears above Tabs later, names at the edge of the window and a menu that closes keep the place too', () =>
+      checkTabsBelowChanges(page))
+
+    test('the focus in Tabs that get narrow or wide stays or comes along to the section', () =>
+      checkTabsFocus(page))
+
+    test('Tabs in a dialog that scrolls keep the place too', () => checkTabsInDialog(page))
+
+    test('paper shows every section of Tabs', () => checkTabsOnPaper(page))
+
     test('„Zurück“ leads to the link and the place that people had left', () => checkReturn(page))
 
     test('„Zurück“ leaves the focus in the window where the link is out of sight or not known any more', () =>
@@ -287,6 +329,9 @@ for (const engine of [firefox, webkit]) {
 
     test('the Tab key shows every entry of a navigation that scrolls on its own whole', () =>
       checkWholeEntries(page))
+
+    test('a click on an entry that the edge of the window cuts off reaches its link', () =>
+      checkCutOffEntries(page))
 
     test('the last entry of the chapters is in view on its own page', () => checkLastEntry(page))
 

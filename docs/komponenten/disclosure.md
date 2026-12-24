@@ -136,7 +136,7 @@ WCAG&nbsp;2.2: 1.3.1 Info und Beziehungen, 1.4.1 Benutzung von Farbe, 1.4.6 Kont
 - Der Titel sagt, was der Bereich enthält (Vorschlag): „Was ist eine Audiodeskription?“, nicht „Mehr“ und nicht „Details“.
 - Der Titel bleibt gleich, ob der Bereich offen ist oder nicht (Vorschlag). Den Zustand zeigt das Symbol.
 - Die Seite ist auch verständlich, wenn man die Disclosure nicht öffnet (Vorschlag).
-- Im Bereich stehen ein bis drei kurze Absätze oder eine Liste (Vorschlag). Überschriften und eine weitere Disclosure gehören nicht hinein (Vorschlag). Ein längerer Text bekommt eine eigene Seite.
+- Im Bereich stehen ein bis drei kurze Absätze oder eine Liste (Vorschlag). Überschriften und eine weitere Disclosure gehören nicht hinein (Vorschlag), ebenso wenig Tabs (Vorschlag D&#8209;090). Ein längerer Text bekommt eine eigene Seite.
 
 ## So und nicht so
 

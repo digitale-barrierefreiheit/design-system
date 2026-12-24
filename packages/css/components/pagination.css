@@ -1,0 +1,146 @@
+/*
+ * Pagination (docs/komponenten/pagination.md): leads through a long list that is spread over several pages,
+ * such as the results of a search.
+ *
+ * - `.pagination`: the `<nav>`, with a name that says what its pages hold: „Seiten der Suchergebnisse“.
+ * - `.pagination-previous`, `.pagination-next`: the links „Vorige Seite“ before and „Nächste Seite“ after the
+ *   numbers, with the symbols „Zurück“ and „Weiter“. The first page has no previous one, the last no next.
+ * - `.pagination-list`: the `<ul>` with the numbers. Each is a link, also the page that people are on: with
+ *   `aria-current="page"` it shows the two signs of a navigation, a bar and semibold figures.
+ * - `.pagination-gap`: the „…“ in place of the pages that are left out.
+ *
+ * From 38 rem on the three parts stand in a row; below, one below the other in the order of the Tab key. On
+ * paper nobody turns a page with a click: it leaves them out.
+ */
+@layer components {
+  /* The columns at both sides are equally wide, so the numbers stay in the middle, also on the first page,
+     which has nothing before them. It is as wide as a column of text: across a wide page „Nächste Seite“ would
+     stand far from the words of the list, out of sight for people who enlarge the screen. */
+  .pagination {
+    @apply grid items-center gap-x-2.5 gap-y-2 w-full max-w-reading pt-5 border-t border-border print:hidden;
+    grid-template-columns: 1fr auto 1fr;
+    container-type: inline-size;
+
+    & > * {
+      grid-column: 1 / -1;
+    }
+  }
+
+  /* The colors at rest stand here too, or a tap would leave the ones under a pointer of every link behind. */
+  .pagination a {
+    @apply text-link;
+  }
+
+  .pagination-previous,
+  .pagination-next {
+    @apply flex items-center gap-2 w-fit min-h-(--dbf-target-web) link-underline;
+  }
+
+  /* Where its words wrap, they stay beside the angle. */
+  .pagination-next {
+    @apply justify-self-end text-end;
+  }
+
+  /* As wide as the angle itself, a third of the square in which it is drawn: so it stands in line with the
+     edge of the text. */
+  .pagination-previous::before,
+  .pagination-next::after {
+    @apply icon-mask;
+    content: '';
+    inline-size: calc(var(--dbf-icon-scale-default) * 1em / 3);
+    block-size: calc(var(--dbf-icon-scale-default) * 1em);
+    mask-size: auto 100%;
+
+    /* A link: in contrast themes the angle takes the link color, like the words. */
+    @media (forced-colors: active) {
+      background-color: LinkText;
+    }
+  }
+
+  .pagination-previous::before {
+    @apply icon-back;
+  }
+
+  .pagination-next::after {
+    @apply icon-forward;
+  }
+
+  /* Each number is a target of its own, and the bar of the current page is as wide as that target, as in the row
+     of a navigation. */
+  .pagination-list {
+    /* The underline of a link grows with the text, so the bar does too, or it would be as thin as that one. */
+    --dbf-pagination-bar: max(var(--dbf-border-accent), var(--spacing));
+    @apply flex flex-wrap justify-center gap-2 m-0 p-0 list-none;
+
+    & > li {
+      @apply flex min-w-(--dbf-target-web);
+
+      /* At 200 % text on a phone a cell grows no wider than a target has to be, or every number would stand on
+         a line of its own. */
+      @variant max-narrow {
+        @apply min-w-(--dbf-target-web-floor);
+      }
+    }
+
+    /* No target. On a tight line, as on a phone of 320 px, it counts as a quarter of its own width, so that seven
+       parts fit, and its dots reach into the gaps beside it. Where there is room it grows, and they keep clear of
+       the focus ring of a number. */
+    & > .pagination-gap {
+      @apply flex-[1_1_--spacing(1)] justify-center min-w-0 max-w-3 py-2;
+    }
+
+    /* Not underlined at rest, like the entries of a navigation: beside underlined numbers the bar would look
+       like one more underline. */
+    & a {
+      @apply grow px-1 py-2 border-y-(length:--dbf-pagination-bar) border-transparent text-center no-underline;
+    }
+
+    & a[aria-current] {
+      @apply font-semibold text-heading;
+      border-block-end-color: var(--dbf-color-role-ornament);
+    }
+
+    /* Above „…“, which would cut into the ring in contrast themes. */
+    & a:focus-visible {
+      @apply relative z-1;
+    }
+  }
+
+  /* Under a pointer, not after a tap: a touchscreen keeps the pointer on what was tapped last. The current page
+     answers too, as in a navigation: it is a link. */
+  @media screen and (hover: hover) {
+    .pagination a:hover,
+    .pagination-list a[aria-current]:hover {
+      @apply link-underline-hover text-link-hover;
+    }
+  }
+
+  @variant @pagination-row {
+    .pagination > * {
+      grid-row: 1;
+    }
+
+    .pagination > .pagination-previous {
+      grid-column: 1;
+    }
+
+    .pagination > .pagination-list {
+      grid-column: 2;
+    }
+
+    .pagination > .pagination-next {
+      grid-column: 3;
+    }
+  }
+
+  /* Contrast themes draw transparent borders in the color of the text. */
+  @media (forced-colors: active) {
+    .pagination-list a {
+      border-block-color: Canvas;
+    }
+
+    .pagination-list a[aria-current] {
+      border-block-end-color: CanvasText;
+    }
+  }
+}

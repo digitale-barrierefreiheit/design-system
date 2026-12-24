@@ -340,3 +340,153 @@ export async function checkRetriedNotice(page: Page): Promise<void> {
     })
   }
 }
+
+/** Writes a notice whose button starts the next attempt, and after a successful one the notice that says so. */
+const SEND_AGAIN = `
+  const region = document.querySelector('[role="alert"]')
+  const answered = () => new Promise((answer) => { window.answer = answer })
+  const write = (type, word, title, more = '') => {
+    region.innerHTML = '<div class="notice notice-' + type + '"><p class="notice-label">' + word +
+      '</p><p class="notice-title">' + title + '</p>' + more + '</div>'
+    return region.firstElementChild
+  }
+  document.querySelector('form').addEventListener('submit', async (event) => {
+    event.preventDefault()
+    await answered()
+    const notice = write('error', 'Fehler', 'Der Antrag wurde nicht gesendet.',
+      '<div class="actions"><button type="button" class="button-secondary">Noch einmal senden</button></div>')
+    scrollToNotice(notice)
+    notice.querySelector('button').addEventListener('click', async () => {
+      await answered()
+      // What gets the focus back is out of view, right above the window.
+      const place = document.querySelector(focus).getBoundingClientRect()
+      scrollBy({ top: place.bottom + 8, behavior: 'instant' })
+      const start = scrollY
+      returnFocus(notice)
+      const jumped = scrollY - start
+      const { top, bottom } = document.querySelector(focus).getBoundingClientRect()
+      const isInView = top >= 0 && bottom <= innerHeight
+      const next = write('success', 'Erfolg', 'Der Antrag ist angekommen.')
+      // The next notice appears out of view too, right below the window.
+      const below = next.getBoundingClientRect().top - innerHeight + 8
+      scrollBy({ top: below, behavior: 'instant' })
+      const before = scrollY
+      scrollToNotice(next)
+      window.outcome = { jumped, isInView, moved: scrollY - before }
+    })
+  })`
+
+/** What the page has done after the answer to the next attempt. */
+interface Outcome {
+  /** By how much it has moved as the focus went back. */
+  jumped: number
+  /** Whether what has the focus was in view then, before the next notice came. */
+  isInView: boolean
+  /** By how much it has moved for the next notice. */
+  moved: number
+}
+
+/** What people do before a notice with a button appears and while its button is at work. */
+const RETURNS: {
+  name: string
+  /** How they send the form. */
+  send: (page: Page) => Promise<unknown>
+  /** What they do while the first attempt runs. */
+  meanwhile?: (page: Page) => Promise<unknown>
+  /** What they do while the next attempt runs. */
+  waiting?: (page: Page) => Promise<unknown>
+  /** What has the focus in the end. */
+  focus: string
+  /** Whether a click gives a button no focus, as in Safari. */
+  noFocus?: boolean
+}[] = [
+  { name: 'the button', send: (page) => page.click('.button'), focus: '.button' },
+  {
+    name: 'the button, where a click gives no focus',
+    send: (page) => page.click('.button'),
+    focus: '.button',
+    noFocus: true,
+  },
+  { name: 'the Enter key in a field', send: (page) => enter(page, '#email'), focus: '#email' },
+  {
+    name: 'the button, and words in a field before the notice appears',
+    send: (page) => page.click('.button'),
+    meanwhile: async (page) => {
+      await page.click('#email')
+      await page.keyboard.type('a')
+    },
+    focus: '#email',
+  },
+  {
+    name: 'the Enter key in a field, and the wheel while the next attempt runs',
+    send: (page) => enter(page, '#email'),
+    waiting: async (page) => {
+      const before = await page.evaluate(() => scrollY)
+      await page.mouse.wheel(0, -120)
+      await page.waitForFunction((before) => scrollY !== before, before)
+      await settled(page)
+    },
+    focus: '#email',
+  },
+  {
+    // As programs for speech input and screen readers move it, without a key or a click.
+    name: 'the button, and the focus in a field while the next attempt runs',
+    send: (page) => page.click('.button'),
+    waiting: (page) =>
+      page.evaluate(() => document.getElementById('name')!.focus({ preventScroll: true })),
+    focus: '#name',
+  },
+]
+
+/**
+ * Checks where the focus goes when the button in a notice has succeeded: back to the button or the field that
+ * people used before the notice, unless they have moved it themselves. It comes into view there, also where no
+ * other notice follows. The next notice comes into view together with it, because the focus that the script
+ * moves is no sign that people have gone on; and the page stays where it is if they really have.
+ *
+ * @param page - A page of the manual; the check opens pages of its own in it.
+ */
+export async function checkReturnedFocus(page: Page): Promise<void> {
+  const [script] = samples('komponenten/notice', 'js')
+  expect(script, 'the script of the page').toContain('returnFocus')
+  await openWithStyles(
+    page,
+    `<style>html { overflow-anchor: none }</style>${FORM}<script>${script}${SEND_AGAIN}</script>`,
+  )
+  await page.setViewportSize({ width: 360, height: 528 })
+  const answer = () => page.evaluate(() => (window as unknown as { answer(): void }).answer())
+  for (const { name, send, meanwhile, waiting, focus, noFocus } of RETURNS) {
+    await page.reload()
+    await page.evaluate(() => document.fonts.ready)
+    if (noFocus)
+      await page.evaluate(() =>
+        addEventListener('mousedown', (event) => {
+          event.preventDefault()
+          if (document.activeElement instanceof HTMLElement) document.activeElement.blur()
+        }),
+      )
+    await page.evaluate((focus) => Object.assign(window, { focus }), focus)
+    await send(page)
+    await meanwhile?.(page)
+    await answer()
+    await page.click('.notice button')
+    await waiting?.(page)
+    await answer()
+    const next = page.locator('.notice-success')
+    await expect(next, name).toBeAttached()
+    await expect(page.locator(focus), `the focus after ${name}`).toBeFocused()
+    const { jumped, isInView, moved } = await page.evaluate(
+      () => (window as unknown as { outcome: Outcome }).outcome,
+    )
+    if (waiting) {
+      expect([jumped, moved], `the page stays where it is after ${name}`).toEqual([0, 0])
+      continue
+    }
+    expect(isInView, `the focus is in view before the next notice, after ${name}`).toBe(true)
+    expect(moved, `the page scrolls after ${name}`).not.toBe(0)
+    await expect(next, `the next notice after ${name}`).toBeInViewport({ ratio: 0.99 })
+    await expect(page.locator(focus), `what has the focus after ${name}`).toBeInViewport({
+      ratio: 0.99,
+    })
+  }
+}

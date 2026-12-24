@@ -133,7 +133,7 @@ Im Code heißen die Rollen `--dbf-color-role-…`, also zum Beispiel `--dbf-colo
 | Rolle | Hell | Dunkel | Druck |
 | --- | --- | --- | --- |
 | `background`<br>Grundfläche der Seite | Weiß | Neutral 950 | Weiß |
-| `surface-calm`<br>Ruhiges Band: Abschnitte, die sich leise absetzen | Blau 75 | Neutral 900 | Weiß |
+| `surface-calm`<br>Ruhiges Band: Abschnitte, die sich leise absetzen. Auch [Tabs](/komponenten/tabs), die nicht gewählt sind, haben diese Fläche (Vorschlag D&#8209;090) | Blau 75 | Neutral 900 | Weiß |
 | `surface-emphasis`<br>Betontes Band und [betonte Cards](/komponenten/card#betonte-karten): Flächen, die auffallen sollen | Blau 800 | Blau 900 | Weiß |
 | `surface-disabled`<br>Fläche von Bedienelementen, die nicht verfügbar sind: Text Fields, Text Areas, Dropdowns, leere Checkboxen, Radio Buttons, nicht gewählte Segmente, Hauptbuttons sowie ausgeschaltete Toggle Buttons und Switches (siehe [nicht verfügbares Text Field](/komponenten/text-field#nicht-verfügbar)) | Neutral 100 | Neutral 900 | Weiß |
 | `surface-code`<br>Fläche von Codebeispielen | Neutral 50 | Neutral 900 | Weiß |
@@ -148,13 +148,13 @@ Im Code heißen die Rollen `--dbf-color-role-…`, also zum Beispiel `--dbf-colo
 | `text`<br>Fließtext | Anthrazit | Hellgrau | Anthrazit |
 | `text-muted`<br>Nebentext wie Datum, Quelle, Bildunterschrift und Kommentare in Codebeispielen, Zwischentitel einer Navigation und der Winkel in Breadcrumbs (Vorschlag D&#8209;084) | Neutral 700 | Neutral 300 | Neutral 700 |
 | `text-disabled`<br>Schrift und Symbol von Bedienelementen, die nicht verfügbar sind, auch der Punkt eines Radio Buttons (Entscheidung D&#8209;071). Üblicher Farbwert wie `text-muted`, [mit mehr Kontrast](#mehr-kontrast) unverändert (Entscheidung D&#8209;088) | Neutral 700 | Neutral 300 | Neutral 700 |
-| `heading`<br>Überschriften, auch die Titel in einem [Accordion](/komponenten/accordion) und der aktuelle Eintrag einer [Navigation](/komponenten/navigation) (Vorschlag D&#8209;084) | Blau 800 | Neutral 50 | Anthrazit |
-| `link`<br>Links im Text und in Linklisten, immer unterstrichen. Ohne Unterstreichung: der Titel einer [Disclosure](/komponenten/disclosure) und die Winkel hinter Titeln, die etwas aufklappen (Vorschlag D&#8209;084) | Blau 700 | Blau 300 | Anthrazit |
+| `heading`<br>Überschriften, auch die Titel in einem [Accordion](/komponenten/accordion) und der aktuelle Eintrag einer [Navigation](/komponenten/navigation) (Vorschlag D&#8209;084). Ebenso der Name des gewählten Tabs und die Zahl der aktuellen Seite in einer [Pagination](/komponenten/pagination) (Vorschlag D&#8209;090) | Blau 800 | Neutral 50 | Anthrazit |
+| `link`<br>Links im Text und in Linklisten, immer unterstrichen. Ohne Unterstreichung: der Titel einer [Disclosure](/komponenten/disclosure) und die Winkel hinter Titeln, die etwas aufklappen (Vorschlag D&#8209;084), außerdem die Zahlen einer Pagination (Vorschlag D&#8209;090) | Blau 700 | Blau 300 | Anthrazit |
 | `link-hover`<br>Link unter dem Mauszeiger | Blau 800 | Weiß | Anthrazit |
 | `link-visited`<br>Besuchter Link im Text und in Linklisten (Entscheidung D&#8209;066) | Blau 700 gedämpft | Blau 300 gedämpft | Anthrazit |
-| `border`<br>Trennlinien zur Gliederung und Rahmen schlichter Cards | Neutral 300 | Neutral 700 | Neutral 300 |
+| `border`<br>Trennlinien zur Gliederung und Rahmen schlichter Cards, dazu der feine Rahmen der Tabs, die nicht gewählt sind (Vorschlag D&#8209;090) | Neutral 300 | Neutral 700 | Neutral 300 |
 | `border-disabled`<br>Rahmen von Bedienelementen, die nicht verfügbar sind (Entscheidung D&#8209;071). Mit mehr Kontrast wird er nicht so kräftig wie eine Trennlinie (Entscheidung D&#8209;088) | Neutral 300 | Neutral 700 | Neutral 300 |
-| `border-control`<br>Rahmen und Linien, die man sehen muss (mindestens 3&#8239;:&#8239;1): an Eingabefeldern, Bedienelementen und umbrochenen Codezeilen sowie vor dem Bereich einer Disclosure (Vorschlag D&#8209;084) | Neutral 600 | Neutral 400 | Neutral 600 |
+| `border-control`<br>Rahmen und Linien, die man sehen muss (mindestens 3&#8239;:&#8239;1): an Eingabefeldern, Bedienelementen und umbrochenen Codezeilen sowie vor dem Bereich einer Disclosure (Vorschlag D&#8209;084). Auch der Rahmen um den gewählten Tab und seinen Abschnitt hat diese Farbe (Vorschlag D&#8209;090) | Neutral 600 | Neutral 400 | Neutral 600 |
 | `action`<br>Fläche des Hauptbuttons, ausgewählte Checkboxen und Radio Buttons | Blau 700 | Blau 300 | Weiß |
 | `action-hover`<br>Hauptbutton, ausgewählte Checkboxen und Radio Buttons unter dem Mauszeiger | Blau 800 | Blau 200 | Weiß |
 | `on-action`<br>Schrift auf dem Hauptbutton, Häkchen einer ausgewählten Checkbox | Weiß | Neutral 950 | Anthrazit |
@@ -436,7 +436,7 @@ Auch an anderen Stellen ändern sich Farben:
 
 - Auf dem ruhigen Band und in Notices rücken Links, Buttons, Rahmen und Trennlinien um ebenso viele Stufen weiter wie auf der Seite (Vorschlag).
 - Auf dem betonten Band und in betonten Cards bleiben Schrift und Links weiß. Trennlinien heben sich dort in beiden Modi mit 5,3&#8239;:&#8239;1 ab (Entscheidung D&#8209;088). Üblich sind im hellen Modus 2,9&#8239;:&#8239;1 und im dunklen 2,8&#8239;:&#8239;1. Buttons werden eine Stufe heller (Entscheidung D&#8209;088). Der Bogen des Rings auf dem Band wird im hellen Modus dunkler (Vorschlag).
-- Streifen vor Dachzeilen, Linien neben Zitaten, Listenpunkte, Ziffern von Schritten und der Balken des aktuellen Eintrags einer Navigation rücken eine Stufe weiter (Vorschlag). Auf dem betonten Band bleiben sie gelb (Vorschlag).
+- Streifen vor Dachzeilen, Linien neben Zitaten, Listenpunkte, Ziffern von Schritten und der Balken des aktuellen Eintrags einer Navigation rücken eine Stufe weiter (Vorschlag). Auf dem betonten Band bleiben sie gelb (Vorschlag). Eine Stufe weiter rücken auch die Balken in Tabs und in einer Pagination (Vorschlag D&#8209;090).
 - Die fünf [Farben für Code](/marke/typografie#schrift-und-farben-fur-code) rücken ebenfalls eine Stufe weiter (Vorschlag).
 
 An einigen Stellen ändert sich mehr als die Farbe:
@@ -444,6 +444,7 @@ An einigen Stellen ändert sich mehr als die Farbe:
 - Auf Websites zeigt ein [Switch](/komponenten/switch), der an ist, immer ein Häkchen (Entscheidung D&#8209;081), in Android-Apps ebenso (Vorschlag).
 - Betonte Cards bekommen im dunklen Modus einen sichtbaren Rahmen (Entscheidung D&#8209;072).
 - Unter dem Mauszeiger wird der Rahmen doppelt so breit: bei einer [Card mit Link](/komponenten/card) (Entscheidung D&#8209;072) und bei Checkboxen, Radio Buttons, ausgeschalteten Switches und Nebenbuttons (Vorschlag). Eine neue Farbe allein sähe man dort kaum, denn mit mehr Kontrast ist der Rahmen schon ohne Mauszeiger kräftig.
+- Tabs, die nicht gewählt sind, haben statt des feinen einen kräftigen Rahmen (Vorschlag D&#8209;090). Unter dem Mauszeiger wird auch er doppelt so breit (Vorschlag D&#8209;090).
 - Ein eingeschalteter [Toggle Button](/komponenten/toggle-button) bekommt unter dem Mauszeiger innen am Rahmen eine zweite Linie (Vorschlag).
 
 ### Was gleich bleibt
@@ -492,7 +493,7 @@ Für das Logo gibt es bisher keine offiziellen Druckwerte. Wir haben sie aus den
 
 Manche Menschen stellen in Windows einen Kontrastmodus ein, in Windows 11 heißt er „Kontrastdesigns“. Dann ersetzt der Browser unsere Farben durch die Systemfarben der Person. Hintergrundfarben und Schatten verschwinden. Unsere Gestaltung muss trotzdem verständlich bleiben:
 
-- Jedes Bedienelement hat einen echten Rahmen, notfalls einen durchsichtigen. Im Kontrastmodus wird er sichtbar. Eine Ausnahme sind die Titel einer [Disclosure](/komponenten/disclosure) und eines Accordions sowie die Einträge und Gruppentitel einer [Navigation](/komponenten/navigation) (Vorschlag D&#8209;084). Statt eines Rahmens zeigt dort die Systemfarbe für Links, dass ein Klick etwas bewirkt.
+- Jedes Bedienelement hat einen echten Rahmen, notfalls einen durchsichtigen. Im Kontrastmodus wird er sichtbar. Eine Ausnahme sind die Titel einer [Disclosure](/komponenten/disclosure) und eines Accordions sowie die Einträge und Gruppentitel einer [Navigation](/komponenten/navigation) (Vorschlag D&#8209;084). Auch die Zahlen einer Pagination haben keinen Rahmen (Vorschlag D&#8209;090). Statt eines Rahmens zeigt dort die Systemfarbe für Links, dass ein Klick etwas bewirkt.
 - Der Fokusrahmen ist eine 3&#8239;px breite Linie in Neutral 950 mit gelbem Saum, im dunklen Modus umgekehrt (gelbe Linie, dunkler Saum). Die Linie ist eine Kontur (`outline`), der Saum ein Schatten. Im Kontrastmodus entfernt der Browser alle Schatten, also auch den Saum. Die Linie nimmt dort die Hervorhebungsfarbe des Systems an und steht 2&#8239;px vom Element ab (Entscheidung D&#8209;067). So bleibt sie auch an einem Bedienelement in derselben Farbe sichtbar. Um einen Link im Text ist auch die Linie ein Schatten. Damit sie im Kontrastmodus bleibt, zeichnet das CSS sie dort selbst in der Hervorhebungsfarbe des Systems (Entscheidung D&#8209;077).
 - Keine Information steckt nur in einer Hintergrundfarbe, die der Kontrastmodus entfernt. Die gelbe Markierung wird dort zu einer Unterstreichung. Eingeschaltete Toggle Buttons und gewählte Segmente behalten eine Fläche, und zwar in der Hervorhebungsfarbe des Systems (Entscheidung D&#8209;074).
 - Nur Logo und Farbmuster behalten ihre eigenen Farben (`forced-color-adjust: none`). Symbole erscheinen in der Systemfarbe des Worts daneben, die Winkel in [Breadcrumbs](/komponenten/breadcrumbs) in der Textfarbe (Vorschlag D&#8209;084). Auch die Streifen vor Dachzeilen und unter Kennzahlen nehmen die Farbe der Schrift an, ebenso die Linie neben Zitaten. Motive wie der Bogen des Rings sind Schmuck und verschwinden im Kontrastmodus.

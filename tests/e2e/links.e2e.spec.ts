@@ -468,7 +468,7 @@ for (const { setting, textSize } of [
 
 /** Links in running text, as the variant `in-running-text` of the CSS package finds them. */
 const IN_RUNNING_TEXT =
-  'main :is(p, li, dd, td, th, figcaption, blockquote) a:not(.link-list a, nav a, .card-title a, .call-to-action, .button, .button-secondary, .button-quiet, [inert] a)'
+  'main :is(p, li, dd, td, th, figcaption, blockquote) a:not(.link-list a, nav a, .card-title a, .tab, .call-to-action, .button, .button-secondary, .button-quiet, [inert] a)'
 
 /**
  * Links in every context of the focus (D-077): running text on the page, on the calm band, on the

@@ -40,9 +40,9 @@
 /*
  * A link in running text (D-073, D-077): in a paragraph, a list item, a description, a table cell, a
  * caption or a quotation. A link that stands alone – in a link list, a navigation, the title of a
- * card – and a call to action or a button are not running text. Adds no specificity.
+ * card, the names of Tabs – and a call to action or a button are not running text. Adds no specificity.
  */
-@custom-variant in-running-text (&:where(:where(p, li, dd, td, th, figcaption, blockquote) *):not(:where(.link-list a, nav a, .card-title a, .call-to-action, .button, .button-secondary, .button-quiet)));
+@custom-variant in-running-text (&:where(:where(p, li, dd, td, th, figcaption, blockquote) *):not(:where(.link-list a, nav a, .card-title a, .tab, .call-to-action, .button, .button-secondary, .button-quiet)));
 
 /*
  * Focus indicator (WCAG 2.4.13, D-021): an outline that survives forced colors, plus a halo.

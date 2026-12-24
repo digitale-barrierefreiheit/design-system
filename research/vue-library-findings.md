@@ -10,8 +10,11 @@ Those who build the library of Vue and Nuxt components (`../incl-vue`, D-083) tu
 | 4 | The hint of a toggle button stands between the buttons of its row | `docs/komponenten/toggle-button.md`, `.actions` | One rule in the CSS |
 | 5 | The hint of a segmented button in a form touches it | `docs/komponenten/segmented-button.md`, `.field-group` | One rule in the CSS |
 | 6 | The sample of `DbfCardList` does not declare its slot | `docs/komponenten/card.md` | One line in the sample and one row in the table |
+| 7 | The printed script leaves a notice out of view once the focus has gone back to a field | `docs/komponenten/notice.md` | A function in the script that gives the focus back |
+| 8 | A click on an entry that is cut off at the edge of a long column gets lost | `docs/komponenten/navigation.md` | The rule of No. 3 only for `:focus-visible` |
+| 9 | Firefox tells screen readers of the next notice before it tells them of the focus | `docs/komponenten/notice.md` | Two frames between the two, after a trial with a screen reader |
 
-Everything was measured on 2026-12-23 in the engines of Chrome, Firefox and Safari, with the test app of the library (`../incl-vue/tests/app`, its pages `/guide` and `/settings`). Nothing was tried on devices or with screen readers.
+Everything was measured on 2026-12-23 in the engines of Chrome, Firefox and Safari, with the test app of the library (`../incl-vue/tests/app`, its pages `/guide` and `/settings`). Nothing was tried on devices or with screen readers. No. 7 to 9 were added at noon of the same day; each of them says what it was measured with.
 
 When an entry is settled, name the page or the decision in its section. New findings follow at the end, with their date.
 
@@ -19,6 +22,7 @@ When an entry is settled, name the page or the decision in its section. New find
 
 - **The components of D-084 are on GitHub since 2026-12-23:** `DbfDisclosure`, `DbfAccordion`, `DbfNavigation` with `DbfNavigationList`, `DbfNavigationGroup`, `DbfNavigationLink` and `DbfSkipLink`, and `DbfBreadcrumbs`. The examples on the page of the Accordion can become components now, and `docs/.vitepress/theme/accordion-titles.ts` can go. *Both done on 2026-12-23, and the first example of the Navigation is a component too.*
 - **Three of the four points that D-083 names for the library are done.** What people choose before the scripts have arrived stays, also after „Zurück“. A label of plain text has no `<span>` any more. The package exports `goToField()`, so the path to `src/notices/field-navigation.ts` in `docs/.vitepress/vue-library.ts` can go (*done on 2026-12-23*). The fourth point is No. 1.
+- **Everything that the pages ask for in the next section is done** (commit 446843c, on GitHub since noon of 2026-12-23), also the `:key` on the title of a notice. The form on the page of the Error Summary no longer needs calls of its own: tried in a copy of the manual, in which the checks of this form pass without them in all three engines. The manual at 6656431 passes its own browser tests with this library.
 
 ## What the pages ask of the library since then
 
@@ -28,6 +32,13 @@ Written on 2026-12-23 by the agent that builds the design system; all of it is p
 - **`headingLevel` of `DbfAccordion` takes 2 to 6,** because an accordion can stand below an `<h5>` too. Until its type follows, the test of its interface fails; with No. 6 these are two of your 509.
 - **`DbfNavigation` measures `--dbf-list-room`** (No. 2) and shows an entry with the focus as a whole (No. 3).
 - **The reason of a `DbfButton` looks like a hint inside `.actions`:** 8 px below the whole row, in the color of hints (D-078, item 16). Nothing has to change for that, because the component puts the paragraph right beside its button. Elsewhere the paragraph keeps the look of a text, so a single button with a reason belongs in `.actions` too.
+- **`DbfTabs`, `DbfTab` and `DbfPagination`** (D-090): both pages are new, and their examples are pictures in inert stages until the components are there. What the script of the Tabs had to learn:
+  - `hidden="until-found"` is written as an attribute (`:hidden.attr`). A browser that does not know the value turns the property into `hidden=""`, and Tailwind then hides the section on paper too.
+  - `data-has-script` on `.tabs` tells the CSS that a script is at work.
+  - The first section comes from `location.hash`, never from `:target`: the engine of Safari often knows it only after the script has run.
+  - Where the names turn into links and back, the text that somebody reads keeps its place – inside a section, right below the Tabs and in a dialog –, and so does the focus.
+  - What somebody has chosen counts until they have gone back up past the Tabs, not for ever.
+  - `tests/e2e/tabs.ts` holds all these cases for the script that the page prints.
 
 ## 1 `DbfNotice` cannot know that an action came before it
 
@@ -124,3 +135,54 @@ Tried in all three engines.
 **Recommended.** `defineSlots<{ default(): any }>()` in the sample of `DbfCardList`, and a row for it in the table. The library has the slot; until then its test of the interfaces carries an exception (`UNDECLARED` in `../incl-vue/src/__tests__/contract.spec.ts`).
 
 **Settled on 2026-12-23** on the page of the Card. The exception has to go now: with the changed page that test fails.
+
+## 7 The printed script leaves a notice out of view once the focus has gone back to a field
+
+**Found** (2026-12-23). When people try again with the button in a notice and it works, the focus goes back to what they used before, and then the next notice appears („Der nächste Versuch“). If they had sent the form with the Enter key, that is a field. `scrollToNotice()` then does nothing: the field is neither `focused` nor `pressed`, so `isNew` takes it for one that they have gone on to. The next notice stays out of view, in all three engines. After a button it comes into view. Measured with the script as the page prints it, in a window of 360 × 300 px.
+
+**Recommended.** The script also gives the focus back, and remembers where it has gone:
+
+```js
+// Gibt den Fokus zurück, bevor die Notice verschwindet
+function returnFocus(control) {
+  control.focus({ preventScroll: true })
+  if (pressed) pressed = focused = control
+}
+```
+
+Tried in all three engines, after a button and after a field: the next notice is in view, together with what has the focus again. If people have scrolled or typed in the meantime, `pressed` is empty and the page stays where it is.
+
+The page also leaves open what happens when people have moved the focus out of the notice while they wait. The component then leaves it where it is, and gives it back only if it is still in the notice, or nowhere because Safari gives a clicked button no focus. One sentence about this would help websites without Vue.
+
+**Settled on 2026-12-23** on the page of the Notice (D-081), with `returnFocus(notice)`. The function remembers by itself what people used last outside of a notice, so nobody has to pass the button or field on, and it leaves the focus where people have moved it. The component does the same already; nothing has to change there.
+
+## 8 A click on an entry that is cut off at the edge of a long column gets lost
+
+**Found** (2026-12-23). Since No. 3 is settled, the page asks for `scrollIntoView({ block: 'nearest' })` whenever an entry gets the focus. A mouse gives an entry the focus as soon as its button goes down. The entry then moves away from the pointer before the button comes up, and the click reaches no link. Measured on the page `/guide` of the test app in a window 500 px high, with a script that does what the page says: with 4 to 40 of the 44 px of an entry in view at the lower edge, and 20 to 40 px at the upper edge, every click was lost in all three engines.
+
+`Layout.vue` avoids this, because it scrolls only to an entry with `:focus-visible`. With this condition every click reached its link. The page does not mention it, so whoever writes the script from its words builds the fault.
+
+**Recommended.** The condition in the rule in „Spalte, die stehen bleibt“, such as: „Bekommt ein Eintrag mit der Tastatur den Fokus (`:focus-visible`), ruft das Skript für diesen Eintrag `scrollIntoView({ block: 'nearest' })` auf.“ The component does it this way already.
+
+**Settled on 2026-12-23** on the page of the Navigation, with the condition and its reason (D-084). A test clicks entries that an edge cuts off, in all three engines.
+
+## 9 Firefox tells screen readers of the next notice before it tells them of the focus
+
+**Found** (2026-12-23). The page lets the focus go back first and the next notice appear after it: „So unterbricht der Fokus den Screenreader nicht beim Vorlesen.“ In Firefox this order gets lost when both happen at the same moment. It collects the changes of the page and reports the notice first, then the focus, whichever came first in the code. The focus can then still interrupt the reading, with `DbfNotice` as well as without Vue.
+
+Recorded in Firefox 153 ESR, from the events that it passes on to assistive technology (`accessible-event`), four times each:
+
+| Between the focus and the notice | What Firefox reports first |
+| --- | --- |
+| Nothing, or a microtask | The notice |
+| One `requestAnimationFrame()` | The notice |
+| Two `requestAnimationFrame()`, one inside the other | The focus |
+| `setTimeout()` with 0 or 50 ms | The focus |
+
+Chrome reports the focus first by itself, according to its source code (`browser_accessibility_manager.cc`; not measured). Safari was not looked at.
+
+**Recommended.** First a trial with NVDA and Firefox that shows whether the focus really interrupts the reading. If it does, the page asks for two frames between the focus and the next notice, and the old notice stays until then. That is a thirtieth of a second, so people who look at the page see no difference. The component follows as soon as the page says so.
+
+**To decide.** Whether to wait, after the trial.
+
+**Open.** The trial needs somebody with NVDA; it stands in `ROADMAP.md`. Until then nothing waits, neither the script of the page nor the component (D-081).

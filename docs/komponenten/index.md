@@ -23,7 +23,7 @@ Der [Status](#status) sagt dir, wie verlässlich die Seite einer Komponente ist.
 | [Error Summary](/komponenten/error-summary){lang=en} | Entwurf | Nennt oben im Formular alle Fehler und verlinkt auf ihre Felder. |
 | [Disclosure](/komponenten/disclosure){lang=en} | Entwurf | Zeigt Zusatzinformationen auf Wunsch, in einem Bereich zum Ausklappen. |
 | [Accordion](/komponenten/accordion){lang=en} | Entwurf | Mehrere Bereiche zum Ausklappen, untereinander. Nur einer ist offen (Standard), auf Wunsch auch mehrere (Entscheidung D&#8209;084). |
-| Tabs | geplant | Lassen dich zwischen Abschnitten einer Seite wechseln, wie zwischen den Blättern eines Registers. |
+| [Tabs](/komponenten/tabs) | Entwurf | Lassen dich zwischen Abschnitten einer Seite wechseln, wie zwischen den Blättern eines Registers. |
 | <span lang="en">Carousel</span> | geplant | Zeigt mehrere Inhalte nacheinander an derselben Stelle. |
 | Dialog | geplant | Öffnet sich im Vordergrund und stellt eine Frage, etwa ob du etwas wirklich löschen willst. |
 | Tooltip | geplant | Zeigt den Namen eines Symbols ohne Wort als kleines Schild, wenn der Mauszeiger auf dem Symbol ruht oder der Fokus dort liegt. |
@@ -39,7 +39,7 @@ Der [Status](#status) sagt dir, wie verlässlich die Seite einer Komponente ist.
 | [Link](/komponenten/link) | Entwurf | Führt zu einer anderen Seite, zu einer Stelle auf derselben Seite, zu einer Datei, zu einer anderen Website oder in einen geschützten Bereich. |
 | [Navigation](/komponenten/navigation) | Entwurf | Führt durch die Bereiche einer Website oder App. Immer eine gegliederte Liste (`<nav>` mit `<ul>`), ohne Untermenüs, die sich beim Darüberfahren oder als Ausklappmenü öffnen. |
 | [Breadcrumbs](/komponenten/breadcrumbs){lang=en} | Entwurf | Zeigen den Weg von der Startseite bis zur aktuellen Seite. |
-| <span lang="en">Pagination</span> | geplant | Lässt dich Seite für Seite durch eine lange Liste blättern, etwa durch Suchergebnisse. |
+| [Pagination](/komponenten/pagination){lang=en} | Entwurf | Lässt dich Seite für Seite durch eine lange Liste blättern, etwa durch Suchergebnisse. |
 | [Button](/komponenten/button) | Entwurf | Löst eine Aktion aus; als Aufruf führt er zu einer anderen Seite. |
 | Toolbar | geplant | Mehrere Buttons kombiniert in einer gemeinsamen Leiste. |
 

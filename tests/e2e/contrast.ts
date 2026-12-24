@@ -54,6 +54,41 @@ export async function painted(page: Page, layers: string[]): Promise<string> {
 }
 
 /**
+ * Reads colors from the screen: what the window shows at some points, with frames, shadows and rings, which
+ * no computed color places.
+ *
+ * @param page - The page.
+ * @param points - Points in CSS px from the upper left corner of the window.
+ * @returns Each as `rgb(r, g, b)`.
+ */
+export async function shownAt(page: Page, points: { x: number; y: number }[]): Promise<string[]> {
+  const image = (await page.screenshot()).toString('base64')
+  return page.evaluate(
+    async ({ data, places }) => {
+      const bitmap = await createImageBitmap(
+        await (await fetch(`data:image/png;base64,${data}`)).blob(),
+      )
+      const canvas = document.createElement('canvas')
+      canvas.width = bitmap.width
+      canvas.height = bitmap.height
+      const context = canvas.getContext('2d', { willReadFrequently: true })!
+      context.drawImage(bitmap, 0, 0)
+      const scale = bitmap.width / innerWidth
+      return places.map(({ x, y }) => {
+        const [r, g, b] = context.getImageData(
+          Math.floor(x * scale),
+          Math.floor(y * scale),
+          1,
+          1,
+        ).data
+        return `rgb(${r}, ${g}, ${b})`
+      })
+    },
+    { data: image, places: points },
+  )
+}
+
+/**
  * Relative luminance of an opaque color `rgb(r, g, b)`.
  *
  * @param color - An opaque color in `rgb()`, as `painted` returns it.

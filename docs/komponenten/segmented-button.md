@@ -22,7 +22,7 @@ Status: Entwurf. Aussehen und Verhalten hat der Verein im Dezember 2026 entschie
 
 - Können mehrere Möglichkeiten zugleich gelten, nimmst du [Toggle Buttons](/komponenten/toggle-button). Für „an“ und „aus“ nimmst du einen einzelnen.
 - Für fünf oder sechs Möglichkeiten und für lange Beschriftungen nimmst du [Radio Buttons](/komponenten/radio-button), ebenso für Antworten mit einem Hilfetext (Vorschlag). Für mehr als sechs nimmst du ein [Dropdown](/komponenten/dropdown) (Vorschlag D&#8209;081).
-- Führt die Wahl auf eine andere Seite, nimmst du einen [Link](/komponenten/link). Für Abschnitte einer Seite, zwischen denen man wechselt, sind Tabs geplant.
+- Führt die Wahl auf eine andere Seite, nimmst du einen [Link](/komponenten/link). Für Abschnitte einer Seite, zwischen denen man wechselt, nimmst du [Tabs](/komponenten/tabs) (Vorschlag D&#8209;090). Nur iOS-Apps nehmen auch dafür Segmente (Vorschlag D&#8209;090, siehe [Tabs in iOS-Apps](/komponenten/tabs#in-ios-apps)).
 - Löst ein Klick eine Aktion aus, etwa „Speichern“ oder „Senden“, nimmst du einen [Button](/komponenten/button).
 
 ## Anatomie
@@ -639,7 +639,7 @@ Mehr zu Tokens und Farbrollen auf der Seite [Design-Tokens](/digital/tokens).
 - [Toggle Button](/komponenten/toggle-button){lang=en} – schaltet etwas ein und aus
 - [Radio Button](/komponenten/radio-button){lang=en} – für fünf oder sechs Möglichkeiten, lange Antworten und Antworten mit Hilfetext
 - [Button](/komponenten/button) – löst eine Aktion aus und bleibt nicht eingeschaltet
-- Tabs – lassen zwischen Abschnitten einer Seite wechseln (geplant)
+- [Tabs](/komponenten/tabs) – wechseln zwischen Abschnitten einer Seite
 - Tooltip – zeigt den Namen eines Symbols ohne Wort (geplant)
 - [Alle Komponenten](/komponenten/) – Übersicht mit dem Status jeder Komponente
 
