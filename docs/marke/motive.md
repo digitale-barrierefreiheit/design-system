@@ -30,7 +30,9 @@ Diese Regeln gelten für jedes der fünf Motive.
 - Ein Motiv ist nie selbst ein Bedienelement und trägt nie allein eine Information. Was es zeigt, steht auch im Text.
 - Bewegung nur, wenn im System nicht „Bewegung reduzieren“ eingestellt ist (`prefers-reduced-motion`). Nichts blinkt, nichts bewegt sich länger als fünf Sekunden.
 - Gelb bleibt ein kleiner Akzent: höchstens 10&#8239;% einer Fläche (Entscheidung D&#8209;037).
-- Die Motive gehören zum Auftritt des Vereins. Alle Rechte an ihnen behält der Verein. Wer nicht für den Verein gestaltet, fragt den Verein vorher. Eine Ausnahme ist der Ring im betonten Band und im Ladezeichen des Buttons: Als Teil des CSS-Pakets dürfen ihn alle unverändert verwenden. Mehr dazu steht auf der Seite Lizenzen unter [Logo, Name und Motive](/lizenzen#ausgenommen-logo-name-und-motive).
+- Die Motive gehören zum Auftritt des Vereins. Alle Rechte an ihnen behält der Verein. Wer nicht für den Verein gestaltet, fragt den Verein vorher. Eine Ausnahme ist der Ring im betonten Band und im Ladezeichen des Buttons: Als Teil des CSS-Pakets dürfen ihn alle unverändert verwenden. Alle dürfen auch die Linien verwenden, mit denen das CSS-Paket den Fuß der Sprechblase nachzeichnet: um einen Callout (Entscheidung D&#8209;094) und neben Zitaten (Vorschlag D&#8209;094). Mehr dazu steht auf der Seite Lizenzen unter [Logo, Name und Motive](/lizenzen#ausgenommen-logo-name-und-motive).
+
+Für den [Callout](/komponenten/callout) gelten drei Ausnahmen: Er besteht aus einem Umriss (Entscheidung D&#8209;094), er bleibt in den Kontrastmodi sichtbar (Vorschlag D&#8209;094), und er zählt nicht als Blickfang (Vorschlag D&#8209;094). Denn seine Linien zeigen, was zusammengehört.
 
 ## Segmentierter Ring
 
@@ -127,7 +129,9 @@ Im System trägt das Zitat (`.quotation`) diesen Fuß. Die blaue Linie am Anfang
 </figure>
 ```
 
-Nimm den Fuß nur dort, wo wirklich jemand spricht: Zitate, Stimmen von Mitgliedern, Kommentare, Chat. Als bloße Verzierung verliert er seine Bedeutung. Die Sprechblase zeigt immer nach unten links, wie im Logo. Erfinde nie ein Zitat, um sie zeigen zu können. Auf Folien trägt der Ring selbst den Fuß, aber nur bei einem Zitat (Entscheidung D&#8209;091, siehe [Zitat](/digital/praesentationen#zitat)).
+Nimm den Fuß nur dort, wo wirklich jemand spricht: Zitate, Stimmen von Mitgliedern, Kommentare, Chat. Als bloße Verzierung verliert er seine Bedeutung. Die Sprechblase zeigt immer nach unten links, wie im Logo. In Sprachen, die man von rechts nach links liest, zeigt sie nach unten rechts (Vorschlag D&#8209;094). Erfinde nie ein Zitat, um sie zeigen zu können.
+
+In einem [Callout](/komponenten/callout) erklärt der Verein selbst, was neu ist. Deshalb hat auch der Callout den Fuß (Entscheidung D&#8209;094). Dort führt der Fuß zu dem, worum es geht. Auf Folien trägt der Ring selbst den Fuß, aber nur bei einem Zitat (Entscheidung D&#8209;091, siehe [Zitat](/digital/praesentationen#zitat)).
 
 Für die [Notice](/komponenten/notice) „Wichtig“ gibt es ein Symbol aus der Sprechblase, denn in dieser Notice spricht der Verein selbst. Das Symbol ist vereinfacht nachgezeichnet, damit es auch klein erkennbar bleibt, und zeigt ein Ausrufezeichen. Anders als ein Motiv trägt es Bedeutung und bleibt deshalb auch im Kontrastmodus sichtbar. Es gibt dieses Symbol nur in dieser Notice; überall sonst bleibt der Fuß ein Motiv für Stimmen. Der Verein hat es mit den anderen Symbolen angenommen (Entscheidung D&#8209;048). Mehr dazu bei den [Symbolen](/marke/symbole).
 

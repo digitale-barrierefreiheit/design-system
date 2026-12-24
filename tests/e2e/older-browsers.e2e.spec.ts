@@ -17,12 +17,17 @@
  * 143, Safari before 18.4. There a navigation keeps „Menü“ at every width, which opens it; without that
  * title its entries would be lost. The manual opens its own navigations by script too.
  *
+ * Again others cannot place one element at another (`anchor()`): Chrome and Edge before 125, Firefox before 147,
+ * Safari before 26. There a popover lies in the middle of the window and ends with a button that closes it, and no
+ * tooltip shows: far from its symbol it would name nothing.
+ *
  * Firefox and Safari's engine run where they are installed, as in engines.e2e.spec.ts.
  *
  * @module
  */
 import { existsSync } from 'node:fs'
 import { chromium, expect, firefox, test, webkit, type Browser, type Page } from '@playwright/test'
+import { openAbove, placeOf, sample } from './above-page'
 import { TEXT_SPACING } from './reader-settings'
 import { openWithStyles, samples } from './samples'
 
@@ -250,6 +255,90 @@ for (const engine of [chromium, firefox, webkit]) {
       const chapters = page.getByRole('navigation', { name: 'Kapitel', exact: true })
       await expect(chapters.locator('summary')).toBeVisible()
       await expect(chapters.getByRole('link', { name: 'Farben', exact: true })).toBeVisible()
+    })
+  })
+}
+
+/**
+ * Turns everything that places an element at another one into something that no browser knows.
+ *
+ * @param page - The page, before it opens an address.
+ * @returns How many places were changed so far.
+ */
+async function withoutAnchors(page: Page): Promise<() => number> {
+  let changed = 0
+  await page.route(/\.css(\?.*)?$/, async (route) => {
+    const response = await route.fetch()
+    const body = (await response.text())
+      .replace(/\banchor(-size)?(?=\()/g, () => {
+        changed += 1
+        return '-dbf-unknown'
+      })
+      .replaceAll('position-area:', '-dbf-unknown-area:')
+    await route.fulfill({ response, body })
+  })
+  return () => changed
+}
+
+for (const engine of [chromium, firefox, webkit]) {
+  test.describe(`without places at another element, in ${engine.name()}`, () => {
+    test.skip(
+      engine !== chromium && !existsSync(engine.executablePath()),
+      `${engine.name()} is not installed`,
+    )
+
+    let browser: Browser
+    let page: Page
+    let changed: () => number
+    test.beforeAll(async () => {
+      browser = await engine.launch()
+    })
+    test.beforeEach(async ({ baseURL }) => {
+      page = await browser.newPage({ baseURL, viewport: { width: 1280, height: 720 } })
+      changed = await withoutAnchors(page)
+    })
+    test.afterEach(async () => {
+      expect(changed(), 'places in the style sheets that ask for another element').toBeGreaterThan(
+        5,
+      )
+      await page.close()
+    })
+    test.afterAll(() => browser.close())
+
+    test('a popover lies in the middle of the window and brings a button that closes it', async () => {
+      await openAbove(page, sample('popover'), ['popover'])
+      const button = page.locator('.popover-button')
+      const popover = page.locator('.popover')
+      const close = popover.getByRole('button', { name: 'Schließen' })
+      for (const [width, height] of [
+        [1280, 720],
+        [390, 700],
+        [320, 256],
+      ]) {
+        const size = `${width} × ${height}`
+        await page.setViewportSize({ width, height })
+        await button.press('Enter')
+        const at = await placeOf(popover)
+        expect(Math.abs(at.left - (width - at.right)), `${size}: middle`).toBeLessThanOrEqual(1)
+        expect(Math.abs(at.top - (height - at.bottom)), `${size}: middle`).toBeLessThanOrEqual(1)
+        await expect(close, size).toBeInViewport({ ratio: 1 })
+        await close.press('Enter')
+        await expect(popover, size).toBeHidden()
+        await expect(button, size).toBeFocused()
+      }
+    })
+
+    test('no tooltip shows, and the Escape key closes a dialog around its symbol at once', async () => {
+      const body = `<dialog class="dialog" aria-label="Seite"><div class="actions">${sample('tooltip')}<button type="button" class="button">Weiter</button></div></dialog>`
+      await openAbove(page, body, ['tooltip'])
+      const dialog = page.locator('dialog')
+      await dialog.evaluate((element: HTMLDialogElement) => element.showModal())
+      await page.keyboard.press('Tab')
+      await page.keyboard.press('Shift+Tab')
+      await page.waitForTimeout(100)
+      await expect(page.locator('.tooltip')).toBeHidden()
+      await page.keyboard.press('Escape')
+      await expect(dialog).toBeHidden()
     })
   })
 }

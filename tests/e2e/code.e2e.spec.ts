@@ -701,7 +701,7 @@ function wrappedLines(page: Page): Promise<{ lines: WrappedLine[]; split: string
     }
     // Every symbol of several characters has its element, also where the highlighter would split it.
     for (const line of document.querySelectorAll('.code-sample .line')) {
-      const written = (line.textContent!.match(/<!--|-->|->|--[a-z]+-/g) ?? []).length
+      const written = (line.textContent!.match(/<!--|-->|->|--[a-z]+-|(?<=^|[\s([{=?:,])-(?=\p{L})/gu) ?? []).length
       const kept = line.querySelectorAll('.code-operator, .code-prefix').length
       if (written !== kept) torn.push(`${line.textContent!.trim().slice(0, 40)}: ${kept} of ${written} kept whole`)
     }

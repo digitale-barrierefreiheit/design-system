@@ -1,0 +1,201 @@
+/*
+ * Dialogs (docs/komponenten/dialog.md, D-094) stop people for one question or one small task. A native
+ * `<dialog>` that opens with `showModal()`, by a button with `command="show-modal"` or by a script: the browser
+ * brings the role, keeps the focus inside, closes it with the Escape key and gives the focus back.
+ *
+ * - `.dialog`: the `<dialog>`, named by its title (`aria-labelledby`). Up to 32 rem wide, in the middle of the
+ *   window and clear of its edges. In a window lower than 24 rem, as at a zoom of 400 %, where only 256 px are
+ *   left, or on a small phone at 200 % text, its parts move closer together: so both answers to a short question
+ *   are in view. Where it is higher than the window all the same, it scrolls as a whole, nothing in it sticks, and
+ *   its surface runs on past both edges, as every page does. A frame that closes right below „Entwurf löschen“
+ *   would hide that „Abbrechen“ follows.
+ * - `.dialog-title`: its heading (`<h2>`), in the size of a heading of level 3.
+ * - Further content: paragraphs or a form with one to three fields, then `.actions`: the action first, „Abbrechen“
+ *   after it. An empty region for a notice (`role="alert"`) follows the buttons, as in a form.
+ *
+ * Two variants, each for all dialogs of a website or for none:
+ *
+ * - `.dialog-at-bottom` on the `<dialog>`: in a window narrower than 40 rem, as on a phone, it lies at the lower edge,
+ *   as wide as the window. In a wider one nothing changes. Never for a dialog with fields, which the keyboard on the
+ *   screen could cover there.
+ * - `.dialog-close`, a `.button-quiet` with the symbol „Schließen“ right after the title: a cross in the upper corner,
+ *   which does the same as „Abbrechen“. By default there is none, because „Abbrechen“ says what happens.
+ *
+ * What lies above a page has one look, that of the open list of a dropdown (`above-page`, reference.css). In light
+ * mode the frame of a dialog takes the color of its surface, whose edge stands out by 6.9 : 1 from the page behind
+ * it; a gray line there would only blur it. That page goes back under the role `backdrop`: a dark navy that leaves it
+ * recognizable. A wheel or a finger does not scroll it (`overscroll-behavior`), as far as the browser can prevent
+ * that; no script locks the page, because it would lose the place of the reader. Nothing slides or fades.
+ *
+ * On paper an open dialog is missing. Browsers would repeat it on every sheet, and Chrome prints its
+ * backdrop as a white surface over the page, which then comes out empty.
+ */
+@layer components {
+  .dialog {
+    /* The page stays visible at every edge: as wide as its side margin, half of it below 20 rem. */
+    --dbf-dialog-margin: min(var(--dbf-layout-gutter-narrow), var(--dbf-layout-gutter-share) * 100vi);
+    --dbf-dialog-room: var(--dbf-layout-card-narrow);
+    --dbf-dialog-room-block: var(--dbf-dialog-room);
+    --dbf-dialog-room-inline: var(--dbf-dialog-room);
+    --dbf-dialog-room-below: var(--dbf-target-web-floor);
+    --dbf-dialog-gap: calc(var(--spacing) * 4);
+    /* The cross and its distance from the edges. Its focus ring never touches the frame; on a phone, where the corner
+       has no room apart from the title, it stands on the line of the title (`1lh`). */
+    --dbf-dialog-close: var(--dbf-target-web);
+    --dbf-dialog-close-least: calc(var(--dbf-focus-halo) + var(--dbf-focus-gap));
+    --dbf-dialog-close-inline: var(--dbf-dialog-close-least);
+    --dbf-dialog-close-block: max(
+      var(--dbf-dialog-close-least),
+      var(--dbf-dialog-room-block) + (1lh - var(--dbf-dialog-close)) / 2
+    );
+    @apply above-page hanging-room m-auto;
+    padding: var(--dbf-dialog-room-block) var(--dbf-dialog-room-inline);
+    inline-size: min(var(--dbf-layout-dialog), 100% - 2 * var(--dbf-dialog-margin));
+    max-inline-size: none;
+    /* Where the window is lower than the dialog, the frame lies right outside, above and below. */
+    max-block-size: calc(100% + 2 * var(--dbf-border-control));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+
+    @variant sm {
+      --dbf-dialog-room: var(--dbf-layout-card);
+      --dbf-dialog-close-inline: calc(var(--spacing) * 2.5);
+      --dbf-dialog-close-block: var(--dbf-dialog-close-inline);
+    }
+
+    /* Below 20 rem long words need the room; the bar of an error still fits in (`hanging-room`). */
+    @variant max-narrow {
+      --dbf-dialog-margin: calc(var(--dbf-layout-gutter-share) * 50vi);
+      --dbf-dialog-room: max(var(--spacing) * 2, var(--dbf-hanging-room) + var(--dbf-border-accent));
+      --dbf-dialog-close: max(var(--dbf-target-web-floor), var(--spacing) * 7);
+      --dbf-dialog-close-block: var(--dbf-dialog-close-least);
+    }
+
+    @media (height < theme(--container-low)) {
+      @apply dialog-low;
+    }
+
+    @media screen and (prefers-contrast: no-preference) and (forced-colors: none) {
+      border-color: var(--dbf-color-role-background);
+      @apply dark:border-border-control;
+    }
+
+    /* A `<dialog>` that is closed stays hidden: the layout holds for an open one and for a picture of it. */
+    &:is([open], :not(dialog)) {
+      @apply flex flex-col;
+      gap: var(--dbf-dialog-gap);
+    }
+
+    & > * {
+      @apply m-0 shrink-0;
+    }
+
+    & > :is(.actions, .form) {
+      margin-block-start: calc(var(--dbf-dialog-gap) / 2);
+    }
+
+    & .actions {
+      row-gap: var(--dbf-dialog-gap);
+    }
+
+    /* The region that waits for a notice takes no room: it cancels the gap beside it, as in a form (field.css). In a
+       grid it could not: there a negative margin moves the region and leaves the dialog as high as before. */
+    & > :is([role='alert'], [role='status']):empty {
+      margin-block-start: calc(-1 * var(--dbf-dialog-gap));
+    }
+
+    /* A dialog that scrolls takes the focus itself, or nobody could scroll it with the keyboard. It can be higher than
+       the window and as wide, so its ring stands inside. */
+    @media screen {
+      &:focus-visible {
+        --dbf-focus-frame: var(--dbf-border-control);
+        @apply focus-ring-inside;
+      }
+    }
+
+    /* Only a box that scrolls listens to `overscroll-behavior`, so the backdrop becomes one. */
+    &::backdrop {
+      background-color: color-mix(in srgb, var(--dbf-color-role-backdrop) calc(var(--dbf-tint-backdrop) * 100%), transparent);
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+  }
+
+  /* Everything of a heading in words, so that a picture of a dialog, whose title is no heading, looks the same. */
+  .dialog-title {
+    @apply heading-3 tracking-normal font-bold leading-heading text-heading m-0 text-balance;
+
+    /* Beside a cross it ends 0.5 rem before it, and what follows begins below it, also in a low window. */
+    &:has(+ .dialog-close) {
+      min-block-size: calc(
+        var(--dbf-dialog-close-block) + var(--dbf-dialog-close) - var(--dbf-dialog-room-block) - var(--dbf-dialog-gap)
+      );
+      padding-inline-end: calc(
+        var(--dbf-dialog-close-inline) + var(--dbf-dialog-close) + var(--spacing) * 2 - var(--dbf-dialog-room-inline)
+      );
+
+      /* Below 20 rem a word such as „Mitgliedschaft“ needs the whole width: the title begins below the cross and its ring. */
+      @variant max-narrow {
+        margin-block-start: calc(
+          var(--dbf-dialog-close-block) + var(--dbf-dialog-close) + var(--dbf-focus-halo) - var(--dbf-dialog-room-block)
+        );
+        padding-inline-end: 0;
+      }
+    }
+  }
+
+  /* In the corner: the dialog clips what lies outside. The button has the size of the title, so that both know the
+     same line, and its symbol that of the text. */
+  .dialog-close {
+    @apply absolute min-h-0 min-w-0 p-0 heading-3 leading-heading;
+    inset-block-start: var(--dbf-dialog-close-block);
+    inset-inline-end: var(--dbf-dialog-close-inline);
+    inline-size: var(--dbf-dialog-close);
+    block-size: var(--dbf-dialog-close);
+
+    & > .icon {
+      @apply text-body;
+    }
+  }
+
+  @variant max-sm {
+    .dialog-at-bottom {
+      @apply dialog-at-lower-edge;
+
+      /* It has a frame above alone. In contrast themes the ring is one line, which stays clear of it at every side. */
+      @media (forced-colors: none) {
+        &:focus-visible {
+          --dbf-focus-frame: 0px;
+        }
+      }
+    }
+  }
+
+  @media print {
+    .dialog:modal {
+      display: none;
+    }
+  }
+}
+
+/* In a window lower than 24 rem a question with two short sentences fits into 256 px. Also for a picture of one. */
+@utility dialog-low {
+  --dbf-dialog-room-block: calc(var(--spacing) * 2);
+  --dbf-dialog-room-below: var(--dbf-dialog-room-block);
+  --dbf-dialog-gap: calc(var(--spacing) * 2);
+  --dbf-dialog-close-block: var(--dbf-dialog-close-least);
+}
+
+/*
+ * At the lower edge of a phone a dialog is as wide as the window, and its text begins at the edge of the text of the
+ * page. Only its upper edge needs a line. 44 px stay free below its buttons: so
+ * high was the strip in which Safari on an iPhone brought up its own bar instead of answering a tap (reported in 2019). A
+ * page that reaches below the bar of the system keeps them clear of that too. Also for a picture of one.
+ */
+@utility dialog-at-lower-edge {
+  @apply window-margin mb-0 border-x-0 border-b-0;
+  --dbf-dialog-room-inline: var(--dbf-window-margin);
+  inline-size: 100%;
+  max-block-size: calc(100% + var(--dbf-border-control));
+  padding-block-end: max(var(--dbf-dialog-room-below), env(safe-area-inset-bottom) + var(--spacing) * 2);
+}

@@ -85,13 +85,14 @@ Ein Accordion steht auf dem Hintergrund der Seite oder auf einem Band, nicht in 
 | Maß | Wert |
 | --- | --- |
 | Trefferfläche | die ganze Zeile, mindestens 52&#8239;px hoch (Vorschlag), mit geraden Ecken (Entscheidung D&#8209;064) |
+| Überstand der Trefferfläche | 8&#8239;px über die Linien hinaus, auf beiden Seiten (Vorschlag) |
 | Titel | 18&#8239;px in Semibold, so groß wie der Text der Seite |
 | Symbol | so groß wie bei einer Disclosure (siehe [Größen und Abstände der Disclosure](/komponenten/disclosure#größen-und-abstände)), 6&#8239;px hinter dem letzten Wort. Steht es am Ende der Zeile, endet es genau dort, wo die Linien enden (Vorschlag). |
 | Linien | 1&#8239;px |
 | Abstand zwischen einem Bereich und der Linie darunter | 24&#8239;px |
 | Breite | höchstens die Lesebreite, etwa 70 Zeichen |
 
-Alles wächst mit der Schrift, nur die Linien bleiben 1&#8239;px stark. Ein langer Titel bricht um.
+Alles wächst mit der Schrift, nur die Linien bleiben 1&#8239;px stark. In Fenstern unter 20&#8239;rem Breite wächst auch der Überstand nicht mit (Vorschlag D&#8209;092). Ein langer Titel bricht um.
 
 ## Zustände
 

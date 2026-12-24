@@ -118,7 +118,7 @@ describe('the table of color roles', () => {
 
   it.each(cases)('%s in %s mode: %s', (role, mode, cell) => {
     const [, name, hex] = /^(.*?)(?: `(#[0-9a-f]{6})`)?$/.exec(cell)!
-    if (['kein Schatten', 'Unterstreichung statt Fläche'].includes(name)) return
+    if (['kein Schatten', 'kein Dialog', 'Unterstreichung statt Fläche'].includes(name)) return
     expect(colorOf(name), name).toBe(valueOf(mode, role))
     if (hex) expect(hex).toBe(valueOf(mode, role))
   })

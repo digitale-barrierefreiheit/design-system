@@ -1,0 +1,44 @@
+/*
+ * Tooltips (docs/komponenten/tooltip.md, D-094) show the name of a control that is only a symbol, and nothing
+ * else: a small dark sign, while a pointer rests on the control or the keyboard focus is on it. A script brings
+ * the one sign of a page, fills it with the hidden name of the control and hides it from screen readers, which
+ * read that name anyway.
+ *
+ * - `.tooltip`: the sign, an element with `popover="manual"`, opened with `showPopover({ source: control })`.
+ *
+ * The sign has the dark roles in both modes: in light mode it stands out against the page, and in dark mode no
+ * bright area dazzles people who chose that mode. It stands below the control, right behind its focus ring, above
+ * it where it has no room below, and never outside the window. The distance stays the same when the text grows, or
+ * the sign would stand closer to the next line of symbols than to its own. It stays while the pointer moves
+ * onto it, across a bridge as high as the gap (WCAG 1.4.13). Browsers that cannot place it (Safari before 26,
+ * Firefox before 147) show none.
+ */
+@layer components {
+  .tooltip {
+    @apply hidden;
+  }
+
+  @media screen {
+    @supports (position-area: block-end) {
+      .tooltip:popover-open {
+        --dbf-tooltip-gap: calc(var(--dbf-focus-halo) + var(--dbf-focus-gap));
+        @apply tooltip-sign block overflow-visible;
+        inset: auto;
+        margin: var(--dbf-tooltip-gap) var(--spacing);
+        inline-size: max-content;
+        max-inline-size: min(var(--dbf-text-measure-label), 100vi - 2 * var(--spacing));
+        position-area: block-end;
+        position-try-fallbacks: flip-block;
+
+        /* The bridge, on both sides, because the sign may stand above the control. */
+        &::before {
+          position: absolute;
+          inset-inline: 0;
+          inset-block: calc(-1 * var(--dbf-tooltip-gap) - var(--dbf-border-hairline));
+          z-index: -1;
+          content: '';
+        }
+      }
+    }
+  }
+}

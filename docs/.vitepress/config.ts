@@ -129,6 +129,10 @@ const sidebar = [
       { text: 'Disclosure', link: '/komponenten/disclosure', lang: 'en' },
       { text: 'Accordion', link: '/komponenten/accordion', lang: 'en' },
       { text: 'Tabs', link: '/komponenten/tabs' },
+      { text: 'Dialog', link: '/komponenten/dialog' },
+      { text: 'Tooltip', link: '/komponenten/tooltip' },
+      { text: 'Callout', link: '/komponenten/callout', lang: 'en' },
+      { text: 'Popover', link: '/komponenten/popover', lang: 'en' },
       { text: 'Link', link: '/komponenten/link' },
       { text: 'Navigation', link: '/komponenten/navigation' },
       { text: 'Breadcrumbs', link: '/komponenten/breadcrumbs', lang: 'en' },
@@ -306,6 +310,26 @@ function keepSymbolsWhole(node: TextNode): void {
   })
 }
 
+/**
+ * Keeps a minus sign with its word, as in `-Infinity`: browsers break after a hyphen unless a figure follows, and
+ * „-“ at the end of a row reads as a calculation that goes on. The highlighter gives the word a token of its own, so
+ * one element holds the sign and that token; their colors and the text stay as they are.
+ *
+ * @param line - A line of the highlighter's syntax tree.
+ */
+function keepMinusWithWord(line: TextNode): void {
+  const tokens = line.children ?? []
+  for (let index = tokens.length - 1; index > 0; index -= 1) {
+    const [before, word] = [tokens[index - 1], tokens[index]]
+    const isMinus = /(^|[\s([{=?:,])-$/.test(tokens.slice(0, index).map(textOf).join(''))
+    if (before.children?.length !== 1 || !isMinus || !/^\p{L}\S*$/u.test(textOf(word))) continue
+    const text = textOf(before)
+    const part = (value: string): TextNode => ({ ...before, properties: { ...before.properties }, children: [{ type: 'text', value }] })
+    const whole: TextNode = { type: 'element', tagName: 'span', properties: { class: 'code-operator' }, children: [part('-'), word] }
+    tokens.splice(index - 1, 2, ...(text === '-' ? [whole] : [part(text.slice(0, -1)), whole]))
+  }
+}
+
 /** Ordinal words for a region that repeats in a section, from the second on; later ones take figures. */
 const ORDINALS = ['Zweite', 'Dritte', 'Vierte', 'Fünfte', 'Sechste', 'Siebte', 'Achte', 'Neunte', 'Zehnte', 'Elfte', 'Zwölfte']
 
@@ -353,10 +377,12 @@ function inSection(section: string): string {
 /** The parts of a markdown-it token that the table renderer reads and writes. */
 interface TableToken {
   type: string
+  tag: string
   content: string
   children: TableToken[] | null
   attrGet(name: string): string | null
   attrSet(name: string, value: string): void
+  attrJoin(name: string, value: string): void
 }
 
 /**
@@ -523,43 +549,288 @@ function isScript({ type, content }: { type: string; content: string }): boolean
 }
 
 /**
- * Prepares a Markdown table for stacking on narrow screens (.table-scroll in bricks/layout.css):
- * each cell gets the name of its column in data-label, and each element its table role, because
- * browsers may drop the semantics of a table whose display changes. A matrix, which only works as
- * a grid, is marked with {.table-matrix} below the table and keeps scrolling. The name leaves out the
- * mark of a proposal, which the sentence before the table carries as well: stacked rows would repeat it in
- * every cell. Runs when the table is rendered, after every plugin has set its attributes.
+ * First columns that name no record: the table shows two versions of the same thing side by side.
+ */
+const VERSIONS = new Set(['So', 'Statt', 'Vermeiden'])
+
+/**
+ * The columns of all tables begin on one grid: eight lines that divide the text, so that the eye finds a column
+ * where it was in the table above.
+ */
+const GRID_LINES = 8
+
+/**
+ * What tables pay, in shares of their lines, for columns that line up less well with those of other tables: for a
+ * column that begins off the quarters of the text, and for one with a word that is wider than it is, which moves the
+ * columns behind it off the grid.
+ */
+const PRICE = { offQuarters: 1.05, tooNarrow: 1.1 }
+
+/** A word of wide letters needs more room than its number of characters says, „Nebenbutton“ a tenth more. */
+const WIDE_WORD = 1.1
+
+/**
+ * Two tables stand on the pages of nearly all components and look the same there; the first column names them. The
+ * interface has five columns, too many for the grid: its description begins at the half of the text, and
+ * the four before it share the other half by their longest words, such as „v-model:open“ and „Standard“. The
+ * columns of the contrasts hold their longest words on every page, such as „ausgenommen“.
+ */
+const COMPONENT_COLUMNS: Record<string, number[]> = {
+  Name: [17.5, 9, 11.5, 12, 50],
+  Paarung: [57.5, 12.5, 12.5, 17.5],
+}
+
+/** Up to this length inline code without spaces stays on one line (see the renderer of `code_inline`). */
+const SHORT_CODE = 18
+
+/** A character of code in characters of running text: JetBrains Mono is wider than Inter. */
+const CODE_WIDTH = 1.2
+
+/** What stays whole in a line: its width in characters of running text, and the space at its end, which a line drops. */
+interface WholePart {
+  width: number
+  space: number
+}
+
+/**
+ * Splits the content of a cell where browsers may break its lines: in running text after a space, a hyphen and a
+ * slash; in long code also after a dot and between the words of camel case; in short code nowhere.
+ *
+ * @param cell - The content of the cell.
+ * @returns For each line of the Markdown – a `<br>` begins a new one – the parts that stay whole.
+ */
+function wholeParts(cell: TableToken): WholePart[][] {
+  const lines: WholePart[][] = [[]]
+  let goesOn = false
+  const add = (words: string, breaks?: RegExp, scale = 1) => {
+    for (const part of breaks ? words.split(breaks) : [words]) {
+      const width = part.length * scale
+      const space = part.endsWith(' ') ? scale : 0
+      const last = lines.at(-1)!.at(-1)
+      if (goesOn && last) Object.assign(last, { width: last.width + width, space })
+      else lines.at(-1)!.push({ width, space })
+      goesOn = false
+    }
+    goesOn = !/[ /-]$/.test(words)
+  }
+  for (const { type, content } of cell.children ?? []) {
+    if (type === 'text') add(decodeEntities(content).replace(/\u00ad/g, ''), /(?<=[ /-])/)
+    else if (type === 'code_inline')
+      add(content, isShortCode(content) ? undefined : /(?<=[^-][/.-]| )|(?<=[a-z])(?=[A-Z])/, CODE_WIDTH)
+    else if (/^<br\b/.test(content)) goesOn = lines.push([]) < 0
+    else if (/gender-colon|thousands-separator/.test(content)) add(':')
+  }
+  return lines
+}
+
+/**
+ * Lists all ways to divide the grid among the columns of a table.
+ *
+ * @param columns - The number of columns.
+ * @param lines - The number of lines of the grid that they share.
+ * @returns The widths of the columns, in lines of the grid.
+ */
+function divisions(columns: number, lines = GRID_LINES): number[][] {
+  if (columns === 1) return [[lines]]
+  return Array.from({ length: lines - columns + 1 }, (_, index) => index + 1).flatMap((first) =>
+    divisions(columns - 1, lines - first).map((others) => [first, ...others]),
+  )
+}
+
+/**
+ * Counts the lines of a table whose columns have certain widths, as a browser lays it out: a column narrower than
+ * one of its parts grows to that width, and the others give the room.
+ *
+ * @param rows - The parts of the cells, row by row, with the header row.
+ * @param longest - The width of the longest part of each column, in characters.
+ * @param widths - The widths of the columns, in characters.
+ * @returns The number of lines, or infinity where the parts need more room than the table has.
+ */
+function linesOfTable(rows: WholePart[][][][], longest: number[], widths: number[]): number {
+  const least = longest.map((width, column) => width + gapIn(column, widths.length))
+  const missing = widths.reduce((sum, width, column) => sum + Math.max(0, least[column] - width), 0)
+  const spare = widths.reduce((sum, width, column) => sum + Math.max(0, width - least[column]), 0)
+  if (missing > spare) return Infinity
+  const rooms = widths.map(
+    (width, column) =>
+      Math.max(least[column], width - (missing * (width - least[column])) / (spare || 1)) - gapIn(column, widths.length),
+  )
+  const linesOf = (parts: WholePart[], room: number) => {
+    let lines = 1
+    let used = 0
+    for (const { width, space } of parts) {
+      if (used > 0 && used + width - space > room) {
+        lines++
+        used = 0
+      }
+      used += width
+    }
+    return lines
+  }
+  return rows.reduce(
+    (sum, row) => sum + Math.max(...row.map((cell, column) => cell.reduce((all, line) => all + linesOf(line, rooms[column]), 0))),
+    0,
+  )
+}
+
+/**
+ * Tells how much of a column the gap to its neighbors takes: three characters between two columns, half of it in each.
+ *
+ * @param column - The index of the column.
+ * @param count - The number of columns.
+ * @returns The width, in characters.
+ */
+function gapIn(column: number, count: number): number {
+  return column === 0 || column === count - 1 ? 1.5 : 3
+}
+
+/**
+ * Chooses the columns with which a table needs the fewest lines, on a computer and on a tablet or paper together. The
+ * text is about as wide as 100 characters there and as 75 here. All tables of the manual together are as high as
+ * with columns that the browser chooses for each of them alone (2026-12-23: 0.4 % higher on a computer, 0.8 %
+ * lower on a tablet).
+ *
+ * @param rows - The contents of the cells, row by row, with the header row.
+ * @param versions - Whether the table shows two versions side by side: they are equally wide.
+ * @returns The element that gives the columns their widths, or nothing where their content does.
+ */
+function columnGroup(rows: TableToken[][], versions: boolean): string {
+  const count = rows[0].length
+  const group = (widths: number[]) =>
+    `<colgroup>${widths.map((width) => `<col style="width: ${width}%">`).join('')}</colgroup>\n`
+  if (versions && count === 2) return group([50, 50])
+  const known = COMPONENT_COLUMNS[plainText(rows[0][0], 'drawn')]
+  if (known?.length === count) return group(known)
+  if (count > 4) return ''
+  const parts = rows.map((row) => row.map(wholeParts))
+  const longest = rows[0].map((_, column) =>
+    Math.max(0, ...parts.flatMap((row) => row[column].flat().map(({ width, space }) => width - space))),
+  )
+  const costs = divisions(count).map((division) => {
+    const widthsIn = (text: number) => division.map((width) => (width * text) / GRID_LINES)
+    const begins = division.slice(0, -1).map((_, column) => division.slice(0, column + 1).reduce((sum, width) => sum + width))
+    let cost = linesOfTable(parts, longest, widthsIn(100)) + linesOfTable(parts, longest, widthsIn(75))
+    if (begins.some((line) => line % (GRID_LINES / 4) !== 0)) cost *= PRICE.offQuarters
+    if (widthsIn(100).some((width, column) => longest[column] * WIDE_WORD + gapIn(column, count) > width)) cost *= PRICE.tooNarrow
+    return { division, cost }
+  })
+  const best = costs.reduce((least, next) => (next.cost < least.cost ? next : least))
+  return best.cost === Infinity ? '' : group(best.division.map((width) => (width * 100) / GRID_LINES))
+}
+
+/**
+ * Tells whether inline code is so short that it stays on one line.
+ *
+ * @param code - The code.
+ * @returns Whether no line breaks in it.
+ */
+function isShortCode(code: string): boolean {
+  return code.length <= SHORT_CODE && !/\s/.test(code)
+}
+
+/**
+ * Splits the cell that names a record at its first line break: what follows explains the name, such as what a
+ * color role is for. It gets a class of its own, so that only the name stands out where rows stack, and the
+ * name alone becomes the short form of the header (`abbr`). JAWS and VoiceOver say that with the values of the
+ * row, NVDA still the whole cell (nvaccess/nvda, issue 3566, open in July 2026). A column of its own for what
+ * the 38 color roles are for made their table 29 % higher, and wider than a tablet (tried on 2026-12-23).
+ *
+ * @param cell - The token that opens the cell.
+ * @param inline - The content of the cell.
+ */
+function markRecordNote(cell: TableToken, inline: TableToken): void {
+  const parts = inline.children ?? []
+  const end = parts.findIndex(({ type, content }) => type === 'html_inline' && /^<br\s*\/?>$/.test(content))
+  if (end === -1) return
+  const tag = (content: string): TableToken => Object.assign(Object.create(parts[end]), { content })
+  cell.attrSet('abbr', plainText({ ...inline, children: parts.slice(0, end) }, 'drawn'))
+  parts.splice(end + 1, 0, tag('<span class="record-note">'))
+  parts.push(tag('</span>'))
+}
+
+/**
+ * Turns a cell into the header of its row, which screen readers say with every other cell of it.
+ *
+ * @param tokens - Tokens of the page.
+ * @param index - Index of the token that opens the cell; its content and its end follow.
+ */
+function makeRowHeader(tokens: TableToken[], index: number): void {
+  for (const token of [tokens[index], tokens[index + 2]]) token.tag = 'th'
+  tokens[index].attrSet('scope', 'row')
+}
+
+/**
+ * Prepares a Markdown table for people who go through its cells with a screen reader and for stacking on
+ * narrow screens (.table-scroll in bricks/layout.css). The first cell of a row becomes its header, because it
+ * names the record, except in a table of versions; where two records share a name, such as one pair of colors in light
+ * and in dark mode, the second cell becomes a header too. Every cell but the first gets the name of its column in
+ * data-label, and each element its table role, because browsers may drop the semantics of a table whose
+ * display changes. A matrix, which only works as a grid, is marked with {.table-matrix} below the table: it
+ * keeps scrolling, so its elements need neither names nor roles. The name of a column leaves out the mark
+ * of a proposal, which the sentence before the table carries as well: stacked rows would repeat it in every
+ * cell. Runs when the table is rendered, after every plugin has set its attributes.
  *
  * @param tokens - Tokens of the page.
  * @param start - Index of the table_open token.
+ * @returns The element that gives the columns their widths, for the start of the table.
  */
-function labelTable(tokens: TableToken[], start: number): void {
-  if ((tokens[start].attrGet('class') ?? '').split(/\s+/).includes('table-matrix')) return
-  tokens[start].attrSet('role', 'table')
+function labelTable(tokens: TableToken[], start: number): string {
+  const isMatrix = (tokens[start].attrGet('class') ?? '').split(/\s+/).includes('table-matrix')
+  if (!isMatrix) tokens[start].attrSet('role', 'table')
   const labels: string[] = []
+  const rows: TableToken[][] = []
+  const secondCells: number[] = []
+  let versions = false
   let column = 0
   for (let index = start + 1; index < tokens.length && tokens[index].type !== 'table_close'; index++) {
     const token = tokens[index]
+    const setRole = (role: string) => isMatrix || token.attrSet('role', role)
     switch (token.type) {
       case 'thead_open':
       case 'tbody_open':
-        token.attrSet('role', 'rowgroup')
+        setRole('rowgroup')
         break
       case 'tr_open':
         column = 0
-        token.attrSet('role', 'row')
+        rows.push([])
+        setRole('row')
         break
       case 'th_open':
         labels.push(plainText(tokens[index + 1], 'drawn').replace(/ \(Vorschlag\)$/, ''))
-        token.attrSet('role', 'columnheader')
+        rows[0].push(tokens[index + 1])
+        setRole('columnheader')
+        break
+      case 'thead_close':
+        versions = VERSIONS.has(labels[0])
         break
       case 'td_open':
-        token.attrSet('role', 'cell')
-        token.attrSet('data-label', labels[column] ?? '')
+        rows.at(-1)!.push(tokens[index + 1])
+        if (column === 1) secondCells.push(index)
+        if (column === 0 && !versions) {
+          makeRowHeader(tokens, index)
+          setRole('rowheader')
+          markRecordNote(token, tokens[index + 1])
+          if (isOneLink(tokens[index + 1].children ?? [])) token.attrJoin('class', 'record-link')
+        } else if (!isMatrix) {
+          setRole('cell')
+          token.attrSet('data-label', labels[column] ?? '')
+          const [first] = tokens[index + 1].children ?? []
+          if (first?.type === 'code_inline') first.attrJoin('class', 'code-value')
+        }
+        break
+      case 'td_close':
         column++
         break
     }
   }
+  if (isMatrix) return ''
+  const names = rows.slice(1).map(([name]) => plainText(name, 'drawn'))
+  if (!versions && new Set(names).size < names.length)
+    for (const index of secondCells) {
+      makeRowHeader(tokens, index)
+      tokens[index].attrSet('role', 'rowheader')
+    }
+  return columnGroup(rows, versions)
 }
 
 /**
@@ -627,6 +898,7 @@ export default defineConfig({
             node.properties.style = `--dbf-code-indent: ${indentation.replaceAll('\t', '    ').length}`
             keepIndentationWithCode(node, indentation)
           }
+          keepMinusWithWord(node)
           keepSymbolsWhole(node)
         },
       },
@@ -711,8 +983,8 @@ export default defineConfig({
         const seen = (env.tableLabels.get(heading) ?? 0) + 1
         env.tableLabels.set(heading, seen)
         const label = regionName('Tabelle', heading, seen)
-        labelTable(tokens, index)
-        return `<div class="table-scroll" role="region" aria-label="${md.utils.escapeHtml(label)}" tabindex="0"><table${self.renderAttrs(tokens[index])}>\n`
+        const columns = labelTable(tokens, index)
+        return `<div class="table-scroll" role="region" aria-label="${md.utils.escapeHtml(label)}" tabindex="0"><table${self.renderAttrs(tokens[index])}>\n${columns}`
       }
       md.renderer.rules.table_close = () => '</table></div>\n'
 
@@ -720,15 +992,16 @@ export default defineConfig({
       // `icon-close` would leave a lone piece at the end of a line. Up to 18 characters, as many
       // as the longest class name of a component (`.file-link-details`). Longer code may still wrap,
       // so that it never widens the page at 320 px; a path or a qualified name breaks after a slash
-      // or a dot between names, and a long name between the words of its camel case, rather than
-      // inside a word (`packages/tokens/compose/DbfTokens.kt`, `AccessibilityNotification.Announcement`).
+      // or a dot between names, a type before what it holds (`Record<string, string>`), and a long name
+      // between the words of its camel case, rather than inside a word
+      // (`packages/tokens/compose/DbfTokens.kt`, `AccessibilityNotification.Announcement`).
       // A custom property keeps its prefix whole: `--dbf-` never breaks between its hyphens. The
       // name of an ARIA attribute before its value stays whole too, so that „aria-“ never ends a
       // line; a line may break before its value (`aria-required="true"`).
       const codeInline = md.renderer.rules.code_inline!
       md.renderer.rules.code_inline = (tokens, index, options, env, self) => {
         const { content } = tokens[index]
-        if (content.length <= 18 && !/\s/.test(content)) {
+        if (isShortCode(content)) {
           tokens[index].attrJoin('class', 'code-short')
           return codeInline(tokens, index, options, env, self)
         }
@@ -740,6 +1013,7 @@ export default defineConfig({
           .replace(/\//g, '/<wbr>')
           .replace(/(?<=\w)\.(?=[A-Za-z])/g, '.<wbr>')
           .replace(/(?<=[a-z])(?=[A-Z])/g, '<wbr>')
+          .replace(/(?<=\w)&lt;(?=[\w, ]+&gt;$)/g, '&lt;<wbr>')
           .replace(/^--[a-z]+-/, (prefix) => `<span class="code-prefix">${prefix}</span>`)
           .replace(/^aria-[a-z]+(?==)/, (name) => `<span class="code-short">${name}</span><wbr>`)
         return html.slice(0, start) + breakable + html.slice(end)

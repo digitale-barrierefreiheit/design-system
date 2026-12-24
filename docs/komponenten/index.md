@@ -25,10 +25,10 @@ Der [Status](#status) sagt dir, wie verlässlich die Seite einer Komponente ist.
 | [Accordion](/komponenten/accordion){lang=en} | Entwurf | Mehrere Bereiche zum Ausklappen, untereinander. Nur einer ist offen (Standard), auf Wunsch auch mehrere (Entscheidung D&#8209;084). |
 | [Tabs](/komponenten/tabs) | Entwurf | Lassen dich zwischen Abschnitten einer Seite wechseln, wie zwischen den Blättern eines Registers. |
 | <span lang="en">Carousel</span> | geplant | Zeigt mehrere Inhalte nacheinander an derselben Stelle. |
-| Dialog | geplant | Öffnet sich im Vordergrund und stellt eine Frage, etwa ob du etwas wirklich löschen willst. |
-| Tooltip | geplant | Zeigt den Namen eines Symbols ohne Wort als kleines Schild, wenn der Mauszeiger auf dem Symbol ruht oder der Fokus dort liegt. |
-| <span lang="en">Callout</span> | geplant | Zeigt mit einer Sprechblase auf eine Stelle der Seite und erklärt sie, etwa eine neue Funktion. |
-| <span lang="en">Popover</span> | geplant | Öffnet per Klick eine kleine Fläche neben einem Element, etwa mit einer Erklärung oder mit Einstellungen. Der Rest der Seite bleibt bedienbar. |
+| [Dialog](/komponenten/dialog) | Entwurf | Öffnet sich im Vordergrund und stellt eine Frage, etwa ob du etwas wirklich löschen willst. |
+| [Tooltip](/komponenten/tooltip) | Entwurf | Zeigt den Namen eines Symbols ohne Wort als kleines Schild, wenn der Mauszeiger auf dem Symbol ruht oder der Fokus dort liegt. |
+| [Callout](/komponenten/callout){lang=en} | Entwurf | Zeigt mit einer Sprechblase auf eine Stelle der Seite und erklärt sie, etwa eine neue Funktion. |
+| [Popover](/komponenten/popover){lang=en} | Entwurf | Öffnet per Klick eine kleine Fläche neben einem Element, etwa mit einer Erklärung oder mit Einstellungen. Der Rest der Seite bleibt bedienbar. |
 
 {.component-table}
 
@@ -117,6 +117,7 @@ Seit iOS&nbsp;26 zeigt Apple viele Elemente mit „Liquid Glass“, einem durchs
 - Inhalte stehen immer auf deckenden Flächen in unseren Farben.
 - Nur die Leisten des Systems – Navigationsleiste, Tab-Leiste, Werkzeugleiste – dürfen Liquid Glass behalten.
 - Eine Ausnahme ist das [Menü eines Dropdowns in SwiftUI](/komponenten/dropdown#schnittstelle-swiftui): Es bleibt, wie iOS es zeichnet, auch auf Glas (Vorschlag D&#8209;081). Denn dieses Menü kennen die Menschen aus ihren anderen Apps.
+- Auch der [Dialog mit einer Frage in SwiftUI](/komponenten/dialog#schnittstelle-swiftui) darf auf Glas stehen (Vorschlag D&#8209;094), denn iOS zeichnet ihn selbst.
 - Langer Text und Markenfarben stehen nie auf Glas.
 
 Schrift skaliert mit Dynamic Type, auch in den besonders großen Stufen. Jedes Bedienelement ist mindestens 44&#8239;×&#8239;44&#8239;pt groß.

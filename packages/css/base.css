@@ -40,6 +40,34 @@
     --dbf-reading-direction: -1;
   }
 
+  /*
+   * The color roles of the page itself, for what lies above it (`roles-page`, reference.css): the roles that a band, a
+   * notice or a card changes for its content.
+   */
+  :root {
+    --dbf-page-background: var(--dbf-color-role-background);
+    --dbf-page-text: var(--dbf-color-role-text);
+    --dbf-page-heading: var(--dbf-color-role-heading);
+    --dbf-page-text-muted: var(--dbf-color-role-text-muted);
+    --dbf-page-link: var(--dbf-color-role-link);
+    --dbf-page-link-hover: var(--dbf-color-role-link-hover);
+    --dbf-page-link-visited: var(--dbf-color-role-link-visited);
+    --dbf-page-action: var(--dbf-color-role-action);
+    --dbf-page-action-hover: var(--dbf-color-role-action-hover);
+    --dbf-page-on-action: var(--dbf-color-role-on-action);
+    --dbf-page-border: var(--dbf-color-role-border);
+    --dbf-page-border-control: var(--dbf-color-role-border-control);
+    --dbf-page-border-disabled: var(--dbf-color-role-border-disabled);
+    --dbf-page-surface-disabled: var(--dbf-color-role-surface-disabled);
+    --dbf-page-text-disabled: var(--dbf-color-role-text-disabled);
+    --dbf-page-ornament: var(--dbf-color-role-ornament);
+    --dbf-page-ornament-text: var(--dbf-color-role-ornament-text);
+    --dbf-page-marker: var(--dbf-color-role-marker);
+    --dbf-page-focus-in-text: var(--dbf-color-role-focus-in-text);
+    --dbf-page-on-focus-in-text: var(--dbf-color-role-on-focus-in-text);
+    --dbf-page-shadow: var(--dbf-color-role-shadow);
+  }
+
   body {
     @apply bg-background text-text font-screen text-body leading-body;
     font-feature-settings: var(--dbf-font-feature-screen-text);
@@ -85,7 +113,7 @@
   }
 
   h4 {
-    @apply text-lead font-semibold;
+    @apply heading-4 font-semibold;
   }
 
   /* No single word on the last line of a paragraph, a list item or a caption. */
@@ -179,11 +207,17 @@
 
   th,
   td {
-    @apply border-b border-border p-3 text-start align-top;
+    @apply border-b border-border p-3 text-start align-top text-pretty;
   }
 
   th {
     @apply font-semibold;
+  }
+
+  /* The cell that names a record (`<th scope="row">`) says so by its place at the start of the row. Where
+     rows stack in a narrow region, it heads the record in semibold (bricks/layout.css). */
+  th[scope='row'] {
+    @apply font-normal;
   }
 
   /* The text of the outer columns lines up with the text around the table. */

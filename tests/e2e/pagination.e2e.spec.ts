@@ -615,12 +615,14 @@ test('the table of the page and its pictures show the pages that its rule names'
     .locator('main table tbody tr')
     .evaluateAll((rows) =>
       rows
-        .map((row) => [...row.querySelectorAll('td')].map((cell) => cell.textContent.trim()))
-        .filter(([current]) => /^\d+ von \d+$/.test(current)),
+        .map((row) =>
+          [...(row as HTMLTableRowElement).cells].map((cell) => cell.textContent.trim()),
+        )
+        .filter(([current]) => /^Seite \d+ von \d+$/.test(current)),
     )
   expect(table.length).toBeGreaterThan(3)
   for (const [where, pages] of table) {
-    const [current, last] = where.split(' von ').map(Number)
+    const [current, last] = where.match(/\d+/g)!.map(Number)
     // Before „…“ the build sets a space that does not break.
     expect(pages.split(/,\s/), where).toEqual(shownPages(current, last))
   }

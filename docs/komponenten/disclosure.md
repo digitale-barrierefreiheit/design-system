@@ -23,6 +23,7 @@ Status: Entwurf. Aussehen und Schnittstelle können sich bis zur Prüfung durch 
 - Was die meisten brauchen, steht offen auf der Seite (Vorschlag). Nicht alle bemerken, dass sich etwas aufklappen lässt. Manche klicken nicht auf den Titel, weil sie denken, dass sie dann die Seite verlassen.
 - Kosten, Fristen, Warnungen und Fehler stehen nie in einer Disclosure (Vorschlag). Auch was man für ein Eingabefeld wissen muss, steht offen da (Vorschlag), als [Hilfetext](/komponenten/text-field#anatomie).
 - Für mehrere Bereiche untereinander nimmst du ein [Accordion](/komponenten/accordion).
+- Darf sich an dieser Stelle nichts verschieben, etwa in einer Leiste mit Buttons, nimmst du ein [Popover](/komponenten/popover) (Vorschlag D&#8209;094).
 - Steht der Inhalt auf einer anderen Seite, nimmst du einen [Link](/komponenten/link).
 - Soll man etwas auswählen, nimmst du ein [Dropdown](/komponenten/dropdown) oder [Radio Buttons](/komponenten/radio-button).
 - Für die Unterseiten einer Website hat die Navigation eigene [Gruppen zum Aufklappen](/komponenten/navigation#gruppen-zum-aufklappen).
@@ -59,7 +60,7 @@ Eine Disclosure darf auf dem Hintergrund der Seite stehen, auf dem ruhigen und d
 | Linie | 2&#8239;px breit, 16&#8239;px vor dem Text |
 | Breite des Bereichs | höchstens die Lesebreite, etwa 70 Zeichen |
 
-Alles wächst mit der Schrift, nur die Linie bleibt 2&#8239;px breit. Ist der Titel länger als eine Zeile, bricht er um. Das Symbol steht dann hinter dem letzten Wort. Nur wenn beide zusammen nicht in eine Zeile passen, rutscht es allein in die nächste.
+Alles wächst mit der Schrift, nur die Linie bleibt 2&#8239;px breit. In Fenstern unter 20&#8239;rem Breite wachsen auch die 8&#8239;px auf beiden Seiten des Titels nicht mit (Vorschlag D&#8209;092). Ist der Titel länger als eine Zeile, bricht er um. Das Symbol steht dann hinter dem letzten Wort. Nur wenn beide zusammen nicht in eine Zeile passen, rutscht es allein in die nächste.
 
 ## Zustände
 
@@ -291,6 +292,7 @@ DbfDisclosure("Was ist eine Audiodeskription?") {
 ## Verwandte Komponenten
 
 - [Accordion](/komponenten/accordion){lang=en} – für mehrere Bereiche untereinander
+- [Popover](/komponenten/popover){lang=en} – öffnet sich neben einem Button und verschiebt nichts
 - [Navigation](/komponenten/navigation) – mit eigenen Gruppen zum Aufklappen
 - [Dropdown](/komponenten/dropdown) – klappt eine Liste auf, aus der man etwas wählt
 - [Text Field](/komponenten/text-field){lang=en} – mit einem Hilfetext, der immer zu sehen ist

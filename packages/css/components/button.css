@@ -14,6 +14,8 @@
  *   its arrow (D-052); with `.link-protected` it leads into a protected area and shows the lock
  *   (D-070), after "Externer Link" when the area is on another website; with `.file-link` and
  *   `.file-link-details` it leads to a file and shows the symbol "Herunterladen".
+ * - `.call-to-action-icon-at-end` (with `.call-to-action`): in a window narrower than 20 rem the symbol stays
+ *   in a column of its own at the end, as in a wider one, instead of following the last word (D-092).
  * - `.button-backward` (with any of the above): rounded at the leading end, for actions that go
  *   back, e.g. "Zurück"; on `.call-to-action` the arrow points back and stands first.
  * - `.button-nondirectional` (with a button, not the default): rounded at both ends, for actions
@@ -110,7 +112,11 @@
   }
 
   .button-quiet {
-    @apply bg-transparent text-link px-3 link-underline;
+    /* At rest nothing shows its shape: words that wrap start one below the other, not in the middle of a box
+       that nobody sees. What stands in line with a text takes its room back (callout.css). */
+    --dbf-button-quiet-room: calc(var(--spacing) * 3);
+    @apply bg-transparent text-link text-start link-underline;
+    padding-inline: var(--dbf-button-quiet-room);
 
     @media (hover: hover) {
       &:hover {
@@ -182,7 +188,7 @@
     }
   }
 
-  .call-to-action.file-link:not(.link-external, .link-protected) {
+  .call-to-action.file-link:not(:where(.link-external, .link-protected)) {
     &::after {
       @apply icon-download;
     }
@@ -201,7 +207,7 @@
      a little the way it points on hover: forward and up. */
   .call-to-action.link-external {
     &::after {
-      @apply icon-external ms-0 p-0;
+      @apply icon-external ms-0 p-0 print:p-px;
     }
 
     @media (hover: hover) {
@@ -219,7 +225,7 @@
      points nowhere, so the symbols stay where they are under a pointer. */
   .call-to-action.link-protected {
     &::after {
-      @apply icon-protected ms-0 p-0;
+      @apply icon-protected ms-0 p-0 print:p-px;
     }
 
     @media (hover: hover) {
@@ -279,24 +285,40 @@
   /*
    * Large text on a narrow screen leaves a call to action little room: at 200 % text size on a
    * 375 px screen its label had 151 px, less than a word of ten letters such as „Prinzipien“ needs
-   * (162 px); with the usual padding it fits from 390 px on, without a pixel to spare. Where fewer
-   * than 13 rem fit across the screen, the label moves closer to its start and the arrow closer to
-   * the end, while the gap between them stays (0.53 em). A call to action as wide as the column
-   * then keeps such a word whole from 350 px on at 200 % text, and from 178 CSS px on at 200 %
-   * zoom, which covers phones of 360 px. Media queries count rem from the text size set in the
-   * browser, so this happens only when the text is enlarged or the page is zoomed: with 200 % text,
-   * from 415 px down. A button keeps no room for a symbol at its end: its words move closer to both
-   * ends, 0.75 rem from each, which keeps a word such as „speichern“ whole even in the narrower
-   * room of a notice or an example.
+   * (162 px). In a window narrower than 20 rem the arrow therefore follows the last word in the flow of
+   * the text instead of taking a column of its own, and stays there under a pointer. The arrow of a call
+   * to action that leads back stands before the words and keeps its column. The author may keep the column
+   * at the end too, where several calls to action with short words stand one below the other
+   * (`.call-to-action-icon-at-end`, D-092).
+   */
+  @variant max-narrow {
+    .call-to-action:not(.button-backward, .call-to-action-icon-at-end) {
+      @apply call-to-action-narrow;
+    }
+  }
+
+  /*
+   * Where fewer than 13 rem fit across the screen, the words of buttons and calls to action also move closer
+   * to both ends, 0.75 rem from each: „Mitgliedsantrag“ then stays whole in a call to action as wide as the
+   * column on a phone of 360 px at 200 % text. A quiet button, which has half of that room everywhere, has half
+   * of it here too: „Audiodeskription?“ then stays whole from 384 px on. Media queries count rem from the text
+   * size set in the browser, so this happens only when the text is enlarged or the page is zoomed: with 200 %
+   * text, from 415 px down.
    */
   @media (width < 13rem) {
     .button,
-    .button-secondary {
+    .button-secondary,
+    .call-to-action:not(.button-backward) {
       @apply px-3;
     }
 
-    .call-to-action {
-      @apply ps-3 pe-10;
+    .button-quiet {
+      --dbf-button-quiet-room: calc(var(--spacing) * 1.5);
+    }
+
+    /* The column of the symbol moves closer to the end too, and leaves the words 0.5 rem more. */
+    .call-to-action-icon-at-end:not(.link-external.link-protected, .button-backward) {
+      @apply pe-10;
 
       &::after {
         @apply inset-e-2;
@@ -365,6 +387,25 @@
       color: GrayText;
       border-color: GrayText;
       text-decoration-color: GrayText;
+    }
+  }
+}
+
+/*
+ * A call to action in a window narrower than 20 rem: its symbol follows the last word in the flow of the text. A
+ * utility, because the manual shows this layout in a column on a wide screen too (`.demo-column-window`).
+ */
+@utility call-to-action-narrow {
+  @apply inline-block content-center pe-6;
+
+  &::after {
+    @apply static ms-1 align-middle;
+    translate: none;
+  }
+
+  @media (hover: hover) {
+    &:hover::after {
+      translate: none;
     }
   }
 }

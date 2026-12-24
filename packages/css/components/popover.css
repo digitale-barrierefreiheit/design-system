@@ -1,0 +1,192 @@
+/*
+ * Popovers (docs/komponenten/popover.md, D-094): a small surface that opens with a click, right beside its
+ * button, while the page around it stays in use. The button names the surface in `popovertarget`, and the surface
+ * carries `popover`: the browser says whether it is open, closes it with the same button, with the Escape key
+ * and with a click beside it, and gives the focus back.
+ *
+ * - `.popover`: the surface, right after its button in the HTML, so that people who go on with the keyboard or a
+ *   screen reader come to it next: a group (`role="group"`) named by its button, without a title of its own.
+ *   Never a `<dialog>`: some screen readers lose their way in one that opens as a popover.
+ * - `.popover-button`: added to `.button-secondary` or `.button-quiet`: square corners, as on everything that
+ *   opens something below itself (D-064), and behind the words the sign of what unfolds, which turns while the
+ *   surface is open. As long as it is, the button also keeps the look that it has under a pointer: the surface
+ *   has no tip that points at it and may lie above other buttons, and shows in this way to which of them it
+ *   belongs.
+ *
+ * The surface casts the quiet, crisp shadow of a card (card.css). With a single sentence in it, it would look like a
+ * text field with an answer otherwise.
+ *
+ * It opens below its button, 8 px away: from the start of the button on, else up to its end, else as close to that
+ * start as the window lets it, as on a phone. If it is higher than the room below, it opens above. It is never
+ * higher than the room on the larger side of its button, so one of the two sides always holds it. A script measures that
+ * room and writes it into `--dbf-popover-room`; without it the limit is half of what the button leaves of the window.
+ * A content that is higher scrolls. Then the script writes into `--dbf-popover-end` where the popover has to end: in the
+ * middle of a line, like the open list of a dropdown. In the gap between two lines its frame looked like the end of
+ * everything, and on phones no scroll bar said otherwise.
+ *
+ * The limit is the same at every place that the browser tries: with a place that knows none, the browser would lay out
+ * the popover there at its full height, with nothing left to scroll, and so Chrome and Safari's engine took people back
+ * to the first setting after every change. For the same reason the size of the button has a value to fall back on:
+ * Safari's engine forgets that size for a moment whenever the page scrolls. The value is higher than most buttons,
+ * because a limit that is too low for a moment cuts nothing off.
+ *
+ * Only a window lower than 20 rem, as at a zoom of 400 %, leaves too little beside the button. There a high popover
+ * lies in the middle of the window, over its button, and its surface runs on past both edges, as that of a dialog
+ * does. For this case it ends with a button „Schließen“ (`.popover-close`), which shows there alone. In the middle it
+ * stands too in browsers that cannot place it (Safari before 26, Firefox before 147), and they show that button at
+ * every height. In a higher window the browser never gets that place to choose: while the page scrolls, no side may hold
+ * the popover for a moment, and it would jump over its button.
+ *
+ * All popovers are equally wide. So their place follows from the edges of the button alone (`anchor()`), and no
+ * browser has to align them: in a passage that runs the other way than the page, such as Arabic on a German one,
+ * Firefox 162 aligns to the wrong side and put them outside the window. The width also gives what measures its own
+ * line, such as a segmented button, its room.
+ *
+ * Five fallbacks at most: Chrome and Edge try only the first five of a list (measured in December 2026).
+ */
+@layer components {
+  .popover {
+    --dbf-popover-gap: calc(var(--spacing) * 2);
+    --dbf-popover-width: min(var(--dbf-text-measure-setting), 100% - 2 * var(--dbf-window-margin));
+    @apply above-page window-margin p-3 sm:p-4 max-narrow:p-2;
+    box-shadow: var(--dbf-shadow-offset) var(--dbf-shadow-offset) 0 0 var(--dbf-color-role-shadow);
+    inline-size: var(--dbf-popover-width);
+    max-block-size: calc(100% + 2 * var(--dbf-border-control));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+
+    /* One that scrolls takes the focus itself. Its shadow would stand in the place of the outer line of the ring.
+       While a popover stands in one of its fallback places, as on a phone, Firefox 162 shows no change of its look
+       that needs no new layout, and so no ring: `min-inline-size` asks for one and changes nothing else. */
+    &:focus-visible {
+      @apply focus-ring;
+      min-inline-size: 0;
+    }
+
+    /* As with a dialog: a closed one stays hidden, a picture of one shows. */
+    &:is(:popover-open, :not([popover])) {
+      @apply grid gap-3;
+    }
+
+    &[popover] {
+      margin: auto;
+
+      @supports (inset-block-start: anchor(end)) {
+        /* Right at the start of the button, and clear of the edge of the window at the other end; both change
+           sides where it ends at the end of the button (`flip-inline`). */
+        --dbf-popover-start: clamp(
+          var(--dbf-window-margin),
+          anchor(self-start),
+          100% - var(--dbf-window-margin) - var(--dbf-popover-width)
+        );
+        position-anchor: auto;
+        inset-block: calc(anchor(end) + var(--dbf-popover-gap)) auto;
+        inset-inline: anchor(self-start) auto;
+        margin-block: 0;
+        margin-inline: 0 var(--dbf-window-margin);
+        position-try-fallbacks: flip-inline, --dbf-popover-below, --dbf-popover-above, --dbf-popover-in-window;
+
+        @media (height >= theme(--breakpoint-narrow)) {
+          position-try-fallbacks: flip-inline, --dbf-popover-below, --dbf-popover-above;
+          max-block-size: min(
+            var(--dbf-popover-end, 100%),
+            var(--dbf-popover-room, (100% - anchor-size(block, calc(var(--spacing) * 20))) / 2) - 2 * var(--dbf-popover-gap)
+          );
+        }
+      }
+    }
+
+    & > * {
+      @apply m-0;
+    }
+  }
+
+  .popover-button {
+    /* The sign stays with the last word, as in a disclosure: a flex box would keep a column for it at its end, far
+       from words that need two lines, and take that room from them. */
+    @apply inline-block content-center text-start rounded-none;
+
+    &::after {
+      @apply disclosure-sign;
+      background-color: currentColor;
+    }
+
+    &:has(+ .popover:popover-open) {
+      @apply popover-button-open;
+    }
+  }
+
+  /* The way out where the popover can lie over its button */
+  .popover-close {
+    @apply justify-self-start;
+
+    @supports (inset-block-start: anchor(end)) {
+      @media (height >= theme(--breakpoint-narrow)) {
+        display: none;
+      }
+    }
+  }
+
+  @media print {
+    .popover {
+      box-shadow: none;
+    }
+
+    .popover:popover-open {
+      display: none;
+    }
+  }
+}
+
+/* The button of an open popover, also in a picture: the tint that a secondary button takes under a pointer. A new
+   color of a frame alone hardly shows with more contrast (button.css) and in contrast themes (1.4 : 1 and more, as on
+   cards): there the frame also grows to twice its width, inward. With the focus, the outline is the ring. */
+@utility popover-button-open {
+  &::after {
+    @apply icon-collapse;
+  }
+
+  @media screen {
+    background-color: color-mix(in oklab, var(--dbf-color-role-link) calc(var(--dbf-tint-hover) * 100%), transparent);
+    @apply text-link-hover;
+
+    &.button-secondary {
+      @apply border-link-hover;
+
+      @media (prefers-contrast: more) and (forced-colors: none) {
+        &:not(:focus-visible) {
+          outline: calc(2 * var(--dbf-border-control)) solid var(--dbf-color-role-link-hover);
+          outline-offset: calc(-2 * var(--dbf-border-control));
+        }
+      }
+    }
+  }
+
+  @media (forced-colors: active) {
+    &,
+    &.button-secondary {
+      border-color: Highlight;
+    }
+
+    &:not(:focus-visible) {
+      outline: calc(2 * var(--dbf-border-control)) solid Highlight;
+      outline-offset: calc(-2 * var(--dbf-border-control));
+    }
+  }
+}
+
+@position-try --dbf-popover-below {
+  inset-inline: var(--dbf-popover-start) auto;
+  margin-inline: 0;
+}
+
+@position-try --dbf-popover-above {
+  inset-block: auto calc(anchor(start) + var(--dbf-popover-gap));
+  inset-inline: var(--dbf-popover-start) auto;
+  margin: 0;
+}
+
+@position-try --dbf-popover-in-window {
+  inset: calc(-1 * var(--dbf-border-control)) 0;
+  margin: auto;
+}

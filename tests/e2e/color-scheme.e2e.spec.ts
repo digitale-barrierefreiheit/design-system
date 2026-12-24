@@ -368,9 +368,9 @@ test('a pointer shows the name of a segment below it, clear of the focus ring, a
   const shown = await sign(page, 1)
   const segment = (await segments(page).nth(1).boundingBox())!
   expect(shown, 'the sign under a pointer').toBeDefined()
-  // Below the focus ring, which reaches 6 px beyond the segment, with room between them.
-  expect(shown!.top - (segment.y + segment.height)).toBeGreaterThanOrEqual(6 + 4)
-  expect(shown!.top - (segment.y + segment.height)).toBeLessThanOrEqual(16)
+  // As far from the segment as a tooltip (D-094): clear of the focus ring, which reaches 6 px beyond it, and so
+  // close that nobody takes the name for that of something else.
+  expect(shown!.top - (segment.y + segment.height)).toBeCloseTo(6 + 2, 0)
   // Only the segment under the pointer shows its name.
   expect(await sign(page, 0)).toBeUndefined()
   expect(await sign(page, 2)).toBeUndefined()

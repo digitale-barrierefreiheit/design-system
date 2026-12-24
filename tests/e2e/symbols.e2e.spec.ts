@@ -64,7 +64,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
         pick('.button-secondary .icon'),
         pick('.call-to-action', '::after'),
         pick('.notice-label', '::before'),
-        pick('td .icon'),
+        pick('tbody .icon'),
       ]
     })
     for (const { selector, symbol, words } of pairs) expect(symbol, selector).toBe(words)
@@ -113,8 +113,8 @@ test('symbols that point the way mirror in right-to-left text', async ({ page })
   const scales = await page.evaluate(() => {
     const scaleOf = (element: Element, pseudo?: string) => getComputedStyle(element, pseudo ?? null).scale
     const cta = document.querySelector('main .call-to-action')!
-    const forward = document.querySelector('td .icon-forward')!
-    const close = document.querySelector('td .icon-close')!
+    const forward = document.querySelector('tbody .icon-forward')!
+    const close = document.querySelector('tbody .icon-close')!
     const before = [scaleOf(cta, '::after'), scaleOf(forward), scaleOf(close)]
     document.querySelector('main')!.setAttribute('dir', 'rtl')
     return { before, after: [scaleOf(cta, '::after'), scaleOf(forward), scaleOf(close)] }

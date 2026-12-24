@@ -98,14 +98,14 @@ Es gibt eine Größe. Die Liste ordnet ihre Cards in so viele Spalten, wie ihre 
 
 | Cards | Spalten | Ab einer Breite der Liste von |
 | --- | --- | --- |
-| 2, 4 oder 6 | 2 | 38&#8239;rem (608&#8239;px) |
-| 3, 5 oder 6 | 3 | 58&#8239;rem (928&#8239;px) |
-| 4 | 4 | 72&#8239;rem (1.152&#8239;px) |
+| 2, 4 oder 6 Cards | 2 | 38&#8239;rem (608&#8239;px) |
+| 3, 5 oder 6 Cards | 3 | 58&#8239;rem (928&#8239;px) |
+| 4 Cards | 4 | 72&#8239;rem (1.152&#8239;px) |
 
 Darunter stehen die Cards untereinander. Dabei zählt die Breite der Liste, nicht die des Bildschirms. In der Textspalte dieses Handbuchs stehen drei Cards deshalb auch auf einem breiten Bildschirm untereinander. Die Werte in Pixeln gelten bei normaler Textgröße. Die Breiten wachsen mit der Textgröße, bei 200&#8239;% Textgröße stehen die Cards also früher untereinander.
 
 - Zwischen Cards mit Abstand liegen 24&#8239;px (1,5&#8239;rem), zwischen verbundenen Cards nur die Fugen von 4&#8239;px.
-- Der Innenabstand ist 24&#8239;px. Ab 38&#8239;rem Breite der Liste ist er 32&#8239;px, wie auf der Website. In schmalen Listen rücken die Wörter näher an den Rand: Unter 20&#8239;rem, etwa auf einem Smartphone mit 320&#8239;px Bildschirmbreite, ist der Innenabstand 1&#8239;rem. Unter 10&#8239;rem ist er 0,5&#8239;rem; so schmal wird eine Liste nur mit vergrößerter Schrift, etwa bei 200&#8239;% Textgröße auf einem Smartphone.
+- Der Innenabstand ist 24&#8239;px. Ab 38&#8239;rem Breite der Liste ist er 32&#8239;px, wie auf der Website. In schmalen Listen rücken die Wörter näher an den Rand: Unter 20&#8239;rem, etwa auf einem Smartphone mit 320&#8239;px Bildschirmbreite, ist der Innenabstand 1&#8239;rem. Unter 12&#8239;rem ist er 0,5&#8239;rem (Vorschlag D&#8209;092). So schmal wird eine Liste nur mit vergrößerter Schrift, etwa bei 200&#8239;% Textgröße auf einem Smartphone.
 - So passt ein Titel wie „Anbietervergleich“ bei normaler Textgröße ab 320&#8239;px Bildschirmbreite in eine Zeile. Mit 200&#8239;% Textgröße oder mehr Abstand zwischen den Buchstaben passt er nicht mehr hinein und bricht mitten im Wort um.
 - Der Titel ist so groß und kräftig wie eine Überschrift der vierten Ebene: 22&#8239;px in Semibold, auf jeder Ebene der Überschrift gleich. Sein Zeilenabstand ist der eines Vorspanns. So bleibt die Unterstreichung eines Titels über zwei Zeilen frei von der nächsten Zeile.
 - Zwischen Titel und Text liegen 12&#8239;px, halb so viel wie zwischen zwei Cards mit Abstand (siehe Prinzip 3, [Abstand gruppiert, Rahmen grenzen ab](/marke/prinzipien#_3-abstand-gruppiert-rahmen-grenzen-ab)).
@@ -481,7 +481,7 @@ public struct DbfCard<Content: View>: View {
 | `--dbf-layout-card-narrow`, `--dbf-layout-card` | Innenabstand, 24 und 32&#8239;px |
 | `--dbf-space-4`, `--dbf-space-2` | Innenabstand in schmalen Listen, 1 und 0,5&#8239;rem |
 | `--dbf-container-cards-two`, `--dbf-container-cards-three`, `--dbf-container-cards-four` (in den Apps `DbfTokens.Sizes.containerCardsTwo`, `containerCardsThree` und `containerCardsFour`) | Breiten der Liste, ab denen sie zwei, drei und vier Spalten öffnet: 38, 58 und 72&#8239;rem. Container-Abfragen können keine CSS-Variablen lesen: Tailwind schreibt die Werte in die Abfragen (`@variant @cards-two`). |
-| `--dbf-container-narrow`, `--dbf-container-narrowest` (in den Apps `DbfTokens.Sizes.containerNarrow` und `containerNarrowest`) | Breiten der Liste, unter denen die Wörter näher an den Rand rücken: 20 und 10&#8239;rem |
+| `--dbf-container-narrow`, `--dbf-container-tight` (in den Apps `DbfTokens.Sizes.containerNarrow` und `containerNarrowest`) | Breiten der Liste, unter denen die Wörter näher an den Rand rücken: 20 und 12&#8239;rem, in den Apps 20 und 10&#8239;rem |
 | `--dbf-space-1`, `--dbf-space-6` | Fugen zwischen verbundenen Cards und Abstand zwischen den übrigen |
 | `--dbf-space-3` | Abstand zwischen Titel und Text |
 | `--dbf-text-size-lead`, `--dbf-text-line-height-lead` | Größe und Zeilenabstand des Titels |

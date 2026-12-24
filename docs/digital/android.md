@@ -420,7 +420,7 @@ fun DbfActions(
 
 <figure class="example"><div class="example-stage"><picture><source srcset="/android/button-disabled-in-row_dark.png" media="screen and (prefers-color-scheme: dark)"><img src="/android/button-disabled-in-row_light.png" alt="Zwei Buttons untereinander, zwischen ihnen steht, warum der erste grau ist" width="360" height="244"></picture></div><figcaption class="example-caption">Dieselben Buttons auf einem Smartphone. Dort steht der Grund direkt unter seinem Button.</figcaption></figure>
 
-- Der Hauptbutton steht zuerst. Nur in den Schritten eines Formulars steht „Zurück“ davor (siehe [Größen und Abstände des Buttons](/komponenten/button#großen-und-abstande)).
+- Der Hauptbutton steht zuerst. Nur in zwei Fällen steht ein anderer Button vor ihm. In den Schritten eines Formulars ist es „Zurück“ (siehe [Größen und Abstände des Buttons](/komponenten/button#großen-und-abstande)). In einem Dialog ist es „Abbrechen“, wenn beide Buttons in einer Zeile Platz haben (Vorschlag D&#8209;094, siehe [Schnittstelle des Dialogs in Jetpack Compose](/komponenten/dialog#schnittstelle-jetpack-compose)).
 - Auch [Toggle Buttons](/komponenten/toggle-button) stellst du in `DbfActions`.
 - Warum ein Button oder Toggle Button nicht verfügbar ist, steht unter der ganzen Zeile (Vorschlag). Der Abstand beträgt 8&#8239;dp, die Farbe ist die von Hilfetexten (`textMuted`). Gilt ein Grund für mehrere, steht er nur einmal da.
 - Hat jeder Button eine Zeile für sich, steht jeder Grund direkt unter seinem Button (Vorschlag). So siehst du, wozu er gehört. Ein gemeinsamer Grund steht unter dem letzten Button, für den er gilt.

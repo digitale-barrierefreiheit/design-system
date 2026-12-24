@@ -42,7 +42,7 @@
      edge of the text. */
   .pagination-previous::before,
   .pagination-next::after {
-    @apply icon-mask;
+    @apply icon-mask print:px-0;
     content: '';
     inline-size: calc(var(--dbf-icon-scale-default) * 1em / 3);
     block-size: calc(var(--dbf-icon-scale-default) * 1em);

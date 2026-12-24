@@ -375,6 +375,43 @@ export async function checkWidthChange(page: Page): Promise<void> {
 }
 
 /**
+ * Checks that people who make the window wider or narrower keep their place on a page of sections and bands, such
+ * as the start page, in the sizes of two phones: the margin of `.page-content` and the distance of `.section` grow
+ * at 40 rem in one value that measures the width itself, because browsers give up the place as soon as a padding
+ * around the text changes with the window. The entry that they read stands at the top of the window, since the
+ * lines above it get longer or shorter. WebKit holds no place while the window changes its width.
+ *
+ * @param page - A page of an engine other than WebKit.
+ */
+export async function checkPlaceInSections(page: Page): Promise<void> {
+  for (const [width, height] of [
+    [390, 844],
+    [844, 390],
+    [430, 932],
+    [932, 430],
+  ])
+    // One entry on the band, one in a section: each the first of its row where two stand side by side.
+    for (const place of [
+      '.band .entry-list > div:nth-child(3)',
+      'section.section .entry-list > div:nth-child(5)',
+    ]) {
+      await page.setViewportSize({ width, height })
+      await page.goto('/')
+      await settled(page)
+      const entry = page.locator(`main ${place} dt`).first()
+      const top = async (): Promise<number> => (await entry.boundingBox())!.y
+      await page.mouse.click(width / 2, 20)
+      await page.mouse.wheel(0, (await top()) - 6)
+      await expect.poll(top).toBeCloseTo(6, -1)
+      const before = await top()
+      await page.setViewportSize({ width: height, height: width })
+      await settled(page)
+      const moved = Math.abs((await top()) - before)
+      expect(moved, `${place}, from ${width} to ${height} px`).toBeLessThan(5)
+    }
+}
+
+/**
  * Checks that people who turn a tablet keep their place in the text: the navigations that fold or unfold
  * then do not push it away. Chromium and Firefox hold the place to the pixel, because nothing around the text
  * changes its padding, margin or width with the window; WebKit does not hold it, and the heading moves there

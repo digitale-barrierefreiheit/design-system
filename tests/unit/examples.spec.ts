@@ -1,9 +1,10 @@
 /**
  * Examples of the manual (D-083): what needs a script to do what its page says – to answer the Enter key, to
  * count, to take a possibility with the Tab key, to free a field, to hold the title of an accordion in its
- * place, to tell screen readers that a menu with room is open or that names in a row are Tabs – comes from the
- * library of Vue components wherever people can use it. As plain HTML it would look right and do less than its
- * page says. Only pictures, which nobody can use, hold it as plain HTML.
+ * place, to tell screen readers that a menu with room is open or that names in a row are Tabs, to open a dialog
+ * or to close a popover that the focus has left – comes from the library of Vue components wherever people can
+ * use it. As plain HTML it would look right and do less than its page says. Only pictures, which nobody can
+ * use, hold it as plain HTML.
  *
  * @module
  */
@@ -22,7 +23,7 @@ const DOCS = fileURLToPath(new URL('../../docs/', import.meta.url))
  * they are links above their sections.
  */
 const NEEDS_SCRIPT =
-  /class="[^"]*(?:\b(?:toggle-button-control|segment-control|switch-control|field-dropdown-control)\b|(?<=[" ])accordion[" ])|\sdata-(?:limit|enables)=|stage"><nav class="navigation navigation-row"[^>]*><details|(?<!demo-column-phone">)<div class="tabs["\s]/
+  /class="[^"]*(?:\b(?:toggle-button-control|segment-control|switch-control|field-dropdown-control|popover-button)\b|(?<=[" ])accordion[" ])|<dialog\b|\scommandfor=|\sdata-(?:limit|enables)=|stage"><nav class="navigation navigation-row"[^>]*><details|(?<!demo-column-phone">)<div class="tabs["\s]/
 
 /** The start tag of a stage, and whether people can use what it holds. */
 const STAGE = /<div class="example-stage[^>]*>/

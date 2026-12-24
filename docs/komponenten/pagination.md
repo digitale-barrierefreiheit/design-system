@@ -64,10 +64,10 @@ Zu sehen sind immer die erste und die letzte Zahl, die der aktuellen Seite und d
 
 | Aktuelle Seite | Zu sehen |
 | --- | --- |
-| 1 von 12 | 1, 2, …, 12 |
-| 4 von 12 | 1, 2, 3, 4, 5, …, 12 |
-| 5 von 12 | 1, …, 4, 5, 6, …, 12 |
-| 12 von 12 | 1, …, 11, 12 |
+| Seite 1 von 12 | 1, 2, …, 12 |
+| Seite 4 von 12 | 1, 2, 3, 4, 5, …, 12 |
+| Seite 5 von 12 | 1, …, 4, 5, 6, …, 12 |
+| Seite 12 von 12 | 1, …, 11, 12 |
 
 Auf der ersten Seite fehlt „Vorige Seite“, auf der letzten „Nächste Seite“ (Vorschlag).
 

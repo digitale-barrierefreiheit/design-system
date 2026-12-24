@@ -101,6 +101,15 @@
       "border-control": {
         "$value": "{color.neutral.600}"
       },
+      "backdrop": {
+        "$value": "{color.blue.950}",
+        "$description": "Lies over the page while a dialog is open, as thick as `tint.backdrop` says (D-094, proposed): the darkest navy in both modes, so that the page behind goes back in the colors of the brand. Web only: in apps the system darkens the screen.",
+        "$extensions": {
+          "org.digitale-barrierefreiheit": {
+            "platforms": ["web"]
+          }
+        }
+      },
       "action": {
         "$value": "{color.blue.700}"
       },
@@ -146,7 +155,7 @@
       },
       "ornament": {
         "$value": "{color.brand.blue}",
-        "$description": "Shapes from the logo next to text – kicker stripe, quotation line, list markers – and the bars that mark what is current: the page in the navigations. Those bars carry a state, so the role keeps 3 : 1 on the background and on the calm surface (non-text, tests/unit/contrast.spec.ts)."
+        "$description": "Shapes from the logo next to text – kicker stripe, quotation line, list markers – the lines around a callout (D-094, proposed), and the bars that mark what is current: the page in the navigations. Those bars carry a state, and the lines around a callout show what belongs together, so the role keeps 3 : 1 on the background and on the calm surface (non-text, tests/unit/contrast.spec.ts)."
       },
       "ornament-text": {
         "$value": "{color.blue.700}",
@@ -161,10 +170,12 @@
         "$description": "Ring motif shining through the emphasis surface (decorative, deliberately low contrast)."
       },
       "focus-inner": {
-        "$value": "{color.neutral.950}"
+        "$value": "{color.neutral.950}",
+        "$description": "Inner line of the focus ring around a control (D-021): dark in light and in dark mode. On a dark page it looks like a gap, which keeps the yellow line apart from a light blue fill (1.5 : 1 beside each other)."
       },
       "focus-outer": {
-        "$value": "{color.brand.yellow}"
+        "$value": "{color.brand.yellow}",
+        "$description": "Outer line of the focus ring around a control (D-021): yellow in light and in dark mode. It shows the focus on dark surfaces, the inner line on light ones."
       },
       "focus-in-text": {
         "$value": "{color.neutral.950}",

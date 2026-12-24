@@ -49,7 +49,7 @@ Tabs gibt es nur in einer Form. Sie passen sich an den Platz an.
 
 ### Wenig Platz
 
-Für jeden Tab planen wir 9&#8239;rem ein (Vorschlag), das sind 144&#8239;px bei normaler Schrift. Zwei Tabs haben deshalb auch auf den meisten Smartphones nebeneinander Platz, vier erst in einer Spalte von 36&#8239;rem.
+Für jeden Tab planen wir 9&#8239;rem ein (Vorschlag), das sind 144&#8239;px bei normaler Schrift. Zwei Tabs haben deshalb auch auf Smartphones ab 328&#8239;px Bildschirmbreite nebeneinander Platz, vier erst in einer Spalte von 36&#8239;rem.
 
 Reicht der Platz nicht, werden die Tabs zu einer Liste mit Links, und alle Abschnitte stehen darunter (Vorschlag). So ist es oft auch, wenn jemand den Bildschirm stark vergrößert. Kein Name fehlt, und niemand muss eine Reihe von Tabs zur Seite schieben.
 
@@ -588,9 +588,9 @@ Der Server liefert die Namen als Links und alle Abschnitte aus (Vorschlag). Das 
 
 Welcher Abschnitt zuerst offen ist, liest die Komponente wie das Skript aus `location.hash` (Vorschlag). Nach `:target` kann sie nicht fragen, denn Vue Router wechselt die Seite ohne Neuladen, und der Browser kennt dann kein Ziel.
 
-Lass das Model am Anfang leer (Vorschlag). Nennst du dort schon einen Abschnitt, sieht man ihn erst, wenn die Skripte geladen sind. Dann schreibt die Komponente den offenen Abschnitt ins Model, auch wenn noch niemand gewählt hat (Vorschlag).
+Lass das Model am Anfang leer (Vorschlag). Nennst du dort schon einen Abschnitt, sieht man ihn erst, wenn die Skripte geladen sind. Sobald die Skripte geladen sind, schreibt die Komponente den offenen Abschnitt selbst ins Model, auch wenn noch niemand gewählt hat (Vorschlag).
 
-Stehen alle Abschnitte untereinander, bleibt im Model der letzte, der offen war (Vorschlag). Ein Link zu einem anderen Abschnitt ändert es gleich. Wer nur weiterliest, ändert es erst, wenn die Tabs wieder Platz haben.
+Stehen alle Abschnitte untereinander, bleibt im Model der Abschnitt, der zuletzt offen war (Vorschlag). Ein Link zu einem anderen Abschnitt ändert das Model sofort. Wer nur weiterliest, ändert es erst, wenn die Tabs wieder Platz haben.
 
 Nur ein Punkt ist anders als beim Skript: Die Komponente schreibt den gewählten Abschnitt mit `router.options.history.replace()` in die Adresse (Vorschlag). Mit `history.replaceState()` stünde nach „Zurück“ wieder die alte da, und mit `router.replace()` würde eine Seite mit Nuxt scrollen.
 

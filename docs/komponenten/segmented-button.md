@@ -9,7 +9,7 @@ platforms: [web, vue, compose, swiftui]
 
 <p class="lead">Ein Segmented Button sieht aus wie ein Button, der aus zwei bis vier Teilen besteht, den Segmenten. Du wählst damit eine von wenigen Möglichkeiten, etwa eine Ansicht als Liste oder als Kalender.</p>
 
-Status: Entwurf. Aussehen und Verhalten hat der Verein im Dezember 2026 entschieden (Entscheidung D&#8209;074). Offen sind noch einzelne Regeln, vor allem für Formulare. Jede trägt den Zusatz „(Vorschlag)“. Gesammelt stehen sie in D&#8209;078, Punkte 2 bis 9. Die Schnittstellen können sich bis zur Prüfung durch den Verein noch ändern.
+Status: Entwurf. Aussehen und Verhalten hat der Verein im Dezember 2026 entschieden (Entscheidung D&#8209;074). Offen sind noch einzelne Regeln, vor allem für Formulare. Jede trägt den Zusatz „(Vorschlag)“. Gesammelt stehen sie in D&#8209;078, Punkte 2 bis 9, und die Regel für Dialoge in D&#8209;094. Die Schnittstellen können sich bis zur Prüfung durch den Verein noch ändern.
 
 <figure class="example"><div class="example-stage"><DbfSegmentedButton model-value="liste" legend="Termine zeigen als"><DbfSegment value="liste">Liste</DbfSegment><DbfSegment value="kalender">Kalender</DbfSegment></DbfSegmentedButton></div><figcaption class="example-caption">Ein Segmented Button mit zwei Segmenten und Gruppenbeschriftung. „Liste“ ist gewählt.</figcaption></figure>
 
@@ -70,7 +70,7 @@ Für gleich breite Segmente setzt du ein Element mit der Klasse `.segmented-butt
 
 Ohne Wort dürfen nur wenige Symbole stehen, etwa „Schließen“ und „Suchen“ (Entscheidung D&#8209;048). Ein Segmented Button nur mit Symbolen braucht deshalb eine Ausnahme, über die der Verein entscheidet. Bisher gibt es eine: den [Umschalter für den hellen und dunklen Modus](/marke/farben#schalter-fur-den-hellen-und-dunklen-modus), für jede Website des Vereins, die beide Modi hat (Entscheidungen D&#8209;075 und D&#8209;078). In diesem Handbuch steht er oben auf jeder Seite.
 
-Die Namen stehen dann als versteckter Text in den Labels. Ein Tooltip zeigt den Namen eines Segments, wenn der Zeiger auf ihm ruht oder der Fokus dort liegt.
+Die Namen stehen dann als versteckter Text in den Labels. Ein [Tooltip](/komponenten/tooltip) zeigt den Namen eines Segments, wenn der Zeiger auf ihm ruht oder der Fokus dort liegt.
 
 ### In einem Formular
 
@@ -176,7 +176,7 @@ Im Druck wird ein Segmented Button ausgeblendet wie Buttons, denn auf Papier kan
 | Taste | Wirkung |
 | --- | --- |
 | Tabulatortaste | Fokus auf das gewählte Segment. Ist noch keines gewählt, auf das erste, das verfügbar ist. Drückst du sie noch einmal, verlässt der Fokus den Segmented Button. |
-| Umschalt+Tabulatortaste | Fokus von hinten auf das gewählte Segment, sonst auf das letzte, das verfügbar ist |
+| Umschalt+<wbr>Tabulatortaste | Fokus von hinten auf das gewählte Segment, sonst auf das letzte, das verfügbar ist |
 | Pfeiltasten | Fokus zum nächsten oder vorigen Segment, das verfügbar ist. Es ist damit auch gewählt. Nach dem letzten kommt wieder das erste. |
 | Leertaste, Eingabetaste | Wählen das Segment mit dem Fokus, wenn noch keines gewählt ist. Für die Eingabetaste brauchst du ein Skript (siehe [Eingabetaste beim Toggle Button](/komponenten/toggle-button#eingabetaste)). |
 
@@ -232,7 +232,7 @@ Die Segmente stoßen aneinander, ohne die 8&#8239;px Abstand aus [Prinzip 5 „L
 | Gewählt: Fläche nicht verfügbar `neutral-600` neben Fläche verfügbar `blue-700` | hell | 1,5&#8239;:&#8239;1 | keine, der Hilfetext nennt den Unterschied |
 | Gewählt: Fläche nicht verfügbar `neutral-500` neben Fläche verfügbar `blue-300` | dunkel | 2,0&#8239;:&#8239;1 | keine, der Hilfetext nennt den Unterschied |
 
-Die Werte beziehen sich auf den Hintergrund der Seite. Segmented Buttons stehen nur dort, nie auf einem Band oder in einer [Notice](/komponenten/notice), denn dort setzen die Flächen ihre Farbrollen neu.
+Die Werte beziehen sich auf den Hintergrund der Seite. Segmented Buttons stehen nur dort, in einem [Popover](/komponenten/popover) (Entscheidung D&#8209;094) oder in einem [Dialog](/komponenten/dialog) (Vorschlag D&#8209;094). Auf einem Band oder in einer [Notice](/komponenten/notice) stehen sie nie, denn dort setzen die Flächen ihre Farbrollen neu.
 
 ### Angestrebte Erfolgskriterien
 
@@ -640,7 +640,7 @@ Mehr zu Tokens und Farbrollen auf der Seite [Design-Tokens](/digital/tokens).
 - [Radio Button](/komponenten/radio-button){lang=en} – für fünf oder sechs Möglichkeiten, lange Antworten und Antworten mit Hilfetext
 - [Button](/komponenten/button) – löst eine Aktion aus und bleibt nicht eingeschaltet
 - [Tabs](/komponenten/tabs) – wechseln zwischen Abschnitten einer Seite
-- Tooltip – zeigt den Namen eines Symbols ohne Wort (geplant)
+- [Tooltip](/komponenten/tooltip) – zeigt den Namen eines Symbols ohne Wort
 - [Alle Komponenten](/komponenten/) – Übersicht mit dem Status jeder Komponente
 
 ## Quellen

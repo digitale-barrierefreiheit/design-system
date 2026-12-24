@@ -210,8 +210,8 @@ object DbfTokens {
         val ornamentText = Color(0xFF8CC4F0)
         val emphasisOrnament = Color(0xFFFCEA10)
         val emphasisRing = Color(0xFF0D3F6B)
-        val focusInner = Color(0xFFFCEA10)
-        val focusOuter = Color(0xFF18191B)
+        val focusInner = Color(0xFF18191B)
+        val focusOuter = Color(0xFFFCEA10)
         val focusInText = Color(0xFFFCEA10)
         val onFocusInText = Color(0xFF18191B)
         val emphasisText = Color(0xFFFFFFFF)
@@ -348,8 +348,8 @@ object DbfTokens {
         val ornamentText = Color(0xFFB8DFFE)
         val emphasisOrnament = Color(0xFFFCEA10)
         val emphasisRing = Color(0xFF0D3F6B)
-        val focusInner = Color(0xFFFCEA10)
-        val focusOuter = Color(0xFF18191B)
+        val focusInner = Color(0xFF18191B)
+        val focusOuter = Color(0xFFFCEA10)
         val focusInText = Color(0xFFFCEA10)
         val onFocusInText = Color(0xFF18191B)
         val emphasisText = Color(0xFFFFFFFF)
@@ -404,6 +404,7 @@ object DbfTokens {
         val layoutCardNarrow = 24.dp
         val layoutPageMax = 1280.dp
         val layoutPageMaxWide = 1440.dp
+        val layoutSpeechFoot = 22.dp
         val containerNarrowest = 160.sp
         val containerNarrow = 320.sp
         val containerCardsTwo = 608.sp

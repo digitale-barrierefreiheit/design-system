@@ -119,12 +119,12 @@ Der Sprunglink ist der erste Link jeder Seite (Vorschlag). Er führt an Kopf und
 | Eintrag in einer Zeile | 48&#8239;px hoch, wie ein Aufruf daneben. 8&#8239;px Abstand zum nächsten Eintrag, 16&#8239;px zur nächsten Zeile, mit einem Aufruf 24&#8239;px |
 | Schrift | 18&#8239;px, kleine Schrift 16&#8239;px |
 | Balken | 4&#8239;px stark. In einer Zeile wächst er mit der Schrift, wie die Unterstreichung eines Links (Vorschlag). Dort liegt er 14&#8239;px unter der Linie, auf der die Buchstaben stehen. Auf beiden Seiten ragt er 12&#8239;px über die Wörter hinaus, in Fenstern unter 20&#8239;rem Breite 4&#8239;px. |
-| Platz im Rand vor einer Spalte | mindestens 20&#8239;px (Vorschlag). Der Balken ragt 12&#8239;px weit hinein, der Fokusrahmen 18&#8239;px. |
+| Platz im Rand vor einer Spalte | mindestens 20&#8239;px (Vorschlag), in Fenstern unter 20&#8239;rem Breite so viel wie am Rand der Seite (Vorschlag D&#8209;092). Der Balken ragt 12&#8239;px weit hinein, der Fokusrahmen 18&#8239;px. |
 | Titel einer Gruppe | so hoch und so breit wie ein Eintrag. Nach einer offenen Gruppe bleiben 16&#8239;px frei. |
 | „Menü“ | 48&#8239;px hoch, mit geraden Ecken (Entscheidung D&#8209;064) und einem Rahmen von 2&#8239;px |
 | Breite, ab der die Einträge eines Menüs und die Links im Fuß nebeneinanderstehen | 40&#8239;rem (Vorschlag), also 640&#8239;px bei normaler Schrift |
 
-Alles wächst mit der Schrift, auch die Breite von 40&#8239;rem. Wer die Schrift vergrößert, sieht das „Menü“ deshalb auch in einem breiteren Fenster. Gleich stark bleiben nur die Rahmen und der Balken in einer Spalte. Ein langer Name bricht um.
+Alles wächst mit der Schrift, auch die Breite von 40&#8239;rem. Wer die Schrift vergrößert, sieht das „Menü“ deshalb auch in einem breiteren Fenster. Gleich stark bleiben nur die Rahmen und der Balken in einer Spalte. In Fenstern unter 20&#8239;rem Breite wächst auch der Platz im Rand nicht mit der Schrift (Vorschlag D&#8209;092). So haben lange Wörter mehr Platz. Ein langer Name bricht um.
 
 ## Zustände
 
@@ -245,7 +245,7 @@ Die Klassen liegen im Paket `@digitale-barrierefreiheit/css`.
 
 | Klasse oder Attribut | Wirkung |
 | --- | --- |
-| `.navigation` | Auf `<nav>`: die Einträge stehen untereinander. Balken und Fokusrahmen ragen in den Rand. Dort bleiben mindestens 1,25&#8239;rem frei, so viel wie vor einem [Formular](/komponenten/text-field#größen-und-abstände). |
+| `.navigation` | Auf `<nav>`: die Einträge stehen untereinander. Balken und Fokusrahmen ragen in den Rand. Dort bleibt mindestens so viel frei wie am Rand der Seite auf dem Smartphone (Vorschlag D&#8209;092, siehe [Seitenbreite](/digital/bausteine#seitenbreite-page-content)). |
 | `.navigation-row` | Zusammen mit `.navigation`: die Einträge stehen nebeneinander. |
 | `.navigation-secondary` | Zusammen mit `.navigation`: kleine Schrift. Zusammen mit `.navigation-row` sind die Links unterstrichen, bis auf den aktuellen, und stehen in einem schmalen Fenster untereinander. |
 | `.navigation-list` | Auf `<ul>`: die Einträge. Eine Liste in einer Liste ist eingerückt. |

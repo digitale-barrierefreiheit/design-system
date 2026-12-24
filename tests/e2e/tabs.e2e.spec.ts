@@ -305,7 +305,9 @@ for (const colorScheme of ['light', 'dark'] as const) {
     const stated = await page.locator('main table tr').evaluateAll(
       (rows, mode) =>
         rows
-          .map((row) => [...row.querySelectorAll('td')].map((cell) => cell.textContent.trim()))
+          .map((row) =>
+            [...(row as HTMLTableRowElement).cells].map((cell) => cell.textContent.trim()),
+          )
           .filter(([pair, where]) => pair?.startsWith('Unter dem Zeiger') && where === mode)
           .map(([, , contrast]) => contrast),
       colorScheme === 'light' ? 'hell' : 'dunkel',

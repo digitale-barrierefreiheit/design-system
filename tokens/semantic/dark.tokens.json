@@ -86,6 +86,14 @@
       "border-control": {
         "$value": "{color.neutral.400}"
       },
+      "backdrop": {
+        "$value": "{color.blue.950}",
+        "$extensions": {
+          "org.digitale-barrierefreiheit": {
+            "platforms": ["web"]
+          }
+        }
+      },
       "action": {
         "$value": "{color.blue.300}"
       },
@@ -137,10 +145,10 @@
         "$value": "{color.blue.800}"
       },
       "focus-inner": {
-        "$value": "{color.brand.yellow}"
+        "$value": "{color.neutral.950}"
       },
       "focus-outer": {
-        "$value": "{color.neutral.950}"
+        "$value": "{color.brand.yellow}"
       },
       "focus-in-text": {
         "$value": "{color.brand.yellow}"

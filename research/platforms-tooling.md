@@ -182,7 +182,7 @@ Versions: `vue` 3.5.47, `nuxt` 4.7.1.
   - Prefer `as`/`href` props to choose between link and button, and never put a `role="button"` on an `<a>`.
   - `loading` exposes `aria-busy` and a live-region message.
   - No `tabindex > 0`.
-  - Dialogs and drawers manage focus (return focus to the trigger) and use native `<dialog>` with `showModal()`.
+  - Dialogs and drawers manage focus (return focus to the trigger) and use native `<dialog>` with `showModal()`. In Safari the focus returns by itself only after a key ([overlays.md](overlays.md), section 4).
 
 ### 2.7 How leading design systems document components
 

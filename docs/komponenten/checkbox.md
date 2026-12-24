@@ -79,7 +79,7 @@ Eine Möglichkeit ist nur so breit wie ihre Wörter. Ein Klick neben die Wörter
 
 Auf Websites sieht das Häkchen überall gleich aus, in Checkboxen wie in der offenen Liste eines Dropdowns (Entscheidung D&#8209;081). Auch Toggle Buttons, Segmente und Switches zeigen dieses Häkchen, wenn sie eines haben.
 
-Wie ein Formular steht auch eine Gruppe nur auf dem Hintergrund der Seite, mit mindestens 1,25&#8239;rem Platz davor für die Leiste (siehe [Größen und Abstände des Text Fields](/komponenten/text-field#größen-und-abstände)).
+Eine Gruppe steht nur auf dem Hintergrund der Seite oder in einem [Dialog](/komponenten/dialog) (Vorschlag D&#8209;094). Vor ihr bleibt genug Platz für die Leiste, die bei einem Fehler erscheint (siehe [Größen und Abstände des Text Fields](/komponenten/text-field#größen-und-abstände)).
 
 ## Zustände
 
@@ -87,7 +87,7 @@ Wie ein Formular steht auch eine Gruppe nur auf dem Hintergrund der Seite, mit m
 | --- | --- |
 | Normal | Kästchen in der Farbe der Seite mit einem Rahmen in Neutral 600, im dunklen Modus Neutral 400 |
 | Zeiger darüber | Der Rahmen nimmt die Textfarbe an. Ist das Kästchen ausgewählt, wird seine Fläche dunkler: Blau 800, im dunklen Modus heller: Blau 200. Mit [mehr Kontrast](/marke/farben#mehr-kontrast) wird der Rahmen außerdem nach außen doppelt so breit (Vorschlag D&#8209;088). Nur bei Geräten mit Maus. |
-| Fokus | Der Fokusrahmen um das Kästchen, wie bei Buttons und Links: eine dunkle Linie mit gelbem Saum, im dunklen Modus umgekehrt. In den Kontrastmodi von Windows eine Linie in der Hervorhebungsfarbe des Systems, 2&#8239;px vom Kästchen entfernt (Entscheidung D&#8209;067). |
+| Fokus | Der Fokusrahmen um das Kästchen, wie bei Buttons: eine dunkle Linie mit gelbem Saum. In den Kontrastmodi von Windows eine Linie in der Hervorhebungsfarbe des Systems, 2&#8239;px vom Kästchen entfernt (Entscheidung D&#8209;067). |
 | Ausgewählt | Fläche und Rahmen in der Farbe für Aktionen, Blau 700, im dunklen Modus Blau 300. Darin ein Häkchen in Weiß, im dunklen Modus in Neutral 950. |
 | Fehler | Leiste und Fehlermeldung an der Gruppe. Die Kästchen bleiben, wie sie sind. |
 | Nicht verfügbar, leer | Kästchen mit einer Fläche in Neutral 100 und einem Rahmen in Neutral 300, im dunklen Modus Neutral 900 und Neutral 700. Die Beschriftung steht in der Farbe für Nebentext, ein Hilfetext zur Möglichkeit sagt, warum. Unter dem Mauszeiger ändert sich nichts (Entscheidung D&#8209;071). |
@@ -100,9 +100,9 @@ Einen Zustand „teilweise ausgewählt“ gibt es noch nicht. Er wird erst gebra
 
 ### Fokus
 
-<figure class="example"><div class="example-stage" inert><fieldset class="field-group"><legend class="field-legend">Warum meldest du dich bei uns?</legend><div class="field-choices"><label class="field-choice"><input class="field-checkbox demo-focus" type="checkbox" name="anliegen-fokus" value="barriere" aria-invalid="false">Ich habe eine Barriere gefunden</label></div></fieldset></div><figcaption class="example-caption">Das Kästchen zeigt den Fokusrahmen dauerhaft, auch im Druck.<span class="example-on-screen"> An den Checkboxen der anderen Beispiele siehst du ihn mit der Tabulatortaste.</span></figcaption></figure>
+<figure class="example"><div class="example-stage" inert><fieldset class="field-group"><legend class="field-legend">Warum meldest du dich bei uns?</legend><div class="field-choices"><label class="field-choice"><input class="field-checkbox demo-focus" type="checkbox" name="anliegen-fokus" value="barriere" aria-invalid="false">Ich habe eine Barriere gefunden</label><label class="field-choice"><input class="field-checkbox demo-focus" type="checkbox" name="anliegen-fokus" value="anderes" aria-invalid="false" checked>Etwas anderes</label></div></fieldset></div><figcaption class="example-caption">Zwei Kästchen zeigen den Fokusrahmen dauerhaft, auch im Druck.<span class="example-on-screen"> An den Checkboxen der anderen Beispiele siehst du ihn mit der Tabulatortaste.</span></figcaption></figure>
 
-Erfolgskriterium 2.4.13 „Fokus-Aussehen“ verlangt einen Fokusrahmen, der mindestens so viel Fläche bedeckt wie ein Rahmen von 2&#8239;px um das Bedienelement. Als Bedienelement werten wir das Kästchen, denn es hat den Fokus. Ein solcher Rahmen hätte 192&#8239;px², schon die innere Linie des Fokusrahmens bedeckt 324&#8239;px².
+Erfolgskriterium 2.4.13 „Fokus-Aussehen“ verlangt einen Fokusrahmen, der mindestens so viel Fläche bedeckt wie ein Rahmen von 2&#8239;px um das Bedienelement. Als Bedienelement werten wir das Kästchen, denn es hat den Fokus. Ein solcher Rahmen hätte 192&#8239;px². Im hellen Modus bedeckt schon die dunkle Linie 324&#8239;px², im dunklen der gelbe Saum 396&#8239;px².
 
 ### Nicht verfügbar
 
@@ -186,7 +186,7 @@ Jede Möglichkeit ist eine Trefferfläche von mindestens 44&#8239;px Höhe. Mit 
 | Ausgewählt: Fläche nicht verfügbar `neutral-600` neben Fläche verfügbar `blue-700` | hell | 1,5&#8239;:&#8239;1 | keine, der Hilfetext nennt den Unterschied |
 | Ausgewählt: Fläche nicht verfügbar `neutral-500` neben Fläche verfügbar `blue-300` | dunkel | 2,0&#8239;:&#8239;1 | keine, der Hilfetext nennt den Unterschied |
 
-Hilfetext und Fehlermeldung haben die Kontraste des Text Fields. Die Werte beziehen sich auf den Hintergrund der Seite, denn nur dort stehen Gruppen. Dass eine Möglichkeit nicht verfügbar ist, zeigen ihre Farben, und ihr Hilfetext sagt es in Worten.
+Hilfetext und Fehlermeldung haben die Kontraste des Text Fields. Die Werte beziehen sich auf den Hintergrund der Seite. Dass eine Möglichkeit nicht verfügbar ist, zeigen ihre Farben, und ihr Hilfetext sagt es in Worten.
 
 ### Angestrebte Erfolgskriterien
 

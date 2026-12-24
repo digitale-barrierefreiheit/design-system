@@ -27,7 +27,7 @@
     /* As wide as the angle itself, a third of the square in which it is drawn: the empty sides of that square
        would move it away from the edge. */
     & > li + li::before {
-      @apply icon-mask icon-forward me-3 text-text-muted;
+      @apply icon-mask icon-forward me-3 print:px-0 text-text-muted;
       content: '';
       inline-size: calc(var(--dbf-icon-scale-default) * 1em / 3);
       block-size: calc(var(--dbf-icon-scale-default) * 1em);
@@ -36,9 +36,9 @@
       margin-block-start: calc((var(--dbf-target-web) - var(--dbf-icon-scale-default) * 1em) / 2);
     }
 
-    /* In a window narrower than 20 rem every step has a line of its own, and the symbol hangs into the margin
-       of the page, like the bar of a navigation: so all names begin at one edge, and no word gives way to a
-       symbol. With its gap it needs 0.92 rem of that margin. */
+    /* In a window narrower than 20 rem every step has a line of its own, which begins with its symbol like
+       every new line. Long words need the room, so the gap behind the symbol is smaller there: half of it is
+       the padding of a step, and its focus ring needs the other half. */
     @variant max-narrow {
       & > li:not(:last-child) {
         @apply me-0;
@@ -48,10 +48,8 @@
         @apply w-full;
       }
 
-      /* Half of the gap is the padding of a step, which its focus ring needs beside the symbol. */
       & > li + li::before {
         @apply me-2;
-        margin-inline-start: calc(var(--dbf-icon-scale-default) * -1em / 3 - 0.5rem);
       }
     }
 

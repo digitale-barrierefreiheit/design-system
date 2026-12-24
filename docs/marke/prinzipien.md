@@ -152,7 +152,7 @@ Wiedererkennung entsteht durch wenige eigene Elemente, die über Jahre gleich ei
   </div>
   <div>
     <dt>Der Fuß der Sprechblase</dt>
-    <dd>Der blaue Fuß macht aus dem Ring eine Sprechblase: Wir geben digitaler Inklusion eine Stimme. Er rahmt Zitate und Stimmen von Mitgliedern. Er ist nie bloße Dekoration.</dd>
+    <dd>Der blaue Fuß macht aus dem Ring eine Sprechblase: Wir geben digitaler Inklusion eine Stimme. Er rahmt Zitate und Stimmen von Mitgliedern. In einem <a href="/komponenten/callout">Callout</a> führt er zu dem, was neu ist (Entscheidung D&#8209;094). Der Fuß ist nie bloße Dekoration.</dd>
   </div>
   <div>
     <dt>Die drei Punkte</dt>

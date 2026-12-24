@@ -10,8 +10,9 @@
  * sign behind its title, the row of a navigation that CSS alone shows although it is closed in the HTML, a
  * link into a closed area, and paper, which shows it; and the navigations of the manual, which „Zurück“, a
  * narrow window and the Tab key change in ways of their own; and Tabs, whose closed sections the browser leaves
- * in the page for its search, and where the engine of Safari does not keep the place of a text below them. On
- * 2026-12-22 an
+ * in the page for its search, and where the engine of Safari does not keep the place of a text below them; and a
+ * table that stops being a region while it holds the focus, which an element without `tabindex` can lose; and what lies
+ * above a page, which each engine opens, places and closes in ways of its own. On 2026-12-22 an
  * Error Summary that a script inserts had the focus in WebKit 27 and stayed out of sight, the open list lost
  * its frame there as soon as it stood above its field, its check marks stood 3 px too high, because the
  * engine gives them a type of their own, the Tab key dropped the possibility with the focus, in five of 16
@@ -32,10 +33,30 @@ import {
   type Locator,
   type Page,
 } from '@playwright/test'
+import {
+  checkCallout,
+  checkDialog,
+  checkDialogAtBottom,
+  checkDialogCross,
+  checkDialogError,
+  checkDialogFromPopover,
+  checkDialogHaste,
+  checkDialogPlace,
+  checkDialogRing,
+  checkNothingAboveOnPaper,
+  checkPopover,
+  checkPopoverPlaces,
+  checkPopoverScroll,
+  checkSessionDialog,
+  checkTooltip,
+  checkTooltipChanges,
+  checkTooltipInDialog,
+} from './above-page'
 import { checkPaintedMark } from './check-mark'
 import {
   checkCutOffEntries,
   checkEdgeLines,
+  checkPlaceInSections,
   checkPlaceWhenTurned,
   checkLastEntry,
   checkReturn,
@@ -45,12 +66,19 @@ import {
   checkWholeEntries,
   checkWidthChange,
 } from './manual-navigation'
-import { checkNoticeIntoView, checkRetriedNotice, checkReturnedFocus } from './notice-into-view'
+import {
+  checkAnsweredDialog,
+  checkDeletedEntry,
+  checkNoticeIntoView,
+  checkRetriedNotice,
+  checkReturnedFocus,
+} from './notice-into-view'
 import { checkEnds, checkTab } from './open-list'
 import { openWithStyles, samples } from './samples'
 import { checkSentNotice } from './sent-notice'
 import { checkNotice } from './switch-notice'
 import { checkSymbolEdges } from './symbol-edges'
+import { checkTableRegions } from './table-regions'
 import {
   checkTabKeys,
   checkTabsAddress,
@@ -246,6 +274,12 @@ for (const engine of [firefox, webkit]) {
     test('when the button in a notice has succeeded, the focus goes back and the next notice comes into view', () =>
       checkReturnedFocus(page))
 
+    test('a notice takes the place of a deleted entry and the focus, and brings both back', () =>
+      checkDeletedEntry(page))
+
+    test('after an answered dialog the notice comes into view with the button that has opened it', () =>
+      checkAnsweredDialog(page))
+
     test('the notice that a form is right comes into view in the window of a phone', async () => {
       await page.setViewportSize({ width: 320, height: 568 })
       await checkSentNotice(page)
@@ -315,6 +349,9 @@ for (const engine of [firefox, webkit]) {
 
     test('paper shows every section of Tabs', () => checkTabsOnPaper(page))
 
+    test('the Tab key stops at a table only while it scrolls, and a table keeps the focus that it holds', () =>
+      checkTableRegions(page))
+
     test('„Zurück“ leads to the link and the place that people had left', () => checkReturn(page))
 
     test('„Zurück“ leaves the focus in the window where the link is out of sight or not known any more', () =>
@@ -330,6 +367,11 @@ for (const engine of [firefox, webkit]) {
       checkWidthChange(page))
 
     test('people who turn a tablet keep their place in the text', () => checkPlaceWhenTurned(page))
+
+    test('a window that gets wider or narrower keeps the place in sections and bands', () => {
+      test.skip(engine === webkit, 'Safari holds no place while the window changes its width')
+      return checkPlaceInSections(page)
+    })
 
     test('the Tab key shows every entry of a navigation that scrolls on its own whole', () =>
       checkWholeEntries(page))
@@ -462,5 +504,38 @@ for (const engine of [firefox, webkit]) {
       }, image.toString('base64'))
       expect(frame.drawn, 'the frame of the list').toEqual(frame.wanted)
     })
+
+    test('a dialog keeps the focus inside and gives it back, and only its action sends the form', () =>
+      checkDialog(page))
+    test('a dialog stands in the middle of the window and begins at its title in a low one', () =>
+      checkDialogPlace(page))
+    test('a dialog at the lower edge of a phone is as wide as the window, begins at the text of the page and leaves room below its buttons', () =>
+      checkDialogAtBottom(page))
+    test('a dialog as large as the window shows its own focus inside its edges, on every side', () =>
+      checkDialogRing(page))
+    test('the cross of a dialog closes it like „Abbrechen“, stands in the corner or on the line of the title and covers nothing', () =>
+      checkDialogCross(page))
+    test('a double click and a held Enter key open a dialog once and do nothing in it', () =>
+      checkDialogHaste(page))
+    test('after a dialog from a popover the focus is on the button of the popover', () =>
+      checkDialogFromPopover(page))
+    test('an error in a dialog is heard also where the field already has the focus', () =>
+      checkDialogError(page))
+    test('the button and the Escape key both extend a session, until its time is up', () =>
+      checkSessionDialog(page))
+    test('a popover opens and closes with its button, and closes once the focus has left it', () =>
+      checkPopover(page))
+    test('a popover scrolls to its end and keeps its place when its last setting changes', () =>
+      checkPopoverScroll(page))
+    test('a popover stands at its button and inside the window at every place', () =>
+      checkPopoverPlaces(page))
+    test('a tooltip names a symbol for the pointer and for the keyboard', () => checkTooltip(page))
+    test('a tooltip follows its control and gives way to a click and to the Escape key', () =>
+      checkTooltipChanges(page))
+    test('the Escape key closes a tooltip before the dialog around it', () =>
+      checkTooltipInDialog(page))
+    test('a callout closes for good and gives the focus to what it explains', () =>
+      checkCallout(page))
+    test('nothing above a page is printed', () => checkNothingAboveOnPaper(page))
   })
 }

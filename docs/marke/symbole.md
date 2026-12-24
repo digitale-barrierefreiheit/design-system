@@ -41,21 +41,21 @@ Vertraute Symbole helfen Menschen mit kognitiven Einschränkungen, wenn die Symb
 Ohne sichtbares Wort dürfen nur diese Symbole stehen:
 
 - Suchen, Drucken und Startseite: Lupe, Drucker und Haus kennen fast alle (siehe oben).
-- Schließen, aber nur oben in der Ecke eines Dialogs, einer Einblendung oder einer Notice. Dort ist das Kreuz seit Langem üblich. An anderen Stellen steht das Wort daneben.
+- Schließen, aber nur oben in der Ecke eines Dialogs, eines Popovers oder einer Notice. An anderen Stellen steht das Wort daneben. In der Ecke ist das Kreuz seit Langem üblich. Unsere [Dialoge](/komponenten/dialog) haben es trotzdem nur als Variante (Entscheidung D&#8209;094), unsere [Popover](/komponenten/popover) nie (Vorschlag D&#8209;094).
 - Abspielen und Pause in einem Video- oder Audioplayer.
 - Aufklappen am Ende eines [Dropdowns](/komponenten/dropdown) (Vorschlag D&#8209;081). Einen versteckten Namen hat das Symbol dort nicht: Dass sich eine Liste öffnet, sagt das Auswahlfeld den Screenreadern selbst.
-- Aufklappen und Zuklappen hinter einem Titel, der etwas öffnet (Vorschlag D&#8209;084). Auch dort sagt der Browser den Screenreadern selbst, ob der Bereich offen ist.
+- Aufklappen und Zuklappen hinter einem Titel, der etwas öffnet (Vorschlag D&#8209;084), und am Button eines Popovers (Vorschlag D&#8209;094). Auch dort sagt der Browser den Screenreadern selbst, ob der Bereich offen ist.
 - „Weiter“ zwischen den Stufen von [Breadcrumbs](/komponenten/breadcrumbs) (Vorschlag D&#8209;084). Screenreader erfahren die Reihenfolge aus der Liste.
 
 Alle anderen Symbole bekommen ein Wort, auch Teilen, Einstellungen, Merken, Filtern und „Mehr“. Eine Ausnahme hat der Verein beschlossen (Entscheidung D&#8209;075): Im [Umschalter für den hellen und dunklen Modus](/marke/farben#schalter-fur-den-hellen-und-dunklen-modus) stehen Sonne, Bildschirm und Mond ohne Wort. Das gilt für jede Website des Vereins, die beide Modi hat (Entscheidung D&#8209;078). Kleine Schilder (Tooltips) zeigen die Namen der drei Symbole, aber nicht auf Touchscreens. Das Symbol für das Menü steht immer mit dem Wort „Menü“. Für Apps gibt es eine kleine Ausnahme (siehe [In Apps](#in-apps)).
 
 <figure class="example"><div class="example-stage"><div class="actions"><button type="button" class="button-quiet"><span class="icon icon-close" aria-hidden="true"></span><span class="visually-hidden">Schließen</span></button><button type="button" class="button-quiet"><span class="icon icon-search" aria-hidden="true"></span><span class="visually-hidden">Suchen</span></button><button type="button" class="button-quiet"><span class="icon icon-print" aria-hidden="true"></span><span class="visually-hidden">Drucken</span></button><a class="button-quiet" href="/"><span class="icon icon-home" aria-hidden="true"></span><span class="visually-hidden">Startseite</span></a></div></div><figcaption class="example-caption">Vier Symbole, die ohne Wort stehen dürfen, jedes mit unsichtbarem Namen: Schließen, Suchen, Drucken, Startseite.</figcaption></figure>
 
-Auch ein Symbol ohne Wort hat einen Namen. Keinen brauchen nur „Aufklappen“, „Zuklappen“ und das „Weiter“ in Breadcrumbs (Vorschläge D&#8209;081 und D&#8209;084). Für die anderen gilt:
+Auch ein Symbol ohne Wort hat einen Namen. Nur „Aufklappen“, „Zuklappen“ und das „Weiter“ in Breadcrumbs brauchen keinen (Vorschläge D&#8209;081, D&#8209;084 und D&#8209;094). Für die anderen gilt:
 
 - Schreib den Namen als Text in das Bedienelement und versteck ihn mit der Klasse `.visually-hidden`. Screenreader lesen ihn vor, Übersetzungsprogramme im Browser übersetzen ihn mit, und ohne CSS erscheint er als Text. Ein `aria-label` erfüllt die WCAG auch, wird aber nicht immer übersetzt (Roselli 2025).
 - Benenn die Aktion, nicht die Form: „Schließen“, nicht „X“.
-- Zeig denselben Namen als Tooltip, also als kleines Schild am Symbol, wenn jemand mit der Maus darüberfährt oder das Element mit der Tastatur erreicht. Die Komponente dafür ist geplant.
+- Zeig denselben Namen als Tooltip, also als kleines Schild am Symbol, wenn jemand mit der Maus darüberfährt oder das Element mit der Tastatur erreicht. Wie das geht, steht auf der Seite [Tooltip](/komponenten/tooltip).
 - Der Tooltip bleibt stehen, bis Maus oder Fokus das Element verlassen, auch wenn der Mauszeiger auf den Tooltip wandert. Mit <kbd>Esc</kbd> schließt du nur ihn, nicht etwa den Dialog, in dem er steht (WCAG&nbsp;2.2, Erfolgskriterium 1.4.13). Screenreader lesen den Namen nur einmal vor: Der Tooltip ist für sie verborgen, denn der Name steht schon im Bedienelement.
 - Die Trefferfläche misst mindestens 44&#8239;×&#8239;44&#8239;px, in Android-Apps 48&#8239;×&#8239;48&#8239;dp und in iOS-Apps 44&#8239;×&#8239;44&#8239;pt. Das Symbol selbst darf kleiner sein.
 - Ein `title`-Attribut genügt nicht als einziger Name. Es erscheint weder bei Tastaturbedienung noch auf Touchscreens.
@@ -72,7 +72,7 @@ Unter jeder Bedeutung steht ihre Klasse. Die Spalte „Form“ beschreibt, was d
 
 | Bedeutung | Form | Verwendung |
 | --- | --- | --- |
-| <span class="icon icon-close" aria-hidden="true"></span> Schließen<br>`icon-close` | schräges Kreuz (`x`) | ohne Wort nur oben in der Ecke eines Dialogs, einer Einblendung oder einer Notice |
+| <span class="icon icon-close" aria-hidden="true"></span> Schließen<br>`icon-close` | schräges Kreuz (`x`) | ohne Wort nur oben in der Ecke eines Dialogs, eines Popovers oder einer Notice |
 | <span class="icon icon-search" aria-hidden="true"></span> Suchen<br>`icon-search` | Lupe (`search`) | darf ohne Wort stehen |
 | <span class="icon icon-print" aria-hidden="true"></span> Drucken<br>`icon-print` | Drucker (`printer`) | darf ohne Wort stehen |
 | <span class="icon icon-home" aria-hidden="true"></span> Startseite<br>`icon-home` | Haus mit Tür (`home`) | darf ohne Wort stehen |
@@ -222,9 +222,9 @@ Für Aktionen, die es in jeder App gibt, nehmen Apps die Symbole des Systems: SF
 | Mehr | `more_vert` | `ellipsis` |
 | Löschen | `delete` | `trash` |
 | Im Browser öffnen | `open_in_new` | `arrow.up.right.square` |
-| Liste aufklappen, am Ende eines Dropdowns (Vorschlag D&#8209;081) | `arrow_drop_down` | `chevron.up.chevron.down` |
-| Bereich aufklappen und zuklappen, am Ende der Zeile mit seinem Titel (Vorschlag D&#8209;084) | `keyboard_arrow_down`, `keyboard_arrow_up` | `chevron.forward`, `chevron.down` |
-| Ausgewählt: in der Liste eines Dropdowns und auf Android im Knopf eines Switches, der ein Häkchen zeigt (Vorschlag D&#8209;081), in iOS auch in einer Gruppe (Entscheidung D&#8209;069) | `check` | `checkmark` |
+| Liste aufklappen<br>am Ende eines Dropdowns (Vorschlag D&#8209;081) | `arrow_drop_down` | `chevron.up.chevron.down` |
+| Bereich aufklappen und zuklappen<br>am Ende der Zeile mit seinem Titel (Vorschlag D&#8209;084) | `keyboard_arrow_down`, `keyboard_arrow_up` | `chevron.forward`, `chevron.down` |
+| Ausgewählt<br>in der Liste eines Dropdowns und auf Android im Knopf eines Switches, der ein Häkchen zeigt (Vorschlag D&#8209;081), in iOS auch in einer Gruppe (Entscheidung D&#8209;069) | `check` | `checkmark` |
 
 - Auch in Apps steht das Wort daneben, wo Platz ist. In der oberen Leiste einer App dürfen außer Schließen, Suchen und Drucken auch Zurück, Teilen und Mehr ohne Wort stehen, so wie es die Systeme vorsehen. Jedes hat dann einen Namen: `contentDescription` in Jetpack Compose, `Label` mit `.labelStyle(.iconOnly)` in SwiftUI.
 - Löschen steht immer mit Wort, denn es vernichtet Daten.

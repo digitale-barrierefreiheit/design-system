@@ -77,7 +77,7 @@ title: Über dieses Design-System
   <div class="split">
     <figure class="quotation">
       <blockquote><p>Inklusion beginnt online.</p></blockquote>
-      <figcaption>Leitsatz von Digitale&nbsp;Barrierefreiheit&nbsp;e.V.</figcaption>
+      <figcaption>Leitsatz von Digitale Barrierefreiheit e.V.</figcaption>
     </figure>
     <div class="stack">
       <h2>Ein Handbuch, das sich selbst prüft</h2>

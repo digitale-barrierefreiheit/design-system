@@ -206,8 +206,8 @@ public enum DbfTokens {
             public static let ornamentText = Color(.sRGB, red: 0.5490, green: 0.7686, blue: 0.9412)
             public static let emphasisOrnament = Color(.sRGB, red: 0.9882, green: 0.9176, blue: 0.0627)
             public static let emphasisRing = Color(.sRGB, red: 0.0510, green: 0.2471, blue: 0.4196)
-            public static let focusInner = Color(.sRGB, red: 0.9882, green: 0.9176, blue: 0.0627)
-            public static let focusOuter = Color(.sRGB, red: 0.0941, green: 0.0980, blue: 0.1059)
+            public static let focusInner = Color(.sRGB, red: 0.0941, green: 0.0980, blue: 0.1059)
+            public static let focusOuter = Color(.sRGB, red: 0.9882, green: 0.9176, blue: 0.0627)
             public static let focusInText = Color(.sRGB, red: 0.9882, green: 0.9176, blue: 0.0627)
             public static let onFocusInText = Color(.sRGB, red: 0.0941, green: 0.0980, blue: 0.1059)
             public static let emphasisText = Color(.sRGB, red: 1.0000, green: 1.0000, blue: 1.0000)
@@ -344,8 +344,8 @@ public enum DbfTokens {
             public static let ornamentText = Color(.sRGB, red: 0.7216, green: 0.8745, blue: 0.9961)
             public static let emphasisOrnament = Color(.sRGB, red: 0.9882, green: 0.9176, blue: 0.0627)
             public static let emphasisRing = Color(.sRGB, red: 0.0510, green: 0.2471, blue: 0.4196)
-            public static let focusInner = Color(.sRGB, red: 0.9882, green: 0.9176, blue: 0.0627)
-            public static let focusOuter = Color(.sRGB, red: 0.0941, green: 0.0980, blue: 0.1059)
+            public static let focusInner = Color(.sRGB, red: 0.0941, green: 0.0980, blue: 0.1059)
+            public static let focusOuter = Color(.sRGB, red: 0.9882, green: 0.9176, blue: 0.0627)
             public static let focusInText = Color(.sRGB, red: 0.9882, green: 0.9176, blue: 0.0627)
             public static let onFocusInText = Color(.sRGB, red: 0.0941, green: 0.0980, blue: 0.1059)
             public static let emphasisText = Color(.sRGB, red: 1.0000, green: 1.0000, blue: 1.0000)
@@ -400,6 +400,7 @@ public enum DbfTokens {
         public static let layoutCardNarrow: CGFloat = 24
         public static let layoutPageMax: CGFloat = 1280
         public static let layoutPageMaxWide: CGFloat = 1440
+        public static let layoutSpeechFoot: CGFloat = 22
         public static let containerNarrowest: CGFloat = 160
         public static let containerNarrow: CGFloat = 320
         public static let containerCardsTwo: CGFloat = 608

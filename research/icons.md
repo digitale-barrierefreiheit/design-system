@@ -89,7 +89,7 @@ Rules:
 
 ### 2.5 Tooltips
 
-For icon-only buttons the tooltip shows the accessible name. It opens on hover **and** keyboard focus, closes with Esc, stays while the pointer moves onto it, holds no interactive content and never holds information that exists nowhere else ([Higley, "Tooltips in the time of WCAG 2.1"](https://sarahmhigley.com/writing/tooltips-in-wcag-21/); WCAG 1.4.13). On touch screens tooltips don't exist. That is one more reason to keep the closed list short.
+For icon-only buttons the tooltip shows the accessible name. It opens on hover **and** keyboard focus, closes with Esc, stays while the pointer moves onto it, holds no interactive content and never holds information that exists nowhere else ([Higley, "Tooltips in the time of WCAG 2.1"](https://sarahmhigley.com/writing/tooltips-in-wcag-21/); WCAG 1.4.13). On touch screens websites have no tooltips; in Android apps a long press shows them ([overlays.md](overlays.md), section 6). That is one more reason to keep the closed list short.
 
 ### 2.6 Size, alignment and stroke weight
 

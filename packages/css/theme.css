@@ -130,9 +130,13 @@
   --spacing-gutter: var(--dbf-layout-gutter);
   --spacing-section: var(--dbf-layout-section);
   --spacing-card: var(--dbf-layout-card);
+  --spacing-dialog: var(--dbf-layout-dialog);
+  --spacing-speech-foot: var(--dbf-layout-speech-foot);
   --container-page: var(--dbf-layout-page-max);
   --container-page-wide: var(--dbf-layout-page-max-wide);
   --container-narrowest: 10rem;
+  --container-tight: 12rem;
+  --container-low: 24rem;
   --container-narrow: 20rem;
   --container-segments-two: 20rem;
   --container-segments-three: 30rem;
@@ -189,6 +193,7 @@
   --color-emphasis-shadow: var(--dbf-color-role-emphasis-shadow);
   --color-shadow: var(--dbf-color-role-shadow);
   --color-border-control: var(--dbf-color-role-border-control);
+  --color-backdrop: var(--dbf-color-role-backdrop);
   --color-action: var(--dbf-color-role-action);
   --color-action-hover: var(--dbf-color-role-action-hover);
   --color-on-action: var(--dbf-color-role-on-action);
@@ -262,6 +267,7 @@
   --dbf-color-role-emphasis-shadow: var(--dbf-color-neutral-200);
   --dbf-color-role-shadow: var(--dbf-color-neutral-200);
   --dbf-color-role-border-control: var(--dbf-color-neutral-600);
+  --dbf-color-role-backdrop: var(--dbf-color-blue-950);
   --dbf-color-role-action: var(--dbf-color-blue-700);
   --dbf-color-role-action-hover: var(--dbf-color-blue-800);
   --dbf-color-role-on-action: var(--dbf-color-neutral-0);
@@ -363,6 +369,7 @@
   --dbf-color-role-emphasis-shadow: var(--dbf-color-blue-800);
   --dbf-color-role-shadow: var(--dbf-color-neutral-800);
   --dbf-color-role-border-control: var(--dbf-color-neutral-400);
+  --dbf-color-role-backdrop: var(--dbf-color-blue-950);
   --dbf-color-role-action: var(--dbf-color-blue-300);
   --dbf-color-role-action-hover: var(--dbf-color-blue-200);
   --dbf-color-role-on-action: var(--dbf-color-neutral-950);
@@ -379,8 +386,8 @@
   --dbf-color-role-ornament-text: var(--dbf-color-blue-300);
   --dbf-color-role-emphasis-ornament: var(--dbf-color-brand-yellow);
   --dbf-color-role-emphasis-ring: var(--dbf-color-blue-800);
-  --dbf-color-role-focus-inner: var(--dbf-color-brand-yellow);
-  --dbf-color-role-focus-outer: var(--dbf-color-neutral-950);
+  --dbf-color-role-focus-inner: var(--dbf-color-neutral-950);
+  --dbf-color-role-focus-outer: var(--dbf-color-brand-yellow);
   --dbf-color-role-focus-in-text: var(--dbf-color-brand-yellow);
   --dbf-color-role-on-focus-in-text: var(--dbf-color-neutral-950);
   --dbf-color-role-emphasis-text: var(--dbf-color-neutral-0);
@@ -467,6 +474,7 @@
   --dbf-color-role-emphasis-shadow: var(--dbf-color-neutral-200);
   --dbf-color-role-shadow: var(--dbf-color-neutral-200);
   --dbf-color-role-border-control: var(--dbf-color-neutral-600);
+  --dbf-color-role-backdrop: var(--dbf-color-blue-950);
   --dbf-color-role-action: var(--dbf-color-blue-700);
   --dbf-color-role-action-hover: var(--dbf-color-blue-800);
   --dbf-color-role-on-action: var(--dbf-color-neutral-0);
@@ -535,6 +543,7 @@
   --dbf-color-role-emphasis-shadow: var(--dbf-color-neutral-200);
   --dbf-color-role-shadow: var(--dbf-color-neutral-200);
   --dbf-color-role-border-control: var(--dbf-color-neutral-800);
+  --dbf-color-role-backdrop: var(--dbf-color-blue-950);
   --dbf-color-role-action: var(--dbf-color-blue-800);
   --dbf-color-role-action-hover: var(--dbf-color-blue-900);
   --dbf-color-role-on-action: var(--dbf-color-neutral-0);
@@ -603,6 +612,7 @@
   --dbf-color-role-emphasis-shadow: var(--dbf-color-blue-800);
   --dbf-color-role-shadow: var(--dbf-color-neutral-800);
   --dbf-color-role-border-control: var(--dbf-color-neutral-400);
+  --dbf-color-role-backdrop: var(--dbf-color-blue-950);
   --dbf-color-role-action: var(--dbf-color-blue-300);
   --dbf-color-role-action-hover: var(--dbf-color-blue-200);
   --dbf-color-role-on-action: var(--dbf-color-neutral-950);
@@ -619,8 +629,8 @@
   --dbf-color-role-ornament-text: var(--dbf-color-blue-300);
   --dbf-color-role-emphasis-ornament: var(--dbf-color-brand-yellow);
   --dbf-color-role-emphasis-ring: var(--dbf-color-blue-800);
-  --dbf-color-role-focus-inner: var(--dbf-color-brand-yellow);
-  --dbf-color-role-focus-outer: var(--dbf-color-neutral-950);
+  --dbf-color-role-focus-inner: var(--dbf-color-neutral-950);
+  --dbf-color-role-focus-outer: var(--dbf-color-brand-yellow);
   --dbf-color-role-focus-in-text: var(--dbf-color-brand-yellow);
   --dbf-color-role-on-focus-in-text: var(--dbf-color-neutral-950);
   --dbf-color-role-emphasis-text: var(--dbf-color-neutral-0);
@@ -671,6 +681,7 @@
   --dbf-color-role-emphasis-shadow: var(--dbf-color-blue-800);
   --dbf-color-role-shadow: var(--dbf-color-neutral-800);
   --dbf-color-role-border-control: var(--dbf-color-neutral-200);
+  --dbf-color-role-backdrop: var(--dbf-color-blue-950);
   --dbf-color-role-action: var(--dbf-color-blue-200);
   --dbf-color-role-action-hover: var(--dbf-color-blue-50);
   --dbf-color-role-on-action: var(--dbf-color-neutral-950);
@@ -687,8 +698,8 @@
   --dbf-color-role-ornament-text: var(--dbf-color-blue-200);
   --dbf-color-role-emphasis-ornament: var(--dbf-color-brand-yellow);
   --dbf-color-role-emphasis-ring: var(--dbf-color-blue-800);
-  --dbf-color-role-focus-inner: var(--dbf-color-brand-yellow);
-  --dbf-color-role-focus-outer: var(--dbf-color-neutral-950);
+  --dbf-color-role-focus-inner: var(--dbf-color-neutral-950);
+  --dbf-color-role-focus-outer: var(--dbf-color-brand-yellow);
   --dbf-color-role-focus-in-text: var(--dbf-color-brand-yellow);
   --dbf-color-role-on-focus-in-text: var(--dbf-color-neutral-950);
   --dbf-color-role-emphasis-text: var(--dbf-color-neutral-0);

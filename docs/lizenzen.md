@@ -46,7 +46,7 @@ Das gilt auch, wenn das Logo oder ein Motiv in einem Bild dieses Handbuchs zu se
 
 Logo, Name und Motive zeigen, dass etwas vom Verein kommt. Wer für den Verein gestaltet, verwendet sie nach den Regeln auf den Seiten [Logo](/marke/logo) und [Motive aus dem Logo](/marke/motive). Alle anderen fragen den Verein vorher: [verein@digitale-barrierefreiheit.org](mailto:verein@digitale-barrierefreiheit.org). Den Namen des Vereins darfst du ohne zu fragen nennen, etwa als Quelle. Deine Arbeit darf aber nicht so wirken, als käme sie vom Verein oder als würde er sie empfehlen.
 
-Das Symbol „Wichtig“ ist nach der Sprechblase gezeichnet, aber ein Symbol wie die anderen. Es steht unter der <span lang="en">MIT-</span>Lizenz.
+Das Symbol „Wichtig“ ist nach der Sprechblase gezeichnet, aber ein Symbol wie die anderen. Es steht unter der <span lang="en">MIT-</span>Lizenz. Dasselbe gilt für die Linien, mit denen das CSS-Paket den Fuß der Sprechblase nachzeichnet: um einen [Callout](/komponenten/callout) (Entscheidung D&#8209;094) und neben Zitaten (Vorschlag D&#8209;094).
 
 Das CSS-Paket zeigt den Ring aus dem Logo an zwei Stellen: im betonten Band (`.band-emphasis`) und im Button, während er lädt (`aria-busy`). Dieser Ring steht nicht unter der <span lang="en">MIT-</span>Lizenz. Du darfst ihn trotzdem als Teil des Pakets verwenden und weitergeben, auch wenn du nicht für den Verein gestaltest. Dabei muss seine Datei unverändert bleiben, und der Ring darf nur an diesen beiden Stellen erscheinen (Entscheidung D&#8209;063). Außerhalb des Pakets bleibt der Ring dem Verein vorbehalten wie alle Motive.
 

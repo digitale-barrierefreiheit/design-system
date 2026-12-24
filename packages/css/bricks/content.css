@@ -38,8 +38,9 @@
      set a word and an element inside it apart, such as „Autor:innen“ and its drawn colon. */
   .kicker {
     @apply relative m-0 ps-11 text-small font-semibold tracking-caps uppercase text-text;
-    /* In a window narrower than 20 rem the stripe stands above the words, which need the line. */
-    @apply max-narrow:ps-0 max-narrow:pt-[1lh];
+    /* In a window narrower than 20 rem the stripe stands above the words, which need the line, and the capitals
+       lose their extra spacing: „Barrierefreiheit“ stays whole on more phones (D-092). */
+    @apply max-narrow:ps-0 max-narrow:pt-[1lh] max-narrow:tracking-normal;
     font-feature-settings: var(--dbf-font-feature-screen-text), 'case' 1;
 
     &::before {
@@ -50,8 +51,10 @@
     }
   }
 
+  /* As large as a heading of level 4: on a phone at 200 % text as large as the text below it, or it would be
+     larger there than the headings of the sections (D-092). */
   .lead {
-    @apply text-lead leading-lead font-normal max-w-reading;
+    @apply heading-4 leading-lead font-normal max-w-reading max-narrow:leading-body;
   }
 
   /* Text is limited to a readable measure; examples, tables, code and lists with a class of their
@@ -64,7 +67,9 @@
       @apply max-w-reading;
     }
 
-    & > * + * {
+    /* What lies above the page, such as a dialog, is no part of the text: its margins say where it stands in the
+       window. */
+    & > * + :where(:not(dialog, [popover])) {
       @apply mt-5;
     }
 
@@ -84,13 +89,21 @@
       @apply mt-8 mb-0 max-narrow:mt-6;
     }
 
-    & > :is(h2, h3, h4) + * {
+    & > :is(h2, h3, h4) + :where(:not(dialog, [popover])) {
       @apply mt-4;
     }
 
     /* Any closer, a part right below the title of its chapter would read like a second line of that title. */
     & > :is(h2 + h3, h3 + h4) {
       @apply mt-6;
+    }
+
+    /* In a narrow window a heading also stands closer to its text, or it would float between two passages. It
+       takes that room back itself: the text keeps its margin, and with it the place of its reader. */
+    @variant max-narrow {
+      & > :is(h2, h3, h4):not(:has(+ :is(h3, h4, .tabs, .table-scroll))) {
+        @apply -mb-1.5;
+      }
     }
 
     /* Any closer, the bar of the chosen tab would look like the underline of the heading. */
@@ -104,8 +117,10 @@
       @apply mt-1;
     }
 
+    /* In a very narrow column the bullets stand right at the edge of the text. Numbers of two digits keep their
+       room. */
     & ul:not([class]) {
-      @apply list-disc ps-6 space-y-2;
+      @apply bullet-indent list-disc space-y-2;
     }
 
     & ol:not([class]) {
@@ -153,8 +168,7 @@
   }
 
   .key-figure-value {
-    @apply m-0 text-heading font-bold leading-none tracking-display;
-    font-size: clamp(var(--dbf-text-size-min-figure), 2rem + 3vw, var(--dbf-text-size-figure));
+    @apply m-0 figure-size text-heading font-bold leading-none tracking-display;
     font-variant-numeric: tabular-nums lining-nums;
 
     &::after {
@@ -191,7 +205,11 @@
 
     & blockquote {
       @apply m-0 font-semibold leading-heading text-heading tracking-display;
-      font-size: clamp(var(--dbf-text-size-min-h3), 1rem + 1.6vw, var(--dbf-text-size-quotation));
+      /* In a narrow window as large as a heading of level 3 (`heading-3`, D-092) */
+      font-size: min(
+        clamp(var(--dbf-text-size-min-h3), 1rem + 1.6vw, var(--dbf-text-size-quotation)),
+        max(var(--dbf-text-size-least-h3), var(--dbf-text-size-share-h3) * 100vw)
+      );
     }
 
     & blockquote p {
@@ -212,8 +230,13 @@
       counter-increment: step;
     }
 
+    /* In a window narrower than 20 rem no larger than the number of a key figure (`figure-size`, D-092) */
     & > li::before {
-      @apply text-h2 font-bold leading-none text-ornament-text sm:row-span-2;
+      @apply font-bold leading-none text-ornament-text sm:row-span-2;
+      font-size: min(
+        var(--dbf-text-size-h2),
+        max(var(--dbf-text-size-least-display), var(--dbf-text-size-share-display) * 100vw)
+      );
       content: counter(step);
       content: counter(step) / '';
       font-variant-numeric: tabular-nums;
@@ -221,7 +244,7 @@
   }
 
   .step-title {
-    @apply m-0 text-lead font-semibold text-heading;
+    @apply m-0 heading-4 font-semibold text-heading;
   }
 
   .step-text {
@@ -241,7 +264,7 @@
     }
 
     & dt {
-      @apply m-0 text-lead font-semibold;
+      @apply m-0 heading-4 font-semibold;
     }
 
     & dd {
@@ -287,8 +310,8 @@
    * smaller symbol keeps its strokes in balance with them. Links with a class of their own (buttons,
    * navigation) keep the default size.
    */
-  :where(p, li, dd, td, figcaption) > .icon,
-  :where(p, li, dd, td, figcaption) > :where(a:not([class])) > .icon {
+  :where(p, li, dd, td, th, figcaption) > .icon,
+  :where(p, li, dd, td, th, figcaption) > :where(a:not([class])) > .icon {
     inline-size: calc(var(--dbf-icon-scale-inline) * 1em);
     block-size: calc(var(--dbf-icon-scale-inline) * 1em);
   }
@@ -370,7 +393,7 @@
    * every list whose items are each one link.
    */
   .link-list {
-    @apply list-disc ps-6 space-y-2 max-w-reading;
+    @apply bullet-indent list-disc space-y-2 max-w-reading;
 
     & > li::marker {
       @apply text-ornament;

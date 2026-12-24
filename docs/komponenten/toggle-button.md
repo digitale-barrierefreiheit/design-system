@@ -56,7 +56,7 @@ Soll kein Häkchen erscheinen, gibst du jedem Toggle Button die Zusatzklasse `.t
 
 ### Nur Symbol
 
-Ohne Wort dürfen nur wenige Symbole stehen, etwa „Schließen“ und „Suchen“ (Entscheidung D&#8209;048). Ein Toggle Button nur mit Symbol braucht deshalb eine Ausnahme, über die der Verein entscheidet. Sein Name steht dann als versteckter Text im Label. Ein Tooltip zeigt ihn, wenn der Zeiger auf dem Toggle Button ruht oder der Fokus dort liegt.
+Ohne Wort dürfen nur wenige Symbole stehen, etwa „Schließen“ und „Suchen“ (Entscheidung D&#8209;048). Ein Toggle Button nur mit Symbol braucht deshalb eine Ausnahme, über die der Verein entscheidet. Sein Name steht dann als versteckter Text im Label. Ein [Tooltip](/komponenten/tooltip) zeigt ihn, wenn der Zeiger auf dem Toggle Button ruht oder der Fokus dort liegt.
 
 Bisher gibt es eine solche Ausnahme: den [Umschalter für den hellen und dunklen Modus](/marke/farben#schalter-fur-den-hellen-und-dunklen-modus), einen Segmented Button nur mit Symbolen (Entscheidung D&#8209;075).
 
@@ -176,7 +176,7 @@ Im Druck werden Toggle Buttons ausgeblendet wie Buttons, denn auf Papier kann ma
 | Taste | Wirkung |
 | --- | --- |
 | Tabulatortaste | Fokus auf den nächsten Toggle Button |
-| Umschalt+Tabulatortaste | Fokus zurück auf den vorigen |
+| Umschalt+<wbr>Tabulatortaste | Fokus zurück auf den vorigen |
 | Leertaste | Schaltet ihn ein oder aus |
 | Eingabetaste | Schaltet ihn ein oder aus, wie bei einem Button. Dafür sorgt ein Skript (siehe [Eingabetaste](#eingabetaste)). |
 
@@ -247,7 +247,7 @@ Jeder Toggle Button ist eine Trefferfläche von mindestens 44&#8239;×&#8239;44&
 | Eingeschaltet: Fläche nicht verfügbar `neutral-600` neben Fläche verfügbar `blue-700` | hell | 1,5&#8239;:&#8239;1 | keine, der Hilfetext nennt den Unterschied |
 | Eingeschaltet: Fläche nicht verfügbar `neutral-500` neben Fläche verfügbar `blue-300` | dunkel | 2,0&#8239;:&#8239;1 | keine, der Hilfetext nennt den Unterschied |
 
-Die Werte beziehen sich auf den Hintergrund der Seite. Toggle Buttons stehen nur dort, nie auf einem Band oder in einer [Notice](/komponenten/notice), denn dort setzen die Flächen ihre Farbrollen neu.
+Die Werte beziehen sich auf den Hintergrund der Seite. Toggle Buttons stehen nur dort oder in einem [Dialog](/komponenten/dialog) (Vorschlag D&#8209;094). Auf einem Band oder in einer [Notice](/komponenten/notice) stehen sie nie, denn dort setzen die Flächen ihre Farbrollen neu.
 
 ### Angestrebte Erfolgskriterien
 
@@ -602,7 +602,7 @@ Mehr zu Tokens und Farbrollen auf der Seite [Design-Tokens](/digital/tokens).
 - [Button](/komponenten/button) – löst eine Aktion aus und bleibt nicht eingeschaltet
 - [Checkbox](/komponenten/checkbox) – für lange Antworten, Antworten mit Hilfetext und Einwilligungen
 - [Switch](/komponenten/switch){lang=en} – schaltet eine Einstellung ein und aus, mit einem Knopf, der hin- und hergleitet
-- Tooltip – zeigt den Namen eines Symbols ohne Wort (geplant)
+- [Tooltip](/komponenten/tooltip) – zeigt den Namen eines Symbols ohne Wort
 - [Alle Komponenten](/komponenten/) – Übersicht mit dem Status jeder Komponente
 
 ## Quellen

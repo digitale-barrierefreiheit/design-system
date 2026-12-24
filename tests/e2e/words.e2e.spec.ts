@@ -226,7 +226,7 @@ test('a punctuation mark after a link with a symbol stays on the line of the lin
       await page.setViewportSize({ width, height: 900 })
       const marks = await page.evaluate(() => {
         const found: { link: string; alone: boolean }[] = []
-        for (const link of document.querySelectorAll('main :is(p, li, td, figcaption) > a:is(.file-link, .link-external)')) {
+        for (const link of document.querySelectorAll('main :is(p, li, td, th, figcaption) > a:is(.file-link, .link-external)')) {
           const next = link.nextSibling
           if (!(next instanceof Text) || !/^[.,;:!?)“]/.test(next.data)) continue
           const range = document.createRange()

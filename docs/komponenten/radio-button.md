@@ -74,7 +74,7 @@ Ein Beispiel steht oben auf jeder Seite dieses Handbuchs: der [Umschalter für d
 
 Die Möglichkeiten stehen immer untereinander, auch wenn es nur zwei kurze sind. Nebeneinander verrutschen sie bei 200&#8239;% Text, und welcher Kreis zu welchen Wörtern gehört, ist dann schwer zu sehen. Eine Möglichkeit ist nur so breit wie ihre Wörter. Die Schrift der Beschriftung ist so groß wie der Fließtext, 18&#8239;px.
 
-Wie ein Formular steht auch eine Gruppe nur auf dem Hintergrund der Seite, mit mindestens 1,25&#8239;rem Platz davor für die Leiste (siehe [Größen und Abstände des Text Fields](/komponenten/text-field#größen-und-abstände)).
+Eine Gruppe steht nur auf dem Hintergrund der Seite, in einem [Dialog](/komponenten/dialog) oder in einem [Popover](/komponenten/popover) (Vorschlag D&#8209;094). Vor ihr bleibt genug Platz für die Leiste, die bei einem Fehler erscheint (siehe [Größen und Abstände des Text Fields](/komponenten/text-field#größen-und-abstände)).
 
 ## Zustände
 
@@ -82,7 +82,7 @@ Wie ein Formular steht auch eine Gruppe nur auf dem Hintergrund der Seite, mit m
 | --- | --- |
 | Normal | Kreis in der Farbe der Seite mit einem Rahmen in Neutral 600, im dunklen Modus Neutral 400 |
 | Zeiger darüber | Der Rahmen nimmt die Textfarbe an. Ist der Radio Button ausgewählt, werden Rahmen und Punkt dunkler: Blau 800, im dunklen Modus heller: Blau 200. Mit [mehr Kontrast](/marke/farben#mehr-kontrast) wird der Rahmen außerdem nach außen doppelt so breit (Vorschlag D&#8209;088). Nur bei Geräten mit Maus. |
-| Fokus | Der Fokusrahmen um den Kreis, wie bei Buttons und Links: eine dunkle Linie mit gelbem Saum, im dunklen Modus umgekehrt. In den Kontrastmodi von Windows eine Linie in der Hervorhebungsfarbe des Systems, 2&#8239;px vom Kreis entfernt (Entscheidung D&#8209;067). |
+| Fokus | Der Fokusrahmen um den Kreis, wie bei Buttons: eine dunkle Linie mit gelbem Saum. In den Kontrastmodi von Windows eine Linie in der Hervorhebungsfarbe des Systems, 2&#8239;px vom Kreis entfernt (Entscheidung D&#8209;067). |
 | Ausgewählt | Rahmen und Punkt in der Farbe für Aktionen, Blau 700, im dunklen Modus Blau 300. Dazwischen bleibt die Farbe der Seite. |
 | Fehler | Leiste und Fehlermeldung an der Gruppe. Die Kreise bleiben, wie sie sind. |
 | Nicht verfügbar | Kreis mit einer Fläche in Neutral 100 und einem Rahmen in Neutral 300, im dunklen Modus Neutral 900 und Neutral 700. Ausgewählt zeigt er seinen Punkt in der Farbe für Nebentext (Neutral 700, im dunklen Modus Neutral 300). Die Beschriftung steht in der Farbe für Nebentext, ein Hilfetext zur Möglichkeit sagt, warum. Unter dem Mauszeiger ändert sich nichts. |
@@ -92,7 +92,7 @@ Wie ein Formular steht auch eine Gruppe nur auf dem Hintergrund der Seite, mit m
 
 <figure class="example"><div class="example-stage" inert><fieldset class="field-group" role="radiogroup" aria-required="true" aria-invalid="false"><legend class="field-legend">Wie nimmst du an der Mitgliederversammlung teil?</legend><div class="field-choices"><label class="field-choice"><input class="field-radio demo-focus" type="radio" name="teilnahme-fokus" value="vor-ort">Vor Ort</label></div></fieldset></div><figcaption class="example-caption">Der Kreis zeigt den Fokusrahmen dauerhaft, auch im Druck.<span class="example-on-screen"> An den Radio Buttons der anderen Beispiele siehst du ihn mit der Tabulatortaste.</span></figcaption></figure>
 
-Erfolgskriterium 2.4.13 „Fokus-Aussehen“ verlangt einen Fokusrahmen, der mindestens so viel Fläche bedeckt wie ein Rahmen von 2&#8239;px um das Bedienelement. Als Bedienelement werten wir den Kreis, denn er hat den Fokus. Ein solcher Rahmen hätte etwa 151&#8239;px², schon die innere Linie des Fokusrahmens bedeckt etwa 254&#8239;px².
+Erfolgskriterium 2.4.13 „Fokus-Aussehen“ verlangt einen Fokusrahmen, der mindestens so viel Fläche bedeckt wie ein Rahmen von 2&#8239;px um das Bedienelement. Als Bedienelement werten wir den Kreis, denn er hat den Fokus. Ein solcher Rahmen hätte etwa 151&#8239;px². Im hellen Modus bedeckt schon die dunkle Linie etwa 254&#8239;px², im dunklen der gelbe Saum etwa 311&#8239;px².
 
 ### Nicht verfügbar
 
@@ -119,7 +119,7 @@ Im Druck bleibt der Kreis weiß, mit einem grauen Rahmen (Neutral 600). Ausgewä
 | Taste | Wirkung |
 | --- | --- |
 | Tabulatortaste | Fokus in die Gruppe: auf die ausgewählte Möglichkeit, sonst auf die erste, die verfügbar ist. Drückst du sie noch einmal, verlässt der Fokus die Gruppe. |
-| Umschalt+Tabulatortaste | Fokus von hinten in die Gruppe: auf die ausgewählte Möglichkeit, sonst auf die letzte, die verfügbar ist |
+| Umschalt+<wbr>Tabulatortaste | Fokus von hinten in die Gruppe: auf die ausgewählte Möglichkeit, sonst auf die letzte, die verfügbar ist |
 | Pfeiltasten | Fokus zur nächsten oder vorigen Möglichkeit, die verfügbar ist. Sie ist damit auch ausgewählt. Nach der letzten kommt wieder die erste. |
 | Leertaste | Wählt die Möglichkeit mit dem Fokus aus, wenn noch keine ausgewählt ist |
 
@@ -164,7 +164,7 @@ Jede Möglichkeit ist eine Trefferfläche von mindestens 44&#8239;px Höhe. Mit 
 | Nicht verfügbar: Rahmen `neutral-300` auf Weiß `neutral-0` | hell | 1,9&#8239;:&#8239;1 | keine (ausgenommen) |
 | Nicht verfügbar: Rahmen `neutral-700` auf `neutral-950` | dunkel | 2,3&#8239;:&#8239;1 | keine (ausgenommen) |
 
-Hilfetext und Fehlermeldung haben die Kontraste des Text Fields. Die Werte beziehen sich auf den Hintergrund der Seite, denn nur dort stehen Gruppen. Dass eine Möglichkeit nicht verfügbar ist, zeigen ihre Farben, und ihr Hilfetext sagt es in Worten.
+Hilfetext und Fehlermeldung haben die Kontraste des Text Fields. Die Werte beziehen sich auf den Hintergrund der Seite. Dass eine Möglichkeit nicht verfügbar ist, zeigen ihre Farben, und ihr Hilfetext sagt es in Worten.
 
 ### Angestrebte Erfolgskriterien
 

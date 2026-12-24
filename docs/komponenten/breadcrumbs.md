@@ -53,10 +53,10 @@ Manche Websites zeigen den Weg auf dem Smartphone nur zum Teil, und dafür gibt 
 | Schrift | 16&#8239;px (Vorschlag), etwas kleiner als der Text der Seite |
 | Trefferfläche einer Stufe | mindestens 44&#8239;×&#8239;44&#8239;px |
 | Symbol | 1,25&#8209;mal so groß wie die Schrift, also 20&#8239;px |
-| Abstand zwischen Winkel und Wörtern | 12&#8239;px auf beiden Seiten |
+| Abstand zwischen Symbol und Wörtern | 12&#8239;px auf beiden Seiten |
 | Abstand zwischen zwei Zeilen | 8&#8239;px zwischen den Trefferflächen |
 
-Alles wächst mit der Schrift. Passt bei stark vergrößerter Schrift nur noch wenig in eine Zeile, bekommt jede Stufe ihre eigene (Vorschlag). Das Symbol steht dann im Rand neben der Zeile, damit die Wörter den ganzen Platz haben (Vorschlag). Dafür brauchen Breadcrumbs an ihrem Anfang mindestens 1,25&#8239;rem Rand (Vorschlag).
+Alles wächst mit der Schrift. Passt bei stark vergrößerter Schrift nur noch wenig in eine Zeile, bekommt jede Stufe ihre eigene (Vorschlag). Ab der zweiten beginnt jede Stufe mit dem Symbol (Vorschlag D&#8209;092). Zwischen Symbol und Wörtern bleiben dann nur 0,5 statt 0,75&#8239;rem frei (Vorschlag D&#8209;092). So haben die Wörter mehr Platz.
 
 ## Zustände
 

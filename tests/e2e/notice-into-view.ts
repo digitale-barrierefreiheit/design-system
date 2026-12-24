@@ -4,7 +4,9 @@
  *
  * @module
  */
-import { expect, type Page } from '@playwright/test'
+import { expect, type Locator, type Page } from '@playwright/test'
+import { DIALOG_OPENS, DOUBLE_CLICK, holdEnter, withoutFocusByClick } from './above-page'
+import { tabKey } from './manual-navigation'
 import { openWithStyles, samples } from './samples'
 
 /**
@@ -489,4 +491,222 @@ export async function checkReturnedFocus(page: Page): Promise<void> {
       ratio: 0.99,
     })
   }
+}
+
+/** A question in a dialog, and the region for the notice below the button that opens it. */
+const QUESTION = `
+  <div style="block-size: 90rem"></div>
+  ${samples('komponenten/dialog', 'html')[0].replace('<dialog', '<div role="status"></div>$&')}
+  <div style="block-size: 90rem"></div>`
+
+/** What a page around the script does: it closes the dialog and then says that the action has worked. */
+const ANSWER = `
+  document.querySelector('dialog form').addEventListener('submit', (event) => {
+    if (event.submitter.formMethod === 'dialog') return
+    event.preventDefault()
+    event.target.closest('dialog').close()
+    const region = document.querySelector('[role="status"]')
+    region.innerHTML = '<div class="notice notice-success"><p class="notice-label">Erledigt</p>' +
+      '<p class="notice-title">Der Entwurf ist gelöscht.</p></div>'
+    scrollToNotice(region.firstElementChild)
+  })`
+
+/**
+ * Answers the question in a dialog. The button that has been pressed is gone with the dialog, so the page shows
+ * the one that has opened it, together with the notice – also where somebody has scrolled the page behind the
+ * dialog, as Firefox lets people do, and where a click gives no button the focus, as in Safari.
+ */
+export async function checkAnsweredDialog(page: Page): Promise<void> {
+  const [toView] = samples('komponenten/notice', 'js')
+  const [opens] = samples('komponenten/dialog', 'js')
+  await openWithStyles(page, `${QUESTION}<script>${toView}${opens}${ANSWER}</script>`)
+  const button = page.locator('[command="show-modal"]')
+  const notice = page.locator('.notice')
+  for (const isSafari of [false, true])
+    for (const scrolled of [0, 900, -900]) {
+      await page.reload()
+      if (isSafari) await withoutFocusByClick(page)
+      await button.scrollIntoViewIfNeeded()
+      await settled(page)
+      await button.click()
+      await page.waitForTimeout(DIALOG_OPENS)
+      await page.evaluate((by) => scrollBy({ top: by, behavior: 'instant' }), scrolled)
+      await page.locator('dialog .button').click()
+      const name = `${scrolled} px further${isSafari ? ', without the focus of a click' : ''}`
+      await expect(page.locator('dialog'), name).toBeHidden()
+      await expect(button, name).toBeFocused()
+      await expect(button, name).toBeInViewport({ ratio: 0.99 })
+      await expect(notice, name).toBeInViewport({ ratio: 0.99 })
+    }
+}
+
+/** The sample of the page: a list in which a notice stands in the place of an entry, and the hidden line after it. */
+const DELETED = samples('komponenten/notice', 'html').find((sample) =>
+  sample.includes('Rückgängig machen'),
+)!
+
+/** A list of files longer than a window, each with a link that opens it and a button that deletes it. */
+const FILES = `
+  <div style="block-size: 60rem"></div>
+  <h2>Deine Dateien</h2>
+  <ul role="list">${Array.from(
+    { length: 20 },
+    (_, n) =>
+      `<li><a href="/datei-${n + 1}">Datei ${n + 1}</a> <button type="button" class="button-quiet" aria-label="Datei ${n + 1} löschen">Löschen</button></li>`,
+  ).join('')}</ul>
+  ${DELETED.split('</ul>')[1]}
+  <div style="block-size: 60rem"></div>`
+
+/** What a page around the function does: it deletes, and shows the notice once the server has answered. */
+const DELETE = `
+  window.done = []
+  document.querySelector('ul').addEventListener('click', ({ target }) => {
+    const link = target.closest('a')
+    if (link) return done.push(link.textContent + ' opened')
+    const name = target.getAttribute('aria-label')?.replace(' löschen', '')
+    if (!name) return
+    done.push(name + ' deleted')
+    const holder = document.createElement('template')
+    holder.innerHTML = ${JSON.stringify(DELETED)}.replace('Einladung zum Vortrag', name)
+    const notice = holder.content.querySelector('.notice')
+    notice.querySelector('button').addEventListener('click', () => done.push(name + ' taken back'))
+    const show = () => replaceWithNotice(target.closest('li'), notice)
+    if (window.answersAfter) setTimeout(show, answersAfter)
+    else show()
+  })
+  document.querySelector('ul').addEventListener('click', (event) => {
+    if (event.target.closest('a')) event.preventDefault()
+  })`
+
+/**
+ * Checks what happens when a button disappears together with the entry that it has deleted: a notice stands in the
+ * place of the entry, nothing jumps, and the focus goes to its title, from which the Tab key leads to „Rückgängig
+ * machen“ and to the next entry. That button brings the entry back, and the focus to its title. Neither the second click
+ * of a double click nor an Enter key that somebody holds does anything to what lies there then. A focus that people have
+ * moved on stays where it is, and then a hidden line says to screen readers what has happened. Every notice stays, also
+ * when more entries go.
+ *
+ * @param page - A page of the manual; the check opens pages of its own in it.
+ */
+export async function checkDeletedEntry(page: Page): Promise<void> {
+  const [toView, inPlace] = samples('komponenten/notice', 'js')
+  expect(inPlace, 'the function of the page').toContain('replaceWithNotice')
+  await openWithStyles(page, `${FILES}<script>${toView}${inPlace}${DELETE}</script>`)
+  const entry = (number: number) => page.locator('li').nth(number - 1)
+  const button = (number: number) => page.getByRole('button', { name: `Datei ${number} löschen` })
+  const title = (number: number) =>
+    page.getByRole('heading', {
+      name: new RegExp(`^Erledigt ?: Die Datei „Datei ${number}“ ist gelöscht`),
+    })
+  const undo = page.getByRole('button', { name: 'Rückgängig machen' })
+  const done = () => page.evaluate('done')
+  const line = page.getByRole('status')
+  /** Opens the page anew, with the middle of an entry at a share of the height of the window. */
+  const open = async (number: number, share: number): Promise<void> => {
+    await page.reload()
+    await page.evaluate(() => document.fonts.ready)
+    await entry(number).evaluate((element, share) => {
+      const { top, height } = element.getBoundingClientRect()
+      scrollBy({ top: top + height / 2 - innerHeight * share, behavior: 'instant' })
+    }, share)
+    await settled(page)
+  }
+  const place = async (number: number): Promise<number[]> => [
+    await entry(number).evaluate((element) => Math.round(element.getBoundingClientRect().top)),
+    await page.evaluate(() => Math.round(scrollY)),
+  ]
+  const middleOf = async (element: Locator): Promise<[number, number]> => {
+    const { x, y, width, height } = (await element.boundingBox())!
+    return [x + width / 2, y + height / 2]
+  }
+  const tab = tabKey(page)
+
+  for (const [width, height] of [
+    [1280, 720],
+    [360, 640],
+  ]) {
+    await page.setViewportSize({ width, height })
+    for (const way of ['the pointer', 'the Enter key'] as const) {
+      const where = `with ${way} at ${width} × ${height}`
+      await open(15, 0.4)
+      const before = await place(15)
+      if (way === 'the pointer') await page.mouse.click(...(await middleOf(button(15))))
+      else {
+        await button(15).focus()
+        await page.keyboard.press('Enter')
+      }
+      await expect(title(15), `the focus after deleting ${where}`).toBeFocused()
+      await expect(line, 'what the focus says already').toBeEmpty()
+      await expect(page.locator('.notice'), `the notice ${where}`).toBeInViewport({ ratio: 0.99 })
+      expect(await place(15), `its place and that of the page ${where}`).toEqual(before)
+      await page.keyboard.press(tab)
+      await expect(undo, `the first Tab key ${where}`).toBeFocused()
+      await page.keyboard.press(tab)
+      await expect(entry(16).getByRole('link'), `the second Tab key ${where}`).toBeFocused()
+      await undo.focus()
+      await page.waitForTimeout(DOUBLE_CLICK)
+      if (way === 'the pointer') await page.mouse.click(...(await middleOf(undo)))
+      else await page.keyboard.press('Enter')
+      const link = entry(15).getByRole('link', { name: 'Datei 15' })
+      await expect(link, `the focus after taking back ${where}`).toBeFocused()
+      await expect(link, `the entry ${where}`).toBeInViewport({ ratio: 0.99 })
+      await expect(page.locator('.notice'), `after taking back ${where}`).toHaveCount(0)
+      expect(await done(), where).toEqual(['Datei 15 deleted', 'Datei 15 taken back'])
+    }
+
+    // Near the lower edge the page scrolls as the notice appears, so that something else lies under the pointer.
+    for (const share of [0.4, 0.9]) {
+      const where = `at ${share * 100} % of ${width} × ${height}`
+      await open(15, share)
+      await page.mouse.dblclick(...(await middleOf(button(15))))
+      await expect(title(15), `the focus after a double click ${where}`).toBeFocused()
+      await expect(page.locator('.notice'), where).toBeInViewport({ ratio: 0.99 })
+      await page.waitForTimeout(DOUBLE_CLICK)
+      expect(await done(), `a double click ${where}`).toEqual(['Datei 15 deleted'])
+      await page.mouse.dblclick(...(await middleOf(undo)))
+      await expect(entry(15).getByRole('link'), where).toBeFocused()
+      await page.waitForTimeout(DOUBLE_CLICK)
+      expect(await done(), `a double click on the way back ${where}`).toEqual([
+        'Datei 15 deleted',
+        'Datei 15 taken back',
+      ])
+    }
+  }
+
+  await open(15, 0.4)
+  await button(15).focus()
+  await holdEnter(page)
+  await page.keyboard.press(tab)
+  await expect(undo).toBeFocused()
+  await holdEnter(page)
+  await expect(entry(15).getByRole('link')).toBeFocused()
+  expect(await done(), 'while somebody holds the Enter key').toEqual([
+    'Datei 15 deleted',
+    'Datei 15 taken back',
+  ])
+
+  await open(15, 0.4)
+  await page.evaluate('answersAfter = 300')
+  await button(15).focus()
+  await page.keyboard.press('Enter')
+  await page.keyboard.press(tab)
+  await expect(page.locator('.notice'), 'after a late answer').toHaveCount(1)
+  await expect(entry(16).getByRole('link'), 'to which people have gone on').toBeFocused()
+  await expect(line, 'for people who have gone on').toHaveText(
+    'Erledigt: Die Datei „Datei 15“ ist gelöscht.',
+  )
+  await page.waitForTimeout(DOUBLE_CLICK)
+  await undo.click()
+  await expect(line, 'once the entry is back').toBeEmpty()
+
+  await open(15, 0.4)
+  await withoutFocusByClick(page)
+  for (const number of [15, 16, 17]) {
+    await button(number).click()
+    await expect(title(number), 'after a click that has not focused the button').toBeFocused()
+    await page.waitForTimeout(DOUBLE_CLICK)
+  }
+  await undo.first().click()
+  await expect(entry(15).getByRole('link'), 'the first one of three').toBeFocused()
+  await expect(page.locator('.notice'), 'the others stay').toHaveCount(2)
 }

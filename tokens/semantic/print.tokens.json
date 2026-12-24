@@ -88,6 +88,14 @@
       "border-control": {
         "$value": "{color.neutral.600}"
       },
+      "backdrop": {
+        "$value": "{color.blue.950}",
+        "$extensions": {
+          "org.digitale-barrierefreiheit": {
+            "platforms": ["web"]
+          }
+        }
+      },
       "action": {
         "$value": "{color.neutral.0}"
       },

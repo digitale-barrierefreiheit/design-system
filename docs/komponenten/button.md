@@ -66,6 +66,8 @@ Die Rundung zeigt, wohin eine Aktion führt. Für die meisten Aktionen ist das v
 | Zurück | `.button-backward` | Am Anfang abgerundet; beim Aufruf zeigt der Pfeil zurück und steht vor dem Text | Schritte zurück, etwa „Zurück zu deinen Angaben“ |
 | Ohne Richtung | `.button-nondirectional` | An beiden Enden abgerundet | Aktionen ohne Richtung, etwa „Filter zurücksetzen“ oder „Alle auswählen“. Nicht der Standard. |
 
+Buttons, die unter sich etwas aufklappen, haben gerade Ecken (Entscheidung D&#8209;064). Das gilt auch für den Button eines [Popovers](/komponenten/popover) (Vorschlag D&#8209;094).
+
 <figure class="example"><div class="example-stage"><div class="stack"><div class="actions"><button type="button" class="button-secondary button-backward">Zurück zu deinen Angaben</button><button type="button" class="button">Weiter zur Übersicht</button></div><p><a class="call-to-action button-backward" href="/komponenten/">Zurück zu allen Komponenten</a></p><div class="actions"><button type="button" class="button-secondary button-nondirectional">Alle auswählen</button><button type="button" class="button-quiet button-nondirectional">Filter zurücksetzen</button></div></div></div><figcaption class="example-caption">Oben ein Schritt zurück und ein Schritt vor, in der Mitte ein Aufruf zurück mit Pfeil vor dem Text, unten zwei Buttons ohne Richtung.</figcaption></figure>
 
 ### Mit Symbol
@@ -110,6 +112,24 @@ Erzeugt die Seite die Datei erst, etwa aus den Eingaben in einem Formular, nimm 
 
 <figure class="example"><div class="example-stage"><p><a class="call-to-action file-link" href="https://digitale-barrierefreiheit.org/files/mitgliedsantrag.pdf">Mitgliedsantrag herunterladen <span class="file-link-details">(PDF, 96&#8239;KB)</span></a></p></div><figcaption class="example-caption">Ein Aufruf zu einer Datei: An der Stelle des Pfeils steht das Symbol „Herunterladen“.</figcaption></figure>
 
+### Symbol hinter dem letzten Wort oder am Ende
+
+Am Ende eines Aufrufs steht sein Symbol, zum Beispiel der Pfeil. Hat jemand die Schrift auf dem Smartphone verdoppelt, steht es direkt hinter dem letzten Wort (Entscheidung D&#8209;092). So bleiben lange Wörter eher ganz.
+
+Du kannst das Symbol auch bei so großer Schrift am Ende lassen (Entscheidung D&#8209;092). Dann stehen die Symbole mehrerer Aufrufe untereinander, aber die Wörter haben weniger Platz. Sinnvoll ist diese Form, wenn beide Punkte zutreffen (Vorschlag):
+
+- Mehrere Aufrufe stehen direkt untereinander.
+- Kein Wort darin hat mehr als neun Buchstaben. Solche Wörter bleiben auch bei doppelter Schrift fast immer ganz, wenn der Bildschirm mindestens 360&#8239;px breit ist.
+
+<figure class="example"><div class="example-stage" inert><div class="demo-columns"><div class="demo-column stack"><p class="example-side-title">Hinter dem letzten Wort</p><div class="demo-column-window demo-phone-with-large-text stack"><p><a class="call-to-action" href="/digital/praesentationen">Präsentationen gestalten</a></p><p><a class="call-to-action" href="/komponenten/">Komponenten ansehen</a></p></div></div><div class="demo-column stack"><p class="example-side-title">Am Ende des Aufrufs</p><div class="demo-column-window demo-phone-with-large-text stack"><p><a class="call-to-action call-to-action-icon-at-end" href="/marke/farben">Farben finden</a></p><p><a class="call-to-action call-to-action-icon-at-end" href="/marke/symbole">Symbole ansehen</a></p></div></div></div></div><figcaption class="example-caption">Zwei Smartphones mit doppelter Textgröße: Lange Wörter brauchen den Platz am Ende, kurze lassen ihn dem Symbol.</figcaption></figure>
+
+Soll das Symbol am Ende bleiben, gibst du dem Aufruf die Zusatzklasse `.call-to-action-icon-at-end` (Vorschlag). Dann gilt:
+
+- Auf einer Seite haben alle Aufrufe diese Klasse oder keiner (Vorschlag).
+- Auf einen Aufruf mit zwei Symbolen wirkt die Klasse nicht (Vorschlag, siehe [In einen geschützten Bereich](#in-einen-geschützten-bereich)). Beide stehen wie immer hinter dem letzten Wort oder in einer eigenen Zeile darunter. Eine Spalte für beide wäre zu breit.
+
+In Fenstern ab 20&#8239;rem Breite sehen beide Formen gleich aus.
+
 ## Größen und Abstände
 
 Es gibt eine Größe. Ein Button ist mindestens 48&#8239;px (3&#8239;rem) hoch und 44&#8239;px breit. Die Beschriftung hat innen 24&#8239;px Abstand zu den Seiten. Der Aufruf lässt am Ende Platz für den Pfeil.
@@ -122,11 +142,18 @@ Es gibt eine Größe. Ein Button ist mindestens 48&#8239;px (3&#8239;rem) hoch u
 
 Große Trefferflächen helfen allen, die zittern, ein Smartphone mit einer Hand bedienen oder eine Maus schwer führen können. Die Höhe wächst mit der Schrift: Bei 200&#8239;% Textgröße wird der Button höher und bricht bei Bedarf um. Feste Höhen gibt es nicht. Die Rundung bleibt dabei so groß wie auf einer Zeile, nämlich die halbe Mindesthöhe. Aus dem Halbkreis werden so runde Ecken, und kein Buchstabe ragt über die Fläche hinaus.
 
-Passen nur wenige Zeichen in eine Zeile, bekommt die Beschriftung mehr Platz. Das ist der Fall, wenn der Bildschirm schmaler als 13&#8239;rem ist, etwa bei 200&#8239;% Textgröße oder 200&#8239;% Zoom auf einem Smartphone. Beim Button schrumpfen dann beide Abstände von 1,5 auf 0,75&#8239;rem. Beim Aufruf schrumpft der Abstand am Anfang von 1,5 auf 0,75&#8239;rem, der Platz am Ende von 3 auf 2,5&#8239;rem. Der Pfeil steht 0,5 statt 1&#8239;rem vor dem Rand, und sein Abstand zur Beschriftung bleibt gleich. Beim Aufruf zurück tauschen Anfang und Ende die Werte, denn dort steht der Pfeil am Anfang. Beim Aufruf mit zwei Symbolen schrumpfen beide Abstände auf 0,75&#8239;rem, und die Symbole stehen in einer eigenen Zeile unter der Beschriftung.
+Passen nur wenige Zeichen in eine Zeile, bekommt die Beschriftung in zwei Schritten mehr Platz:
 
-So bleibt ab 360&#8239;px Bildschirmbreite auch ein Wort wie „Prinzipien“ ungeteilt, wenn der Aufruf so breit werden kann wie die Textspalte. „Mitmachen“ hat nur neun Buchstaben, ist aber breiter und braucht mehr Platz. Wo ein Button oder Aufruf weniger Platz hat, etwa in einer Notice, kann der Browser lange Wörter noch auf zwei Zeilen verteilen. Ganz vermeiden ließe sich das nur mit automatischer Silbentrennung, und die setzen wir am Bildschirm nicht ein (Entscheidung D&#8209;017).
+- In Fenstern unter 20&#8239;rem Breite, etwa auf einem Smartphone mit doppelter Textgröße, folgt das Symbol am Ende eines Aufrufs dem letzten Wort (Entscheidung D&#8209;092). Eine eigene Spalte am Ende braucht es dann nicht mehr, außer in der [Variante mit dem Symbol am Ende](#symbol-hinter-dem-letzten-wort-oder-am-ende). Führt der Aufruf zurück, bleibt der Pfeil vor der Beschriftung.
+- Unter 13&#8239;rem Breite rücken die Wörter von Buttons und Aufrufen außerdem näher an den Rand: Die Abstände schrumpfen von 1,5 auf 0,75&#8239;rem, die eines leisen Buttons von 0,75 auf 0,375&#8239;rem (Vorschlag D&#8209;092). Führt ein Aufruf zurück oder bleibt sein Symbol am Ende, schrumpft der Platz für das Symbol von 3 auf 2,5&#8239;rem (Vorschlag D&#8209;092). Zwei Symbole stehen in einer eigenen Zeile unter der Beschriftung.
 
-Stehen mehrere Buttons nebeneinander, halte mindestens 8&#8239;px Abstand. Auf schmalen Bildschirmen dürfen sie untereinander rutschen. Der Hauptbutton steht dann oben, denn er steht auch im Code zuerst. Nur in den Schritten eines Formulars steht „Zurück“ zuerst, im Code wie auf dem Bildschirm: Er zeigt nach hinten, und die Tabulatortaste und Screenreader folgen der Richtung. Tausch die Reihenfolge nie nur im Aussehen, denn dann springt der Fokus anders, als man liest.
+So bleibt bei doppelter Textgröße ab 360&#8239;px Bildschirmbreite auch ein Wort wie „Mitgliedsantrag“ ungeteilt. Das gilt, wenn der Aufruf so breit werden kann wie die Textspalte und sein Symbol nicht am Ende bleibt. Noch längere Wörter kann der Browser auf zwei Zeilen verteilen. Hat ein Button oder Aufruf weniger Platz, etwa in einer Notice, trifft das auch kürzere Wörter. Ganz vermeiden ließe sich das nur mit automatischer Silbentrennung, und die setzen wir am Bildschirm nicht ein (Entscheidung D&#8209;017).
+
+Bricht die Beschriftung eines leisen Buttons um, beginnen alle Zeilen am selben Rand (Vorschlag D&#8209;092), denn seine Fläche sieht man nicht. Bei den anderen Buttons stehen die Zeilen in der Mitte der Fläche.
+
+Stehen mehrere Buttons nebeneinander, halte mindestens 8&#8239;px Abstand. Auf schmalen Bildschirmen dürfen sie untereinander rutschen. Der Hauptbutton steht dann oben, denn er steht auch im Code zuerst. Nur in den Schritten eines Formulars steht „Zurück“ zuerst, im Code wie auf dem Bildschirm: Er zeigt nach hinten, und die Tabulatortaste und Screenreader folgen der Richtung. Auch in Studien erwarteten fast alle Menschen „Weiter“ rechts davon (siehe [Quellen](#quellen)). Tausch die Reihenfolge nie nur im Aussehen, denn dann springt der Fokus anders, als man liest.
+
+Der Button „Zurück“ schickt nie das Formular ab (Vorschlag D&#8209;094). Gib ihm `type="button"` oder nimm dafür einen Link. Sonst führt die Eingabetaste in einem Feld zurück, denn sie löst den ersten Button aus, der das Formular abschickt.
 
 ## Zustände
 
@@ -135,7 +162,7 @@ Stehen mehrere Buttons nebeneinander, halte mindestens 8&#8239;px Abstand. Auf s
 | Normal | Fläche in der Aktionsfarbe (`blue-700` hell, `blue-300` dunkel), Beschriftung in der Gegenfarbe |
 | Zeiger darüber | Fläche eine Stufe dunkler (hell) oder heller (dunkel). Beim Nebenbutton ändern sich so Schrift und Rahmen, und seine Fläche bekommt eine blasse Tönung. Mit [mehr Kontrast](/marke/farben#mehr-kontrast) wird der Rahmen des Nebenbuttons außerdem nach innen doppelt so breit (Vorschlag D&#8209;088). Nur bei Geräten mit Maus. |
 | Gedrückt | Der Button sinkt um einen Pixel nach unten, nur wenn Bewegung erlaubt ist |
-| Fokus | Zweifarbiger Fokusrahmen: 3&#8239;px breite Linie in Neutral 950 mit gelbem Saum, im dunklen Modus umgekehrt (gelbe Linie, dunkler Saum). In den Kontrastmodi von Windows eine Linie in der Hervorhebungsfarbe des Systems, 2&#8239;px vom Button entfernt (Entscheidung D&#8209;067). |
+| Fokus | Zweifarbiger Fokusrahmen: 3&#8239;px breite Linie in Neutral 950 mit gelbem Saum, im hellen und im dunklen Modus (Entscheidung D&#8209;021). In den Kontrastmodi von Windows eine Linie in der Hervorhebungsfarbe des Systems, 2&#8239;px vom Button entfernt (Entscheidung D&#8209;067). |
 | Nicht verfügbar | Grau statt in der Aktionsfarbe, ohne Wirkung unter dem Mauszeiger, Mauszeiger „nicht erlaubt“, mit sichtbarer Begründung. Ein Aufruf ist ein Link und hat diesen Zustand nicht. |
 | Schreibgeschützt | Gibt es nicht. Ein Button hat keinen Wert, den man lesen, aber nicht ändern könnte. |
 | Eingeschaltet | Gibt es nicht. Dafür nimmst du einen [Toggle Button](/komponenten/toggle-button) (siehe [Eingeschaltet](#eingeschaltet)). |
@@ -143,11 +170,13 @@ Stehen mehrere Buttons nebeneinander, halte mindestens 8&#8239;px Abstand. Auf s
 
 ### Fokus
 
-Den Fokusrahmen siehst du, wenn du mit der Tabulatortaste auf einen Button gehst. Er besteht aus einer 3&#8239;px breiten dunklen Linie (Neutral 950) und einem gelben Saum darum. Im dunklen Modus ist es umgekehrt: gelbe Linie, dunkler Saum. Damit hebt er sich auf jeder Fläche ab: auf Weiß durch die dunkle Linie, auf Marineblau durch den gelben Saum. Im Kontrastmodus von Windows entfernt der Browser den Saum. Dann bleibt nur die Linie: Sie nimmt die Hervorhebungsfarbe des Systems an und steht 2&#8239;px vom Button ab (Entscheidung D&#8209;067). So bleibt sie getrennt vom Rahmen, den der Browser um einen Nebenbutton oder einen leisen Button im Fokus in derselben Farbe zeichnet. Komponenten verändern den Fokusrahmen nie. Nur um einen Link im Text ist er seitlich schmaler, damit er zwischen die Wörter passt, und unten kräftiger (Entscheidung D&#8209;077, siehe [Fokus bei Links](/komponenten/link#fokus)).
+Den Fokusrahmen siehst du, wenn du mit der Tabulatortaste auf einen Button gehst. Er besteht aus einer 3&#8239;px breiten dunklen Linie (Neutral 950) und einem gelben Saum darum. Damit hebt er sich auf jeder Fläche ab: auf Weiß durch die dunkle Linie, auf Marineblau und im dunklen Modus durch den gelben Saum. Im dunklen Modus sieht die dunkle Linie aus wie ein Abstand. Sie trennt den Saum vom hellblauen Hauptbutton, der ähnlich hell ist wie Gelb (Entscheidung D&#8209;021). Im Kontrastmodus von Windows entfernt der Browser den Saum. Dann bleibt nur die Linie: Sie nimmt die Hervorhebungsfarbe des Systems an und steht 2&#8239;px vom Button ab (Entscheidung D&#8209;067). So bleibt sie getrennt vom Rahmen, den der Browser um einen Nebenbutton oder einen leisen Button im Fokus in derselben Farbe zeichnet. Komponenten verändern den Fokusrahmen nie. Nur um einen Link im Text ist er seitlich schmaler, damit er zwischen die Wörter passt, und unten kräftiger (Entscheidung D&#8209;077, siehe [Fokus bei Links](/komponenten/link#fokus)).
 
 Der Fokusrahmen reicht 6&#8239;px über den Rand des Buttons hinaus. Liegt der Button am Rand eines Kastens mit `overflow: hidden` oder `overflow: auto`, schneidet der Kasten den Fokusrahmen dort ab. Gib einem solchen Kasten mindestens 0,5&#8239;rem (8&#8239;px) Innenabstand (Entscheidung D&#8209;077).
 
 <figure class="example"><div class="example-stage" inert><div class="stack"><div class="actions"><button type="button" class="button demo-focus">Antrag absenden</button><button type="button" class="button-secondary">Entwurf speichern</button></div></div></div><figcaption class="example-caption">Der erste Button zeigt den Fokusrahmen dauerhaft, auch im Druck.<span class="example-on-screen"> Mit der Tabulatortaste siehst du ihn an den Buttons der anderen Beispiele.</span></figcaption></figure>
+
+<figure class="example example-mode-colors"><div class="example-stage example-stage-dark-mode" inert><div class="actions"><button type="button" class="button">Antrag absenden</button><button type="button" class="button demo-focus">Antrag absenden</button></div></div><figcaption class="example-caption">Derselbe Button im dunklen Modus, ohne und mit Fokus: Eine dunkle Linie trennt ihn vom gelben Saum.</figcaption></figure>
 
 ### Nicht verfügbar
 
@@ -206,7 +235,7 @@ Bewegung gibt es nur, wenn die Person sie zulässt. Das gilt für das kurze Absi
 
 Der zugängliche Name eines Buttons ist seine Beschriftung. Screenreader sagen den Namen und die Rolle an – je nach Programm „Schalter“, „Taste“ oder „Schaltfläche“. Ein Aufruf wird als „Link“ angesagt. Führt er auf eine andere Website, endet sein Name mit „(externer Link)“. Führt er zu einer Datei, nennt sein Name auch Format und Größe, etwa „(PDF,&nbsp;96&#8239;KB)“.
 
-Ein Button nur mit Symbol braucht einen Namen. Schreib ihn als Text mit der Klasse `.visually-hidden` in den Button: Screenreader lesen ihn vor, und Übersetzungsprogramme im Browser übersetzen ihn mit. Ein `aria-label` erfüllt die WCAG auch, wird aber nicht immer übersetzt. Das Symbol selbst bekommt `aria-hidden="true"`. Reine Symbolbuttons sind die Ausnahme: nur Schließen, Suchen und Drucken, in Playern auch Abspielen und Pause. Sie zeigen ihren Namen zusätzlich als Tooltip, also als kleines Schild am Symbol (siehe [Symbole ohne Wort](/marke/symbole#symbole-ohne-wort)). Der Link zur Startseite ist ein `<a>`, kein Button. Auch er darf nur das Symbol zeigen, ebenso die drei Segmente des [Umschalters für den hellen und dunklen Modus](/marke/farben#schalter-fur-den-hellen-und-dunklen-modus) (Entscheidung D&#8209;075).
+Ein Button nur mit Symbol braucht einen Namen. Schreib ihn als Text mit der Klasse `.visually-hidden` in den Button: Screenreader lesen ihn vor, und Übersetzungsprogramme im Browser übersetzen ihn mit. Ein `aria-label` erfüllt die WCAG auch, wird aber nicht immer übersetzt. Das Symbol selbst bekommt `aria-hidden="true"`. Reine Symbolbuttons sind die Ausnahme: nur Schließen, Suchen und Drucken, in Playern auch Abspielen und Pause. Sie zeigen ihren Namen zusätzlich als [Tooltip](/komponenten/tooltip), also als kleines Schild am Symbol (siehe [Symbole ohne Wort](/marke/symbole#symbole-ohne-wort)). Der Link zur Startseite ist ein `<a>`, kein Button. Auch er darf nur das Symbol zeigen, ebenso die drei Segmente des [Umschalters für den hellen und dunklen Modus](/marke/farben#schalter-fur-den-hellen-und-dunklen-modus) (Entscheidung D&#8209;075).
 
 Steht die Beschriftung sichtbar da, schreibst du kein abweichendes `aria-label`. Wer per Sprache steuert, spricht die sichtbare Beschriftung aus. Ein anderer Name im Code würde das verhindern.
 
@@ -222,6 +251,7 @@ Steht die Beschriftung sichtbar da, schreibst du kein abweichendes `aria-label`.
 | Rahmen des Nebenbuttons (`neutral-400`) auf `neutral-950` | dunkel | 6,6&#8239;:&#8239;1 | 3&#8239;:&#8239;1 |
 | Fokuslinie `neutral-950` auf Weiß | hell | 17,6&#8239;:&#8239;1 | 3&#8239;:&#8239;1 |
 | Gelber Fokussaum auf `blue-800` (betontes Band) | hell | 8,7&#8239;:&#8239;1 | 3&#8239;:&#8239;1 |
+| Gelber Fokussaum auf `neutral-950` | dunkel | 14,2&#8239;:&#8239;1 | 3&#8239;:&#8239;1 |
 | Schrift nicht verfügbarer Hauptbuttons (`neutral-700`) auf `neutral-100` | hell | 6,5&#8239;:&#8239;1 | keine (ausgenommen) |
 | Schrift nicht verfügbarer Hauptbuttons (`neutral-300`) auf `neutral-900` | dunkel | 7,6&#8239;:&#8239;1 | keine (ausgenommen) |
 | Schrift nicht verfügbarer Nebenbuttons und leiser Buttons (`neutral-700`) auf Weiß `neutral-0` | hell | 7,7&#8239;:&#8239;1 | keine (ausgenommen) |
@@ -272,6 +302,7 @@ Die Klassen liegen im Paket `@digitale-barrierefreiheit/css`. Sie funktionieren 
 | `.link-external` | Zusatz für Aufrufe zu einer anderen Website: Symbol „Externer Link“ statt des Pfeils. Immer mit dem versteckten Text „(externer Link)“. |
 | `.link-protected` | Zusatz für Aufrufe in einen geschützten Bereich: das Schloss statt des Pfeils, zusammen mit `.link-external` nach „Externer Link“. Immer mit dem versteckten Text „(Anmeldung nötig)“ oder „(externer Link, Anmeldung nötig)“. |
 | `.file-link` mit `.file-link-details` | Zusatz für Aufrufe zu einer Datei: Symbol „Herunterladen“ statt des Pfeils, Format und Größe in Regular |
+| `.call-to-action-icon-at-end` (Vorschlag) | Zusatz für Aufrufe: Das Symbol bleibt auch in Fenstern unter 20&#8239;rem Breite am Ende, statt dem letzten Wort zu folgen. |
 | `.button-backward` | Zusatz: am Anfang abgerundet, für Aktionen zurück; beim Aufruf zeigt der Pfeil zurück und steht vor dem Text |
 | `.button-nondirectional` | Zusatz für Buttons: an beiden Enden abgerundet, für Aktionen ohne Richtung (nicht der Standard). Nie beim Aufruf, denn er führt immer irgendwohin. |
 | `.actions` | Reihe aus Buttons und Aufrufen, bricht auf schmalen Bildschirmen um. Ein `<p>` darin sagt, warum etwas nicht verfügbar ist, und erscheint unter der ganzen Reihe (Vorschlag D&#8209;078). |
@@ -464,11 +495,13 @@ const {
   file,
   direction = 'forward',
   signInRequired = false,
+  iconAtEnd = false,
 } = defineProps<{
   to: string
   file?: { format: string; bytes: number }
   direction?: 'forward' | 'backward'
   signInRequired?: boolean
+  iconAtEnd?: boolean
 }>()
 
 defineSlots<{
@@ -476,7 +509,7 @@ defineSlots<{
 }>()
 ```
 
-`DbfCallToAction` rendert ein `<NuxtLink :to="to" class="call-to-action">`, wie `DbfLink`. Ziele in der App öffnen sich so ohne Neuladen, alle anderen als normaler Link im selben Tab. Bei einem Ziel auf einer anderen Website setzt die Komponente selbst `.link-external` und den versteckten Text „(externer Link)“. Mit `signInRequired` setzt sie `.link-protected` und den versteckten Text „(Anmeldung nötig)“, auf einer anderen Website „(externer Link, Anmeldung nötig)“, wie `DbfLink`. Führt der Aufruf zu einer Datei, gibst du mit `file` ihr Format und ihre Größe in Byte an. Die Komponente setzt dann wie `DbfLink` die Klasse `.file-link` und schreibt Format und Größe in KB oder MB in `.file-link-details`. Außerdem setzt sie `external`, damit der Browser die Datei lädt, statt dass die App sie als eigene Seite sucht. `file` gilt nur mit der Richtung `forward`, denn das Symbol „Herunterladen“ steht immer hinter dem Text. `direction` wirkt wie beim `DbfButton`; bei `backward` zeigt der Pfeil zurück und steht vor dem Text. Eine Richtung `none` gibt es beim Aufruf nicht, denn er führt immer irgendwohin. Ein Aufruf hat keinen Ladezustand und keinen Zustand „nicht verfügbar“: Ein Link, der nirgendwohin führt, gehört nicht auf die Seite.
+`DbfCallToAction` rendert ein `<NuxtLink :to="to" class="call-to-action">`, wie `DbfLink`. Ziele in der App öffnen sich so ohne Neuladen, alle anderen als normaler Link im selben Tab. Bei einem Ziel auf einer anderen Website setzt die Komponente selbst `.link-external` und den versteckten Text „(externer Link)“. Mit `signInRequired` setzt sie `.link-protected` und den versteckten Text „(Anmeldung nötig)“, auf einer anderen Website „(externer Link, Anmeldung nötig)“, wie `DbfLink`. Führt der Aufruf zu einer Datei, gibst du mit `file` ihr Format und ihre Größe in Byte an. Die Komponente setzt dann wie `DbfLink` die Klasse `.file-link` und schreibt Format und Größe in KB oder MB in `.file-link-details`. Außerdem setzt sie `external`, damit der Browser die Datei lädt, statt dass die App sie als eigene Seite sucht. `file` gilt nur mit der Richtung `forward`, denn das Symbol „Herunterladen“ steht immer hinter dem Text. `direction` wirkt wie beim `DbfButton`; bei `backward` zeigt der Pfeil zurück und steht vor dem Text. Eine Richtung `none` gibt es beim Aufruf nicht, denn er führt immer irgendwohin. Mit `iconAtEnd` setzt die Komponente `.call-to-action-icon-at-end`: Das Symbol bleibt auch bei großer Schrift am Ende (Entscheidung D&#8209;092). Ein Aufruf hat keinen Ladezustand und keinen Zustand „nicht verfügbar“: Ein Link, der nirgendwohin führt, gehört nicht auf die Seite.
 
 ### `DbfIconButton`
 
@@ -499,7 +532,7 @@ const emit = defineEmits<{
 }>()
 ```
 
-`DbfIconButton` ist der Button, der nur ein Symbol zeigt. `icon` lässt nur die drei Symbole zu, die als Button ohne Wort stehen dürfen. `label` ist Pflicht: Die Komponente schreibt den Namen als versteckten Text (`.visually-hidden`) in den Button und zeigt ihn als Tooltip, sobald es die Komponente Tooltip gibt. Der Link zur Startseite ist ein `<a>` und gehört nicht zu dieser Komponente.
+`DbfIconButton` ist der Button, der nur ein Symbol zeigt. `icon` lässt nur die drei Symbole zu, die als Button ohne Wort stehen dürfen. `label` ist Pflicht: Die Komponente schreibt den Namen als versteckten Text (`.visually-hidden`) in den Button und zeigt ihn als [Tooltip](/komponenten/tooltip) (Entscheidung D&#8209;048). Der Link zur Startseite ist ein `<a>` und gehört nicht zu dieser Komponente.
 
 ## Schnittstelle: Jetpack Compose
 
@@ -559,7 +592,7 @@ fun DbfIconButton(
 <figure class="example"><div class="example-stage"><picture><source srcset="/android/icon-button_dark.png" media="screen and (prefers-color-scheme: dark)"><img src="/android/icon-button_light.png" alt="Drei Symbole nebeneinander: Lupe, Drucker und Kreuz" width="360" height="88"></picture></div><figcaption class="example-caption"><code>DbfIconButton</code> für Suchen, Drucken und Schließen.</figcaption></figure>
 
 - `DbfIconButton` zeigt nur ein Symbol. Grundlage ist `IconButton` aus Material&nbsp;3 mit 48&#8239;dp Trefferfläche und dem Symbol des Systems aus Material Symbols Rounded.
-- `label` ist Pflicht. Er wird die `contentDescription` des Symbols und der Text eines `PlainTooltip` in einer `TooltipBox`, der bei langem Drücken und mit der Maus erscheint.
+- `label` ist Pflicht. Er wird die `contentDescription` des Symbols und der Text eines `PlainTooltip` in einer `TooltipBox`, der bei langem Drücken und mit der Maus erscheint. Der Tooltip bleibt stehen, bis man woanders hintippt (Vorschlag D&#8209;094, siehe [Schnittstelle des Tooltips in Jetpack Compose](/komponenten/tooltip#schnittstelle-jetpack-compose)).
 
 ## Schnittstelle: SwiftUI
 
@@ -644,7 +677,9 @@ Mehr zu Tokens und Farbrollen auf der Seite [Design-Tokens](/digital/tokens).
 - [Link](/komponenten/link) – für Verweise im Text und in Linklisten
 - [Toggle Button](/komponenten/toggle-button){lang=en} – bleibt eingeschaltet, bis man ihn ausschaltet
 - [Segmented Button](/komponenten/segmented-button){lang=en} – lässt eine von wenigen Möglichkeiten wählen
-- Dialog – öffnet sich oft über einen Button (geplant)
+- [Dialog](/komponenten/dialog) – öffnet sich oft über einen Button
+- [Popover](/komponenten/popover){lang=en} – öffnet sich direkt neben seinem Button
+- [Tooltip](/komponenten/tooltip) – zeigt den Namen eines Buttons, der nur ein Symbol hat
 - [Bausteine für Seiten](/digital/bausteine) – das betonte Band, auf dem Aufrufe oft stehen
 - [Alle Komponenten](/komponenten/) – Übersicht mit dem Status jeder Komponente
 
@@ -658,5 +693,7 @@ Mehr zu Tokens und Farbrollen auf der Seite [Design-Tokens](/digital/tokens).
 - Mozilla (2026): [forced-colors CSS media feature](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/forced-colors){lang=en} – Kontrastmodi von Windows.
 - Fitts (1954): [The information capacity of the human motor system in controlling the amplitude of movement](https://doi.org/10.1037/h0055392){lang=en}. <span lang="en">Journal of Experimental Psychology</span> 47(6), 381–391.
 - Nielsen (2009): [First 2 Words: A Signal for the Scanning Eye](https://www.nngroup.com/articles/first-2-words-a-signal-for-scanning/){lang=en}. <span lang="en">Nielsen Norman Group</span>.
+- Romano Bergstrom und andere (2016): [Navigation Buttons in Web-Based Surveys](https://www.surveypractice.org/article/2826.pdf){lang=en}. <span lang="en">Survey Practice</span> 9(1) – 39 von 41 Menschen wollten „Weiter“ rechts von „Zurück“ haben. Schneller waren sie damit nicht.
+- Nichols und andere (2022): [Linear Navigation Guideline](https://web.archive.org/web/20240701055215/https://www.fcsm.gov/assets/files/docs/2022-conference-docs/H5.1_Nichols%20Feuer%20Katz%20Horwitz%20Olmsted-Hawala%20Holland.pdf){lang=en}. Folien eines Vortrags, <span lang="en">US Census Bureau</span> – 400 Menschen sahen zwei Buttons ohne Wörter. Über 97&#8239;% wählten den rechten, um weiterzukommen.
 - W3C (2021): [Making Content Usable for People with Cognitive and Learning Disabilities](https://www.w3.org/TR/coga-usable/){lang=en}.
 - Google (2026): [Compose Material 3 – Release Notes](https://developer.android.com/jetpack/androidx/releases/compose-material3){lang=en}.

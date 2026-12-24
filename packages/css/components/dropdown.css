@@ -144,6 +144,8 @@
   @supports (appearance: base-select) and (x: attr(x type(*))) {
     @media screen and (hover: hover) and (pointer: fine) {
       .field-dropdown-control {
+        /* The list is as narrow as the page at most. */
+        @apply window-margin;
         /* The height of the list counts in steps: a possibility and the room below it. The rest is the frame
            and the padding above them and half of the next possibility below. */
         --dbf-list-step: calc(var(--dbf-target-web) + var(--spacing) * 2);
@@ -170,7 +172,7 @@
            those of a frame, when it moves the list above its field. */
         box-shadow: none;
         min-inline-size: anchor-size(self-inline);
-        max-inline-size: min(var(--dbf-text-measure-reading), 100vi - 2 * var(--dbf-layout-gutter-narrow));
+        max-inline-size: min(var(--dbf-text-measure-reading), 100vi - 2 * var(--dbf-window-margin));
         /* A list that is higher than its room ends in the middle of a possibility, so that people see that
            it goes on, also where scroll bars hide: as many steps as fit, and the rest. Wherever the browser
            scrolls to – to the chosen one when the list opens, or to the one with the focus –, the list snaps

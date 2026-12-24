@@ -90,6 +90,8 @@ Die Beispiele auf dieser Seite setzen Überschriften als h4, damit die Gliederun
 
 Begrenzt den Inhalt auf die Seitenbreite von höchstens 80&#8239;rem (1280&#8239;px) und hält seitlich Abstand zum Bildschirmrand. Auf schmalen Bildschirmen ist der Rand 1,25&#8239;rem breit, ab 40&#8239;rem Breite 2,25&#8239;rem. So bleibt Text nie am Rand kleben, auch nicht auf einem Smartphone mit 320&#8239;px.
 
+In Fenstern unter 20&#8239;rem Breite, etwa auf einem Smartphone mit doppelter Textgröße, nimmt der Rand auf jeder Seite nur ein Sechzehntel der Breite ein (Vorschlag D&#8209;092). Er wächst dort also nicht mit der Schrift, und lange Wörter haben mehr Platz. Schmaler als 16&#8239;px wird der Rand nie (Vorschlag D&#8209;092). Steht `.page-content` in einem schmaleren Element, zählt dessen Breite (Vorschlag D&#8209;092).
+
 ```html
 <div class="page-content">
   <h2>Termine</h2>
@@ -99,7 +101,7 @@ Begrenzt den Inhalt auf die Seitenbreite von höchstens 80&#8239;rem (1280&#8239
 
 ### Abschnitt: `.section`
 
-Gibt einem Abschnitt der Seite den Abstand nach oben und unten: 6&#8239;rem auf breiten, 3,5&#8239;rem auf schmalen Bildschirmen. Gleichmäßige Abstände zwischen Abschnitten machen die Gliederung sichtbar, ohne Linien oder Kästen. `.section` und `.page-content` stehen oft am selben Element.
+Gibt einem Abschnitt der Seite den Abstand nach oben und unten: 6&#8239;rem auf breiten, 3,5&#8239;rem auf schmalen Bildschirmen. Steht der Abschnitt in einem schmaleren Element, zählt dessen Breite (Vorschlag D&#8209;092). Gleichmäßige Abstände zwischen Abschnitten machen die Gliederung sichtbar, ohne Linien oder Kästen. `.section` und `.page-content` stehen oft am selben Element.
 
 ```html
 <section class="section page-content">
@@ -107,6 +109,8 @@ Gibt einem Abschnitt der Seite den Abstand nach oben und unten: 6&#8239;rem auf 
   <p>…</p>
 </section>
 ```
+
+Macht jemand das Fenster breiter oder schmaler, halten Browser wie Chrome und Firefox die Stelle fest, die man gerade liest. Ändert sich dabei ein Innenabstand um den Text, etwa durch eine Regel in `@media`, geht diese Stelle verloren. Die Innenabstände von `.page-content` und `.section` berechnet das CSS deshalb mit Prozentwerten (Vorschlag D&#8209;092). Lass in eigenen Bausteinen den Innenabstand um einen Text bei jeder Breite gleich, oder gib ihn in Prozent an (Vorschlag D&#8209;092).
 
 ### Band: `.band`, `.band-calm`, `.band-emphasis`, `.band-without-ring`
 
@@ -227,7 +231,7 @@ Eine kurze Zeile über einer Überschrift, die das Thema oder die Rubrik nennt. 
 
 Der erste Absatz einer Seite oder eines Abschnitts, größer gesetzt. Er sagt in ein bis zwei Sätzen, worum es geht. Wer nur den Vorspann liest, soll entscheiden können, ob sich das Weiterlesen lohnt.
 
-<figure class="example"><div class="example-stage"><p class="lead">Seit dem 28.&nbsp;Juni 2025 gilt das Barrierefreiheits&shy;stärkungs&shy;gesetz. Wir erklären, welche Angebote es betrifft und was jetzt zu tun ist.</p></div><figcaption class="example-caption">Vorspann in größerer Schrift, auf Lesebreite begrenzt.</figcaption></figure>
+<figure class="example"><div class="example-stage"><p class="lead">Seit dem 28.&nbsp;Juni 2025 gilt das Barrierefreiheits&shy;stärkungs&shy;gesetz. Wir erklären, welche Angebote es betrifft und was jetzt zu tun ist.</p></div><figcaption class="example-caption">Ein Vorspann, auf Lesebreite begrenzt.</figcaption></figure>
 
 ```html
 <p class="lead">
@@ -238,7 +242,7 @@ Der erste Absatz einer Seite oder eines Abschnitts, größer gesetzt. Er sagt in
 
 ### Fließtext: `.prose`
 
-Für längere Texte aus dem Redaktionssystem oder aus Markdown. `.prose` setzt Abstände zwischen Absätzen, Überschriften und Listen und begrenzt die Zeilenlänge. Über einer `<h2>` bleiben 5&#8239;rem frei und über einer `<h3>` 2,5&#8239;rem, in diesem Handbuch (Entscheidung D&#8209;095) und auf jeder anderen Website (Vorschlag D&#8209;095). Über einer `<h4>` sind es 2&#8239;rem (Vorschlag D&#8209;095). So sieht man, was zusammengehört. In Fenstern unter 20&#8239;rem Breite sind es 3,5&#8239;rem, 1,75&#8239;rem und 1,5&#8239;rem (Vorschlag D&#8209;095). Listen behalten ihre Punkte und Nummern, damit Screenreader sie als Listen ansagen. Die Aufzählungszeichen sind blau. Auch diese Seite steht in `.prose`.
+Für längere Texte aus dem Redaktionssystem oder aus Markdown. `.prose` setzt Abstände zwischen Absätzen, Überschriften und Listen und begrenzt die Zeilenlänge. Über einer `<h2>` bleiben 5&#8239;rem frei und über einer `<h3>` 2,5&#8239;rem, in diesem Handbuch (Entscheidung D&#8209;095) und auf jeder anderen Website (Vorschlag D&#8209;095). Über einer `<h4>` sind es 2&#8239;rem (Vorschlag D&#8209;095). So sieht man, was zusammengehört. In Fenstern unter 20&#8239;rem Breite sind es 3,5&#8239;rem, 1,75&#8239;rem und 1,5&#8239;rem (Vorschlag D&#8209;095). Listen behalten ihre Punkte und Nummern, damit Screenreader sie als Listen ansagen. Die Aufzählungszeichen sind blau. In Spalten unter 12&#8239;rem Breite sind die Punkte nicht eingerückt (Vorschlag D&#8209;092), etwa bei doppelter Schriftgröße auf dem Smartphone. So haben lange Wörter mehr Platz. Auch diese Seite steht in `.prose`.
 
 ```html
 <article class="prose">
@@ -358,7 +362,7 @@ In einer Tabellenspalte mit Zahlen bekommt jede Zelle die Klasse `.numeric`. Dan
 
 Kennungen wie eine IBAN, eine Mitgliedsnummer oder ein Aktenzeichen bekommen `.identifier`. Dort hat die Null einen Schrägstrich, und alle Ziffern sind gleich breit. So kann man die Kennung sicher abschreiben. Das kleine „l“ und das große „I“ unterscheiden sich am Bildschirm ohnehin in jedem Text. Auch auf Papier stehen Kennungen in Inter, nicht in Facit, damit diese Formen erhalten bleiben. Warum Fließtext keine gleich breiten Ziffern bekommt, steht bei der [Typografie](/marke/typografie).
 
-<figure class="example"><div class="example-stage"><div class="stack"><div class="reading"><div class="table-scroll" role="region" aria-label="Tabelle: Farben und ihr Kontrast zu Weiß" tabindex="0"><table><thead><tr><th scope="col">Farbe</th><th scope="col" class="numeric">Kontrast zu Weiß</th></tr></thead><tbody><tr><td>Blau</td><td class="numeric">5,1&#8239;:&#8239;1</td></tr><tr><td>Blau 700</td><td class="numeric">7,7&#8239;:&#8239;1</td></tr><tr><td>Marineblau (Blau 800)</td><td class="numeric">10,8&#8239;:&#8239;1</td></tr><tr><td>Anthrazit</td><td class="numeric">13,2&#8239;:&#8239;1</td></tr></tbody></table></div></div><p>IBAN<br><span class="identifier">DE00 1234 5678 9012 3456 78</span></p></div></div><figcaption class="example-caption">Oben eine Spalte mit Zahlen (<code>.numeric</code>), unten eine erfundene, ungültige IBAN (<code>.identifier</code>). Die Kontrastwerte stammen von der Seite <a href="/marke/farben">Farben</a>.</figcaption></figure>
+<figure class="example"><div class="example-stage"><div class="stack"><div class="reading"><div class="table-scroll" role="region" aria-label="Tabelle: Farben und ihr Kontrast zu Weiß" tabindex="0"><table><thead><tr><th scope="col">Farbe</th><th scope="col" class="numeric">Kontrast zu Weiß</th></tr></thead><tbody><tr><th scope="row">Blau</th><td class="numeric">5,1&#8239;:&#8239;1</td></tr><tr><th scope="row">Blau 700</th><td class="numeric">7,7&#8239;:&#8239;1</td></tr><tr><th scope="row">Marineblau (Blau 800)</th><td class="numeric">10,8&#8239;:&#8239;1</td></tr><tr><th scope="row">Anthrazit</th><td class="numeric">13,2&#8239;:&#8239;1</td></tr></tbody></table></div></div><p>IBAN<br><span class="identifier">DE00 1234 5678 9012 3456 78</span></p></div></div><figcaption class="example-caption">Oben eine Spalte mit Zahlen (<code>.numeric</code>), unten eine erfundene, ungültige IBAN (<code>.identifier</code>). Die Kontrastwerte stammen von der Seite <a href="/marke/farben">Farben</a>.</figcaption></figure>
 
 ```html
 <td class="numeric">48,50&#8239;€</td>
@@ -436,11 +440,15 @@ Steht so ein Zeichen in der Beschriftung eines Bedienelements, setzt du die ganz
 </button>
 ```
 
-### Breite Tabellen: `.table-scroll`
+### Breite Tabellen: `.table-scroll`, `.record-note`, `.record-link` {#breite-tabellen-table-scroll}
 
-Eine Tabelle, die breiter ist als der Bildschirm, darf die Seite nicht seitlich verschieben. Leg sie in `.table-scroll`: Dann scrollt nur die Tabelle, und eine Linie am Rand zeigt, dass dort noch Spalten folgen. Damit auch Tastaturnutzer:innen sie scrollen können, bekommt der Bereich `tabindex="0"`, die Rolle `region` und einen eindeutigen Namen. Im Handbuch geschieht das bei jeder Tabelle von selbst.
+Eine Tabelle, die breiter ist als der Bildschirm, darf die Seite nicht seitlich verschieben. Leg sie in `.table-scroll`: Dann scrollt nur die Tabelle, und eine Linie am Rand zeigt, dass dort noch Spalten folgen. Damit auch Tastaturnutzer:innen sie scrollen können, bekommt der Bereich `tabindex="0"`, die Rolle `region` und einen eindeutigen Namen. Passt die Tabelle ganz in den Bereich, entfernt das Skript am Ende dieses Abschnitts alle drei Angaben wieder (Vorschlag D&#8209;093). Sonst hielte die Tabulatortaste dort an, obwohl es nichts zu scrollen gibt.
 
-Die meisten Tabellen listen Einträge auf, etwa Klassen mit ihrer Wirkung. Auf schmalen Bildschirmen wird so eine Tabelle besser gestapelt als gescrollt: Jede Zeile wird ein Block, und über jedem Wert steht der Name seiner Spalte. Dafür bekommt jede Zelle den Namen ihrer Spalte in `data-label`. Weil Browser einer Tabelle, deren Darstellung sich ändert, ihre Bedeutung nehmen können (Roselli 2018), trägt jedes Element seine Rolle selbst. Ist der Bereich um die Tabelle schmaler als 36&#8239;rem, stapelt das CSS die Zeilen von selbst.
+Die meisten Tabellen listen Einträge auf, etwa Klassen mit ihrer Wirkung. Jede Zeile ist ein Eintrag, und die erste Zelle nennt seinen Namen. Auf schmalen Bildschirmen wird so eine Tabelle besser gestapelt als gescrollt: Jede Zeile wird ein Block. Oben steht der Name des Eintrags in Semibold, darunter jeder Wert hinter dem Namen seiner Spalte (Entscheidung D&#8209;093). Ist der Bereich um die Tabelle schmaler als 36&#8239;rem, stapelt das CSS die Zeilen von selbst. Dafür braucht dein HTML drei Dinge:
+
+- Die erste Zelle jeder Zeile im `<tbody>` ist ein `<th scope="row">`, eine Kopfzelle für ihre Zeile (Vorschlag D&#8209;093). Dann nennen Screenreader den Eintrag auch, wenn jemand in einer Spalte nach unten geht.
+- Jede andere Zelle trägt den Namen ihrer Spalte in `data-label`.
+- Jedes Element außer `<colgroup>` und `<col>` sagt in `role`, was es ist, etwa `role="row"` bei einer Zeile. Sonst erkennen Screenreader die Tabelle womöglich nicht mehr, wenn sich ihre Darstellung ändert (Roselli 2018).
 
 ```html
 <div
@@ -449,6 +457,10 @@ Die meisten Tabellen listen Einträge auf, etwa Klassen mit ihrer Wirkung. Auf s
   tabindex="0"
   aria-label="Tabelle, Abschnitt „Beiträge“">
   <table role="table">
+    <colgroup>
+      <col style="width: 75%">
+      <col style="width: 25%">
+    </colgroup>
     <thead role="rowgroup">
       <tr role="row">
         <th role="columnheader">Mitgliedschaft</th>
@@ -459,7 +471,7 @@ Die meisten Tabellen listen Einträge auf, etwa Klassen mit ihrer Wirkung. Auf s
     </thead>
     <tbody role="rowgroup">
       <tr role="row">
-        <td role="cell" data-label="Mitgliedschaft">…</td>
+        <th role="rowheader" scope="row">…</th>
         <td
           role="cell"
           data-label="Beitrag im Jahr"
@@ -472,7 +484,52 @@ Die meisten Tabellen listen Einträge auf, etwa Klassen mit ihrer Wirkung. Auf s
 </div>
 ```
 
-Eine Matrix vergleicht kurze Werte derselben Art in beide Richtungen, etwa die Kontraste der Logofarben auf verschiedenen Flächen. Sie funktioniert nur als Raster: Ihre Zellen bekommen keine Namen, und passt sie nicht in den Bereich, scrollt sie. Stehen in den Zellen Sätze oder gemischte Angaben, ist die Tabelle keine Matrix, auch wenn sie viele Spalten hat. In den Markdown-Tabellen dieses Handbuchs setzt das Programm, das aus ihnen die Seiten erzeugt, Namen und Rollen von selbst. Eine Matrix markierst du mit `{.table-matrix}` in einer eigenen Zeile unter der Tabelle, nach einer Leerzeile.
+Sind die Zeilen gestapelt, fehlt der Name der ersten Spalte. Der Name des Eintrags muss deshalb allein verständlich sein (Vorschlag D&#8209;093): „Seite 1 von 12“, nicht „1 von 12“ in einer Spalte „Aktuelle Seite“. Was sonst noch zum Namen gehört:
+
+- Haben zwei Einträge denselben Namen, etwa eine Farbe im hellen und im dunklen Modus, ist auch die Zelle, die sie unterscheidet, ein `<th scope="row">` (Vorschlag D&#8209;093).
+- Steht unter dem Namen noch eine Erklärung, bekommt sie die Klasse `.record-note` (Vorschlag D&#8209;093). Den Namen ohne die Erklärung schreibst du zusätzlich in das Attribut `abbr` der Zelle (Vorschlag D&#8209;093). Einige Screenreader lesen dann bei jedem Wert nur den Namen vor.
+- Ist der Name ein Link, bekommt die Zelle die Klasse `.record-link` (Vorschlag D&#8209;093). So ist der Link eine Trefferfläche von 44&#8239;px, ohne dass die Zeile wächst.
+
+Manche Tabellen vergleichen zwei Fassungen, etwa „So“ und „Nicht so“. Dort hat keine Zeile einen Namen. Deshalb ist auch die erste Zelle ein `<td>` mit `data-label`, und gestapelt stehen die Namen der Spalten in Semibold (Vorschlag D&#8209;093).
+
+Eine Matrix vergleicht kurze Werte derselben Art in beide Richtungen, etwa die Kontraste der Logofarben auf verschiedenen Flächen. Sie funktioniert nur als Raster: Ihre Zellen bekommen kein `data-label`, und passt sie nicht in den Bereich, scrollt sie. Kopfzellen hat sie oben (`<th scope="col">`) und am Anfang jeder Zeile (`<th scope="row">`) (Vorschlag D&#8209;093). Stehen in den Zellen Sätze oder gemischte Angaben, ist die Tabelle keine Matrix, auch wenn sie viele Spalten hat.
+
+Stehen mehrere Tabellen auf einer Seite, lass ihre Spalten an denselben Stellen beginnen (Vorschlag D&#8209;093), etwa bei einem Viertel und bei der Hälfte der Breite. So findet das Auge jede Spalte an derselben Stelle wie in der Tabelle darüber. Die Breiten setzt du im HTML mit `<colgroup>`.
+
+Dieses Skript sorgt dafür, dass die Tabulatortaste nur an Tabellen hält, die scrollen:
+
+```js
+// Die Tabulatortaste hält nur an Tabellen, die scrollen.
+function markTableRegion(region) {
+  const name = region.dataset.regionName ?? region.ariaLabel
+  region.dataset.regionName = name
+  if (region.scrollWidth > region.clientWidth + 1) {
+    region.setAttribute('role', 'region')
+    region.setAttribute('aria-label', name)
+    region.tabIndex = 0
+  } else if (region === document.activeElement) {
+    // Erst danach, sonst ginge der Fokus verloren.
+    const later = () => setTimeout(() => markTableRegion(region))
+    region.addEventListener('focusout', later, { once: true })
+  } else {
+    region.removeAttribute('role')
+    region.removeAttribute('aria-label')
+    region.removeAttribute('tabindex')
+  }
+}
+
+// Fenster und Schriftgröße ändern sich, auch später noch.
+const tableWidths = new ResizeObserver((entries) => {
+  for (const { target } of entries)
+    markTableRegion(target.closest('.table-scroll'))
+})
+for (const region of document.querySelectorAll('.table-scroll')) {
+  tableWidths.observe(region)
+  tableWidths.observe(region.querySelector('table'))
+}
+```
+
+In den Markdown-Tabellen dieses Handbuchs setzt das Programm, das aus ihnen die Seiten erzeugt, Kopfzellen, Namen, Rollen und Breiten von selbst. Eine Matrix markierst du mit `{.table-matrix}` in einer eigenen Zeile unter der Tabelle, nach einer Leerzeile.
 
 ## Eine ganze Seite
 

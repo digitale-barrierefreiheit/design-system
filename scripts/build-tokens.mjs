@@ -313,7 +313,7 @@ const themeMappings = [
   ['line height', (t) => t.path[0] === 'text' && t.path[1] === 'line-height', (t) => `--leading-${t.path[2]}`],
   ['tracking', (t) => t.path[0] === 'text' && t.path[1] === 'tracking', (t) => `--tracking-${t.path[2]}`],
   ['measure', (t) => t.path[0] === 'text' && t.path[1] === 'measure', (t) => `--container-${t.path[2]}`],
-  ['spacing', (t) => t.path[0] === 'layout' && !t.path[1].endsWith('-narrow') && !t.path[1].startsWith('page-max'), (t) => `--spacing-${t.path[1]}`],
+  ['spacing', (t) => t.path[0] === 'layout' && t.type === 'dimension' && !t.path[1].endsWith('-narrow') && !t.path[1].startsWith('page-max'), (t) => `--spacing-${t.path[1]}`],
   ['page width', (t) => t.path.join('.') === 'layout.page-max', () => '--container-page'],
   ['wide page width', (t) => t.path.join('.') === 'layout.page-max-wide', () => '--container-page-wide'],
   ['container width', (t) => t.path[0] === 'container', (t) => `--container-${t.path[1]}`, 'literal'],

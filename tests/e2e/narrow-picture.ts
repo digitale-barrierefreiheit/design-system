@@ -11,56 +11,82 @@ import type { Page } from '@playwright/test'
 /** The column that shows a control as in a narrow window. */
 const PICTURE = 'main .demo-column-window'
 
-/** An element of the column: where it stands in it, and how its pseudo-elements are placed. */
+/**
+ * An element of the column: where it stands in the room for its content, where each line of its own words stands, and how
+ * its pseudo-elements are placed.
+ */
 export interface Part {
   part: string
   box: number[]
+  words: number[][]
   before: string[]
   after: string[]
 }
 
 /**
- * Reads the picture in a wide window, and then the same markup in a window of 19 rem, in a column of the
- * same width but without the class of the picture, so that only the real rules shape it.
+ * Reads the picture in a wide window, and then the same markup in a narrow one, in a column as wide as that of
+ * the picture but without its classes, so that only the real rules shape it.
  *
  * @param page - The page.
  * @param route - The page of the component.
- * @returns The parts of the picture and those of the real thing, in the order of the document.
+ * @param options - `which` of these columns, where the page has several, and the width of the `window` that the
+ * picture shows, in rem: one of 19 rem where the picture only says „narrower than 20 rem“.
+ * @returns The parts of the picture and those of the real thing, in the order of the document, and the `width` that
+ * the picture leaves for them.
  */
 export async function narrowPicture(
   page: Page,
   route: string,
-): Promise<{ picture: Part[]; real: Part[] }> {
+  { which = 0, window = 19 }: { which?: number; window?: number } = {},
+): Promise<{ picture: Part[]; real: Part[]; width: number }> {
   const read = (column: Element) => {
-    const origin = column.getBoundingClientRect()
+    // Without the room between the text and the edges of a pictured window.
+    const { paddingLeft, paddingTop } = getComputedStyle(column)
+    const edge = column.getBoundingClientRect()
+    const origin = { x: edge.x + parseFloat(paddingLeft), y: edge.y + parseFloat(paddingTop) }
     const place = (element: Element, pseudo: string) => {
-      const { content, top, left, bottom, width, height } = getComputedStyle(element, pseudo)
-      return content === 'none' ? [] : [top, left, bottom, width, height]
+      const { content, top, left, bottom, width, height, marginInline } = getComputedStyle(
+        element,
+        pseudo,
+      )
+      return content === 'none' ? [] : [top, left, bottom, width, height, marginInline]
     }
+    const range = document.createRange()
+    const fromOrigin = ({ x, y, width, height }: DOMRect) =>
+      [x - origin.x, y - origin.y, width, height].map((value) => Math.round(value))
+    const words = (element: Element) =>
+      [...element.childNodes]
+        .filter((node) => node instanceof Text && node.data.trim())
+        .flatMap((node) => {
+          range.selectNodeContents(node)
+          return [...range.getClientRects()].map(fromOrigin)
+        })
     return [...column.querySelectorAll('*')]
       .filter((element) => element.localName !== 'option')
-      .map((element) => {
-        const { x, y, width, height } = element.getBoundingClientRect()
-        return {
-          part: element.className || element.localName,
-          box: [x - origin.x, y - origin.y, width, height].map((value) => Math.round(value)),
-          before: place(element, '::before'),
-          after: place(element, '::after'),
-        }
-      })
+      .map((element) => ({
+        part: element.className || element.localName,
+        box: fromOrigin(element.getBoundingClientRect()),
+        words: words(element),
+        before: place(element, '::before'),
+        after: place(element, '::after'),
+      }))
   }
   await page.setViewportSize({ width: 1280, height: 900 })
   await page.goto(route)
-  const picture = await page.locator(PICTURE).evaluate(read)
-  await page.setViewportSize({ width: 19 * 16, height: 900 })
+  const column = page.locator(PICTURE).nth(which)
+  const picture = await column.evaluate(read)
+  const width = await column.evaluate((element) => {
+    const { paddingLeft, paddingRight } = getComputedStyle(element)
+    return element.clientWidth - parseFloat(paddingLeft) - parseFloat(paddingRight)
+  })
+  await page.setViewportSize({ width: window * 16, height: 900 })
   await page.goto(route)
-  const column = page.locator(PICTURE)
-  await column.evaluate((element) => {
+  await column.evaluate((element, width) => {
     // Out of the example, whose room at the sides would make the column narrower still.
-    ;(element as HTMLElement).style.inlineSize = '10rem'
+    ;(element as HTMLElement).style.inlineSize = `${width}px`
     element.className = 'copy-of-the-picture'
     document.querySelector('main')!.append(element)
-  })
+  }, width)
   const real = await page.locator('.copy-of-the-picture').evaluate(read)
-  return { picture, real }
+  return { picture, real, width }
 }

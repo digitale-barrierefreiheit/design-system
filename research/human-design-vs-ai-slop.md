@@ -235,7 +235,7 @@ Items marked *(not re-verified)* are cited from established literature and were 
    | Motif | Role | Use |
    |---|---|---|
    | Ring segment | Frame and highlight | Cropped at the edge of bands (as in the membership banner, but crisp instead of glowing). Section markers. Progress ("3 of 5 segments filled" for goals and fundraising). Loading indicator built from segments. |
-   | Speech-bubble foot | Voice | Shapes quotes, testimonials, member voices, comment and chat UI, and the primary CTA tooltip. Never decoration without speech. |
+   | Speech-bubble foot | Voice | Shapes quotes, testimonials, member voices, comment and chat UI, and the Callout, in which the association explains something new (D-094, proposed). Never decoration without speech. |
    | Three dots (armband) | Guide and companion, our "dot" | Step indicators, list bullets, slide pagination, the video end frame (three dots assemble into the logo), loading animation. Respectful rule: always black on yellow or yellow-and-black, never comic. Document the meaning in the manual. |
    | Rounded stripes | Rhythm and emphasis | Text highlight (yellow stripe behind a key phrase), dividers, print margin bands, chart bars. |
    | Blue→yellow progression | Change over time | Used as **discrete steps, not a smooth gradient**: e.g., timeline stages and the before/after of accessibility audits. This replaces the gradient bar under the key figures. |

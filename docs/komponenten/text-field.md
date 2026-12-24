@@ -81,9 +81,9 @@ Im Web fragt ein Feld nach Straße und Hausnummer zusammen. Dann füllt der Brow
 | Leiste bei einem Fehler | 4&#8239;px breit, mit 8&#8239;px Abstand zum Feld, auf breiteren Bildschirmen (ab 40&#8239;rem, bei normaler Textgröße 640&#8239;px) 12&#8239;px. Sie ragt um Breite und Abstand in den Rand. |
 | Größte Breite | die Lesebreite, etwa 70 Zeichen |
 
-Abstände in rem wachsen mit der Textgröße: Bei 200&#8239;% Textgröße steht die Leiste 16&#8239;px vom Feld entfernt, auf breiteren Bildschirmen 24&#8239;px. Der Abstand bleibt immer größer als die 6&#8239;px, die der Fokusrahmen über das Eingabefeld hinausreicht. So berühren sich Fokusrahmen und Leiste nie.
+Abstände in rem wachsen mit der Textgröße, auch der Abstand der Leiste. Nur in Fenstern unter 20&#8239;rem Breite wächst er nicht mit (Vorschlag D&#8209;092), denn dort ist der Rand der Seite schmal. Auf einem Smartphone sind es bei doppelter Textgröße 8 bis 11&#8239;px, bei 200&#8239;% Zoom 6&#8239;px. Weniger werden es nie: So weit reicht der Fokusrahmen über das Eingabefeld hinaus. Fokusrahmen und Leiste liegen deshalb nie aufeinander.
 
-Ein Formular steht nur auf dem Hintergrund der Seite. Vor ihm bleiben mindestens 1,25&#8239;rem frei, so viel wie der Rand der Seite auf dem Smartphone: Dort hängt die Leiste. Auf einem Band oder in einer Notice steht kein Formular. Auf ihren Flächen erreicht die Farbe für Fehler im hellen Modus keine 7&#8239;:&#8239;1, auf dem betonten Band nicht einmal 3&#8239;:&#8239;1. Außerdem hat eine Notice schon eine eigene Leiste. Auch ein Bereich, der seinen Inhalt abschneidet, etwa eine Tabelle, die man seitlich verschiebt, würde die Leiste abschneiden.
+Ein Formular steht nur auf dem Hintergrund der Seite oder, mit höchstens drei Feldern, in einem [Dialog](/komponenten/dialog) (Vorschlag D&#8209;094). Vor dem Formular bleibt mindestens so viel frei wie am Rand der Seite auf dem Smartphone (Vorschlag D&#8209;092, siehe [Seitenbreite](/digital/bausteine#seitenbreite-page-content)). Diesen Platz braucht die Leiste, die bei einem Fehler erscheint. Auf einem Band oder in einer Notice steht kein Formular. Auf ihren Flächen erreicht die Farbe für Fehler im hellen Modus keine 7&#8239;:&#8239;1, auf dem betonten Band nicht einmal 3&#8239;:&#8239;1. Außerdem hat eine Notice schon eine eigene Leiste. Auch ein Bereich, der seinen Inhalt abschneidet, etwa eine Tabelle, die man seitlich verschiebt, würde die Leiste abschneiden.
 
 Die Schrift im Feld ist so groß wie der Fließtext, 18&#8239;px. Unter 16&#8239;px darf sie nie liegen: Sonst vergrößert Safari auf dem iPhone die Seite, sobald jemand das Feld antippt.
 
@@ -92,7 +92,7 @@ Die Schrift im Feld ist so groß wie der Fließtext, 18&#8239;px. Unter 16&#8239
 | Zustand | Aussehen |
 | --- | --- |
 | Normal | Fläche in der Farbe der Seite: weiß, im dunklen Modus Neutral 950. Rahmen in Neutral 600, im dunklen Modus Neutral 400. |
-| Fokus | Der Fokusrahmen wie bei Buttons und Links: eine dunkle Linie mit gelbem Saum, im dunklen Modus umgekehrt. In den Kontrastmodi von Windows eine Linie in der Hervorhebungsfarbe des Systems, 2&#8239;px vom Feld entfernt (Entscheidung D&#8209;067). |
+| Fokus | Der Fokusrahmen wie bei Buttons: eine dunkle Linie mit gelbem Saum. In den Kontrastmodi von Windows eine Linie in der Hervorhebungsfarbe des Systems, 2&#8239;px vom Feld entfernt (Entscheidung D&#8209;067). |
 | Fehler | Rahmen und Leiste in der Farbe für Fehler, darüber die Fehlermeldung |
 | Ausgefüllt | Wie normal. Was jemand geschrieben hat, steht in der Textfarbe. |
 | Schreibgeschützt | Sieht aus wie Text: unter der Beschriftung der Wert in der Textfarbe, ohne Rahmen und ohne Fläche. Mit der Tabulatortaste erreichbar. |
@@ -192,7 +192,7 @@ Das Eingabefeld ist mindestens 48&#8239;px hoch und auch mit `size="3"` über 60
 | Wert eines nicht verfügbaren Felds `neutral-700` auf `neutral-100` | hell | 6,5&#8239;:&#8239;1 | keine (ausgenommen) |
 | Wert eines nicht verfügbaren Felds `neutral-300` auf `neutral-900` | dunkel | 7,6&#8239;:&#8239;1 | keine (ausgenommen) |
 
-Die Werte beziehen sich auf den Hintergrund der Seite, denn nur dort stehen Formulare. Nur der Wert eines nicht verfügbaren Felds steht auf der grauen Fläche des Felds. Der Rahmen in der Farbe für Fehler unterscheidet sich vom normalen Rahmen fast nur durch den Farbton. Allein würde er einen Fehler nicht zeigen. Das tun das Wort „Fehler:“, das Symbol und die Leiste, die nur bei einem Fehler erscheint. Auch Hilfetext und Fehlermeldung sind in beiden Modi fast gleich hell. Darum steht die Fehlermeldung in Semibold: So unterscheidet sie sich auch ohne Farbe vom Hilfetext.
+Die Werte beziehen sich auf den Hintergrund der Seite. Nur der Wert eines nicht verfügbaren Felds steht auf der grauen Fläche des Felds. Die Fläche eines Dialogs ist im dunklen Modus etwas heller als die Seite. Die Fehlermeldung erreicht dort 7,3&#8239;:&#8239;1 (Vorschlag D&#8209;094). Der Rahmen in der Farbe für Fehler unterscheidet sich vom normalen Rahmen fast nur durch den Farbton. Allein würde er einen Fehler nicht zeigen. Das tun das Wort „Fehler:“, das Symbol und die Leiste, die nur bei einem Fehler erscheint. Auch Hilfetext und Fehlermeldung sind in beiden Modi fast gleich hell. Darum steht die Fehlermeldung in Semibold: So unterscheidet sie sich auch ohne Farbe vom Hilfetext.
 
 ### Angestrebte Erfolgskriterien
 

@@ -168,7 +168,7 @@ test('a link at the edge of a table keeps its whole focus indicator, also where 
   for (const width of [320, 1280]) {
     await page.setViewportSize({ width, height: 900 })
     await page.goto('/komponenten/')
-    const links = page.locator('main .table-scroll td a')
+    const links = page.locator('main .table-scroll :is(th, td) a')
     for (const link of [links.first(), links.last()]) {
       await link.focus()
       const { reach, clipped } = await link.evaluate((element) => {

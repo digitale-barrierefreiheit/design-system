@@ -21,13 +21,12 @@
 @layer components {
   /* A block, never `inline-block`: with that, VoiceOver on an iPhone did not say whether the area is open
      (WebKit bug 230408, still open in December 2026). As wide as its words, so that nothing beside them
-     answers a click. The padding
-     makes it a target and holds the tint under a pointer; negative margins take it back, so that the words
-     stand where a line of the text would: in line with it, as wide as it and as far from it as another
-     paragraph. */
+     answers a click. The padding makes it a target and holds the tint under a pointer; negative margins take it
+     back, so that the words stand where a line of the text would: in line with it, as wide as it and as far
+     from it as another paragraph. */
   .disclosure-title {
     --dbf-disclosure-room: max(0px, (var(--dbf-target-web) - 1lh) / 2);
-    @apply block w-fit px-2 -mx-2 font-semibold text-link cursor-pointer list-none;
+    @apply hanging-room block w-fit px-(--dbf-hanging-room) -mx-(--dbf-hanging-room) font-semibold text-link cursor-pointer list-none;
     padding-block: var(--dbf-disclosure-room);
     margin-block-start: calc(-1 * var(--dbf-disclosure-room));
 

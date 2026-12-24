@@ -12,11 +12,13 @@
    * The header's items are as tall as a target and share the start of their row. Name and switch wrap
    * together, so that the header has three arrangements, and fewer rows as the window widens: logo,
    * name and switch in three rows below 316 px, the logo above name and switch below 532 px, one row
-   * from 532 px on. Against a header without the switch, it costs a row of 48 px below 316 px and
-   * from 388 to 531 px. The separator and the wide gaps come only where the row still fits with them.
+   * from 532 px on. Against a header without the switch, it costs a row of 48 px below 316 px and of
+   * 52 px from 388 to 531 px. The separator and the wide gaps come only where the row still fits with
+   * them.
    */
   .manual-header-bar {
-    @apply page-width flex flex-wrap items-start gap-x-4 gap-y-1 py-4.5 md:gap-x-6;
+    /* On a small phone the switch stands right below the logo, whose focus ring needs 6 px there. */
+    @apply page-width flex flex-wrap items-start gap-x-4 gap-y-2 py-4.5 md:gap-x-6;
   }
 
   /* As wide as name and switch together, so that it moves below the logo as a whole. */
@@ -72,15 +74,16 @@
    * below it, the tooltip of the symbols without a word (docs/marke/symbole.md). The sign is a
    * sibling of the label, hidden from screen readers, so that a click on it chooses nothing and
    * screen readers read the name once. It stands below the start of the first segment, the middle of
-   * the second and the end of the third, so that it stays inside the page at the end of the header,
-   * and clear of the focus ring by 0.5 rem. It stays while the pointer moves onto it, across a
-   * bridge as high as the gap, and Escape hides it until pointer or focus move on (1.4.13). After a
-   * key, the segment with the focus shows its name, also while a pointer rests on another one, until
-   * the pointer moves (`is-keys`): the focus stays the strongest state. On touchscreens, which keep
-   * a pointer on what was tapped, a pointer shows no sign. The sign has the dark roles in both
-   * modes, a dark calm surface with a frame in the color of controls: in light mode it stands out
-   * against the page, and in dark mode no bright area dazzles readers who chose the dark mode. It
-   * is the forerunner of the tooltip component (batch 2b), which will take it over.
+   * the second and the end of the third, so that it stays inside the page at the end of the header.
+   * Like a tooltip it stands 8 px below its segment, which leaves 2 px to the focus ring (D-094). It
+   * stays while the pointer moves onto it, across a bridge as high as the gap, and Escape hides it
+   * until pointer or focus move on (1.4.13). After a key, the segment with the focus shows its name,
+   * also while a pointer rests on another one, until the pointer moves (`is-keys`): the focus stays
+   * the strongest state. On touchscreens, which keep a pointer on what was tapped, a pointer shows no
+   * sign. The sign has the dark roles in both modes, a dark calm surface with a frame in the color of
+   * controls: in light mode it stands out against the page, and in dark mode no bright area dazzles
+   * readers who chose the dark mode. It is the forerunner of the tooltip component (batch 2b), which
+   * will take it over.
    */
   .color-scheme-sign {
     @apply hidden;
@@ -100,19 +103,19 @@
     }
 
     .color-scheme-sign {
-      @apply roles-dark absolute z-20 px-2 py-1 bg-surface-calm text-text font-normal whitespace-normal;
+      @apply roles-dark window-margin absolute z-20 px-2 py-1 bg-surface-calm text-text font-normal whitespace-normal;
       @apply border-(length:--dbf-border-hairline) border-border-control;
-      inset-block-start: calc(100% + var(--dbf-focus-halo) + var(--spacing) * 2);
+      inset-block-start: calc(100% + var(--dbf-focus-halo) + var(--dbf-focus-gap));
       inline-size: max-content;
       /* Inside the window, and inside an example, whose stage is a container: there 100cqi is the
          width of the stage (below), elsewhere that of the window. */
-      max-inline-size: min(var(--dbf-text-measure-label), calc(100vw - 2 * var(--dbf-layout-gutter-narrow)), 100cqi);
+      max-inline-size: min(var(--dbf-text-measure-label), calc(100vw - 2 * var(--dbf-window-margin)), 100cqi);
 
       &::before {
         position: absolute;
         inset-inline: 0;
         inset-block-end: 100%;
-        block-size: calc(var(--dbf-focus-halo) + var(--spacing) * 2 + var(--dbf-border-hairline));
+        block-size: calc(var(--dbf-focus-halo) + var(--dbf-focus-gap) + var(--dbf-border-hairline));
         content: '';
       }
     }
@@ -178,18 +181,14 @@
    *
    * While the text above changes its height, a browser keeps what people read in its place, also when they
    * turn a tablet. It gives up as soon as padding, margin or width of an element around the text changes with
-   * the window. So the margins of the page and the distances between the columns are tracks of this grid, and
-   * the content keeps its padding at every width.
+   * the window. So the margins of the page (`page-margin`) and the distances between the columns are tracks of
+   * this grid, and the content keeps its padding at every width.
    */
   .manual-body {
-    --dbf-manual-gutter: var(--dbf-layout-gutter-narrow);
-    @apply mx-auto max-w-page-wide grid grid-cols-[var(--dbf-manual-gutter)_minmax(0,1fr)_var(--dbf-manual-gutter)];
-    @apply lg:grid-cols-[var(--dbf-manual-gutter)_15rem_4rem_minmax(0,1fr)_var(--dbf-manual-gutter)];
-    @apply xl:grid-cols-[var(--dbf-manual-gutter)_15rem_2rem_minmax(0,1fr)_2rem_13rem_var(--dbf-manual-gutter)];
-
-    @variant sm {
-      --dbf-manual-gutter: var(--dbf-layout-gutter);
-    }
+    @apply page-margin mx-auto max-w-page-wide;
+    @apply grid grid-cols-[var(--dbf-page-margin)_minmax(0,1fr)_var(--dbf-page-margin)];
+    @apply lg:grid-cols-[var(--dbf-page-margin)_15rem_4rem_minmax(0,1fr)_var(--dbf-page-margin)];
+    @apply xl:grid-cols-[var(--dbf-page-margin)_15rem_2rem_minmax(0,1fr)_2rem_13rem_var(--dbf-page-margin)];
   }
 
   /* While the text above changes its height, as when Inter arrives, a browser keeps what people read
@@ -236,7 +235,7 @@
   }
 
   .manual-main {
-    @apply col-start-2 min-w-0 pt-8 pb-24 lg:col-start-4 xl:row-start-1 outline-none;
+    @apply col-start-2 min-w-0 pt-8 pb-24 print:pb-0 lg:col-start-4 xl:row-start-1 outline-none;
 
     /* More room at the top where the window is wide. */
     &::before {
@@ -266,8 +265,9 @@
     }
   }
 
+  /* On paper it would only repeat the name in the header, now and then on a sheet of its own. */
   .manual-footer {
-    @apply border-t border-border py-10;
+    @apply border-t border-border py-10 print:hidden;
   }
 
   .manual-footer-content {
@@ -304,7 +304,10 @@
    * and quotations have solid lines; the dashes keep the proposal from looking like either.
    */
   .proposal {
-    @apply my-6 ps-4 sm:ps-6 border-s-2 border-dashed border-border-control;
+    @apply my-6 border-s-2 border-dashed border-border-control;
+    /* More room from a column of 35 rem on, as in a window of 40 rem: one value, like the margins of a page
+       (`page-margin`), so that whoever reads in it keeps the place. */
+    padding-inline-start: clamp(var(--spacing) * 4, var(--spacing) * 6 + (100% - 35rem) * 999, var(--spacing) * 6);
 
     /* Its text flows like the running text around it, whose spacing reaches direct children only. */
     & > :is(p, ul, ol) {
@@ -388,7 +391,7 @@
      band does, over the upper line of the example. In contrast themes, where it has no surface, that line
      alone shows where the example begins. */
   .example-stage:has(> .band) {
-    @apply p-0 max-narrow:-mx-(--dbf-layout-gutter-narrow) max-narrow:not-forced-colors:-mt-px;
+    @apply margin-beside-text p-0 max-narrow:-mx-(--dbf-margin-beside-text) max-narrow:not-forced-colors:-mt-px;
   }
 
   /* A stage with the color roles of dark mode, in light mode too, for examples that belong on its
@@ -413,6 +416,310 @@
 
     @media screen {
       @apply roles-light;
+    }
+  }
+
+  /* A picture of what lies above a page (dialog.md): a piece of a page that has gone back as behind a real dialog,
+     and the dialog in its middle. It runs to the frame of the example, as a page runs to the edges of its window. On
+     paper, where every dark surface turns white, the page goes back under a white veil. */
+  .example-stage:has(> .demo-window) {
+    /* In a window narrower than 20 rem it runs to both of its edges and shows a page as wide as a real one. */
+    @apply margin-beside-text p-0 max-narrow:-mx-(--dbf-margin-beside-text);
+  }
+
+  .demo-window {
+    /* Never wider than its frame, however long a word of the page behind the dialog is. */
+    @apply grid;
+    grid-template-columns: 100%;
+
+    & > * {
+      grid-area: 1 / 1;
+    }
+
+    /* Closer to the edges than in a window, because a figure is narrower than one. Above it the title of the
+       page stays in view, and below it the end of the text. */
+    & > .dialog {
+      --dbf-dialog-margin: min(var(--spacing) * 3, var(--dbf-layout-gutter-share) * 50vi);
+      @apply relative self-center my-20 sm:my-22;
+      max-block-size: none;
+    }
+
+    /* An empty page is only the dark ground of a dialog, for pictures in which the page does not matter. */
+    &:has(> .demo-window-page:empty) > .dialog {
+      @apply my-8;
+    }
+  }
+
+  /* Small windows, 320 px wide, with the frame that shows where they end: a phone, and a window enlarged four times,
+     in which 256 px are left from top to bottom. The dialog has the measures that it takes there, and headings have
+     their smallest size. Both windows stand side by side in a window 1280 px wide, from the first letter of the
+     caption on. */
+  .demo-window-phone,
+  .demo-window-low {
+    @apply w-full max-w-80 overflow-clip outline-(length:--dbf-border-control) outline-solid outline-border-control;
+    grid-template-rows: 100%;
+
+    & > .demo-window-page {
+      @apply narrow:px-5 py-4;
+
+      & > .example-section-title {
+        font-size: min(
+          var(--dbf-text-size-min-h2),
+          max(var(--dbf-text-size-least-h2), var(--dbf-text-size-share-h2) * 100vw)
+        );
+      }
+    }
+
+    & .dialog-title {
+      font-size: min(
+        var(--dbf-text-size-min-h3),
+        max(var(--dbf-text-size-least-h3), var(--dbf-text-size-share-h3) * 100vw)
+      );
+    }
+
+    /* In a window narrower than 20 rem, as on a phone at 200 % text, the real one has other measures, and so have
+       these. */
+    & > .dialog {
+      @apply my-0;
+
+      @variant narrow {
+        --dbf-dialog-margin: min(var(--dbf-layout-gutter-narrow), var(--dbf-layout-gutter-share) * 100vi);
+        --dbf-dialog-room: var(--dbf-layout-card-narrow);
+      }
+    }
+  }
+
+  .example-stage:has(> .demo-columns > .demo-column > .demo-window-phone) {
+    @apply narrow:px-4;
+  }
+
+  .demo-columns:has(> .demo-column > .demo-window-phone) {
+    --dbf-demo-column-least: min(100%, calc(var(--spacing) * 80));
+    @apply gap-x-5;
+
+    /* One below the other, both windows, the heading above them and the caption would be higher than a page of A4. */
+    @media print {
+      --dbf-demo-column-least: calc(var(--spacing) * 60);
+    }
+  }
+
+  .demo-window-phone {
+    @apply h-130;
+
+    & > .dialog-at-bottom {
+      @apply dialog-at-lower-edge self-end;
+    }
+  }
+
+  /* Higher than its window, the dialog begins at its upper edge, with its frame right outside. */
+  .demo-window-low {
+    @apply h-64;
+
+    & > .dialog {
+      @apply dialog-low self-start;
+      margin-block-start: calc(-1 * var(--dbf-border-control));
+    }
+  }
+
+  .demo-window-page {
+    @apply relative px-5 py-4 sm:px-8 sm:py-6;
+
+    /* The margin of a page in a window narrower than 20 rem */
+    @variant max-narrow {
+      padding-inline: calc(var(--dbf-layout-gutter-share) * 100vi);
+    }
+
+    &::after {
+      --dbf-demo-backdrop: var(--dbf-color-role-backdrop);
+      @apply absolute inset-0;
+      background-color: color-mix(in srgb, var(--dbf-demo-backdrop) calc(var(--dbf-tint-backdrop) * 100%), transparent);
+      content: '';
+    }
+
+    @media print {
+      &::after {
+        --dbf-demo-backdrop: var(--dbf-color-role-background);
+      }
+    }
+  }
+
+  /* A picture of a tooltip (tooltip.md) at its control, as far from it as the real one, which only a script shows
+     (packages/css/components/tooltip.css). The stage keeps the room that the sign takes below its row. */
+  .demo-tooltip {
+    @apply relative inline-flex;
+  }
+
+  .demo-tooltip-sign {
+    @apply tooltip-sign absolute w-max;
+    inset-block-start: calc(100% + var(--dbf-focus-halo) + var(--dbf-focus-gap));
+    inset-inline-start: 50%;
+    translate: calc(-50% * var(--dbf-reading-direction, 1)) 0;
+  }
+
+  .actions:has(> .demo-tooltip) {
+    margin-block-end: calc(1lh + var(--dbf-focus-halo) + var(--dbf-focus-gap) + var(--spacing) * 2 + 2 * var(--dbf-border-hairline));
+  }
+
+  /* The pointer that rests on a control in a picture. Its tip lies beside the middle of the symbol, which stays
+     recognizable. */
+  .demo-cursor {
+    @apply absolute h-5 w-auto fill-text stroke-background stroke-[1.5];
+    inset-block-start: 58%;
+    inset-inline-start: 60%;
+
+    @media (forced-colors: active) {
+      fill: CanvasText;
+      stroke: Canvas;
+    }
+  }
+
+  .demo-pointer.button-quiet {
+    @apply text-link-hover link-underline-hover;
+  }
+
+  /* A picture of an open popover (popover.md) below its button, as far from it as the real one. Like that one it
+     lies over what follows: the text of the page, and in a narrow window also the next button. */
+  .demo-popover {
+    @apply @container;
+  }
+
+  .demo-popover-place {
+    @apply relative w-fit;
+
+    & > .popover {
+      @apply absolute z-1;
+      inset-block-start: calc(100% + var(--spacing) * 2);
+      inset-inline-start: 0;
+      inline-size: min(var(--dbf-text-measure-setting), 100cqi);
+      max-block-size: none;
+    }
+
+    & > .popover-button {
+      @apply popover-button-open;
+
+      /* A real button leaves its sign out on paper, where it opens nothing; a picture shows it. */
+      &::after {
+        @apply print:inline-block;
+      }
+    }
+  }
+
+  .demo-popover-page {
+    @apply mt-6;
+  }
+
+  /* A picture of a video with its subtitle (popover.md), as wide as the popover below it: a title card on the
+     surface of the emphasis band, and at its lower edge the line that shows how far the video has come. */
+  .demo-video {
+    @apply roles-emphasis relative grid aspect-video content-center justify-items-center gap-6 px-4 pt-6 pb-8 text-center text-text bg-surface-emphasis;
+    @apply print:border print:border-solid print:border-border forced:border forced:border-solid;
+    inline-size: min(var(--dbf-text-measure-setting), 100%);
+
+    &::before,
+    &::after {
+      @apply absolute inset-x-0 bottom-0 border-solid border-0 border-b-4 border-b-border;
+      content: '';
+    }
+
+    &::after {
+      @apply end-3/4 border-b-ornament;
+    }
+
+    /* Both lines would have one color there; the frame shows how long the whole is. */
+    &::before {
+      @apply forced:hidden;
+    }
+  }
+
+  .demo-video-title {
+    @apply heading-3 m-0 font-bold leading-heading text-heading text-balance;
+  }
+
+  .demo-video-subtitle {
+    @apply m-0 px-2 py-1 text-text text-balance;
+
+    @media screen {
+      @apply roles-dark bg-background;
+    }
+  }
+
+  /* A list of files, each with the button that deletes it, for the notice in the place of a deleted one
+     (notice.md). The system has no such list yet. The buttons stand one below the other right behind the longest name
+     and not at the end of the row, where people who enlarge the screen see them without a name (D-081, D-084). In a
+     narrow window each stands below its name. */
+  .demo-files {
+    @apply m-0 grid list-none grid-cols-[minmax(0,max-content)_minmax(min-content,1fr)] gap-x-2 p-0;
+
+    & > li {
+      @apply col-span-full m-0 grid grid-cols-subgrid items-center border-0 border-t border-solid border-border py-2 last:border-b;
+    }
+
+    & > li > .notice {
+      @apply col-span-full;
+    }
+
+    /* Its word stays whole: with `anywhere` from the base styles, a long name would leave it the room of a letter. */
+    & > li > .button-quiet {
+      @apply justify-self-start wrap-break-word;
+    }
+
+    @variant max-narrow {
+      @apply block;
+
+      & > li {
+        @apply block;
+      }
+
+      & > li > .button-quiet {
+        @apply flex w-fit -ms-[calc(var(--dbf-button-quiet-room)+var(--dbf-border-control))] forced:ms-0;
+      }
+    }
+  }
+
+  /* The places at which a popover can open, as small windows with their numbers (popover.md). */
+  .demo-places {
+    @apply grid gap-4;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, --spacing(27)), 1fr));
+  }
+
+  .demo-place {
+    @apply text-center text-text;
+
+    & > svg {
+      @apply block w-full h-auto;
+    }
+
+    & > p {
+      @apply m-0 mt-1;
+    }
+
+    & :is(rect, path) {
+      @apply fill-none stroke-none;
+      stroke-width: var(--dbf-border-control);
+      vector-effect: non-scaling-stroke;
+    }
+
+    /* On paper buttons are white: there it takes the color of text. */
+    & .demo-place-button {
+      @apply fill-action print:fill-text forced:fill-[CanvasText];
+
+      /* Under the popover */
+      &.is-hidden {
+        @apply fill-none stroke-action print:stroke-text forced:stroke-[CanvasText];
+        stroke-dasharray: var(--spacing) calc(var(--spacing) * 0.75);
+      }
+    }
+
+    & .demo-place-popover {
+      @apply fill-surface-raised stroke-border-control forced:fill-[Canvas] forced:stroke-[CanvasText];
+    }
+
+    & .demo-place-text {
+      @apply stroke-text-muted forced:stroke-[CanvasText];
+    }
+
+    & .demo-place-window {
+      @apply stroke-border-control forced:stroke-[CanvasText];
     }
   }
 
@@ -466,7 +773,8 @@
 
   /* An operator of several characters in a code sample, such as the arrow `->` or the delimiters of
      an HTML comment: browsers would break after its hyphen, and „-“ at the end of a row and „>“ at
-     the start of the next would read as other operators (config.ts). */
+     the start of the next would read as other operators (config.ts). The same holds for a minus and
+     its word, as in `-Infinity`. */
   .code-operator {
     @apply whitespace-nowrap;
   }
@@ -490,7 +798,7 @@
 
   /* The word of a specimen stands on one line with the words beside it, not lower by the room in
      its box. */
-  tr:has(.code-specimen) > td {
+  tr:has(.code-specimen) > :is(th, td) {
     @apply align-baseline;
   }
 
@@ -524,10 +832,10 @@
     @apply print:hidden forced:hidden;
 
     /* On a phone it runs to both edges of the window, like a band, so that words stay whole in two columns. */
-    @apply max-sm:-mx-(--dbf-layout-gutter-narrow) max-sm:border-x-0;
+    @apply margin-beside-text max-sm:-mx-(--dbf-margin-beside-text) max-sm:border-x-0;
 
     & > .example-caption {
-      @apply max-sm:px-(--dbf-layout-gutter-narrow);
+      @apply max-sm:px-(--dbf-page-margin);
     }
   }
 
@@ -539,7 +847,7 @@
 
   .contrast-panel,
   .contrast-panel-names {
-    @apply grid grid-cols-2 gap-x-4 sm:gap-x-12 px-(--dbf-layout-gutter-narrow) sm:px-8;
+    @apply grid grid-cols-2 gap-x-4 sm:gap-x-12 px-(--dbf-page-margin) sm:px-8;
   }
 
   .contrast-panel-names {
@@ -697,30 +1005,30 @@
      outline of the manual page stays right. They keep the size of their role on the real page:
      the title of the page and the headings of its sections. */
   .example-stage .example-page-title {
-    @apply heading-1 font-bold;
+    @apply heading-1 text-heading font-bold leading-heading;
   }
 
   .example-stage .example-section-title {
-    @apply heading-2 font-bold;
+    @apply heading-2 text-heading font-bold leading-heading;
   }
 
   /* A heading at the top of a manual page has to be one of level 2. In an example it would look like the first
      chapter of that page, so it takes the size of a smaller one. */
   .example-stage .example-subsection-title {
-    @apply heading-3 font-bold;
+    @apply heading-3 text-heading font-bold leading-heading;
   }
 
   /* The title of a section below such a heading, one step smaller again: in the size of an `<h4>`, and on phones,
      where the heading has that size, in the size of the text. A component writes its headings itself. */
   .example-stage :is(.example-panel-title, .example-subsection-title + .tabs > .tab-panel > :is(h3, h4)) {
-    @apply text-lead font-semibold max-sm:text-body;
+    @apply heading-4 font-semibold max-sm:text-body;
   }
 
   /* The title of one side of a comparison: a paragraph, because it stands for no part of the page. It stands
      16 px above its side, much closer than to the side above it on a phone (`.demo-columns`), and leaves room
      for a focus ring. */
   .example-stage .example-side-title {
-    @apply text-lead font-semibold -mb-2;
+    @apply heading-4 leading-heading font-semibold -mb-2;
   }
 
   /* A few pairs of figures: a table as wide as its words, because in one as wide as the text nobody follows a row
@@ -741,6 +1049,12 @@
     @variant @table-columns {
       @apply ps-10;
     }
+  }
+
+  /* The build puts the columns of all tables on one grid (config.ts, `columnGroup`). These have grids of their
+     own, which the rules below set. */
+  :is(.symbol-table, .component-table, .contrast-table) colgroup {
+    @apply hidden;
   }
 
   /* The tables of all symbols share one grid, so that their columns line up from table to table:
@@ -785,23 +1099,20 @@
         @apply grid grid-cols-2 gap-x-4 max-narrow:grid-cols-1;
       }
 
-      & td:nth-child(1) {
+      & tbody th {
         @apply col-span-full;
+      }
 
-        &::before {
-          @apply hidden;
-        }
+      & td::before {
+        @apply block;
+        content: attr(data-label);
+        content: attr(data-label) / '';
       }
     }
   }
 
   /* The tables of all components share one grid too: the name, with room for the longest
-     („Segmented Button“) on one line, the status, the purpose, which leaves no word alone in its
-     last line. */
-  .component-table td {
-    @apply text-pretty;
-  }
-
+     („Segmented Button“) on one line, the status, the purpose. */
   @variant @table-columns {
     .component-table {
       @apply table-fixed;
@@ -812,24 +1123,6 @@
 
       & :is(th, td):nth-child(2) {
         @apply w-22;
-      }
-    }
-  }
-
-  /* Where the rows stack, the name of a component stands above its entry like a title: a label
-     above every name would only repeat itself. The status stands beside its label. */
-  @variant @max-table-columns {
-    .table-scroll .component-table {
-      & td:nth-child(1) {
-        @apply font-semibold;
-      }
-
-      & td:nth-child(1)::before {
-        content: none;
-      }
-
-      & td:nth-child(2)::before {
-        @apply inline me-2;
       }
     }
   }
@@ -965,7 +1258,9 @@
   }
 
   .home-intro {
-    @apply relative isolate pt-16 sm:pt-24;
+    @apply relative isolate;
+    /* More room from a width of 40 rem on, in one value like that of `.section`. */
+    padding-block-start: clamp(var(--spacing) * 16, var(--spacing) * 24 + (100% - 40rem) * 999, var(--spacing) * 24);
 
     /* The ring of the logo in the open space beside the headline, bleeding off the screen edge.
        It is the only ring of this view: the band below has none (.band-without-ring). Only from
@@ -982,7 +1277,7 @@
     }
 
     & h1 {
-      @apply mt-6 mb-0 max-w-[18ch] text-[clamp(var(--dbf-text-size-min-display),1.6rem+4.6vw,var(--dbf-text-size-display))] leading-display;
+      @apply heading-display mt-6 mb-0 max-w-[18ch] leading-display;
     }
 
     & .lead {
@@ -1084,10 +1379,10 @@
       @apply ms-4 me-3 mt-2 print:hidden;
     }
 
-    /* Narrower than 10 rem, which happens only with enlarged text, code, language and notice start
+    /* Narrower than 12 rem, which happens only with enlarged text, code, language and notice start
        0.5 rem from the frame, as the words of a card do: at 200 % text, 1 rem on each side would
        take a fifth of a sample on a phone. */
-    @variant @max-narrowest/code-sample {
+    @variant @max-tight/code-sample {
       & pre {
         @apply px-2;
       }
@@ -1108,6 +1403,13 @@
      also when the confirmation takes a row below the button. */
   .code-sample-bar {
     @apply flex flex-wrap items-baseline gap-x-4 pe-3 pt-3;
+  }
+
+  /* On paper the name of the language never ends a sheet alone, and a sentence that leads into a sample stays
+     with its first lines, as one before a list does. */
+  .code-sample-bar,
+  p:has(+ .code-sample) {
+    @apply print:break-after-avoid;
   }
 
   /* The name of a language keeps its own spelling: capitals could make screen readers spell out a
@@ -1176,6 +1478,11 @@
      the header. */
   .example-stage :is(.button, .button-secondary, .button-quiet, .call-to-action, .toggle-button) {
     @apply print:inline-flex;
+
+    /* Its sign follows the last word (popover.css). */
+    &.popover-button {
+      @apply print:inline-block;
+    }
   }
 
   .example-stage .segmented-button:not(.color-scheme) {
@@ -1194,7 +1501,7 @@
     @apply print:block;
   }
 
-  .example-stage .pagination {
+  .example-stage :is(.pagination, .callout) {
     @apply print:grid;
   }
 
@@ -1487,6 +1794,71 @@
     & .field-choice-hint {
       @apply ps-0;
     }
+
+    & .call-to-action:not(.call-to-action-icon-at-end) {
+      @apply call-to-action-narrow;
+    }
+  }
+
+  /* The same column with the edges of its window, where they are the reason for what a picture shows: a phone of
+     392 px at 200 % text, half as large, with the side margin that a page has there. Its headings have the size that
+     such a window gives them (`heading-1`, reference.css), and as below 13 rem the words of a call to action stand
+     closer to its ends (button.css). */
+  .demo-phone-with-large-text {
+    --dbf-demo-window: calc(var(--spacing) * 49);
+    @apply grow px-3 py-5 outline-(length:--dbf-border-control) outline-solid outline-border-control;
+    inline-size: var(--dbf-demo-window);
+
+    & .example-page-title {
+      font-size: max(var(--dbf-text-size-least-h1), var(--dbf-text-size-share-h1) * var(--dbf-demo-window));
+    }
+
+    & .example-section-title {
+      font-size: max(var(--dbf-text-size-least-h2), var(--dbf-text-size-share-h2) * var(--dbf-demo-window));
+    }
+
+    & .call-to-action:not(.call-to-action-icon-at-end) {
+      @apply px-3;
+    }
+
+    & .call-to-action-icon-at-end {
+      @apply ps-3 pe-10;
+
+      &::after {
+        @apply inset-e-2;
+      }
+    }
+  }
+
+  /* Side by side, both windows are equally high, whatever stands in them. */
+  .demo-columns:has(> .demo-column > .demo-phone-with-large-text) {
+    @apply items-stretch;
+  }
+
+  /* In a window narrower than 20 rem, as on a phone at 200 % text, a small window runs to both edges like a page
+     there, and what stands in it has the room of the real thing. */
+  .demo-column > .demo-window,
+  .demo-phone-with-large-text {
+    @variant max-narrow {
+      @apply margin-beside-text -mx-(--dbf-margin-beside-text) w-auto max-w-none;
+    }
+  }
+
+  .demo-phone-with-large-text {
+    @apply max-narrow:px-(--dbf-margin-beside-text);
+  }
+
+  /* Beside it the same headings as they would be without that limit: their long words break there. */
+  .demo-column-usual-headings {
+    & .example-page-title {
+      @apply wrap-anywhere;
+      font-size: var(--dbf-text-size-min-h1);
+    }
+
+    & .example-section-title {
+      @apply wrap-anywhere;
+      font-size: var(--dbf-text-size-min-h2);
+    }
   }
 
   .demo-column-measure {
@@ -1580,10 +1952,13 @@
 
   /*
    * A symbol before its word stays on the line of the word. A no-break space would not do: CSS
-   * allows a line break before and after an inline block, even next to one.
+   * allows a line break before and after an inline block, even next to one. Where rows stack, the
+   * symbol starts a line of its own, and long words wrap like all others.
    */
-  .prose td:has(> .icon:first-child) {
-    @apply whitespace-nowrap;
+  @variant @table-columns {
+    .prose :is(th, td):has(> .icon:first-child) {
+      @apply whitespace-nowrap;
+    }
   }
 }
 
@@ -1668,16 +2043,11 @@
     }
   }
 
-  /* Fluid like the key figures, so that the word fits at 320 px, also with wider text spacing. */
+  /* As large as the key figures: so the word stays whole at 320 px, with wider text spacing and in a window narrower
+     than 20 rem, and still grows when somebody enlarges the page (1.4.4). */
   .serif-comparison-word {
-    @apply leading-display text-heading;
+    @apply figure-size leading-display text-heading;
     font-family: 'Literata Text', Georgia, serif;
-    font-size: clamp(var(--dbf-text-size-min-figure), 2rem + 3vw, var(--dbf-text-size-figure));
-
-    /* In a window narrower than 20 rem the word takes its size from the window and stays whole. */
-    @variant max-narrow {
-      font-size: 15vw;
-    }
   }
 
   .serif-comparison-word-display {

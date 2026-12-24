@@ -8,9 +8,10 @@
  *
  * - `.form`: the fields of a form, one below the other, 2 rem apart: at least twice the space
  *   within a field, so that each field reads as one unit (research/ux-psychology.md, section 4,
- *   principle 3). A form stands on the background of the page, with at least 1.25 rem of room at
- *   its start for the bar of an error: never on a band or in a notice, where the color of errors
- *   does not reach 7 : 1, and never in a container that clips its overflow.
+ *   principle 3). A form stands on the background of the page, with at least as much room at its
+ *   start as a page has at its side on a phone (`page-margin`), for the bar of an error: never on a
+ *   band or in a notice, where the color of errors does not reach 7 : 1, and never in a container
+ *   that clips its overflow.
  * - `.form-section`: a section of a longer form, a `<fieldset>` whose `<legend>` in
  *   `.form-section-title` is the heading of its fields and says whether they are required or
  *   optional, as in the association's membership application (D-068 (d)). Screen readers
@@ -136,19 +137,20 @@
    * The bar hangs in the margin, outside the box of the field, by its width and its gap: the
    * field keeps its width, so its input ends where the inputs around it end, and its label stays
    * in line with the other labels. The gap is 0.5 rem on narrow screens, where the side margin of
-   * the page is only 1.25 rem, and 0.75 rem from 40 rem on. Both stay wider than the 6 px that
-   * the focus indicator reaches out of the input. A border, not a background: it prints, and it
-   * stays in contrast themes. A container that clips its overflow, such as `.table-scroll`, would
-   * cut it off. A group of checkboxes or radio buttons (choice.css) gets the same bar while it shows
-   * an error message, in two parts: browsers draw the legend outside the box of the fieldset's
-   * content, which places the bar of the fieldset, so the legend carries the part beside it.
+   * the page is only 1.25 rem, less in a window narrower than 20 rem (`hanging-room`), and 0.75 rem
+   * from 40 rem on. All stay wider than the 6 px that the focus indicator reaches out of the input.
+   * A border, not a background: it prints, and it stays in contrast themes. A container that clips
+   * its overflow, such as `.table-scroll`, would cut it off. A group of checkboxes or radio buttons
+   * (choice.css) gets the same bar while it shows an error message, in two parts: browsers draw the
+   * legend outside the box of the fieldset's content, which places the bar of the fieldset, so the
+   * legend carries the part beside it.
    */
   .field:has(> .field-input[aria-invalid='true'])::before,
   .field:has(> .field-dropdown > [aria-invalid='true'])::before,
   .field-group:has(> .field-error)::before,
   .field-group:has(> .field-error) > .field-legend::before {
-    --dbf-field-bar-gap: calc(var(--spacing) * 2);
-    @apply absolute border-s-(length:--dbf-border-accent) border-error;
+    --dbf-field-bar-gap: var(--dbf-hanging-room);
+    @apply hanging-room absolute border-s-(length:--dbf-border-accent) border-error;
     content: '';
     inset-block: 0;
     inset-inline-start: calc(-1 * (var(--dbf-border-accent) + var(--dbf-field-bar-gap)));

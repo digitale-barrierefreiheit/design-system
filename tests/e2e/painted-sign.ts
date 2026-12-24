@@ -30,6 +30,7 @@ export async function paintedSign(element: Locator, around = 0): Promise<Box | u
       text-decoration-color: transparent !important;
       box-shadow: none !important;
       outline: none !important;
+      transition: none !important;
     }`,
   })
   await element.evaluate((node, name) => node.setAttribute(name, ''), HIDDEN)

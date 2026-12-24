@@ -19,10 +19,10 @@
  *
  * Navigations have names, at most one current entry, whose group says so too, and lists, as the
  * accessibility tree has them. Breadcrumbs show their symbol between the steps and at the start of every
- * new line, also from right to left, clear of the focus ring; in a window narrower than 20 rem it hangs in
- * the margin, so that no word breaks that would fit without it. On paper all of it is missing except in the
- * examples. The sides of a comparison are equally wide on every page, and below each other the title of a side
- * stands closest to its own.
+ * new line, also from right to left, clear of the focus ring; in a window narrower than 20 rem every step has
+ * a line of its own, and no word breaks that would fit. On paper all of it is missing except in the examples.
+ * The sides of a comparison are equally wide on every page, and below each other the title of a side stands
+ * closest to its own.
  *
  * @module
  */
@@ -253,6 +253,8 @@ for (const { width, textSize, spacing } of [
   { width: 320, textSize: 16, spacing: false },
   { width: 320, textSize: 16, spacing: true },
   { width: 320, textSize: 32, spacing: false },
+  // A phone at 200 % zoom, where the margin of a page is at its narrowest.
+  { width: 195, textSize: 16, spacing: false },
   { width: 1200, textSize: 16, spacing: false },
 ]) {
   test(`at ${width} px and ${textSize} px text${spacing ? ' with text spacing' : ''}, entries are targets of 44 px in view that do not overlap`, async ({
@@ -260,12 +262,12 @@ for (const { width, textSize, spacing } of [
   }) => {
     await page.setViewportSize({ width, height: 1200 })
     await setTextSize(page, textSize)
-    // The room of 1.25 rem at the edge that the page asks for: the bar of a column hangs into it, and the
-    // focus ring around that.
+    // As much room at the edge as the pages ask for, the side margin of a page: the bar of a column hangs into
+    // it, and the focus ring around that.
     await openWithStyles(
       page,
       [ROW, GROUPS, SHORT_STEP]
-        .map((sample) => `<div style="padding: 1.25rem">${sample}</div>`)
+        .map((sample) => `<div class="page-content" style="padding-block: 1.25rem">${sample}</div>`)
         .join(''),
     )
     if (spacing) await page.addStyleTag({ content: TEXT_SPACING })
@@ -834,7 +836,7 @@ for (const [width, direction] of [
   [390, 'ltr'],
   [390, 'rtl'],
 ] as const) {
-  test(`at ${width} px and 200 % text, the names in breadcrumbs begin at one edge, with the symbol in the margin, and break only where they are wider than the line (${direction})`, async ({
+  test(`at ${width} px and 200 % text, every step of breadcrumbs has a line of its own that begins with its symbol, the names behind the symbols begin at one edge, and words break only where they are wider than their line (${direction})`, async ({
     page,
   }) => {
     await page.setViewportSize({ width, height: 900 })
@@ -845,24 +847,24 @@ for (const [width, direction] of [
     // How far a place lies inside the edge at which people begin to read.
     const inside = (place: { left: number; right: number }): number =>
       direction === 'ltr' ? place.left - x : x + line - place.right
-    for (const [index, step] of (await list.locator('li').all()).entries()) {
+    const steps = await list.locator('li').all()
+    expect(inside(await firstLine(steps[0]))).toBeCloseTo(0, 0)
+    expect(await signOfStep(steps[0])).toBeUndefined()
+    const edge = inside(await firstLine(steps[1]))
+    for (const step of steps.slice(1)) {
       const name = await step.innerText()
       const word = await firstLine(step)
-      expect(inside(word), name).toBeCloseTo(0, 0)
-      const sign = await signOfStep(step)
-      if (!index) {
-        expect(sign, name).toBeUndefined()
-        continue
-      }
-      // 1.25 rem, the room that the page asks for.
-      expect(inside(sign!), name).toBeGreaterThan(-40)
-      const gap = direction === 'ltr' ? word.left - sign!.right : sign!.left - word.right
+      const sign = (await signOfStep(step))!
+      // The symbol is drawn to the edges of its box, give or take the end of a line.
+      expect(Math.abs(inside(sign)), name).toBeLessThan(2)
+      expect(inside(word), name).toBeCloseTo(edge, 0)
+      const gap = direction === 'ltr' ? word.left - sign.right : sign.left - word.right
       expect(gap, name).toBeGreaterThan(8)
-      expect(inside(sign!), name).toBeLessThan(0)
     }
     const broken = await list.locator('a, span').evaluateAll(
-      (names, line) =>
-        names.flatMap((name) => {
+      (names, [line, edge]) =>
+        names.flatMap((name, index) => {
+          const room = index ? line - edge : line
           const text = name.firstChild as Text
           return [...text.data.matchAll(/[^\s-]+-?/g)]
             .filter(({ 0: word, index }) => {
@@ -870,11 +872,11 @@ for (const [width, direction] of [
               range.setStart(text, index)
               range.setEnd(text, index + word.length)
               const parts = [...range.getClientRects()]
-              return parts.length > 1 && parts.reduce((sum, { width }) => sum + width, 0) <= line
+              return parts.length > 1 && parts.reduce((sum, { width }) => sum + width, 0) <= room
             })
             .map(([word]) => word)
         }),
-      line,
+      [line, edge],
     )
     expect(broken).toEqual([])
   })

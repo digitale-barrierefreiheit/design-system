@@ -30,6 +30,7 @@ Der Button zum Absenden steht meist am Ende des Formulars. Das Feld mit dem Fehl
 
 - Gehört ein Fehler zu keinem Feld, etwa eine abgebrochene Verbindung, nimmst du eine [Notice](/komponenten/notice) der Art „Fehler“.
 - Eine Error Summary ersetzt die Fehlermeldungen an den Feldern nicht. Beide gehören immer zusammen.
+- In einem [Dialog](/komponenten/dialog) mit höchstens drei Feldern genügen die Fehlermeldungen an den Feldern (Vorschlag D&#8209;094).
 - Solange jemand noch schreibt, erscheint keine Übersicht. Ein Formular prüft erst, wenn jemand es abschickt (Entscheidung D&#8209;068).
 
 ## Anatomie

@@ -9,7 +9,7 @@ platforms: [web, vue, compose, swiftui]
 
 <p class="lead">Ein Switch ist ein Schalter für eine Einstellung. Du schaltest sie damit ein oder aus, und das gilt sofort. Ist die Einstellung aus, steht der Knopf des Switches links. Ist sie an, steht er rechts.</p>
 
-Status: Entwurf. Wie ein eingeschalteter Switch aussieht und wo er steht, hat der Verein im Dezember 2026 entschieden (Entscheidung D&#8209;081). Über andere Regeln hat er noch nicht entschieden. Sie tragen den Zusatz „(Vorschlag)“ und stehen ebenfalls in D&#8209;081. Die Schnittstellen können sich bis zur Prüfung durch den Verein noch ändern.
+Status: Entwurf. Wie ein eingeschalteter Switch aussieht und wo er steht, hat der Verein im Dezember 2026 entschieden (Entscheidungen D&#8209;081 und D&#8209;094). Über andere Regeln hat er noch nicht entschieden. Sie tragen den Zusatz „(Vorschlag)“ und stehen ebenfalls in D&#8209;081. Die Schnittstellen können sich bis zur Prüfung durch den Verein noch ändern.
 
 <figure class="example"><div class="example-stage"><DbfSwitchGroup legend="Einstellungen für Videos" hint="Sie gelten für alle Videos, bis du sie änderst."><DbfSwitch :model-value="true">Untertitel</DbfSwitch><DbfSwitch :model-value="false">Gebärdensprache</DbfSwitch><DbfSwitch :model-value="false" hint="Eine Stimme beschreibt, was im Bild zu sehen ist.">Audiodeskription</DbfSwitch></DbfSwitchGroup></div><figcaption class="example-caption">Drei Einstellungen: „Untertitel“ ist an, die anderen beiden sind aus.<span class="example-on-screen"> Schalte sie um und sieh, was sich ändert.</span></figcaption></figure>
 
@@ -17,6 +17,7 @@ Status: Entwurf. Wie ein eingeschalteter Switch aussieht und wo er steht, hat de
 
 - Nimm einen Switch für eine Einstellung, die an oder aus ist, sofort gilt und bleibt, bis man sie ändert (Vorschlag).
 - Switches stehen untereinander in einer Liste von Einstellungen (Vorschlag), etwa auf der Seite „Einstellungen“ einer App.
+- Auch in einem [Popover](/komponenten/popover) mit wenigen Einstellungen darf ein Switch stehen (Entscheidung D&#8209;094), etwa unter „Untertitel einstellen“ bei einem Video.
 
 ## Wann nicht verwenden
 
@@ -97,7 +98,7 @@ Alles wächst mit der Schrift, nur der Rahmen bleibt 2&#8239;px breit. In Fenste
 
 <figure class="example"><div class="example-stage" inert><div class="demo-columns"><fieldset class="field-group demo-column"><legend class="field-legend">Einstellungen für Videos</legend><div class="field-choices"><label class="switch"><input class="switch-control" type="checkbox" role="switch" checked>Untertitel</label><label class="switch"><input class="switch-control" type="checkbox" role="switch" aria-describedby="switch-breit-hinweis">Audiodeskription</label><p class="field-choice-hint" id="switch-breit-hinweis">Eine Stimme beschreibt das Bild.</p></div></fieldset><div class="demo-column demo-column-window"><fieldset class="field-group"><legend class="field-legend">Einstellungen für Videos</legend><div class="field-choices"><label class="switch"><input class="switch-control" type="checkbox" role="switch" checked>Untertitel</label><label class="switch"><input class="switch-control" type="checkbox" role="switch" aria-describedby="switch-schmal-hinweis">Audiodeskription</label><p class="field-choice-hint" id="switch-schmal-hinweis">Eine Stimme beschreibt das Bild.</p></div></fieldset></div></div></div><figcaption class="example-caption">Zweimal dieselben Switches. Die zweite Gruppe sieht so aus wie in einem Fenster unter 20&#8239;rem Breite.</figcaption></figure>
 
-Switches stehen nur auf dem Hintergrund der Seite (Vorschlag), nie auf einem Band oder in einer [Notice](/komponenten/notice).
+Switches stehen nur auf dem Hintergrund der Seite (Vorschlag) oder in einem [Popover](/komponenten/popover) (Entscheidung D&#8209;094), nie auf einem Band oder in einer [Notice](/komponenten/notice).
 
 ## Zustände
 

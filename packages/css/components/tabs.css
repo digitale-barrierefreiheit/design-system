@@ -8,8 +8,8 @@
  * - `.tab-panel`: each `<section>`, with an `id` and a heading that is clear without its name.
  *
  * Links and sections alone are a text below a list of its contents. People get that where no script runs and in
- * a column too narrow for the names: each needs 9 rem, so two of them fit beside each other on most phones, four
- * only in a column of text. Where they fit, CSS draws the names as index cards and shows one section, from the
+ * a column too narrow for the names: each needs 9 rem, so two of them fit beside each other on phones from 328 px
+ * on, four only in a column of text. Where they fit, CSS draws the names as index cards and shows one section, from the
  * first paint on: the first, or the one to which the address leads as soon as the browser knows it – Firefox at
  * once, Chrome and Safari when all deferred scripts of the page are there. A script adds what CSS cannot, the
  * roles for screen readers and the arrow keys (docs/komponenten/tabs.md), and keeps the place of people who are
@@ -28,7 +28,7 @@
   /* One link in each row, like every list of links (`.link-list`): short names in one row look like a line of
      text that has come apart. */
   .tabs-list {
-    @apply grid justify-items-start gap-2 m-0 ps-6 list-disc print:hidden;
+    @apply grid justify-items-start gap-2 m-0 ps-6 max-narrow:ps-4 list-disc print:hidden;
 
     & > li::marker {
       @apply text-ornament;

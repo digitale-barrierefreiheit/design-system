@@ -298,7 +298,7 @@ Für die Fassungen mit Effekten gilt:
 - Zeige in einer Ansicht nur ein Logo mit Effekt, und daneben keine weiteren Effekte.
 - Die Dateien von „Ebenen“ sind gut 120&#8239;KB groß. In Microsoft&nbsp;365 testen wir beide Fassungen noch, bevor sie in Vorlagen kommen.
 - In Videos dürfen sich die Ebenen einzeln bewegen: höchstens fünf Sekunden lang, ohne Blinken, und am Ende steht das Logo still und unverändert. Auf Websites und in Apps bewegt sich nichts, wenn jemand im System „Bewegung reduzieren“ eingestellt hat.
-- Verlauf und Schatten gibt es nur in diesen Fassungen des Logos. Ausnahmen sind der weiche Rand der [Markierung](/digital/bausteine#markierung) (Entscheidung D&#8209;027) und der scharfe Schatten von [Cards, die mit Abstand stehen](/komponenten/card#varianten) (Entscheidung D&#8209;072). [Motive](/marke/motive) bleiben flach und zeigen den Weg von Blau nach Gelb in klaren Stufen.
+- Verlauf und Schatten gibt es nur in diesen Fassungen des Logos. Ausnahmen sind der weiche Rand der [Markierung](/digital/bausteine#markierung) (Entscheidung D&#8209;027) und der scharfe Schatten von [Cards, die mit Abstand stehen](/komponenten/card#varianten) (Entscheidung D&#8209;072) und von [Popovern](/komponenten/popover) (Entscheidung D&#8209;094). [Motive](/marke/motive) bleiben flach und zeigen den Weg von Blau nach Gelb in klaren Stufen.
 
 Die Dateien:
 

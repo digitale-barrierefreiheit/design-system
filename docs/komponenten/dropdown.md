@@ -105,7 +105,7 @@ In Fenstern unter 20&#8239;rem Breite, etwa auf einem Smartphone mit doppelter T
 
 <figure class="example"><div class="example-stage" inert><div class="demo-columns"><div class="demo-column"><div class="field"><label class="field-label" for="dropdown-breit">In welchem Bundesland wohnst du?</label><div class="field-dropdown"><select class="field-dropdown-control" id="dropdown-breit" data-size="24" aria-invalid="false"><option>Nordrhein-Westfalen</option></select></div></div></div><div class="demo-column demo-column-window"><div class="field"><label class="field-label" for="dropdown-schmal">In welchem Bundesland wohnst du?</label><div class="field-dropdown"><select class="field-dropdown-control" id="dropdown-schmal" data-size="24" aria-invalid="false"><option>Nordrhein-Westfalen</option></select></div></div></div></div></div><figcaption class="example-caption">Zweimal dasselbe Dropdown. Das zweite sieht so aus wie in einem Fenster unter 20&#8239;rem Breite.<span class="example-on-paper"> Auf Papier fehlt das Symbol.</span></figcaption></figure>
 
-Wie jedes Feld steht auch ein Dropdown nur auf dem Hintergrund der Seite.
+Wie jedes Feld steht auch ein Dropdown nur auf dem Hintergrund der Seite oder in einem [Dialog](/komponenten/dialog) (Vorschlag D&#8209;094).
 
 ## Zustände
 

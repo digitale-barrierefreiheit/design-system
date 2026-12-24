@@ -21,8 +21,15 @@
     @apply page-width;
   }
 
+  /* From a width of 40 rem on the wider distance, in one value like the side margin (`page-margin`), so that
+     browsers keep the place of the text when the window changes its width. Percentages of a padding measure
+     the width, also above and below. */
   .section {
-    @apply py-(--dbf-layout-section-narrow) sm:py-section;
+    padding-block: clamp(
+      var(--dbf-layout-section-narrow),
+      var(--dbf-layout-section) + (100% - 40rem) * 999,
+      var(--dbf-layout-section)
+    );
     @apply print:py-6;
   }
 
@@ -101,11 +108,16 @@
        off: the region reaches into the margins as far as the indicator reaches out of a link –
        the halo of a link that stands alone, the halo of a link in a text beyond the room at its
        end, or in contrast themes the outline beyond its gap – and its padding keeps the table in
-       line with the text. */
-    --dbf-table-scroll-room: max(
-      var(--dbf-focus-halo),
-      var(--dbf-focus-text-halo) + var(--dbf-focus-text-room),
-      var(--dbf-focus-outline) + var(--dbf-focus-gap)
+       line with the text. At 200 % text on a phone of 320 px it reaches less far, by 2 px: there its own
+       focus indicator would leave the window otherwise. */
+    @apply margin-beside-text;
+    --dbf-table-scroll-room: min(
+      max(
+        var(--dbf-focus-halo),
+        var(--dbf-focus-text-halo) + var(--dbf-focus-text-room),
+        var(--dbf-focus-outline) + var(--dbf-focus-gap)
+      ),
+      var(--dbf-margin-beside-text) - var(--dbf-focus-halo)
     );
     max-width: calc(100% + 2 * var(--dbf-table-scroll-room));
     margin-inline: calc(-1 * var(--dbf-table-scroll-room));
@@ -148,17 +160,23 @@
   }
 
   /*
-   * A table that lists records stacks in a narrow region (below 36 rem): every row becomes a
-   * block, every cell shows the name of its column (`data-label`) above its value, and the header
-   * row stays for screen readers only. A matrix, which only works as a grid, has no labels and
-   * keeps scrolling. Browsers may drop the semantics of table elements whose display changes, so
-   * a stacking table carries its roles: table, rowgroup, row, columnheader and cell. The label is
-   * drawn with an empty alternative text: screen readers announce the column header instead.
-   * Browsers without alternative text in `content` drop that declaration and draw the label from
-   * the one before it. The cells of a matrix move closer together, so that a small matrix fits
-   * without scrolling: an overflow narrower than a column is a layout bug, not a case for
-   * scrolling. The width is the token `container.table-columns`: container queries cannot read
-   * custom properties, so Tailwind writes the value of the theme into the query.
+   * A table that lists records stacks in a narrow region (below 36 rem), and every row becomes a
+   * block. The cell that names the record (`<th scope="row">`) heads it in semibold; every other
+   * cell begins with the name of its column (`data-label`), quieter than its value. Two records can
+   * share a name, such as one pair of colors in light and in dark mode: then the cell that tells them
+   * apart is a header too and looks like the others. Where no cell names the record, as in a table
+   * of two versions („So“ and „Nicht so“), the names of these two columns are semibold instead. A
+   * cell of several lines keeps the name of its column on a line of its own. The header row stays
+   * for screen readers only, the caption and the foot of a table stack too. Browsers may drop the
+   * semantics of table elements whose display changes, so a stacking table carries its roles: table,
+   * rowgroup, row, columnheader, rowheader and cell. The label is drawn with an empty alternative
+   * text: screen readers announce the column header instead. Browsers without alternative text in
+   * `content` drop that declaration and draw the label from the one before it.
+   *
+   * A matrix, which only works as a grid, has no labels and keeps scrolling. Its cells move closer
+   * together, so that a small matrix fits without scrolling: an overflow narrower than a column is a
+   * layout bug, not a case for scrolling. The width is the token `container.table-columns`: container
+   * queries cannot read custom properties, so Tailwind writes the value of the theme into the query.
    */
   @variant @max-table-columns {
     .table-scroll table:has(td[data-label]) {
@@ -168,7 +186,12 @@
         @apply sr-only;
       }
 
-      & :is(tbody, tr, td) {
+      & colgroup {
+        @apply hidden;
+      }
+
+      & :is(caption, tbody, tfoot, tr, td),
+      & :is(tbody, tfoot) th {
         @apply block;
       }
 
@@ -176,19 +199,60 @@
         @apply border-b border-border py-3;
       }
 
-      & td {
+      & td,
+      & :is(tbody, tfoot) th {
         @apply border-0 px-0 py-1 text-start;
       }
 
-      & td::before {
-        @apply block text-small font-semibold text-text-muted;
+      & :is(tbody, tfoot) th:first-child {
+        @apply font-semibold;
+      }
+
+      & [data-label]::before {
+        @apply font-semibold;
+        content: attr(data-label) ': ';
+        content: attr(data-label) ': ' / '';
+      }
+
+      & :is(th, td + td) ~ [data-label]::before {
+        @apply font-normal text-text-muted;
+      }
+
+      & [data-label]:has(> br)::before {
+        @apply block;
         content: attr(data-label);
         content: attr(data-label) / '';
+      }
+
+      /* A value of code that does not fit behind the name of its column goes to the next line as a whole. */
+      & .code-value {
+        @apply inline-block;
       }
     }
 
     .table-scroll table:not(:has(td[data-label])) :is(th, td) {
       @apply px-1.5;
+    }
+  }
+
+  /* What explains the name of a record, below it in the same cell: as quiet as the other cells, also where the
+     name heads a stacked record. */
+  .record-note {
+    @apply font-normal whitespace-normal;
+  }
+
+  /* A link that is the whole name of a record is a target like the links of a list (`.link-list`): 44 px high
+     and at least as wide. Negative margins take the room for it back, so that a row stays as high as its
+     words. */
+  .record-link > a {
+    --dbf-record-link-room: max(0px, (var(--dbf-target-web) - 1lh) / 2);
+    @apply block w-fit min-w-(--dbf-target-web) px-1 -ms-1;
+    padding-block: var(--dbf-record-link-room);
+    margin-block: calc(-1 * var(--dbf-record-link-room));
+
+    @media print {
+      padding-block: 0;
+      margin-block: 0;
     }
   }
 
@@ -212,9 +276,10 @@
   }
 
   /* One below the other, a half that begins with a chapter stands as far from the half above it as a section from the
-     edge of its surface, or its title would seem to belong to that half. */
-  .split > * + :has(> h2:first-child) {
-    @apply max-md:mt-6 print:mt-6;
+     edge of its surface, or its title would seem to belong to that half. The gap grows, not a margin: where the margin
+     around a text changes with the window, browsers lose the place of whoever reads there. */
+  .split:has(> * + * > h2:first-child) {
+    @apply max-md:gap-y-14 print:gap-y-14;
   }
 
   .split-reverse > :first-child {

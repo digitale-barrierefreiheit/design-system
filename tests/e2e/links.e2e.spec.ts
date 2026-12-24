@@ -576,6 +576,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
               surface: role('background'),
               inner: role('focus-in-text'),
               outer: role('on-focus-in-text'),
+              core: role('focus-inner'),
               halo: role('focus-outer'),
             }
             probe.remove()
@@ -613,7 +614,11 @@ for (const colorScheme of ['light', 'dark'] as const) {
     }
     for (const link of await look('[data-ring]')) {
       expect(link.outline, 'ring of a link that stands alone').toBe('solid 3px')
-      expect(link.lines, 'halo of a link that stands alone').toBe(`${link.halo} 0px 0px 0px 6px`)
+      // In dark mode the outline is the yellow line, and the shadow fills the gap before it (focus-ring.e2e.spec.ts).
+      // In light mode the dark line runs on below the outline, so that no yellow shines through at round ends.
+      expect(link.lines, 'the shadows of the ring of a link that stands alone').toBe(
+        [`${link.core} 0px 0px 0px 3px`, ...(colorScheme === 'light' ? [`${link.halo} 0px 0px 0px 6px`] : [])].join(', '),
+      )
     }
   })
 }

@@ -25,10 +25,10 @@ Meist steht ein Link mitten im Satz. Stehen Links für sich, etwa mehrere Dateie
 
 Ob eine Datei einen Link oder einen Button bekommt, hängt davon ab, ob sie schon bereitliegt.
 
-| Die Datei … | Nimm | Beispiele |
+| Situation | Nimm | Beispiele |
 | --- | --- | --- |
-| liegt schon unter einer Adresse bereit | einen Link auf eine Datei (`.file-link`). Ist das Herunterladen der wichtigste nächste Schritt eines Abschnitts, einen [Aufruf zu einer Datei](/komponenten/button#zu-einer-datei). | Satzung, Mitgliedsantrag, Logodateien |
-| entsteht erst, wenn jemand sie anfordert | einen [Button](/komponenten/button) | eine Liste der Anmeldungen als CSV-Datei, eine Spendenquittung aus den Daten einer Spende |
+| Die Datei liegt schon unter einer Adresse bereit | einen Link auf eine Datei (`.file-link`). Ist das Herunterladen der wichtigste nächste Schritt eines Abschnitts, einen [Aufruf zu einer Datei](/komponenten/button#zu-einer-datei). | Satzung, Mitgliedsantrag, Logodateien |
+| Die Datei entsteht erst, wenn jemand sie anfordert | einen [Button](/komponenten/button) | eine Liste der Anmeldungen als CSV-Datei, eine Spendenquittung aus den Daten einer Spende |
 
 Der Unterschied betrifft die Bedienung:
 
@@ -122,7 +122,7 @@ Die Stärke der Unterstreichung ist in rem angegeben, ihr Abstand zur Grundlinie
 | --- | --- |
 | Normal | Schrift in der Linkfarbe (`blue-700` hell, `blue-300` dunkel), 1&#8239;px unterstrichen |
 | Zeiger darüber | Schrift eine Stufe dunkler (hell, `blue-800`, auf dem ruhigen Band und in Notices `blue-900`) oder weiß (dunkel), 2&#8239;px unterstrichen; auf dem betonten Band bleibt sie weiß. Nur bei Geräten mit Maus. |
-| Fokus | Der Fokusrahmen wie bei allen Bedienelementen: eine dunkle Linie mit gelbem Saum, im dunklen Modus umgekehrt. Um einen Link im Text ist er seitlich schmaler und unten kräftiger, und er ersetzt die Unterstreichung. |
+| Fokus | Der Fokusrahmen wie bei allen Bedienelementen: eine dunkle Linie mit gelbem Saum. Um einen Link im Text ist er seitlich schmaler und unten kräftiger, und er ersetzt die Unterstreichung. Nur um einen Link im Text ist im dunklen Modus die Linie gelb und der Saum dunkel. |
 | Besucht | Im Text und in Linklisten ein gedämpftes Blau, gleich hell wie ein noch nicht besuchter Link: Blau 700 gedämpft, im dunklen Modus Blau 300 gedämpft, auf dem ruhigen Band und in Notices Blau 800 gedämpft; auf dem betonten Band und in betonten Cards bleibt er weiß. Navigation, Aufrufe, Buttons und die Titel von Cards zeigen keinen besuchten Zustand. In den Kontrastmodi von Windows wie ein noch nicht besuchter Link (Entscheidung D&#8209;066). Auch die Namen von [Tabs](/komponenten/tabs) und die Links einer [Pagination](/komponenten/pagination) sehen nach dem Besuch aus wie vorher (Vorschlag D&#8209;090). |
 | Nicht verfügbar | Gibt es nicht. Ein Link, der nirgendwohin führt, gehört nicht auf die Seite. Gibt es ein Ziel noch nicht, steht sein Name als Text auf der Seite, mit dem Grund: „Die Tagesordnung kommt mit der Einladung, spätestens zwei Wochen vor der Versammlung.“ |
 | Schreibgeschützt | Gibt es nicht. Ein Link ändert nichts, er führt nur zu seinem Ziel. |
@@ -137,7 +137,7 @@ Im Beispiel darunter sind zwei Links besucht. Es ist nur zum Ansehen, die Tabula
 
 ### Fokus
 
-Den Fokus siehst du, wenn du mit der Tabulatortaste auf einen Link gehst. Steht der Link für sich, liegt um ihn der Fokusrahmen wie um einen Button: eine 3&#8239;px breite dunkle Linie mit gelbem Saum, im dunklen Modus umgekehrt (siehe [Fokus bei Buttons](/komponenten/button#fokus)). So ist es in einer Linkliste, in einer Navigation und im Titel einer Card. Ein Link in einer Linkliste ist ein Kasten, der Rahmen umschließt ihn als Ganzes.
+Den Fokus siehst du, wenn du mit der Tabulatortaste auf einen Link gehst. Steht der Link für sich, liegt um ihn derselbe Fokusrahmen wie um einen Button (siehe [Fokus bei Buttons](/komponenten/button#fokus)). Das ist eine 3&#8239;px breite dunkle Linie mit gelbem Saum. So ist es in einer Linkliste, in einer Navigation und im Titel einer Card. Ein Link in einer Linkliste ist ein Kasten, der Rahmen umschließt ihn als Ganzes.
 
 Um einen Link im Text passt dieser Rahmen nicht. Er reicht 6&#8239;px weit: Er würde das Satzzeichen hinter dem Link verdecken und das Wort davor berühren. In diesem Handbuch folgt auf etwa drei von vier Links im Text ein Satzzeichen. Deshalb hat der Rahmen dort eine eigene Form (Entscheidung D&#8209;077):
 
@@ -146,7 +146,7 @@ Um einen Link im Text passt dieser Rahmen nicht. Er reicht 6&#8239;px weit: Er w
 - Folgt ein Leerzeichen, liegt der Rahmen eng am Link. Ein Punkt oder ein Komma steht mit im Rahmen. So bleibt lesbar, was hinter dem Link steht.
 - Der Link behält seine Farbe, auch wenn du ihn schon besucht hast.
 - Läuft ein Link in der nächsten Zeile weiter, bleibt der Rahmen am Zeilenende und am nächsten Zeilenanfang offen. So siehst du, dass beide Zeilen zu einem Link gehören.
-- Auf dem betonten Band und in betonten Cards ist die Linie auch im hellen Modus gelb und der Saum dunkel. So hebt sie sich vom dunklen Blau dieser Flächen ab.
+- Im dunklen Modus, auf dem betonten Band und in betonten Cards ist die Linie gelb und der Saum dunkel. So hebt sich die Linie vom dunklen Grund ab, und helle Schrift hinter dem Link bleibt auf dem Saum lesbar.
 - In Sprachen mit Schrift von rechts nach links liegt der Rahmen nur über und unter dem Link, nicht an den Seiten. Sonst würde er in Chrome und Safari das Satzzeichen hinter dem Link verdecken.
 
 Im Absatz verschiebt sich dabei nichts. Nur ein Zeichen direkt vor dem Link verdeckt der Rahmen zum Teil, etwa eine öffnende Klammer. Schreib deshalb zuerst ein Wort in die Klammer: „(siehe Kontraste)“, nicht „(Kontraste)“. Steht ein Link in Anführungszeichen, gehören sie zum Linktext.
@@ -168,7 +168,7 @@ Im Druck ist ein Link anthrazit wie der Text und bleibt unterstrichen. Die Symbo
 | Taste | Wirkung |
 | --- | --- |
 | Tabulatortaste | Fokus auf den nächsten Link |
-| Umschalt+Tabulatortaste | Fokus auf den vorigen Link |
+| Umschalt+<wbr>Tabulatortaste | Fokus auf den vorigen Link |
 | Eingabetaste | Öffnet das Ziel im selben Tab |
 | Leertaste | Scrollt die Seite, der Link reagiert nicht (Verhalten des Browsers) |
 

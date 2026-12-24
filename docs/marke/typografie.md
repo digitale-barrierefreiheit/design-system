@@ -57,7 +57,7 @@ Das Token dafür heißt `--dbf-font-feature-screen-data`, die Klasse dazu `.iden
 
 Nie verwendest du die Stilsätze `ss02` und `ss04` von Inter. Sie ändern „l“ und „I“ ähnlich, tauschen aber zusätzlich das ß gegen eine ungewohnte Form aus.
 
-In Grafik- und Videowerkzeugen stellst du dieselben Varianten ein, wenn das Werkzeug OpenType-Funktionen anbietet. Werkzeuge ohne diese Einstellung, etwa PowerPoint, zeigen Inter ohne die Varianten. Für Microsoft&nbsp;365 bauen wir deshalb eine eigene Schriftdatei, in der „l“ und „I“ von Anfang an die deutlichen Formen haben (Entscheidung D&#8209;091). Bis sie in PowerPoint erprobt ist, nimmt der Verein die einfachen Formen hin (Entscheidung D&#8209;037).
+In Grafik- und Videowerkzeugen stellst du dieselben Varianten ein, wenn das Werkzeug OpenType-Funktionen anbietet. Werkzeuge ohne diese Einstellung, etwa PowerPoint, zeigen Inter ohne die Varianten. Für Microsoft&nbsp;365 bauen wir deshalb eine eigene Schriftdatei, in der „l“ und „I“ von Anfang an die deutlichen Formen haben (Entscheidung D&#8209;091). Wir verwenden sie, sobald sie in PowerPoint unter Windows und auf dem Mac funktioniert hat (Entscheidung D&#8209;091). Bis dahin nimmt der Verein die einfachen Formen hin (Entscheidung D&#8209;037).
 
 ## Schriftgrößen am Bildschirm
 
@@ -67,7 +67,7 @@ Wer größere Schrift braucht, vergrößert sie im Browser. Darum muss jede Seit
 
 Eine App kann in ihren eigenen Einstellungen eine größere Schrift anbieten. Diese Wahl kommt zur Schriftgröße des Geräts hinzu und ersetzt sie nie (Entscheidung D&#8209;089). Wer auf dem Gerät große Schrift eingestellt hat, sieht in der App also dieselbe oder eine noch größere. Auch die europäische Norm EN&nbsp;301&nbsp;549 verlangt, dass Apps solchen Einstellungen folgen (Abschnitt&nbsp;11.7).
 
-Große Überschriften wachsen mit der Breite des Bildschirms. Wer im Browser die Schrift vergrößert, vergrößert auch die Überschriften: auf schmalen Bildschirmen so stark wie den Fließtext, auf breiten weniger.
+Große Überschriften wachsen mit der Breite des Bildschirms. Wer im Browser die Schrift vergrößert, vergrößert auch die Überschriften, meist aber weniger stark als den Fließtext.
 
 | Stufe | Größe schmal bis breit | Zeilenhöhe | Wofür |
 | --- | --- | ---: | --- |
@@ -110,6 +110,26 @@ Inter passt ihre Formen von selbst der Größe an. Ab 32&#8239;px zeigt sie die 
 </div>
 ```
 
+### Lange Wörter in Überschriften
+
+Hat jemand die Schrift auf dem Smartphone verdoppelt, passen von einem Titel in der üblichen Größe nur acht oder neun Buchstaben in eine Zeile. Viele deutsche Wörter würden mittendrin umbrechen. In so schmalen Fenstern, unter 20&#8239;rem Breite, ist der Titel einer Seite auf Websites deshalb kleiner (Entscheidung D&#8209;092). Ab 390&#8239;px Bildschirmbreite bleibt so auch ein Wort wie „Präsentationen“ ganz.
+
+<figure class="example"><div class="example-stage" inert><div class="demo-columns"><div class="demo-column stack"><p class="example-side-title">In üblicher Größe</p><div class="demo-column-window demo-phone-with-large-text demo-column-usual-headings stack"><p class="example-page-title">Typografie</p><p class="example-section-title">Schriftgrößen</p><p>Der Text bleibt gleich groß.</p></div></div><div class="demo-column stack"><p class="example-side-title">In kleinerer Größe</p><div class="demo-column-window demo-phone-with-large-text stack"><p class="example-page-title">Typografie</p><p class="example-section-title">Schriftgrößen</p><p>Der Text bleibt gleich groß.</p></div></div></div></div><figcaption class="example-caption">Dieselbe Seite auf einem Smartphone mit doppelter Textgröße, zuerst in der üblichen Größe, dann kleiner.</figcaption></figure>
+
+In Fenstern unter 20&#8239;rem Breite werden auch die Überschriften unter dem Titel und der Vorspann kleiner (Vorschlag D&#8209;092). Sonst wäre die Überschrift eines Abschnitts größer als der Titel der Seite. Wie groß jede Stufe dort höchstens ist, hängt von der Breite des Fensters ab (Vorschlag D&#8209;092):
+
+| Stufe | Höchstens | Nie kleiner als |
+| --- | --- | --- |
+| `display` | 15&#8239;% der Fensterbreite | 1,6875&#8239;rem |
+| `h1` | 12&#8239;% der Fensterbreite | 1,5&#8239;rem |
+| `h2` | 10,5&#8239;% der Fensterbreite | 1,25&#8239;rem |
+| `h3` | 9&#8239;% der Fensterbreite | 1,125&#8239;rem, so groß wie Fließtext |
+| `h4` und `lead` | 9&#8239;% der Fensterbreite | 1,125&#8239;rem, so groß wie Fließtext |
+
+Auch die großen Ziffern von [Kennzahlen](/digital/bausteine#kennzahlen-key-figures) und [Schritten](/digital/bausteine#schritte-steps) werden in so schmalen Fenstern nie größer als `display` (Vorschlag D&#8209;092).
+
+Die Untergrenze („Nie kleiner als“) ist nötig, weil das Fenster für den Browser schmaler wird, wenn jemand die ganze Seite vergrößert. Hinge die Größe nur vom Fenster ab, würden Überschriften dabei nicht mitwachsen. Die WCAG verlangen, dass sich Text auf das Doppelte vergrößern lässt (Erfolgskriterium 1.4.4).
+
 ## Zeilen und Absätze
 
 - Eine Textzeile ist höchstens 34&#8239;em breit. Das sind in Inter etwa 70 Zeichen. Die WCAG erlauben höchstens 80. Die Einheit `ch` taugt dafür nicht: In Inter ergeben `65ch` rund 84 Zeichen.
@@ -122,7 +142,7 @@ Inter passt ihre Formen von selbst der Größe an. Ab 32&#8239;px zeigt sie die 
 
 - Wichtige Wörter setzt du in **Semibold**. Fett ist die Hervorhebung, die die British Dyslexia Association empfiehlt. Auf Folien nimmst du Fett statt Semibold (Vorschlag D&#8209;091, siehe [Schriftgrößen auf Folien](/digital/praesentationen#schriftgroßen)).
 - Kursiv ist keine Hervorhebung. Kursive Schrift ist für Menschen mit Legasthenie schwerer zu lesen (Rello und Baeza-Yates 2013). Wir verwenden sie nur für Werktitel und fremdsprachige Begriffe, höchstens einen Satz lang.
-- Großbuchstaben gibt es nur für kurze Beschriftungen mit höchstens drei Wörtern, mit etwas mehr Buchstabenabstand. Ganze Sätze in Großbuchstaben liest man langsamer, weil die Wortbilder fehlen. Schreib den Text normal und lass die Großbuchstaben per CSS (`text-transform`) entstehen. Dann bleibt er für Suche und Übersetzung normal geschrieben, und eine andere Gestaltung braucht keinen neuen Text. Manche Browser geben die Großbuchstaben trotzdem an Screenreader weiter. Darum steht dort immer ein ganzes Wort, nie eine Abkürzung.
+- Großbuchstaben gibt es nur für kurze Beschriftungen mit höchstens drei Wörtern, mit etwas mehr Buchstabenabstand. In Fenstern unter 20&#8239;rem Breite fällt dieser Abstand weg, damit mehr lange Wörter in eine Zeile passen (Vorschlag D&#8209;092). Ganze Sätze in Großbuchstaben liest man langsamer, weil die Wortbilder fehlen. Schreib den Text normal und lass die Großbuchstaben per CSS (`text-transform`) entstehen. Dann bleibt er für Suche und Übersetzung normal geschrieben, und eine andere Gestaltung braucht keinen neuen Text. Manche Browser geben die Großbuchstaben trotzdem an Screenreader weiter. Darum steht dort immer ein ganzes Wort, nie eine Abkürzung.
 - Unterstrichen ist nur, was man anklicken kann: Links und leise Buttons. Eine Unterstreichung zur Betonung halten viele für einen Link. Die einzige Ausnahme ist die [Markierung](/digital/bausteine#markierung) auf Papier und in den Kontrastmodi: Dort fehlt ihre Farbfläche, und eine kräftige Linie unter den Wörtern tritt an ihre Stelle.
 
 ## Facit auf Papier
@@ -174,7 +194,7 @@ InDesign darf im Fließtext trennen, aber zurückhaltend: nur Wörter ab 7 Buchs
 
 ## Silbentrennung am Bildschirm
 
-Am Bildschirm bleiben Wörter ganz, so wie auf unserer Website. Der Browser trennt nicht automatisch. Nur in sehr schmalen Fenstern, etwa auf einem Smartphone mit doppelter Textgröße, bricht ein zu langes Wort zwischen zwei Buchstaben um. Sonst liefe es aus dem Bild. Passt ein langes Wort nicht in die Zeile, bekommt es mehr Platz: weniger Spalten oder eine kleinere Schriftgröße an dieser Bildschirmbreite. Erst wenn beides nicht geht, etwa in der ersten Spalte einer breiten Tabelle, hilft ein weiches Trennzeichen (`&shy;`). Du setzt es zwischen die Teile eines zusammengesetzten Worts, zum Beispiel `Handlungs&shy;empfehlungen`. In Buttons, Links und Überschriften setzt du es nie. Dort gerät das Zeichen in den Namen des Elements. Screenreader lesen diesen Namen vor, und die Sprachsteuerung muss ihn wiedererkennen.
+Am Bildschirm bleiben Wörter ganz, so wie auf unserer Website. Der Browser trennt nicht automatisch. Nur in sehr schmalen Fenstern, etwa auf einem Smartphone mit doppelter Textgröße, bricht ein zu langes Wort zwischen zwei Buchstaben um. Sonst liefe es aus dem Bild. Passt ein langes Wort nicht in die Zeile, bekommt es mehr Platz: weniger Spalten oder eine kleinere Schriftgröße (siehe [Lange Wörter in Überschriften](#lange-wörter-in-überschriften)). Erst wenn beides nicht geht, etwa in der ersten Spalte einer breiten Tabelle, hilft ein weiches Trennzeichen (`&shy;`). Du setzt es zwischen die Teile eines zusammengesetzten Worts, zum Beispiel `Handlungs&shy;empfehlungen`. In Buttons, Links und Überschriften setzt du es nie. Dort gerät das Zeichen in den Namen des Elements. Screenreader lesen diesen Namen vor, und die Sprachsteuerung muss ihn wiedererkennen.
 
 Dass Wörter am Bildschirm ganz bleiben, hat der Verein entschieden (Entscheidung D&#8209;017). Die Forschung für dieses Design-System hätte auch die automatische Trennung (`hyphens: auto`) mit korrekter Sprachangabe erlaubt. Browser trennen deutsche Wörter aber ungleichmäßig, und ganze Wörter lesen sich mit Screenreader, Braillezeile und bei Legasthenie leichter. Setze weiche Trennzeichen deshalb sparsam: Manche Kombinationen aus Screenreader und Braillezeile zeigen sie an.
 

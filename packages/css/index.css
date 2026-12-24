@@ -2,7 +2,8 @@
  * MIT License: https://github.com/digitale-barrierefreiheit/design-system/blob/main/LICENSE
  * Not covered: the logo, the word mark, the name and the motifs taken from the logo, which keep
  * all rights reserved. The ring in ./motifs/ may be used and passed on unchanged as part of this
- * package, in the two components that show it (LICENSE.md, D-063). */
+ * package, in the two components that show it (LICENSE.md, D-063). The lines that the CSS itself draws
+ * after the speech bubble, beside a quotation and around a callout, are covered. */
 
 /*
  * Design system of Digitale Barrierefreiheit e.V. for Tailwind CSS v4.
@@ -34,3 +35,7 @@
 @import './components/error-summary.css';
 @import './components/toggle-button.css';
 @import './components/card.css';
+@import './components/dialog.css';
+@import './components/popover.css';
+@import './components/tooltip.css';
+@import './components/callout.css';

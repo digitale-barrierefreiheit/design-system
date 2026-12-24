@@ -1,0 +1,71 @@
+/*
+ * Callouts (docs/komponenten/callout.md, D-094) explain one thing on a page, such as a new function: a speech
+ * bubble in the blue of the logo. It stands in the page right above what it explains and covers nothing. Its
+ * foot leads down there, because here the association speaks.
+ *
+ * - `.callout`: the bubble, directly before the element that it explains, in the HTML too. It begins where that
+ *   element begins and is as wide as its words, 24 em at most.
+ * - Further content: one or two sentences and a `.button-quiet` „Hinweis schließen“, with which a script closes it.
+ *
+ * Paper leaves it out: it speaks about something that people do on the screen.
+ *
+ * The foot is that of the logo, drawn as in a quotation (content.css) and in the symbol „Wichtig“: the line at
+ * the start, twice as strong as the others, runs on below the bubble and ends flat, and the lower edge begins after
+ * a gap. The lines grow with the text, as those of a quotation do: beside a foot and a gap of twice their size, thin
+ * lines looked like a frame that somebody had not finished. Every line overlaps the one that it meets, so that no gap
+ * shows at any zoom. Borders draw them, because those take the system colors of contrast themes.
+ */
+@layer components {
+  .callout {
+    --dbf-callout-line: max(var(--dbf-border-control), var(--spacing) / 2);
+    --dbf-callout-foot: max(var(--dbf-border-accent), var(--spacing));
+    @apply relative grid w-fit gap-2 m-0 pt-4 pb-3 pe-5 max-narrow:pe-2 max-w-(--dbf-text-measure-setting) text-text;
+    @apply border-(length:--dbf-callout-line) border-solid border-ornament;
+    border-inline-start-width: var(--dbf-callout-foot);
+    border-block-end-width: 0;
+    padding-inline-start: calc(var(--spacing) * 5 + var(--dbf-callout-line) - var(--dbf-callout-foot));
+    margin-block-end: calc(var(--dbf-layout-speech-foot) + var(--spacing) * 2);
+    @apply print:hidden;
+
+    @variant max-narrow {
+      padding-inline-start: calc(var(--spacing) * 2);
+    }
+
+    /* There „Hinweis schließen“ has a frame, which keeps clear of the lower edge. */
+    @variant forced {
+      padding-block-end: calc(var(--spacing) * 4);
+    }
+
+    & > * {
+      @apply m-0;
+    }
+
+    /* The words of „Hinweis schließen“ begin where the text begins; in contrast themes its frame does. */
+    & > .button-quiet {
+      @apply justify-self-start -ms-[calc(var(--dbf-button-quiet-room)+var(--dbf-border-control))] forced:ms-0;
+    }
+
+    &::before,
+    &::after {
+      position: absolute;
+      border: 0 solid;
+      border-color: inherit;
+      content: '';
+    }
+
+    /* The foot */
+    &::before {
+      inset-inline-start: calc(-1 * var(--dbf-callout-foot));
+      inset-block-start: calc(100% - var(--dbf-callout-line));
+      block-size: calc(var(--dbf-layout-speech-foot) + var(--dbf-callout-line));
+      border-inline-start-width: var(--dbf-callout-foot);
+    }
+
+    /* The lower edge */
+    &::after {
+      inset-inline: calc(var(--spacing) * 3) calc(-1 * var(--dbf-callout-line));
+      inset-block-end: 0;
+      border-block-end-width: var(--dbf-callout-line);
+    }
+  }
+}

@@ -77,6 +77,12 @@ const SEGMENTED = '/komponenten/segmented-button'
 /** Pages with toggle buttons or segmented buttons that work. */
 const PAGES = [TOGGLE, SEGMENTED, '/komponenten/button', '/marke/symbole']
 
+/**
+ * Pages that show them only in pictures, which nobody can use: in a popover, beside a callout, and the switch
+ * in the header (color-scheme.e2e.spec.ts).
+ */
+const PICTURES = ['/komponenten/callout', '/komponenten/popover', '/marke/farben']
+
 /** A toggle button or a segment. */
 const BUTTON = ':is(.toggle-button, .segment)'
 
@@ -285,8 +291,11 @@ test('toggle buttons and segmented buttons appear only on the pages whose tests 
     await page.goto(route)
     if ((await page.locator(`main ${BUTTON}`).count()) > 0) found.push(route)
   }
-  // The page „Farben“ shows a picture of the switch in the header (color-scheme.e2e.spec.ts).
-  expect(found.sort()).toEqual([...PAGES, '/marke/farben'].sort())
+  expect(found.sort()).toEqual([...PAGES, ...PICTURES].sort())
+  for (const route of PICTURES) {
+    await page.goto(route)
+    await expect(page.locator(LIVE), `buttons that work on ${route}`).toHaveCount(0)
+  }
 })
 
 for (const route of PAGES) {
@@ -572,7 +581,7 @@ for (const route of PAGES) {
       if (colorScheme === 'light') {
         stated = await page.locator('main table tr').evaluateAll((rows) =>
           rows.flatMap((row) => {
-            const cells = [...row.querySelectorAll('td')].map((cell) =>
+            const cells = [...(row as HTMLTableRowElement).cells].map((cell) =>
               (cell.textContent ?? '').trim(),
             )
             return cells.length >= 3 && cells[0].includes('auf dem der Zeiger ruht')

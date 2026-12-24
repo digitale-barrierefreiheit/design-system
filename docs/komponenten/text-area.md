@@ -112,7 +112,7 @@ Hier gilt dasselbe wie für das [Text Field im dunklen Modus und in den Kontrast
 | Taste | Wirkung |
 | --- | --- |
 | Tabulatortaste | Fokus ins Feld, beim nächsten Mal weiter zum nächsten Element |
-| Umschalt+Tabulatortaste | Fokus zurück |
+| Umschalt+<wbr>Tabulatortaste | Fokus zurück |
 | Eingabetaste | Beginnt eine neue Zeile und schickt das Formular nicht ab |
 | Pfeiltasten | Bewegen die Schreibmarke im Text |
 

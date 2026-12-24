@@ -6,7 +6,7 @@
  * - `.navigation`: the `<nav>`. Its entries stand one below the other, each a target as wide as the column.
  *   The current page (`aria-current`) shows a bar at its start and semibold words. Beside running text the
  *   bar hangs into the margin, so that the words stay in line with the text: with the focus ring around it
- *   it needs 1.25 rem there, as much as a form.
+ *   it needs as much room there as a page has at its side on a phone (`page-margin`), like a form.
  * - `.navigation-row`: together with `.navigation`: the entries stand in a row and wrap if they need more.
  *   There the bar lies below the words, as people know it from many websites (D-084): thicker than the
  *   underline of a link at every text size, wider than the words and further away from them. Entries of
@@ -79,14 +79,14 @@
 
   /* An entry is a block with padding, not a flex box: that would set a word and the drawn colon in it
      apart. Never underlined at rest: the frame of the navigation says that these are links. Bar and padding
-     hang into the margin, by no more than the focus ring leaves inside the margin of a page on a phone: the
-     words stay in line with the text at every text size, while the bar keeps its 4 px. In a window narrower
-     than 20 rem long words need all the room behind them. */
+     hang into the margin, by no more than the focus ring leaves inside the margin of a page on a phone, also
+     in a window narrower than 20 rem (`hanging-room`): the words stay in line with the text at every text size,
+     while the bar keeps its 4 px. In such a window long words need all the room behind them. */
   .navigation-list a:not(.call-to-action),
   .navigation-group-title {
-    @apply block ps-2 pe-1 max-narrow:pe-0 border-s-(length:--dbf-border-accent) border-transparent no-underline text-text;
+    @apply hanging-room block ps-(--dbf-hanging-room) pe-1 max-narrow:pe-0 border-s-(length:--dbf-border-accent) border-transparent no-underline text-text;
     padding-block: max(0px, (var(--dbf-target-web) - 1lh) / 2);
-    margin-inline-start: calc(-1 * (var(--spacing) * 2 + var(--dbf-border-accent)));
+    margin-inline-start: calc(-1 * (var(--dbf-hanging-room) + var(--dbf-border-accent)));
   }
 
   .navigation-row.navigation-secondary .navigation-list a:not(.call-to-action) {

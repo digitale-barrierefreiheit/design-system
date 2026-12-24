@@ -86,7 +86,7 @@
   }
 
   .card-title {
-    @apply text-lead leading-lead font-semibold tracking-normal text-heading text-balance;
+    @apply heading-4 leading-lead font-semibold tracking-normal text-heading text-balance;
   }
 
   /* Every card that stands apart casts the quiet shadow, also an emphasis card, whose roles turn
@@ -185,16 +185,16 @@
 
   /* A list narrower than 20 rem – a phone of 320 px, or one of 640 px at 200 % text – leaves a
      title little room: the card moves its words 1 rem from its edges, so that a word such as
-     „Anbietervergleich“ keeps one line where it can. Narrower than 10 rem, which happens only with
-     enlarged text, the words move 0.5 rem from the edges: at 200 % text 1 rem of padding would take
-     a quarter of the list. */
+     „Anbietervergleich“ keeps one line where it can. Narrower than 12 rem, which happens only with
+     enlarged text, as on every phone at 200 %, the words move 0.5 rem from the edges: 1 rem of padding
+     would take a fifth of the list there. */
   @variant @max-narrow {
     .card {
       @apply p-(--dbf-space-4);
     }
   }
 
-  @variant @max-narrowest {
+  @variant @max-tight {
     .card {
       @apply p-(--dbf-space-2);
     }
