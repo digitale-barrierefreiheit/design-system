@@ -214,7 +214,7 @@ describe('the values for the time until there is a template', () => {
     },
   }
   const sizes = Object.fromEntries(tableBelow('## Schriftgrößen'))
-  const rows = tableBelow('## Bis es eine Vorlage gibt', 1)
+  const rows = tableBelow('## Bis es eine Vorlage für PowerPoint gibt {#bis-es-eine-vorlage-gibt}', 1)
 
   /** The fields in which PowerPoint takes the colors of a file, and what each colors on a light slide. */
   const FIELDS: Record<string, string> = {
@@ -227,7 +227,7 @@ describe('the values for the time until there is a template', () => {
   }
 
   it('give each field of PowerPoint the color of the long table', () => {
-    const fields = tableBelow('## Bis es eine Vorlage gibt')
+    const fields = tableBelow('## Bis es eine Vorlage für PowerPoint gibt {#bis-es-eine-vorlage-gibt}')
     expect(fields.map(([field]) => field)).toEqual(Object.keys(FIELDS))
     for (const [field, cell] of fields) {
       const [[, , name] = []] = [...cell.matchAll(SAMPLE)]

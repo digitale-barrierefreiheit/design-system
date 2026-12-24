@@ -198,6 +198,10 @@ Part 2 – switching within a page, and the manual itself ◐ (Tabs and Paginati
   - ☐ The templates in both looks tried in PowerPoint on Windows and on a Mac by the association, as the association has promised on 2026-12-24 (the steps: `trial/Ausprobieren.md` in that project), and first of all in the browser, where everybody can open the files (proposed, D-091); then with screen readers, on a projector and by people who give talks; then the page shows pictures of them, and their sizes and places become tokens
   - ☐ Our own font in the templates, once it has worked on Windows and on a Mac (decided on 2026-12-24; D-091, item 29)
   - ☐ The templates in Microsoft 365 in three ways – a library „Vorlagen“, the menu „Neu“ and inside PowerPoint – as decided on 2026-12-24, after the trial, each step after an approval of its own (the ways and the steps: `docs/microsoft-365.md` in that project). The first two work with every plan that has SharePoint; the third needs Office 365 E3 or E5 in the browser and comes last (proposed, D-091)
+- ◐ A LaTeX template for documents and talks, in a project of its own, `../tex` (D-096)
+  - ☑ The template with samples and manuals in German and English, published as version 0.1.0 on 2026-12-24, with the look „Line by line“ as version 0.2.0 on 2026-12-25, and the page about it (`docs/digital/latex.md`)
+  - ☐ Tested by people who use screen readers, and a CMYK file checked by a print shop
+  - ☐ Its title pages, chapter openings and grid after the print layouts of Milestone 3
 - Digital media: social media, video (titles, lower thirds, subtitles, sign language), GIFs and banners, newsletter and email signature, SaaS customization, eBooks, app-store presence
 
 ## M3 – Print and documents ☐ → Review 3

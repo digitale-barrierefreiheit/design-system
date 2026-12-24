@@ -156,13 +156,13 @@ test('the chapter navigation shows a line at an edge only while entries follow t
     }, position)
   expect(await page.locator(CHAPTERS).evaluate((box) => box.scrollHeight > box.clientHeight + 40)).toBe(true)
 
+  // Where people have scrolled to, an edge may cut an entry, whose words then cover a part of the line.
   await scrollTo('start')
   const start = await edgeShares(page, CHAPTERS, line)
   expect(start.top, 'line at the top before any entry is hidden').toBeLessThan(0.2)
-  expect(start.bottom, 'line at the bottom while entries follow').toBeGreaterThan(0.8)
+  expect(start.bottom, 'line at the bottom while entries follow').toBeGreaterThan(0.6)
 
-  // At the end only the room after the last entry follows, for the top of the page. Where people have
-  // scrolled to, the top edge may cut an entry, whose words then cover a part of the line.
+  // At the end only the room after the last entry follows, for the top of the page.
   await scrollTo('end')
   const end = await edgeShares(page, CHAPTERS, line)
   expect(end.top, 'line at the top while entries lie above').toBeGreaterThan(0.6)
