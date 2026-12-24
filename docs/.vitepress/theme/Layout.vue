@@ -406,6 +406,8 @@ function watchRegions(): void {
     regionObserver.observe(region)
     const content = region.querySelector(':scope > table')
     if (content) regionObserver.observe(content)
+    // The observer says nothing about a table in a closed area until somebody opens that.
+    if (region.checkVisibility?.() === false) updateRegion(region)
   }
 }
 

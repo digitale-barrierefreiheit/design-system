@@ -21,7 +21,7 @@ How sure each figure is:
 5. **German subtitles follow the broadcaster standard, not the Netflix one.** ARD/ORF/SRF/ZDF: at most 2 lines, **≤ 37 characters per line, 13–15 characters/s**, at least 1 s on screen. Speakers are colour-coded white/yellow/cyan/green on a black box; sounds are framed by \*asterisks\*. This matches what German deaf and hard-of-hearing audiences know from TV. Closed captions (SRT/VTT) come first; burned-in subtitles only where a platform has no CC track.
 6. **DGS is a quality signal for an accessibility association.** Signer bottom right, at least about 1/3 of frame height (our rule, derived below), static background that is neither black nor white, dark plain clothing. For recorded content, deaf associations prefer **deaf native signers** over filmed interpreters. Interpreters are for live events.
 7. **Motion rules:** anything that moves for more than 5 s needs a pause control or must stop by itself (WCAG 2.2.2). No more than 3 flashes per second (2.3.1). Respect `prefers-reduced-motion` (2.3.3, AAA). **Brand GIFs stop after at most 5 s. Ads may legally run 30 s, but ours stop at 5 s as well.**
-8. **Slides:** 16:9, Inter, **body text at least 24 pt** and titles at least 36 pt. Every slide gets a unique title, and the reading order is set. PowerPoint is the master format because it is the only one of the three main tools that exports reliably tagged PDFs.
+8. **Slides:** 16:9, Inter, **body text at least 24 pt** and titles at least 36 pt (since 23 December 2026: 28 and 40 pt, see [presentations.md](presentations.md)). Every slide gets a unique title, and the reading order is set. PowerPoint is the master format because it is the only one of the three main tools that exports reliably tagged PDFs.
 9. **Email is the most hostile environment.** No web fonts in Gmail or Outlook (Inter falls back to Arial/Helvetica). Forced dark-mode inversion happens in Gmail apps and Outlook. Images are often blocked. So: live text only, logo as a transparent PNG with a safety outline, contrast that holds in both modes, and a plain-text version.
 10. **SaaS branding is mostly colour plus logo, rarely the font.** SharePoint brand center now supports custom fonts and has a built-in contrast checker, so use Inter there. Teams/Zoom backgrounds must be calm, because lip-reading and signing need a clear face and hands.
 11. **Live events need captions and interpreters by design:** CART or human-checked captions, spotlighted or pinned interpreters (Teams *Sign language mode*, Zoom *Sign language interpretation*), and slides sent in advance.
@@ -145,6 +145,8 @@ Note: Google Ad Grants, the free ad programme for non-profits, covers **text sea
 - **GIF** only where nothing else works (email, some ad slots).
 
 ### 2.4 Presentations
+
+(Checked and extended on 23 December 2026 in [presentations.md](presentations.md). Three things changed: sources and page numbers at least 20 pt instead of 18 pt, line spacing 1.5 for text of several lines, and a PDF comes only in addition to a file that people can change, saved and never printed.)
 
 **Microsoft guidance** [official: support.microsoft.com, "Make your PowerPoint presentations accessible"]:
 
@@ -348,6 +350,8 @@ W3C *Accessibility of Remote Meetings* (W3C Group Note 2022, https://www.w3.org/
 | Ad sizes | 300×250, 728×90, 300×600, 160×600, 320×50, 320×100, 970×250 |
 
 ### 3.6 Slides
+
+(Superseded on 23 December 2026 by [presentations.md](presentations.md), section 8, and the page `docs/digital/praesentationen.md`.)
 
 | Item | Spec |
 |---|---|

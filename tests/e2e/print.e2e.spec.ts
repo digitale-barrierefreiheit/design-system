@@ -47,7 +47,7 @@ test('nothing is cut off on paper', async ({ page }) => {
   }
 })
 
-test('on paper, figures, swatches and table rows stay whole, and headings and sentences that lead into a list stay with what follows', async ({
+test('on paper, figures, swatches and table rows stay whole, and headings and sentences that lead into a list or a table stay with what follows', async ({
   page,
 }) => {
   // Print screenshots have no page breaks; only real A4 PDFs showed swatches cut in two, motifs torn
@@ -68,12 +68,13 @@ test('on paper, figures, swatches and table rows stay whole, and headings and se
         row: style('tr')?.breakInside,
         heading: style('h2')?.breakAfter,
         leadIn: style('p:has(+ ul)')?.breakAfter,
+        leadInOfTable: style('p:has(+ .table-scroll)')?.breakAfter,
+        lastRowButOne: style('.table-scroll tbody > tr:nth-last-child(2)')?.breakAfter,
       }
     })
-    const expected = { figure: 'avoid', swatch: 'avoid', row: 'avoid', heading: 'avoid', leadIn: 'avoid' }
     // Pages without swatches or tables report undefined for them.
     for (const [key, value] of Object.entries(breaks)) {
-      if (value !== undefined) expect(value, `${route}: ${key}`).toBe(expected[key as keyof typeof expected])
+      if (value !== undefined) expect(value, `${route}: ${key}`).toBe('avoid')
     }
   }
 })

@@ -60,11 +60,12 @@ Diese Regeln gelten für jedes der fünf Motive.
 
 Der Ring ist das größte und bekannteste Motiv. Seine Aufgabe ist Rahmen und Hervorhebung: Er markiert eine Fläche als besonders, ohne sie zu füllen.
 
-Im System steckt er schon an drei Stellen:
+Im System steckt er schon an vier Stellen:
 
 - Auf dem betonten Band (`.band-emphasis`) ragt oben rechts ein großer Bogen des äußeren Rings herein. Er ist nur wenig heller als das Band. Sichtbar wird er erst, wenn das Band mindestens 48&#8239;rem breit ist, bei normaler Schriftgröße also 768&#8239;px. Der Text im Band endet dann vor dem Bogen; der Bogen liegt nie hinter Schrift.
 - Auf der Startseite dieses Handbuchs steht auf breiten Bildschirmen ein blasser Ring neben der Überschrift, angeschnitten vom Rand des Fensters.
 - Ein Button, der gerade arbeitet (`.button[aria-busy="true"]`), zeigt den äußeren Ring als Ladezeichen. Er dreht sich höchstens fünf Sekunden lang und nur, wenn im System nicht „Bewegung reduzieren“ eingestellt ist. Mehr dazu beim [Button](/komponenten/button).
+- Auf [Folien](/digital/praesentationen#alle-layouts-auf-einen-blick) steht der äußere Ring groß auf der Titelfolie, bei jedem neuen Teil und bei Zitaten (Vorschlag D&#8209;091). Schrift liegt auch dort nie auf seinen Segmenten.
 
 <figure class="example"><div class="example-stage"><div class="band band-emphasis"><div class="section page-content stack"><p class="kicker">Mitmachen</p><p class="lead">Werde Mitglied und hilf mit, digitale Barrieren abzubauen.</p></div></div></div><figcaption class="example-caption">Betontes Band. Ist es breit genug, ragt ein Bogen des Rings als Schmuck in die Ecke.<span class="example-in-contrast-theme"> Im Kontrastmodus entfallen Fläche und Bogen.</span><span class="example-on-paper"> Auf Papier wird das Band weiß, ohne Bogen.</span></figcaption></figure>
 
@@ -82,7 +83,7 @@ Im System steckt er schon an drei Stellen:
 
 Die verbundenen [betonten Cards](/komponenten/card#betonte-karten) borgen sich vom Ring nur sein Prinzip: Teile, getrennt durch schmale Fugen, bilden ein Ganzes. Den Ring selbst zeigen sie nicht, und sie zählen nicht als Motiv (Entscheidung D&#8209;072).
 
-Später kann der Ring auch einen Fortschritt zeigen, etwa „3 von 5 Segmenten gefüllt“ bei einem Spendenziel. Die Zahl steht dann immer auch als Text daneben.
+Später kann der Ring auch einen Fortschritt zeigen, etwa „3 von 5 Segmenten gefüllt“ bei einem Spendenziel. Die Zahl steht dann immer auch als Text daneben. Auf Folien zählt der Ring so die Teile eines Vortrags (Vorschlag D&#8209;091, siehe [Neuer Teil](/digital/praesentationen#neuer-teil)).
 
 Tu das nicht:
 
@@ -126,7 +127,7 @@ Im System trägt das Zitat (`.quotation`) diesen Fuß. Die blaue Linie am Anfang
 </figure>
 ```
 
-Nimm den Fuß nur dort, wo wirklich jemand spricht: Zitate, Stimmen von Mitgliedern, Kommentare, Chat. Als bloße Verzierung verliert er seine Bedeutung. Die Sprechblase zeigt immer nach unten links, wie im Logo. Erfinde nie ein Zitat, um sie zeigen zu können.
+Nimm den Fuß nur dort, wo wirklich jemand spricht: Zitate, Stimmen von Mitgliedern, Kommentare, Chat. Als bloße Verzierung verliert er seine Bedeutung. Die Sprechblase zeigt immer nach unten links, wie im Logo. Erfinde nie ein Zitat, um sie zeigen zu können. Auf Folien trägt der Ring selbst den Fuß, aber nur bei einem Zitat (Vorschlag D&#8209;091, siehe [Zitat](/digital/praesentationen#zitat)).
 
 Für die [Notice](/komponenten/notice) „Wichtig“ gibt es ein Symbol aus der Sprechblase, denn in dieser Notice spricht der Verein selbst. Das Symbol ist vereinfacht nachgezeichnet, damit es auch klein erkennbar bleibt, und zeigt ein Ausrufezeichen. Anders als ein Motiv trägt es Bedeutung und bleibt deshalb auch im Kontrastmodus sichtbar. Es gibt dieses Symbol nur in dieser Notice; überall sonst bleibt der Fuß ein Motiv für Stimmen. Der Verein hat es mit den anderen Symbolen angenommen (Entscheidung D&#8209;048). Mehr dazu bei den [Symbolen](/marke/symbole).
 
@@ -189,6 +190,8 @@ Die Streifen stecken im System an drei Stellen:
 - Die Markierung legt einen gelben Streifen hinter das untere Drittel der Wörter. Seine Ränder sind leicht weich, sodass er wie ein echter Textmarker in den Hintergrund übergeht. Der Text behält seine Farbe und bleibt gut lesbar. Hinter heller Schrift – im dunklen Modus und auf dem betonten Band – ist der Streifen ein tiefes Gold an derselben Stelle. Im Druck und in Kontrastmodi wird er zur Unterstreichung.
 - Die Dachzeile (`.kicker`) beginnt mit einem kurzen Streifen in Blau, auf dem betonten Band in Gelb.
 - Unter Kennzahlen (`.key-figure-value`) liegt ein Streifen in vier Stufen von Blau nach Gelb (siehe unten).
+
+Auf Folien steht ein kurzer Streifen über dem Titel und ein langer unter einer Kennzahl (Vorschlag D&#8209;091). Beide beginnen am Rand der Folie und sind nur am rechten Ende rund (Vorschlag D&#8209;091).
 
 <figure class="example"><div class="example-stage"><div class="stack"><p class="kicker">Unser Logo sagt</p><p class="lead">Wir geben <span class="key-phrase">digitaler Inklusion eine Stimme</span>.</p></div></div><figcaption class="example-caption">Dachzeile mit Streifen und eine Markierung als Betonung der Marke (<code>.key-phrase</code>).</figcaption></figure>
 

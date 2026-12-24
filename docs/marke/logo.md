@@ -34,7 +34,9 @@ In den Fassungen für dunkle Flächen ist das Blau aufgehellt, damit es auf jede
 
 Die Dateien sind für alle, die für den Verein gestalten. Alle Rechte am Logo behält der Verein. Willst du es für etwas anderes verwenden, frag den Verein vorher. Mehr dazu steht auf der Seite Lizenzen unter [Logo, Name und Motive](/lizenzen#ausgenommen-logo-name-und-motive).
 
-Nimm das Logo mit Namen, wenn der Name des Vereins nicht ohnehin danebensteht. Das ist der Normalfall: Briefbogen, Website, Plakat, Folie. Die Bildmarke allein passt dort, wo nur ein Quadrat Platz hat und der Name in der Nähe steht, etwa als Profilbild neben dem Kontonamen.
+Nimm das Logo mit Namen, wenn der Name des Vereins nicht ohnehin danebensteht. Das ist der Normalfall: Briefbogen, Website, Plakat. Die Bildmarke allein passt dort, wo nur ein Quadrat Platz hat und der Name in der Nähe steht, etwa als Profilbild neben dem Kontonamen.
+
+Folien sind eine Ausnahme: Dort steht der Name als Text, und nur die [Schlussfolie](/digital/praesentationen#schlussfolie) zeigt daneben die Bildmarke (Vorschlag D&#8209;091). Denn der große Ring auf Folien ist selbst ein Teil des Logos.
 
 Die Bezeichnungen „hell“ und „dunkel“ beziehen sich auf die Fläche, nicht auf das Logo. Die helle Fassung gehört auf helle Flächen.
 

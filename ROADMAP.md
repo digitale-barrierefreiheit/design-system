@@ -174,10 +174,15 @@ Part 2 – switching within a page, and the manual itself ◐ (Tabs and Paginati
 - Symbols: the tooltip of batch 2b for symbol-only buttons; symbols aligned with the first line of wrapped labels; generated outputs for Jetpack Compose (`ImageVector`) and custom SF Symbols, also of the check mark and of the solid symbol for sign language; a symbol „Kopieren“ for the confirmation of copied code, which shows „Erledigt“ until then
 - Leichte Sprache: a page of the manual in Leichte Sprache, a layout brick for texts in Leichte Sprache and the link "Leichte Sprache" (postponed by the association with D-056)
 
-### Batch 2e – Digital media and slides ☐
+### Batch 2e – Digital media and slides ◐
 
-- Digital media: social media, slides, video (titles, lower thirds, subtitles, sign language), GIFs and banners, newsletter and email signature, SaaS customization, eBooks, app-store presence
-- Slide layouts for PowerPoint (D-054): title, section, text, image, quotation, key figure, closing – each with the reasons for its layout (reading order in PowerPoint, contrast on projectors, size for the back row)
+- ◐ Slides and talks (D-054, D-091; the association's wish of 2026-12-23, beside the components)
+  - ☑ The page about slides (`docs/digital/praesentationen.md`): ten layouts, each with its reason, its reading order in PowerPoint and how much fits; sizes for the last row, colors that stand out in a bright room, light and dark; what to do until there is a template
+  - ☑ The page about the talk (`docs/digital/vortraege.md`): what speakers do before, during and after it, so that everybody can follow, with a plan of the room
+  - ☑ Evidence in `research/presentations.md`; pictures and plan drawn by `scripts/slides/`; colors, sizes and places compared with them (`tests/unit/slides.spec.ts`)
+  - ☐ Decisions of the association, each with a picture: the look of the slides, a project of its own for all Microsoft 365 templates, a font file with our l and I (D-091, items 24, 25 and 29)
+  - ☐ The template itself, in that project, tried in PowerPoint on Windows, on a Mac and in the browser, with screen readers, on a projector and by people who give talks; then the page shows pictures of it, and its sizes and places become tokens
+- Digital media: social media, video (titles, lower thirds, subtitles, sign language), GIFs and banners, newsletter and email signature, SaaS customization, eBooks, app-store presence
 
 ## M3 – Print and documents ☐ → Review 3
 

@@ -82,7 +82,7 @@ Große Überschriften wachsen mit der Breite des Bildschirms. Wer im Browser die
 
 Die WCAG schreiben keine kleinste Schriftgröße vor. Die europäische Norm EN&nbsp;301&nbsp;549 empfiehlt seit 2026 in einer Anmerkung, dass die Kleinbuchstaben auch im kleinsten Text mindestens 8&#8239;px hoch sind. In Inter sind sie bei 15&#8239;px 8,2&#8239;px hoch, bei 14&#8239;px nur 7,6&#8239;px. Darum sind rechtliche Fußnoten 15&#8239;px groß, das sind 0,9375&#8239;rem (Entscheidung D&#8209;047).
 
-Inter passt ihre Formen von selbst der Größe an. Ab 32&#8239;px zeigt sie die Formen für große Größen (Inter Display): Die Buchstaben stehen etwas enger und wirken ruhiger.
+Inter passt ihre Formen von selbst der Größe an. Ab 32&#8239;px zeigt sie die Formen für große Größen (Inter Display): Die Buchstaben stehen etwas enger und wirken ruhiger. PowerPoint wechselt die Formen nicht von selbst. Auf Folien hat deshalb auch große Schrift die Formen für Text (Vorschlag D&#8209;091).
 
 <figure class="example">
   <div class="example-stage">
@@ -120,7 +120,7 @@ Inter passt ihre Formen von selbst der Größe an. Ab 32&#8239;px zeigt sie die 
 
 ## Hervorheben
 
-- Wichtige Wörter setzt du in **Semibold**. Fett ist die Hervorhebung, die die British Dyslexia Association empfiehlt.
+- Wichtige Wörter setzt du in **Semibold**. Fett ist die Hervorhebung, die die British Dyslexia Association empfiehlt. Auf Folien nimmst du Fett statt Semibold (Vorschlag D&#8209;091, siehe [Schriftgrößen auf Folien](/digital/praesentationen#schriftgroßen)).
 - Kursiv ist keine Hervorhebung. Kursive Schrift ist für Menschen mit Legasthenie schwerer zu lesen (Rello und Baeza-Yates 2013). Wir verwenden sie nur für Werktitel und fremdsprachige Begriffe, höchstens einen Satz lang.
 - Großbuchstaben gibt es nur für kurze Beschriftungen mit höchstens drei Wörtern, mit etwas mehr Buchstabenabstand. Ganze Sätze in Großbuchstaben liest man langsamer, weil die Wortbilder fehlen. Schreib den Text normal und lass die Großbuchstaben per CSS (`text-transform`) entstehen. Dann bleibt er für Suche und Übersetzung normal geschrieben, und eine andere Gestaltung braucht keinen neuen Text. Manche Browser geben die Großbuchstaben trotzdem an Screenreader weiter. Darum steht dort immer ein ganzes Wort, nie eine Abkürzung.
 - Unterstrichen ist nur, was man anklicken kann: Links und leise Buttons. Eine Unterstreichung zur Betonung halten viele für einen Link. Die einzige Ausnahme ist die [Markierung](/digital/bausteine#markierung) auf Papier und in den Kontrastmodi: Dort fehlt ihre Farbfläche, und eine kräftige Linie unter den Wörtern tritt an ihre Stelle.

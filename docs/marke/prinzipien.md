@@ -148,7 +148,7 @@ Wiedererkennung entsteht durch wenige eigene Elemente, die über Jahre gleich ei
 <dl class="entry-list">
   <div>
     <dt>Der segmentierte Ring</dt>
-    <dd>Der Doppelring des Logos, als Ausschnitt am Rand einer Fläche. Auf der Website scheint er durch das Banner zur Mitgliedschaft. Wir setzen ihn klar und flächig ein, ohne Leuchten.</dd>
+    <dd>Der Doppelring des Logos, als Ausschnitt am Rand einer Fläche. Auf der Website scheint er durch das Banner zur Mitgliedschaft. Auf Folien umgibt er den Titel des Vortrags (Vorschlag D&#8209;091). Wir setzen ihn klar und flächig ein, ohne Leuchten.</dd>
   </div>
   <div>
     <dt>Der Fuß der Sprechblase</dt>

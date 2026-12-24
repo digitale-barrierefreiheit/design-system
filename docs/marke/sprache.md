@@ -233,8 +233,9 @@ Auch diese Muster vermeiden wir:
 Ein Alternativtext ersetzt das Bild für Menschen, die es nicht sehen. Er sagt, was das Bild in diesem Zusammenhang mitteilt. Er beschreibt nicht jedes Detail.
 
 - Auf der Website hat ein Alternativtext höchstens 80 Zeichen. So passt er auf eine Zeile einer Braillezeile. Die Tests unserer Website prüfen diese Grenze.
+- Auf Folien hat ein Alternativtext höchstens 120&nbsp;Zeichen (Vorschlag D&#8209;091).
 - In sozialen Medien schreiben wir 120 bis 250 Zeichen. Dort steht oft Text im Bild, und der gehört vollständig in den Alternativtext.
-- Bei Diagrammen steht die Aussage im Alternativtext. Die Werte stehen im Text daneben oder im Beitrag.
+- Bei Diagrammen steht die Aussage im Alternativtext. Die Werte stehen im Text daneben oder im Beitrag. Bei einem [Diagramm auf Folien](/digital/praesentationen#diagramm) stehen sie auf einer eigenen Folie nach der Schlussfolie (Vorschlag D&#8209;091).
 - Rein schmückende Bilder bekommen auf der Website ein leeres `alt=""`. Dann überspringt der Screenreader sie.
 - Beginne nicht mit „Bild von“ oder „Foto von“. Der Screenreader sagt schon, dass ein Bild folgt. Nur der Alternativtext eines KI-Bilds ohne Bildunterschrift beginnt mit „KI-generiertes Bild:“ (siehe [Prinzip 10 „Echte Menschen zuerst“](/marke/prinzipien#_10-echte-menschen-zuerst)).
 - Nenne Menschen mit Namen und Rolle, wenn sie eingewilligt haben. Erwähne eine Einschränkung nur, wenn sie für die Aussage wichtig ist.

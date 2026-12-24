@@ -140,6 +140,13 @@
     }
   }
 
+  /* On paper the sentence that leads into a table stays with it, like one before a list (base.css), and the
+     last row takes the one before it along instead of standing alone on the next page. */
+  p:has(+ .table-scroll),
+  .table-scroll tbody > tr:nth-last-child(2) {
+    @apply print:break-after-avoid;
+  }
+
   /*
    * A table that lists records stacks in a narrow region (below 36 rem): every row becomes a
    * block, every cell shows the name of its column (`data-label`) above its value, and the header

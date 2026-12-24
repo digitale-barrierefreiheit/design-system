@@ -114,6 +114,8 @@ const sidebar = [
       { text: 'Bausteine für Seiten', link: '/digital/bausteine' },
       { text: 'Design-Tokens', link: '/digital/tokens' },
       { text: 'Android-Apps', link: '/digital/android' },
+      { text: 'Präsentationen', link: '/digital/praesentationen' },
+      { text: 'Vorträge', link: '/digital/vortraege' },
     ],
   },
   {

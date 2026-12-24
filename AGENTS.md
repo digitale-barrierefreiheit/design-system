@@ -43,6 +43,7 @@ Audience of the association: German-speaking persons with disabilities, politics
   - Links open in the same tab; links to other websites carry the symbol and the hidden text „(externer Link)“ (D-052). File sizes in KB and MB with 1 KB = 1,024 bytes (D-053).
   - A library of Vue and Nuxt components grows in `../incl-vue` (D-083). It takes the CSS from the working tree of this repository and holds the scripts of components. Those who build it write them: decided for the navigation, proposed for all later components. The examples of the manual that need a script are its components, which the online build fetches from GitHub (see "The library of Vue components").
   - Besides components, the system specifies layouts – app frames, slides, print – each with the reasons for its layout (D-054).
+  - Slides and talks (D-091, all of it proposed; the look, a project of its own for all Microsoft 365 templates and a font file with our l and I are open questions): a slide accompanies somebody who speaks, and its title is a sentence. Ten layouts, light by default; Inter in Regular and Bold, 28 pt for text and never below 20; every word at 7 : 1. The ring stands on the title slide, at a new part and with a quotation, never behind words. This repository says how slides look and why; files for PowerPoint and Word do not belong here.
   - Licences (D-057, details in `README.md`): MIT for code – CSS, tokens and the outputs generated from tokens and symbols, the symbol manifest and the association's own symbols (also „Wichtig“, but no draft in `icons/proposals/`, proposed in D-080), the manual's build code and code samples, scripts and tests (`LICENSE`); CC BY 4.0 for the manual's texts and images, the research digests and the repository's documents (D-063); the logo, the word mark, the name and the motifs taken from the logo keep all rights reserved – only the ring in the CSS package may be used unchanged as part of the package (D-063). Material of others keeps its licence; Facit never leaves the computers that hold its licence (D-058).
 - `LESSONS.md` collects what reviews found and the rules derived from them. Read it before designing; extend it after every review round (see "Improving the system").
 
@@ -127,6 +128,7 @@ docs/                VitePress manual (German) with a custom theme; theme/manual
                      components known to every page (D-083); config.ts and code-colors.ts highlight
                      code samples with the color roles (D-079), theme/code-copy.ts copies them;
                      redirects.ts keeps every published address leading to its page;
+                     public/slides/ holds the pictures of slides, which scripts/slides/ draws (D-091);
                      public/robots.txt names the sitemap of the website, which lists the pages of the manual
                      (D-039);
                      public/android/ holds the pictures of the components in apps, which
@@ -155,8 +157,10 @@ tests/               Unit tests: contrast of all color roles, symbols up to date
                      around the line of its drawing, controls that need a script only as components
                      of the library in the examples that people can use, the CSS package packed,
                      complete in a fresh checkout, with no motif but the unchanged ring and with its
-                     licences, and built in a project outside this repository, the pages of the manual in
-                     the sitemap of the website (unit/). Tests of the
+                     licences, and built in a project outside this repository, the colors, sizes, places
+                     and layouts of slides as the tokens and the script of their pictures have them, the
+                     reading distances computed anew, the plan of a room as its script draws it, the pages
+                     of the manual in the sitemap of the website (unit/). Tests of the
                      build: every page starting as the build has written it, with every component that
                      it names and nothing for the browser to report, and nothing but links and controls
                      listening for clicks on itself,
@@ -168,7 +172,8 @@ tests/               Unit tests: contrast of all color roles, symbols up to date
                      have moved and lead on with the section and the button „Zurück“, also without
                      JavaScript, headings with new words that keep their published address,
                      optical separators, print
-                     at both A4 widths and page breaks, no figure higher than a page of A4, symbols in
+                     at both A4 widths and page breaks, a sentence before a list or a table on their page,
+                     no figure higher than a page of A4, symbols in
                      every mode, the dashed square of a
                      construction drawing wider than its grid in contrast themes, lengths of
                      alternative texts and captions (also in contrast themes), names without
@@ -474,7 +479,9 @@ tests/               Unit tests: contrast of all color roles, symbols up to date
 scripts/             Build and review helpers: build-tokens.mjs, build-icons.mjs,
                      sync-docs-assets.mjs, extract-motifs.mjs, screenshots.mjs, check-links.mjs,
                      pointing-words.mjs (sentences that an edit may have cut off from their noun),
-                     website-sitemap.mjs (the published pages of the manual in the sitemap of the website)
+                     website-sitemap.mjs (the published pages of the manual in the sitemap of the website),
+                     slides/ (draws the slides of the manual and the plan of a room, and stops where a word
+                     leaves its field; layouts.mjs holds their sizes and places)
 .claude/agents/      Critic agents: design-critic, a11y-auditor, brand-guardian, german-editor
 .claude/skills/      review-design: build, test, render, review, fix, learn
 .github/             Dependabot configuration (npm and GitHub Actions) and workflows/pages.yml:
@@ -513,6 +520,9 @@ node scripts/screenshots.mjs [route] --pdf     # also real A4 PDFs and their pag
                                          # in that folder it changes nothing there
 node scripts/pointing-words.mjs [page]   # changed sentences with „er“, „sie“, „darauf“ … and the one
                                          # before each, to be read after every edit of a German text
+node scripts/slides/draw.mjs             # draws the slides of the manual into docs/public/slides/ (D-091);
+                                         # their sizes and places stand in scripts/slides/layouts.mjs
+node scripts/slides/room-plan.mjs        # draws the plan of a room into the page „Vorträge“
 node scripts/website-sitemap.mjs         # lists the published pages of the manual in the sitemap of
                                          # ../website (D-039, see "Git"); needs all of them online
 ```
@@ -523,7 +533,7 @@ node scripts/website-sitemap.mjs         # lists the published pages of the manu
 - Markup uses only **domain, business and semantic class names** that say what an element is (`membership-banner`, `key-figure`, `quotation`), never what it looks like (`blue-bar`) and never Tailwind utilities.
 - Semantic classes apply Tailwind utilities with `@apply`. Raw values (colors, sizes) come from tokens only; never write a hex value or magic number outside `tokens/`.
 - Colors are used through **color roles** (`--color-text`, `--color-background`, `--color-link`, …) that follow light mode, dark mode (`dark:`, screens only) and print (`print:`). Dark mode follows the setting of the device, or `data-dbf-color-scheme="light"` or `"dark"` on the root element, which a switch of the page sets (D-064); contrast themes decide alone. For people who have asked their device for more contrast the roles get stronger by themselves (D-088): a component writes `more-contrast:` only for what goes beyond colors, such as the width of a line. This variant also holds on paper and in contrast themes; what is for screens alone stands in `@media screen`. With more contrast a frame at rest is so strong that the color of a pointer hardly differs from it: there it also doubles its width under a pointer (proposed) – inward, or outward around a checkbox, a radio button and a switch, whose marks stand close inside. What shows a color beside its name or its values, or compares two sets, keeps its contrast with `roles-light-standard-contrast` and its three siblings; the swatches of the page „Design-Tokens“ alone show the colors that the reader has, and the page says so. Styles and scripts of a page never ask for `prefers-color-scheme` themselves, or they miss that choice: they take the color roles or `dark:`. `dark:` adds a selector on the root: write `dark:before:…`, never `before:dark:…`, and only roles in rules for `::before` and `::after`. A surface with a background of its own sets every role that content on it can use, also those of what is not available. A role that two meanings share splits as soon as one of them changes.
-- Every class works in light mode, dark mode, both with more contrast, print, forced colors, at 320 CSS px and at 200 % text size. On paper nothing scrolls: print is checked at the printable widths of A4 (718 and 642 CSS px); code wraps there as on screens (D-065). Figures and table rows do not break across pages, headings stay with their text, and a sentence before a list stays with the list.
+- Every class works in light mode, dark mode, both with more contrast, print, forced colors, at 320 CSS px and at 200 % text size. On paper nothing scrolls: print is checked at the printable widths of A4 (718 and 642 CSS px); code wraps there as on screens (D-065). Figures and table rows do not break across pages, headings stay with their text, a sentence before a list or a table stays with it, and no last row of a table stands alone on a page.
 - Light and dark mode differ in color only, never in the shape or position of an element.
 - Widths at which a component changes its layout are tokens (`container.*`) and reach container queries through Tailwind's container variants (`@variant @cards-two`, `@variant @max-narrow`, named: `@variant @max-narrowest/code-sample`): a query cannot read a custom property, so the token build writes their values into the theme, never `@container (width >= 38rem)` by hand. The same goes for a narrow window (`max-narrow:`, below 20 rem, from the token `container.narrow`): a phone at 200 % text or 200 % zoom, narrower than many German words. There words wider than their line break in every layout (`overflow-wrap: anywhere`, in the base styles; tables keep their columns and scroll), what never wraps elsewhere may wrap, such as short code and the details of a file, and what stands before a word moves above it: the stripe of a kicker always, the symbol of a notice where both do not fit on one line.
 - Spacing and type sizes in rem; no text smaller than 1rem on screen, except legal footnotes (0.9375rem, never interactive, D-047). Running text keeps the reading measure (about 70 characters) in every container.

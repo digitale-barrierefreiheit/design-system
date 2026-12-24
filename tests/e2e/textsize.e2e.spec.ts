@@ -148,10 +148,12 @@ test('in a window narrower than 20 rem, an example is as wide as its column, a b
         elements
           .filter((stage) => !stage.matches(`${own}, :has(> .band, > .contrast-panel)`))
           .map((stage) => {
-            const { paddingInlineStart, paddingInlineEnd } = getComputedStyle(stage)
-            const inside =
-              stage.clientWidth - parseFloat(paddingInlineStart) - parseFloat(paddingInlineEnd)
-            return stage.parentElement!.parentElement!.clientWidth - inside
+            // In the area of a Disclosure the column begins behind the line at its start.
+            const inside = (box: Element) => {
+              const { paddingInlineStart, paddingInlineEnd } = getComputedStyle(box)
+              return box.clientWidth - parseFloat(paddingInlineStart) - parseFloat(paddingInlineEnd)
+            }
+            return inside(stage.parentElement!.parentElement!) - inside(stage)
           }),
       surfaces,
     )

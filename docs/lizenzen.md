@@ -42,6 +42,8 @@ An diesen Teilen behält der Verein alle Rechte:
 - am Namen „Digitale Barrierefreiheit e.V.“
 - an den Motiven aus dem Logo, etwa am Ring, an der Sprechblase und an den drei Punkten der Armbinde
 
+Das gilt auch, wenn das Logo oder ein Motiv in einem Bild dieses Handbuchs zu sehen ist, zum Beispiel auf den [Folien](/digital/praesentationen#alle-layouts-auf-einen-blick).
+
 Logo, Name und Motive zeigen, dass etwas vom Verein kommt. Wer für den Verein gestaltet, verwendet sie nach den Regeln auf den Seiten [Logo](/marke/logo) und [Motive aus dem Logo](/marke/motive). Alle anderen fragen den Verein vorher: [verein@digitale-barrierefreiheit.org](mailto:verein@digitale-barrierefreiheit.org). Den Namen des Vereins darfst du ohne zu fragen nennen, etwa als Quelle. Deine Arbeit darf aber nicht so wirken, als käme sie vom Verein oder als würde er sie empfehlen.
 
 Das Symbol „Wichtig“ ist nach der Sprechblase gezeichnet, aber ein Symbol wie die anderen. Es steht unter der <span lang="en">MIT-</span>Lizenz.

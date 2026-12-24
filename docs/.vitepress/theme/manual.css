@@ -611,6 +611,25 @@
     }
   }
 
+  /* The name of a color in a table, with a small square in that color before it (`--sample`). The square
+     keeps its color in every mode, in contrast themes and on paper. Its line shows it on a ground of the same
+     color. The name holds the square, so that a line never ends between the two, and stands closer to it than
+     the word before. */
+  .color-sample {
+    @apply whitespace-nowrap max-narrow:whitespace-normal;
+
+    &::before {
+      @apply content-[''] inline-block size-4 me-1 align-[-0.125em] border-(length:--dbf-border-hairline) border-solid border-border-control;
+      background-color: var(--sample);
+      forced-color-adjust: none;
+      print-color-adjust: exact;
+
+      @media (forced-colors: active) {
+        border-color: CanvasText;
+      }
+    }
+  }
+
   /* Its line spans the example, its text keeps the reading measure. */
   .example-caption {
     @apply m-0 px-4 py-2 border-t border-border text-small text-text-muted text-pretty;
@@ -679,6 +698,26 @@
      for a focus ring. */
   .example-stage .example-side-title {
     @apply text-lead font-semibold -mb-2;
+  }
+
+  /* A few pairs of figures: a table as wide as its words, because in one as wide as the text nobody follows a row
+     from its first figure to its second. On paper it stays on one page. A narrow region gives every cell of a
+     matrix the same room at both sides (layout.css), and with that the table would be wider than a phone at
+     200 % text. */
+  .distance-table {
+    @apply w-auto print:break-inside-avoid;
+  }
+
+  .table-scroll .distance-table :is(th, td):first-child {
+    @apply ps-0;
+  }
+
+  .table-scroll .distance-table :is(th, td):last-child {
+    @apply ps-2 pe-0;
+
+    @variant @table-columns {
+      @apply ps-10;
+    }
   }
 
   /* The tables of all symbols share one grid, so that their columns line up from table to table:
@@ -791,6 +830,63 @@
     & p {
       @apply mt-12 mb-0 text-small;
     }
+  }
+
+  /* A picture of a slide keeps an edge where its ground is that of the page: a white slide in light mode,
+     a dark one in dark mode. */
+  .slide-picture {
+    @apply block w-full h-auto border border-border;
+  }
+
+  /* In an example slides lie on a calm surface: there a white slide shows its edge without a second frame right
+     inside that of the example. On paper, where the surface turns white, and with more contrast it keeps its
+     line, and contrast themes draw one by themselves. */
+  .example-stage:has(.slide-picture) {
+    @apply roles-calm bg-surface-calm;
+  }
+
+  .example-stage .slide-picture {
+    @apply border-transparent more-contrast:border-border print:border-border;
+  }
+
+  /* On paper the line around the slide is frame enough. */
+  .example:has(.slide-picture) {
+    @apply print:border-0;
+  }
+
+  .example-stage:has(.slide-picture) {
+    @apply print:p-0;
+  }
+
+  .example-stage:has(.slide-picture) + .example-caption {
+    @apply print:border-0 print:px-0;
+  }
+
+  /* On paper the sentence that says what a slide or a plan is for stays with its picture, as a sentence before a
+     list does. Only here: a higher example and the headings above it could together be higher than a page. */
+  p:has(+ .example :is(.slide-picture, .room-plan)) {
+    @apply print:break-after-avoid;
+  }
+
+  /* The title of a side of a comparison, which reaches back into the gap of a stage, stays clear of its picture. */
+  .example-side-title + .slide-picture {
+    @apply mt-6;
+  }
+
+  /* All layouts of slides at a glance: small pictures side by side, two in a row on a phone 320 px wide and four
+     or five where the column is wide, each with its name below. Picture and name are one link, as wide as its
+     place in the grid; a word wider than that breaks, as with the text spacing of 1.4.12 on a phone. */
+  .slide-overview {
+    @apply grid gap-x-4 gap-y-6 m-0 p-0 list-none max-w-none space-y-0 text-small wrap-anywhere print:break-inside-avoid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, --spacing(33)), 1fr));
+  }
+
+  .slide-overview a {
+    @apply w-full m-0 px-0 pt-0;
+  }
+
+  .slide-overview .slide-picture {
+    @apply mb-2;
   }
 
   .swatches {
@@ -1309,6 +1405,12 @@
     @apply gap-x-8;
   }
 
+  /* Two slides stand side by side on paper too: one below the other, they and the heading above them would be
+     higher than a page of A4. */
+  .demo-columns-of-long-titles:has(.slide-picture) {
+    --dbf-demo-column-least: min(100%, calc(var(--spacing) * 60));
+  }
+
   /* Three sides stand closer, or „Unter dem Mauszeiger“ needs more than its part in a window 1280 px wide. */
   .demo-columns:has(> .demo-column:nth-child(3)):not(:has(.demo-column-measure, .demo-column-window, .demo-column-phone)) {
     @apply gap-x-8;
@@ -1654,5 +1756,117 @@
     @media (forced-colors: active) {
       stroke: Canvas;
     }
+  }
+
+  /*
+   * A plan of a room from above (docs/digital/vortraege.md), drawn to scale. Its lines keep their width at
+   * every size. So do its numbers, which stand in HTML over the drawing, because inside it they would shrink
+   * with it. Its key stands beside it, or below it in a narrow column; the list after the plan says more.
+   * Contrast themes keep SVG colors, so they get system colors.
+   */
+  .room-plan {
+    @apply flex flex-wrap items-end gap-x-8 gap-y-5 text-small;
+  }
+
+  /* The room for the numbers above the front wall. */
+  .room-plan-room {
+    @apply relative min-w-0 grow-2 shrink basis-96 max-w-xl mt-6 max-narrow:mt-5 sm:mt-7;
+
+    & svg {
+      @apply block w-full h-auto;
+    }
+  }
+
+  .room-plan-key {
+    @apply min-w-0 grow shrink basis-48 gap-x-8;
+    columns: 2 --spacing(56);
+  }
+
+  /* In a window narrower than 20 rem a number stands above its words where the longest of them does not fit
+     beside it, so that the word stays whole. */
+  .room-plan-entry {
+    @apply flex items-baseline gap-x-2 pb-2 break-inside-avoid max-narrow:flex-wrap;
+
+    & > :last-child {
+      @apply min-w-0 wrap-break-word;
+      flex: 1 1 min-content;
+    }
+  }
+
+  .room-plan-wall,
+  .room-plan-line,
+  .room-plan-loop,
+  .room-plan-space {
+    @apply fill-none stroke-1 stroke-border-control;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .room-plan-wall {
+    @apply stroke-2;
+  }
+
+  .room-plan-loop {
+    @apply stroke-text-muted;
+    stroke-width: calc(var(--dbf-border-control) * 1.5);
+    stroke-dasharray: calc(var(--spacing) * 2) calc(var(--spacing) * 1.5);
+  }
+
+  .room-plan-solid {
+    @apply fill-text;
+  }
+
+  /* As thick as arms are, so it grows with the plan. */
+  .room-plan-arms {
+    @apply fill-none stroke-text;
+    stroke-width: 11;
+    stroke-linecap: round;
+  }
+
+  .room-plan-head {
+    @apply fill-text stroke-background stroke-2;
+    vector-effect: non-scaling-stroke;
+  }
+
+  /* Free places: chairs filled in the blue of the brand, and the place for a wheelchair with a strong line. */
+  .room-plan-free {
+    @apply fill-ornament;
+  }
+
+  .room-plan-space {
+    @apply stroke-ornament stroke-2;
+  }
+
+  @media (forced-colors: active) {
+    .room-plan-solid,
+    .room-plan-head,
+    .room-plan-free {
+      fill: CanvasText;
+    }
+
+    .room-plan-wall,
+    .room-plan-line,
+    .room-plan-loop,
+    .room-plan-space,
+    .room-plan-arms {
+      stroke: CanvasText;
+    }
+
+    .room-plan-head {
+      stroke: Canvas;
+    }
+  }
+
+  .room-plan-number {
+    @apply grid place-items-center shrink-0 size-6 max-narrow:size-5 sm:size-7 rounded-full border border-text bg-text text-background text-small font-semibold leading-none;
+  }
+
+  /* What stands at the front wall has its number above that wall: held by its lower edge, it stays clear of
+     the wall at every size. */
+  .room-plan-number-front {
+    @apply absolute bottom-full -translate-x-1/2;
+  }
+
+  .room-plan-number-inside {
+    @apply absolute -translate-1/2;
   }
 }

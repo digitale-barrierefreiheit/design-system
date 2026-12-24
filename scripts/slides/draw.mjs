@@ -1,0 +1,56 @@
+/**
+ * Draws the pictures of slides for the page docs/digital/praesentationen.md into docs/public/slides/, twice as wide as
+ * the page shows them, and names every word that stands outside the margins, on a motif, or where captions may lie.
+ *
+ * Run it again after a change of a color, a motif, a measure or a word in layouts.mjs:
+ *
+ *   node scripts/slides/draw.mjs
+ *
+ * `optipng` makes the files about a fifth smaller. Where it is not installed, they stay as the browser writes them.
+ *
+ * @module
+ */
+import { execFileSync } from 'node:child_process'
+import { mkdirSync } from 'node:fs'
+import { chromium } from '@playwright/test'
+import { grid } from './grid.mjs'
+import { draw, REPOSITORY } from './kit.mjs'
+import { layouts, STYLES } from './layouts.mjs'
+
+const FOLDER = REPOSITORY + 'docs/public/slides/'
+/** The slides that the page shows. The other ones are drawn too, so that the check sees them. */
+const SHOWN = [
+  'title',
+  'title-long',
+  'section',
+  'text',
+  'picture',
+  'chart',
+  'chart-values',
+  'key-figure',
+  'quotation',
+  'quotation-long',
+  'comparison',
+  'sign-language',
+  'closing',
+  'grid',
+]
+const pictures = Object.fromEntries(SHOWN.map((id) => [id, `${FOLDER}${id}.png`]))
+pictures['chart-dark'] = FOLDER + 'dark-chart.png'
+
+mkdirSync(FOLDER, { recursive: true })
+const browser = await chromium.launch()
+const wrong = await draw(browser, [...layouts('light'), ...layouts('dark'), grid], STYLES, pictures)
+await browser.close()
+
+try {
+  execFileSync('optipng', ['-quiet', '-o2', ...Object.values(pictures)])
+} catch (error) {
+  if (error.code !== 'ENOENT') throw error
+  console.log('optipng is not installed, so the pictures are larger than they could be')
+}
+console.log(`${Object.keys(pictures).length} pictures in docs/public/slides/`)
+if (wrong.length) {
+  console.error(wrong.join('\n'))
+  process.exit(1)
+}

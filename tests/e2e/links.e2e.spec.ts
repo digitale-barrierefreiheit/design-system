@@ -275,9 +275,14 @@ for (const { setting, width, textSize, spacing } of [
                   : [],
               )
             : []
+          // Side by side or one below the other: the wider of both gaps keeps two targets apart.
+          const gap = (one: DOMRect, other: DOMRect) =>
+            Math.max(other.top - one.bottom, one.top - other.bottom, other.left - one.right, one.left - other.right)
           const close = marked
-            ? boxes.slice(1).flatMap((box, index) =>
-                box.top - boxes[index].bottom < 7.5 ? [`${anchors[index + 1].textContent?.trim()}: ${(box.top - boxes[index].bottom).toFixed(1)}`] : [],
+            ? boxes.flatMap((box, index) =>
+                boxes.slice(0, index).some((other) => gap(other, box) < 7.5)
+                  ? [`${anchors[index].textContent?.trim()}: ${Math.min(...boxes.slice(0, index).map((other) => gap(other, box))).toFixed(1)}`]
+                  : [],
               )
             : []
           return [
@@ -290,6 +295,10 @@ for (const { setting, width, textSize, spacing } of [
               small,
               close,
               markers: getComputedStyle(list).listStyleType,
+              // A list of pictures with their names shows no bullets, and Safari drops a list without them
+              // from the accessibility tree unless it carries the role.
+              pictures: anchors.length > 0 && anchors.every((anchor) => anchor.querySelector('img')),
+              role: list.getAttribute('role'),
               links: marked ? anchors.length : 0,
             },
           ]
@@ -303,7 +312,8 @@ for (const { setting, width, textSize, spacing } of [
         }
         expect(list.small, `${route}: links smaller than a target in "${list.text}"`).toEqual([])
         expect(list.close, `${route}: targets closer than 8 px in "${list.text}"`).toEqual([])
-        expect(list.markers, `${route}: markers of "${list.text}"`).toBe('disc')
+        expect(list.markers, `${route}: markers of "${list.text}"`).toBe(list.pictures ? 'none' : 'disc')
+        if (list.pictures) expect(list.role, `${route}: role of "${list.text}"`).toBe('list')
         links += list.links
       }
     }

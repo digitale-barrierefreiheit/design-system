@@ -331,6 +331,7 @@ Für Diagramme nehmen wir eine Fassung der Palette von Okabe und Ito (Entscheidu
 - Gelb ist die achte Farbe, aber nur auf dunklem Grund.
 - Für Mengen von wenig bis viel nimmst du die Blau-Skala von 100 bis 900. Für Abweichungen nach zwei Seiten läuft die Skala von Blau 700 über Neutral 100 zu Bernstein.
 - Keine Regenbogen-Farbskalen. Sie verzerren Daten und sind bei Farbsehschwäche nicht lesbar.
+- Auf Folien gilt die Reihenfolge mit drei Änderungen (Vorschlag D&#8209;091, siehe [Diagramm auf Folien](/digital/praesentationen#diagramm)).
 
 ## Dunkler Modus
 
@@ -340,7 +341,7 @@ Websites und Apps folgen der Einstellung des Geräts. Außerdem kannst du mit de
 - Flächen, die sich absetzen, sind etwas heller als der Hintergrund. Schatten allein zeigen im Dunkeln keine Ebene.
 - Akzente werden heller und weniger gesättigt: Links und Buttons sind Blau 300 statt Blau 700. Das Blau des Logos erreicht auf Neutral 950 nur 3,4&#8239;:&#8239;1 und ist hier keine Textfarbe.
 - Gelb darf im dunklen Modus Text und Details tragen, bleibt aber ein kleiner Akzent.
-- Marineblau und Neutral 950 sehen sich ähnlich (1,6&#8239;:&#8239;1). Unterscheide damit nie zwei Dinge.
+- Marineblau und Neutral 950 sehen sich ähnlich (1,6&#8239;:&#8239;1). Unterscheide damit nie zwei Dinge. Eine Ausnahme ist auf dunklen Folien die [freie Fläche für Gebärdensprache](/digital/praesentationen#platz-fur-gebardensprache) (Vorschlag D&#8209;091), denn dort erscheint das Bild der Person, die dolmetscht.
 - Auf Papier gibt es keinen dunklen Modus. Beim Drucken gilt immer die helle Fassung.
 
 ### Umschalter für den hellen und dunklen Modus {#schalter-fur-den-hellen-und-dunklen-modus}
