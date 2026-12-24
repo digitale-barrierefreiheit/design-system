@@ -39,6 +39,16 @@
   --dbf-color-neutral-850: var(--dbf-color-brand-anthracite);
   --dbf-color-neutral-900: #292b2e;
   --dbf-color-neutral-950: #18191b;
+  --dbf-color-neutral-tinted-red: #2f2829;
+  --dbf-color-neutral-tinted-amber: #2f2b25;
+  --dbf-color-neutral-tinted-blue: #242a30;
+  --dbf-color-neutral-tinted-green: #232d2b;
+  --dbf-color-neutral-tinted-yellow: #2e2e23;
+  --dbf-color-neutral-tinted-darker-red: #2b2526;
+  --dbf-color-neutral-tinted-darker-amber: #2b2823;
+  --dbf-color-neutral-tinted-darker-blue: #22272d;
+  --dbf-color-neutral-tinted-darker-green: #222928;
+  --dbf-color-neutral-tinted-darker-yellow: #2a2b22;
   --dbf-color-yellow-700: #6e5600;
   --dbf-color-yellow-800: #5a4600;
   --dbf-color-amber-100: #fff3d3;
@@ -359,15 +369,15 @@
     --dbf-color-role-emphasis-focus-in-text: var(--dbf-color-brand-yellow);
     --dbf-color-role-emphasis-on-focus-in-text: var(--dbf-color-neutral-950);
     --dbf-color-role-error: var(--dbf-color-red-300);
-    --dbf-color-role-error-surface: var(--dbf-color-neutral-900);
+    --dbf-color-role-error-surface: var(--dbf-color-neutral-tinted-red);
     --dbf-color-role-warning: var(--dbf-color-amber-300);
-    --dbf-color-role-warning-surface: var(--dbf-color-neutral-900);
+    --dbf-color-role-warning-surface: var(--dbf-color-neutral-tinted-amber);
     --dbf-color-role-success: var(--dbf-color-green-300);
-    --dbf-color-role-success-surface: var(--dbf-color-neutral-900);
+    --dbf-color-role-success-surface: var(--dbf-color-neutral-tinted-green);
     --dbf-color-role-info: var(--dbf-color-blue-300);
-    --dbf-color-role-info-surface: var(--dbf-color-neutral-900);
+    --dbf-color-role-info-surface: var(--dbf-color-neutral-tinted-blue);
     --dbf-color-role-important: var(--dbf-color-brand-yellow);
-    --dbf-color-role-important-surface: var(--dbf-color-neutral-900);
+    --dbf-color-role-important-surface: var(--dbf-color-neutral-tinted-yellow);
   }
 }
 
@@ -429,15 +439,15 @@
     --dbf-color-role-emphasis-focus-in-text: var(--dbf-color-brand-yellow);
     --dbf-color-role-emphasis-on-focus-in-text: var(--dbf-color-neutral-950);
     --dbf-color-role-error: var(--dbf-color-red-300);
-    --dbf-color-role-error-surface: var(--dbf-color-neutral-900);
+    --dbf-color-role-error-surface: var(--dbf-color-neutral-tinted-red);
     --dbf-color-role-warning: var(--dbf-color-amber-300);
-    --dbf-color-role-warning-surface: var(--dbf-color-neutral-900);
+    --dbf-color-role-warning-surface: var(--dbf-color-neutral-tinted-amber);
     --dbf-color-role-success: var(--dbf-color-green-300);
-    --dbf-color-role-success-surface: var(--dbf-color-neutral-900);
+    --dbf-color-role-success-surface: var(--dbf-color-neutral-tinted-green);
     --dbf-color-role-info: var(--dbf-color-blue-300);
-    --dbf-color-role-info-surface: var(--dbf-color-neutral-900);
+    --dbf-color-role-info-surface: var(--dbf-color-neutral-tinted-blue);
     --dbf-color-role-important: var(--dbf-color-brand-yellow);
-    --dbf-color-role-important-surface: var(--dbf-color-neutral-900);
+    --dbf-color-role-important-surface: var(--dbf-color-neutral-tinted-yellow);
   }
 }
 
@@ -499,15 +509,15 @@
     --dbf-color-role-emphasis-focus-in-text: var(--dbf-color-brand-yellow);
     --dbf-color-role-emphasis-on-focus-in-text: var(--dbf-color-neutral-950);
     --dbf-color-role-error: var(--dbf-color-red-300);
-    --dbf-color-role-error-surface: var(--dbf-color-neutral-900);
+    --dbf-color-role-error-surface: var(--dbf-color-neutral-tinted-red);
     --dbf-color-role-warning: var(--dbf-color-amber-300);
-    --dbf-color-role-warning-surface: var(--dbf-color-neutral-900);
+    --dbf-color-role-warning-surface: var(--dbf-color-neutral-tinted-amber);
     --dbf-color-role-success: var(--dbf-color-green-300);
-    --dbf-color-role-success-surface: var(--dbf-color-neutral-900);
+    --dbf-color-role-success-surface: var(--dbf-color-neutral-tinted-green);
     --dbf-color-role-info: var(--dbf-color-blue-300);
-    --dbf-color-role-info-surface: var(--dbf-color-neutral-900);
+    --dbf-color-role-info-surface: var(--dbf-color-neutral-tinted-blue);
     --dbf-color-role-important: var(--dbf-color-brand-yellow);
-    --dbf-color-role-important-surface: var(--dbf-color-neutral-900);
+    --dbf-color-role-important-surface: var(--dbf-color-neutral-tinted-yellow);
   }
 }
 
@@ -538,6 +548,11 @@
     --dbf-color-role-ornament-text: var(--dbf-color-blue-200);
     --dbf-color-role-emphasis-action: var(--dbf-color-blue-200);
     --dbf-color-role-emphasis-action-hover: var(--dbf-color-blue-50);
+    --dbf-color-role-error-surface: var(--dbf-color-neutral-tinted-darker-red);
+    --dbf-color-role-warning-surface: var(--dbf-color-neutral-tinted-darker-amber);
+    --dbf-color-role-success-surface: var(--dbf-color-neutral-tinted-darker-green);
+    --dbf-color-role-info-surface: var(--dbf-color-neutral-tinted-darker-blue);
+    --dbf-color-role-important-surface: var(--dbf-color-neutral-tinted-darker-yellow);
   }
 }
 
@@ -567,6 +582,11 @@
     --dbf-color-role-ornament-text: var(--dbf-color-blue-200);
     --dbf-color-role-emphasis-action: var(--dbf-color-blue-200);
     --dbf-color-role-emphasis-action-hover: var(--dbf-color-blue-50);
+    --dbf-color-role-error-surface: var(--dbf-color-neutral-tinted-darker-red);
+    --dbf-color-role-warning-surface: var(--dbf-color-neutral-tinted-darker-amber);
+    --dbf-color-role-success-surface: var(--dbf-color-neutral-tinted-darker-green);
+    --dbf-color-role-info-surface: var(--dbf-color-neutral-tinted-darker-blue);
+    --dbf-color-role-important-surface: var(--dbf-color-neutral-tinted-darker-yellow);
   }
 }
 

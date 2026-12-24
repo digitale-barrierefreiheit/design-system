@@ -68,17 +68,40 @@
       @apply mt-5;
     }
 
-    & > :is(h2, h3, h4) {
-      @apply mt-14 mb-0;
+    /* A chapter stands apart from the one before it, and its parts closer together (D-095): the room shows where a
+       chapter begins, not the size of the letters alone. A window narrower than 20 rem, as on a phone with
+       enlarged text, shows so few lines that all of them take less room there. At every other width the room is
+       the same: browsers lose the place of a reader whose heading changes its margin. */
+    & > h2 {
+      @apply mt-20 mb-0 max-narrow:mt-14;
+    }
+
+    & > h3 {
+      @apply mt-10 mb-0 max-narrow:mt-7;
+    }
+
+    & > h4 {
+      @apply mt-8 mb-0 max-narrow:mt-6;
     }
 
     & > :is(h2, h3, h4) + * {
       @apply mt-4;
     }
 
+    /* Any closer, a part right below the title of its chapter would read like a second line of that title. */
+    & > :is(h2 + h3, h3 + h4) {
+      @apply mt-6;
+    }
+
     /* Any closer, the bar of the chosen tab would look like the underline of the heading. */
     & > :is(h2, h3, h4) + .tabs {
       @apply mt-6;
+    }
+
+    /* The cells of a table have room of their own above their words: with more before it, the heading would stand
+       as close to the text above as to its table. */
+    & > :is(h2, h3, h4) + .table-scroll {
+      @apply mt-1;
     }
 
     & ul:not([class]) {

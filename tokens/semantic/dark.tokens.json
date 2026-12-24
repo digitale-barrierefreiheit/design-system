@@ -176,33 +176,33 @@
         "$value": "{color.red.300}"
       },
       "error-surface": {
-        "$value": "{color.neutral.900}"
+        "$value": "{color.neutral-tinted.red}"
       },
       "warning": {
         "$value": "{color.amber.300}"
       },
       "warning-surface": {
-        "$value": "{color.neutral.900}"
+        "$value": "{color.neutral-tinted.amber}"
       },
       "success": {
         "$value": "{color.green.300}"
       },
       "success-surface": {
-        "$value": "{color.neutral.900}"
+        "$value": "{color.neutral-tinted.green}"
       },
       "info": {
         "$value": "{color.blue.300}"
       },
       "info-surface": {
-        "$value": "{color.neutral.900}"
+        "$value": "{color.neutral-tinted.blue}"
       },
       "important": {
         "$value": "{color.brand.yellow}",
         "$description": "Bar and symbol of an important notice: colours of the brand, the navy of the website on light surfaces and paper, the yellow of the logo in dark mode; its word stays in the text color (D-036, D-040)."
       },
       "important-surface": {
-        "$value": "{color.neutral.900}",
-        "$description": "Surface of an important notice: as calm as the other four types, in neutral instead of a hue of its own; its content keeps the calm roles (D-040)."
+        "$value": "{color.neutral-tinted.yellow}",
+        "$description": "Surface of an important notice in dark mode: as calm as the other four types, with the same hint of the color of its bar (D-095)."
       }
     }
   }

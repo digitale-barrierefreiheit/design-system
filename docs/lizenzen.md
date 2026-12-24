@@ -23,7 +23,7 @@ Du darfst diese Teile verwenden, verändern und weitergeben, auch in Produkten, 
 
 ## Texte und Bilder: <span lang="en">CC&nbsp;BY</span>&nbsp;4.0 {#texte-und-bilder}
 
-Die Texte und Bilder dieses Handbuchs stehen unter der Lizenz [Creative Commons Namensnennung&nbsp;4.0 International](https://creativecommons.org/licenses/by/4.0/deed.de) (<span lang="en">CC&nbsp;BY</span>&nbsp;4.0), soweit diese Seite nichts anderes sagt. Das gilt auch für unsere englischen Texte im Repository, etwa die Forschungsberichte und das Protokoll unserer Entscheidungen. Du darfst alle diese Texte und Bilder verwenden, bearbeiten und weitergeben, auch in Produkten, die Geld kosten. Nenne dabei die Quelle, zum Beispiel so:
+Die Texte und Bilder dieses Handbuchs stehen unter der Lizenz [Creative Commons Namensnennung&nbsp;4.0 International](https://creativecommons.org/licenses/by/4.0/deed.de) (<span lang="en">CC&nbsp;BY</span>&nbsp;4.0), soweit diese Seite nichts anderes sagt. Das gilt auch für unsere englischen Texte im Repository, etwa die Forschungsberichte und die Sammlung unserer Entscheidungen. Du darfst alle diese Texte und Bilder verwenden, bearbeiten und weitergeben, auch in Produkten, die Geld kosten. Nenne dabei die Quelle, zum Beispiel so:
 
 <figure class="example"><div class="example-stage">
 <p>Design-System von Digitale Barrierefreiheit e.V.<br>

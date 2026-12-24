@@ -49,6 +49,16 @@
   --color-neutral-850: var(--dbf-color-neutral-850);
   --color-neutral-900: var(--dbf-color-neutral-900);
   --color-neutral-950: var(--dbf-color-neutral-950);
+  --color-neutral-tinted-red: var(--dbf-color-neutral-tinted-red);
+  --color-neutral-tinted-amber: var(--dbf-color-neutral-tinted-amber);
+  --color-neutral-tinted-blue: var(--dbf-color-neutral-tinted-blue);
+  --color-neutral-tinted-green: var(--dbf-color-neutral-tinted-green);
+  --color-neutral-tinted-yellow: var(--dbf-color-neutral-tinted-yellow);
+  --color-neutral-tinted-darker-red: var(--dbf-color-neutral-tinted-darker-red);
+  --color-neutral-tinted-darker-amber: var(--dbf-color-neutral-tinted-darker-amber);
+  --color-neutral-tinted-darker-blue: var(--dbf-color-neutral-tinted-darker-blue);
+  --color-neutral-tinted-darker-green: var(--dbf-color-neutral-tinted-darker-green);
+  --color-neutral-tinted-darker-yellow: var(--dbf-color-neutral-tinted-darker-yellow);
   --color-yellow-700: var(--dbf-color-yellow-700);
   --color-yellow-800: var(--dbf-color-yellow-800);
   --color-amber-100: var(--dbf-color-amber-100);
@@ -382,15 +392,15 @@
   --dbf-color-role-emphasis-focus-in-text: var(--dbf-color-brand-yellow);
   --dbf-color-role-emphasis-on-focus-in-text: var(--dbf-color-neutral-950);
   --dbf-color-role-error: var(--dbf-color-red-300);
-  --dbf-color-role-error-surface: var(--dbf-color-neutral-900);
+  --dbf-color-role-error-surface: var(--dbf-color-neutral-tinted-red);
   --dbf-color-role-warning: var(--dbf-color-amber-300);
-  --dbf-color-role-warning-surface: var(--dbf-color-neutral-900);
+  --dbf-color-role-warning-surface: var(--dbf-color-neutral-tinted-amber);
   --dbf-color-role-success: var(--dbf-color-green-300);
-  --dbf-color-role-success-surface: var(--dbf-color-neutral-900);
+  --dbf-color-role-success-surface: var(--dbf-color-neutral-tinted-green);
   --dbf-color-role-info: var(--dbf-color-blue-300);
-  --dbf-color-role-info-surface: var(--dbf-color-neutral-900);
+  --dbf-color-role-info-surface: var(--dbf-color-neutral-tinted-blue);
   --dbf-color-role-important: var(--dbf-color-brand-yellow);
-  --dbf-color-role-important-surface: var(--dbf-color-neutral-900);
+  --dbf-color-role-important-surface: var(--dbf-color-neutral-tinted-yellow);
 
   @media screen and (forced-colors: none) and (prefers-contrast: more) {
     --dbf-color-role-code-keyword: var(--dbf-color-code-violet-200);
@@ -417,6 +427,11 @@
     --dbf-color-role-ornament-text: var(--dbf-color-blue-200);
     --dbf-color-role-emphasis-action: var(--dbf-color-blue-200);
     --dbf-color-role-emphasis-action-hover: var(--dbf-color-blue-50);
+    --dbf-color-role-error-surface: var(--dbf-color-neutral-tinted-darker-red);
+    --dbf-color-role-warning-surface: var(--dbf-color-neutral-tinted-darker-amber);
+    --dbf-color-role-success-surface: var(--dbf-color-neutral-tinted-darker-green);
+    --dbf-color-role-info-surface: var(--dbf-color-neutral-tinted-darker-blue);
+    --dbf-color-role-important-surface: var(--dbf-color-neutral-tinted-darker-yellow);
   }
 }
 
@@ -617,15 +632,15 @@
   --dbf-color-role-emphasis-focus-in-text: var(--dbf-color-brand-yellow);
   --dbf-color-role-emphasis-on-focus-in-text: var(--dbf-color-neutral-950);
   --dbf-color-role-error: var(--dbf-color-red-300);
-  --dbf-color-role-error-surface: var(--dbf-color-neutral-900);
+  --dbf-color-role-error-surface: var(--dbf-color-neutral-tinted-red);
   --dbf-color-role-warning: var(--dbf-color-amber-300);
-  --dbf-color-role-warning-surface: var(--dbf-color-neutral-900);
+  --dbf-color-role-warning-surface: var(--dbf-color-neutral-tinted-amber);
   --dbf-color-role-success: var(--dbf-color-green-300);
-  --dbf-color-role-success-surface: var(--dbf-color-neutral-900);
+  --dbf-color-role-success-surface: var(--dbf-color-neutral-tinted-green);
   --dbf-color-role-info: var(--dbf-color-blue-300);
-  --dbf-color-role-info-surface: var(--dbf-color-neutral-900);
+  --dbf-color-role-info-surface: var(--dbf-color-neutral-tinted-blue);
   --dbf-color-role-important: var(--dbf-color-brand-yellow);
-  --dbf-color-role-important-surface: var(--dbf-color-neutral-900);
+  --dbf-color-role-important-surface: var(--dbf-color-neutral-tinted-yellow);
 }
 
 @utility roles-dark-more-contrast {
@@ -685,13 +700,13 @@
   --dbf-color-role-emphasis-focus-in-text: var(--dbf-color-brand-yellow);
   --dbf-color-role-emphasis-on-focus-in-text: var(--dbf-color-neutral-950);
   --dbf-color-role-error: var(--dbf-color-red-300);
-  --dbf-color-role-error-surface: var(--dbf-color-neutral-900);
+  --dbf-color-role-error-surface: var(--dbf-color-neutral-tinted-darker-red);
   --dbf-color-role-warning: var(--dbf-color-amber-300);
-  --dbf-color-role-warning-surface: var(--dbf-color-neutral-900);
+  --dbf-color-role-warning-surface: var(--dbf-color-neutral-tinted-darker-amber);
   --dbf-color-role-success: var(--dbf-color-green-300);
-  --dbf-color-role-success-surface: var(--dbf-color-neutral-900);
+  --dbf-color-role-success-surface: var(--dbf-color-neutral-tinted-darker-green);
   --dbf-color-role-info: var(--dbf-color-blue-300);
-  --dbf-color-role-info-surface: var(--dbf-color-neutral-900);
+  --dbf-color-role-info-surface: var(--dbf-color-neutral-tinted-darker-blue);
   --dbf-color-role-important: var(--dbf-color-brand-yellow);
-  --dbf-color-role-important-surface: var(--dbf-color-neutral-900);
+  --dbf-color-role-important-surface: var(--dbf-color-neutral-tinted-darker-yellow);
 }

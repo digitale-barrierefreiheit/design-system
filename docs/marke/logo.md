@@ -36,7 +36,7 @@ Die Dateien sind für alle, die für den Verein gestalten. Alle Rechte am Logo b
 
 Nimm das Logo mit Namen, wenn der Name des Vereins nicht ohnehin danebensteht. Das ist der Normalfall: Briefbogen, Website, Plakat. Die Bildmarke allein passt dort, wo nur ein Quadrat Platz hat und der Name in der Nähe steht, etwa als Profilbild neben dem Kontonamen.
 
-Folien sind eine Ausnahme: Dort steht der Name als Text, und nur die [Schlussfolie](/digital/praesentationen#schlussfolie) zeigt daneben die Bildmarke (Vorschlag D&#8209;091). Denn der große Ring auf Folien ist selbst ein Teil des Logos.
+Folien mit dem Ring sind eine Ausnahme: Dort steht der Name als Text, und nur die [Schlussfolie](/digital/praesentationen#schlussfolie) zeigt daneben die Bildmarke (Entscheidung D&#8209;091). Denn der große Ring ist selbst ein Teil des Logos. In der [Variante „Zeile für Zeile“](/digital/praesentationen#variante-zeile-fur-zeile) steht das Logo mit Namen auf der Titelfolie (Entscheidung D&#8209;091).
 
 Die Bezeichnungen „hell“ und „dunkel“ beziehen sich auf die Fläche, nicht auf das Logo. Die helle Fassung gehört auf helle Flächen.
 
@@ -105,7 +105,7 @@ Jede farbige Fassung des Logos hat vier Farben. Keine Fläche lässt alle vier g
 Daraus folgen diese Regeln:
 
 - Die helle Fassung gehört auf Weiß und Hellblau. Das Grau trägt dort fast die ganze Form mit mehr als 7&#8239;:&#8239;1. Das Gelb ist auf Weiß kaum zu sehen: Das gelbe Segment und die zwei gelben Streifen gehen fast verloren. Das Logo bleibt trotzdem erkennbar, denn Ring, Fuß und Mensch tragen es.
-- Am Bildschirm gehört die dunkle Fassung auf alle dunklen Flächen. Das sind Fast-Schwarz `#18191b`, der Hintergrund des dunklen Modus, und Neutral 900, die Fläche des ruhigen Bands und der Notices im dunklen Modus. Dazu kommen Anthrazit, Marineblau und Blau 900. Das aufgehellte Blau erreicht dort 4,06 bis 6,60&#8239;:&#8239;1. So bleibt auch der Fuß gut zu sehen, der den Ring zur Sprechblase macht.
+- Am Bildschirm gehört die dunkle Fassung auf alle dunklen Flächen. Im dunklen Modus sind das der Hintergrund der Seite (Fast-Schwarz `#18191b`), das ruhige Band (Neutral 900) und die etwa ebenso dunklen Flächen der Notices. Dazu kommen Anthrazit, Marineblau und Blau 900. Auf allen diesen Flächen erreicht das aufgehellte Blau 4,06 bis 6,60&#8239;:&#8239;1. So bleibt auch der Fuß gut zu sehen, der den Ring zur Sprechblase macht.
 - Das Logo in Weiß nimmst du auf dunklen Fotos und auf dunklem Grund, wenn nur eine Farbe möglich ist. Auf Papier steht es auf Marineblau und anderen dunklen Farben, denn gedruckt ist nur Weiß dort hell genug.
 - Auf Gelb gehört kein Logo. Armbinde, Streifen und das gelbe Segment verschwinden vollständig.
 

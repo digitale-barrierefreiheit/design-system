@@ -16,7 +16,7 @@ The manual itself is written in German; this repository's documents are in Engli
 | build an Android app | the page "Android-Apps" of the manual: it describes a library of components in a project of its own, [InCL Android](https://github.com/digitale-barrierefreiheit/incl-android) (D-086), without a release yet |
 | build an iOS app | the component specifications in the manual and the generated tokens (`packages/tokens/`) |
 | write a letter or document | the Microsoft 365 templates (`brand/office/`) |
-| give a talk with slides | the pages "Präsentationen" and "Vorträge" of the manual; there is no template for PowerPoint yet (D-091) |
+| give a talk with slides | the pages "Präsentationen" and "Vorträge" of the manual; templates for PowerPoint are built in a project of their own, and nobody has tried them in PowerPoint yet (D-091) |
 | use the logo | `brand/logo/` and the logo chapter of the manual |
 | use symbols (icons) | the symbol classes of the CSS package, the SVGs in `packages/icons/` and the chapter "Symbole" of the manual |
 | know why something is the way it is | `DECISIONS.md` and the research digests in `research/` |

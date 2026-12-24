@@ -9,7 +9,7 @@ platforms: [web, vue, compose, swiftui]
 
 <p class="lead">Eine Notice ist eine Meldung auf der Seite. Sie sagt dir, dass etwas schiefging, Vorsicht nötig ist, etwas wissenswert ist oder geklappt hat. Die fünfte Art ist für Botschaften des Vereins: Sie sagt, dass etwas wichtig ist. Jede Notice zeigt ihre Art dreifach: mit Farbe, Symbol und Wort.</p>
 
-Status: Entwurf. Aussehen und Schnittstelle können sich bis zur Prüfung durch den Verein noch ändern.
+Status: Entwurf. Entschieden sind die Farben von „Wichtig“ (Entscheidung D&#8209;040) und die getönten Flächen im dunklen Modus (Entscheidung D&#8209;095). Entschieden ist auch, wann die Seite zu einer Notice scrollt und wann nicht (Entscheidung D&#8209;081). Alles andere kann sich bis zur Prüfung durch den Verein noch ändern.
 
 <figure class="example"><div class="example-stage"><div class="notice notice-error"><p class="notice-label">Fehler</p><p class="notice-title">Der Antrag wurde nicht gesendet.</p><p>Die Verbindung ist abgebrochen. Deine Eingaben bleiben erhalten. Versuch es in ein paar Minuten noch einmal.</p></div></div><figcaption class="example-caption">Eine Notice der Art „Fehler“ mit Titel und Text.</figcaption></figure>
 
@@ -36,7 +36,7 @@ Nimm eine Notice, wenn eine Person etwas wissen muss, das über den normalen Inh
 <figure class="example"><div class="example-stage"><div class="notice notice-error"><p class="notice-label">Fehler</p><p class="notice-title">Der Antrag wurde nicht gesendet.</p><p>Die Verbindung ist abgebrochen. Deine Eingaben bleiben erhalten.</p><div class="actions"><button type="button" class="button-secondary">Noch einmal senden</button></div></div></div><figcaption class="example-caption">Eine Notice mit allen Teilen: Leiste, Fläche, Symbol, Art, Titel, Text und Aktion.</figcaption></figure>
 
 1. Leiste (<span lang="en">bar</span>): 4&#8239;px breit, am Anfang der Notice, in der Farbe der Art. Wie beim Zitat hebt die Leiste die Notice vom übrigen Text ab.
-2. Fläche (<span lang="en">surface</span>): leicht getönt in der Farbe der Art, bei „Wichtig“ Neutral 50, ein sehr helles Grau. Im dunklen Modus ist sie bei allen Arten Neutral 900.
+2. Fläche (<span lang="en">surface</span>): leicht getönt in der Farbe der Art, bei „Wichtig“ Neutral 50, ein sehr helles Grau. Im dunklen Modus ist sie bei allen Arten dunkelgrau und leicht getönt: in Rot, Bernstein, Blau, Grün oder Gelb (Entscheidung D&#8209;095).
 3. Symbol (<span lang="en">icon</span>): steht vor der Art, in der Farbe der Art.
 4. Art (<span lang="en">label</span>): das Wort „Fehler“, „Achtung“, „Hinweis“, „Erledigt“ oder „Wichtig“. Es ist gebaut wie eine Dachzeile: klein, in Semibold und in Großbuchstaben. Wo eine Dachzeile ihren Streifen hat, steht hier das Symbol. Ist der Titel eine Überschrift, steht das Wort in ihr (siehe [Verhalten](#verhalten)).
 5. Titel (<span lang="en">title</span>), optional: was passiert ist, in einem Satz.
@@ -59,11 +59,17 @@ Es gibt fünf Arten. Jede hat eine Farbe, ein Symbol und ein Wort. Farbe und Fl�
 
 ### Die Farben von „Wichtig“
 
-„Wichtig“ ist die Stimme des Vereins. Darum tragen Leiste und Symbol Farben der Marke: im hellen Modus und auf Papier Marineblau, im dunklen Modus das Gelb aus dem Logo. Die Fläche ist im hellen Modus Neutral 50, ein sehr helles Grau, im dunklen Modus wie bei allen Arten Neutral 900. So bleibt „Wichtig“ ebenso ruhig wie die anderen Notices. Grau ist die Fläche, weil getönte Flächen in Rot, Bernstein, Blau und Grün schon den anderen vier Arten gehören. Gelb ist bei uns nie eine Warnfarbe, Warnungen bekommen Bernstein.
+„Wichtig“ ist die Stimme des Vereins. Darum tragen Leiste und Symbol Farben der Marke: im hellen Modus und auf Papier Marineblau, im dunklen Modus das Gelb aus dem Logo. Die Fläche ist im hellen Modus Neutral 50, ein sehr helles Grau. Denn getönte Flächen in Rot, Bernstein, Blau und Grün gehören schon den anderen vier Arten. Im dunklen Modus hat die Fläche einen Hauch von Gelb (Entscheidung D&#8209;095). So bleibt „Wichtig“ in beiden Modi ruhig. Gelb ist bei uns nie eine Warnfarbe, Warnungen bekommen Bernstein.
 
 Wer Farben nicht unterscheiden kann, erkennt „Wichtig“ an Symbol und Wort. Das Symbol ist die Sprechblase aus dem Logo mit einem Ausrufezeichen. Dieses Symbol gibt es nur bei „Wichtig“.
 
-Die Farben von „Wichtig“ hat der Verein so beschlossen (Entscheidung D&#8209;040). Eine erste Fassung mit marineblauer Fläche war neben den blassen Flächen der anderen Arten zu kräftig.
+Die Farben von „Wichtig“ hat der Verein beschlossen (Entscheidung D&#8209;040), den Hauch von Gelb im dunklen Modus erst später (Entscheidung D&#8209;095). Eine erste Fassung mit marineblauer Fläche war neben den blassen Flächen der anderen Arten zu kräftig.
+
+### Wo eine Notice stehen darf
+
+Eine Notice steht auf dem Hintergrund der Seite oder auf dem ruhigen [Band](/digital/bausteine#band-band-band-calm-band-emphasis-band-without-ring) (Vorschlag D&#8209;095). Auf dem betonten Band und in einer betonten Card steht sie nie (Vorschlag D&#8209;095). Denn dort ist die Schrift weiß, und auf der blassen Fläche der Notice könnte sie im hellen Modus niemand lesen. Auch in einer schlichten [Card](/komponenten/card) steht keine Notice (Vorschlag D&#8209;095). Sonst läge ein Kasten im anderen.
+
+Hat jemand in einem Dialog etwas getan, zum Beispiel etwas gespeichert, steht die Notice dazu in diesem Dialog (Vorschlag D&#8209;081). Was dahinter erscheint, lesen Screenreader nicht vor.
 
 ## Größen und Abstände
 
@@ -79,9 +85,11 @@ Eine Notice bleibt stehen, bis ihr Anlass vorbei ist. Eine Notice der Art „Feh
 
 ### Dunkler Modus, Kontrastmodi und Druck
 
-- Im dunklen Modus ist die Fläche Neutral 900. Leiste und Symbol nehmen die hellen Statusfarben, etwa Rot 300, bei „Wichtig“ das Gelb des Logos.
+- Im dunklen Modus ist die Fläche dunkelgrau und leicht in der Farbe der Leiste getönt (Entscheidung D&#8209;095). Leiste und Symbol nehmen die hellen Statusfarben, etwa Rot 300, bei „Wichtig“ das Gelb des Logos.
 - In den Kontrastmodi von Windows entfällt die Fläche. Ein Rahmen in der Systemfarbe hält die Notice zusammen, Leiste und Symbol erscheinen in der Systemtextfarbe. Das Wort sagt weiterhin, um welche Art es geht.
 - Im Druck bleiben Fläche, Leiste und Symbol erhalten, denn sie tragen Bedeutung. Eine Notice wird nie über zwei Seiten getrennt.
+
+<figure class="example example-mode-colors"><div class="example-stage example-stage-dark-mode"><div class="stack"><div class="notice notice-error"><p class="notice-label">Fehler</p><p class="notice-title">Der Antrag wurde nicht gesendet.</p></div><div class="notice notice-warning"><p class="notice-label">Achtung</p><p class="notice-title">Du löschst dein Konto.</p></div><div class="notice notice-info"><p class="notice-label">Hinweis</p><p class="notice-title">Du kannst den Antrag auch auf Papier stellen.</p></div><div class="notice notice-success"><p class="notice-label">Erledigt</p><p class="notice-title">Dein Antrag ist angekommen.</p></div><div class="notice notice-important"><p class="notice-label">Wichtig</p><p class="notice-title">Die Mitgliederversammlung ist verlegt.</p></div></div></div><figcaption class="example-caption">Die fünf Arten auf dem Hintergrund des dunklen Modus.</figcaption></figure>
 
 ## Verhalten
 
@@ -99,7 +107,7 @@ Dann muss der Screenreader sie vorlesen, ohne dass jemand danach sucht:
 - Alle anderen Notices stehen in einem Bereich mit `role="status"`. Der Screenreader liest sie vor, sobald er fertig ist.
 - Der Bereich steht schon beim Laden leer im HTML. Das Skript schreibt die Notice erst hinein, wenn sie gebraucht wird. Fügt das Skript den Bereich zusammen mit der Notice ein, lesen manche Screenreader sie nicht vor.
 - Der Fokus bleibt, wo er ist. Wer gerade tippt, wird nicht herausgerissen.
-- Löst jemand die Aktion in einem Dialog aus, steht der Bereich in diesem Dialog (Vorschlag D&#8209;081). Was hinter einem offenen Dialog erscheint, lesen Screenreader nicht vor.
+- Löst jemand die Aktion in einem Dialog aus, steht der Bereich in diesem Dialog (Vorschlag D&#8209;081, siehe [Wo eine Notice stehen darf](#wo-eine-notice-stehen-darf)).
 
 Die Notice steht direkt unter dem Button oder Feld, mit dem jemand die Aktion ausgelöst hat (Vorschlag D&#8209;081). Dort schaut man zuerst hin, und die Seite muss kaum scrollen.
 
@@ -241,7 +249,7 @@ Das Wort der Art steht im Text der Notice. Screenreader lesen es vor: „Fehler.
 
 ### Kontraste
 
-Text, Art und Titel stehen in der normalen Textfarbe. Auf ihrer eigenen getönten Fläche erreichen die Statusfarben nur 6,2 bis 6,9&#8239;:&#8239;1, weniger als die 7&#8239;:&#8239;1, die wir für Text verlangen. Darum färben sie nur Leiste und Symbol.
+Text, Art und Titel stehen in der normalen Textfarbe. Auf ihrer eigenen getönten Fläche erreichen die Statusfarben im hellen Modus nur 6,2 bis 6,9&#8239;:&#8239;1, weniger als die 7&#8239;:&#8239;1, die wir für Text verlangen. Darum färben sie nur Leiste und Symbol.
 
 | Paarung | Modus | Kontrast | Anforderung |
 | --- | --- | ---: | --- |
@@ -250,11 +258,11 @@ Text, Art und Titel stehen in der normalen Textfarbe. Auf ihrer eigenen getönte
 | Links unter dem Mauszeiger `blue-900` auf den fünf Flächen | hell | 12,6 bis 13,1&#8239;:&#8239;1 | 7&#8239;:&#8239;1 (AAA) |
 | Leiste und Symbol auf ihrer Fläche (`red-700`, `amber-700`, `blue-700`, `green-700`) | hell | 6,2 bis 6,9&#8239;:&#8239;1 | 3&#8239;:&#8239;1 |
 | Leiste und Symbol von „Wichtig“ `blue-800` auf `neutral-50` | hell | 9,9&#8239;:&#8239;1 | 3&#8239;:&#8239;1 |
-| Text `gray-light` auf `neutral-900` | dunkel | 11,1&#8239;:&#8239;1 | 7&#8239;:&#8239;1 (AAA) |
-| Links `blue-300` auf `neutral-900` | dunkel | 7,6&#8239;:&#8239;1 | 7&#8239;:&#8239;1 (AAA) |
-| Links unter dem Mauszeiger `neutral-0` auf `neutral-900` | dunkel | 14,2&#8239;:&#8239;1 | 7&#8239;:&#8239;1 (AAA) |
-| Leiste und Symbol (`red-300`, `amber-300`, `blue-300`, `green-300`) auf `neutral-900` | dunkel | 7,3 bis 9,2&#8239;:&#8239;1 | 3&#8239;:&#8239;1 |
-| Leiste und Symbol von „Wichtig“ `yellow` auf `neutral-900` | dunkel | 11,4&#8239;:&#8239;1 | 3&#8239;:&#8239;1 |
+| Text `gray-light` auf den fünf Flächen | dunkel | 10,7 bis 11,3&#8239;:&#8239;1 | 7&#8239;:&#8239;1 (AAA) |
+| Links `blue-300` auf den fünf Flächen | dunkel | 7,4 bis 7,8&#8239;:&#8239;1 | 7&#8239;:&#8239;1 (AAA) |
+| Links unter dem Mauszeiger `neutral-0` auf den fünf Flächen | dunkel | 13,7 bis 14,5&#8239;:&#8239;1 | 7&#8239;:&#8239;1 (AAA) |
+| Leiste und Symbol auf ihrer Fläche (`red-300`, `amber-300`, `blue-300`, `green-300`) | dunkel | 7,4 bis 9,1&#8239;:&#8239;1 | 3&#8239;:&#8239;1 |
+| Leiste und Symbol von „Wichtig“ `yellow` auf `neutral-tinted-yellow` | dunkel | 11,0&#8239;:&#8239;1 | 3&#8239;:&#8239;1 |
 
 Diese Werte prüfen die automatischen Tests bei jeder Änderung, für alle fünf Flächen, auch für Links, Buttons und Fokusrahmen in der Notice.
 
@@ -466,7 +474,7 @@ DbfNotice(
 }
 ```
 
-<figure class="example"><div class="example-stage"><picture><source srcset="/android/notice_dark.png" media="screen and (prefers-color-scheme: dark)"><img src="/android/notice_light.png" alt="Notice „Der Antrag wurde nicht gesendet.“ mit einem Button" width="360" height="284"></picture></div><figcaption class="example-caption">Die Notice aus dem Beispiel in einer Android-App.</figcaption></figure>
+<figure class="example"><div class="example-stage"><picture><source srcset="/android/notice_dark.png" media="screen and (prefers-color-scheme: dark)"><img src="/android/notice_light.png" alt="Notice „Der Antrag wurde nicht gesendet.“ mit einem Button" width="360" height="284"></picture></div><figcaption class="example-caption">Die Notice aus dem Beispiel in einer Android-App. Im dunklen Modus fehlt ihrer Fläche hier noch der Hauch von Rot.</figcaption></figure>
 
 - Material&nbsp;3 hat keine Komponente für Meldungen. `DbfNotice` baut auf `Surface` auf, mit den Farben aus den Tokens, etwa `DbfTokens.LightRoles.errorSurface` und `DbfTokens.DarkRoles.errorSurface`.
 - Die Leiste ist 4&#8239;dp breit (`DbfTokens.Sizes.borderAccent`) und steht am Anfang. `Start` folgt der Leserichtung.

@@ -637,6 +637,9 @@ for (const [width, textSize, spacing] of [
       await page.keyboard.press('Shift')
       const links = await page.locator(IN_RUNNING_TEXT).evaluateAll((anchors) =>
         (anchors as HTMLElement[]).map((link) => {
+          // A link in a closed area cannot take the focus: people open the area first.
+          const closed = link.closest('details:not([open])')
+          closed?.setAttribute('open', '')
           const block = link.closest('p, li, dd, td, th, figcaption, blockquote')!
           const texts: Text[] = []
           const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT)

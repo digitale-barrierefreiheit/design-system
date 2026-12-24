@@ -158,7 +158,7 @@ Jeder Link ist eine Trefferfläche von mindestens 44&#8239;×&#8239;44&#8239;px,
 
 ### Kontraste
 
-Text und Links haben die [Kontraste der Notice](/komponenten/notice#kontraste): mindestens 9,6&#8239;:&#8239;1 im hellen und 7,6&#8239;:&#8239;1 im dunklen Modus.
+Text und Links haben die [Kontraste der Notice](/komponenten/notice#kontraste): mindestens 9,6&#8239;:&#8239;1 im hellen und 7,7&#8239;:&#8239;1 im dunklen Modus.
 
 ### Angestrebte Erfolgskriterien
 
@@ -363,7 +363,7 @@ DbfRadioGroup(
 }
 ```
 
-<figure class="example"><div class="example-stage"><picture><source srcset="/android/error-summary_dark.png" media="screen and (prefers-color-scheme: dark)"><img src="/android/error-summary_light.png" alt="Kasten mit zwei Links, darunter ein Feld und eine Frage mit Fehlermeldungen" width="360" height="781"></picture></div><figcaption class="example-caption">Ein Formular in einer Android-App nach dem Absenden. Die Error Summary hat den Fokus.</figcaption></figure>
+<figure class="example"><div class="example-stage"><picture><source srcset="/android/error-summary_dark.png" media="screen and (prefers-color-scheme: dark)"><img src="/android/error-summary_light.png" alt="Kasten mit zwei Links, darunter ein Feld und eine Frage mit Fehlermeldungen" width="360" height="781"></picture></div><figcaption class="example-caption">Ein Formular in einer Android-App nach dem Absenden. Die Error Summary hat den Fokus. Im dunklen Modus fehlt ihrer Fläche noch der Hauch von Rot.</figcaption></figure>
 
 - Grundlage ist [`DbfNotice` in Jetpack Compose](/komponenten/notice#schnittstelle-jetpack-compose) mit `DbfNoticeType.Error`. Ist `errors` leer, zeigt die Komponente nichts.
 - Erscheint die Error Summary, scrollt die Komponente zu ihr und setzt den Fokus darauf (`Modifier.focusable()` und ein eigener `FocusRequester`). Ob TalkBack dann Titel und Fehler vorliest, ist auf einem Gerät noch zu prüfen.

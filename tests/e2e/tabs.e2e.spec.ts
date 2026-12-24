@@ -12,7 +12,7 @@
  * too long wraps inside its card, while a short one beside it stays whole, also one with a gender colon. The focus
  * ring is whole around a name and around a section. Tabs are as wide as the text of a page, and their bar keeps
  * clear of the heading above. The pictures of the page look like the real thing, also on paper and on a small
- * phone, and nothing keeps the look of a pointer after a tap.
+ * phone, and nothing keeps the look of a pointer after a tap. People can use the other examples of the page.
  *
  * @module
  */
@@ -41,8 +41,11 @@ import {
 
 const ROUTE = '/komponenten/tabs'
 
-/** The pictures of the page that show the names as cards: the first with two names, one with four, and the states. */
+/** The pictures of the page, which show the names as cards at every width: the parts of Tabs, and their states. */
 const PICTURE = 'main .example-stage[inert] .tabs'
+
+/** The examples of the page that people can use: with two names, and with four. */
+const EXAMPLE = 'main .example-stage.vp-raw .tabs'
 
 /** The box of an element in the window. */
 const box = async (element: Locator) => (await element.boundingBox())!
@@ -637,31 +640,25 @@ for (const { name, media } of [
     await page.emulateMedia(media)
     await page.setViewportSize({ width: 1280, height: 900 })
     await page.goto(ROUTE)
-    await expect(page.locator(PICTURE)).toHaveCount(3)
-    const [first, four, states] = await page.locator(PICTURE).all()
-    const pictures = []
-    for (const picture of [first, four])
-      pictures.push({
-        chosen: await look(picture.locator('.tab').first()),
-        closed: await look(picture.locator('.tab').nth(1)),
-        section: await look(picture.locator('.tab-panel').first()),
-      })
+    await expect(page.locator(PICTURE)).toHaveCount(2)
+    const [parts, states] = await page.locator(PICTURE).all()
+    const picture = {
+      chosen: await look(parts.locator('[aria-selected="true"]')),
+      closed: await look(parts.locator('[aria-selected="false"]')),
+      section: await look(parts.locator('.tab-panel').first()),
+    }
     const pointer = await look(states.locator('.demo-pointer'))
     const focus = await look(states.locator('.demo-focus'))
-    await expect(four.locator('.tab-panel').first()).toBeVisible()
-    for (const closed of (await four.locator('.tab-panel').all()).slice(1))
-      await expect(closed).toBeHidden()
 
     await openTabs(page)
     await areTabs(page)
     const chosen = page.locator('.tab').first()
     const closed = page.locator('.tab').nth(1)
-    for (const picture of pictures)
-      expect(picture).toEqual({
-        chosen: await look(chosen),
-        closed: await look(closed),
-        section: await look(page.locator('.tab-panel').first()),
-      })
+    expect(picture).toEqual({
+      chosen: await look(chosen),
+      closed: await look(closed),
+      section: await look(page.locator('.tab-panel').first()),
+    })
     await closed.hover()
     expect(pointer).toEqual(await look(closed))
     await page.mouse.move(0, 0)
@@ -672,12 +669,12 @@ for (const { name, media } of [
   })
 }
 
-for (const { where, width, media, asCards } of [
-  { where: 'on a small phone', width: 320, media: 'screen', asCards: [true, false, true] },
-  { where: 'on wide paper', width: 718, media: 'print', asCards: [true, true, true] },
-  { where: 'on narrow paper', width: 642, media: 'print', asCards: [true, false, true] },
+for (const { where, width, media } of [
+  { where: 'on a small phone', width: 320, media: 'screen' },
+  { where: 'on wide paper', width: 718, media: 'print' },
+  { where: 'on narrow paper', width: 642, media: 'print' },
 ] as const) {
-  test(`${where} the pictures show cards with a frame and one section where they have room, and else links`, async ({
+  test(`${where} the pictures show cards with a frame and one section, and the examples what everybody gets there`, async ({
     page,
   }) => {
     await page.setViewportSize({ width, height: 1000 })
@@ -687,19 +684,13 @@ for (const { where, width, media, asCards } of [
       'var(--dbf-color-role-border)',
       'var(--dbf-color-role-ornament)',
     ])
-    await expect(page.locator(PICTURE)).toHaveCount(3)
+    await expect(page.locator(PICTURE)).toHaveCount(2)
     for (const [index, picture] of (await page.locator(PICTURE).all()).entries()) {
       const names = await picture.locator('.tab').all()
       for (const name of names) await expect(name).toBeVisible()
-      const sections = await picture.locator('.tab-panel').all()
       const tops = await Promise.all(names.map(async (name) => (await box(name)).y))
-      if (!asCards[index]) {
-        expect(new Set(tops).size, 'a row for each link').toBe(names.length)
-        for (const section of sections) await expect(section).toBeVisible()
-        continue
-      }
       expect(new Set(tops).size, 'one row').toBe(1)
-      const stage = await box(page.locator('main .example-stage').nth(index))
+      const stage = await box(page.locator('main .example-stage[inert]').nth(index))
       const last = await box(names.at(-1)!)
       expect(last.x + last.width, 'inside its figure').toBeLessThan(stage.x + stage.width)
       const chosen = picture.locator('[aria-selected="true"]')
@@ -715,8 +706,22 @@ for (const { where, width, media, asCards } of [
         ),
         'the bar',
       ).toEqual([`solid ${ornament}`, `solid ${ornament}`])
-      await expect(sections[0]).toBeVisible()
-      for (const section of sections.slice(1)) await expect(section).toBeHidden()
+      await expect(picture.locator('.tab-panel')).toHaveCount(1)
+      await expect(picture.locator('.tab-panel')).toBeVisible()
+      // The section in the picture is that of the name that looks chosen, and no other.
+      await expect(picture.locator('.example-panel-title')).toContainText(
+        (await chosen.innerText()).trim(),
+      )
+    }
+    // On a small phone the names are links, and paper leaves them out: both show all sections.
+    await expect(page.locator(EXAMPLE)).toHaveCount(2)
+    for (const example of await page.locator(EXAMPLE).all()) {
+      const names = await example.locator('.tab').all()
+      for (const name of names) await expect(name).toBeVisible({ visible: media === 'screen' })
+      await expect(example.getByRole('tab')).toHaveCount(0)
+      await expect(example.locator('.tab-panel')).toHaveCount(names.length)
+      for (const section of await example.locator('.tab-panel').all())
+        await expect(section).toBeVisible()
     }
     const narrow = page.locator('main .demo-column-phone .tabs')
     await expect(narrow.locator('.tab')).toHaveCount(2)
@@ -725,6 +730,39 @@ for (const { where, width, media, asCards } of [
     await expect(narrow.getByRole('tab')).toHaveCount(0)
   })
 }
+
+test('people can use the examples of the page, and the router of the manual leaves their links alone', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await page.goto(ROUTE)
+  const steps = await page.evaluate(() => history.length)
+  for (const example of await page.locator(EXAMPLE).all()) {
+    const names = example.getByRole('tab')
+    await expect(names.first()).toHaveAttribute('aria-selected', 'true')
+    const last = names.last()
+    await last.click()
+    const place = (await box(last)).y
+    const id = (await last.getAttribute('href'))!.slice(1)
+    await expect(example.getByRole('tabpanel')).toHaveId(id)
+    await expect(example.locator('.tab-panel:visible')).toHaveCount(1)
+    await expect(page).toHaveURL(new RegExp(`#${id}$`))
+    // The title of the section says for which device it is, and is one step smaller than the heading above the Tabs.
+    const sizes = await example.evaluate((element, open) => {
+      const size = (heading: Element) => parseFloat(getComputedStyle(heading).fontSize)
+      return [
+        element.previousElementSibling!,
+        document.getElementById(open)!.firstElementChild!,
+      ].map(size)
+    }, id)
+    expect(sizes[1]).toBeLessThan(sizes[0])
+    await page.keyboard.press('Home')
+    await expect(names.first()).toBeFocused()
+    await expect(names.first()).toHaveAttribute('aria-selected', 'true')
+    expect((await box(last)).y, 'the page stays where it is').toBeCloseTo(place, 0)
+  }
+  expect(await page.evaluate(() => history.length), 'no place in the history').toBe(steps)
+})
 
 for (const spacing of [false, true]) {
   test(`at 200 % text on a small phone the names in the pictures stay whole${spacing ? ', also with text spacing' : ''}`, async ({

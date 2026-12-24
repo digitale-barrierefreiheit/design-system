@@ -112,15 +112,15 @@
       },
       "selected": {
         "$value": "{color.blue.700}",
-        "$description": "Surface of a toggle button or a segment that is on (D-074): the blue of the buttons, inside its own frame, with nothing between them. Also the track of a switch that is on and the surface of the chosen possibility in the open list of a dropdown (D-081). Blue is the color of „on“ throughout, as in the box of a checked checkbox and the dot of a radio button. A role of its own beside `action`, so that apps can tell a chosen option from an action. It carries white words at 7.7 : 1 and stands out from the page by as much; the frame in the color of controls and the height of 44 px tell it from the primary button. No button without a direction, rounded at both ends like it, stands beside toggle buttons: a primary one would look almost like one that is on, a secondary one like one that is off (D-078, proposed). It prints where these controls do, in forms and in the examples of the manual, because a toggle button with a symbol has no check mark, and neither has a switch unless its page chooses it."
+        "$description": "Surface of a toggle button or a segment that is on (D-074): the blue of the buttons, inside its own frame, with nothing between them. Also the track of a switch that is on and the surface of the chosen possibility in the open list of a dropdown (D-081), and the box around the number of the current page in a variant of the Pagination (D-090). Blue is the color of „on“ throughout, as in the box of a checked checkbox and the dot of a radio button. A role of its own beside `action`, so that apps can tell a chosen option from an action. It carries white words at 7.7 : 1 and stands out from the page by as much; the frame in the color of controls and the height of 44 px tell it from the primary button. No button without a direction, rounded at both ends like it, stands beside toggle buttons: a primary one would look almost like one that is on, a secondary one like one that is off (D-078, proposed). It prints where these controls do, in forms and in the examples of the manual, because a toggle button with a symbol has no check mark, and neither has a switch unless its page chooses it."
       },
       "selected-hover": {
         "$value": "{color.blue.800}",
-        "$description": "A toggle button that is on, under a pointer: a step darker, in dark mode a step lighter, like the primary button; so does a switch (D-081, proposed). A chosen segment does not change, since choosing it again does nothing."
+        "$description": "A toggle button that is on, under a pointer: a step darker, in dark mode a step lighter, like the primary button; so do a switch (D-081, proposed) and the box in a Pagination (D-090, proposed). A chosen segment does not change, since choosing it again does nothing."
       },
       "on-selected": {
         "$value": "{color.neutral.0}",
-        "$description": "Words, symbol and check mark on a toggle button or a segment that is on and on the chosen possibility in the open list of a dropdown, knob and check mark of a switch that is on (D-081)."
+        "$description": "Words, symbol and check mark on a toggle button or a segment that is on and on the chosen possibility in the open list of a dropdown, knob and check mark of a switch that is on (D-081), and the number in the box of a Pagination (D-090)."
       },
       "selected-disabled": {
         "$value": "{color.neutral.600}",

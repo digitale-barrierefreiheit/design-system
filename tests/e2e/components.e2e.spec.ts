@@ -37,6 +37,19 @@ test('every page starts as the build has written it, with every component that i
   expect(said, 'messages of the browser').toEqual([])
 })
 
+test('a notice stands on the page or on the calm band, where its text takes the color of the page', async ({
+  page,
+}) => {
+  // On the emphasis band and in an emphasis card the text is white, also on the pale surface of a notice (D-095).
+  let notices = 0
+  for (const route of ROUTES) {
+    await page.goto(route)
+    expect(await page.locator('main :is(.band-emphasis, .card) .notice').count(), route).toBe(0)
+    notices += await page.locator('main .notice').count()
+  }
+  expect(notices).toBeGreaterThan(15)
+})
+
 test('nothing but links and controls listens for clicks on itself', async ({ page }) => {
   const cdp = await page.context().newCDPSession(page)
   const others: string[] = []

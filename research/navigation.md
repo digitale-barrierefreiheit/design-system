@@ -99,7 +99,7 @@ What `<details>` and `<summary>` can do, and where they fail:
 
 - **People turn pages, they rarely jump** (moderate, tests by one firm with online shops). "very few subjects actually used these [page numbers] during testing. Instead, they almost exclusively used the “Next” and “Previous” buttons" ([Holst 2016](https://www.smashingmagazine.com/2016/03/pagination-infinite-scrolling-load-more-buttons/)). A button „Mehr laden“ did better in the same tests, but "only when the issue with the browser’s back button is dealt with": people who open an entry and go back have to find the list where they left it, and of the websites with such a button "over 90% get this wrong". We propose to do without it.
 - **One page is best while the list is short** (weak, observations by one expert). Many people like to see everything at once. In tests the option „View All“ helped some, did not bother those who left it alone, and was missed by some where it was not there; "Typically, this upper limit should be around 100 items" ([Nielsen 2013](https://www.nngroup.com/articles/item-list-view-all/)). The article speaks of an option beside a shorter list. That all entries stand on one page from the start is our conclusion.
-- **How the current page looks** (no evidence, practice of others). GOV.UK and the U.S. Web Design System draw a filled box around its number (their style sheets, read on 2026-12-23). We found no test of such a box, and none of a bar. Ours is the bar of our navigation; below a number people can take it for an underline.
+- **How the current page looks** (no evidence, practice of others). GOV.UK and the U.S. Web Design System draw a filled box around its number (their style sheets, read on 2026-12-23). We found no test of such a box, and none of a bar. Ours is the bar of our navigation; below a number people can take it for an underline. On 2026-12-24 the association chose the bar as the default and the box as a variant.
 - **No list without an end.** GOV.UK advises against it. The Nielsen Norman Group calls it unsuitable for websites that are "visited frequently by users with accessibility needs" ([Neusesser 2022](https://www.nngroup.com/articles/infinite-scrolling-tips/)).
 - **Which pages show:** the first, the last, the current one and its neighbors, with "…" for the rest; after a filter the list begins with page 1, and the address of a missing page leads there too ([GOV.UK Pagination 2026](https://design-system.service.gov.uk/components/pagination/)). A named `<nav>`, a list and `aria-current` tell screen readers the same ([W3C Design System 2026](https://design-system.w3.org/components/pagination.html)).
 - **The current page is a link** at GOV.UK and at the W3C, there on purpose: "it is fully linked so that users of Assistive Technology can find which is the currently active link". Whoever lists the links of a page with a screen reader does not find a number that is only text. In our navigations the current entry is a link too.
@@ -124,7 +124,7 @@ What `<details>` and `<summary>` can do, and where they fail:
 
 ## 8. What follows for the design system
 
-| Finding | Rule (D-084, partly decided on 2026-12-23; the last four D-090, proposed) |
+| Finding | Rule (D-084, partly decided on 2026-12-23; the last four D-090, their look decided on 2026-12-24, the rest proposed) |
 | --- | --- |
 | Hidden navigation is used less | Up to four sections always visible; more than four under „Menü“ in a narrow window only |
 | Three lines without a word are a riddle to some | The word „Menü“ with the sign of a disclosure |

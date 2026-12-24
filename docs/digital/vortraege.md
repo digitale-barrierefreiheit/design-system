@@ -96,7 +96,7 @@ Nenn zuerst immer Nummer und Titel der Folie (Vorschlag). Danach sagst du:
 | Folie | Was du sagst |
 | --- | --- |
 | [Titelfolie](/digital/praesentationen#titelfolie) | Deinen Namen, den Verein und aus welchen Teilen der Vortrag besteht (Vorschlag). Dann, wo die Folien liegen, welche Hilfen es gibt und wie man Fragen stellt (Vorschlag). Laufen Untertitel von PowerPoint, auch, dass der Ton an Microsoft geht (Vorschlag) |
-| [Neuer Teil](/digital/praesentationen#neuer-teil) | Welcher Teil von wie vielen beginnt (Vorschlag): „Folie&nbsp;6. Jetzt kommt der zweite von drei Teilen: Wen Barrieren treffen.“ |
+| [Neuer Teil](/digital/praesentationen#neuer-teil) | Welcher Teil von wie vielen beginnt (Vorschlag): „Folie&nbsp;6. Jetzt kommt der zweite von drei Teilen: Wen Barrieren treffen.“ Zeigt die Folie [alle Teile als Liste](/digital/praesentationen#neuer-teil-als-liste), sagst du auch, was vorbei ist und was noch kommt (Vorschlag): „Vorher ging es darum, wo Barrieren stehen. Danach kommt, was dagegen hilft.“ |
 | [Text](/digital/praesentationen#text) | Jedes Stichwort, eines nach dem anderen (Vorschlag) |
 | [Bild](/digital/praesentationen#bild) | Zuerst, was zu sehen ist, dann, was es mit dem Titel zu tun hat (Vorschlag) |
 | [Diagramm](/digital/praesentationen#diagramm) | Was gemessen wurde und von wem, dann jeden Namen mit seinem Wert, dann, was daran wichtig ist (Vorschlag) |

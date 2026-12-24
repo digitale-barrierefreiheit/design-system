@@ -8,6 +8,8 @@
  * - `.pagination-list`: the `<ul>` with the numbers. Each is a link, also the page that people are on: with
  *   `aria-current="page"` it shows the two signs of a navigation, a bar and semibold figures.
  * - `.pagination-gap`: the „…“ in place of the pages that are left out.
+ * - `.pagination-current-in-box`, beside `.pagination`: a variant that a website chooses for all its paginations or
+ *   for none. The number of the current page stands in a filled box instead of above a bar.
  *
  * From 38 rem on the three parts stand in a row; below, one below the other in the order of the Tab key. On
  * paper nobody turns a page with a click: it leaves them out.
@@ -79,15 +81,21 @@
 
     /* No target. On a tight line, as on a phone of 320 px, it counts as a quarter of its own width, so that seven
        parts fit, and its dots reach into the gaps beside it. Where there is room it grows, and they keep clear of
-       the focus ring of a number. */
+       the focus ring of a number. They stand on the line of the numbers, whatever room those have above. */
     & > .pagination-gap {
-      @apply flex-[1_1_--spacing(1)] justify-center min-w-0 max-w-3 py-2;
+      @apply flex-[1_1_--spacing(1)] items-center justify-center min-w-0 max-w-3;
     }
 
     /* Not underlined at rest, like the entries of a navigation: beside underlined numbers the bar would look
        like one more underline. */
     & a {
       @apply grow px-1 py-2 border-y-(length:--dbf-pagination-bar) border-transparent text-center no-underline;
+
+      /* While its width stays, room above and below that grows with the text would make a target of 200 % text a
+         tall strip, and the bar would hang far below its number. */
+      @variant max-narrow {
+        @apply content-center min-h-(--dbf-target-web-floor) py-0;
+      }
     }
 
     & a[aria-current] {
@@ -101,12 +109,22 @@
     }
   }
 
+  /* The box is as large as the target, so it stands on one line with the other numbers and nothing moves. */
+  .pagination-current-in-box a[aria-current] {
+    @apply bg-selected text-on-selected;
+    border-block-end-color: transparent;
+  }
+
   /* Under a pointer, not after a tap: a touchscreen keeps the pointer on what was tapped last. The current page
      answers too, as in a navigation: it is a link. */
   @media screen and (hover: hover) {
     .pagination a:hover,
     .pagination-list a[aria-current]:hover {
       @apply link-underline-hover text-link-hover;
+    }
+
+    .pagination-current-in-box a[aria-current]:hover {
+      @apply bg-selected-hover text-on-selected;
     }
   }
 
@@ -136,6 +154,15 @@
 
     .pagination-list a[aria-current] {
       border-block-end-color: CanvasText;
+    }
+
+    /* The box keeps out of the forced colors, or the browser would lay the color of the page behind the figure. Under
+       a pointer the figure is underlined there, too. */
+    .pagination-current-in-box .pagination-list a[aria-current] {
+      forced-color-adjust: none;
+      background-color: Highlight;
+      border-block-color: Highlight;
+      color: HighlightText;
     }
   }
 }

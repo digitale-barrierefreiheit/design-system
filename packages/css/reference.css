@@ -466,7 +466,8 @@
 
 /*
  * Notices: every type sits on the pale surface of its type and keeps the calm roles (dark links,
- * muted text as text); the important notice is pale as well, in neutral (D-040).
+ * muted text as text); the important notice is pale as well, in neutral (D-040). In dark mode all five
+ * surfaces are a dark gray with a hint of the color of their bar (D-095).
  */
 @utility roles-notice-error {
   @apply roles-calm;

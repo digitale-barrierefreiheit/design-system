@@ -211,6 +211,12 @@
     @apply print:grid-cols-1 print:gap-8;
   }
 
+  /* One below the other, a half that begins with a chapter stands as far from the half above it as a section from the
+     edge of its surface, or its title would seem to belong to that half. */
+  .split > * + :has(> h2:first-child) {
+    @apply max-md:mt-6 print:mt-6;
+  }
+
   .split-reverse > :first-child {
     @apply md:order-last print:order-none;
   }

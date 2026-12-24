@@ -49,9 +49,9 @@ Ein Switch zeigt normalerweise kein Häkchen (Entscheidung D&#8209;081). Dass di
 
 Du kannst ein Häkchen dazunehmen (Entscheidung D&#8209;081). Es sagt ausdrücklich, dass die Einstellung an ist. Das Häkchen ist sinnvoll, wenn mindestens einer dieser Punkte zutrifft (Vorschlag):
 
-- Viele Menschen, die deine Seite nutzen, haben selten mit Apps zu tun (Vorschlag). Sie wissen vielleicht nicht, welches Ende der Bahn „an“ bedeutet.
-- Auf der Seite steht nur ein Switch (Vorschlag). Dann sieht man nicht, wie ein Switch im anderen Zustand aussieht, und hält das Blau vielleicht einfach für die Farbe des Switches.
-- Es hätte Folgen, wenn jemand „an“ und „aus“ verwechselt (Vorschlag). Wer zum Beispiel denkt, dass die Erinnerungen an sind, obwohl sie aus sind, verpasst vielleicht einen Termin.
+- Viele Menschen, die deine Seite nutzen, haben selten mit Apps zu tun. Sie wissen vielleicht nicht, welches Ende der Bahn „an“ bedeutet.
+- Auf der Seite steht nur ein Switch. Dann sieht man nicht, wie ein Switch im anderen Zustand aussieht, und hält das Blau vielleicht einfach für die Farbe des Switches.
+- Es hätte Folgen, wenn jemand „an“ und „aus“ verwechselt. Wer zum Beispiel denkt, dass die Erinnerungen an sind, obwohl sie aus sind, verpasst vielleicht einen Termin.
 
 Das Häkchen hilft auch Menschen, die mit starker Bildschirmvergrößerung arbeiten. Sie sehen oft nur einen Switch und keinen zweiten zum Vergleichen. Wer Farben nicht unterscheiden kann, erkennt einen eingeschalteten Switch auch ohne Häkchen: an der gefüllten Bahn und am Ort des Knopfs.
 

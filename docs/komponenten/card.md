@@ -198,6 +198,7 @@ WCAG&nbsp;2.2: 1.3.1 Info und Beziehungen, 1.4.1 Benutzung von Farbe, 1.4.6 Kont
 - Wähl für Titel kurze Wörter. Ein Wort wie „Anbietervergleich“ füllt auf einem Smartphone mit 320&#8239;px Bildschirmbreite schon eine Zeile.
 - Bei betonten Cards ist der Titel ein Wort oder eine kurze Wendung, wie „Aufklären“ oder „Falsches Sicherheitsgefühl“.
 - Keine Zahlen ohne Quelle, keine Symbole als Schmuck.
+- In einer Card steht keine Notice (Vorschlag D&#8209;095, siehe [Wo eine Notice stehen darf](/komponenten/notice#wo-eine-notice-stehen-darf)).
 
 ## So und nicht so
 

@@ -11,13 +11,14 @@
  * number under a pointer. The angles stand at the edges of the row, also from right to left, and keep to their
  * words. Screen readers get a named navigation with a list of links, „Seite 4“, and nothing of „…“. Contrast
  * themes, the pictures of the page, paper and a tap on a touchscreen are looked at too, and the table of the page
- * and its pictures show the pages that its rule names.
+ * and its pictures show the pages that its rule names. In the variant with a filled box the whole target of the
+ * current page is filled, in every mode and on paper, and nothing else changes or moves.
  *
  * @module
  */
 import { expect, test, type Locator, type Page } from '@playwright/test'
 import { accessibleElements } from './accessibility-tree'
-import { computed, shownAt } from './contrast'
+import { computed, luminance, ratio, shownAt } from './contrast'
 import { paintedSign, wordBox } from './painted-sign'
 import { setTextSize, TEXT_SPACING } from './reader-settings'
 import { openWithStyles, samples } from './samples'
@@ -28,6 +29,8 @@ const [MIDDLE] = samples('komponenten/pagination', 'html')
 /** The same on the first and on the last page: one of the two links is missing. */
 const FIRST = MIDDLE.replace(/<a class="pagination-previous"[\s\S]*?<\/a>/, '')
 const LAST = MIDDLE.replace(/<a class="pagination-next"[\s\S]*?<\/a>/, '')
+/** The variant with a filled box. */
+const BOXED = MIDDLE.replace('class="pagination"', 'class="pagination pagination-current-in-box"')
 
 /** The parts of a pagination: its links with words, and its list. */
 const PARTS = '.pagination > *'
@@ -125,6 +128,7 @@ for (const { width, textSize, spacing, inOneLine } of [
   { width: 390, textSize: 32, spacing: false, inOneLine: 7 },
   // Only „12“ goes on in the next line.
   { width: 320, textSize: 32, spacing: false, inOneLine: 6 },
+  { width: 300, textSize: 16, spacing: false, inOneLine: 6 },
 ]) {
   test(`at ${width} px and ${textSize} px text${spacing ? ' with text spacing' : ''}, the links are targets of 44 px, 8 px apart, and several numbers share a line`, async ({
     page,
@@ -142,8 +146,13 @@ for (const { width, textSize, spacing, inOneLine } of [
       expect(x + wide).toBeLessThanOrEqual(width - 16)
     }
     const numbers = await boxes(page, '.pagination-list a')
-    // Browsers count in 64ths of a pixel.
-    for (const { height } of numbers) expect(height).toBeGreaterThan(47.9)
+    // Browsers count in 64ths of a pixel. In a window below 20 rem a number gets only the room that it needs: its
+    // width stays, and room that grows with the text would make it, and the filled box, a tall strip.
+    const isNarrow = width < 20 * textSize
+    for (const { width: wide, height } of numbers) {
+      expect(height).toBeGreaterThan(isNarrow ? 43.9 : 47.9)
+      if (isNarrow) expect(height / wide, 'no strip').toBeLessThan(1.75)
+    }
     for (const [index, a] of targets.entries())
       for (const b of targets.slice(index + 1)) {
         const across = Math.max(b.x - a.x - a.width, a.x - b.x - b.width)
@@ -157,7 +166,15 @@ for (const { width, textSize, spacing, inOneLine } of [
         words.selectNodeContents(item)
         const dots = words.getBoundingClientRect()
         const isGap = item.matches('.pagination-gap')
-        return { isGap, top, left: isGap ? dots.left : left, right: isGap ? dots.right : right }
+        const figures = document.createRange()
+        figures.selectNodeContents((item.querySelector('a') ?? item).lastChild!)
+        return {
+          isGap,
+          top,
+          left: isGap ? dots.left : left,
+          right: isGap ? dots.right : right,
+          lineEnd: figures.getBoundingClientRect().bottom,
+        }
       }),
     )
     const lines = [...Map.groupBy(cells, ({ top }) => Math.round(top)).values()]
@@ -170,6 +187,7 @@ for (const { width, textSize, spacing, inOneLine } of [
         if (cell.isGap || before.isGap)
           expect(between, '„…“ beside a target').toBeGreaterThan(spacing ? 4.5 : 5.9)
         else expect(between, 'between two numbers').toBeCloseTo(textSize / 2, 1)
+        expect(cell.lineEnd, '„…“ on the line of the numbers').toBeCloseTo(before.lineEnd, 0)
       }
     expect(Math.max(...lines.map((line) => line.length)), 'numbers in one line').toBe(inOneLine)
     await page.evaluate(() => scrollTo(1000, 0))
@@ -357,20 +375,31 @@ for (const { name, media } of [
   }) => {
     await page.emulateMedia(media)
     await page.goto(ROUTE)
-    const pointer = await look(page.locator('main .pagination .demo-pointer'))
-    const focus = await look(page.locator('main .pagination .demo-focus'))
-    await openWithStyles(page, room(MIDDLE, '40rem'))
-    const number = page.locator('.pagination-list a').nth(1)
-    const rest = await look(number)
-    await number.hover()
-    const pointed = await look(number)
-    expect(pointed).not.toEqual(rest)
-    expect(pointed).toEqual(pointer)
-    await page.mouse.move(0, 0)
-    await page.locator('.pagination-list a').first().focus()
-    await page.keyboard.press('Tab')
-    await expect(number).toBeFocused()
-    expect(await look(number)).toEqual(focus)
+    /** What the pictures show: a number among others, and the number of the current page in its box. */
+    const pictures = []
+    for (const kind of ['.pagination', '.pagination-current-in-box:not(.pagination)'])
+      pictures.push({
+        pointer: await look(page.locator(`main ${kind} .demo-pointer`)),
+        focus: await look(page.locator(`main ${kind} .demo-focus`)),
+      })
+    for (const [index, { pointer, focus }] of pictures.entries()) {
+      await openWithStyles(page, room(index ? BOXED : MIDDLE, '40rem'))
+      const place = index ? 2 : 1
+      const number = page.locator('.pagination-list a').nth(place)
+      const rest = await look(number)
+      await number.hover()
+      const pointed = await look(number)
+      expect(pointed).not.toEqual(rest)
+      expect(pointed).toEqual(pointer)
+      await page.mouse.move(0, 0)
+      await page
+        .locator('.pagination-list a')
+        .nth(place - 1)
+        .focus()
+      await page.keyboard.press('Tab')
+      await expect(number).toBeFocused()
+      expect(await look(number)).toEqual(focus)
+    }
   })
 }
 
@@ -420,6 +449,103 @@ for (const { name, media } of [
   })
 }
 
+for (const { name, media } of [
+  { name: 'light mode', media: { colorScheme: 'light' } },
+  { name: 'dark mode', media: { colorScheme: 'dark' } },
+  { name: 'light mode with more contrast', media: { colorScheme: 'light', contrast: 'more' } },
+  { name: 'dark mode with more contrast', media: { colorScheme: 'dark', contrast: 'more' } },
+  { name: 'a light contrast theme', media: { colorScheme: 'light', forcedColors: 'active' } },
+  { name: 'a dark contrast theme', media: { colorScheme: 'dark', forcedColors: 'active' } },
+] as const) {
+  test(`in the variant the whole target of the current page is filled, and nothing else changes, in ${name}`, async ({
+    page,
+  }) => {
+    const isForced = 'forcedColors' in media
+    await page.emulateMedia(media)
+    /** A number with four digits is wider than the smallest target, so a box with room of its own would show there. */
+    const long = (sample: string) =>
+      sample.replace(/(aria-current="page">[^]*?<\/span>)5/, '$11285')
+    await openWithStyles(page, room(long(MIDDLE), '40rem'))
+    await expect(page.locator('[aria-current]')).toHaveText('Seite 1285')
+    const places = await boxes(page, TARGETS)
+    await openWithStyles(page, room(long(BOXED), '40rem'))
+    expect(await boxes(page, TARGETS), 'nothing moves').toEqual(places)
+
+    await openWithStyles(page, room(MIDDLE, '40rem'))
+    const other = await look(page.locator(TARGETS).nth(1))
+    await openWithStyles(page, room(BOXED, '40rem'))
+    expect(await look(page.locator(TARGETS).nth(1)), 'the other numbers stay').toEqual(other)
+
+    const current = page.locator('[aria-current]')
+    const { x, y, width, height } = await box(current)
+    /** Right beside the figure, in its line: there browsers show the color of the page behind words in contrast themes. */
+    const besideFigure = await current.evaluate((link) => {
+      const line = document.createRange()
+      line.selectNodeContents(link.lastChild!)
+      const { left, top } = line.getBoundingClientRect()
+      return { x: left + 1, y: top + 2 }
+    })
+    /** The box at its corners, and the page right beside them. */
+    const corners = [
+      [x + 1, y + 1],
+      [x + width - 2, y + 1],
+      [x + 1, y + height - 2],
+      [x + width - 2, y + height - 2],
+    ].map(([left, top]) => ({ x: left, y: top }))
+    const around = [
+      { x: x - 3, y: y + height / 2 },
+      { x: x + width / 2, y: y + height + 3 },
+    ]
+    const [paper, fill, words, pointed] = await computed(
+      page,
+      isForced
+        ? ['Canvas', 'Highlight', 'HighlightText', 'Highlight']
+        : ['background', 'selected', 'on-selected', 'selected-hover'].map(
+            (role) => `var(--dbf-color-role-${role})`,
+          ),
+    )
+    expect(await shownAt(page, [besideFigure, ...corners, ...around])).toEqual([
+      fill,
+      fill,
+      fill,
+      fill,
+      fill,
+      paper,
+      paper,
+    ])
+    expect(await look(current)).toMatchObject({ color: words, underline: 'none' })
+    await expect(current).toHaveCSS('font-weight', '600')
+    if (!isForced) {
+      const [surface, ink, sheet] = [fill, words, paper].map(luminance)
+      expect(ratio(ink, surface), 'the figure in the box').toBeGreaterThanOrEqual(7)
+      expect(ratio(surface, sheet), 'the box on the page').toBeGreaterThanOrEqual(3)
+      expect(ratio(ink, luminance(pointed)), 'under a pointer').toBeGreaterThanOrEqual(7)
+      expect(pointed).not.toBe(fill)
+    }
+
+    // It is a link and answers a pointer; the figure keeps its color.
+    await current.hover()
+    expect(await shownAt(page, corners)).toEqual([pointed, pointed, pointed, pointed])
+    expect(await look(current)).toMatchObject({
+      color: words,
+      underline: expect.stringMatching(/^underline/),
+    })
+    await page.mouse.move(0, 0)
+
+    // The focus ring lies around the box and takes nothing of it. In contrast themes the page shows between them.
+    await page.locator('.pagination-list a').nth(1).focus()
+    await page.keyboard.press('Tab')
+    await expect(current).toBeFocused()
+    const [inside, beside] = await shownAt(page, [
+      { x: x + 1, y: y + height / 2 },
+      { x: x - 1, y: y + height / 2 },
+    ])
+    expect(inside, 'the box with the focus').toBe(fill)
+    const [line] = await computed(page, ['var(--dbf-color-role-focus-inner)'])
+    expect(beside, 'right beside it').toBe(isForced ? paper : line)
+  })
+}
+
 test('after a tap on a touchscreen no link keeps the look of a pointer', async ({
   browser,
   baseURL,
@@ -431,13 +557,15 @@ test('after a tap on a touchscreen no link keeps the look of a pointer', async (
     viewport: { width: 390, height: 800 },
   })
   const page = await context.newPage()
-  // The list of a page that changes without a reload stays where it is.
-  await openWithStyles(page, room(MIDDLE.replaceAll(/href="[^"]*"/g, 'href="#room"'), '20rem'))
-  for (const link of await page.locator(TARGETS).all()) {
-    const rest = await look(link)
-    await link.tap()
-    expect(await link.evaluate((node) => node.matches(':hover'))).toBe(true)
-    expect(await look(link), await link.innerText()).toEqual(rest)
+  for (const sample of [MIDDLE, BOXED]) {
+    // The list of a page that changes without a reload stays where it is.
+    await openWithStyles(page, room(sample.replaceAll(/href="[^"]*"/g, 'href="#room"'), '20rem'))
+    for (const link of await page.locator(TARGETS).all()) {
+      const rest = await look(link)
+      await link.tap()
+      expect(await link.evaluate((node) => node.matches(':hover'))).toBe(true)
+      expect(await look(link), await link.innerText()).toEqual(rest)
+    }
   }
   await context.close()
 })
@@ -455,7 +583,12 @@ test('on paper a pagination is missing, except in the examples, which look like 
     await page.goto(ROUTE)
     await page.emulateMedia({ media: 'print' })
     const pictures = page.locator('main .example-stage .pagination')
-    await expect(pictures).toHaveCount(4)
+    await expect(pictures).toHaveCount(5)
+    // The filled box prints as such, also where the browser leaves out backgrounds otherwise.
+    const filled = page.locator('main .pagination.pagination-current-in-box [aria-current]')
+    await expect(filled).toHaveCSS('print-color-adjust', 'exact')
+    const [fill] = await computed(page, ['var(--dbf-color-role-selected)'])
+    expect((await look(filled)).surface).toBe(fill)
     for (const [index, picture] of (await pictures.all()).entries()) {
       const links = await picture.locator('a').all()
       for (const link of links) await expect(link).toBeVisible()
@@ -503,7 +636,7 @@ test('the table of the page and its pictures show the pages that its rule names'
       }
     }),
   )
-  expect(pictures).toHaveLength(4)
+  expect(pictures).toHaveLength(5)
   for (const { current, shown, hasPrevious, hasNext } of pictures) {
     const last = Number(shown.at(-1))
     expect(shown).toEqual(shownPages(current, last))

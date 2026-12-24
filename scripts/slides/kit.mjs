@@ -69,6 +69,8 @@ const stage = (mode) => ({
   done: color('blue.300'),
   /** The foot of the speech bubble and the segments beside it. */
   voice: color('blue.400'),
+  /** The dots of the logo. */
+  dots: color('brand.gray-light'),
 })
 
 /** Both sets of colors, each with its two grounds. */
@@ -110,6 +112,8 @@ export const column = (n) => MARGIN + (n - 1) * (COLUMN + GUTTER)
 /** The width of so many columns with the room between them. */
 export const span = (n) => n * COLUMN + (n - 1) * GUTTER
 export const RIGHT = WIDTH - MARGIN
+/** The letter spacing of large bold words, in em. */
+export const TRACK = -0.022
 /** Below this line captions may lie on a slide: its lower eighth. */
 export const CAPTIONS = HEIGHT * 0.875
 
@@ -152,7 +156,7 @@ export function words(
     extra = '',
   },
 ) {
-  const spacing = track ?? (bold && size >= 30 ? -0.022 : 0)
+  const spacing = track ?? (bold && size >= 30 ? TRACK : 0)
   return `<${tag} class="words" style="${css({
     left: px(x - hang) + 'px',
     top: px(y) + 'px',
@@ -169,8 +173,8 @@ export function words(
 }
 
 /** A plain area. */
-export const area = (fill, { x, y, w, h, radius }) =>
-  `<i class="area" style="${css({
+export const area = (fill, { x, y, w, h, radius, name = 'area' }) =>
+  `<i class="${name}" style="${css({
     left: px(x) + 'px',
     top: px(y) + 'px',
     width: px(w) + 'px',
@@ -181,7 +185,7 @@ export const area = (fill, { x, y, w, h, radius }) =>
 
 /** A stripe of the logo that runs in from the left edge of the slide: straight at that edge, round where it ends. */
 export const stripe = (fill, { y, w, h, x = 0 }) =>
-  area(fill, { x, y, w, h, radius: `0 ${px(h)}px ${px(h)}px 0` })
+  area(fill, { x, y, w, h, radius: `0 ${px(h)}px ${px(h)}px 0`, name: 'area stripe' })
 
 const pathsOf = (file) =>
   [...readFileSync(REPOSITORY + 'brand/motifs/' + file, 'utf8').matchAll(/<path d="([^"]+)"/g)].map(
@@ -209,6 +213,31 @@ export function ring({ d, cx, cy, fills, foot }) {
   return `<svg class="motif" aria-hidden="true" style="${place}" viewBox="0 0 439.3701 439.3701">${outer}${foot ? `<path d="${FOOT}" fill="${foot}"/>` : ''}</svg>`
 }
 
+const LIST = readFileSync(REPOSITORY + 'brand/motifs/dots-and-stripes.svg', 'utf8')
+const [, , LIST_WIDTH, LIST_HEIGHT] = /viewBox="([^"]+)"/.exec(LIST)[1].split(' ').map(Number)
+
+/**
+ * The dots and stripes of the logo, like the lines of a list.
+ *
+ * @param options - `x` and `y`, the upper left corner; `w`, the width; `dots`, the color of the dots; `fills`, the
+ *   colors of the three stripes from the upper one, which is the longest, to the lower one.
+ */
+export function dotsAndStripes({ x, y, w, dots, fills }) {
+  const place = css({
+    left: px(x) + 'px',
+    top: px(y) + 'px',
+    width: px(w) + 'px',
+    height: px((w * LIST_HEIGHT) / LIST_WIDTH) + 'px',
+  })
+  // The file of the motif begins with the lower stripe.
+  const colors = [...fills].reverse()
+  const shapes = LIST.match(/<(?:circle|path) [^>]*\/>/g).map((shape) =>
+    shape.replace('/>', ` fill="${shape.startsWith('<circle') ? dots : colors.shift()}"/>`),
+  )
+  if (shapes.length !== 7) throw new Error(`The list of the logo has ${shapes.length} shapes`)
+  return `<svg class="motif" aria-hidden="true" style="${place}" viewBox="${/viewBox="([^"]+)"/.exec(LIST)[1]}">${shapes.join('')}</svg>`
+}
+
 export const logo = (file, { x, y, w }) =>
   `<img class="logo" alt="" src="file://${REPOSITORY}brand/logo/${file}.svg" style="${css({ left: px(x) + 'px', top: px(y) + 'px', width: px(w) + 'px' })}">`
 
@@ -231,7 +260,7 @@ b { font-weight: 700; }`
 // Drawing ---------------------------------------------------------------------------------------------------------
 
 /**
- * Runs in the page: names every word that stands outside the margins, on a motif, or where captions may lie.
+ * Runs in the page: names every word that stands outside the margins, on a motif or a stripe, or where captions may lie.
  * The number and the name at the foot of a slide (`.footer`) may stand there; `.free` is left out.
  *
  * @param captions - The line below which captions may lie, in points.
@@ -240,7 +269,8 @@ function misplaced(captions) {
   const list = []
   for (const frame of document.querySelectorAll('.slide')) {
     const edge = frame.getBoundingClientRect()
-    const shapes = [...frame.querySelectorAll('.motif path')]
+    const shapes = [...frame.querySelectorAll('.motif path, .motif circle')]
+    const stripes = [...frame.querySelectorAll('.stripe')].map((one) => one.getBoundingClientRect())
     const walker = document.createTreeWalker(frame, NodeFilter.SHOW_TEXT)
     for (let node = walker.nextNode(); node; node = walker.nextNode()) {
       if (!node.data.trim() || node.parentElement.closest('svg, .free')) continue
@@ -260,6 +290,14 @@ function misplaced(captions) {
         if (left < 88 || right > 1826 || top < 40 || bottom > 1040) say('outside the margins')
         if (bottom > captions * 2 + 8 && !node.parentElement.closest('.footer'))
           say('where captions may lie')
+        for (const one of stripes)
+          if (
+            box.left < one.right &&
+            box.right > one.left &&
+            box.top < one.bottom &&
+            box.bottom > one.top
+          )
+            say('on a stripe')
         for (const shape of shapes) {
           const matrix = shape.getScreenCTM().inverse()
           let hit = false

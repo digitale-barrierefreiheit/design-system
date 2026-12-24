@@ -7,6 +7,7 @@
 import { defineConfig } from 'vitepress'
 import tailwindcss from '@tailwindcss/vite'
 import { CODE_THEME, recolor } from './code-colors.ts'
+import { decisionsOf, splitMarks } from './decisions.ts'
 import { writeRedirects } from './redirects.ts'
 import { vueLibrary } from './vue-library.ts'
 import { adaptMediaQuery, showStoredColorSchemeEarly } from './theme/color-scheme.ts'
@@ -872,6 +873,33 @@ export default defineConfig({
           if (block.type !== 'inline' || !block.children) continue
           for (const token of block.children) {
             if (token.type === 'html_inline') token.content = withBaseInHtml(token.content)
+          }
+        }
+      })
+
+      // Every page ends with links to the decisions that it names (D-095).
+      md.core.ruler.before('normalize', 'decisions', (state) => {
+        if (!state.inlineMode && state.env.relativePath) state.src += decisionsOf(state.src)
+      })
+
+      // The marks that say how binding a rule is, „(Vorschlag)“ and „(Entscheidung D-081)“, are gray and a little
+      // smaller, in Markdown and in raw HTML (`.decision-mark` in theme/manual.css): who looks for them finds them, and
+      // who reads the rules reads past them (D-095).
+      md.core.ruler.push('decision-marks', (state) => {
+        for (const block of state.tokens) {
+          if (isScript(block)) continue
+          if (block.type === 'html_block') {
+            block.content = block.content.replace(/(<[^>]*>)|([^<]+)/g, (_match, tag?: string, words?: string) =>
+              tag ?? splitMarks(words ?? '').map(({ content }) => content).join(''),
+            )
+          }
+          if (block.type === 'inline' && block.children) {
+            block.children = block.children.flatMap((token) => {
+              if (token.type !== 'text') return [token]
+              return splitMarks(token.content).map(({ html, content }) =>
+                Object.assign(new state.Token(html ? 'html_inline' : 'text', '', 0), { content }),
+              )
+            })
           }
         }
       })

@@ -39,6 +39,7 @@ import {
   checkPlaceWhenTurned,
   checkLastEntry,
   checkReturn,
+  checkReturnToExample,
   checkReturnWithoutLink,
   checkTwoQuickReturns,
   checkWholeEntries,
@@ -318,6 +319,9 @@ for (const engine of [firefox, webkit]) {
 
     test('„Zurück“ leaves the focus in the window where the link is out of sight or not known any more', () =>
       checkReturnWithoutLink(page))
+
+    test('„Zurück“ leads to the place of a link in an example and to the top of a page with a section in its address', () =>
+      checkReturnToExample(page))
 
     test('two steps back, faster than the pages arrive, leave the focus in the window', () =>
       checkTwoQuickReturns(page))

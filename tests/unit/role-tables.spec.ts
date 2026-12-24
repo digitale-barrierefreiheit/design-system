@@ -1,5 +1,5 @@
 /**
- * The two tables of color roles on the page „Farben“ (docs/marke/farben.md) say what the tokens hold.
+ * The tables of color roles on the page „Farben“ (docs/marke/farben.md) say what the tokens hold.
  *
  * - „Farbrollen“: every row names a role and its colors in light mode, in dark mode and on paper.
  * - „Mehr Kontrast“ (D-088): every row names roles that change for people who have asked for more contrast,
@@ -7,6 +7,8 @@
  *   decimal. The swatches before the name show the colors of these roles in the mode of their column, and
  *   all roles of a row share both colors. „unverändert“ is true, and no role that changes is missing, except
  *   those of bands, notices, ornaments and code, which the list below the table names together.
+ * - „Statusfarben“: every row names and shows the color and the surface of a kind of notice in light and in dark mode,
+ *   each with its hex value, and the contrast of the color to the page.
  *
  * @module
  */
@@ -54,6 +56,17 @@ function colorOf(name: string): string | undefined {
   const path = scale ? `${SCALES[scale]}${muted ? '-muted' : ''}.${step}` : NAMES[name]
   return path ? tokens.primitive[`color.${path}`] : undefined
 }
+
+/**
+ * Finds the color that a sample shows beside a name.
+ *
+ * @param token - The custom property without `--dbf-color-`, such as `neutral-tinted-red`.
+ * @returns Its value, or `undefined` for a property that does not exist.
+ */
+const sampleOf = (token: string): string | undefined =>
+  Object.entries(tokens.primitive).find(
+    ([path]) => path.replaceAll('.', '-') === `color-${token}`,
+  )?.[1]
 
 /** Shows a contrast as the manual writes it: one decimal, with a comma. */
 const written = (contrast: number): string =>
@@ -111,6 +124,42 @@ describe('the table of color roles', () => {
   })
 })
 
+describe('the table of status colors', () => {
+  const rows = rowsBelow('## Statusfarben')
+
+  it('names the five kinds of notices', () => {
+    const kinds = PAGE.match(/^\| [^|]*<br>`(error|warning|info|success|important)` \|/gm)
+    expect(kinds).toHaveLength(5)
+    expect(rows).toHaveLength(5)
+  })
+
+  /** Every kind with the cell of a mode, whose names stand beside a sample of their color. */
+  const cases = [
+    ...PAGE.matchAll(/^\| [^|]*<br>`(error|warning|info|success|important)` \|([^\n]*)\|$/gm),
+  ].flatMap(([, kind, rest]) => {
+    const [, light, dark] = rest.split('|').map((cell) => cell.trim())
+    return [['light', light] as const, ['dark', dark] as const].map(
+      ([mode, cell]) => [kind, mode, cell] as const,
+    )
+  })
+
+  it.each(cases)('%s in %s mode', (kind, mode, cell) => {
+    const [, sample, name, color, contrast, surfaceSample, surfaceName, surface] =
+      /^Farbe:<br><span class="color-sample" style="--sample: var\(--dbf-color-([a-z0-9-]+)\)">([^<]+)<\/span><br>`(#[0-9a-f]{6})`&nbsp;\((\d+,\d)&#8239;:&#8239;1\)<br>Fläche:<br><span class="color-sample" style="--sample: var\(--dbf-color-([a-z0-9-]+)\)">([^<]+)<\/span><br>`(#[0-9a-f]{6})`$/.exec(
+        cell,
+      )!
+    expect(sampleOf(sample), `the sample of ${name}`).toBe(color)
+    expect(sampleOf(surfaceSample), `the sample of ${surfaceName}`).toBe(surface)
+    expect(color, name).toBe(valueOf(mode, kind))
+    expect(surface, surfaceName).toBe(valueOf(mode, `${kind}-surface`))
+    expect(contrast).toBe(written(wcagContrast(valueOf(mode, kind), valueOf(mode, 'background'))))
+    if (name !== 'Marineblau') expect(colorOf(name), name).toBe(color)
+    // In dark mode the surfaces are no steps of a scale: gray with a hint of the color of the kind.
+    if (mode === 'light') expect(colorOf(surfaceName), surfaceName).toBe(surface)
+    else expect(surfaceName).toBe(`Neutral mit ${name.replace(/ \d+$/, '')}`)
+  })
+})
+
 describe('the table of the roles with more contrast', () => {
   const rows = rowsBelow('## Mehr Kontrast')
   const cases = rows.flatMap(({ roles, cells }) =>
@@ -135,7 +184,9 @@ describe('the table of the roles with more contrast', () => {
       )
       .filter((role) => !named.includes(role))
     // Bands, notices, the stripes before kickers and code.
-    expect(missing.filter((role) => !/^(calm|emphasis|ornament|code)\b/.test(role))).toEqual([])
+    const inList =
+      /^(calm|emphasis|ornament|code)\b|^(error|warning|info|success|important)-surface$/
+    expect(missing.filter((role) => !inList.test(role))).toEqual([])
     expect(missing.length).toBeGreaterThan(10)
   })
 

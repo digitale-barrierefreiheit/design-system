@@ -437,6 +437,17 @@
     @apply print:hidden;
   }
 
+  /* An example that shows the colors of a mode, such as notices in dark mode for people who read in light mode:
+     paper and contrast themes have colors of their own, so there it is missing. It holds no logo that needs clear
+     space, so in a window narrower than 20 rem it has the whole column, like every other example. */
+  .example-mode-colors {
+    @apply print:hidden forced:hidden;
+
+    & .example-stage {
+      @apply max-narrow:px-0;
+    }
+  }
+
   /* Short inline code of the manual's Markdown and the name of an ARIA attribute before its value,
      such as `aria-required` (set by the renderer in config.ts): no break after a hyphen inside
      `---:` or `icon-close`. In a window narrower than 20 rem, such as a phone at 200 % text size,
@@ -630,6 +641,18 @@
     }
   }
 
+  /* „(Vorschlag)“ and „(Entscheidung D-081)“ behind a rule (decisions.ts): on some pages more than a hundred of them
+     stand between the words of the rules. The number stays on the line of its word, except in a narrow window, where
+     both together can be wider than a line, and in a table, whose column they would push apart. */
+  .decision-mark {
+    @apply text-small text-text-muted whitespace-nowrap max-narrow:whitespace-normal in-[td]:whitespace-normal;
+  }
+
+  /* In the larger text at the start of a page they are smaller by one step too, not by two. */
+  .lead .decision-mark {
+    @apply text-body;
+  }
+
   /* Its line spans the example, its text keeps the reading measure. */
   .example-caption {
     @apply m-0 px-4 py-2 border-t border-border text-small text-text-muted text-pretty;
@@ -642,7 +665,7 @@
   }
 
   /* The part of a caption that describes the example on paper, where dark surfaces turn white and
-     the logo switches to its light version. */
+     the logo switches to its light version, and an address that people cannot click there. */
   .example-on-paper {
     @apply hidden print:inline;
   }
@@ -688,8 +711,8 @@
   }
 
   /* The title of a section below such a heading, one step smaller again: in the size of an `<h4>`, and on phones,
-     where the heading has that size, in the size of the text. */
-  .example-stage .example-panel-title {
+     where the heading has that size, in the size of the text. A component writes its headings itself. */
+  .example-stage :is(.example-panel-title, .example-subsection-title + .tabs > .tab-panel > :is(h3, h4)) {
     @apply text-lead font-semibold max-sm:text-body;
   }
 
@@ -1175,33 +1198,16 @@
     @apply print:grid;
   }
 
-  /* On paper real Tabs are a text without the names of its sections. An example shows them as on a screen: as
-     cards, with the closed ones in a frame, because paper has no tint, or as a list of links in a column as
-     narrow as on a phone. */
-  .example-stage .tabs-list {
+  /* On paper real Tabs are a text without the names of its sections, also those that people can try on the page. A
+     picture shows them as on a screen, and so does the example of a column as narrow as on a phone, with its list
+     of links. */
+  :is(.example-stage[inert], .demo-column-phone) .tabs-list {
     @apply print:grid;
   }
 
-  @media print {
-    @variant @tabs-four {
-      .example-stage .tabs-list {
-        @apply tabs-as-cards;
-      }
-    }
-  }
-
-  /* A picture shows the section of its first name, as long as its names are cards. */
-  @media print, (scripting: enabled) {
-    @variant @tabs-four {
-      .example-stage[inert] .tab-panel ~ .tab-panel {
-        @apply hidden;
-      }
-    }
-  }
-
-  /* Two or three short names as cards in a column of any width, on paper and without a script too: so everybody
-     sees what the words beside the picture describe, also on a small phone, where real ones are links. It holds the
-     section of the chosen name alone. */
+  /* A picture of Tabs: two or three short names as cards in a column of any width, on paper and without a script
+     too, with the closed ones in a frame, because paper has no tint. So everybody sees what the words beside it
+     describe, also on a small phone, where real ones are links. It holds the section of the chosen name alone. */
   .demo-tabs-as-cards > .tabs-list {
     @apply tabs-as-cards;
 
@@ -1355,6 +1361,24 @@
     @apply relative z-1;
   }
 
+  /* Alone in a column a number stands below the first letter of the title. */
+  .demo-column > .pagination-list {
+    @apply justify-start mx-0;
+  }
+
+  /* In a box the number keeps its color, and the box changes instead; contrast themes only underline it. */
+  .pagination-current-in-box a[aria-current].demo-pointer {
+    @apply link-underline-hover text-on-selected;
+
+    @media (forced-colors: none) {
+      @apply bg-selected-hover;
+    }
+
+    @media (forced-colors: active) {
+      color: HighlightText;
+    }
+  }
+
   /* A name of Tabs as a card, as strong as the rules of a card (`tabs-as-cards`). */
   .demo-tabs-as-cards > .tabs-list > li > .tab.demo-pointer {
     @apply tab-card-pointer no-underline;
@@ -1411,9 +1435,10 @@
     --dbf-demo-column-least: min(100%, calc(var(--spacing) * 60));
   }
 
-  /* Three sides stand closer, or „Unter dem Mauszeiger“ needs more than its part in a window 1280 px wide. */
-  .demo-columns:has(> .demo-column:nth-child(3)):not(:has(.demo-column-measure, .demo-column-window, .demo-column-phone)) {
-    @apply gap-x-8;
+  /* Three sides, such as three states: none is narrower than the longest of their titles, „Zeiger darüber“, or a
+     phone would show two of them side by side and the third below. */
+  .demo-columns:has(> .demo-column:nth-child(3)) {
+    --dbf-demo-column-least: min(100%, calc(var(--spacing) * 40));
   }
 
   /* The text column of a phone 320 px wide with room at its sides: there a navigation in a row folds under

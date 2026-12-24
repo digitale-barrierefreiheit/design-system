@@ -6,9 +6,11 @@
  * starts the next attempt shows its new title, also in a window lower than the notice; when the attempt
  * succeeds, the focus goes back to where people were before, and the next notice comes into view with it.
  *
+ * And the picture of all five kinds in dark mode shows their surfaces to people who read in light mode (D-095).
+ *
  * @module
  */
-import { test } from '@playwright/test'
+import { expect, test } from '@playwright/test'
 import { checkNoticeIntoView, checkRetriedNotice, checkReturnedFocus } from './notice-into-view'
 
 test('the script of the page brings a notice into view after an action, and leaves the page alone when people have gone on', ({
@@ -22,3 +24,29 @@ test('a notice whose own button starts the next attempt shows its new title, als
 test('when the button in a notice has succeeded, the focus goes back and the next notice comes into view', ({
   page,
 }) => checkReturnedFocus(page))
+
+test('the page shows the notices of dark mode in light mode too, but not on paper or in contrast themes, which have colors of their own', async ({
+  page,
+}) => {
+  const surfacesOf = (selector: string): Promise<string[]> =>
+    page
+      .locator(`${selector} .notice`)
+      .evaluateAll((notices) => notices.map((notice) => getComputedStyle(notice).backgroundColor))
+  await page.emulateMedia({ colorScheme: 'dark' })
+  await page.goto('/komponenten/notice')
+  const picture = page.locator('.example-mode-colors')
+  const all = page.locator('figure').filter({ hasText: 'Die fünf Arten untereinander' })
+  await all.evaluate((figure) => (figure.id = 'all-kinds'))
+  const dark = await surfacesOf('#all-kinds')
+  expect(new Set(dark).size, 'a surface of its own for every kind').toBe(5)
+  expect(await surfacesOf('.example-mode-colors')).toEqual(dark)
+
+  await page.emulateMedia({ colorScheme: 'light' })
+  expect(await surfacesOf('.example-mode-colors'), 'in light mode').toEqual(dark)
+  expect(await surfacesOf('#all-kinds')).not.toEqual(dark)
+  await expect(picture).toBeVisible()
+  await page.emulateMedia({ colorScheme: 'light', forcedColors: 'active' })
+  await expect(picture).toBeHidden()
+  await page.emulateMedia({ media: 'print', forcedColors: 'none' })
+  await expect(picture).toBeHidden()
+})

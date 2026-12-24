@@ -8,7 +8,7 @@
  */
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { differenceEuclidean, wcagContrast } from 'culori'
+import { differenceEuclidean, formatHex, interpolate, wcagContrast } from 'culori'
 
 /** How far two colors are from each other in OKLab: 0 for the same, 1 for black and white. */
 const apart = differenceEuclidean('oklab')
@@ -332,6 +332,23 @@ for (const [mode, pairs] of [
     }
   })
 }
+
+// D-095: the surface of a notice in dark mode is the color of the page with a hint of the color of its bar.
+describe('notices in dark mode', () => {
+  /** The share of the color of the bar: chosen by the association from a picture, and a little less with more contrast. */
+  const SHARES = { dark: 0.12, 'dark-more-contrast': 0.1 }
+
+  it.each(['error', 'warning', 'info', 'success', 'important'])(
+    'the surface of `%s` holds a hint of the color of its bar',
+    (kind) => {
+      for (const [mode, share] of Object.entries(SHARES)) {
+        const color = (role: string): string => tokens.roles[mode][`color.role.${role}`]
+        const mixed = interpolate([color('background'), color(kind)], 'oklab')(share)
+        expect(color(`${kind}-surface`), mode).toBe(formatHex(mixed))
+      }
+    },
+  )
+})
 
 /** Minimum contrasts with more contrast (D-088): running text, all other words, lines and shapes. */
 const MORE_RUNNING_TEXT = 13

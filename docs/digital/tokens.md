@@ -25,7 +25,7 @@ Im Ordner `tokens/primitive/` stehen die Grundwerte, nach Art getrennt:
 
 | Datei | Inhalt |
 | --- | --- |
-| `color.tokens.json` | Markenfarben, Farbskalen für Blau (50 bis 950) und Neutral (0 bis 950), gedämpftes Blau für besuchte Links, Gelb 700, 800 und 900 für die Markierung, Statusfarben, vier Farbtöne für Codebeispiele, Diagrammfarben, die Deckkraft der Tönung unter dem Mauszeiger |
+| `color.tokens.json` | Markenfarben, Farbskalen für Blau (50 bis 950) und Neutral (0 bis 950), zehn dunkle, leicht getönte Grautöne für Notices im dunklen Modus (fünf davon für mehr Kontrast), gedämpftes Blau für besuchte Links, Gelb 700 und 800 für die Markierung, Statusfarben, vier Farbtöne für Codebeispiele, Diagrammfarben, die Deckkraft der Tönung unter dem Mauszeiger |
 | `typography.tokens.json` | Schriftfamilien, Schriftstärken, Schriftgrößen, Zeilenabstände |
 | `space.tokens.json` | Abstände auf einem 4-px-Raster, Seitenränder, Breiten, bei denen Komponenten ihr Layout ändern, die Größe von Checkbox, Radio Button und Switch, Mindestgrößen für Bedienelemente |
 | `shape.tokens.json` | Ecken, Linienstärken, Fokusrahmen, Unterstreichung von Links, Schatten von Cards |
@@ -206,7 +206,7 @@ Auf Websites musst du nichts tun, wenn du die Farbrollen nutzt. `tokens.css` set
 }
 ```
 
-Für den dunklen Modus enthält `tokens.css` weitere Regeln mit helleren Farben.
+Für den dunklen Modus enthält `tokens.css` weitere Regeln. Sie machen die Farben heller, nur die Flächen der Notices werden dunkler.
 
 Eine eigene Regel schreibst du nur, wenn sich mehr ändern soll als eine Farbe, etwa die Breite einer Linie. Dafür gibt es im CSS-Paket die Variante `more-contrast:`. Sie wirkt auch auf Papier. Eine Regel, die nur am Bildschirm gelten soll, schreibst du deshalb in `@media screen`. Auch in den meisten Kontrastmodi von Windows wirkt die Variante.
 

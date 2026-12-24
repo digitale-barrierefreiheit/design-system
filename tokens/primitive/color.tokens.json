@@ -49,6 +49,22 @@
       "900": { "$value": "#292b2e" },
       "950": { "$value": "#18191b", "$description": "Background in dark mode; never pure black." }
     },
+    "neutral-tinted": {
+      "$description": "The surfaces of notices in dark mode (D-095): Neutral 950 with 12 % of the color of their bar, mixed in OKLab. Each is about as light as Neutral 900 and has only a hint of its hue.",
+      "red": { "$value": "#2f2829", "$description": "Errors: 12 % of Rot 300." },
+      "amber": { "$value": "#2f2b25", "$description": "Warnings: 12 % of Bernstein 300." },
+      "blue": { "$value": "#242a30", "$description": "Information: 12 % of Blau 300." },
+      "green": { "$value": "#232d2b", "$description": "Success: 12 % of Grün 300." },
+      "yellow": { "$value": "#2e2e23", "$description": "Important messages of the association: 12 % of the yellow of the logo." }
+    },
+    "neutral-tinted-darker": {
+      "$description": "The same surfaces with more contrast (D-088): 10 instead of 12 %, a little darker, so that running text keeps 13 : 1 on each of them.",
+      "red": { "$value": "#2b2526" },
+      "amber": { "$value": "#2b2823" },
+      "blue": { "$value": "#22272d" },
+      "green": { "$value": "#222928" },
+      "yellow": { "$value": "#2a2b22" }
+    },
     "yellow": {
       "$description": "Dark steps of the brand yellow for the marker behind light text (D-027, Review 1). Hue of the brand yellow, lightness chosen for 7:1 with light text.",
       "700": { "$value": "#6e5600", "$description": "Marker behind white text on the emphasis band (7.0:1)." },

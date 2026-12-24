@@ -2,7 +2,7 @@
   "color": {
     "role": {
       "$type": "color",
-      "$description": "Color roles in dark mode for people who ask for more contrast, on their device or in an app (D-088): only the roles that change. The build takes every other role from dark.tokens.json. Words, controls and lines move further from their background, by one to three steps of their scale; surfaces stay, and the page never turns pure black. The colors of errors, warnings, success and information stay: they have 9 : 1 or more on the page already, and a step further their hues would be hard to tell apart. The marker behind words stays as well, because a darker one would sink into the page, and so do the words of a control that is not available, which must not look available.",
+      "$description": "Color roles in dark mode for people who ask for more contrast, on their device or in an app (D-088): only the roles that change. The build takes every other role from dark.tokens.json. Words, controls and lines move further from their background, by one to three steps of their scale; surfaces stay, except those of notices, which get a little darker, so that running text reaches 13 : 1 there too, and the page never turns pure black. The colors of errors, warnings, success and information stay: they have 9 : 1 or more on the page already, and a step further their hues would be hard to tell apart. The marker behind words stays as well, because a darker one would sink into the page, and so do the words of a control that is not available, which must not look available.",
       "code-keyword": {
         "$value": "{color.code-violet.200}"
       },
@@ -80,6 +80,21 @@
       },
       "emphasis-action-hover": {
         "$value": "{color.blue.50}"
+      },
+      "error-surface": {
+        "$value": "{color.neutral-tinted-darker.red}"
+      },
+      "warning-surface": {
+        "$value": "{color.neutral-tinted-darker.amber}"
+      },
+      "success-surface": {
+        "$value": "{color.neutral-tinted-darker.green}"
+      },
+      "info-surface": {
+        "$value": "{color.neutral-tinted-darker.blue}"
+      },
+      "important-surface": {
+        "$value": "{color.neutral-tinted-darker.yellow}"
       }
     }
   }

@@ -23,6 +23,7 @@ import {
   span,
   steps,
   stripe,
+  TRACK,
   WIDTH,
   words,
 } from './kit.mjs'
@@ -53,10 +54,42 @@ export const MEASURES = {
     label: 24,
     small: 20,
   },
+  /** Line heights in em. Few and large words stand closer together than lines that somebody reads. */
+  line: {
+    number: 1,
+    talk: 1.02,
+    quotation: 1.04,
+    statement: 1.08,
+    title: 1.12,
+    /** What always takes a single line: the usual height of a line of Inter. */
+    single: 1.21,
+    example: 1.24,
+    label: 1.25,
+    source: 1.3,
+    body: 1.5,
+  },
+  /** Letter spacing in em: of large bold words, of the number of a part and of a key figure. */
+  track: { large: TRACK, number: -0.04, figure: -0.045 },
+  /** How far what is round stands out to the left, so that it seems to begin at the edge, in em. */
+  hang: { quotation: 0.465, figure: 9 / 190 },
+  /** Widths of the words beside a picture and beside the one of an interpreter. */
+  widths: { besidePicture: 390, besideInterpreter: 560 },
+  /** The rings: diameter, middle and, where they do not count, the colors of their segments from the upper end on. */
   rings: {
-    title: { d: 580, cx: 250, cy: 332 },
+    title: {
+      d: 580,
+      cx: 250,
+      cy: 332,
+      fills: ['quiet', 'quiet', 'quiet', 'voice', 'voice', 'quiet', 'quiet', 'quiet', 'mark'],
+    },
     section: { d: 450, cx: 269, cy: 280 },
-    quotation: { d: 400, cx: 244, cy: 231 },
+    quotation: {
+      d: 400,
+      cx: 244,
+      cy: 231,
+      fills: ['quiet', 'quiet', 'quiet', 'voice', 'voice', 'quiet', 'quiet', 'quiet', 'quiet'],
+      foot: 'voice',
+    },
   },
   /** How many of its nine segments the ring gives to each part of a talk, from its upper end to the yellow one. */
   shares: { 2: [5, 4], 3: [3, 3, 3], 4: [3, 2, 2, 2] },
@@ -77,26 +110,38 @@ export const MEASURES = {
     figure: 54,
     sentence: 318,
   },
+  /** The name of the association begins so far behind the number of a slide. */
+  footer: 104,
+  /** In the ring: the left edges of the number of a part and of the words below it, and their upper edge. */
+  counter: { number: 151, words: 160, y: 292 },
+  /** Upper edges on the closing slide. */
+  closing: { statement: 88, association: 296, slides: 428 },
   stripe: { w: 34, h: 12, y: 42 },
   steps: { w: MARGIN + span(8), h: 20, y: 276 },
-  sides: { w: 408, gap: 48 },
+  /** Between the explanations of two terms. */
+  terms: 16,
+  /** A chart: how far the bars begin behind the margin and how long one for 1 % is, and the height of a bar and of its row. */
+  chart: { bars: 308, percent: 5.2, bar: 25, row: 38 },
+  /** The halves of a comparison, and how far below their line the name and the example begin. */
+  sides: { w: 408, gap: 48, name: 18, example: 72 },
   interpreter: { x: 630, w: 330 },
   logo: { y: 94, w: 192 },
   table: { w: span(8), row: 33 },
 }
 const SIZE = MEASURES.size
+const LINE = MEASURES.line
 const AT = MEASURES.places
 const FROM = MEASURES.begin
 
 /** The baseline of a line of Inter, counted from the top of its box: what stands side by side shares it. */
-const baseline = (size, line) => size * ((line - 1.21) / 2 + 0.96875)
+export const baseline = (size, line) => size * ((line - 1.21) / 2 + 0.96875)
 
 // What the slides say ---------------------------------------------------------------------------------------------
 
 const NAME = 'Digitale Barrierefreiheit e.V.'
-const PARTS = ['Wo Barrieren stehen', 'Wen Barrieren treffen', 'Was dagegen hilft']
+export const PARTS = ['Wo Barrieren stehen', 'Wen Barrieren treffen', 'Was dagegen hilft']
 /** WebAIM (2026): The WebAIM Million. */
-const ERRORS = [
+export const ERRORS = [
   ['Zu wenig Kontrast', 83.9],
   ['Bild ohne Alternativtext', 53.1],
   ['Feld ohne Beschriftung', 51],
@@ -104,13 +149,13 @@ const ERRORS = [
   ['Leerer Button', 30.6],
   ['Sprache nicht angegeben', 13.5],
 ]
-const TASKS = [
+export const TASKS = [
   ['Aufklären', 'Barrieren sichtbar machen'],
   ['Vernetzen', 'Menschen zusammenbringen'],
   ['Beraten', 'unabhängig und gemeinnützig'],
   ['Verändern', 'Übersehenes zum Thema machen'],
 ]
-const RULES = [
+export const RULES = [
   ['Kontrast', 'Text gut lesbar'],
   ['Tastatur', 'alles erreichbar'],
   ['Untertitel', 'für jedes Video'],
@@ -122,39 +167,49 @@ const part = (n) => `Teil ${n}: ${PARTS[n - 1]}`
 
 // What slides have in common --------------------------------------------------------------------------------------
 
-const slideNumber = (n) =>
-  words(`${n} von ${TOTAL}`, {
+const slideNumber = (n, of = TOTAL) =>
+  words(`${n} von ${of}`, {
     x: MARGIN,
     y: AT.footer,
     size: SIZE.small,
-    line: 1.21,
+    line: LINE.single,
     color: 'muted',
   })
-const footer = (n) =>
-  `<div class="footer">${slideNumber(n)}${words(NAME, { x: MARGIN + 104, y: AT.footer, size: SIZE.small, line: 1.21, color: 'muted' })}</div>`
-/** At a new part the ring reaches down to the name of the association, so only the number stands below it. */
-const footerBesideRing = (n) => `<div class="footer">${slideNumber(n)}</div>`
+/** The number of a slide and the name of the association. */
+export const footer = (n, of) =>
+  `<div class="footer">${slideNumber(n, of)}${words(NAME, { x: MARGIN + MEASURES.footer, y: AT.footer, size: SIZE.small, line: LINE.single, color: 'muted' })}</div>`
+/** At a new part only the number: the ring reaches down to the name of the association, and below a list of parts the
+    name would read like one more of them. */
+export const footerOfPart = (n, of) => `<div class="footer">${slideNumber(n, of)}</div>`
 /** The part of the talk to which a slide belongs, above its title. */
 const kicker = (text, w) =>
-  `${stripe('var(--mark)', MEASURES.stripe)}${words(text, { x: MARGIN, y: AT.part, w, size: SIZE.small, line: 1.21, color: 'muted' })}`
+  `${stripe('var(--mark)', MEASURES.stripe)}${words(text, { x: MARGIN, y: AT.part, w, size: SIZE.small, line: LINE.single, color: 'muted' })}`
 const heading = (text, w = span(12)) =>
   words(text, {
     x: MARGIN,
     y: AT.title,
     w,
     size: SIZE.title,
-    line: 1.12,
+    line: LINE.title,
     bold: true,
     color: 'head',
     tag: 'h1',
   })
 const source = (text) =>
-  words(text, { x: MARGIN, y: AT.source, w: span(12), size: SIZE.small, line: 1.3, color: 'muted' })
+  words(text, {
+    x: MARGIN,
+    y: AT.source,
+    w: span(12),
+    size: SIZE.small,
+    line: LINE.source,
+    color: 'muted',
+  })
 /** Terms in bold, each with its colon and, behind a tab, its explanation. */
 const terms = (rows) =>
   rows
     .map(([term, explanation], i) => {
-      const line = { y: AT.body + i * 58, size: SIZE.body, line: 1.5 }
+      const row = SIZE.body * LINE.body + MEASURES.terms
+      const line = { y: AT.body + i * row, size: SIZE.body, line: LINE.body }
       return (
         words(`<b style="color:var(--head)">${term}:</b>`, { x: MARGIN, ...line }) +
         words(explanation, { x: FROM.explanation, ...line })
@@ -162,7 +217,7 @@ const terms = (rows) =>
     })
     .join('')
 /** Large words that end at a lower edge and grow upwards. */
-const grown = (lines, { x, end, size, line = 1.02, ...more }) =>
+export const grown = (lines, { x, end, size, line = LINE.talk, ...more }) =>
   words(lines.join('<br>'), {
     x,
     y: end - lines.length * size * line,
@@ -174,7 +229,7 @@ const grown = (lines, { x, end, size, line = 1.02, ...more }) =>
     ...more,
   })
 /** An address on a slide is a link, so it is underlined. */
-const link = (text) => `<span class="link">${text}</span>`
+export const link = (text) => `<span class="link">${text}</span>`
 
 /**
  * The colors of the segments in a ring that counts: parts that are over, the one that begins, and those to come. The
@@ -214,21 +269,20 @@ const phone = (mode) => {
 export function layouts(mode) {
   const { page, stage } = sets[mode]
   const id = (name) => (mode === 'dark' ? name + '-dark' : name)
-  const { quiet, voice, mark } = stage
+  /** A ring that does not count, in the colors of the slide. */
+  const ringOf = ({ fills, foot, ...place }) =>
+    ring({ ...place, fills: fills.map((name) => stage[name]), foot: stage[foot] })
 
-  const openRing = ring({
-    ...MEASURES.rings.title,
-    fills: [quiet, quiet, quiet, voice, voice, quiet, quiet, quiet, mark],
-  })
+  const openRing = ringOf(MEASURES.rings.title)
   const title = (name, lines, subtitle, size) =>
     slide(
       id(name),
       stage,
       `${openRing}
-${words(NAME, { x: FROM.beside, y: AT.association, size: SIZE.label, line: 1.25, bold: true, track: 0 })}
+${words(NAME, { x: FROM.beside, y: AT.association, size: SIZE.label, line: LINE.label, bold: true, track: 0 })}
 ${grown(lines, { x: FROM.title, end: AT.talkEnd, size })}
-${words(subtitle, { x: FROM.title, y: AT.subtitle, w: RIGHT - FROM.title, size: SIZE.body, line: 1.21, color: 'muted' })}
-${words(`<b>Vorname Nachname</b><br><span style="color:var(--muted)">Anlass, Ort, Datum<br>Folien:</span> ${link('Adresse')}`, { x: FROM.beside, y: AT.person, w: span(5), size: SIZE.label, line: 1.25 })}`,
+${words(subtitle, { x: FROM.title, y: AT.subtitle, w: RIGHT - FROM.title, size: SIZE.body, line: LINE.single, color: 'muted' })}
+${words(`<b>Vorname Nachname</b><br><span style="color:var(--muted)">Anlass, Ort, Datum<br>Folien:</span> ${link('Adresse')}`, { x: FROM.beside, y: AT.person, w: span(5), size: SIZE.label, line: LINE.label })}`,
     )
 
   const section = (name, now, of, n) =>
@@ -236,28 +290,25 @@ ${words(`<b>Vorname Nachname</b><br><span style="color:var(--muted)">Anlass, Ort
       id(name),
       stage,
       `${ring({ ...MEASURES.rings.section, fills: counted(now, of, stage) })}
-${words(String(now), { x: 151, y: AT.sectionBaseline - baseline(SIZE.number, 1), size: SIZE.number, line: 1, bold: true, track: -0.04 })}
-${words(`von ${of} Teilen`, { x: 160, y: 292, size: SIZE.body, line: 1.21, color: 'muted' })}
-${words(PARTS[now - 1], { x: FROM.words, y: AT.sectionBaseline - baseline(SIZE.large, 1.02), w: RIGHT - FROM.words, size: SIZE.large, line: 1.02, bold: true, tag: 'h1' })}${footerBesideRing(n)}`,
+${words(String(now), { x: MEASURES.counter.number, y: AT.sectionBaseline - baseline(SIZE.number, LINE.number), size: SIZE.number, line: LINE.number, bold: true, track: MEASURES.track.number })}
+${words(`von ${of} Teilen`, { x: MEASURES.counter.words, y: MEASURES.counter.y, size: SIZE.body, line: LINE.single, color: 'muted' })}
+${words(PARTS[now - 1], { x: FROM.words, y: AT.sectionBaseline - baseline(SIZE.large, LINE.talk), w: RIGHT - FROM.words, size: SIZE.large, line: LINE.talk, bold: true, tag: 'h1' })}${footerOfPart(n)}`,
     )
 
-  const speechBubble = ring({
-    ...MEASURES.rings.quotation,
-    fills: [quiet, quiet, quiet, voice, voice, quiet, quiet, quiet, quiet],
-    foot: voice,
-  })
+  const speechBubble = ringOf(MEASURES.rings.quotation)
   const quotation = (name, lines, origin, size, n) =>
     slide(
       id(name),
       stage,
-      `${speechBubble}${grown(lines, { x: FROM.quotation, end: AT.quotationEnd, size, line: 1.04, hang: size * 0.465 })}
-${words(origin, { x: MARGIN, y: AT.source, size: SIZE.body, line: 1.21, bold: true, track: 0 })}${footer(n)}`,
+      `${speechBubble}${grown(lines, { x: FROM.quotation, end: AT.quotationEnd, size, line: LINE.quotation, hang: size * MEASURES.hang.quotation })}
+${words(origin, { x: MARGIN, y: AT.source, size: SIZE.body, line: LINE.single, bold: true, track: 0 })}${footer(n)}`,
     )
 
-  const label = { size: SIZE.label, line: 1.25, track: 0 }
+  const label = { size: SIZE.label, line: LINE.label, track: 0 }
   const bar = ([name, value], i) => {
-    const place = { x: MARGIN + 308, y: AT.body + 2 + i * 38, w: value * 5.2, h: 25 }
-    return `${words(name, { x: MARGIN, y: place.y - 2, w: 296, ...label, align: 'right' })}${area(i ? 'var(--bar)' : 'var(--head)', place)}${words(percent(value), { x: place.x + place.w + 10, y: place.y - 2, ...label, bold: i === 0, color: i ? 'text' : 'head' })}`
+    const { bars, percent: unit, bar, row } = MEASURES.chart
+    const place = { x: MARGIN + bars, y: AT.body + 2 + i * row, w: value * unit, h: bar }
+    return `${words(name, { x: MARGIN, y: place.y - 2, w: bars - 12, ...label, align: 'right' })}${area(i ? 'var(--bar)' : 'var(--head)', place)}${words(percent(value), { x: place.x + place.w + 10, y: place.y - 2, ...label, bold: i === 0, color: i ? 'text' : 'head' })}`
   }
   const row = (cells, i) => {
     const cell = (text, more) =>
@@ -274,7 +325,7 @@ ${words(origin, { x: MARGIN, y: AT.source, size: SIZE.body, line: 1.21, bold: tr
   }
 
   const side = (name, sample, x) =>
-    `${area('var(--line)', { x, y: AT.body, w: MEASURES.sides.w, h: 2 })}${words(name, { x, y: AT.body + 18, w: MEASURES.sides.w, size: SIZE.body, line: 1.3, bold: true, color: 'head' })}${words(link(sample), { x, y: AT.body + 72, w: MEASURES.sides.w, size: SIZE.large, line: 1.24, color: 'link' })}`
+    `${area('var(--line)', { x, y: AT.body, w: MEASURES.sides.w, h: 2 })}${words(name, { x, y: AT.body + MEASURES.sides.name, w: MEASURES.sides.w, size: SIZE.body, line: LINE.source, bold: true, color: 'head' })}${words(link(sample), { x, y: AT.body + MEASURES.sides.example, w: MEASURES.sides.w, size: SIZE.large, line: LINE.example, color: 'link' })}`
 
   const step = MEASURES.steps.w / 4
   const fromBlueToYellow = steps
@@ -322,8 +373,8 @@ ${source('Quelle: WebAIM Million 2026')}${footer(13)}`,
     slide(
       id('picture'),
       page,
-      `${kicker(part(1), 400)}${heading(`Zu blasse Schrift können viele nicht${SPACE}lesen`, 390)}
-${words('Links: zu wenig Kontrast<br>Rechts: genug Kontrast', { x: MARGIN, y: AT.bodyBesidePicture, w: 390, size: SIZE.body, line: 1.5 })}
+      `${kicker(part(1), MEASURES.widths.besidePicture)}${heading(`Zu blasse Schrift können viele nicht${SPACE}lesen`, MEASURES.widths.besidePicture)}
+${words('Links: zu wenig Kontrast<br>Rechts: genug Kontrast', { x: MARGIN, y: AT.bodyBesidePicture, w: MEASURES.widths.besidePicture, size: SIZE.body, line: LINE.body })}
 ${phone(mode)}${footer(4)}`,
     ),
 
@@ -338,9 +389,9 @@ ${side('Unklar', 'Hier klicken', MARGIN)}${side('Klar', `Fahrplan der Linie${SPA
       id('key-figure'),
       page,
       `${kicker(part(2))}
-<div class="free">${words(`6,2 <span style="font-size:${SIZE.large * 2}px;letter-spacing:-.022em">Millionen</span>`, { x: MARGIN - 9, y: AT.figure, size: SIZE.figure, line: 1, bold: true, track: -0.045, color: 'head', extra: 'white-space:nowrap' })}</div>
+<div class="free">${words(`6,2 <span style="font-size:${SIZE.large * 2}px;letter-spacing:${TRACK}em">Millionen</span>`, { x: MARGIN - SIZE.figure * MEASURES.hang.figure, y: AT.figure, size: SIZE.figure, line: LINE.number, bold: true, track: MEASURES.track.figure, color: 'head', extra: 'white-space:nowrap' })}</div>
 ${fromBlueToYellow}
-${words('Erwachsene in Deutschland können nur<br>eingeschränkt lesen und schreiben', { x: MARGIN, y: AT.sentence, w: span(12), size: SIZE.title, line: 1.12, bold: true, color: 'head', tag: 'h1' })}
+${words('Erwachsene in Deutschland können nur<br>eingeschränkt lesen und schreiben', { x: MARGIN, y: AT.sentence, w: span(12), size: SIZE.title, line: LINE.title, bold: true, color: 'head', tag: 'h1' })}
 ${source('Deutsch sprechende Erwachsene von 18 bis 64 Jahren. Quelle: LEO-Studie 2018')}${footer(7)}`,
     ),
 
@@ -368,7 +419,7 @@ ${source('Deutsch sprechende Erwachsene von 18 bis 64 Jahren. Quelle: LEO-Studie
     slide(
       id('sign-language'),
       page,
-      `${kicker(part(3), 560)}${heading(`Vier Regeln helfen auf${SPACE}jeder${SPACE}Website`, 560)}${terms(RULES)}
+      `${kicker(part(3), MEASURES.widths.besideInterpreter)}${heading(`Vier Regeln helfen auf${SPACE}jeder${SPACE}Website`, MEASURES.widths.besideInterpreter)}${terms(RULES)}
 ${area(color('blue.800'), { ...MEASURES.interpreter, y: 0, h: MEASURES.captions })}
 ${words('Platz für das Bild der Person, die in Gebärdensprache dolmetscht', { x: MEASURES.interpreter.x + 32, y: 190, w: WIDTH - MEASURES.interpreter.x - 64, size: SIZE.label, line: 1.35, color: color('neutral.0') })}${footer(11)}`,
     ),
@@ -377,9 +428,9 @@ ${words('Platz für das Bild der Person, die in Gebärdensprache dolmetscht', { 
       id('closing'),
       stage,
       `${logo('logo_dark', { x: MARGIN, ...MEASURES.logo })}
-${words('Teilhabe darf nicht<br>an einem Bildschirm<br>scheitern', { x: FROM.words, y: 88, w: RIGHT - FROM.words, size: SIZE.large, line: 1.08, bold: true, tag: 'h1' })}
-${words(`<b>${NAME}</b><br>${link('digitale-barrierefreiheit.org')}<br>${link('verein@digitale-barrierefreiheit.org')}`, { x: FROM.words, y: 296, w: RIGHT - FROM.words, size: SIZE.body, line: 1.3 })}
-${words(`<span style="color:var(--muted)">Folien:</span> ${link('Adresse')}`, { x: FROM.words, y: 428, w: RIGHT - FROM.words, size: SIZE.label, line: 1.3 })}`,
+${words('Teilhabe darf nicht<br>an einem Bildschirm<br>scheitern', { x: FROM.words, y: MEASURES.closing.statement, w: RIGHT - FROM.words, size: SIZE.large, line: LINE.statement, bold: true, tag: 'h1' })}
+${words(`<b>${NAME}</b><br>${link('digitale-barrierefreiheit.org')}<br>${link('verein@digitale-barrierefreiheit.org')}`, { x: FROM.words, y: MEASURES.closing.association, w: RIGHT - FROM.words, size: SIZE.body, line: LINE.source })}
+${words(`<span style="color:var(--muted)">Folien:</span> ${link('Adresse')}`, { x: FROM.words, y: MEASURES.closing.slides, w: RIGHT - FROM.words, size: SIZE.label, line: LINE.source })}`,
     ),
   ]
 }

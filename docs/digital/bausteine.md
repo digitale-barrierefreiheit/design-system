@@ -113,7 +113,7 @@ Gibt einem Abschnitt der Seite den Abstand nach oben und unten: 6&#8239;rem auf 
 Ein Band ist eine Fläche über die ganze Breite der Seite. Es trennt Abschnitte stärker als ein Abstand. Ein Band setzt die Farbrollen für seinen Inhalt neu. Text, Links, Überschriften und Buttons im Band passen sich deshalb von selbst an. Formulare und Codebeispiele stellst du nie auf ein Band. Dort erreicht die Farbe für Fehler im hellen Modus keine 7&#8239;:&#8239;1, und die Farben für Code gelten nur auf dem Hintergrund der Seite.
 
 - `.band-calm` ist das ruhige Band, hellblau im hellen und dunkelgrau im dunklen Modus. Es setzt einen Abschnitt leicht ab, etwa ein Zitat oder die Kontaktdaten.
-- `.band-emphasis` ist das betonte Band mit heller Schrift, im hellen Modus Marineblau, im dunklen Blau 900. Oben rechts scheint ein Bogen des Rings aus dem Logo durch. Nimm es sparsam, höchstens einmal pro Seite – für das, worum es auf der Seite eigentlich geht.
+- `.band-emphasis` ist das betonte Band mit heller Schrift, im hellen Modus Marineblau, im dunklen Blau 900. Oben rechts scheint ein Bogen des Rings aus dem Logo durch. Nimm es sparsam, höchstens einmal pro Seite – für das, worum es auf der Seite eigentlich geht. Auf dem betonten Band steht nie eine [Notice](/komponenten/notice) (Vorschlag D&#8209;095).
 - `.band-without-ring` lässt den Bogen weg. Nimm die Klasse, wenn im Band schon ein Ring steht, etwa im Logo – zwei Ringe in einer Ansicht konkurrieren.
 
 Ist das betonte Band schmaler als 48&#8239;rem, zeigt es keinen Bogen, weil er dort quer durch den Text laufen würde. Den Inhalt eines Bandes setzt du in ein Element mit `.page-content`, das direkt im Band steht. Dann beginnt er auf derselben Linie wie der übrige Inhalt der Seite. Im betonten Band endet er vor dem Bogen, auch bei einer langen Überschrift.
@@ -238,7 +238,7 @@ Der erste Absatz einer Seite oder eines Abschnitts, größer gesetzt. Er sagt in
 
 ### Fließtext: `.prose`
 
-Für längere Texte aus dem Redaktionssystem oder aus Markdown. `.prose` setzt Abstände zwischen Absätzen, Überschriften und Listen und begrenzt die Zeilenlänge. Listen behalten ihre Punkte und Nummern, damit Screenreader sie als Listen ansagen. Die Aufzählungszeichen sind blau. Auch diese Seite steht in `.prose`.
+Für längere Texte aus dem Redaktionssystem oder aus Markdown. `.prose` setzt Abstände zwischen Absätzen, Überschriften und Listen und begrenzt die Zeilenlänge. Über einer `<h2>` bleiben 5&#8239;rem frei und über einer `<h3>` 2,5&#8239;rem, in diesem Handbuch (Entscheidung D&#8209;095) und auf jeder anderen Website (Vorschlag D&#8209;095). Über einer `<h4>` sind es 2&#8239;rem (Vorschlag D&#8209;095). So sieht man, was zusammengehört. In Fenstern unter 20&#8239;rem Breite sind es 3,5&#8239;rem, 1,75&#8239;rem und 1,5&#8239;rem (Vorschlag D&#8209;095). Listen behalten ihre Punkte und Nummern, damit Screenreader sie als Listen ansagen. Die Aufzählungszeichen sind blau. Auch diese Seite steht in `.prose`.
 
 ```html
 <article class="prose">

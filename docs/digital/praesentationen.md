@@ -53,7 +53,7 @@ Folien sieht man am Bildschirm oder an der Wand, nicht auf Papier. Deshalb steht
 
 ## Alle Layouts auf einen Blick
 
-Zehn Layouts genügen für die Vorträge des Vereins (Vorschlag). Für ihr Aussehen hat der Verein im Dezember 2026 aus drei Entwürfen zwei gewählt (Entscheidung D&#8209;091). Normalerweise nimmst du den mit dem Ring aus unserem Logo, den diese Seite zeigt. Der andere arbeitet mit den Punkten und Streifen aus dem Logo. Du kannst ihn als Variante wählen, sobald er fertig ist.
+Zehn Layouts genügen für die Vorträge des Vereins (Vorschlag). Für ihr Aussehen hat der Verein im Dezember 2026 aus drei Entwürfen zwei gewählt (Entscheidung D&#8209;091). Normalerweise nimmst du den mit dem Ring aus unserem Logo. Alles bis zur Schlussfolie beschreibt diesen Entwurf. Der andere zeigt die Punkte und Streifen aus dem Logo. Du kannst ihn als [Variante „Zeile für Zeile“](#variante-zeile-fur-zeile) wählen, sobald die Vorlage fertig ist.
 
 <ul class="link-list slide-overview" role="list">
 <li><a href="#titelfolie"><img class="slide-picture" src="/slides/title.png" alt="" width="720" height="405">Titelfolie</a></li>
@@ -71,7 +71,7 @@ Zehn Layouts genügen für die Vorträge des Vereins (Vorschlag). Für ihr Ausse
 Mit „Folien mit Inhalt“ meinen wir alle außer Titelfolie, neuem Teil, Zitat und Schlussfolie. Für die Layouts gelten vier Dinge:
 
 - Titel, Inhalt und Quelle beginnen auf Folien mit Inhalt möglichst an derselben Stelle (Vorschlag). So muss beim Wechsel niemand suchen.
-- Der Ring aus unserem Logo ist der einzige große Schmuck (Entscheidung D&#8209;091). Er steht nur auf Folien, die sonst fast leer sind (Vorschlag). Schrift liegt nie auf seinen Segmenten (Vorschlag).
+- Normalerweise ist der Ring aus unserem Logo der einzige große Schmuck (Entscheidung D&#8209;091). In der Variante sind es die Punkte und Streifen (Entscheidung D&#8209;091). Beides steht nur auf Folien, die sonst fast leer sind (Vorschlag), und nie hinter Schrift (Vorschlag).
 - Auf Folien mit Inhalt steht über dem Titel, zu welchem Teil des Vortrags sie gehören (Vorschlag). Links neben dem Namen des Teils liegt ein kurzer Streifen, der am Rand der Folie beginnt und rechts rund endet (Vorschlag).
 - Unten stehen die Foliennummer und der Name des Vereins (Vorschlag). „3&nbsp;von&nbsp;13“ sagt auch, wie viele Folien es gibt. Das hilft allen, die auf dem eigenen Gerät mitlesen. Bei einem neuen Teil steht dort nur die Nummer, auf Titelfolie und Schlussfolie nichts (Vorschlag).
 
@@ -106,7 +106,7 @@ Die Titelfolie sagt, worum es geht, wer spricht und bei welchem Anlass.
 
 In unserem Logo treten Punkte und Streifen durch die Öffnung des Rings nach außen, wie die Zeilen einer Liste. Auf der Titelfolie steht an dieser Stelle der Titel (Entscheidung D&#8209;091). Er hat die größte Schrift auf der Folie (Vorschlag). So lesen ihn alle zuerst.
 
-Der Name des Vereins steht hier als Text, nicht als Logo (Vorschlag). Denn im Logo steckt derselbe Ring noch einmal, und auf einer Folie steht [höchstens ein großes Motiv](/marke/motive#regeln-fur-alle-motive).
+Der Name des Vereins steht hier als Text, nicht als Logo (Entscheidung D&#8209;091). Denn im Logo steckt derselbe Ring noch einmal, und auf einer Folie steht [höchstens ein großes Motiv](/marke/motive#regeln-fur-alle-motive).
 
 Unter dem Titel ist Platz für eine Unterzeile (Vorschlag), im Beispiel „Wofür wir stehen“. In PowerPoint heißt dieses Feld „Untertitel“. Unter dem Anlass steht die Adresse, unter der deine Folien liegen (Vorschlag). So können alle von Anfang an auf dem eigenen Gerät mitlesen.
 
@@ -118,9 +118,9 @@ Diese Folie sagt, welcher Teil beginnt und wie viele es gibt.
 
 <figure class="example"><div class="example-stage"><img class="slide-picture" src="/slides/section.png" alt="In einem Ring steht „2 von 3 Teilen“, daneben „Wen Barrieren treffen“" width="720" height="405"></div><figcaption class="example-caption">Der Ring zählt vom oberen Ende links herum: Hellblau ist vorbei, Gelb beginnt jetzt, das dunklere Blau kommt noch.</figcaption></figure>
 
-Der Ring zeigt, wie weit der Vortrag ist (Entscheidung D&#8209;091). Dasselbe steht als Zahl im Ring (Vorschlag). Denn nicht alle Menschen können die Farben sehen oder unterscheiden.
+Der Ring zeigt, wie weit der Vortrag ist (Entscheidung D&#8209;091). Dasselbe steht als Zahl im Ring (Entscheidung D&#8209;091). Denn nicht alle Menschen können die Farben sehen oder unterscheiden.
 
-Die Vorlage bekommt Ringe für zwei, drei und vier Teile (Vorschlag). Bei mehr als vier Teilen hat der ganze Ring das dunklere Blau (Vorschlag). Dann zeigt nur die Zahl darin, wo du bist.
+Die Vorlage bekommt Ringe für zwei, drei und vier Teile (Vorschlag). Bei mehr als vier Teilen hat der ganze Ring das dunklere Blau (Vorschlag). Dann zeigt nur die Zahl darin, wo du bist. Die [Variante „Zeile für Zeile“](#variante-zeile-fur-zeile) zeigt bis zu sechs Teile (Vorschlag).
 
 **Platz:** höchstens zwei Zeilen mit je etwa 17&nbsp;Zeichen für den Namen des Teils (Vorschlag).
 
@@ -150,7 +150,7 @@ Das Bild füllt die ganze rechte Hälfte (Vorschlag). So ist es auch aus der let
 - Im unteren Achtel des Bildes ist nichts Wichtiges zu sehen (Vorschlag), denn dort können Untertitel liegen.
 - Unter dem Text ist Platz für eine Zeile mit der Bildunterschrift oder der Quelle des Bildes (Vorschlag).
 
-**Platz:** höchstens drei Zeilen mit je etwa 16&nbsp;Zeichen für den Titel, darunter höchstens vier Zeilen Text mit je etwa 25&nbsp;Zeichen (Vorschlag). Die Bildunterschrift hat höchstens etwa 35&nbsp;Zeichen (Vorschlag).
+**Platz:** höchstens drei Zeilen mit je etwa 16&nbsp;Zeichen für den Titel, darunter höchstens vier Zeilen Text mit je etwa 25&nbsp;Zeichen (Vorschlag). Die Bildunterschrift hat höchstens etwa 35&nbsp;Zeichen (Vorschlag). Der Teil des Vortrags über dem Titel hat höchstens etwa 42&nbsp;Zeichen, „Teil&nbsp;2:“ mitgezählt (Vorschlag).
 
 ### Diagramm
 
@@ -239,11 +239,80 @@ Daran orientieren wir uns bei Folien (Vorschlag). Unsere freie Fläche nimmt run
 
 Die Schlussfolie bleibt stehen, während Menschen Fragen stellen.
 
-<figure class="example"><div class="example-stage"><img class="slide-picture" src="/slides/closing.png" alt="„Teilhabe darf nicht an einem Bildschirm scheitern“, daneben unsere Bildmarke" width="720" height="405"></div><figcaption class="example-caption">Nur diese Folie zeigt die ganze Bildmarke (Vorschlag). Der Name des Vereins steht als Text daneben.</figcaption></figure>
+<figure class="example"><div class="example-stage"><img class="slide-picture" src="/slides/closing.png" alt="„Teilhabe darf nicht an einem Bildschirm scheitern“, daneben unsere Bildmarke" width="720" height="405"></div><figcaption class="example-caption">Beim Ring zeigt nur diese Folie die ganze Bildmarke (Entscheidung D&#8209;091). Der Name des Vereins steht als Text daneben.</figcaption></figure>
 
 Die Schlussfolie ist oft am längsten zu sehen. Deshalb stehen auf ihr deine wichtigste Aussage, unsere Website und unsere E-Mail-Adresse (Vorschlag). „Vielen Dank“ sagst du, es steht nicht auf der Folie (Vorschlag). Ganz unten steht noch einmal, wo deine Folien liegen (Vorschlag).
 
 **Platz:** höchstens drei Zeilen mit je etwa 17&nbsp;Zeichen für die Aussage (Vorschlag).
+
+## Variante „Zeile für Zeile“ {#variante-zeile-fur-zeile}
+
+In dieser Variante sieht man statt des Rings die Punkte und Streifen aus unserem Logo (Entscheidung D&#8209;091). Auf der Titelfolie sind es Punkte und Streifen, bei einem neuen Teil und bei einem Zitat nur Streifen (Entscheidung D&#8209;091).
+
+Die anderen sieben Layouts bleiben, wie sie sind (Vorschlag). Denn PowerPoint rundet die Enden von Balken nicht ab, und die Punkte aus dem Logo sind [keine Aufzählungszeichen](/marke/motive#abgerundete-streifen).
+
+<figure class="example"><div class="example-stage"><div class="demo-columns demo-columns-of-long-titles"><div class="demo-column"><p class="example-side-title">Titelfolie der Variante</p><img class="slide-picture" src="/slides/lines-title.png" alt="„Inklusion beginnt online“, rechts Punkte und Streifen, darunter das Logo" width="720" height="405"></div><div class="demo-column"><p class="example-side-title">Neuer Teil in der Variante</p><img class="slide-picture" src="/slides/lines-section.png" alt="Drei Teile, groß „2 Wen Barrieren treffen“ neben einem gelben Streifen" width="720" height="405"></div></div></div><figcaption class="example-caption">Auf der Titelfolie enden die Streifen erst am rechten Rand der Folie. Beginnt ein neuer Teil, hat jeder Teil links einen eigenen Streifen.</figcaption></figure>
+
+Nimm die Variante, wenn mindestens einer dieser Punkte zutrifft (Vorschlag):
+
+- Dein Vortrag hat fünf oder sechs Teile. Der Ring zählt nur bis vier.
+- Alle sollen bei jedem neuen Teil sehen, welche Teile vorbei sind und welche noch kommen. In langen Vorträgen und Schulungen wissen das dann auch alle, die später dazukommen.
+- Auf der Titelfolie muss unser Logo stehen, zum Beispiel weil ein Veranstalter es verlangt.
+- Du zeigst ein langes Zitat. Ohne Ring kann es fast so breit sein wie die Folie.
+
+Bleib beim Ring, wenn mindestens einer dieser Punkte zutrifft (Vorschlag):
+
+- Dein Vortrag ist kurz und hat keine Teile. Dann hat die Variante keinen Vorteil.
+- Im Titel steht ein Wort, das im Ring in eine Zeile passt, neben den Punkten aber nicht, zum Beispiel „Gleichstellungsgesetz“. Ein noch längeres Wort teilst du in beiden mit einem Bindestrich.
+- Dein Publikum soll bei einem neuen Teil wenig lesen. Beim Ring steht dort nur ein Name, in der Variante stehen alle.
+
+Trifft aus beiden Listen etwas zu, nimm den Ring (Vorschlag). Misch Ring und Variante nicht in einem Vortrag (Vorschlag).
+
+### Titelfolie mit Punkten und Streifen
+
+Hier steht das Logo mit unserem Namen (Entscheidung D&#8209;091).
+
+<figure class="example"><div class="example-stage"><img class="slide-picture" src="/slides/lines-title-long.png" alt="Titel „Das Barrierefreiheits-Stärkungsgesetz“ auf drei Zeilen neben den Punkten" width="720" height="405"></div><figcaption class="example-caption">Der Titel endet vor den Punkten. Das lange Wort hat einen Bindestrich, damit es auf zwei Zeilen passt.</figcaption></figure>
+
+Beim Ring steht auf der Titelfolie kein Logo. Denn der Ring fällt auch im kleinen Logo auf, und dann stünden zwei Ringe auf einer Folie. Punkte und Streifen stecken ebenfalls im Logo. Dort sind sie aber so klein, dass sie nicht wie ein zweites Motiv wirken.
+
+Der Alternativtext des Logos nennt den Verein (Vorschlag). Damit Screenreader ihn vorlesen, liegt das Logo auf der Folie selbst und nicht auf dem Layout (Vorschlag).
+
+Neben den Punkten passen in Schriftgröße 56 Wörter mit bis zu etwa 17&nbsp;Buchstaben in eine Zeile, im Ring auch längere. Ein zu langes Wort teilst du mit einem Bindestrich (Vorschlag), im Beispiel „Barrierefreiheits-Stärkungsgesetz“.
+
+**Platz:** zwei Zeilen mit je etwa 12&nbsp;Zeichen für den Titel in Schriftgröße 80 oder drei Zeilen mit je etwa 17&nbsp;Zeichen in 56 (Vorschlag).
+
+### Neuer Teil als Liste
+
+Alle Teile des Vortrags stehen untereinander, jeder mit seiner Nummer (Entscheidung D&#8209;091).
+
+<figure class="example"><div class="example-stage"><img class="slide-picture" src="/slides/lines-section-3-of-6.png" alt="Sechs Teile, größer „3 Was es verlangt“ neben einem gelben Streifen" width="720" height="405"></div><figcaption class="example-caption">Hellblau ist vorbei, Gelb beginnt jetzt, das dunklere Blau kommt noch. Der Teil, der beginnt, hat auch die größte Schrift.</figcaption></figure>
+
+Der Teil, der beginnt, hat die größte Schrift und den größten Streifen (Entscheidung D&#8209;091). So erkennt man ihn auch, wenn man die Farben nicht unterscheidet. Was vorbei ist, steht darüber, was noch kommt, darunter.
+
+Die Vorlage bekommt Listen für zwei bis sechs Teile (Vorschlag). Ab vier Teilen stehen sie dichter (Vorschlag). Ab fünf Teilen sind auch der Name und der Streifen des Teils, der beginnt, etwas kleiner (Vorschlag).
+
+Hat dein Vortrag mehr als sechs Teile, fass zuerst einige zusammen (Vorschlag). Geht das nicht, steht auf der Folie nur der Teil, der beginnt, und darunter zum Beispiel „Teil&nbsp;7 von&nbsp;9“ (Vorschlag).
+
+Beim Sprechen nennst du den Teil, der beginnt, und sagst in einem Satz, was vorbei ist und was noch kommt (Vorschlag, siehe [Was du zu jeder Folie sagst](/digital/vortraege#was-du-zu-jeder-folie-sagst)).
+
+**Platz:** höchstens etwa 42&nbsp;Zeichen für den Namen eines Teils (Vorschlag). Beim Teil, der beginnt, sind das zwei Zeilen, bei den anderen ist es eine.
+
+### Zitat mit Streifen
+
+Das Zitat beginnt weiter links als beim Ring (Entscheidung D&#8209;091). So passt mehr in eine Zeile.
+
+<figure class="example"><div class="example-stage"><div class="demo-columns demo-columns-of-long-titles"><div class="demo-column"><p class="example-side-title">Kurzes Zitat in der Variante</p><img class="slide-picture" src="/slides/lines-quotation.png" alt="„Nichts über uns ohne uns“, darunter ein gelber Streifen vor der Herkunft" width="720" height="405"></div><div class="demo-column"><p class="example-side-title">Längeres Zitat in der Variante</p><img class="slide-picture" src="/slides/lines-quotation-long.png" alt="„Menschen mit Behinderungen dürfen nicht benachteiligt werden“, drei Zeilen" width="720" height="405"></div></div></div><figcaption class="example-caption">Der gelbe Streifen führt zu der Zeile, in der steht, woher das Zitat kommt. Im Ring hätte das längere Zitat keinen Platz.</figcaption></figure>
+
+Vor der Zeile mit der Herkunft liegt ein gelber Streifen, der am linken Rand der Folie beginnt (Entscheidung D&#8209;091).
+
+**Platz:** drei Zeilen mit je etwa 17&nbsp;Zeichen in Schriftgröße 80 oder vier Zeilen mit je etwa 28&nbsp;Zeichen in 56 (Vorschlag).
+
+### Farben der Variante
+
+Die Streifen haben dieselben Farben wie die Segmente im Ring (Entscheidung D&#8209;091). Auf der Titelfolie sind sie von oben nach unten dunkler blau, hellblau und gelb (Entscheidung D&#8209;091). Die Farbwerte stehen unter [Folien auf Marineblau](#folien-auf-marineblau). Neu sind nur die Punkte. Sie sind <span class="color-sample" style="--sample: var(--dbf-color-brand-gray-light)">Hellgrau</span> `#e3e3e3` (Entscheidung D&#8209;091), auch in der dunklen Fassung (Vorschlag).
+
+<figure class="example"><div class="example-stage"><div class="demo-columns demo-columns-of-long-titles"><div class="demo-column"><p class="example-side-title">Titelfolie, dunkle Fassung</p><img class="slide-picture" src="/slides/dark-lines-title.png" alt="Dieselbe Titelfolie auf Blau 900, der oberste Streifen ist dunkler" width="720" height="405"></div><div class="demo-column"><p class="example-side-title">Neuer Teil, dunkle Fassung</p><img class="slide-picture" src="/slides/dark-lines-section.png" alt="Dieselben drei Teile auf Blau 900, der dritte Streifen ist dunkler" width="720" height="405"></div></div></div><figcaption class="example-caption">In der dunklen Fassung ändern sich nur der Hintergrund und die Streifen in dunklerem Blau.</figcaption></figure>
 
 ## Schriftgrößen
 
@@ -255,10 +324,10 @@ Alle Größen stehen in Punkt, wie in PowerPoint. Eine Folie ist dort 540&nbsp;P
 | Nummer eines Teils im Ring | 160, fett (Vorschlag) |
 | Titel des Vortrags | 80, bei langen Wörtern 56, fett (Vorschlag) |
 | Zitat | 80, bei längeren Sätzen 56, fett (Vorschlag) |
-| Name eines Teils, Aussage auf der Schlussfolie | 56, fett (Vorschlag) |
+| Name eines Teils, Aussage auf der Schlussfolie | 56, in einer Liste mit fünf oder sechs Teilen 40, fett (Vorschlag) |
 | Beispiele in einem Vergleich | 56, bei längeren Texten 40, normal (Vorschlag) |
 | Titel einer Folie, Satz zu einer Kennzahl | 40, fett (Vorschlag) |
-| Text, Stichwörter, Unterzeile der Titelfolie | 28, normal, Begriffe, Überschriften, Herkunft eines Zitats und Name des Vereins fett (Vorschlag) |
+| Text, Stichwörter, Unterzeile der Titelfolie, andere Teile in der Variante | 28, normal, Begriffe, Überschriften, Herkunft eines Zitats und Name des Vereins fett (Vorschlag) |
 | Diagramme, Tabellen, Angaben auf der Titelfolie, Adresse der Folien | 24, normal, wichtigster Wert, Kopfzeilen und Namen fett (Vorschlag) |
 | Quelle, Bildunterschrift, Foliennummer, Teil des Vortrags | 20, normal (Vorschlag) |
 
@@ -270,7 +339,7 @@ Alle Größen stehen in Punkt, wie in PowerPoint. Eine Folie ist dort 540&nbsp;P
 ### Zeilen und lange Wörter
 
 - Text mit mehreren Zeilen hat 150&#8239;% Zeilenabstand (Vorschlag). Das stellst du unter „Start“ und „Zeilenabstand“ ein: „Mehrfach“ und 1,25. Denn PowerPoint geht von der Zeilenhöhe der Schrift aus.
-- PowerPoint trennt Wörter am Zeilenende nicht. Passt ein langes Wort nicht in die Zeile, nimm ein anderes Wort oder setz einen Bindestrich (Vorschlag). Auf der Titelfolie betrifft das in Schriftgröße 80 schon „Gleichberechtigung“, in 56 erst Wörter wie „Barrierefreiheits&shy;stärkungs&shy;gesetz“.
+- PowerPoint trennt Wörter am Zeilenende nicht. Passt ein langes Wort nicht in die Zeile, nimm ein anderes Wort oder setz einen Bindestrich (Vorschlag). Auf der Titelfolie mit dem Ring betrifft das in Schriftgröße 80 schon „Gleichberechtigung“, in 56 erst Wörter wie „Barrierefreiheits&shy;stärkungs&shy;gesetz“. In der Variante betrifft es in 56 schon [Wörter mit mehr als etwa 17&nbsp;Buchstaben](#titelfolie-mit-punkten-und-streifen).
 - Steht in der letzten Zeile nur ein kurzes Wort, ersetz das Leerzeichen davor durch ein geschütztes Leerzeichen (Vorschlag). An dieser Stelle bricht die Zeile dann nicht mehr um. Kopier das geschützte Leerzeichen aus Word. Dort schreibst du es unter Windows mit <kbd>Strg</kbd>, <kbd>Umschalt</kbd> und <kbd>Leertaste</kbd>, auf dem Mac mit <kbd>Wahltaste</kbd> und <kbd>Leertaste</kbd>.
 
 ### Wie weit man die Schrift lesen kann
@@ -330,7 +399,7 @@ In der dunklen Fassung stehen diese Folien auf Blau 900, einem noch dunkleren Bl
 | --- | --- | --- |
 | Hintergrund | <span class="color-sample" style="--sample: var(--dbf-color-blue-800)">Marineblau</span> `#0d3f6b` | <span class="color-sample" style="--sample: var(--dbf-color-blue-900)">Blau 900</span> `#0a2c4b` |
 | Titel, Namen, Text und Links | <span class="color-sample" style="--sample: var(--dbf-color-neutral-0)">Weiß</span> `#ffffff` | <span class="color-sample" style="--sample: var(--dbf-color-neutral-0)">Weiß</span> `#ffffff` |
-| Unterzeile, Anlass, Zahl der Teile, Foliennummer und Name des Vereins | <span class="color-sample" style="--sample: var(--dbf-color-blue-100)">Blau 100</span> `#daeeff` (Vorschlag) | <span class="color-sample" style="--sample: var(--dbf-color-blue-100)">Blau 100</span> `#daeeff` (Vorschlag) |
+| Unterzeile, Anlass, Zahl der Teile, andere Teile in der Variante, Foliennummer und Name des Vereins | <span class="color-sample" style="--sample: var(--dbf-color-blue-100)">Blau 100</span> `#daeeff` (Vorschlag) | <span class="color-sample" style="--sample: var(--dbf-color-blue-100)">Blau 100</span> `#daeeff` (Vorschlag) |
 | Ruhige Segmente des Rings | <span class="color-sample" style="--sample: var(--dbf-color-brand-blue)">Blau</span> `#1d71b8` (Vorschlag) | <span class="color-sample" style="--sample: var(--dbf-color-blue-700)">Blau 700</span> `#11558e` (Vorschlag) |
 | Gelbe Segmente | <span class="color-sample" style="--sample: var(--dbf-color-brand-yellow)">Gelb</span> `#fcea10` | <span class="color-sample" style="--sample: var(--dbf-color-brand-yellow)">Gelb</span> `#fcea10` |
 | Segmente vergangener Teile | <span class="color-sample" style="--sample: var(--dbf-color-blue-300)">Blau 300</span> `#8cc4f0` (Vorschlag) | <span class="color-sample" style="--sample: var(--dbf-color-blue-300)">Blau 300</span> `#8cc4f0` (Vorschlag) |
@@ -365,7 +434,7 @@ Ein Screenreader liest auf einer Folie einen Platzhalter nach dem anderen vor. P
 ### Auf jeder Folie
 
 - Schreib nur in die Platzhalter des Layouts (Vorschlag). Textfelder, die du selbst einfügst, liest ein Screenreader zuletzt vor. In der Gliederungsansicht fehlen sie ganz.
-- Was fest auf dem Layout liegt, liest kein Screenreader vor. Das gilt für den Ring, das Logo, die Streifen und den Namen des Vereins unten auf der Folie. Deshalb steht der Name des Vereins auf Titelfolie und Schlussfolie in einem Platzhalter, ebenso die Nummer eines Teils im Ring (Vorschlag). Auf allen anderen Folien liegt der Name fest auf dem Layout (Vorschlag), damit ihn niemand immer wieder hört.
+- Was fest auf dem Layout liegt, liest kein Screenreader vor. Das gilt für den Ring, die Streifen, das Logo der Schlussfolie und den Namen des Vereins unten auf der Folie. Deshalb steht der Name des Vereins auf Titelfolie und Schlussfolie in einem Platzhalter, ebenso die Nummer eines Teils im Ring (Vorschlag). In der Variante „Zeile für Zeile“ nennt auf der Titelfolie nur das Logo den Verein. Es liegt deshalb auf der Folie selbst (Vorschlag). Beginnt in der Variante ein neuer Teil, steht die Nummer jedes Teils mit seinem Namen in einem Platzhalter (Vorschlag). Auf allen anderen Folien liegt der Name fest auf dem Layout (Vorschlag), damit ihn niemand immer wieder hört.
 - Eine Tabelle zeigt nur Daten, und ihre erste Zeile ist als Kopfzeile markiert (Vorschlag). Den Haken setzt du unter „Tabellenentwurf“ bei „Kopfzeile“.
 - Links sind unterstrichen und nennen ihr Ziel, zum Beispiel „Berliner Standards für PowerPoint“ statt „hier klicken“. Aus einer Adresse macht PowerPoint von selbst einen Link und färbt ihn. Auf Marineblau stellst du ihn danach auf Weiß um (Vorschlag).
 
@@ -375,7 +444,7 @@ Ein Screenreader liest auf einer Folie einen Platzhalter nach dem anderen vor. P
 - Die Datei hat einen Titel (Vorschlag). Du trägst ihn unter „Datei“ und „Informationen“ ein.
 - Für den Text ist Deutsch eingestellt, für englische Wörter Englisch (Vorschlag). Sonst spricht ein Screenreader sie falsch aus. Die Sprache stellst du unter „Überprüfen“ und „Sprache“ ein.
 - Die Nummer der Folie setzt PowerPoint ein. Wähl dafür unter „Einfügen“ den Befehl „Foliennummer“, setz den Haken bei „Foliennummer“ und wähl „Für alle übernehmen“. Die Gesamtzahl in „3&nbsp;von&nbsp;13“ schreibst du selbst dazu, wenn alle Folien fertig sind.
-- Bette die Schrift in jede Datei ein, die du weitergibst (Vorschlag). Denn Inter gehört nicht zu den Schriften, die Microsoft&nbsp;365 mitbringt. Unter Windows setzt du den Haken unter „Datei“, „Optionen“ und „Speichern“ bei „Schriftarten in Datei einbetten“. Wähl dort auch „Alle Zeichen einbetten“, damit andere die Folien bearbeiten können. Auf dem Mac steht der Haken in den Einstellungen von PowerPoint.
+- Bette die Schrift in jede Datei ein, die du weitergibst (Vorschlag). Denn Inter gehört nicht zu den Schriften, die Microsoft&nbsp;365 mitbringt. Unter Windows setzt du den Haken unter „Datei“, „Optionen“ und „Speichern“ bei „Schriftarten in Datei einbetten“. Wähl dort auch „Alle Zeichen einbetten“, damit andere die Folien bearbeiten können. Auf dem Mac steht der Haken in den Einstellungen von PowerPoint. PowerPoint im Browser zeigt laut Microsoft trotzdem eine andere Schrift.
 
 ### Reihenfolge beim Vorlesen
 
@@ -394,6 +463,8 @@ Die Berliner Standards raten, Kopf- und Fußzeilen nicht vorlesen zu lassen, wei
 | Zitat | Zitat, Herkunft, Foliennummer (Vorschlag) |
 | Vergleich | Titel, erste Hälfte, zweite Hälfte, Teil des Vortrags, Foliennummer (Vorschlag) |
 | Schlussfolie | Aussage, Verein und Adressen, Adresse der Folien (Vorschlag) |
+
+In der Variante „Zeile für Zeile“ kommt auf der Titelfolie zuletzt der Alternativtext des Logos (Vorschlag). Bei einem neuen Teil ist der Name des Teils, der beginnt, der Titel der Folie (Vorschlag). Man hört ihn deshalb zuerst, dann die anderen in ihrer Reihenfolge und zuletzt die Foliennummer (Vorschlag): „2&nbsp;Wen Barrieren treffen, 1&nbsp;Wo Barrieren stehen, 3&nbsp;Was dagegen hilft, 6&nbsp;von&nbsp;13“.
 
 Die Reihenfolge prüfst du unter „Überprüfen“, „Barrierefreiheit überprüfen“ und „Lesereihenfolgebereich“. Auf dem Mac gibt es diesen Bereich nur in neuen Versionen von PowerPoint. Fehlt er, öffne unter „Start“ und „Anordnen“ den „Auswahlbereich“. In dieser Liste steht ganz unten, was ein Screenreader zuerst vorliest.
 
@@ -432,6 +503,48 @@ Der Ring hat neun Segmente. Bei zwei Teilen bekommt der erste fünf und der zwei
 </div>
 </details>
 
+<details class="disclosure">
+<summary class="disclosure-title">Variante „Zeile für Zeile“ in Punkt</summary>
+<div class="disclosure-content">
+
+Rand und Spalten sind dieselben wie beim Ring (Vorschlag). Titel, Zitat und Angaben zur Person beginnen 48&nbsp;Punkt vom linken Rand der Folie, die Wörter neben einem Streifen in der dritten Spalte (Vorschlag).
+
+Alle Höhen zählen vom oberen Rand der Folie. Bei Punkten, Streifen und Logo gelten die Maße für die ganze Datei mit ihrem leeren Rand. Die Datei mit den Punkten ragt rechts 30&nbsp;Punkt über die Folie hinaus (Vorschlag).
+
+| Was | Stelle |
+| --- | --- |
+| Titel | endet bei 262&nbsp;Punkt und ist acht Spalten breit (Vorschlag) |
+| Unterzeile | beginnt bei 290&nbsp;Punkt und ist neun Spalten breit (Vorschlag) |
+| Angaben zur Person | beginnen bei 382&nbsp;Punkt (Vorschlag) |
+| Punkte und Streifen | beginnen bei 92&nbsp;Punkt, 638&nbsp;Punkt vom linken Rand der Folie, und sind 352&nbsp;Punkt breit (Vorschlag) |
+| Logo mit Namen | beginnt bei 411&nbsp;Punkt, 634,5&nbsp;Punkt vom linken Rand der Folie, und ist 286&nbsp;Punkt breit (Vorschlag) |
+| Zitat | endet bei 300&nbsp;Punkt (Vorschlag) |
+| Zahl der Teile ohne Liste | beginnt bei 340&nbsp;Punkt (Vorschlag) |
+
+Nimm für Punkte und Streifen die Datei aus dem Abschnitt [Abgerundete Streifen](/marke/motive#abgerundete-streifen) und lass ihre Form, wie sie ist (Vorschlag). Zwei der Streifen sind nicht ganz gerade. So ist unser Logo gezeichnet, und in dieser Größe sieht man es.
+
+Bei einem neuen Teil und bei einem Zitat beginnen die Streifen am linken Rand der Folie und enden rechts rund (Entscheidung D&#8209;091):
+
+| Streifen | Breite | Höhe |
+| --- | --- | --- |
+| Teil, der beginnt | 154&nbsp;Punkt (Vorschlag) | 84&nbsp;Punkt, bei fünf und sechs Teilen 60&nbsp;Punkt (Vorschlag) |
+| Andere Teile | 60&nbsp;Punkt (Vorschlag) | 44&nbsp;Punkt (Vorschlag) |
+| Herkunft eines Zitats | 154&nbsp;Punkt (Vorschlag) | 44&nbsp;Punkt (Vorschlag) |
+
+Bei einem Zitat liegt die Mitte des Streifens bei 388&nbsp;Punkt (Vorschlag). Die Mitte der ganzen Liste von Teilen liegt immer bei 268&nbsp;Punkt (Vorschlag). Wie dicht die Teile dort stehen, hängt davon ab, wie viele es gibt:
+
+| Teile | Von der Mitte eines Teils zur nächsten | Schriftgröße des Teils, der beginnt | Von der Nummer zum Namen |
+| --- | --- | --- | --- |
+| 2&nbsp;oder&nbsp;3 | 108&nbsp;Punkt (Vorschlag) | 56 (Vorschlag) | 48&nbsp;Punkt (Vorschlag) |
+| 4 | 88&nbsp;Punkt (Vorschlag) | 56 (Vorschlag) | 48&nbsp;Punkt (Vorschlag) |
+| 5 | 76&nbsp;Punkt (Vorschlag) | 40 (Vorschlag) | 36&nbsp;Punkt (Vorschlag) |
+| 6 | 60&nbsp;Punkt (Vorschlag) | 40 (Vorschlag) | 36&nbsp;Punkt (Vorschlag) |
+
+Neben dem Teil, der beginnt, sind es 20&nbsp;Punkt mehr (Vorschlag). Der Abstand von der Nummer zum Namen zählt vom linken Rand der Nummer. Er ist bei allen Teilen einer Folie gleich, damit die Namen genau untereinander beginnen (Vorschlag). Die anderen Teile stehen in Schriftgröße 28 (Vorschlag).
+
+</div>
+</details>
+
 ## Quellen
 
 - Mack und andere (2024): [„It's like Goldilocks:“ Bespoke Slides for Fluctuating Audience Access Needs](https://doi.org/10.1145/3663548.3675640){lang=en}. ASSETS 2024 – 17 Menschen mit verschiedenen Einschränkungen: im Vortrag wenig Text, danach viel; warum manche dunkle Folien brauchen.
@@ -444,6 +557,7 @@ Der Ring hat neun Segmente. Bei zwei Teilen bekommt der erste fünf und der zwei
 - Dataton (2018): [Choosing the right contrast ratio for your installation](https://newsandviews.dataton.com/choosing-the-right-contrast-ratio-for-your-installation){lang=en} – Kontrast an der Wand nach den Stufen des Verbands AVIXA.
 - Deutscher Gehörlosen-Bund (2021): [Empfehlungen für die Bereitstellung von Angeboten in Gebärdensprache in deutschen Medien <span class="file-link-details">(PDF, 1,5&#8239;MB)</span>](https://gehoerlosenbund.de/browser/4275/Empfehlungen_Bereitstellung_Angeboten_Gebaerdensprache_Medien.pdf){.file-link} – Platz, Ausschnitt und Hintergrund für die Person, die dolmetscht.
 - Microsoft (2026): [PowerPoint PDF Accessibility](https://learn.microsoft.com/en-us/office/pdf/powerpoint/powerpointpdfaccessibility){lang=en} – was aus Titeln, Abschnitten und Alternativtexten in einem PDF wird.
+- Microsoft (2026): [PowerPoint for the web](https://learn.microsoft.com/en-us/office365/servicedescriptions/office-online-service-description/powerpoint-online){lang=en} – welche Schriften PowerPoint im Browser zeigt.
 - WebAIM (2026): [The WebAIM Million](https://webaim.org/projects/million/){lang=en} – Zahlen im Beispiel für ein Diagramm.
 - Grotlüschen und andere (2019): [LEO 2018 – Leben mit geringer Literalität, Pressebroschüre <span class="file-link-details">(PDF, 2,6&#8239;MB)</span>](https://leo.blogs.uni-hamburg.de/wp-content/uploads/2022/09/LEO2018-Presseheft.pdf){.file-link}. Universität Hamburg – Zahl im Beispiel für eine Kennzahl.
 - Forschungsbericht „<span lang="en">Presentations: evidence for slides and talks</span>“ dieses Design-Systems (2026): alle Belege mit ihren Grenzen und unsere Rechnungen, `research/presentations.md`.

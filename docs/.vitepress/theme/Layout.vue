@@ -345,10 +345,25 @@ function noticeReturn({ state }: PopStateEvent): void {
   isReturning = state?.scrollPosition !== undefined
 }
 
+/**
+ * Remembers a page that people leave by a link of an example to its own section, such as a name of Tabs in a
+ * narrow column: the router leaves these links to the browser (`vp-raw`) and saves no place for them, so that
+ * „Zurück“ would lead to the top of the page. A script of the example that has shown the section in its place
+ * has already answered the click.
+ */
+function rememberExample(event: MouseEvent): void {
+  if (event.defaultPrevented || !(event.target instanceof Element)) return
+  const link = event.target.closest<HTMLAnchorElement>('.vp-raw a[href^="#"]')
+  if (!link) return
+  rememberPage(link.href, foldingNavigations())
+  history.replaceState({ ...history.state, scrollPosition: window.scrollY }, '')
+}
+
 /** Remembers each page that people leave by a link, and restores it when they come back. */
 function watchHistory(): void {
   // Before the router, which listens to the same event and begins to change the page at once.
   window.addEventListener('popstate', noticeReturn, { capture: true })
+  window.addEventListener('click', rememberExample)
   router.onBeforeRouteChange = (address) => {
     isReturning = false
     rememberPage(address, foldingNavigations())
@@ -357,8 +372,10 @@ function watchHistory(): void {
     // Somebody who goes back twice, faster than the pages arrive, has left the first of them again.
     const isLeft = normalize(new URL(address, location.href).pathname) !== normalize(location.pathname)
     if (!isReturning || isLeft) return
-    // The router scrolls once the page has changed.
+    // The router scrolls once the page has changed. It takes the top of a page for no place at all and leads to
+    // the section of the address there, a frame later.
     await nextTick()
+    if (history.state?.scrollPosition === 0 && location.hash) await new Promise(requestAnimationFrame)
     restorePage(foldingNavigations())
     isReturning = false
   }
@@ -434,6 +451,7 @@ onMounted(() => {
 })
 onUnmounted(() => {
   window.removeEventListener('popstate', noticeReturn, { capture: true })
+  window.removeEventListener('click', rememberExample)
   document.removeEventListener('focusin', showWholeEntry)
   document.removeEventListener('click', copyCode)
   document.removeEventListener('copy', copyAsPlainCode)

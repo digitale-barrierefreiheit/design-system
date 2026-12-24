@@ -208,7 +208,7 @@ Viele Menschen mit Screenreader lassen sich alle Links einer Seite als Liste anz
 | Link `neutral-0` auf dem betonten Band `blue-900` | dunkel | 14,2&#8239;:&#8239;1 | 7&#8239;:&#8239;1 (AAA) |
 | Link `anthracite` auf Papier `neutral-0` | Druck | 13,2&#8239;:&#8239;1 | 7&#8239;:&#8239;1 (AAA) |
 
-In Notices stehen Links wie auf dem ruhigen Band: hell 9,6 bis 9,9&#8239;:&#8239;1, dunkel 7,6&#8239;:&#8239;1, unter dem Mauszeiger hell 12,6 bis 13,1&#8239;:&#8239;1, dunkel 14,2&#8239;:&#8239;1. Die Unterstreichung hat die Farbe des Linktextes und damit denselben Kontrast.
+In Notices haben Links dieselben Farben wie auf dem ruhigen Band. Im hellen Modus erreichen sie 9,6 bis 9,9&#8239;:&#8239;1, im dunklen 7,4 bis 7,8&#8239;:&#8239;1. Unter dem Mauszeiger sind es im hellen Modus 12,6 bis 13,1&#8239;:&#8239;1, im dunklen 13,7 bis 14,5&#8239;:&#8239;1. Die Unterstreichung hat die Farbe des Linktextes und damit denselben Kontrast.
 
 Vom Text unterscheidet sich ein Link durch die Unterstreichung, nicht durch die Farbe. Blau 700 hebt sich vom Anthrazit des Textes nur mit 1,7&#8239;:&#8239;1 ab, im dunklen Modus Blau 300 vom Hellgrau mit 1,5&#8239;:&#8239;1. Ohne Unterstreichung müsste sich ein Link in der Helligkeit mindestens 3&#8239;:&#8239;1 vom Text abheben (Technik G183). Keine Linkfarbe erreicht zugleich 3&#8239;:&#8239;1 zum Anthrazit des Textes und 4,5&#8239;:&#8239;1 zu Weiß. Deshalb sind Links im Text bei uns immer unterstrichen. Nur solange ein Link den Fokus hat, umgibt ihn stattdessen der Fokusrahmen.
 

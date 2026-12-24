@@ -21,7 +21,7 @@
  * @module
  */
 import { expect, test, type Page } from '@playwright/test'
-import { checkCutOffEntries, checkEdgeLines, checkLastEntry, checkPlaceWhenTurned, checkReturn, checkReturnWithoutLink, checkTwoQuickReturns, checkWholeEntries, checkWidthChange } from './manual-navigation'
+import { checkCutOffEntries, checkEdgeLines, checkLastEntry, checkPlaceWhenTurned, checkReturn, checkReturnToExample, checkReturnWithoutLink, checkTwoQuickReturns, checkWholeEntries, checkWidthChange } from './manual-navigation'
 import { ROUTES } from './routes'
 import { TEXTS } from '../../docs/.vitepress/theme/page-return'
 
@@ -502,6 +502,8 @@ for (const { width, height } of [{ width: 1440, height: 600 }, { width: 320, hei
     expect(empty).toEqual([])
   })
 }
+
+test('„Zurück“ leads to the place of a link in an example and to the top of a page with a section in its address', ({ page }) => checkReturnToExample(page))
 
 test('two steps back, faster than the pages arrive, leave the focus in the window', ({ page }) => checkTwoQuickReturns(page))
 

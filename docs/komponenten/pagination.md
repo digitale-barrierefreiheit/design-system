@@ -9,7 +9,7 @@ platforms: [web, vue]
 
 <p class="lead">Eine Pagination ist eine Reihe von Links unter einer langen Liste, die auf mehrere Seiten verteilt ist, etwa unter Suchergebnissen. Mit „Nächste Seite“ und „Vorige Seite“ blätterst du weiter und zurück. Die Zahlen dazwischen führen direkt zu einer bestimmten Seite.</p>
 
-Status: Entwurf. Den Namen „Pagination“ hat der Verein im Dezember 2026 entschieden (Entscheidung D&#8209;084), den Balken unter der aktuellen Seite ebenfalls (Entscheidung D&#8209;090). Alles andere kann sich bis zur Prüfung durch den Verein noch ändern. Regeln, über die er noch nicht entschieden hat, tragen den Zusatz „(Vorschlag)“. Auch sie stehen in D&#8209;090. Die Beispiele sind noch Bilder, die man nicht bedienen kann.
+Status: Entwurf. Den Namen „Pagination“ hat der Verein im Dezember 2026 entschieden (Entscheidung D&#8209;084). Entschieden sind auch der Balken unter der aktuellen Seite und die Variante mit einem Kästchen (Entscheidung D&#8209;090). Alles andere kann sich bis zur Prüfung durch den Verein noch ändern. Regeln, über die er noch nicht entschieden hat, tragen den Zusatz „(Vorschlag)“. Auch sie stehen in D&#8209;090. Die Beispiele sind Bilder, die man nicht bedienen kann, denn ihre Links hätten kein Ziel.
 
 <figure class="example"><div class="example-stage" inert><div class="stack"><ul class="link-list"><li><a href="/marke/farben">Farben</a></li><li><a href="/marke/typografie">Typografie</a></li></ul><nav class="pagination" aria-label="Bild: Seiten der Suchergebnisse"><a class="pagination-previous" href="/komponenten/pagination?seite=4">Vorige Seite</a><ul class="pagination-list"><li><a href="/komponenten/pagination?seite=1"><span class="visually-hidden">Seite </span>1</a></li><li class="pagination-gap" aria-hidden="true">…</li><li><a href="/komponenten/pagination?seite=4"><span class="visually-hidden">Seite </span>4</a></li><li><a href="/komponenten/pagination?seite=5" aria-current="page"><span class="visually-hidden">Seite </span>5</a></li><li><a href="/komponenten/pagination?seite=6"><span class="visually-hidden">Seite </span>6</a></li><li class="pagination-gap" aria-hidden="true">…</li><li><a href="/komponenten/pagination?seite=12"><span class="visually-hidden">Seite </span>12</a></li></ul><a class="pagination-next" href="/komponenten/pagination?seite=6">Nächste Seite</a></nav></div></div><figcaption class="example-caption">Das Ende einer Seite mit Suchergebnissen, Seite 5 von 12. „…“ steht für Seiten, die hier fehlen.</figcaption></figure>
 
@@ -39,9 +39,24 @@ Die Pagination im Beispiel oben hat fünf Teile:
 
 ## Varianten
 
-Normalerweise liegt unter der Zahl der aktuellen Seite ein Balken. In einer Variante steht diese Zahl stattdessen in einem gefüllten Kästchen (Entscheidung D&#8209;090). Diese Variante ist noch nicht fertig.
+Die Zahl der aktuellen Seite steht über einem Balken oder in einem gefüllten Kästchen (Entscheidung D&#8209;090). In beiden Formen passt sich die Pagination an den Platz an.
 
-In beiden Formen passt sich die Pagination an den Platz an.
+### Balken oder Kästchen
+
+Normalerweise nimmst du den Balken (Entscheidung D&#8209;090). Auch unsere [Navigation](/komponenten/navigation) zeigt mit einem Balken, wo man gerade ist.
+
+<figure class="example"><div class="example-stage" inert><div class="stack"><ul class="link-list"><li><a href="/marke/farben">Farben</a></li><li><a href="/marke/typografie">Typografie</a></li></ul><nav class="pagination pagination-current-in-box" aria-label="Bild: Seiten der Suchergebnisse"><a class="pagination-previous" href="/komponenten/pagination?seite=4">Vorige Seite</a><ul class="pagination-list"><li><a href="/komponenten/pagination?seite=1"><span class="visually-hidden">Seite </span>1</a></li><li class="pagination-gap" aria-hidden="true">…</li><li><a href="/komponenten/pagination?seite=4"><span class="visually-hidden">Seite </span>4</a></li><li><a href="/komponenten/pagination?seite=5" aria-current="page"><span class="visually-hidden">Seite </span>5</a></li><li><a href="/komponenten/pagination?seite=6"><span class="visually-hidden">Seite </span>6</a></li><li class="pagination-gap" aria-hidden="true">…</li><li><a href="/komponenten/pagination?seite=12"><span class="visually-hidden">Seite </span>12</a></li></ul><a class="pagination-next" href="/komponenten/pagination?seite=6">Nächste Seite</a></nav></div></div><figcaption class="example-caption">Seite 5 von 12. Die Zahl der aktuellen Seite steht hier in einem gefüllten Kästchen statt über einem Balken.</figcaption></figure>
+
+Das Kästchen fällt stärker auf als der Balken. Auch das Design-System der britischen Regierung (GOV.UK) zeigt die aktuelle Seite in einem gefüllten Kästchen (siehe [Quellen](#quellen)).
+
+Wähle eine Form für die ganze Website: Alle Paginationen sehen gleich aus (Vorschlag). Das Kästchen ist sinnvoll, wenn mindestens einer dieser Punkte zutrifft (Vorschlag):
+
+- Viele Menschen springen in den Listen der Website zwischen den Seiten hin und her, etwa in einem Archiv. Dann soll besonders deutlich sein, wo sie gerade sind.
+- Die Website hat keine Navigation, in der ein Balken den aktuellen Eintrag zeigt.
+
+Stehen bei einer Liste auch [Toggle Buttons](/komponenten/toggle-button) oder ein [Segmented Button](/komponenten/segmented-button), etwa als Filter, bleibst du auf der ganzen Website beim Balken (Vorschlag). Denn bei diesen Buttons zeigt eine blaue Fläche, was eingeschaltet oder gewählt ist. Der [Umschalter für den hellen und dunklen Modus](/marke/farben#schalter-fur-den-hellen-und-dunklen-modus), der oben auf jeder Seite steht, zählt dabei nicht mit (Vorschlag).
+
+Für das Kästchen gibst du jeder Pagination die Zusatzklasse `.pagination-current-in-box` (Vorschlag).
 
 ### Welche Zahlen zu sehen sind
 
@@ -77,35 +92,39 @@ Eine Pagination ist höchstens so breit wie der Text der Seite (Vorschlag). Sons
 | Maß | Wert |
 | --- | --- |
 | Schrift | 18&#8239;px, so groß wie der Text der Seite |
-| Trefferfläche einer Zahl | mindestens 44&#8239;px breit und 52&#8239;px hoch (Vorschlag) |
+| Trefferfläche einer Zahl | mindestens 44&#8239;px breit und 52&#8239;px hoch, in einem Fenster unter 20&#8239;rem Breite mindestens 44&#8239;×&#8239;44&#8239;px (Vorschlag) |
 | Trefferfläche von „Vorige Seite“ und „Nächste Seite“ | mindestens 44&#8239;px hoch |
 | Abstand zwischen zwei Trefferflächen | mindestens 8&#8239;px |
 | Balken | 4&#8239;px stark, so breit wie die Trefferfläche der Zahl |
+| Kästchen | so groß wie die Trefferfläche der Zahl |
 | Linie | 1&#8239;px, 20&#8239;px über den Links |
 | Breite | höchstens 612&#8239;px, so breit wie der Text der Seite (Vorschlag) |
 
-Alles wächst mit der Schrift, nur die Linie bleibt 1&#8239;px stark. In einem Fenster, das schmaler ist als 20&#8239;rem, ist die Trefferfläche einer Zahl nur so breit wie nötig, mindestens 44&#8239;px (Vorschlag). So passen mehrere Zahlen in eine Zeile.
+Alles wächst mit der Schrift, nur die Linie bleibt 1&#8239;px stark. In einem Fenster unter 20&#8239;rem Breite ist die Trefferfläche einer Zahl nur so breit und so hoch wie nötig (Vorschlag). So passen mehrere Zahlen in eine Zeile, und das Kästchen wird nicht zu einem hohen Streifen.
 
 ## Zustände
 
 | Zustand | Aussehen |
 | --- | --- |
 | Normal | „Vorige Seite“ und „Nächste Seite“ sind unterstrichen wie Links im Text. Die Zahlen haben die Linkfarbe, aber keine Unterstreichung (Vorschlag). Neben lauter unterstrichenen Zahlen fiele der Balken der aktuellen Seite kaum auf. |
-| Zeiger darüber | Die Farbe ändert sich wie bei [anderen Links](/komponenten/link#zustande), und eine Zahl wird unterstrichen (Vorschlag). Nur bei Geräten mit Maus. |
+| Zeiger darüber | Die Farbe ändert sich wie bei [anderen Links](/komponenten/link#zustande), und eine Zahl wird unterstrichen (Vorschlag). Im Kästchen behält die Zahl ihre Farbe. Stattdessen wird das Kästchen im hellen Modus dunkler und im dunklen heller (Vorschlag). Nur bei Geräten mit Maus. |
 | Fokus | Der Fokusrahmen um die ganze Trefferfläche |
 | Aktuelle Seite | Die Zahl steht in Semibold in der Farbe der Überschriften und hat einen Balken (Entscheidung D&#8209;090). |
+| Aktuelle Seite im Kästchen | Die Zahl steht in Semibold und in Weiß auf dem Blau der Buttons, im dunklen Modus fast schwarz auf Hellblau (Entscheidung D&#8209;090). |
 | Besucht | Sieht aus wie vor dem Besuch (Vorschlag), wie in jeder Navigation (Entscheidung D&#8209;066). |
 | Nicht verfügbar, schreibgeschützt | Gibt es nicht (Vorschlag). Ein Link, der nirgendwohin führt, fehlt. |
 
 ### Mauszeiger und Fokus
 
-<figure class="example"><div class="example-stage" inert><div class="stack"><ul class="link-list"><li><a href="/marke/symbole">Symbole</a></li><li><a href="/marke/sprache">Sprache und Ton</a></li></ul><nav class="pagination" aria-label="Bild: Seiten der Suchergebnisse"><a class="pagination-previous" href="/komponenten/pagination?seite=2">Vorige Seite</a><ul class="pagination-list"><li><a class="demo-focus" href="/komponenten/pagination?seite=1"><span class="visually-hidden">Seite </span>1</a></li><li><a class="demo-pointer" href="/komponenten/pagination?seite=2"><span class="visually-hidden">Seite </span>2</a></li><li><a href="/komponenten/pagination?seite=3" aria-current="page"><span class="visually-hidden">Seite </span>3</a></li><li><a href="/komponenten/pagination?seite=4"><span class="visually-hidden">Seite </span>4</a></li></ul><a class="pagination-next" href="/komponenten/pagination?seite=4">Nächste Seite</a></nav></div></div><figcaption class="example-caption">„1“ hat den Fokus. „2“ sieht aus wie unter dem Mauszeiger.</figcaption></figure>
+<figure class="example"><div class="example-stage" inert><div class="stack"><ul class="link-list"><li><a href="/marke/symbole">Symbole</a></li><li><a href="/marke/sprache">Sprache und Ton</a></li></ul><nav class="pagination" aria-label="Bild: Seiten der Suchergebnisse"><a class="pagination-previous" href="/komponenten/pagination?seite=3">Vorige Seite</a><ul class="pagination-list"><li><a href="/komponenten/pagination?seite=1"><span class="visually-hidden">Seite </span>1</a></li><li><a class="demo-pointer" href="/komponenten/pagination?seite=2"><span class="visually-hidden">Seite </span>2</a></li><li><a class="demo-focus" href="/komponenten/pagination?seite=3"><span class="visually-hidden">Seite </span>3</a></li><li><a href="/komponenten/pagination?seite=4" aria-current="page"><span class="visually-hidden">Seite </span>4</a></li></ul></nav></div></div><figcaption class="example-caption">„2“ sieht aus wie unter dem Mauszeiger, „3“ hat den Fokus. „4“ ist die aktuelle Seite.</figcaption></figure>
+
+<figure class="example"><div class="example-stage" inert><div class="demo-columns"><nav class="demo-column stack pagination-current-in-box" aria-label="Bild: aktuelle Seite"><p class="example-side-title">Normal</p><ul class="pagination-list" role="list"><li><a href="/komponenten/pagination?seite=4" aria-current="page"><span class="visually-hidden">Seite </span>4</a></li></ul></nav><nav class="demo-column stack pagination-current-in-box" aria-label="Bild: aktuelle Seite unter dem Mauszeiger"><p class="example-side-title">Zeiger darüber</p><ul class="pagination-list" role="list"><li><a class="demo-pointer" href="/komponenten/pagination?seite=4" aria-current="page"><span class="visually-hidden">Seite </span>4</a></li></ul></nav><nav class="demo-column stack pagination-current-in-box" aria-label="Bild: aktuelle Seite mit dem Fokus"><p class="example-side-title">Fokus</p><ul class="pagination-list" role="list"><li><a class="demo-focus" href="/komponenten/pagination?seite=4" aria-current="page"><span class="visually-hidden">Seite </span>4</a></li></ul></nav></div></div><figcaption class="example-caption">Die aktuelle Seite im Kästchen: normal, unter dem Mauszeiger und mit dem Fokus.</figcaption></figure>
 
 ### Dunkler Modus, Kontrastmodi und Druck
 
-Im dunklen Modus sind die Links und der Balken hellblau (Blau 300), und die Zahl der aktuellen Seite ist fast weiß (Neutral 50).
+Im dunklen Modus sind die Links und der Balken hellblau (Blau 300), und die Zahl der aktuellen Seite ist fast weiß (Neutral 50). Ein Kästchen hat dasselbe Hellblau, und die Zahl darin ist fast schwarz (Neutral 950).
 
-In den Kontrastmodi von Windows haben Links und Symbole die Systemfarbe für Links, auch die Zahl der aktuellen Seite. Ihr Balken hat die Farbe für Text.
+In den Kontrastmodi von Windows haben Links und Symbole die Systemfarbe für Links, auch die Zahl der aktuellen Seite. Ihr Balken hat die Farbe für Text. Ein Kästchen bekommt die Hervorhebungsfarbe, und die Zahl darin steht in der Gegenfarbe dazu (Vorschlag).
 
 Auf Papier fehlt die Pagination (Vorschlag), denn dort kann niemand klicken. Nur die Beispiele dieser Seite werden gedruckt.
 
@@ -134,7 +153,7 @@ Auf Papier fehlt die Pagination (Vorschlag), denn dort kann niemand klicken. Nur
 
 ### Zielgröße
 
-Die Trefferfläche jeder Zahl ist mindestens 44&#8239;px breit und 52&#8239;px hoch (Vorschlag, Erfolgskriterium 2.5.5). Bis zur nächsten sind es 8&#8239;px. Kleine Zahlen, die eng beieinanderstehen, trifft man oft nicht.
+Die Trefferfläche jeder Zahl ist mindestens 44&#8239;×&#8239;44&#8239;px groß (Vorschlag, Erfolgskriterium 2.5.5). Bis zur nächsten sind es 8&#8239;px. Kleine Zahlen, die eng beieinanderstehen, trifft man oft nicht.
 
 ### Kontraste
 
@@ -146,6 +165,10 @@ Die Trefferfläche jeder Zahl ist mindestens 44&#8239;px breit und 52&#8239;px h
 | Aktuelle Seite `neutral-50` auf `neutral-950` | dunkel | 16,1&#8239;:&#8239;1 | 7&#8239;:&#8239;1 (AAA) |
 | Balken `blue` auf Weiß `neutral-0` | hell | 5,1&#8239;:&#8239;1 | 3&#8239;:&#8239;1 |
 | Balken `blue-300` auf `neutral-950` | dunkel | 9,4&#8239;:&#8239;1 | 3&#8239;:&#8239;1 |
+| Zahl `neutral-0` im Kästchen `blue-700` | hell | 7,7&#8239;:&#8239;1 | 7&#8239;:&#8239;1 (AAA) |
+| Zahl `neutral-950` im Kästchen `blue-300` | dunkel | 9,4&#8239;:&#8239;1 | 7&#8239;:&#8239;1 (AAA) |
+| Kästchen `blue-700` auf Weiß `neutral-0` | hell | 7,7&#8239;:&#8239;1 | 3&#8239;:&#8239;1 |
+| Kästchen `blue-300` auf `neutral-950` | dunkel | 9,4&#8239;:&#8239;1 | 3&#8239;:&#8239;1 |
 
 ### Angestrebte Erfolgskriterien
 
@@ -162,7 +185,8 @@ WCAG&nbsp;2.2: 1.3.1 Info und Beziehungen, 1.4.1 Benutzung von Farbe, 1.4.6 Kont
 | So | Nicht so |
 | --- | --- |
 | „Nächste Seite“ mit Symbol (Vorschlag) | Nur ein Winkel oder „»“ |
-| Die aktuelle Seite mit Balken und in Semibold (Vorschlag) | Die aktuelle Seite nur in einer anderen Farbe |
+| Die aktuelle Seite in Semibold, mit einem Balken oder in einem Kästchen (Entscheidung D&#8209;090) | Die aktuelle Seite nur in einer anderen Farbe |
+| Auf der ganzen Website dieselbe Form (Vorschlag) | Ein Balken bei den Suchergebnissen, ein Kästchen im Archiv |
 | Höchstens sieben Zahlen, mit Platz dazwischen (Vorschlag) | Zwölf kleine Zahlen dicht nebeneinander |
 | Auf der ersten Seite fehlt „Vorige Seite“ (Vorschlag) | Ein grauer Link „Vorige Seite“, der nirgendwohin führt |
 | Eine Liste mit 60 Einträgen auf einer Seite (Vorschlag) | Eine Liste mit 60 Einträgen auf sechs Seiten |
@@ -174,11 +198,12 @@ Die Klassen liegen im Paket `@digitale-barrierefreiheit/css`.
 | Klasse oder Attribut | Wirkung |
 | --- | --- |
 | `.pagination` | Auf `<nav>`: die Linie und die Anordnung der drei Teile, auf Papier unsichtbar |
+| `.pagination-current-in-box` (Vorschlag) | Zusatz an `.pagination`: Die Zahl der aktuellen Seite steht in einem gefüllten Kästchen statt über einem Balken. |
 | `aria-label` | Der Name der Navigation, etwa „Seiten der Suchergebnisse“ |
 | `.pagination-previous`, `.pagination-next` | Auf den Links „Vorige Seite“ und „Nächste Seite“. Das CSS zeichnet ihre Symbole. |
 | `.pagination-list` | Auf `<ul>`: die Zahlen in einer Reihe |
 | `.pagination-gap` | Auf dem `<li>` mit „…“, zusammen mit `aria-hidden="true"` |
-| `aria-current="page"` | Auf dem Link zur aktuellen Seite: Semibold und der Balken |
+| `aria-current="page"` | Auf dem Link zur aktuellen Seite: Semibold und der Balken oder das Kästchen |
 
 ```html
 <nav class="pagination"
@@ -229,11 +254,18 @@ Dieser Abschnitt beschreibt nur die Schnittstelle. Die Umsetzung entsteht in der
 ```
 
 ```ts
-const { label, page, pages, to } = defineProps<{
+const {
+  label,
+  page,
+  pages,
+  to,
+  currentInBox = false,
+} = defineProps<{
   label: string
   page: number
   pages: number
   to: (page: number) => string
+  currentInBox?: boolean
 }>()
 ```
 
@@ -243,6 +275,7 @@ const { label, page, pages, to } = defineProps<{
 | `page` | Prop | `number` | – | Pflicht. Die Nummer der aktuellen Seite. Die erste ist `1`. |
 | `pages` | Prop | `number` | – | Pflicht. Die Zahl der Seiten. Bei einer einzigen rendert die Komponente nichts (Vorschlag). |
 | `to` | Prop | `(page: number) => string` | – | Pflicht. Eine Funktion, die zu einer Nummer die Adresse der Seite liefert |
+| `currentInBox` | Prop | `boolean` | `false` | Mit `true` steht die Zahl der aktuellen Seite in einem gefüllten Kästchen statt über einem Balken (Entscheidung D&#8209;090). |
 
 Die Komponente entscheidet selbst, welche Zahlen zu sehen sind (Vorschlag). Die Links rendert [`DbfLink`](/komponenten/link#schnittstelle-vue-und-nuxt). Nach einem Seitenwechsel ohne Neuladen steht der Fokus auf der `<h1>` der neuen Seite (Vorschlag), wie nach einem Link in [`DbfNavigation`](/komponenten/navigation#schnittstelle-vue-und-nuxt).
 
@@ -256,6 +289,7 @@ Liegt `page` nicht zwischen 1 und `pages`, warnt die Komponente beim Entwickeln 
 | `--dbf-link-underline`, `--dbf-link-underline-hover`, `--dbf-link-underline-offset` | Unterstreichung der Links |
 | `--dbf-color-role-heading` | Aktuelle Seite |
 | `--dbf-color-role-ornament`, `--dbf-border-accent` | Farbe und Stärke des Balkens |
+| `--dbf-color-role-selected`, `--dbf-color-role-selected-hover`, `--dbf-color-role-on-selected` | Kästchen, auch unter dem Zeiger, und die Zahl darin |
 | `--dbf-color-role-text` | „…“ |
 | `--dbf-color-role-border` | Linie |
 | `--dbf-target-web`, `--dbf-target-web-floor` | Mindestgröße der Trefferflächen; die zweite für Zahlen in einem Fenster unter 20&#8239;rem |
@@ -272,7 +306,7 @@ Liegt `page` nicht zwischen 1 und `pages`, warnt die Komponente beim Entwickeln 
 
 ## Quellen
 
-- GOV.UK Design System (2026): [Pagination](https://design-system.service.gov.uk/components/pagination/){lang=en} – für Listen, bei denen die meisten nur die ersten Seiten brauchen; welche Zahlen zu sehen sind; nie von selbst nachladen; nach dem Filtern zurück zur ersten Seite.
+- GOV.UK Design System (2026): [Pagination](https://design-system.service.gov.uk/components/pagination/){lang=en} – für Listen, bei denen die meisten nur die ersten Seiten brauchen; welche Zahlen zu sehen sind; die aktuelle Seite in einem gefüllten Kästchen; nie von selbst nachladen; nach dem Filtern zurück zur ersten Seite.
 - Nielsen (2013): [Users’ Pagination Preferences and “View All”](https://www.nngroup.com/articles/item-list-view-all/){lang=en}. <span lang="en">Nielsen Norman Group</span> – die Möglichkeit, alle Einträge auf einer Seite zu sehen, half manchen und störte niemanden. Als Grenze nennt der Autor etwa 100 Einträge.
 - Holst (2016): [Infinite Scrolling, Pagination Or “Load More” Buttons?](https://www.smashingmagazine.com/2016/03/pagination-infinite-scrolling-load-more-buttons/){lang=en} <span lang="en">Smashing Magazine</span> – Tests des Baymard Institute mit Online-Shops: fast alle blätterten mit „Vorige“ und „Nächste“. Ein Button „Mehr laden“ schnitt dort besser ab als eine Pagination, aber nur, wenn „Zurück“ danach an dieselbe Stelle der Liste führt. Auf mehr als 90&#8239;% der untersuchten Websites mit einem solchen Button war das nicht so.
 - Neusesser (2022): [Infinite Scrolling: When to Use It, When to Avoid It](https://www.nngroup.com/articles/infinite-scrolling-tips/){lang=en}. <span lang="en">Nielsen Norman Group</span> – ungeeignet, wenn viele Menschen mit Einschränkungen die Website besuchen.

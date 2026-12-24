@@ -83,6 +83,7 @@ title: Über dieses Design-System
       <h2>Ein Handbuch, das sich selbst prüft</h2>
       <p>Dieses Handbuch ist mit den Bausteinen gebaut, die es beschreibt. Jede Seite wird automatisch auf Barrieren getestet: im hellen und im dunklen Modus, auf breiten und auf schmalen Bildschirmen.</p>
       <p>Das Design-System entsteht in Etappen. Nach jeder Etappe prüft der Verein das Ergebnis und entscheidet, was als Nächstes kommt.</p>
+      <p>Hinter vielen Regeln steht, ob der Verein sie schon beschlossen hat. „(Vorschlag)“ heißt: Er hat noch nicht darüber entschieden. „(Entscheidung …)“ heißt: Er hat so entschieden. Steht in der Klammer auch eine Nummer, findest du sie am Ende derselben Seite wieder. Dort führt ein Link zu den Gründen, auf Englisch.</p>
     </div>
   </div>
 </section>

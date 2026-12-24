@@ -5,6 +5,8 @@
  *   "Link `blue-700` auf Weiß `neutral-0`", shows the measured contrast of those two colors, rounded
  *   to one decimal. Rows that name a color in words are left to the swatch test and to the review;
  *   the colors of the roles come from tests/unit/contrast.spec.ts.
+ * - The page of the Notice: a row about all five surfaces shows the lowest and the highest contrast on them, and so do
+ *   the sentences of the pages about links and about the Error Summary.
  * - The colors of code samples on the page about typography: each row names a color role and shows,
  *   for light and dark mode, the hex value of the role and its contrast on the surface of code.
  *
@@ -69,6 +71,58 @@ describe('contrast tables of the component pages', () => {
   it.each(rows.map((row) => [`${row.page}: ${row.pairing}`, row] as const))('%s is the measured contrast', (_, row) => {
     const [foreground, background] = row.colors.map((name) => colors.get(name)!)
     expect(row.shown).toBe(written(wcagContrast(foreground, background)))
+  })
+})
+
+describe('the contrasts on the surfaces of notices', () => {
+  const KINDS = ['error', 'warning', 'info', 'success', 'important']
+  const table = readFileSync(new URL('notice.md', FOLDER), 'utf8')
+    .split('\n')
+    .map((line) => line.split('|').slice(1, -1).map((cell) => cell.trim()))
+    .filter(([pairing, mode]) => /Fläche/.test(pairing ?? '') && ['hell', 'dunkel'].includes(mode))
+
+  it('are found in both modes', () => {
+    expect(table.map(([, mode]) => mode)).toEqual(['hell', 'hell', 'hell', 'hell', 'dunkel', 'dunkel', 'dunkel', 'dunkel'])
+  })
+
+  it.each(table)('%s in %s mode: %s', (pairing, mode, shown) => {
+    const role = (name: string): string => tokens.roles[mode === 'hell' ? 'light' : 'dark'][`color.role.${name}`]
+    const names = [...pairing.matchAll(/`([a-z0-9-]+)`/g)].map(([, name]) => colors.get(name)!)
+    // One color on all five surfaces, or the color of each kind on its own, without „Wichtig“.
+    const contrasts =
+      names.length === 1
+        ? KINDS.map((kind) => wcagContrast(names[0], role(`${kind}-surface`)))
+        : KINDS.slice(0, -1).map((kind) => wcagContrast(role(kind), role(`${kind}-surface`)))
+    if (names.length > 1) expect(names).toEqual(KINDS.slice(0, -1).map(role))
+    expect(shown).toBe(`${written(Math.min(...contrasts))} bis ${written(Math.max(...contrasts))}&#8239;:&#8239;1`)
+  })
+
+  /** What a sentence says about a role on the surfaces of some kinds of notices, in light and in dark mode. */
+  const said = (role: string, kinds: string[]): string[] =>
+    ['light', 'dark'].map((mode) => {
+      const color = (name: string): string => tokens.roles[mode][`color.role.${name}`]
+      const contrasts = kinds.map((kind) => wcagContrast(color(role), color(`${kind}-surface`)))
+      const range = [Math.min(...contrasts), Math.max(...contrasts)].map(written)
+      return `${[...new Set(range)].join(' bis ')}&#8239;:&#8239;1`
+    })
+  const sentenceOf = (page: string, start: string): string =>
+    readFileSync(new URL(page, FOLDER), 'utf8')
+      .split('\n')
+      .find((line) => line.startsWith(start)) ?? ''
+
+  it('stand in the sentences about links in notices too', () => {
+    const [light, dark] = said('calm-link', KINDS)
+    const [lightPointed, darkPointed] = said('calm-link-hover', KINDS)
+    const sentence = sentenceOf('link.md', 'In Notices haben Links')
+    expect(sentence).toContain(`Im hellen Modus erreichen sie ${light}, im dunklen ${dark}.`)
+    expect(sentence).toContain(`Unter dem Mauszeiger sind es im hellen Modus ${lightPointed}, im dunklen ${darkPointed}.`)
+  })
+
+  it('stand in the sentence about the links of an Error Summary too', () => {
+    const [light, dark] = said('calm-link', ['error'])
+    expect(sentenceOf('error-summary.md', 'Text und Links haben')).toContain(
+      `mindestens ${light} im hellen und ${dark} im dunklen Modus`,
+    )
   })
 })
 

@@ -16,6 +16,7 @@ import { chromium } from '@playwright/test'
 import { grid } from './grid.mjs'
 import { draw, REPOSITORY } from './kit.mjs'
 import { layouts, STYLES } from './layouts.mjs'
+import { lineLayouts } from './lines.mjs'
 
 const FOLDER = REPOSITORY + 'docs/public/slides/'
 /** The slides that the page shows. The other ones are drawn too, so that the check sees them. */
@@ -33,14 +34,22 @@ const SHOWN = [
   'comparison',
   'sign-language',
   'closing',
+  'lines-title',
+  'lines-title-long',
+  'lines-section',
+  'lines-section-3-of-6',
+  'lines-quotation',
+  'lines-quotation-long',
   'grid',
 ]
 const pictures = Object.fromEntries(SHOWN.map((id) => [id, `${FOLDER}${id}.png`]))
-pictures['chart-dark'] = FOLDER + 'dark-chart.png'
+for (const id of ['chart', 'lines-title', 'lines-section'])
+  pictures[id + '-dark'] = `${FOLDER}dark-${id}.png`
 
 mkdirSync(FOLDER, { recursive: true })
 const browser = await chromium.launch()
-const wrong = await draw(browser, [...layouts('light'), ...layouts('dark'), grid], STYLES, pictures)
+const slides = ['light', 'dark'].flatMap((mode) => [...layouts(mode), ...lineLayouts(mode)])
+const wrong = await draw(browser, [...slides, grid], STYLES, pictures)
 await browser.close()
 
 try {

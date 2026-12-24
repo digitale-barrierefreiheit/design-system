@@ -2,7 +2,7 @@
  * What the scripts of the manual do with its two navigations, the chapter navigation and „Auf dieser Seite“,
  * and what every engine does in a way of its own (docs/komponenten/navigation.md, D-084): after „Zurück“ the
  * page is as people left it, with the focus in the window even where the link that they had followed is not
- * known any more; a navigation that holds the focus stays open when the window gets narrow, one that folds
+ * known any more, also after a link of an example that the router leaves to the browser; a navigation that holds the focus stays open when the window gets narrow, one that folds
  * leaves the text in its place, the Tab key shows every entry of a list that scrolls on its own whole, with
  * its bar and its focus ring, and the lines at its edges leave no trace where no entries follow. Chromium runs these checks in
  * navigation.e2e.spec.ts, the engines of Firefox and Safari in engines.e2e.spec.ts.
@@ -231,6 +231,69 @@ export async function checkReturnWithoutLink(page: Page): Promise<void> {
       `${name}: the Tab key goes on after the text`,
     ).toBe(true)
   }
+}
+
+/**
+ * Checks „Zurück“ on the page of the Tabs. In a narrow column the names of its example are links, which the
+ * browser follows without the router: people come back to the name and to its place, not to the top of the page.
+ * In a wide window a chosen name stands in the address: whoever leaves the page at its very top by a link comes
+ * back there, not to the section of that address.
+ *
+ * @param page - A page.
+ */
+export async function checkReturnToExample(page: Page): Promise<void> {
+  const place = (): Promise<number> => page.evaluate(() => window.scrollY)
+  const open = async (width: number, height: number): Promise<void> => {
+    await page.setViewportSize({ width, height })
+    await page.goto('about:blank')
+    await page.goto('/komponenten/tabs')
+    await settled(page)
+  }
+
+  const name = page.locator('.vp-raw a[href="#anleitung-android"]')
+  const section = page.locator('#anleitung-android')
+  for (const way of ['a click', 'the keyboard']) {
+    await open(390, 844)
+    const left = await name.evaluate((link) => {
+      const by = link.getBoundingClientRect().top - 300
+      window.scrollBy({ top: by, behavior: 'instant' })
+      return window.scrollY
+    })
+    expect(left, `${way}: the page was scrolled`).toBeGreaterThan(300)
+    if (way === 'a click') await name.click()
+    else {
+      await name.focus()
+      await page.keyboard.press('Enter')
+    }
+    await expect(page, way).toHaveURL(/#anleitung-android$/)
+    await expect.poll(place, `${way}: the section`).toBeGreaterThan(left + 50)
+    await expect(section, way).toBeInViewport()
+
+    await page.goBack()
+    await expect(page, way).not.toHaveURL(/#/)
+    await expectFocusInView(name, `a name in a narrow column, ${way}, „Zurück“`)
+    expect(Math.abs((await place()) - left), `${way}: how far from the place`).toBeLessThan(3)
+
+    await page.goForward()
+    await expect(page, way).toHaveURL(/#anleitung-android$/)
+    await expect(section, `${way}, „Vorwärts“`).toBeInViewport()
+  }
+
+  // High enough for the names of the first example without scrolling.
+  await open(1280, 1200)
+  await page.locator('#kontrast-ipad-tab').click()
+  await expect(page).toHaveURL(/#kontrast-ipad$/)
+  expect(await place(), 'the top of the page').toBe(0)
+  const link = page
+    .getByRole('navigation', { name: 'Auf dieser Seite', exact: true })
+    .getByRole('link', { name: 'Zustände', exact: true })
+  await link.click()
+  await expect(page).toHaveURL(/#zustande$/)
+  await expect.poll(place).toBeGreaterThan(300)
+  await page.goBack()
+  await expect(page).toHaveURL(/#kontrast-ipad$/)
+  await expectFocusInView(link, 'a chosen name at the top of the page, „Zurück“')
+  expect(await place(), 'the top of the page again').toBe(0)
 }
 
 /**

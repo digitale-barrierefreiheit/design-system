@@ -10,6 +10,8 @@
  * - The layouts are the same ten in the overview, in their descriptions and in the order for screen readers.
  * - Measures: sizes, places and rings are those with which scripts/slides/layouts.mjs draws the pictures. The plan of
  *   the room on the page about talks is the one that scripts/slides/room-plan.mjs draws.
+ * - The variant „Zeile für Zeile“: its measures are those of scripts/slides/lines.mjs, and with two to six parts every
+ *   stripe and every name has its room, whichever part begins.
  *
  * The sources of both calculations are in research/presentations.md, sections 3 and 4.
  *
@@ -18,7 +20,8 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { wcagContrast, wcagLuminance } from 'culori'
-import { MEASURES } from '../../scripts/slides/layouts.mjs'
+import { layouts, MEASURES } from '../../scripts/slides/layouts.mjs'
+import { lineLayouts, LINES, stripesOf } from '../../scripts/slides/lines.mjs'
 import { KEY, roomPlan } from '../../scripts/slides/room-plan.mjs'
 
 /** Resolved tokens as written by scripts/build-tokens.mjs. */
@@ -195,7 +198,7 @@ describe('the values for the time until there is a template', () => {
       ground: '### Folien auf Weiß',
     },
     'Text und Stichwörter': {
-      size: 'Text, Stichwörter, Unterzeile der Titelfolie',
+      size: 'Text, Stichwörter, Unterzeile der Titelfolie, andere Teile in der Variante',
       color: 'Text, Namen und Werte in Diagrammen',
       ground: '### Folien auf Weiß',
     },
@@ -354,10 +357,10 @@ describe('the measures of the page are those of its pictures', () => {
       ['Nummer eines Teils im Ring', [size.number]],
       ['Titel des Vortrags', [size.huge, size.large]],
       ['Zitat', [size.huge, size.large]],
-      ['Name eines Teils, Aussage auf der Schlussfolie', [size.large]],
+      ['Name eines Teils, Aussage auf der Schlussfolie', [size.large, LINES.names[5]]],
       ['Beispiele in einem Vergleich', [size.large, size.title]],
       ['Titel einer Folie, Satz zu einer Kennzahl', [size.title]],
-      ['Text, Stichwörter, Unterzeile der Titelfolie', [size.body]],
+      ['Text, Stichwörter, Unterzeile der Titelfolie, andere Teile in der Variante', [size.body]],
       ['Diagramme, Tabellen, Angaben auf der Titelfolie, Adresse der Folien', [size.label]],
       ['Quelle, Bildunterschrift, Foliennummer, Teil des Vortrags', [size.small]],
     ])
@@ -415,6 +418,170 @@ describe('the measures of the page are those of its pictures', () => {
     expect(plain).toContain('Bei zwei Teilen bekommt der erste fünf und der zweite vier')
     expect(plain).toContain('Bei drei Teilen bekommt jeder drei')
     expect(plain).toContain('bei vier Teilen der erste drei und die anderen je zwei')
+  })
+})
+
+describe('the variant „Zeile für Zeile“', () => {
+  const HEADING = '## Variante „Zeile für Zeile“ {#variante-zeile-fur-zeile}'
+  const section = PAGE.slice(PAGE.indexOf(`\n${HEADING}\n`)).split(/\n## /)[1]
+  const { margin, size, line: lineHeights, captions } = MEASURES
+  const { motif, widths, logo, places, stripes, steps, more, names, heights, numbers } = LINES
+  const [width, height] = MEASURES.page
+  /** How many parts a list can have. */
+  const lists = [2, 3, 4, 5, 6] as const
+  /** The numbers in a cell, also those with a decimal comma. */
+  const values = (cell: string): number[] =>
+    [...cell.matchAll(/\d+(?:,\d+)?/g)].map(([value]) => Number(value.replace(',', '.')))
+
+  it('says for each of its three layouts how much fits', () => {
+    const layouts = section.split(/^### /m).slice(1, 4)
+    expect(layouts.map((one) => one.split('\n')[0])).toEqual([
+      'Titelfolie mit Punkten und Streifen',
+      'Neuer Teil als Liste',
+      'Zitat mit Streifen',
+    ])
+    for (const one of layouts)
+      expect(one.match(/^\*\*Platz:\*\* .+\(Vorschlag\)/gm)).toHaveLength(1)
+  })
+
+  it('has the places with which its pictures are drawn', () => {
+    const rows = tableBelow('## Maße für die Vorlage', 2)
+    expect(rows.map(([what, cell]) => [what, values(cell)])).toEqual([
+      ['Titel', [places.talkEnd]],
+      ['Unterzeile', [places.subtitle]],
+      ['Angaben zur Person', [places.person]],
+      ['Punkte und Streifen', [motif.y, motif.x, motif.w]],
+      ['Logo mit Namen', [logo.y, logo.x, logo.w]],
+      ['Zitat', [places.quotationEnd]],
+      ['Zahl der Teile ohne Liste', [places.count]],
+    ])
+    const columns = (w: number) => (w + MEASURES.gutter) / (MEASURES.column + MEASURES.gutter)
+    expect(columns(widths.title)).toBeCloseTo(8)
+    expect(columns(widths.subtitle)).toBeCloseTo(9)
+    expect(rows[0][1]).toContain('acht Spalten breit')
+    expect(rows[1][1]).toContain('neun Spalten breit')
+    expect(LINES.begin).toBe(MEASURES.begin.title)
+    expect(PAGE).toContain('die Wörter neben einem Streifen in der dritten Spalte (Vorschlag)')
+    expect(PAGE).toContain(
+      `ragt rechts ${motif.x + motif.w - width}&nbsp;Punkt über die Folie hinaus`,
+    )
+    expect(PAGE).toContain(`liegt die Mitte des Streifens bei ${places.origin}&nbsp;Punkt`)
+    expect(PAGE).toContain(`von Teilen liegt immer bei ${places.list}&nbsp;Punkt`)
+  })
+
+  it('has the stripes with which its pictures are drawn', () => {
+    const rows = tableBelow('## Maße für die Vorlage', 3)
+    expect(rows.map(([what, ...cells]) => [what, ...cells.flatMap(values)])).toEqual([
+      ['Teil, der beginnt', stripes.now.w, stripes.now.h, heights[5]],
+      ['Andere Teile', stripes.other.w, stripes.other.h],
+      ['Herkunft eines Zitats', stripes.origin.w, stripes.origin.h],
+    ])
+    const shown = tableBelow('## Maße für die Vorlage', 4).flatMap(([parts, ...cells]) =>
+      values(parts).map((of) => [of, ...cells.flatMap(values)]),
+    )
+    expect(shown).toEqual(lists.map((of) => [of, steps[of], names[of], numbers[of]]))
+    // The table of stripes names one height for up to four parts, and one for five and six.
+    expect(lists.map((of) => heights[of])).toEqual([84, 84, 84, 60, 60])
+    expect(stripes.now.h).toBe(84)
+    expect(PAGE).toContain(
+      `Neben dem Teil, der beginnt, sind es ${more}&nbsp;Punkt mehr (Vorschlag)`,
+    )
+    expect(PAGE).toContain(`Die anderen Teile stehen in Schriftgröße ${size.body} (Vorschlag)`)
+  })
+
+  it('ends the title of a talk before the dots, a word space away from them', () => {
+    const file = readFileSync(
+      new URL('../../brand/motifs/dots-and-stripes.svg', import.meta.url),
+      'utf8',
+    )
+    const [left, , wide] = /viewBox="([^"]+)"/.exec(file)![1].split(' ').map(Number)
+    const dots = [...file.matchAll(/cx="([\d.]+)" cy="[\d.]+" r="([\d.]+)"/g)]
+    expect(dots).toHaveLength(4)
+    const first = Math.min(...dots.map(([, cx, r]) => Number(cx) - Number(r)))
+    const edge = motif.x + ((first - left) * motif.w) / wide
+    expect(edge - (margin + widths.title)).toBeGreaterThan(0.25 * size.huge)
+    // The stripes leave the slide: nobody sees where they end.
+    expect(motif.x + motif.w).toBeGreaterThan(width)
+  })
+
+  it('has room for the lines that the page names', () => {
+    const lines: Record<string, number> = { zwei: 2, drei: 3, vier: 4 }
+    const rooms = [...section.matchAll(/^\*\*Platz:\*\* (.+)$/gm)].map(([, room]) => room)
+    for (const [room, end, line] of [
+      [rooms[0], places.talkEnd, lineHeights.talk],
+      [rooms[2], places.quotationEnd, lineHeights.quotation],
+    ] as const) {
+      const counts = [...room.matchAll(/(zwei|drei|vier) Zeilen/g)].map(([, count]) => lines[count])
+      expect(counts).toHaveLength(2)
+      for (const [i, points] of [size.huge, size.large].entries())
+        expect(end - counts[i] * points * line, room).toBeGreaterThanOrEqual(margin)
+    }
+  })
+
+  /** Every list with every part that can begin. */
+  const cases = lists.flatMap((of) => Array.from({ length: of }, (_, i) => [i + 1, of] as const))
+
+  it.each(cases)('keeps part %i of %i and its neighbors clear of each other', (now, of) => {
+    const list = stripesOf(now, of)
+    expect(list.map(({ h }) => h)).toEqual(
+      list.map((_, i) => (i + 1 === now ? heights[of] : stripes.other.h)),
+    )
+    // The list stands in the middle, wherever its large stripe is.
+    expect((list[0].y + list.at(-1)!.y + list.at(-1)!.h) / 2).toBeCloseTo(places.list)
+    // Every stripe is about twice as high as the capitals beside it.
+    for (const [i, { h }] of list.entries())
+      expect(h / (0.727 * (i + 1 === now ? names[of] : size.body))).toBeCloseTo(2.1, 0)
+    expect(list[0].y).toBeGreaterThanOrEqual(margin)
+    expect(list.at(-1)!.y + list.at(-1)!.h).toBeLessThanOrEqual(captions)
+
+    // Capitals are 0.727 em high; they stand in the middle of a line, and what hangs below it takes 0.21 em more.
+    const middle = ({ y, h }: { y: number; h: number }) => y + h / 2
+    const line = names[of] > size.title ? lineHeights.talk : lineHeights.title
+    const half = (names[of] * (line + 0.727)) / 2
+    const own = middle(list[now - 1])
+    expect(own - half).toBeGreaterThanOrEqual(margin)
+    expect(own + half + 0.21 * names[of]).toBeLessThanOrEqual(captions)
+    for (const other of [list[now - 2], list[now]].filter(Boolean)) {
+      const room = Math.abs(middle(other) - own) - half - (size.body * 0.727) / 2
+      expect(room).toBeGreaterThanOrEqual(size.body)
+    }
+  })
+
+  /** The slides that begin a part, with what stands on them. */
+  const parts = lineLayouts('light').filter((slide) => /id="lines-section/.test(slide))
+
+  it('says how a screen reader reads a new part: the part that begins, the others in their order, the number', () => {
+    const heard = [...parts[0].matchAll(/<(h1|p) [^>]*>(?:<span[^>]*>(\d)<\/span>)?([^<]+)</g)].map(
+      ([, element, number, words]) => ({ element, words: number ? `${number} ${words}` : words }),
+    )
+    const [title, ...others] = [...heard].sort((a, b) => a.element.localeCompare(b.element))
+    expect([title.element, others.length]).toEqual(['h1', 3])
+    expect(PAGE.replaceAll('&nbsp;', ' ')).toContain(
+      `(Vorschlag): „${[title, ...others].map(({ words }) => words).join(', ')}“`,
+    )
+  })
+
+  it('begins all names of a list on one edge, also that of the part that begins', () => {
+    const edges = parts.map((slide) =>
+      [...slide.matchAll(/class="words" style="left:([\d.]+)px[^"]*padding-left:([\d.]+)px/g)].map(
+        ([, left, padding]) => Number(left) + Number(padding),
+      ),
+    )
+    expect(edges.map((list) => list.length)).toEqual([3, 3, 3, 2, 4, 5, 6, 6, 6, 0])
+    for (const list of edges) expect(new Set(list).size).toBeLessThanOrEqual(1)
+  })
+
+  it('shows at a new part the number of the slide alone, as the ring does', () => {
+    const rings = layouts('light').filter((slide) => /id="section/.test(slide))
+    expect([rings.length, parts.length]).toEqual([5, 10])
+    for (const slide of [...rings, ...parts]) {
+      expect(slide).toMatch(/<div class="footer"><p[^>]*>\d+ von \d+<\/p><\/div>/)
+      expect(slide).not.toContain('Digitale Barrierefreiheit')
+    }
+  })
+
+  it('keeps yellow far below a tenth of a slide', () => {
+    expect((stripes.now.w * stripes.now.h) / (width * height)).toBeLessThan(0.03)
   })
 })
 
