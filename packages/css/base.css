@@ -107,8 +107,10 @@
       @apply in-running-text:text-link-visited;
     }
 
-    &:hover {
-      @apply text-link-hover link-underline-hover;
+    @media (hover: hover) {
+      &:hover {
+        @apply text-link-hover link-underline-hover;
+      }
     }
   }
 

@@ -759,23 +759,29 @@ for (const [width, textSize, spacing, media] of [
       expect(stray, `${route}: lines of one row with a hairline`).toEqual([])
       expect(lazy, `${route}: rows that end inside a word after a hyphen of that word`).toEqual([])
       expect(torn, `${route}: symbols of several characters split`).toEqual([])
+      // Collected and compared once for each page: asked for each of 3,000 lines, `expect` alone took a
+      // minute.
+      const wrong: string[] = []
       for (const line of lines) {
         const [first, ...rest] = line.starts
-        const name = `${route}: „${line.text}“`
-        expect(Math.abs(line.code - line.indent * line.step), `${name}: code at ${line.code} px`).toBeLessThan(1)
-        expect(Math.abs(first - line.indent * line.step), `${name}: first row at ${first} px`).toBeLessThan(1)
-        expect(line.codeRow, `${name}: row of the first character`).toBe(0)
-        for (const row of rest) {
-          expect(Math.abs(row - (line.indent + 2) * line.step), `${name}: further row at ${row} px`).toBeLessThan(1)
-          expect(row, `${name}: further row right of the code`).toBeGreaterThan(line.code + line.step - 1)
+        const check = (isRight: boolean, what: string) => {
+          if (!isRight) wrong.push(`„${line.text}“: ${what}`)
         }
-        expect(line.mark.width, `${name}: hairline`).toBe('solid 1px')
+        check(Math.abs(line.code - line.indent * line.step) < 1, `code at ${line.code} px`)
+        check(Math.abs(first - line.indent * line.step) < 1, `first row at ${first} px`)
+        check(line.codeRow === 0, `first character on row ${line.codeRow + 1}`)
+        for (const row of rest) {
+          check(Math.abs(row - (line.indent + 2) * line.step) < 1, `further row at ${row} px`)
+          check(row > line.code + line.step - 1, `further row at ${row} px, not right of the code`)
+        }
+        check(line.mark.width === 'solid 1px', `hairline ${line.mark.width}`)
         // In the role of lines that must be seen, at least 3 : 1 (tests/unit/contrast.spec.ts).
-        expect(line.mark.color, `${name}: color of the hairline`).toBe(line.control)
-        expect(Math.abs(line.mark.left - (line.indent + 1) * line.step), `${name}: hairline at ${line.mark.left} px`).toBeLessThan(1)
-        expect(Math.abs(line.mark.height - rest.length * line.row), `${name}: height of the hairline`).toBeLessThan(2)
+        check(line.mark.color === line.control, `hairline in ${line.mark.color}`)
+        check(Math.abs(line.mark.left - (line.indent + 1) * line.step) < 1, `hairline at ${line.mark.left} px`)
+        check(Math.abs(line.mark.height - rest.length * line.row) < 2, `hairline ${line.mark.height} px high`)
         wrapped += 1
       }
+      expect(wrong, `${route}: lines that wrap`).toEqual([])
       // What assistive technology receives: no region of code.
       const cdp = await page.context().newCDPSession(page)
       const { nodes } = (await cdp.send('Accessibility.getFullAXTree')) as {

@@ -116,7 +116,7 @@ Darunter stehen die Cards untereinander. Dabei zählt die Breite der Liste, nich
 | Zustand | Card mit Link | Betonte Card und Card, die nur informiert |
 | --- | --- | --- |
 | Normal | Schatten 4&#8239;px tief, Rahmen 1&#8239;px in Grau | Mit Abstand Schatten 4&#8239;px tief, verbunden ohne Schatten |
-| Zeiger darüber | Schatten 8&#8239;px tief, der Rahmen 1&#8239;px in der Farbe der Links, der Titel in der Farbe für Links unter dem Mauszeiger und stärker unterstrichen | Keine Änderung |
+| Zeiger darüber | Schatten 8&#8239;px tief, der Rahmen 1&#8239;px in der Farbe der Links, der Titel in der Farbe für Links unter dem Mauszeiger und stärker unterstrichen. Nur bei Geräten mit Maus. | Keine Änderung |
 | Gedrückt | Schatten 8&#8239;px tief, der Rahmen 2&#8239;px breit in der Farbe der Links | Keine Änderung |
 | Fokus | Fokusrahmen um den Titel, Schatten 8&#8239;px tief, der Rahmen 2&#8239;px breit in der Farbe der Links | Kein Ziel der Tabulatortaste. Sie erreicht nur Links im Text der Card. |
 

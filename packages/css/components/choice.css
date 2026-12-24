@@ -225,7 +225,7 @@
      actions; a possibility that is not available stays as it is. Only on screens: a pointer that
      rests on a checked possibility while the page prints would otherwise draw its border and dot in
      the color of actions under a pointer, which is white on paper. */
-  @media screen and (forced-colors: none) {
+  @media screen and (hover: hover) and (forced-colors: none) {
     .field-choice:hover > :is(.field-checkbox, .field-radio):not(:disabled) {
       @apply border-text;
 
@@ -243,10 +243,10 @@
     }
 
     /* With more contrast (D-088) the border at rest is close to the color of text (1.6 : 1, in dark mode
-       1.3 : 1): there it also grows to twice its width, but not after a tap, where no pointer rests on it.
+       1.3 : 1): there it also grows to twice its width.
        Outward, as on a switch: inward the frame of a chosen radio button would almost touch its dot, and that
        of a checked checkbox would vanish in its fill. With the focus, the outline is the ring. */
-    @media (hover: hover) and (prefers-contrast: more) {
+    @media (prefers-contrast: more) {
       .field-choice:hover > :is(.field-checkbox, .field-radio):not(:disabled, :focus-visible) {
         outline: calc(2 * var(--dbf-border-control)) solid var(--dbf-color-role-text);
         outline-offset: calc(-1 * var(--dbf-border-control));
@@ -279,9 +279,14 @@
   }
 
   @media screen and (forced-colors: active) {
-    .field-choice:hover > :is(.field-checkbox, .field-radio):enabled,
     :is(.field-checkbox, .field-radio):enabled:focus-visible {
       border-color: Highlight;
+    }
+
+    @media (hover: hover) {
+      .field-choice:hover > :is(.field-checkbox, .field-radio):enabled {
+        border-color: Highlight;
+      }
     }
   }
 }

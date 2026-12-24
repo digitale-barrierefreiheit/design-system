@@ -363,8 +363,10 @@
       @apply text-link-visited;
     }
 
-    &:visited:hover {
-      @apply text-link-hover;
+    @media (hover: hover) {
+      &:visited:hover {
+        @apply text-link-hover;
+      }
     }
 
     @media print {

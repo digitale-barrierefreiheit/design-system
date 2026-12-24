@@ -2,6 +2,12 @@
 
 Findings of reviews that could recur, and the rules derived from them. Newest first. When a rule proves general, move it into `AGENTS.md`, a checklist or a test and note that here.
 
+## 2026-12-23 – What stays after a tap, and where a slow test spends its time
+
+- **What a page says about a device is tried on that device** (own check). The page of the Button says that touchscreens have no state „Zeiger darüber“. The CSS never asked for a pointer, and after a tap buttons, links and cards kept that look until people tapped something else. Every test had used a mouse. It came out only when the Pagination got a test that taps. Rule: a sentence about phones has a test with a touchscreen, and a new test of one component is tried on its neighbors too.
+- **A detour in one component points to a fault in what all share** (own check). The Pagination had set the color at rest a second time, so that a tap left nothing behind. The fault lay in the base styles, for every link. Rule: before a component works around something, ask who else has it, and mend it there; the detour goes.
+- **The time is measured before a slow test is rewritten** (own check). The test of wrapped code used 72 of its 120 seconds, and on a busy computer it ran out of time. The suspicion fell on elements that it adds to every sample in order to measure. Measured page by page, that took one second. The rest went into 49,000 calls of `expect`, sixteen for each line that wraps. Now the test collects what is wrong and compares it once for each page: ten seconds, with the same checks. Rule: before a slow test changes, measure where its time goes, and a test with thousands of values collects what is wrong instead of asking for each of them.
+
 ## 2026-12-23 – Tabs and Pagination (step 2 of batch 2b, part 2)
 
 - **Without a script is not the same as before the script** (those who build the library for Vue). The page promised that the section of the address shows before any script runs. The test had left the scripts out, and there it does. On a real page the scripts are still on their way, and Chrome and Safari wait for all of them before they say where the address leads. Rule: a promise about the time before a script runs is tested with a script that comes late.

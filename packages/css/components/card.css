@@ -126,9 +126,16 @@
        of links (D-072). The title takes the color of links under a pointer, and
        keeps its own otherwise. On screens only: on paper a card has no states. */
     @media screen {
-      &:has(.card-title a:is(:hover, :active, :focus-visible)) {
+      &:has(.card-title a:is(:active, :focus-visible)) {
         --dbf-card-shadow-depth: var(--dbf-shadow-offset-hover);
         border-color: var(--dbf-color-role-link);
+      }
+
+      @media (hover: hover) {
+        &:has(.card-title a:hover) {
+          --dbf-card-shadow-depth: var(--dbf-shadow-offset-hover);
+          border-color: var(--dbf-color-role-link);
+        }
       }
 
       /* While pressed and with the focus the frame grows to 2 px inside the card, where it moves
@@ -141,7 +148,7 @@
       /* With more contrast the frame at rest is already clear, and the color of links differs from it by
          only about 2 : 1: there the frame grows to 2 px under a pointer too. The ring around the title
          keeps the focus the stronger state. */
-      @media (prefers-contrast: more) {
+      @media (hover: hover) and (prefers-contrast: more) {
         &:has(.card-title a:hover) {
           outline: var(--dbf-border-control) solid var(--dbf-color-role-link);
           outline-offset: calc(-1 * var(--dbf-border-control));
@@ -269,10 +276,18 @@
       }
     }
 
-    .card-raised:has(.card-title a:is(:hover, :active, :focus-visible)) {
+    .card-raised:has(.card-title a:is(:active, :focus-visible)) {
       border-color: Highlight;
       outline: var(--dbf-border-control) solid Highlight;
       outline-offset: calc(-1 * var(--dbf-border-control));
+    }
+
+    @media (hover: hover) {
+      .card-raised:has(.card-title a:hover) {
+        border-color: Highlight;
+        outline: var(--dbf-border-control) solid Highlight;
+        outline-offset: calc(-1 * var(--dbf-border-control));
+      }
     }
   }
 }

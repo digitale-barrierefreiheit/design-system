@@ -1,8 +1,10 @@
 /**
  * Selectors that browsers drop: `:has()` cannot hold another `:has()`, and a rule with one is
  * dropped as a whole, without a warning – a container query for a row of toggle buttons and the
- * dividers after unavailable parts silently did nothing that way. Every style sheet of the CSS
- * package and the manual's own classes are checked; comments are left out.
+ * dividers after unavailable parts silently did nothing that way. And rules for a pointer that hold
+ * on a touchscreen too: browsers keep `:hover` on what somebody has tapped last, so every such rule
+ * stands in `@media (hover: hover)`. Every style sheet of the CSS package and the manual's own
+ * classes are checked; comments are left out.
  *
  * @module
  */
@@ -44,6 +46,35 @@ function nested(css: string): string[] {
   return found
 }
 
+/**
+ * Finds every rule for a pointer that does not ask whether the device has one. What holds only while no
+ * pointer rests on something (`:not(:hover)`) is no such rule.
+ *
+ * @param css - A style sheet.
+ * @returns The selectors of these rules, shortened.
+ */
+function unguarded(css: string): string[] {
+  const code = css.replace(/\/\*[\s\S]*?\*\//g, '')
+  const found: string[] = []
+  const around: string[] = []
+  let start = 0
+  for (let index = 0; index < code.length; index++) {
+    if (code[index] === ';') start = index + 1
+    else if (code[index] === '}') {
+      around.pop()
+      start = index + 1
+    } else if (code[index] === '{') {
+      const rule = code.slice(start, index).trim()
+      around.push(rule)
+      start = index + 1
+      const isForPointer = rule.replaceAll(':not(:hover)', '').includes(':hover')
+      if (isForPointer && !around.some((outer) => outer.includes('(hover: hover)')))
+        found.push(rule.slice(0, 100).replace(/\s+/g, ' '))
+    }
+  }
+  return found
+}
+
 describe('selectors', () => {
   it('finds the style sheets', () => {
     expect(SHEETS.length).toBeGreaterThan(5)
@@ -54,6 +85,18 @@ describe('selectors', () => {
       expect(nested(readFileSync(new URL(sheet, ROOT), 'utf8'))).toEqual([])
     })
   }
+
+  for (const sheet of SHEETS) {
+    it(`${sheet}: no look of a pointer on a touchscreen`, () => {
+      expect(unguarded(readFileSync(new URL(sheet, ROOT), 'utf8'))).toEqual([])
+    })
+  }
+
+  it('would find a rule for a pointer that does not ask for one', () => {
+    expect(unguarded('.a { &:hover { color: red; } }')).toEqual(['&:hover'])
+    expect(unguarded('@media (hover: hover) { .a { &:hover { color: red; } } }')).toEqual([])
+    expect(unguarded('.a:is(.b, :not(:hover)) > .c { color: red; }')).toEqual([])
+  })
 
   it('would find one', () => {
     expect(nested('.a:has(+ .b:not(:has(> .c))) {}')).toHaveLength(1)

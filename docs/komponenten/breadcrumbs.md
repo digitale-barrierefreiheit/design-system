@@ -63,7 +63,7 @@ Alles wächst mit der Schrift. Passt bei stark vergrößerter Schrift nur noch w
 | Zustand | Aussehen |
 | --- | --- |
 | Normal | Links in der Linkfarbe und unterstrichen (Vorschlag), wie im Text |
-| Zeiger darüber | Die Farbe ändert sich, und die Unterstreichung wird stärker, wie bei [anderen Links](/komponenten/link#zustande). |
+| Zeiger darüber | Die Farbe ändert sich, und die Unterstreichung wird stärker, wie bei [anderen Links](/komponenten/link#zustande). Nur bei Geräten mit Maus. |
 | Fokus | Der Fokusrahmen um die ganze Trefferfläche |
 | Aktuelle Seite | Der Name in der Textfarbe, ohne Unterstreichung |
 | Besucht | Sieht aus wie vor dem Besuch (Vorschlag), wie in jeder Navigation (Entscheidung D&#8209;066). |

@@ -26,11 +26,6 @@
     }
   }
 
-  /* The colors at rest stand here too, or a tap would leave the ones under a pointer of every link behind. */
-  .pagination a {
-    @apply text-link;
-  }
-
   .pagination-previous,
   .pagination-next {
     @apply flex items-center gap-2 w-fit min-h-(--dbf-target-web) link-underline;

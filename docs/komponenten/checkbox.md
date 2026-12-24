@@ -86,7 +86,7 @@ Wie ein Formular steht auch eine Gruppe nur auf dem Hintergrund der Seite, mit m
 | Zustand | Aussehen |
 | --- | --- |
 | Normal | Kästchen in der Farbe der Seite mit einem Rahmen in Neutral 600, im dunklen Modus Neutral 400 |
-| Zeiger darüber | Der Rahmen nimmt die Textfarbe an. Ist das Kästchen ausgewählt, wird seine Fläche dunkler: Blau 800, im dunklen Modus heller: Blau 200. Mit [mehr Kontrast](/marke/farben#mehr-kontrast) wird der Rahmen außerdem nach außen doppelt so breit (Vorschlag D&#8209;088). |
+| Zeiger darüber | Der Rahmen nimmt die Textfarbe an. Ist das Kästchen ausgewählt, wird seine Fläche dunkler: Blau 800, im dunklen Modus heller: Blau 200. Mit [mehr Kontrast](/marke/farben#mehr-kontrast) wird der Rahmen außerdem nach außen doppelt so breit (Vorschlag D&#8209;088). Nur bei Geräten mit Maus. |
 | Fokus | Der Fokusrahmen um das Kästchen, wie bei Buttons und Links: eine dunkle Linie mit gelbem Saum, im dunklen Modus umgekehrt. In den Kontrastmodi von Windows eine Linie in der Hervorhebungsfarbe des Systems, 2&#8239;px vom Kästchen entfernt (Entscheidung D&#8209;067). |
 | Ausgewählt | Fläche und Rahmen in der Farbe für Aktionen, Blau 700, im dunklen Modus Blau 300. Darin ein Häkchen in Weiß, im dunklen Modus in Neutral 950. |
 | Fehler | Leiste und Fehlermeldung an der Gruppe. Die Kästchen bleiben, wie sie sind. |
