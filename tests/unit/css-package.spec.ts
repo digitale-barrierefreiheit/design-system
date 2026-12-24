@@ -91,7 +91,8 @@ describe('the CSS package', () => {
   it('names its licence and brings the texts of all others', () => {
     const files = readdirSync(packed, { recursive: true, encoding: 'utf8' })
     const licence = readFileSync(join(packed, 'LICENSE.md'), 'utf8')
-    expect(licence).toContain(readFileSync(join(root, 'LICENSE'), 'utf8').split('\n').slice(4).join('\n').trim())
+    const mit = readFileSync(join(root, 'LICENSE'), 'utf8')
+    expect(licence).toContain(mit.slice(mit.indexOf('Permission is hereby granted')).trim())
     for (const [path] of licence.matchAll(/(?<=`)[\w./-]+\.txt(?=`)/g)) expect(files, path).toContain(path)
     // Every typeface has the text of its licence beside it.
     for (const font of files.filter((path) => path.endsWith('.woff2'))) {

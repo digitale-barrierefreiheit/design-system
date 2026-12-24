@@ -46,8 +46,8 @@ Audience of the association: German-speaking persons with disabilities, politics
   - Links open in the same tab; links to other websites carry the symbol and the hidden text „(externer Link)“ (D-052). File sizes in KB and MB with 1 KB = 1,024 bytes (D-053).
   - A library of Vue and Nuxt components grows in `../incl-vue` (D-083). It takes the CSS from the working tree of this repository and holds the scripts of components. Those who build it write them: decided for the navigation, proposed for all later components. The examples of the manual that need a script are its components, which the online build fetches from GitHub (see "The library of Vue components").
   - Besides components, the system specifies layouts – app frames, slides, print – each with the reasons for its layout (D-054).
-  - Slides and talks (D-091; decided are the look with the ring, a variant with the dots and stripes of the logo, „Zeile für Zeile“, a project of its own for all Microsoft 365 templates, `../office`, whose files come into a library „Vorlagen“, into the menu „Neu“ and into PowerPoint itself, each step after a yes of its own, and a font file with our l and I, used once it has worked on Windows and on a Mac; everything else is proposed): a slide accompanies somebody who speaks, and its title is a sentence. Ten layouts, light by default; Inter in Regular and Bold, 28 pt for text and never below 20; every word at 7 : 1. The ring stands on the title slide, at a new part and with a quotation, never behind words; in the variant dots and stripes take its place there, and the page says when to take it (proposed): five or six parts, everybody should see the whole talk at every part, our logo has to stand on the first slide, a long quotation. This repository says how slides look and why; files for PowerPoint and Word do not belong here. Where `../office` lies beside this repository, its `npm test` names the templates that a change of the tokens, of the logo or of `scripts/slides/` has made out of date: name them in the report.
-  - Licences (D-057, details in `README.md`): MIT for code – CSS, tokens and the outputs generated from tokens and symbols, the symbol manifest and the association's own symbols (also „Wichtig“, but no draft in `icons/proposals/`, proposed in D-080), the manual's build code and code samples, scripts and tests (`LICENSE`); CC BY 4.0 for the manual's texts and images, the research digests and the repository's documents (D-063); the logo, the word mark, the name and the motifs taken from the logo keep all rights reserved – only the ring in the CSS package may be used unchanged as part of the package (D-063), and the lines that the CSS itself draws after the foot of the speech bubble, beside a quotation and around a callout, are code under MIT like the rest (D-094; decided for the callout, proposed for the quotation). Material of others keeps its licence; Facit never leaves the computers that hold its licence (D-058).
+  - Slides and talks (D-091; decided are the look with the ring, a variant with the dots and stripes of the logo, „Zeile für Zeile“, a project of its own for all Microsoft 365 templates, `../office`, whose files come into a library „Vorlagen“, into the menu „Neu“ and into PowerPoint itself, each step after a yes of its own (PowerPoint itself last, proposed), and a font file with our l and I, used once it has worked on Windows and on a Mac; everything else is proposed): a slide accompanies somebody who speaks, and its title is a sentence. Ten layouts, light by default; Inter in Regular and Bold, 28 pt for text and never below 20; every word at 7 : 1. The ring stands on the title slide, at a new part and with a quotation, never behind words; in the variant dots and stripes take its place there, and the page says when to take it (proposed): five or six parts, everybody should see the whole talk at every part, our logo has to stand on the first slide, a long quotation. This repository says how slides look and why; files for PowerPoint and Word do not belong here. Where `../office` lies beside this repository, its `npm test` names the templates that a change of the tokens, of the logo or of `scripts/slides/` has made out of date: name them in the report.
+  - Licences (D-057, details in `README.md`): MIT for code – CSS, tokens and the outputs generated from tokens and symbols, the symbol manifest and the association's own symbols (also „Wichtig“, but no draft in `icons/proposals/`, proposed in D-080), the manual's build code and code samples, scripts and tests (`LICENSE`); CC BY 4.0 for the manual's texts and images, the research digests and the repository's documents (D-063); the logo, the word mark, the name and the motifs taken from the logo keep all rights reserved – only the ring in the CSS package may be used unchanged as part of the package (D-063), and the lines that the CSS itself draws after the foot of the speech bubble, beside a quotation and around a callout, are code under MIT like the rest (D-094). Nobody else speaks for the association or looks as if they were it: `LICENSE`, `brand/README.md`, `packages/css/LICENSE.md`, the README and the page „Lizenzen“ all say so and name what no licence covers (D-057, D-063, D-097). Material of others keeps its licence; Facit never leaves the computers that hold its licence (D-058).
 - `LESSONS.md` collects what reviews found and the rules derived from them. Read it before designing; extend it after every review round (see "Improving the system").
 
 ## Design quality
@@ -81,12 +81,12 @@ The association demands designs that a skilled human designer would make. Design
 ```text
 AGENTS.md            This file. CLAUDE.md only refers to it.
 README.md            Introduction for humans, with the licence section
-LICENSE              MIT licence text; what it covers, the CC BY 4.0 texts and the excluded brand:
-                     README.md, section „Licence“ (D-057)
+LICENSE              What the MIT licence does not cover, then its text (D-097); what belongs to each
+                     licence: README.md, section „Licence“ (D-057)
 ROADMAP.md           Milestones and status
 DECISIONS.md         Decision log (decided / proposed)
 LESSONS.md           Findings of reviews and the rules derived from them
-brand/               Original brand assets
+brand/               Original brand assets; README.md there says that all rights are reserved
   logo/              Logo files: the designer's originals for light surfaces (logo_light.svg,
                      logo-wordmark_light.svg), the dark versions with Blau 400 (D-042; the dark
                      originals stay in the git history) and the approved variants (D-041 – D-044);
@@ -95,7 +95,6 @@ brand/               Original brand assets
                      into build output, stored as secrets or committed encrypted (D-058)
   motifs/            Motifs cut from the original logo paths (ring, speech bubble, three dots, dots
                      and stripes); scripts/extract-motifs.mjs writes them
-  office/            Microsoft 365 templates as currently used (e.g. Briefpapier.docx)
 research/            Research digests with sources (English); website-findings.md collects findings
                      about the website for the handover in Milestone 4 (D-039); tools/ holds the
                      measurement and font scripts the digests used
@@ -149,7 +148,8 @@ docs/                VitePress manual (German) with a custom theme; theme/manual
 tests/               Unit tests: contrast of all color roles, symbols up to date, hex and contrast
                      values on the swatches of the manual, media queries of pictures rewritten for
                      the switch for light and dark mode, code samples that quote the CSS package,
-                     scripts of the pages that can stand together in one file,
+                     scripts of the pages that can stand together in one file, logo, name and
+                     motifs excluded in every licence text (D-097),
                      every word of a language in the color of keywords, contrast values in the
                      tables of the component pages and hex values of the colors of code, names of
                      tokens that the manual cites, which exist in CSS, Compose and SwiftUI, the tables
@@ -697,6 +697,8 @@ Agents work in loops that make the system and themselves better:
 5. **Learn**: add every finding that could recur as a rule to `LESSONS.md`; when a rule proves general, move it into this file, a checklist or a test.
 
 Ask the association whenever a finding needs a decision.
+
+This repository is public. What could help somebody to misuse the name, the accounts or the mail of the association never stands in it, not in the log or in a digest either: tell the association directly. A text about rights says what holds, never what was missing before.
 
 ## Git
 

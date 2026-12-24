@@ -36,4 +36,4 @@ Your markup then uses the classes of the design system, not the utilities of Tai
 
 ## Licence
 
-MIT for the CSS. The typefaces and the symbols from Tabler Icons have licences of their own, and all rights to the ring of the logo are reserved, except for its use in this package: see [LICENSE.md](LICENSE.md).
+MIT for the CSS. The typefaces and the symbols from Tabler Icons have licences of their own, and all rights to the ring of the logo are reserved, except for its use in this package: see [LICENSE.md](LICENSE.md). No use may look as if it came from the association or as if the association endorsed it.

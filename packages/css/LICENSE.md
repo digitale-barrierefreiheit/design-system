@@ -1,10 +1,10 @@
 # Licence of this package
 
-- **The CSS** with its design tokens and the association's own symbols: MIT License, see below. It includes the lines around a callout (`.callout`), which the CSS itself draws after the foot of the speech bubble in the logo.
+- **The CSS** with its design tokens and the association's own symbols: MIT License, see below. It includes the lines around a callout (`.callout`) and beside a quotation (`.quotation`), which the CSS itself draws after the foot of the speech bubble in the logo.
 - **Symbols from [Tabler Icons](https://tabler.io/icons)**: MIT License, `LICENSES/tabler-icons.txt`.
 - **The typefaces Inter and JetBrains Mono** in `fonts/`: SIL Open Font License, `fonts/inter/LICENSE.txt` and `fonts/jetbrains-mono/LICENSE.txt`.
 - **The ring of the logo**, `motifs/ring-outer.svg`, is not under the MIT License. You may use it and pass it on unchanged as part of this package, in the two components that show it: the emphasis band (`.band-emphasis`) and the loading button (`.button[aria-busy]`), also in work that is not the association's. Your work must not look as if it came from the association or as if the association endorsed it. Taken out of the package, all rights are reserved.
-- **The logo, the word mark, the name** „Digitale Barrierefreiheit e.V.“ **and all other motifs taken from the logo** are not licensed with this package. The association keeps all rights to them.
+- **The logo, the word mark, the name** „Digitale Barrierefreiheit e.V.“ **and all other motifs taken from the logo** are not licensed with this package. The association keeps all rights to them. No use of this package may look as if it came from the association or as if the association endorsed it.
 
 The manual explains this in German: <https://design.digitale-barrierefreiheit.org/lizenzen>.
 

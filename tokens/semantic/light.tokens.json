@@ -155,7 +155,7 @@
       },
       "ornament": {
         "$value": "{color.brand.blue}",
-        "$description": "Shapes from the logo next to text – kicker stripe, quotation line, list markers – the lines around a callout (D-094, proposed), and the bars that mark what is current: the page in the navigations. Those bars carry a state, and the lines around a callout show what belongs together, so the role keeps 3 : 1 on the background and on the calm surface (non-text, tests/unit/contrast.spec.ts)."
+        "$description": "Shapes from the logo next to text – kicker stripe, quotation line, list markers – the lines around a callout (D-094), and the bars that mark what is current: the page in the navigations. Those bars carry a state, and the lines around a callout show what belongs together, so the role keeps 3 : 1 on the background and on the calm surface (non-text, tests/unit/contrast.spec.ts)."
       },
       "ornament-text": {
         "$value": "{color.blue.700}",

@@ -5,9 +5,9 @@ description: Was andere aus diesem Design-System verwenden dürfen – Code und 
 
 # Lizenzen
 
-<p class="lead">Du darfst fast alles aus diesem Design-System verwenden: den Code, unsere Symbole, die Texte und die Bilder. Nur das Logo, der Name und die Motive aus dem Logo bleiben dem Verein vorbehalten.</p>
+<p class="lead">Du darfst fast alles aus diesem Design-System verwenden: den Code, unsere Symbole, die Texte und die Bilder. Nur das Logo, der Name und die Motive aus dem Logo bleiben dem Verein vorbehalten. Und niemand darf sich als unser Verein ausgeben.</p>
 
-Der Verein möchte, dass sich barrierefreie Gestaltung verbreitet. Deshalb hat er diese Lizenzen beschlossen (Entscheidung D&#8209;057). Diese Seite fasst sie in einfachen Worten zusammen. Verbindlich sind die Lizenztexte, die wir verlinken.
+Der Verein möchte, dass sich barrierefreie Gestaltung verbreitet. Deshalb hat er diese Lizenzen beschlossen (Entscheidung D&#8209;057). Diese Seite fasst sie in einfachen Worten zusammen. Verbindlich sind die Lizenztexte, die wir verlinken. Für Logo, Name und Motive und für alles, was im Namen des Vereins geschieht, gilt diese Seite.
 
 ## Code und eigene Symbole: <span lang="en">MIT-</span>Lizenz
 
@@ -44,11 +44,33 @@ An diesen Teilen behält der Verein alle Rechte:
 
 Das gilt auch, wenn das Logo oder ein Motiv in einem Bild dieses Handbuchs zu sehen ist, zum Beispiel auf den [Folien](/digital/praesentationen#alle-layouts-auf-einen-blick).
 
-Logo, Name und Motive zeigen, dass etwas vom Verein kommt. Wer für den Verein gestaltet, verwendet sie nach den Regeln auf den Seiten [Logo](/marke/logo) und [Motive aus dem Logo](/marke/motive). Alle anderen fragen den Verein vorher: [verein@digitale-barrierefreiheit.org](mailto:verein@digitale-barrierefreiheit.org). Den Namen des Vereins darfst du ohne zu fragen nennen, etwa als Quelle. Deine Arbeit darf aber nicht so wirken, als käme sie vom Verein oder als würde er sie empfehlen.
+Logo, Name und Motive zeigen, dass etwas vom Verein kommt. Wer für den Verein gestaltet, verwendet sie nach den Regeln auf den Seiten [Logo](/marke/logo) und [Motive aus dem Logo](/marke/motive). Dazu gehörst du, wenn der Verein dich darum gebeten hat (Entscheidung D&#8209;097). Alle anderen fragen den Verein vorher: [verein@digitale-barrierefreiheit.org](mailto:verein@digitale-barrierefreiheit.org). Nennen darfst du den Verein ohne Erlaubnis, etwa als Quelle.
 
-Das Symbol „Wichtig“ ist nach der Sprechblase gezeichnet, aber ein Symbol wie die anderen. Es steht unter der <span lang="en">MIT-</span>Lizenz. Dasselbe gilt für die Linien, mit denen das CSS-Paket den Fuß der Sprechblase nachzeichnet: um einen [Callout](/komponenten/callout) (Entscheidung D&#8209;094) und neben Zitaten (Vorschlag D&#8209;094).
+Das Symbol „Wichtig“ ist nach der Sprechblase gezeichnet, aber ein Symbol wie die anderen. Es steht unter der <span lang="en">MIT-</span>Lizenz. Dasselbe gilt für die Linien, mit denen das CSS-Paket den Fuß der Sprechblase nachzeichnet: um einen [Callout](/komponenten/callout) und neben Zitaten (Entscheidung D&#8209;094).
 
 Das CSS-Paket zeigt den Ring aus dem Logo an zwei Stellen: im betonten Band (`.band-emphasis`) und im Button, während er lädt (`aria-busy`). Dieser Ring steht nicht unter der <span lang="en">MIT-</span>Lizenz. Du darfst ihn trotzdem als Teil des Pakets verwenden und weitergeben, auch wenn du nicht für den Verein gestaltest. Dabei muss seine Datei unverändert bleiben, und der Ring darf nur an diesen beiden Stellen erscheinen (Entscheidung D&#8209;063). Außerhalb des Pakets bleibt der Ring dem Verein vorbehalten wie alle Motive.
+
+## Im Namen des Vereins spricht nur der Verein {#im-namen-des-vereins}
+
+Unsere Lizenzen gelten für Code, Symbole, Texte und Bilder. Keine davon erlaubt dir, als unser Verein aufzutreten. Deine Arbeit darf nicht so wirken, als käme sie vom Verein oder als würde er sie empfehlen (Entscheidung D&#8209;063). Behaupte auch nie, dass wir etwas gesagt haben, wenn das nicht stimmt (Entscheidung D&#8209;097).
+
+Nur mit unserer Erlaubnis darfst du:
+
+- unter unserem Namen auftreten (Entscheidung D&#8209;097), etwa mit einer Website, einer E-Mail-Adresse oder einem Profil in sozialen Medien
+- in unserem Namen sprechen oder handeln (Entscheidung D&#8209;097), etwa Briefe schreiben, Verträge schließen oder um Geld, Daten oder Unterschriften bitten
+- sagen, dass wir deine Arbeit geprüft haben oder empfehlen (Entscheidung D&#8209;097)
+
+Auch ohne Erlaubnis darfst du:
+
+- den Verein nennen, etwa als Quelle
+- über den Verein berichten und ihn wörtlich zitieren, wenn du die Quelle nennst (Entscheidung D&#8209;097)
+- sagen, dass du unser CSS-Paket verwendest (Entscheidung D&#8209;097)
+
+Baust du mit unserem CSS-Paket eine eigene Website, sollte dort stehen, wem sie gehört: mit Namen und, wenn vorhanden, mit Logo (Entscheidung D&#8209;097). So hält sie niemand für unsere.
+
+Veränderst du einen Text oder ein Bild von uns, schreib das dazu. Auf unseren Wunsch entfernst du auch unseren Namen, soweit das geht. Beides verlangt die Lizenz <span lang="en">CC&nbsp;BY</span>&nbsp;4.0.
+
+Bist du nicht sicher, ob etwas wirklich vom Verein kommt? Dann schreib uns (Entscheidung D&#8209;097): [verein@digitale-barrierefreiheit.org](mailto:verein@digitale-barrierefreiheit.org). Welche Profile in sozialen Medien uns gehören, steht im [Impressum unserer Website](https://digitale-barrierefreiheit.org/legal-notice). Schreib uns bitte auch, wenn jemand unseren Namen oder unser Logo missbraucht (Entscheidung D&#8209;097).
 
 ## Was von anderen stammt
 
