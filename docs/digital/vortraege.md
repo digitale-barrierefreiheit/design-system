@@ -8,7 +8,7 @@ outline: [2, 3]
 
 <p class="lead">Einem guten Vortrag können auch Menschen folgen, die dich nicht hören oder die Folien nicht sehen. Hier steht, was du vorher, beim Sprechen und danach dafür tust.</p>
 
-Wie die Folien selbst aussehen, steht auf der Seite [Präsentationen](/digital/praesentationen).
+Wie die Folien selbst aussehen, steht auf der Seite [Präsentationen](/digital/praesentationen). Kommen deine Folien aus LaTeX, lies auch [Was bei Vorträgen mit LaTeX anders ist](/digital/latex#was-bei-vortragen-anders-ist).
 
 Über die Regeln, die nur auf dieser Seite stehen, hat der Verein noch nicht entschieden. Sie tragen den Zusatz „(Vorschlag)“ und stehen gesammelt im Vorschlag D&#8209;091. Regeln aus anderen Kapiteln gelten hier so, wie sie dort stehen.
 

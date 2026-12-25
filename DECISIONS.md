@@ -49,6 +49,7 @@ Since 2026-12-22 the components carry English names (D-076). Older entries keep 
 | D-093 | 2026-12-23 | proposed by the agent (tables that list records: the cell that names a record, how stacked rows look, columns that begin at the same places, and tables that take the Tab key only while they scroll); partly decided by the association on 2026-12-24 (3 where rows stack, the name heads the record); the other items open |
 | D-094 | 2026-12-23 | proposed by the agent in batch 2b of M2 (Dialog, Popover, Tooltip, Callout, no Toast, and „Rückgängig machen“ in a Notice); partly decided by the association on 2026-12-24 (1 a question only before what nobody can bring back, 3 no cross in a dialog, one as a variant, and the action before „Abbrechen“, 6 no closing by a click beside it, 8 in the middle on a phone, at the lower edge as a variant, 15 the shadow of a popover, 24 the callout with the foot of our speech bubble, whose lines everybody may use with our CSS, like the line beside quotations, 26 the notice in the place of a deleted entry, 27 no toast on websites, 28 switches and segmented buttons in a popover); the other items open |
 | D-095 | 2026-12-24 | decided by the association on 2026-12-24 (a hint of their color for notices in dark mode; in the manual more space above a chapter and less above its parts; marks such as „(Vorschlag)“ gray and smaller, with a list of the decisions at the end of each page), built on the same day; what the pictures did not show is proposed; open: whether notices get a frame for people who have asked for more contrast |
+| D-096 | 2026-12-24 | decided by the association on 2026-12-24 (a LaTeX template for documents and talks beside those for Microsoft 365, in a public repository of its own, `../tex`, with its manuals and samples as a release that the manual links to; the licences of this repository; CMYK for print shops that ask for it); the ZIP file with its fixed names, how documents look until Milestone 3 and what differs when people give a talk from a PDF file are proposed |
 | D-097 | 2026-12-24 | proposed by the agent (who may speak for the association, and licence texts that name what they do not cover first); answers a question of the association about D-057; decided by the association on 2026-12-25, as proposed |
 
 ## Decided
@@ -1674,3 +1675,29 @@ So our own words say it wherever somebody may look: in the README, on the page �
    - *The list* is written by the build, from the numbers on the page and the titles in this file, and leads to the entries on GitHub. The numbers are semibold, and German words in the titles take a German voice. On paper the address of this file stands there too. A page without numbers has no list. The page „Über dieses Design-System“ says what a mark means and where the list stands.
 
 **Open:** whether notices get a frame for people who have asked for more contrast. Their surfaces differ from the page by only 1.17 to 1.23 : 1 there, while every card gets a frame.
+
+### D-096 The LaTeX template
+
+**Decided by the association on 2026-12-24,** after it had seen the class for documents with its sample and its manuals:
+
+1. **There is a LaTeX template beside those for Microsoft 365,** for everybody who works with LaTeX: the class `dbfdoc` for documents and the class `dbftalk` for talks ("please add the library/template for presentations built with latex"). PowerPoint stays the usual tool for slides ("For slide shows / presentations the PowerPoint template will be the most used template").
+2. **It lives in a public repository of its own,** [digitale-barrierefreiheit/tex](https://github.com/digitale-barrierefreiheit/tex), the folder `../tex` beside this one. The manual says the basics on one page; everything else stands there ("people using LaTeX will find basic information in the design system and details in this repository").
+3. **Its manuals and samples are published as a release on GitHub, and the manual links to them** ("Manuals and Samples should be published as GitHub release on the repositories page, so design system can link to it").
+4. **The licences of this repository apply there too** (D-057, D-063, D-097). Facit is not part of the template (D-058), and whoever does not have it sets documents in Inter (D-025). Documents that nobody prints are set in Inter in any case (D-002).
+5. **For print shops that ask for it, the template also writes CMYK as PDF/X-4,** with the ink values of the page „Farben“, which are provisional (D-050). Black and gray text is printed in black ink only, although that page mixes anthracite from four inks.
+
+How it follows this repository: `scripts/build-assets.lua` there reads the tokens, the ink values on the page „Farben“, the logo, the motifs, the symbols and the measures of the slides in `scripts/slides/`. When one of them has changed here, somebody runs that script and publishes a new release. `dbftalk` draws the ten layouts of D-091 in both sets, and since version 0.2.0 in both looks, with the ring and „Zeile für Zeile“, so what is proposed there is proposed for it too. The template carries the logo and the motifs, so its `LICENSE`, its README, its manuals and the folder of these files say what ours say since D-097.
+
+**Proposed:**
+
+6. **The whole template is in the release too, as a ZIP file, and the links always lead to the latest release.** So these names never change: `dbf-latex.zip`, `handbuch.pdf`, `manual.pdf`, `musterdokument.pdf` and `mustervortrag.pdf`.
+7. **Until the association decides in Milestone 3 how documents look (D-054), `dbfdoc` has title pages, chapter openings and a grid of its own.** Then the template follows that decision.
+
+For talks from a PDF file, which D-091 does not foresee (its item 21 sends the PowerPoint file):
+
+8. **Where nobody writes along, the captions come from another program,** because a program for PDF files shows none.
+9. **Notes stand in a document of their own,** because a PDF file has none that only the speaker sees.
+10. **The PDF file goes to everybody on the day before at the latest, in a room as in a call.** In a call a shared screen is only a picture for screen readers. Those who interpret or write along get it three days before, as they do with every talk (D-091, item 21).
+11. **With the PDF file, and again after the talk, people get a text that they can change,** such as a Word document, because a PDF hardly lets them change its type and colors.
+
+Open: who looks after the template; tests with people who use screen readers; a CMYK file checked by a print shop; whether the template goes to CTAN too, the archive from which TeX Live takes its packages. The logo and the motifs would have to stay out of it there, because TeX Live only takes what has a free licence.

@@ -10,9 +10,11 @@ outline: [2, 3]
 
 Wie du den Vortrag hältst, was du im Raum brauchst und wie du die Folien weitergibst, steht auf der Seite [Vorträge](/digital/vortraege).
 
+Arbeitest du mit dem Programm LaTeX, nimm unsere [LaTeX-Vorlage](/digital/latex) (Entscheidung D&#8209;096). Sie enthält alle Layouts dieser Seite.
+
 Über die meisten Regeln, die nur auf dieser Seite stehen, hat der Verein noch nicht entschieden. Sie tragen den Zusatz „(Vorschlag)“ und stehen gesammelt in D&#8209;091. Regeln aus anderen Kapiteln gelten hier so, wie sie dort stehen.
 
-## Bis es eine Vorlage gibt
+## Bis es eine Vorlage für PowerPoint gibt {#bis-es-eine-vorlage-gibt}
 
 Eine fertige Vorlage für PowerPoint gibt es noch nicht. Sie entsteht gerade, und du findest sie später in Microsoft&nbsp;365 (Entscheidung D&#8209;091). Die Folien auf dieser Seite sind gezeichnet. Bis die Vorlage fertig ist, baust du deine Folien so:
 

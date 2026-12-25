@@ -2,6 +2,16 @@
 
 Findings of reviews that could recur, and the rules derived from them. Newest first. When a rule proves general, move it into `AGENTS.md`, a checklist or a test and note that here.
 
+## 2026-12-24 – The page about the LaTeX template
+
+- **A new page moves what a test measures** (the whole suite). One more entry in the navigation shifted the list, and its lower edge cut a word on the page of the Notice. The test let words cover the line at the upper edge only, because the lower edge had never cut one. Rule: a tolerance follows from what the code allows, for both edges, not from what the pages show today.
+- **A sentence is read below its heading** (own check). „Nimm unsere LaTeX-Vorlage“ first stood below „Bis es eine Vorlage gibt“, which it contradicted. Rule: whoever adds a sentence reads the heading above it along with it; what holds for the whole page stands in the introduction.
+- **Advice from another page keeps its mark** (own check). The page repeated advice for talks from the page „Vorträge“ and lost the „(Vorschlag)“ that stands there. It repeats „A proposal stays marked where another page applies it“. Rule: before a page goes to the critics, every sentence that asks for something is looked up in `DECISIONS.md`: decided, proposed or missing.
+- **A rule that moves to another page keeps its whole scope** (a11y-auditor, german-editor). The new page sent the slides ahead only before a call, and to everybody on the same day, although those who interpret need them earlier. The text that people can change came only after the talk. D-091 asks for all of this before every talk. Rule: whoever repeats a rule compares who, when and where with its source.
+- **A promise stands beside its limits** (a11y-auditor). The page said what a screen reader finds in the files, and only at its end that nobody who uses one had tried them. Rule: what has not been tested stands right below what is promised.
+- **Decided is what the association wrote** (brand-guardian). The entry called decided what only followed from the answer: the ZIP file, the names of the files, the look of documents. Rule: a decided item can be backed with the words of the association; an item without them is a proposal.
+- **„Ihre“ at the start of a sentence talks to the reader** (german-editor). „Ihre PDF-Dateien haben wir geprüft“ meant the files of the template and read like the polite form. Rule: such a sentence begins with its noun.
+
 ## 2026-12-24 – The answers to fourteen questions
 
 - **What people worry about gets a heading** (the association). The page „Lizenzen“ answered a question in the last sentence of a paragraph about something else, and a reader asked it all the same. Rule: a page about rights answers the questions that its readers have, each in a section whose heading is the answer; a question that comes back names a section that is missing.

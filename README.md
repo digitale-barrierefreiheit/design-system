@@ -17,6 +17,7 @@ The manual itself is written in German; this repository's documents are in Engli
 | build an iOS app | the component specifications in the manual and the generated tokens (`packages/tokens/`) |
 | write a letter or document | the association's templates for Microsoft 365. They carry the logo and are not part of this repository |
 | give a talk with slides | the pages "Präsentationen" and "Vorträge" of the manual; templates for PowerPoint are built in a project of their own, and nobody has tried them in PowerPoint yet (D-091) |
+| write a document or a talk with LaTeX | the page "LaTeX-Vorlage" of the manual and the template in [a project of its own](https://github.com/digitale-barrierefreiheit/tex), with manuals in German and English (D-096) |
 | use the logo for the association's own work | `brand/logo/` and the logo chapter of the manual |
 | use symbols (icons) | the symbol classes of the CSS package, the SVGs in `packages/icons/` and the chapter "Symbole" of the manual |
 | know why something is the way it is | `DECISIONS.md` and the research digests in `research/` |
