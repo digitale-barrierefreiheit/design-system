@@ -578,31 +578,38 @@ test('every dropdown with a size holds its longest possibility on one line, also
     for (const spacing of [false, true]) {
       if (spacing) await page.addStyleTag({ content: TEXT_SPACING })
       const dropdowns = await sized.evaluateAll((selects) =>
-        (selects as HTMLSelectElement[]).map((select) => {
-          const style = getComputedStyle(select)
-          const probe = document.createElement('span')
-          probe.style.whiteSpace = 'nowrap'
-          // Inside the box of the field, whose type the `<select>` inherits.
-          select.parentElement!.append(probe)
-          const words = [...select.options].map(({ label }) => {
-            probe.textContent = label
-            return { label, width: probe.getBoundingClientRect().width }
-          })
-          probe.remove()
-          return {
-            id: select.id,
-            size: Number(select.dataset.size),
-            longest: Math.max(...words.map(({ label }) => label.length)),
-            widest: Math.max(...words.map(({ width }) => width)),
-            room:
-              select.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight),
-          }
-        }),
+        // A Data Table shows its dropdown in a narrow place alone.
+        (selects as HTMLSelectElement[])
+          .filter((select) => select.checkVisibility())
+          .map((select) => {
+            const style = getComputedStyle(select)
+            const probe = document.createElement('span')
+            probe.style.whiteSpace = 'nowrap'
+            // Inside the box of the field, whose type the `<select>` inherits.
+            select.parentElement!.append(probe)
+            const words = [...select.options].map(({ label }) => {
+              probe.textContent = label
+              return { label, width: probe.getBoundingClientRect().width }
+            })
+            probe.remove()
+            return {
+              id: select.id,
+              isPhone: select.closest('.demo-column-phone') !== null,
+              size: Number(select.dataset.size),
+              longest: Math.max(...words.map(({ label }) => label.length)),
+              widest: Math.max(...words.map(({ width }) => width)),
+              room:
+                select.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight),
+            }
+          }),
       )
-      for (const { id, size, longest, widest, room } of dropdowns) {
+      for (const { id, isPhone, size, longest, widest, room } of dropdowns) {
         // Three characters hold the symbol, two the letter spacing of WCAG 1.4.12: Firefox cuts off what
         // does not fit.
         expect(size, `${route}: data-size of #${id}`).toBe(longest + 5)
+        // In the picture of a phone the words of a Data Table fit as they are; set wider they wrap, as the page
+        // says (data-table.e2e.spec.ts looks at that).
+        if (isPhone && spacing) continue
         expect(
           room,
           `${route}: room in #${id}${spacing ? ' with text spacing' : ''}`,

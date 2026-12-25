@@ -16,13 +16,13 @@ useFieldLinks()
 
 <p class="lead">Eine Error Summary ist eine Übersicht der Fehler in einem Formular. Sie erscheint am Anfang des Formulars, wenn jemand es mit Fehlern abschickt. Zu jedem Fehler gibt es einen Link, der zum Feld führt.</p>
 
-Status: Entwurf. Aussehen und Schnittstelle können sich bis zur Prüfung durch den Verein noch ändern. Über einzelne Regeln hat der Verein noch nicht entschieden. Sie tragen den Zusatz „(Vorschlag)“ und stehen gesammelt im Vorschlag D&#8209;081.
+Status: Entwurf. Regeln und Schnittstellen können sich noch ändern.
 
 <figure class="example"><div class="example-stage vp-raw"><div class="form"><div class="notice notice-error error-summary" tabindex="-1"><div><h2 class="notice-title"><span class="notice-label">Fehler<span class="visually-hidden">:</span></span> Deine Anmeldung wurde nicht gesendet.</h2><ul class="link-list" role="list"><li><a href="#summary-email">Gib die E-Mail-Adresse mit @ ein, etwa name@example.org.</a></li><li><a href="#summary-vor-ort">Wähle aus, ob du vor Ort oder per Videotelefonie teilnimmst.</a></li></ul></div></div><div class="field"><label class="field-label" for="summary-name">Vor- und Nachname</label><input class="field-input" id="summary-name" autocomplete="name" spellcheck="false" value="Anna Beispiel" aria-required="true" aria-invalid="false"></div><div class="field"><label class="field-label" for="summary-email">E-Mail-Adresse</label><p class="field-error" id="summary-email-error">Fehler: Gib die E-Mail-Adresse mit @ ein, etwa name@example.org.</p><input class="field-input" id="summary-email" inputmode="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" value="anna.example.org" aria-required="true" aria-invalid="true" aria-describedby="summary-email-error"></div><fieldset class="field-group" role="radiogroup" aria-required="true" aria-invalid="true" aria-describedby="summary-teilnahme-error"><legend class="field-legend">Wie nimmst du an der Mitgliederversammlung teil?</legend><p class="field-error" id="summary-teilnahme-error">Fehler: Wähle aus, ob du vor Ort oder per Videotelefonie teilnimmst.</p><div class="field-choices"><label class="field-choice"><input class="field-radio" type="radio" id="summary-vor-ort" name="summary-teilnahme" value="vor-ort">Vor Ort</label><label class="field-choice"><input class="field-radio" type="radio" name="summary-teilnahme" value="video">Per Videotelefonie</label></div></fieldset></div></div><figcaption class="example-caption">Ein Formular nach dem Abschicken. Die Error Summary nennt zwei Fehler.<span class="example-with-script"> Unter <a href="#verhalten">Verhalten</a> kannst du selbst ein Formular abschicken.</span></figcaption></figure>
 
 ## Wann verwenden
 
-Nimm eine Error Summary, wenn ein Formular beim Abschicken Fehler findet (Entscheidung D&#8209;068), auch bei nur einem (Vorschlag).
+Nimm eine Error Summary, wenn ein Formular beim Abschicken Fehler findet, auch bei nur einem.
 
 Der Button zum Absenden steht meist am Ende des Formulars. Das Feld mit dem Fehler liegt oft weit darüber, außerhalb des Bildschirms. Ohne Übersicht sieht es aus, als wäre nichts passiert.
 
@@ -30,8 +30,8 @@ Der Button zum Absenden steht meist am Ende des Formulars. Das Feld mit dem Fehl
 
 - Gehört ein Fehler zu keinem Feld, etwa eine abgebrochene Verbindung, nimmst du eine [Notice](/komponenten/notice) der Art „Fehler“.
 - Eine Error Summary ersetzt die Fehlermeldungen an den Feldern nicht. Beide gehören immer zusammen.
-- In einem [Dialog](/komponenten/dialog) mit höchstens drei Feldern genügen die Fehlermeldungen an den Feldern (Vorschlag D&#8209;094).
-- Solange jemand noch schreibt, erscheint keine Übersicht. Ein Formular prüft erst, wenn jemand es abschickt (Entscheidung D&#8209;068).
+- In einem [Dialog](/komponenten/dialog) mit höchstens drei Feldern genügen die Fehlermeldungen an den Feldern.
+- Solange jemand noch schreibt, erscheint keine Übersicht. Ein Formular prüft erst, wenn jemand es abschickt. So unterbricht es niemanden beim Ausfüllen.
 
 ## Anatomie
 
@@ -43,7 +43,7 @@ Der Button zum Absenden steht meist am Ende des Formulars. Das Feld mit dem Fehl
 
 ## Varianten
 
-Es gibt eine Form. Auch ein einzelner Fehler steht als Link in der Liste (Vorschlag).
+Es gibt eine Form. Auch ein einzelner Fehler steht als Link in der Liste.
 
 ## Größen und Abstände
 
@@ -56,7 +56,7 @@ Es gibt eine Form. Auch ein einzelner Fehler steht als Link in der Liste (Vorsch
 | Links | mindestens 44&#8239;px hoch, 8&#8239;px voneinander entfernt |
 | Abstand zum ersten Feld | 32&#8239;px, wie zwischen zwei Feldern |
 
-In Fenstern unter 20&#8239;rem Breite, etwa auf einem Smartphone mit doppelter Textgröße, ist der Titel nur so groß wie der Text (Vorschlag). Vor den Links fehlen dann die Punkte (Vorschlag). So haben lange Wörter Platz.
+In Fenstern unter 20&#8239;rem Breite, etwa auf einem Smartphone mit doppelter Textgröße, ist der Titel nur so groß wie der Text. Vor den Links fehlen dann die Punkte. So haben lange Wörter Platz.
 
 ## Zustände
 
@@ -76,12 +76,12 @@ Hier gilt dasselbe wie für die [Notice im dunklen Modus, in den Kontrastmodi un
 
 Schickt jemand das Formular mit Fehlern ab, passiert das:
 
-1. Die Error Summary erscheint am Anfang des Formulars. Der Fokus springt auf sie (Entscheidung D&#8209;068), und die Seite scrollt zu ihr.
-2. Der Titel der Seite beginnt mit „Fehler:“ (Entscheidung D&#8209;068). Er steht im Tab des Browsers und wird beim Laden zuerst vorgelesen.
+1. Die Error Summary erscheint am Anfang des Formulars. Der Fokus springt auf sie, und die Seite scrollt zu ihr.
+2. Der Titel der Seite beginnt mit „Fehler:“. Er steht im Tab des Browsers und wird beim Laden zuerst vorgelesen.
 3. Jedes Feld mit einem Fehler zeigt seine Fehlermeldung.
-4. Ein Link in der Error Summary führt zu seinem Feld. Die Seite scrollt so, dass auch Beschriftung und Fehlermeldung zu sehen sind (Vorschlag), und der Fokus steht im Feld. Bei Radio Buttons und Checkboxen steht er auf der ersten Möglichkeit, die verfügbar ist.
-5. Die Error Summary bleibt stehen, bis jemand das Formular wieder abschickt (Entscheidung D&#8209;068). Dann nennt sie nur, was noch nicht stimmt.
-6. Stimmt alles, verschwinden die Error Summary und alle Fehlermeldungen. Bleibt das Formular danach auf der Seite, sagt darunter eine [Notice der Art „Erledigt“](/komponenten/notice#varianten), dass es gesendet ist (Vorschlag). Das Formular ist dann kürzer, und sein Ende rückt nach oben. Darum scrollt die Seite zuerst zum Button zum Absenden oder zu dem Feld, in dem jemand die Eingabetaste gedrückt hat, und dann zur Notice (Entscheidung D&#8209;081). Dafür sorgt das [Skript der Notice](/komponenten/notice#zur-notice-scrollen).
+4. Ein Link in der Error Summary führt zu seinem Feld. Die Seite scrollt so, dass auch Beschriftung und Fehlermeldung zu sehen sind, und der Fokus steht im Feld. Bei Radio Buttons und Checkboxen steht er auf der ersten Möglichkeit, die verfügbar ist.
+5. Die Error Summary bleibt stehen, bis jemand das Formular wieder abschickt. Dann nennt sie nur, was noch nicht stimmt.
+6. Stimmt alles, verschwinden die Error Summary und alle Fehlermeldungen. Bleibt das Formular danach auf der Seite, sagt darunter eine [Notice der Art „Erledigt“](/komponenten/notice#varianten), dass es gesendet ist. Das Formular ist dann kürzer, und sein Ende rückt nach oben. Darum scrollt die Seite zuerst zum Button zum Absenden oder zu dem Feld, in dem jemand die Eingabetaste gedrückt hat, und dann zur Notice. Dafür sorgt das [Skript der Notice](/komponenten/notice#zur-notice-scrollen).
 
 <p class="example-with-script">Hier kannst du ausprobieren, was beim Abschicken passiert. Beim Öffnen der Seite ist im Formular eine Angabe falsch, und eine fehlt.</p>
 
@@ -94,7 +94,7 @@ Schickt jemand das Formular mit Fehlern ab, passiert das:
 
 ### Fokus setzen
 
-Prüft der Server das Formular und schickt die Seite mit den Fehlern neu, bekommt die Error Summary das Attribut `autofocus`. Dann setzt der Browser den Fokus selbst auf sie, auch ohne JavaScript (Entscheidung D&#8209;068).
+Prüft der Server das Formular und schickt die Seite mit den Fehlern neu, bekommt die Error Summary das Attribut `autofocus`. Dann setzt der Browser den Fokus selbst auf sie, auch ohne JavaScript.
 
 Im `<form>` steht dafür in `action` immer eine Adresse ohne `#`. Fehlt `action`, nimmt der Browser die Adresse der Seite. Nach „Zum Inhalt springen“ endet diese Adresse mit `#` und einem Ziel, ohne JavaScript auch nach einem Link der Error Summary. Dann springt der Fokus zu diesem Ziel statt auf die Error Summary.
 
@@ -110,7 +110,7 @@ Die letzte Zeile ist nötig: In Safari&nbsp;27 bleibt die Seite sonst beim Butto
 
 ### Zum Feld springen
 
-Die Links funktionieren auch ohne JavaScript: Der Browser springt zum Eingabefeld und setzt den Fokus hinein. In Safari muss man dann aber noch einmal ins Feld klicken, bevor man schreiben kann. Mit diesem Skript entfällt das. Es scrollt die Seite außerdem so, dass die Beschriftung oder die Frage oben im Fenster steht (Vorschlag):
+Die Links funktionieren auch ohne JavaScript: Der Browser springt zum Eingabefeld und setzt den Fokus hinein. In Safari muss man dann aber noch einmal ins Feld klicken, bevor man schreiben kann. Mit diesem Skript entfällt das. Es scrollt die Seite außerdem so, dass die Beschriftung oder die Frage oben im Fenster steht:
 
 ```js
 document.addEventListener('click', (event) => {
@@ -139,7 +139,7 @@ document.addEventListener('click', (event) => {
 ```
 
 - `focusVisible: true` zeigt den Fokusrahmen auch nach einem Klick mit der Maus, zum Beispiel an einem Radio Button. So sieht man, wo man gelandet ist.
-- Manchmal passen Beschriftung und Eingabefeld nicht zusammen ins Fenster, etwa auf einem Smartphone mit doppelter Textgröße. Dann zeigt die Seite das Eingabefeld (Vorschlag), denn dort geht es weiter. Ist schon das Eingabefeld höher als das Fenster, etwa eine Text Area mit viel Text, zeigt die Seite den Anfang des Felds (Vorschlag).
+- Manchmal passen Beschriftung und Eingabefeld nicht zusammen ins Fenster, etwa auf einem Smartphone mit doppelter Textgröße. Dann zeigt die Seite das Eingabefeld, denn dort geht es weiter. Ist schon das Eingabefeld höher als das Fenster, etwa eine Text Area mit viel Text, zeigt die Seite den Anfang des Felds.
 
 ## Barrierefreiheit
 
@@ -167,12 +167,12 @@ WCAG&nbsp;2.2: 1.3.1 Info und Beziehungen, 1.4.1 Benutzung von Farbe, 1.4.6 Kont
 
 ## Inhaltliche Richtlinien
 
-- Der Titel sagt genau, was nicht geklappt hat (Vorschlag): „Deine Anmeldung wurde nicht gesendet.“ oder „Dein Antrag wurde nicht gesendet.“
-- Die Links haben dieselben Worte wie die Fehlermeldungen an den Feldern, nur ohne „Fehler:“ davor (Vorschlag). So erkennt man den Fehler am Feld wieder.
+- Der Titel sagt genau, was nicht geklappt hat: „Deine Anmeldung wurde nicht gesendet.“ oder „Dein Antrag wurde nicht gesendet.“
+- Die Links haben dieselben Worte wie die Fehlermeldungen an den Feldern, nur ohne „Fehler:“ davor. So erkennt man den Fehler am Feld wieder.
 - Jeder Link muss auch ohne das Feld verständlich sein: „Gib deine E-Mail-Adresse ein.“, nicht „Dieses Feld ist leer.“
-- Die Fehler stehen in der Reihenfolge der Felder (Vorschlag). So arbeitet man sie von oben nach unten ab.
-- Zu jedem Feld nennst du nur einen Fehler (Vorschlag). Stimmt mehreres nicht, nimm den, den man zuerst beheben muss.
-- Zähl die Fehler nicht (Vorschlag): kein „3 Fehler gefunden“. Wie viele es sind, zeigt die Liste, und Screenreader sagen die Zahl der Einträge selbst.
+- Die Fehler stehen in der Reihenfolge der Felder. So arbeitet man sie von oben nach unten ab.
+- Zu jedem Feld nennst du nur einen Fehler. Stimmt mehreres nicht, nimm den, den man zuerst beheben muss.
+- Zähl die Fehler nicht: kein „3 Fehler gefunden“. Wie viele es sind, zeigt die Liste, und Screenreader sagen die Zahl der Einträge selbst.
 - Mach keine Vorwürfe. Schreib, was zu tun ist, nicht, was jemand falsch gemacht hat.
 
 ## So und nicht so
@@ -181,8 +181,8 @@ WCAG&nbsp;2.2: 1.3.1 Info und Beziehungen, 1.4.1 Benutzung von Farbe, 1.4.6 Kont
 | --- | --- |
 | Der Fokus springt auf die Error Summary | Die Seite bleibt unten beim Button stehen, und von den Fehlern ist nichts zu sehen |
 | „Gib deine E-Mail-Adresse ein.“ als Link zum Feld | „E-Mail-Adresse“ in einer Liste ohne Links |
-| Dieselben Worte oben und am Feld (Vorschlag) | Oben „Ungültige Eingabe“, am Feld „Gib die E-Mail-Adresse mit @ ein“ |
-| Nach dem Klick auf einen Link ist auch die Beschriftung des Felds zu sehen (Vorschlag) | Das Eingabefeld steht am oberen Rand, die Beschriftung darüber ist nicht zu sehen |
+| Dieselben Worte oben und am Feld | Oben „Ungültige Eingabe“, am Feld „Gib die E-Mail-Adresse mit @ ein“ |
+| Nach dem Klick auf einen Link ist auch die Beschriftung des Felds zu sehen | Das Eingabefeld steht am oberen Rand, die Beschriftung darüber ist nicht zu sehen |
 | Der Titel der Seite beginnt mit „Fehler:“ | Der Titel der Seite bleibt, wie er war |
 
 ## Schnittstelle: CSS-Klassen
@@ -300,7 +300,7 @@ const {
 | Name | Art | Typ | Standard | Beschreibung |
 | --- | --- | --- | --- | --- |
 | `title` | Prop | `string` | – | Pflicht. Sagt, was nicht geklappt hat. „Fehler“ setzt die Komponente davor. |
-| `errors` | Prop | `Record<string, string>` | – | Pflicht. Die Fehlermeldungen in der Reihenfolge der Felder (Vorschlag), jede unter der `id` ihres Felds oder ihrer Gruppe. Ist das Objekt leer, zeigt die Komponente nichts. |
+| `errors` | Prop | `Record<string, string>` | – | Pflicht. Die Fehlermeldungen in der Reihenfolge der Felder, jede unter der `id` ihres Felds oder ihrer Gruppe. Ist das Objekt leer, zeigt die Komponente nichts. |
 | `headingLevel` | Prop | `2 \| 3 \| 4` | `2` | Ebene der Überschrift |
 
 `errors` geht an die Error Summary und an die Felder. So stehen an beiden Stellen dieselben Worte.
@@ -368,7 +368,7 @@ DbfRadioGroup(
 
 - Grundlage ist [`DbfNotice` in Jetpack Compose](/komponenten/notice#schnittstelle-jetpack-compose) mit `DbfNoticeType.Error`. Ist `errors` leer, zeigt die Komponente nichts.
 - Erscheint die Error Summary, scrollt die Komponente zu ihr und setzt den Fokus darauf (`Modifier.focusable()` und ein eigener `FocusRequester`). Ob TalkBack dann Titel und Fehler vorliest, ist auf einem Gerät noch zu prüfen.
-- Dasselbe geschieht, wenn sich `errors` ändert. Findet ein neuer Versuch dieselben Fehler, muss die App die Error Summary neu aufbauen. Dafür steht sie in `key(attempts) { … }`, und `attempts` zählt die Versuche (Vorschlag D&#8209;086).
+- Dasselbe geschieht, wenn sich `errors` ändert. Findet ein neuer Versuch dieselben Fehler, muss die App die Error Summary neu aufbauen. Dafür steht sie in `key(attempts) { … }`, und `attempts` zählt die Versuche.
 - Jeder Fehler ist eine Zeile von mindestens 48&#8239;dp (`DbfTokens.Sizes.targetAndroid`), unterstrichen wie ein Link. Für TalkBack ist sie ein Button (`Role.Button`). Ein Fingertipp ruft `requestFocus()` am `FocusRequester` des Felds auf. Compose scrollt das Feld dann in den sichtbaren Bereich. Das klappt nur, wenn die Seite in einer `Column` scrollt und nicht in einer `LazyColumn` (siehe [Formular in Android-Apps](/digital/android#formular-dbfform-und-dbfformsection)).
 - Bei einer Gruppe geht der Fokus zu ihrer Frage. Radio Buttons und Checkboxen nehmen ihn in Compose nach einem Fingertipp nicht an. Darum macht die Gruppe ihre Frage fokussierbar, solange sie einen Fehler hat (`Modifier.focusable(enabled = error != null)`).
 
@@ -428,7 +428,7 @@ public struct DbfErrorSummary<Field: Hashable>: View {
 }
 ```
 
-- Grundlage ist [`DbfNotice` in SwiftUI](/komponenten/notice#schnittstelle-swiftui) mit `.error`. `DbfFormErrors` hält die Fehlermeldungen in der Reihenfolge der Felder (Vorschlag). Ohne Fehler zeigt die Komponente nichts.
+- Grundlage ist [`DbfNotice` in SwiftUI](/komponenten/notice#schnittstelle-swiftui) mit `.error`. `DbfFormErrors` hält die Fehlermeldungen in der Reihenfolge der Felder. Ohne Fehler zeigt die Komponente nichts.
 - Erscheint die Error Summary, scrollt die Komponente zu ihr und setzt den Fokus von VoiceOver auf ihren Titel (`@AccessibilityFocusState`). VoiceOver liest ihn vor, mit „Fehler:“ am Anfang. Zum Scrollen braucht die Komponente die `ScrollPosition` der App (ab iOS&nbsp;18).
 - Jeder Fehler ist ein Button, der aussieht wie ein Link, mindestens 44&#8239;pt hoch (`DbfTokens.Sizes.targetIos`). Ein Fingertipp setzt `focus` auf das Feld. iOS öffnet dann die Tastatur und scrollt das Feld darüber.
 - Radio Buttons, Checkboxen und Dropdowns nehmen auf dem iPhone keinen Fokus der Tastatur an. Die Komponente scrollt deshalb zur Gruppe oder zum Dropdown und setzt den Fokus von VoiceOver darauf. Dafür brauchen Gruppen und Dropdowns `.id()` und `.accessibilityFocused()` mit ihrem Wert. Ob VoiceOver dann bei der Frage beginnt, ist auf einem Gerät noch zu prüfen.

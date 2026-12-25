@@ -81,7 +81,12 @@ const PAGES = [TOGGLE, SEGMENTED, '/komponenten/button', '/marke/symbole']
  * Pages that show them only in pictures, which nobody can use: in a popover, beside a callout, and the switch
  * in the header (color-scheme.e2e.spec.ts).
  */
-const PICTURES = ['/komponenten/callout', '/komponenten/popover', '/marke/farben']
+const PICTURES = [
+  '/komponenten/callout',
+  '/komponenten/data-table',
+  '/komponenten/popover',
+  '/marke/farben',
+]
 
 /** A toggle button or a segment. */
 const BUTTON = ':is(.toggle-button, .segment)'

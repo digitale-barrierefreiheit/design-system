@@ -84,12 +84,15 @@ test('on paper, figures, swatches and table rows stay whole, and headings and se
 
 /* Two programs that show a PDF drew a faint line beside many symbols, where the edge of the mask falls between two
    pixels (2026-12-24). No browser shows that by itself, so the test asks for what prevents it: the color ends 1 px
-   inside the mask, and the symbol keeps its size. */
+   inside the mask, and the symbol keeps its size. The arrow of a sorted column was the first symbol behind words
+   that prints, and the line stood beside it again (2026-12-25): it is an inline box, whose edges are borders without
+   a color. At first only its ends had them, because its mask is a third of a pixel higher than its line of text: too
+   little, and lines stood above and below the arrows of some pages. */
 test('on paper the color of every symbol ends inside its mask, so that no PDF shows a line beside it', async ({ page }) => {
   await page.emulateMedia({ media: 'print' })
   const symbols: string[] = []
   const open: string[] = []
-  for (const route of ['/marke/symbole', '/komponenten/button', '/komponenten/notice', '/komponenten/text-field', '/komponenten/breadcrumbs', '/komponenten/pagination']) {
+  for (const route of ['/marke/symbole', '/komponenten/button', '/komponenten/notice', '/komponenten/text-field', '/komponenten/breadcrumbs', '/komponenten/pagination', '/komponenten/data-table']) {
     await page.goto(route)
     await page.evaluate(() => document.fonts.ready)
     const found = await page.evaluate(() =>
@@ -101,7 +104,11 @@ test('on paper the color of every symbol ends inside its mask, so that no PDF sh
           if (!/^url\("data:.*, (linear-gradient|url)\(/.test(style.maskImage)) return []
           // The angle of breadcrumbs and of a pagination fills its box from side to side.
           const angle = parseFloat(style.width) * 3 - parseFloat(style.height) < 0.1
-          const inside = style.backgroundClip === 'content-box' && style.padding === (angle ? '1px 0px' : '1px')
+          const mask = parseFloat(style.maskSize)
+          const inside = style.display === 'inline'
+            ? style.backgroundClip === 'padding-box' && style.borderWidth === '1px'
+              && Math.abs(parseFloat(style.paddingInlineStart) + 2 - mask) < 0.01
+            : style.backgroundClip === 'content-box' && style.padding === (angle ? '1px 0px' : '1px')
           return [{ name: `${element.className} ${part ?? ''}`.trim(), inside, padding: style.padding }]
         }),
       ),
@@ -112,6 +119,7 @@ test('on paper the color of every symbol ends inside its mask, so that no PDF sh
     }
   }
   expect(symbols.length).toBeGreaterThan(60)
+  expect(symbols.filter((name) => name.startsWith('data-table-sort')).length).toBeGreaterThan(8)
   expect(open).toEqual([])
 })
 

@@ -2,8 +2,9 @@
  * The generated symbol files (scripts/build-icons.mjs) must match the manifest icons/icons.json
  * and the installed library: a changed glyph after a dependency update, or a forgotten build,
  * shows up as a failing test. An exception to the shared construction – a solid symbol, a thicker
- * line – stands here with the decision that allows it, so that nobody adds one in passing. The
- * outline of the check mark, which CSS clips a box to, follows its drawing.
+ * line – stands here with the decision that allows it, or with the proposal that asks for it, so
+ * that nobody adds one in passing. The outline of the check mark, which CSS clips a box to, follows
+ * its drawing.
  *
  * @module
  */
@@ -34,10 +35,12 @@ describe('symbols', () => {
     }
   })
 
-  it('only decided exceptions leave the shared construction', () => {
+  it('only the exceptions named here leave the shared construction, each with its entry in the log', () => {
     const log = readFileSync(new URL('../../DECISIONS.md', import.meta.url), 'utf8')
     const solid = icons.filter((icon) => icon.drawing)
     expect(solid.map(({ name, drawing, decision }) => [name, drawing, decision])).toEqual([
+      ['branch-closed', 'solid', 'D-100'],
+      ['branch-open', 'solid', 'D-100'],
       ['sign-language', 'solid', 'D-080'],
     ])
     expect(marks.map(({ name, decision }) => [name, decision])).toEqual([['check-mark', 'D-081']])

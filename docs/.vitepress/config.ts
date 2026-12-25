@@ -7,7 +7,6 @@
 import { defineConfig } from 'vitepress'
 import tailwindcss from '@tailwindcss/vite'
 import { CODE_THEME, recolor } from './code-colors.ts'
-import { decisionsOf, splitMarks } from './decisions.ts'
 import { writeRedirects } from './redirects.ts'
 import { vueLibrary } from './vue-library.ts'
 import { adaptMediaQuery, showStoredColorSchemeEarly } from './theme/color-scheme.ts'
@@ -147,6 +146,9 @@ const sidebar = [
       { text: 'Segmented Button', link: '/komponenten/segmented-button', lang: 'en' },
       { text: 'Radio Button', link: '/komponenten/radio-button', lang: 'en' },
       { text: 'Dropdown', link: '/komponenten/dropdown' },
+      { text: 'Selection List', link: '/komponenten/selection-list', lang: 'en' },
+      { text: 'Data Table', link: '/komponenten/data-table', lang: 'en' },
+      { text: 'Tree', link: '/komponenten/tree', lang: 'en' },
     ],
   },
 ]
@@ -767,9 +769,8 @@ function makeRowHeader(tokens: TableToken[], index: number): void {
  * and in dark mode, the second cell becomes a header too. Every cell but the first gets the name of its column in
  * data-label, and each element its table role, because browsers may drop the semantics of a table whose
  * display changes. A matrix, which only works as a grid, is marked with {.table-matrix} below the table: it
- * keeps scrolling, so its elements need neither names nor roles. The name of a column leaves out the mark
- * of a proposal, which the sentence before the table carries as well: stacked rows would repeat it in every
- * cell. Runs when the table is rendered, after every plugin has set its attributes.
+ * keeps scrolling, so its elements need neither names nor roles. Runs when the table is rendered, after every
+ * plugin has set its attributes.
  *
  * @param tokens - Tokens of the page.
  * @param start - Index of the table_open token.
@@ -797,7 +798,7 @@ function labelTable(tokens: TableToken[], start: number): string {
         setRole('row')
         break
       case 'th_open':
-        labels.push(plainText(tokens[index + 1], 'drawn').replace(/ \(Vorschlag\)$/, ''))
+        labels.push(plainText(tokens[index + 1], 'drawn'))
         rows[0].push(tokens[index + 1])
         setRole('columnheader')
         break
@@ -1148,33 +1149,6 @@ export default defineConfig({
           if (block.type !== 'inline' || !block.children) continue
           for (const token of block.children) {
             if (token.type === 'html_inline') token.content = withBaseInHtml(token.content)
-          }
-        }
-      })
-
-      // Every page ends with links to the decisions that it names (D-095).
-      md.core.ruler.before('normalize', 'decisions', (state) => {
-        if (!state.inlineMode && state.env.relativePath) state.src += decisionsOf(state.src)
-      })
-
-      // The marks that say how binding a rule is, „(Vorschlag)“ and „(Entscheidung D-081)“, are gray and a little
-      // smaller, in Markdown and in raw HTML (`.decision-mark` in theme/manual.css): who looks for them finds them, and
-      // who reads the rules reads past them (D-095).
-      md.core.ruler.push('decision-marks', (state) => {
-        for (const block of state.tokens) {
-          if (isScript(block)) continue
-          if (block.type === 'html_block') {
-            block.content = block.content.replace(/(<[^>]*>)|([^<]+)/g, (_match, tag?: string, words?: string) =>
-              tag ?? splitMarks(words ?? '').map(({ content }) => content).join(''),
-            )
-          }
-          if (block.type === 'inline' && block.children) {
-            block.children = block.children.flatMap((token) => {
-              if (token.type !== 'text') return [token]
-              return splitMarks(token.content).map(({ html, content }) =>
-                Object.assign(new state.Token(html ? 'html_inline' : 'text', '', 0), { content }),
-              )
-            })
           }
         }
       })

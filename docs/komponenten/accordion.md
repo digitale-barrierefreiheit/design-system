@@ -9,21 +9,21 @@ platforms: [web, vue, compose, swiftui]
 
 <p class="lead">Ein Accordion besteht aus mehreren Titeln untereinander. Klickst du auf einen Titel, öffnet sich darunter ein Bereich mit Text. So siehst du auf einen Blick, worum es geht, und öffnest nur, was dich interessiert.</p>
 
-Status: Entwurf. Aussehen und Schnittstelle können sich bis zur Prüfung durch den Verein noch ändern. Einige Regeln sind schon entschieden und tragen den Zusatz „(Entscheidung …)“. Die meisten anderen sind Vorschläge und tragen den Zusatz „(Vorschlag)“. Die Vorschläge stehen gesammelt in D&#8209;084.
+Status: Entwurf. Regeln und Schnittstellen können sich noch ändern.
 
 <figure class="example"><div class="example-stage"><div class="stack"><h2 class="example-subsection-title">Fragen zu Videos</h2><DbfAccordion :heading-level="3"><DbfDisclosure title="Wem helfen Untertitel?"><p>Untertitel helfen Menschen, die gehörlos oder schwerhörig sind. Sie helfen auch allen, die ein Video ohne Ton ansehen, etwa in der Bahn.</p></DbfDisclosure><DbfDisclosure title="Was ist eine Audiodeskription?"><p>Eine Stimme beschreibt in den Pausen zwischen den Dialogen, was im Bild zu sehen ist. So bekommen auch blinde Menschen mit, was passiert.</p></DbfDisclosure><DbfDisclosure title="Was steht in einem Transkript?"><p>Ein Transkript enthält als Text, was im Video gesagt wird und was zu sehen ist. Du liest es in deinem eigenen Tempo.</p></DbfDisclosure></DbfAccordion></div></div><figcaption class="example-caption">Ein Accordion mit drei Fragen und ihren Antworten.<span class="example-on-screen"> Öffne die Antwort, die dich interessiert.</span></figcaption></figure>
 
 ## Wann verwenden
 
-- Nimm ein Accordion für mehrere Abschnitte, von denen die meisten Menschen nur einen oder zwei brauchen (Vorschlag). Häufige Fragen sind ein gutes Beispiel.
-- Jeder Abschnitt ist für sich verständlich (Vorschlag).
+- Nimm ein Accordion für mehrere Abschnitte, von denen die meisten Menschen nur einen oder zwei brauchen. Häufige Fragen sind ein gutes Beispiel.
+- Jeder Abschnitt ist für sich verständlich.
 
 ## Wann nicht verwenden
 
-- Brauchen die meisten fast alles, steht der Text offen auf der Seite, mit Überschriften (Vorschlag). Sonst müssen die meisten jeden Bereich einzeln öffnen, und manche übersehen etwas.
+- Brauchen die meisten fast alles, steht der Text offen auf der Seite, mit Überschriften. Sonst müssen die meisten jeden Bereich einzeln öffnen, und manche übersehen etwas.
 - Oft hilft eine Liste mit Links am Anfang der Seite mehr als ein Accordion. Sie führt zu den Abschnitten und versteckt nichts.
-- Wichtiges, das alle wissen müssen, steht nie in einem Accordion (Vorschlag), etwa Kosten, Fristen und Warnungen.
-- Fragen eines Formulars stehen nie in einem Accordion (Vorschlag). Sonst übersieht man leicht ein Feld oder eine Fehlermeldung.
+- Wichtiges, das alle wissen müssen, steht nie in einem Accordion, etwa Kosten, Fristen und Warnungen.
+- Fragen eines Formulars stehen nie in einem Accordion. Sonst übersieht man leicht ein Feld oder eine Fehlermeldung.
 - Für einen einzelnen Bereich nimmst du eine [Disclosure](/komponenten/disclosure).
 - Für Anleitungen, die man der Reihe nach liest, nimmst du [Schritte](/digital/bausteine#schritte-steps).
 - Für die Unterseiten einer Website hat die Navigation eigene [Gruppen zum Aufklappen](/komponenten/navigation#gruppen-zum-aufklappen).
@@ -32,11 +32,11 @@ Status: Entwurf. Aussehen und Schnittstelle können sich bis zur Prüfung durch 
 
 <figure class="example"><div class="example-stage"><div class="stack"><h3>Fragen zu Videos</h3><DbfAccordion :heading-level="4"><DbfDisclosure title="Wem helfen Untertitel?"><p>Untertitel helfen Menschen, die gehörlos oder schwerhörig sind.</p></DbfDisclosure><DbfDisclosure title="Was ist eine Audiodeskription?" open><p>Eine Stimme beschreibt in den Pausen zwischen den Dialogen, was im Bild zu sehen ist.</p></DbfDisclosure></DbfAccordion></div></div><figcaption class="example-caption">Eine Überschrift und darunter ein Accordion mit zwei Abschnitten.<span class="example-on-screen"> Der zweite ist offen.</span></figcaption></figure>
 
-1. Überschrift: nennt das Thema aller Abschnitte. Sie steht über dem Accordion (Vorschlag) und gehört nicht zur Komponente.
-2. Titel (<span lang="en">title</span>): eine Überschrift, die sagt, was der Bereich enthält. Deshalb hat der Titel die Farbe der Überschriften (Vorschlag).
-3. Symbol (<span lang="en">icon</span>): „Aufklappen“ oder „Zuklappen“ (siehe [Anatomie der Disclosure](/komponenten/disclosure#anatomie)). Es steht direkt hinter dem letzten Wort, auf Wunsch am Ende der Zeile (Entscheidung D&#8209;084, siehe [Symbol hinter dem Titel oder am Ende der Zeile](#symbol-hinter-dem-titel-oder-am-ende-der-zeile)). Es hat die Farbe von Links (Vorschlag).
+1. Überschrift: nennt das Thema aller Abschnitte. Sie steht über dem Accordion und gehört nicht zur Komponente.
+2. Titel (<span lang="en">title</span>): eine Überschrift, die sagt, was der Bereich enthält. Deshalb hat der Titel die Farbe der Überschriften.
+3. Symbol (<span lang="en">icon</span>): „Aufklappen“ oder „Zuklappen“ (siehe [Anatomie der Disclosure](/komponenten/disclosure#anatomie)). Es steht direkt hinter dem letzten Wort, auf Wunsch am Ende der Zeile (siehe [Symbol hinter dem Titel oder am Ende der Zeile](#symbol-hinter-dem-titel-oder-am-ende-der-zeile)). Es hat die Farbe von Links.
 4. Bereich (<span lang="en">content</span>): der Text, den der Titel öffnet.
-5. Linien (<span lang="en">lines</span>): stehen zwischen den Abschnitten, auch über dem ersten und unter dem letzten (Vorschlag).
+5. Linien (<span lang="en">lines</span>): stehen zwischen den Abschnitten, auch über dem ersten und unter dem letzten.
 
 Titel und Bereich zusammen nennen wir Abschnitt.
 
@@ -44,11 +44,11 @@ Titel und Bereich zusammen nennen wir Abschnitt.
 
 ### Ein offener Bereich oder mehrere
 
-Normalerweise ist höchstens ein Bereich offen (Entscheidung D&#8209;084). Öffnet man einen anderen, schließt sich der bisher offene. So bleibt die Seite kurz, und die anderen Titel sind schnell zu erreichen.
+Normalerweise ist höchstens ein Bereich offen. Öffnet man einen anderen, schließt sich der bisher offene. So bleibt die Seite kurz, und die anderen Titel sind schnell zu erreichen.
 
-Steht der bisher offene Bereich weiter oben, rückt beim Schließen alles darunter nach oben. War der Bereich lang, ist der angeklickte Titel danach nicht mehr im Fenster. Deshalb hält ein [Skript](#titel-an-seinem-platz-halten) den Titel an seinem Platz (Vorschlag). Diesen Sprung haben wir im Dezember 2026 gemessen, mit den Engines von Chrome, Firefox und Safari. Eine Engine ist der Teil des Browsers, der die Seiten darstellt.
+Steht der bisher offene Bereich weiter oben, rückt beim Schließen alles darunter nach oben. War der Bereich lang, ist der angeklickte Titel danach nicht mehr im Fenster. Deshalb hält ein [Skript](#titel-an-seinem-platz-halten) den Titel an seinem Platz. Diesen Sprung haben wir im Dezember 2026 gemessen, mit den Engines von Chrome, Firefox und Safari. Eine Engine ist der Teil des Browsers, der die Seiten darstellt.
 
-Google und die <span lang="en">Nielsen Norman Group</span> raten dazu, mehrere offene Bereiche zu erlauben (siehe [Quellen](#quellen)). Auch das kannst du festlegen (Entscheidung D&#8209;084). Sinnvoll ist es, wenn mindestens einer dieser Punkte zutrifft (Vorschlag):
+Google und die <span lang="en">Nielsen Norman Group</span> raten dazu, mehrere offene Bereiche zu erlauben (siehe [Quellen](#quellen)). Auch das kannst du festlegen. Sinnvoll ist es, wenn mindestens einer dieser Punkte zutrifft:
 
 - Menschen wollen zwei Abschnitte vergleichen.
 - Viele brauchen mehr als einen Abschnitt.
@@ -59,24 +59,24 @@ Im HTML tragen alle Abschnitte eines Accordions denselben Namen (Attribut `name`
 
 ### Symbol hinter dem Titel oder am Ende der Zeile
 
-Das Symbol steht normalerweise direkt hinter dem letzten Wort des Titels (Entscheidung D&#8209;084). So sehen auch Menschen, die den Bildschirm stark vergrößern, dass sich dort etwas öffnen lässt.
+Das Symbol steht normalerweise direkt hinter dem letzten Wort des Titels. So sehen auch Menschen, die den Bildschirm stark vergrößern, dass sich dort etwas öffnen lässt.
 
-Du kannst die Symbole auch ans Ende der Zeilen stellen (Entscheidung D&#8209;084). Dort stehen sie untereinander, und man sieht schnell, welcher Bereich offen ist. Wer den Bildschirm stark vergrößert, sieht in einer breiten Zeile dann aber oft nur die Wörter. Sinnvoll ist diese Form, wenn mindestens einer dieser Punkte zutrifft (Vorschlag):
+Du kannst die Symbole auch ans Ende der Zeilen stellen. Dort stehen sie untereinander, und man sieht schnell, welcher Bereich offen ist. Wer den Bildschirm stark vergrößert, sieht in einer breiten Zeile dann aber oft nur die Wörter. Sinnvoll ist diese Form, wenn mindestens einer dieser Punkte zutrifft:
 
-- Menschen kennen dieselben Inhalte aus unserer App. Dort stehen die Symbole immer am Ende der Zeile (Vorschlag).
+- Menschen kennen dieselben Inhalte aus unserer App. Dort stehen die Symbole immer am Ende der Zeile.
 - Das Accordion steht in einer schmalen Spalte. Dort ist der Weg vom Titel zum Symbol immer kurz.
 
 <figure class="example example-screen-only"><div class="example-stage"><div class="demo-columns demo-columns-of-long-titles"><div class="demo-column stack"><p class="example-side-title">Hinter dem Titel</p><DbfAccordion :heading-level="4"><DbfDisclosure title="Untertitel für gehörlose und schwerhörige Menschen"><p>Text zum Mitlesen</p></DbfDisclosure><DbfDisclosure title="Audiodeskription" open><p>Beschreibung zum Hören</p></DbfDisclosure><DbfDisclosure title="Transkript"><p>Alles zum Nachlesen</p></DbfDisclosure></DbfAccordion></div><div class="demo-column stack"><p class="example-side-title">Am Ende der Zeile</p><DbfAccordion :heading-level="4" icons-at-end><DbfDisclosure title="Untertitel für gehörlose und schwerhörige Menschen"><p>Text zum Mitlesen</p></DbfDisclosure><DbfDisclosure title="Audiodeskription" open><p>Beschreibung zum Hören</p></DbfDisclosure><DbfDisclosure title="Transkript"><p>Alles zum Nachlesen</p></DbfDisclosure></DbfAccordion></div></div></div><figcaption class="example-caption">Zweimal dieselben Abschnitte. Ist wenig Platz, steht das Symbol in beiden Fällen hinter dem Titel.</figcaption></figure>
 
-Sollen die Symbole am Ende der Zeilen stehen, gibst du dem Accordion die Zusatzklasse `.accordion-icons-at-end` (Vorschlag). Dann gilt:
+Sollen die Symbole am Ende der Zeilen stehen, gibst du dem Accordion die Zusatzklasse `.accordion-icons-at-end`. Dann gilt:
 
-- Bricht ein langer Titel um, steht das Symbol auf halber Höhe daneben (Vorschlag).
-- Ist das Accordion schmaler als 18&#8239;rem, stehen die Symbole hinter den Titeln (Vorschlag). So haben lange Wörter mehr Platz. Das gilt etwa in einer sehr schmalen Spalte oder auf einem Smartphone mit doppelter Textgröße.
-- Auf einer Website stehen die Symbole in allen Accordions an derselben Stelle (Vorschlag).
+- Bricht ein langer Titel um, steht das Symbol auf halber Höhe daneben.
+- Ist das Accordion schmaler als 18&#8239;rem, stehen die Symbole hinter den Titeln. So haben lange Wörter mehr Platz. Das gilt etwa in einer sehr schmalen Spalte oder auf einem Smartphone mit doppelter Textgröße.
+- Auf einer Website stehen die Symbole in allen Accordions an derselben Stelle.
 
 ### Wo ein Accordion stehen darf
 
-Ein Accordion steht auf dem Hintergrund der Seite oder auf einem Band, nicht in einer [Card](/komponenten/card) oder einer [Notice](/komponenten/notice) (Vorschlag). Auf einem Band passen sich die Farben von selbst an.
+Ein Accordion steht auf dem Hintergrund der Seite oder auf einem Band, nicht in einer [Card](/komponenten/card) oder einer [Notice](/komponenten/notice). Auf einem Band passen sich die Farben von selbst an.
 
 <figure class="example"><div class="example-stage"><div class="band band-calm"><div class="section page-content stack"><h3 class="example-section-title">Fragen zur Leichten Sprache</h3><DbfAccordion :heading-level="4"><DbfDisclosure title="Für wen ist Leichte Sprache?" open><p>Für Menschen mit Lernschwierigkeiten, für Menschen mit Demenz und für alle, die Deutsch lernen oder nicht gut lesen können.</p></DbfDisclosure><DbfDisclosure title="Wer prüft einen Text in Leichter Sprache?"><p>Menschen mit Lernschwierigkeiten lesen ihn und sagen, was sie nicht verstehen.</p></DbfDisclosure></DbfAccordion></div></div></div><figcaption class="example-caption">Ein Accordion auf dem ruhigen Band.<span class="example-in-contrast-theme"> Im Kontrastmodus entfällt die Fläche.</span><span class="example-on-paper"> Auf Papier ist das Band weiß.</span></figcaption></figure>
 
@@ -84,15 +84,15 @@ Ein Accordion steht auf dem Hintergrund der Seite oder auf einem Band, nicht in 
 
 | Maß | Wert |
 | --- | --- |
-| Trefferfläche | die ganze Zeile, mindestens 52&#8239;px hoch (Vorschlag), mit geraden Ecken (Entscheidung D&#8209;064) |
-| Überstand der Trefferfläche | 8&#8239;px über die Linien hinaus, auf beiden Seiten (Vorschlag) |
+| Trefferfläche | die ganze Zeile, mindestens 52&#8239;px hoch, mit geraden Ecken |
+| Überstand der Trefferfläche | 8&#8239;px über die Linien hinaus, auf beiden Seiten |
 | Titel | 18&#8239;px in Semibold, so groß wie der Text der Seite |
-| Symbol | so groß wie bei einer Disclosure (siehe [Größen und Abstände der Disclosure](/komponenten/disclosure#größen-und-abstände)), 6&#8239;px hinter dem letzten Wort. Steht es am Ende der Zeile, endet es genau dort, wo die Linien enden (Vorschlag). |
+| Symbol | so groß wie bei einer Disclosure (siehe [Größen und Abstände der Disclosure](/komponenten/disclosure#größen-und-abstände)), 6&#8239;px hinter dem letzten Wort. Steht es am Ende der Zeile, endet es genau dort, wo die Linien enden. |
 | Linien | 1&#8239;px |
 | Abstand zwischen einem Bereich und der Linie darunter | 24&#8239;px |
 | Breite | höchstens die Lesebreite, etwa 70 Zeichen |
 
-Alles wächst mit der Schrift, nur die Linien bleiben 1&#8239;px stark. In Fenstern unter 20&#8239;rem Breite wächst auch der Überstand nicht mit (Vorschlag D&#8209;092). Ein langer Titel bricht um.
+Alles wächst mit der Schrift, nur die Linien bleiben 1&#8239;px stark. In Fenstern unter 20&#8239;rem Breite wächst auch der Überstand nicht mit. Ein langer Titel bricht um.
 
 ## Zustände
 
@@ -100,9 +100,9 @@ Alles wächst mit der Schrift, nur die Linien bleiben 1&#8239;px stark. In Fenst
 | --- | --- |
 | Geschlossen | Nur der Titel ist zu sehen, mit dem Symbol „Aufklappen“. |
 | Offen | Der Bereich steht unter dem Titel, das Symbol zeigt „Zuklappen“. |
-| Zeiger darüber | Bei Geräten mit Maus bekommt die ganze Zeile einen Hauch der Linkfarbe, 8&#8239;% (Vorschlag). Der Titel behält seine Farbe (Vorschlag). |
+| Zeiger darüber | Bei Geräten mit Maus bekommt die ganze Zeile einen Hauch der Linkfarbe, 8&#8239;%. Der Titel behält seine Farbe. |
 | Fokus | Der Fokusrahmen um die ganze Zeile |
-| Nicht verfügbar, schreibgeschützt | Gibt es nicht (Vorschlag). Ein Accordion zeigt Text, den alle lesen dürfen. |
+| Nicht verfügbar, schreibgeschützt | Gibt es nicht. Ein Accordion zeigt Text, den alle lesen dürfen. |
 
 ### Mauszeiger und Fokus
 
@@ -112,11 +112,11 @@ Alles wächst mit der Schrift, nur die Linien bleiben 1&#8239;px stark. In Fenst
 
 Im dunklen Modus sind die Titel fast weiß (Neutral 50) und die Symbole hellblau (Blau 300).
 
-In den Kontrastmodi von Windows haben Titel und Symbol die Systemfarbe für Links (Vorschlag), denn ein Klick darauf bewirkt etwas. Unter dem Zeiger steht um die Zeile ein Rahmen von 2&#8239;px in der Hervorhebungsfarbe (Vorschlag).
+In den Kontrastmodi von Windows haben Titel und Symbol die Systemfarbe für Links, denn ein Klick darauf bewirkt etwas. Unter dem Zeiger steht um die Zeile ein Rahmen von 2&#8239;px in der Hervorhebungsfarbe.
 
-Hat jemand auf dem Gerät mehr Kontrast eingestellt, sind die Linien deutlicher (Vorschlag, siehe [Farben mit mehr Kontrast](/marke/farben#mehr-kontrast)).
+Hat jemand auf dem Gerät mehr Kontrast eingestellt, sind die Linien deutlicher (siehe [Farben mit mehr Kontrast](/marke/farben#mehr-kontrast)).
 
-Auf Papier sind alle Bereiche offen, und die Symbole fehlen (Vorschlag). Welche Browser das können, steht unter [Disclosure auf Papier](/komponenten/disclosure#dunkler-modus-kontrastmodi-und-druck).
+Auf Papier sind alle Bereiche offen, und die Symbole fehlen. Welche Browser das können, steht unter [Disclosure auf Papier](/komponenten/disclosure#dunkler-modus-kontrastmodi-und-druck).
 
 ## Verhalten
 
@@ -125,10 +125,10 @@ Auf Papier sind alle Bereiche offen, und die Symbole fehlen (Vorschlag). Welche 
 | Tabulatortaste | Fokus auf den nächsten Titel. Ist ein Bereich offen, kommen vorher seine Links und Bedienelemente. |
 | Eingabetaste oder Leertaste | Öffnet den Bereich oder schließt ihn. Der Fokus bleibt auf dem Titel. |
 
-- Öffnet sich ein Bereich, schließt sich normalerweise der bisher offene (Entscheidung D&#8209;084, siehe [Ein offener Bereich oder mehrere](#ein-offener-bereich-oder-mehrere)).
-- Die Pfeiltasten springen nicht von Titel zu Titel (Vorschlag). Mit ihnen scrollt man die Seite, und das soll auch in einem Accordion so bleiben.
-- Wenn die Seite lädt, sind alle Bereiche geschlossen (Vorschlag).
-- Ein Bereich ist sofort da, ohne Bewegung (Vorschlag).
+- Öffnet sich ein Bereich, schließt sich normalerweise der bisher offene (siehe [Ein offener Bereich oder mehrere](#ein-offener-bereich-oder-mehrere)).
+- Die Pfeiltasten springen nicht von Titel zu Titel. Mit ihnen scrollt man die Seite, und das soll auch in einem Accordion so bleiben.
+- Wenn die Seite lädt, sind alle Bereiche geschlossen.
+- Ein Bereich ist sofort da, ohne Bewegung.
 - Führt ein Link zu einem geschlossenen Bereich, öffnet der Browser ihn selbst. So kann man einzelne Antworten verlinken. Was du dafür brauchst, steht bei den [CSS-Klassen der Disclosure](/komponenten/disclosure#schnittstelle-css-klassen).
 - Auch die Suche des Browsers öffnet einen geschlossenen Bereich (siehe [Verhalten der Disclosure](/komponenten/disclosure#verhalten)).
 
@@ -137,18 +137,18 @@ Auf Papier sind alle Bereiche offen, und die Symbole fehlen (Vorschlag). Welche 
 ### Name, Rolle und Zustand
 
 - Jeder Abschnitt ist im HTML ein `<details>`. Er funktioniert ohne Skript, und Screenreader erfahren, ob er offen ist.
-- Jeder Titel enthält eine Überschrift, und zwar eine Ebene tiefer als die über dem Accordion (Vorschlag). NVDA und die Sprachausgabe von Windows behandeln sie nach einem Bericht von 2020 als Überschrift, VoiceOver nach einem Bericht vom Januar 2026. Auf Geräten ist das noch zu prüfen.
-- JAWS und TalkBack nennen die Überschrift im Titel nicht. Für diese Screenreader ist der Titel nur ein Button, der etwas öffnet. Deshalb braucht jedes Accordion eine eigene Überschrift darüber (Vorschlag).
-- Google rät aus demselben Grund ganz von Überschriften im Titel ab. Wir nehmen sie trotzdem (Vorschlag), denn mit NVDA und VoiceOver führen sie zu den einzelnen Abschnitten.
-- Was Menschen über die Liste der Überschriften finden sollen, gehört nicht in ein Accordion (Vorschlag). Lass es offen auf der Seite stehen.
-- Der Titel enthält keinen Link und kein anderes Bedienelement (Vorschlag).
+- Jeder Titel enthält eine Überschrift, und zwar eine Ebene tiefer als die über dem Accordion. NVDA und die Sprachausgabe von Windows behandeln sie nach einem Bericht von 2020 als Überschrift, VoiceOver nach einem Bericht vom Januar 2026. Auf Geräten ist das noch zu prüfen.
+- JAWS und TalkBack nennen die Überschrift im Titel nicht. Für diese Screenreader ist der Titel nur ein Button, der etwas öffnet. Deshalb braucht jedes Accordion eine eigene Überschrift darüber.
+- Google rät aus demselben Grund ganz von Überschriften im Titel ab. Wir nehmen sie trotzdem, denn mit NVDA und VoiceOver führen sie zu den einzelnen Abschnitten.
+- Was Menschen über die Liste der Überschriften finden sollen, gehört nicht in ein Accordion. Lass es offen auf der Seite stehen.
+- Der Titel enthält keinen Link und kein anderes Bedienelement.
 - Schließt sich ein Bereich von selbst, bleibt der Fokus auf dem Titel, mit dem man gerade einen anderen Bereich geöffnet hat. Am Titel des geschlossenen Bereichs erfahren Screenreader den neuen Zustand.
 
 ### Zielgröße
 
-Die ganze Zeile ist die Trefferfläche (Vorschlag), mindestens 52&#8239;px hoch (Erfolgskriterium 2.5.5).
+Die ganze Zeile ist die Trefferfläche, mindestens 52&#8239;px hoch (Erfolgskriterium 2.5.5).
 
-Zwischen zwei Zeilen liegt nur die Linie, ohne die 8&#8239;px Abstand aus [Prinzip&nbsp;5](/marke/prinzipien#_5-leicht-zu-treffen-fur-jede-hand) (Vorschlag). Das ist vertretbar, denn eine Zeile ist hoch und breit. Wer trotzdem die falsche trifft, schließt den Bereich mit einem zweiten Klick wieder.
+Zwischen zwei Zeilen liegt nur die Linie, ohne die 8&#8239;px Abstand aus [Prinzip&nbsp;5](/marke/prinzipien#_5-leicht-zu-treffen-fur-jede-hand). Das ist vertretbar, denn eine Zeile ist hoch und breit. Wer trotzdem die falsche trifft, schließt den Bereich mit einem zweiten Klick wieder.
 
 ### Kontraste
 
@@ -173,21 +173,21 @@ WCAG&nbsp;2.2: 1.3.1 Info und Beziehungen, 1.4.1 Benutzung von Farbe, 1.4.6 Kont
 
 ## Inhaltliche Richtlinien
 
-- Der Titel sagt, was der Bereich enthält, in wenigen Wörtern (Vorschlag). Er hat höchstens 75 Zeichen (Vorschlag). Ein längerer Titel ist auf einem Smartphone nicht ganz zu sehen, wenn man über einen Link zum Bereich darunter kommt.
-- Alle Titel sind gleich gebaut (Vorschlag): entweder lauter Fragen oder lauter Stichwörter.
-- Zuerst kommt, was die meisten suchen (Vorschlag).
-- In einem Bereich stehen kurze Absätze, Listen und Links, aber kein weiteres Accordion und keine Disclosure (Vorschlag). Auch Tabs gehören nicht hinein (Vorschlag D&#8209;090).
+- Der Titel sagt, was der Bereich enthält, in wenigen Wörtern. Er hat höchstens 75 Zeichen. Ein längerer Titel ist auf einem Smartphone nicht ganz zu sehen, wenn man über einen Link zum Bereich darunter kommt.
+- Alle Titel sind gleich gebaut: entweder lauter Fragen oder lauter Stichwörter.
+- Zuerst kommt, was die meisten suchen.
+- In einem Bereich stehen kurze Absätze, Listen und Links, aber kein weiteres Accordion und keine Disclosure. Auch Tabs gehören nicht hinein.
 - Findest du keinen klaren Titel, ist oft der Text falsch aufgeteilt. Ordne ihn dann neu.
 
 ## So und nicht so
 
 | So | Nicht so |
 | --- | --- |
-| Häufige Fragen, von denen die meisten Menschen nur eine oder zwei brauchen (Vorschlag) | Eine Anleitung, die alle ganz lesen müssen |
-| Der Mitgliedsbeitrag offen auf der Seite (Vorschlag) | Der Mitgliedsbeitrag, versteckt unter „Weitere Informationen“ |
-| Eine Überschrift über dem Accordion (Vorschlag) | Ein Accordion ohne Überschrift, mitten im Text |
-| Die ganze Zeile öffnet den Bereich (Vorschlag) | Nur das kleine Symbol am Ende der Zeile öffnet ihn |
-| Der angeklickte Titel bleibt an seinem Platz, wenn sich darüber ein Bereich schließt (Vorschlag) | Die Seite springt, weil sich ein anderer Bereich von selbst schließt |
+| Häufige Fragen, von denen die meisten Menschen nur eine oder zwei brauchen | Eine Anleitung, die alle ganz lesen müssen |
+| Der Mitgliedsbeitrag offen auf der Seite | Der Mitgliedsbeitrag, versteckt unter „Weitere Informationen“ |
+| Eine Überschrift über dem Accordion | Ein Accordion ohne Überschrift, mitten im Text |
+| Die ganze Zeile öffnet den Bereich | Nur das kleine Symbol am Ende der Zeile öffnet ihn |
+| Der angeklickte Titel bleibt an seinem Platz, wenn sich darüber ein Bereich schließt | Die Seite springt, weil sich ein anderer Bereich von selbst schließt |
 
 ## Schnittstelle: CSS-Klassen
 
@@ -198,7 +198,7 @@ Die Klassen liegen im Paket `@digitale-barrierefreiheit/css`.
 | `.accordion` | Auf einem `<div>` um die Abschnitte: macht aus ihnen Zeilen zwischen Linien. |
 | `.disclosure`, `.disclosure-title`, `.disclosure-content` | Ein Abschnitt, sein Titel und sein Bereich (siehe [CSS-Klassen der Disclosure](/komponenten/disclosure#schnittstelle-css-klassen)) |
 | `<h2>` bis `<h6>` im Titel | Die Überschrift des Abschnitts. Sie sieht aus wie der Titel, egal welche Ebene sie hat. |
-| `.accordion-icons-at-end` (Vorschlag) | Zusatz an `.accordion`: Die Symbole stehen am Ende der Zeilen. |
+| `.accordion-icons-at-end` | Zusatz an `.accordion`: Die Symbole stehen am Ende der Zeilen. |
 | `name` | Derselbe Wert auf jedem `<details>` eines Accordions: Höchstens ein Bereich ist offen. Ohne `name` dürfen mehrere offen sein. |
 
 ```html
@@ -231,7 +231,7 @@ Wie bei der Disclosure steht vor `</summary>` kein Leerzeichen und kein Zeilenum
 
 ### Titel an seinem Platz halten
 
-Öffnet man einen Bereich, schließt sich oft einer weiter oben. Auf Websites ohne Vue hält das folgende Skript den angeklickten Titel dann an seinem Platz im Fenster (Vorschlag). Es gilt für jedes Accordion, dessen Abschnitte ein `name` haben, auch in einem Dialog oder in einer Spalte, die selbst scrollt.
+Öffnet man einen Bereich, schließt sich oft einer weiter oben. Auf Websites ohne Vue hält das folgende Skript den angeklickten Titel dann an seinem Platz im Fenster. Es gilt für jedes Accordion, dessen Abschnitte ein `name` haben, auch in einem Dialog oder in einer Spalte, die selbst scrollt.
 
 ```js
 // Scrollt um den Titel herum, bis er wieder an seinem Platz
@@ -280,7 +280,7 @@ document.addEventListener('click', (event) => {
 
 Steht ein Accordion weit oben, lässt sich die Seite oder der Dialog manchmal nicht weit genug scrollen, um den Titel an seinem Platz zu halten. Dann rückt der Titel nach oben, bleibt aber sichtbar.
 
-Ohne JavaScript bleibt der Sprung. Sind die Bereiche lang und muss die Seite auch ohne JavaScript gut funktionieren, erlaubst du deshalb mehrere offene Bereiche (Vorschlag).
+Ohne JavaScript bleibt der Sprung. Sind die Bereiche lang und muss die Seite auch ohne JavaScript gut funktionieren, erlaubst du deshalb mehrere offene Bereiche.
 
 ## Schnittstelle: Vue und Nuxt
 
@@ -322,12 +322,12 @@ defineSlots<{ default(): unknown }>()
 
 | Name | Art | Typ | Standard | Beschreibung |
 | --- | --- | --- | --- | --- |
-| `headingLevel` | Prop | `2 \| 3 \| 4 \| 5 \| 6` | – | Pflicht. Die Ebene der Überschriften in den Titeln, eine tiefer als die Überschrift über dem Accordion (Vorschlag), nach einer `<h2>` also `3` |
-| `multiple` | Prop | `boolean` | `false` | Mit `true` dürfen mehrere Bereiche gleichzeitig offen sein (Entscheidung D&#8209;084). Sonst gibt die Komponente allen Abschnitten denselben `name`, und höchstens ein Bereich ist offen. |
-| `iconsAtEnd` | Prop | `boolean` | `false` | Mit `true` stehen die Symbole am Ende der Zeilen (Entscheidung D&#8209;084). |
+| `headingLevel` | Prop | `2 \| 3 \| 4 \| 5 \| 6` | – | Pflicht. Die Ebene der Überschriften in den Titeln, eine tiefer als die Überschrift über dem Accordion, nach einer `<h2>` also `3` |
+| `multiple` | Prop | `boolean` | `false` | Mit `true` dürfen mehrere Bereiche gleichzeitig offen sein. Sonst gibt die Komponente allen Abschnitten denselben `name`, und höchstens ein Bereich ist offen. |
+| `iconsAtEnd` | Prop | `boolean` | `false` | Mit `true` stehen die Symbole am Ende der Zeilen. |
 | `default` | Slot | – | – | Zwei oder mehr [`DbfDisclosure` in Vue](/komponenten/disclosure#schnittstelle-vue-und-nuxt) |
 
-Schließt sich ein Bereich weiter oben, hält die Komponente den angeklickten Titel an seinem Platz im Fenster (Vorschlag). Das Skript für [Websites ohne Vue](#titel-an-seinem-platz-halten) macht es ebenso.
+Schließt sich ein Bereich weiter oben, hält die Komponente den angeklickten Titel an seinem Platz im Fenster. Das Skript für [Websites ohne Vue](#titel-an-seinem-platz-halten) macht es ebenso.
 
 ## Schnittstelle: Jetpack Compose
 
@@ -361,11 +361,11 @@ DbfAccordion {
 
 <figure class="example"><div class="example-stage"><picture><source srcset="/android/accordion_dark.png" media="screen and (prefers-color-scheme: dark)"><img src="/android/accordion_light.png" alt="Überschrift und drei Fragen zwischen Linien, die zweite Frage ist offen" width="360" height="376"></picture></div><figcaption class="example-caption">Ein Accordion in einer Android-App. Die Symbole stehen am Ende der Zeilen.</figcaption></figure>
 
-- `DbfAccordion` ist eine `Column`. Sie zeichnet die Linien über, zwischen und unter den Abschnitten (`HorizontalDivider` in der Farbe `border`, die [mit mehr Kontrast](/marke/farben#mehr-kontrast) deutlicher ist). Die Zeile mit einem Titel ist mindestens 56&#8239;dp hoch (Vorschlag D&#8209;086).
-- In einem `DbfAccordion` ist der Titel einer [`DbfDisclosure` in Jetpack Compose](/komponenten/disclosure#schnittstelle-jetpack-compose) auch eine Überschrift (Vorschlag), gesetzt mit `Modifier.semantics { heading() }`. TalkBack kennt in Apps beides zugleich: den Button und die Überschrift. Wie es das ansagt, ist auf einem Gerät noch zu prüfen.
-- Der Titel steht in der Farbe `heading`, das Symbol in der Farbe `link` (Vorschlag), auf Bändern in den Farben der Fläche (`LocalDbfSurface`).
-- Auch in einer App ist normalerweise höchstens ein Bereich offen (Vorschlag). Welcher das ist, merkt sich die App (Vorschlag). Dürfen mehrere offen sein, merkt sie sich alle offenen Bereiche.
-- Schließt sich ein Bereich weiter oben, bleibt der angetippte Titel im Fenster (Vorschlag). Dafür sorgt `DbfAccordion` selbst: Es scrollt die `Column` oder `LazyColumn`, in der es steht.
+- `DbfAccordion` ist eine `Column`. Sie zeichnet die Linien über, zwischen und unter den Abschnitten (`HorizontalDivider` in der Farbe `border`, die [mit mehr Kontrast](/marke/farben#mehr-kontrast) deutlicher ist). Die Zeile mit einem Titel ist mindestens 56&#8239;dp hoch.
+- In einem `DbfAccordion` ist der Titel einer [`DbfDisclosure` in Jetpack Compose](/komponenten/disclosure#schnittstelle-jetpack-compose) auch eine Überschrift, gesetzt mit `Modifier.semantics { heading() }`. TalkBack kennt in Apps beides zugleich: den Button und die Überschrift. Wie es das ansagt, ist auf einem Gerät noch zu prüfen.
+- Der Titel steht in der Farbe `heading`, das Symbol in der Farbe `link`, auf Bändern in den Farben der Fläche (`LocalDbfSurface`).
+- Auch in einer App ist normalerweise höchstens ein Bereich offen. Welcher das ist, merkt sich die App. Dürfen mehrere offen sein, merkt sie sich alle offenen Bereiche.
+- Schließt sich ein Bereich weiter oben, bleibt der angetippte Titel im Fenster. Dafür sorgt `DbfAccordion` selbst: Es scrollt die `Column` oder `LazyColumn`, in der es steht.
 
 ## Schnittstelle: SwiftUI
 
@@ -390,10 +390,10 @@ DbfAccordion {
 ```
 
 - `DbfAccordion` ist ein `VStack` mit Linien von 1&#8239;pt in der Farbe `border` über, zwischen und unter den Abschnitten.
-- Der Titel jeder [`DbfDisclosure` in SwiftUI](/komponenten/disclosure#schnittstelle-swiftui) bekommt darin das Merkmal `.isHeader` (Vorschlag). So findet VoiceOver ihn auch im Rotor unter den Überschriften.
-- Der Titel steht in der Farbe `heading`, das Symbol in der Farbe `link` (Vorschlag).
-- Öffnet man einen Bereich, schließt `DbfAccordion` den bisher offenen (Vorschlag). Mit `allowsMultiple: true` dürfen mehrere offen sein (Vorschlag).
-- Schließt sich ein Bereich weiter oben, bleibt der angetippte Titel im Fenster (Vorschlag).
+- Der Titel jeder [`DbfDisclosure` in SwiftUI](/komponenten/disclosure#schnittstelle-swiftui) bekommt darin das Merkmal `.isHeader`. So findet VoiceOver ihn auch im Rotor unter den Überschriften.
+- Der Titel steht in der Farbe `heading`, das Symbol in der Farbe `link`.
+- Öffnet man einen Bereich, schließt `DbfAccordion` den bisher offenen. Mit `allowsMultiple: true` dürfen mehrere offen sein.
+- Schließt sich ein Bereich weiter oben, bleibt der angetippte Titel im Fenster.
 - In einer `List` nimmst du statt des Accordions `DisclosureGroup` in den Zeilen der Liste.
 
 ## Verwendete Design-Tokens
@@ -415,6 +415,7 @@ DbfAccordion {
 - [Schritte](/digital/bausteine#schritte-steps) – für Anleitungen, die man der Reihe nach liest
 - [Tabs](/komponenten/tabs) – zeigen einen von mehreren Abschnitten an derselben Stelle
 - [Navigation](/komponenten/navigation) – mit eigenen Gruppen zum Aufklappen
+- [Tree](/komponenten/tree){lang=en} – für Links auf mehreren Ebenen, etwa Dateien in Ordnern
 - [Alle Komponenten](/komponenten/) – Übersicht mit dem Status jeder Komponente
 
 ## Quellen

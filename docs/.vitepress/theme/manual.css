@@ -298,12 +298,12 @@
   }
 
   /*
-   * A proposal that the association has not decided yet, with everything that belongs to it: a
-   * dashed line at its start, like a pencil line, sets it apart from the rules around it and shows
-   * where it ends. A label that starts with „Vorschlag“ says the same in words. Notices
-   * and quotations have solid lines; the dashes keep the proposal from looking like either.
+   * What the association has put off, with everything that belongs to it: a dashed line at its
+   * start, like a pencil line, sets it apart from the rules around it and shows where it ends.
+   * Its first words, „Vorerst zurückgestellt“, say the same. Notices and quotations have solid
+   * lines; the dashes keep it from looking like either.
    */
-  .proposal {
+  .postponed {
     @apply my-6 border-s-2 border-dashed border-border-control;
     /* More room from a column of 35 rem on, as in a window of 40 rem: one value, like the margins of a page
        (`page-margin`), so that whoever reads in it keeps the place. */
@@ -358,6 +358,13 @@
      the same room (navigation.css). */
   .example-stage:has(:is(.field, .field-group, .navigation-list, .navigation-group-title)) {
     @apply ps-6 sm:ps-8 max-narrow:ps-0;
+  }
+
+  /* The picture of a list that scrolls shows no error, and its bar takes the room that its words would need on a
+     phone of 320 px: it keeps no room for the bar of an error. Neither does a Data Table, whose message has none:
+     the surface of a chosen row reaches as far to one side as to the other. */
+  .example-stage:has(:is(.selection-list-scrolling, .data-table)) {
+    @apply ps-4 sm:ps-8 max-narrow:ps-0;
   }
 
   /* The entries of a navigation in a row stand side by side from 40 rem on (navigation.css). In a window
@@ -947,18 +954,6 @@
         border-color: CanvasText;
       }
     }
-  }
-
-  /* „(Vorschlag)“ and „(Entscheidung D-081)“ behind a rule (decisions.ts): on some pages more than a hundred of them
-     stand between the words of the rules. The number stays on the line of its word, except in a narrow window, where
-     both together can be wider than a line, and in a table, whose column they would push apart. */
-  .decision-mark {
-    @apply text-small text-text-muted whitespace-nowrap max-narrow:whitespace-normal in-[td]:whitespace-normal;
-  }
-
-  /* In the larger text at the start of a page they are smaller by one step too, not by two. */
-  .lead .decision-mark {
-    @apply text-body;
   }
 
   /* Its line spans the example, its text keeps the reading measure. */
@@ -1650,8 +1645,17 @@
     @apply switch-pointer;
   }
 
-  .demo-pointer:is(.disclosure-title, .navigation-group-title) {
+  .demo-pointer:is(.disclosure-title, .navigation-group-title, .tree-title, .data-table-sort) {
     @apply disclosure-pointer;
+  }
+
+  .selection-list .field-choice.demo-pointer {
+    @apply option-pointer;
+  }
+
+  /* A checkbox of which a part is chosen: only a script can set that. In a picture a checked one shows the dash. */
+  .field-checkbox.demo-mixed:checked::before {
+    @apply check-mark-dash;
   }
 
   .navigation-menu-title.demo-pointer {
@@ -1684,6 +1688,63 @@
     @media (forced-colors: active) {
       color: HighlightText;
     }
+  }
+
+  /* Pictures of a Data Table. Neither its heads nor the bar with its actions stick there, or they would follow
+     people who scroll past, and on paper everything stays that a real one leaves out, because the words beside the
+     picture describe it. The head of a single column stands alone, without a Data Table around it: in one as narrow,
+     the heads are missing. */
+  .example-stage[inert] {
+    .data-table > form > .table-scroll + .data-table-actions {
+      @apply relative inset-auto print:flex;
+    }
+
+    .data-table .table-scroll[data-fits] > .data-table-records > thead {
+      @apply static;
+    }
+
+    .data-table-choose-all {
+      @apply print:flex;
+    }
+
+    .data-table-count > a {
+      @apply print:inline-flex;
+    }
+
+    .data-table-sort::after,
+    .numeric > .data-table-sort::before {
+      @apply print:inline;
+    }
+  }
+
+  /* A long table while people scroll: the frame of the example stands for the edges of the window. The heads stand at
+     the upper one, where the columns have them, and the actions at the lower one. The rows between them are cut at
+     both. */
+  .example-stage:has(> .demo-scrolled) {
+    @apply py-0;
+  }
+
+  .example-stage[inert] > .demo-scrolled .data-table .table-scroll[data-fits] {
+    @apply overflow-clip;
+    block-size: calc(var(--spacing) * 80);
+
+    & > .data-table-records > thead {
+      @apply relative z-1;
+      inset-block-start: var(--dbf-focus-halo);
+    }
+
+    & > .data-table-records > tbody {
+      @apply relative;
+      inset-block-start: calc(var(--spacing) * -6);
+    }
+  }
+
+  .demo-column-phone .data-table-sorting {
+    @apply print:flex;
+  }
+
+  .demo-column > .data-table-records {
+    --dbf-data-table-room: calc(var(--spacing) * 2);
   }
 
   /* A name of Tabs as a card, as strong as the rules of a card (`tabs-as-cards`). */
@@ -1742,10 +1803,27 @@
     --dbf-demo-column-least: min(100%, calc(var(--spacing) * 60));
   }
 
+  /* Two Selection Lists, side by side from the width of a phone on. A field with a size of its own, as below the
+     second one, would hold its column wider than the window otherwise. */
+  .demo-columns:has(.selection-list) {
+    --dbf-demo-column-least: min(100%, calc(var(--spacing) * 72));
+    @apply gap-x-8;
+  }
+
   /* Three sides, such as three states: none is narrower than the longest of their titles, „Zeiger darüber“, or a
      phone would show two of them side by side and the third below. */
   .demo-columns:has(> .demo-column:nth-child(3)) {
     --dbf-demo-column-least: min(100%, calc(var(--spacing) * 40));
+  }
+
+  /* Four sides stand in one row or in pairs, never three and one, as they would on paper: the last one alone would be
+     as wide as the row and look like something else. Where the row has no room for four with their gaps (49 rem), the
+     factor makes the middle value so large that half of the row holds. */
+  .demo-columns:has(> .demo-column:nth-child(4)) {
+    --dbf-demo-column-least: min(
+      100%,
+      max(calc(var(--spacing) * 40), min(50% - var(--spacing) * 6, (var(--spacing) * 196 - 100%) * 999))
+    );
   }
 
   /* The text column of a phone 320 px wide with room at its sides: there a navigation in a row folds under

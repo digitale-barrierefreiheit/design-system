@@ -78,11 +78,11 @@ test('the cell that names a record is its row header, except where a table compa
   // People who go down a column with a screen reader hear the name of the record with every value. Where two
   // records share a name, such as one pair of colors in light and in dark mode, they hear what tells them apart
   // as well. In a table of two versions („So“ and „Nicht so“) no cell names the row. A matrix, which never stacks,
-  // needs no roles.
+  // needs no roles. In a Data Table a checkbox may stand before the name: data-table.e2e.spec.ts looks at that one.
   let [records, versions, matrices, pairs] = [0, 0, 0, 0]
   for (const route of ROUTES) {
     await page.goto(route)
-    const tables = await page.locator('main .table-scroll > table').evaluateAll((elements) =>
+    const tables = await page.locator('main .table-scroll > table:not(.data-table-records)').evaluateAll((elements) =>
       (elements as HTMLTableElement[]).map((table) => ({
         first: table.tHead!.rows[0].cells[0].textContent.trim(),
         isMatrix: !table.querySelector('[data-label]'),
@@ -161,12 +161,13 @@ test('where rows stack, the name of a record heads it, and quiet names of column
   // The names of the columns stood in semibold above every value, stronger than the term that heads
   // the record (design-critic, 2026-12-22). In a table of two versions they are what tells them apart; a third
   // column there explains them. A cell of several lines has the name of its column on a line of its own: „Hell und
-  // Druck: Farbe:“ stood before a color.
+  // Druck: Farbe:“ stood before a color. A Data Table without its heads says the names of its columns to screen
+  // readers too (data-table.e2e.spec.ts).
   await page.setViewportSize({ width: 390, height: 900 })
   const looks = new Map<string, number>()
   for (const route of ROUTES) {
     await page.goto(route)
-    const found = await page.locator('main .table-scroll > table:has(td[data-label])').evaluateAll((elements) =>
+    const found = await page.locator('main .table-scroll > table:has(td[data-label]):not(.data-table-records)').evaluateAll((elements) =>
       (elements as HTMLTableElement[])
         .filter((table) => table.checkVisibility() && !table.closest('.contrast-table'))
         .flatMap((table) =>

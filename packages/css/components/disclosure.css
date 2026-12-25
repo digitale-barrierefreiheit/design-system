@@ -151,16 +151,18 @@
 }
 
 /*
- * The title of a disclosure or of a group in a navigation under a pointer: the tint of a secondary button
- * (button.css), which shows how far the title reaches. Never an underline: that says that a page
- * follows. Contrast themes draw no tint: there a frame in the color of selection shows it, and the symbol
- * takes that color. A new color of the symbol alone would be easy to miss. With the focus the title keeps the
- * ring instead.
+ * A title that opens something, or the head of a column that sorts, under a pointer: the tint of a secondary
+ * button (button.css), which shows how far the title reaches. Never an underline: that says that a page
+ * follows. Contrast themes draw no tint: there a frame in the color of selection shows it, and the sign, behind
+ * the words or before them, takes that color. A new color of the sign alone would be easy to miss. The words keep
+ * the color of links there, also on a `<button>`, on which browsers would replace the color of a role with their
+ * own. With the focus the title keeps the ring instead.
  */
 @utility disclosure-pointer {
   background-color: color-mix(in oklab, var(--dbf-color-role-link) calc(var(--dbf-tint-hover) * 100%), transparent);
   @apply text-link-hover;
 
+  &::before,
   &::after {
     background-color: var(--dbf-color-role-link-hover);
 
@@ -170,6 +172,8 @@
   }
 
   @media (forced-colors: active) {
+    color: LinkText;
+
     &:not(:focus-visible) {
       outline: var(--dbf-border-control) solid Highlight;
     }

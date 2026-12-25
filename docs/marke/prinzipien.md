@@ -60,7 +60,7 @@ Prüfe: Folgen Navigation und Formulare bekannten Mustern? Ist jede Navigation e
 
 ### 2. Eine Sache fällt auf
 
-Was sich abhebt, bleibt im Gedächtnis – aber nur, wenn alles andere ruhig ist. Konkurrieren mehrere Hervorhebungen, fällt keine mehr auf. Darum bekommt jede Ansicht höchstens eine Hauptaktion. Eine Ausnahme gibt es (Vorschlag D&#8209;084): Im Kopf einer Website darf zusätzlich ein [Aufruf](/komponenten/navigation#zeile-im-kopf) stehen, für das Wichtigste auf der ganzen Website.
+Was sich abhebt, bleibt im Gedächtnis – aber nur, wenn alles andere ruhig ist. Konkurrieren mehrere Hervorhebungen, fällt keine mehr auf. Darum bekommt jede Ansicht höchstens eine Hauptaktion. Eine Ausnahme gibt es: Im Kopf einer Website darf zusätzlich ein [Aufruf](/komponenten/navigation#zeile-im-kopf) stehen, für das Wichtigste auf der ganzen Website.
 
 Prüfe: Gibt es höchstens einen Hauptbutton pro Ansicht? Bedeckt Gelb als Akzentfarbe höchstens 10&#8239;% der Fläche?
 
@@ -92,7 +92,7 @@ Prüfe: Muss sich niemand etwas zwischen zwei Schritten merken? Füllt der Brows
 
 In Deutschland können rund 6,2 Millionen Erwachsene nur eingeschränkt lesen und schreiben. Kurze Sätze und bekannte Wörter helfen ihnen und allen anderen. Mehr dazu steht auf der Seite [Sprache und Ton](/marke/sprache).
 
-Prüfe: Haben Sätze im Schnitt höchstens 20 Wörter? Ist jeder Fachbegriff beim ersten Vorkommen erklärt? Gibt es die wichtigsten Seiten auch in Leichter Sprache (neue Texte zurzeit zurückgestellt, Entscheidung D&#8209;056)?
+Prüfe: Haben Sätze im Schnitt höchstens 20 Wörter? Ist jeder Fachbegriff beim ersten Vorkommen erklärt? Gibt es die wichtigsten Seiten auch in Leichter Sprache (neue Texte erst, wenn eine Prüfgruppe sie prüfen kann)?
 
 ### 8. Fehler sind Sache des Systems
 
@@ -108,20 +108,20 @@ Prüfe: Verschwindet jede nicht nötige Bewegung, wenn im System „Bewegung red
 
 ### 10. Echte Menschen zuerst
 
-Wir zeigen Menschen mit Einschränkungen als Fachleute, Handelnde und Teil des Alltags. Mitleid und Heldengeschichten lehnen wir ab. Wir stellen auch keine Einschränkung zur Schau (Entscheidung D&#8209;080): Unsere Bilder zeigen, was jemand tut, zum Beispiel arbeiten, lesen oder sich mit anderen unterhalten.
+Wir zeigen Menschen mit Einschränkungen als Fachleute, Handelnde und Teil des Alltags. Mitleid und Heldengeschichten lehnen wir ab. Wir stellen auch keine Einschränkung zur Schau: Unsere Bilder zeigen, was jemand tut, zum Beispiel arbeiten, lesen oder sich mit anderen unterhalten.
 
-Fotos echter Menschen haben bei uns Vorrang: Sie zeigen echte Situationen und echte Hilfsmittel, und sie schaffen Vertrauen. Viele Menschen möchten aber nicht, dass ein Foto ihre Einschränkung zur Schau stellt. Das achten wir. Solange wir keine eigenen Fotos haben, zeichnen wir neue Bilder oder lassen sie von einem KI-Programm erzeugen. Zeichnungen und KI-Bilder dürfen Menschen mit Einschränkungen zeigen (Entscheidung D&#8209;080).
+Fotos echter Menschen haben bei uns Vorrang: Sie zeigen echte Situationen und echte Hilfsmittel, und sie schaffen Vertrauen. Viele Menschen möchten aber nicht, dass ein Foto ihre Einschränkung zur Schau stellt. Das achten wir. Solange wir keine eigenen Fotos haben, zeichnen wir neue Bilder oder lassen sie von einem KI-Programm erzeugen. Zeichnungen und KI-Bilder dürfen Menschen mit Einschränkungen zeigen.
 
-Fehlt ein Foto, ist eine Zeichnung die erste Wahl (Vorschlag). Niemand hält sie für ein Foto, und sie passt zu unserem Logo. Außerdem bestimmen wir selbst, wie Menschen und ihre Hilfsmittel aussehen. Ein KI-Bild nehmen wir nur, wenn eine Szene wie ein Foto wirken muss (Vorschlag).
+Fehlt ein Foto, ist eine Zeichnung die erste Wahl. Niemand hält sie für ein Foto, und sie passt zu unserem Logo. Außerdem bestimmen wir selbst, wie Menschen und ihre Hilfsmittel aussehen. Ein KI-Bild nehmen wir nur, wenn eine Szene wie ein Foto wirken muss.
 
 KI-Programme zeigen Menschen mit Einschränkungen oft nach Klischee: meist im Rollstuhl, traurig oder hilflos, mit falsch gezeichneten Hilfsmitteln (Mack und andere 2024).
 
 Für jedes KI-Bild gilt:
 
-- Es ist auf den ersten Blick gekennzeichnet. In der Bildunterschrift steht „KI-generiertes Bild“. Auch Plakate und Folien bekommen dafür eine Bildunterschrift (Vorschlag). Wo es keine Bildunterschrift gibt, etwa in sozialen Medien, beginnt der Alternativtext mit „KI-generiertes Bild:“, und auch der Text des Beitrags sagt es. Ein unsichtbares Kennzeichen in der Datei genügt nicht. Für Bilder, die echt wirken, verlangt die KI-Verordnung der EU seit August 2026 einen deutlichen Hinweis (Artikel 50).
+- Es ist auf den ersten Blick gekennzeichnet. In der Bildunterschrift steht „KI-generiertes Bild“. Auch Plakate und Folien bekommen dafür eine Bildunterschrift. Wo es keine Bildunterschrift gibt, etwa in sozialen Medien, beginnt der Alternativtext mit „KI-generiertes Bild:“, und auch der Text des Beitrags sagt es. Ein unsichtbares Kennzeichen in der Datei genügt nicht. Für Bilder, die echt wirken, verlangt die KI-Verordnung der EU seit August 2026 einen deutlichen Hinweis (Artikel 50).
 - Es zeigt keine echte, erkennbare Person. Es gibt sich nie als Foto eines echten Ereignisses, Projekts oder Mitglieds aus.
-- Zeigt es Menschen mit Einschränkungen, prüft es vor der Veröffentlichung jemand, der selbst mit dieser Einschränkung lebt. Finden wir niemanden, prüfen wir anhand echter Fotos, ob jedes Hilfsmittel stimmt und richtig benutzt wird (Entscheidung D&#8209;080), etwa anhand von Fotos des Herstellers. Typische Fehler sind ein Langstock, der nicht bis zum Boden reicht, ein Blindenführhund an lockerer Leine oder ein Rollstuhl ohne Fußstützen (Toolbox Barrierefreie Digitalisierung).
-- Es zeigt Gebärden und Brailleschrift nur, wenn jemand sie geprüft hat, der sie beherrscht (Vorschlag).
+- Zeigt es Menschen mit Einschränkungen, prüft es vor der Veröffentlichung jemand, der selbst mit dieser Einschränkung lebt. Finden wir niemanden, prüfen wir anhand echter Fotos, ob jedes Hilfsmittel stimmt und richtig benutzt wird, etwa anhand von Fotos des Herstellers. Typische Fehler sind ein Langstock, der nicht bis zum Boden reicht, ein Blindenführhund an lockerer Leine oder ein Rollstuhl ohne Fußstützen (Toolbox Barrierefreie Digitalisierung).
+- Es zeigt Gebärden und Brailleschrift nur, wenn jemand sie geprüft hat, der sie beherrscht.
 - Wir lassen mehrere Fassungen erzeugen und wählen die Fassung, die am wenigsten dem Klischee folgt.
 - Wir halten fest, mit welchem Werkzeug es wann entstanden ist und wer es geprüft hat.
 
@@ -148,11 +148,11 @@ Wiedererkennung entsteht durch wenige eigene Elemente, die über Jahre gleich ei
 <dl class="entry-list">
   <div>
     <dt>Der segmentierte Ring</dt>
-    <dd>Der Doppelring des Logos, als Ausschnitt am Rand einer Fläche. Auf der Website scheint er durch das Banner zur Mitgliedschaft. Auf Folien umgibt er normalerweise den Titel des Vortrags (Entscheidung D&#8209;091). Wir setzen ihn klar und flächig ein, ohne Leuchten.</dd>
+    <dd>Der Doppelring des Logos, als Ausschnitt am Rand einer Fläche. Auf der Website scheint er durch das Banner zur Mitgliedschaft. Auf Folien umgibt er normalerweise den Titel des Vortrags. Wir setzen ihn klar und flächig ein, ohne Leuchten.</dd>
   </div>
   <div>
     <dt>Der Fuß der Sprechblase</dt>
-    <dd>Der blaue Fuß macht aus dem Ring eine Sprechblase: Wir geben digitaler Inklusion eine Stimme. Er rahmt Zitate und Stimmen von Mitgliedern. In einem <a href="/komponenten/callout">Callout</a> führt er zu dem, was neu ist (Entscheidung D&#8209;094). Der Fuß ist nie bloße Dekoration.</dd>
+    <dd>Der blaue Fuß macht aus dem Ring eine Sprechblase: Wir geben digitaler Inklusion eine Stimme. Er rahmt Zitate und Stimmen von Mitgliedern. In einem <a href="/komponenten/callout">Callout</a> führt er zu dem, was neu ist. Der Fuß ist nie bloße Dekoration.</dd>
   </div>
   <div>
     <dt>Die drei Punkte</dt>
@@ -160,7 +160,7 @@ Wiedererkennung entsteht durch wenige eigene Elemente, die über Jahre gleich ei
   </div>
   <div>
     <dt>Punkte und runde Streifen</dt>
-    <dd>Sie erinnern an eine Liste oder an Brailleschrift. Die gelbe Markierung hinter einem Schlüsselwort ist unsere Art, etwas hervorzuheben. Ihr Rand ist leicht weich wie bei einem echten Textmarker. Auch unsere Buttons sind wie diese Streifen an einem Ende abgerundet, und zwar dort, wohin sie führen: meist rechts in Leserichtung, beim Zurückgehen links. Eine Form, die auf einer Seite rund ist, scheint dorthin zu zeigen. Rund ist im Design-System nur, was auch im Logo rund ist: Buttons wie die Streifen, Radio Buttons wie die Punkte. Text Fields und Checkboxen haben gerade Ecken (Entscheidung D&#8209;069). Toggle Buttons und Segmented Buttons zeigen in keine Richtung. Darum sind sie an beiden Enden abgerundet (Entscheidung D&#8209;074). Das gilt auch für die Bahn eines Switches, und sein Knopf ist rund wie ein Radio Button (Vorschlag D&#8209;081).</dd>
+    <dd>Sie erinnern an eine Liste oder an Brailleschrift. Die gelbe Markierung hinter einem Schlüsselwort ist unsere Art, etwas hervorzuheben. Ihr Rand ist leicht weich wie bei einem echten Textmarker. Auch unsere Buttons sind wie diese Streifen an einem Ende abgerundet, und zwar dort, wohin sie führen: meist rechts in Leserichtung, beim Zurückgehen links. Eine Form, die auf einer Seite rund ist, scheint dorthin zu zeigen. Rund ist im Design-System nur, was auch im Logo rund ist: Buttons wie die Streifen, Radio Buttons wie die Punkte. Text Fields und Checkboxen haben gerade Ecken. Toggle Buttons und Segmented Buttons zeigen in keine Richtung. Darum sind sie an beiden Enden abgerundet. Das gilt auch für die Bahn eines Switches, und sein Knopf ist rund wie ein Radio Button.</dd>
   </div>
   <div>
     <dt>Von Blau zu Gelb</dt>

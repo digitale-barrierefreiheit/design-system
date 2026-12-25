@@ -9,9 +9,9 @@ description: Facit auf Papier, Inter am Bildschirm – Schriftgrößen, Zeichen,
 
 ## Zwei Schriften: Papier und Bildschirm
 
-Die Regel ist einfach: Was auf Papier gedruckt wird, steht in **Facit**. Was auf einem Bildschirm erscheint, steht in **Inter** (Entscheidung D&#8209;002).
+Die Regel ist einfach: Was auf Papier gedruckt wird, steht in **Facit**. Was auf einem Bildschirm erscheint, steht in **Inter**.
 
-Für Drucksachen bleibt Facit die erste Wahl. Hast du als Autorin, Autor oder Redaktion keine Lizenz für Facit, darfst du auch im Druck Inter verwenden (Entscheidung D&#8209;025). Dann gelten für Inter dieselben Regeln wie am Bildschirm, auch die Varianten `cv05` und `cv08`.
+Für Drucksachen bleibt Facit die erste Wahl. Hast du als Autorin, Autor oder Redaktion keine Lizenz für Facit, darfst du auch im Druck Inter verwenden. Dann gelten für Inter dieselben Regeln wie am Bildschirm, auch die Varianten `cv05` und `cv08`.
 
 Facit gehört also in Flyer, Berichte, Briefe, Bücher und in die PDF-Dateien dieser Drucksachen. Inter gehört in Website, Apps, Präsentationen, Newsletter, E-Books, Videos, Bilder für soziale Medien, Banner und GIFs. Das gilt auch, wenn ein Bild oder Video nur einmal erzeugt wird und danach fest ist.
 
@@ -57,15 +57,15 @@ Das Token dafür heißt `--dbf-font-feature-screen-data`, die Klasse dazu `.iden
 
 Nie verwendest du die Stilsätze `ss02` und `ss04` von Inter. Sie ändern „l“ und „I“ ähnlich, tauschen aber zusätzlich das ß gegen eine ungewohnte Form aus.
 
-In Grafik- und Videowerkzeugen stellst du dieselben Varianten ein, wenn das Werkzeug OpenType-Funktionen anbietet. Werkzeuge ohne diese Einstellung, etwa PowerPoint, zeigen Inter ohne die Varianten. Für Microsoft&nbsp;365 bauen wir deshalb eine eigene Schriftdatei, in der „l“ und „I“ von Anfang an die deutlichen Formen haben (Entscheidung D&#8209;091). Wir verwenden sie, sobald sie in PowerPoint unter Windows und auf dem Mac funktioniert hat (Entscheidung D&#8209;091). Bis dahin nimmt der Verein die einfachen Formen hin (Entscheidung D&#8209;037).
+In Grafik- und Videowerkzeugen stellst du dieselben Varianten ein, wenn das Werkzeug OpenType-Funktionen anbietet. Werkzeuge ohne diese Einstellung, etwa PowerPoint, zeigen Inter ohne die Varianten. Für Microsoft&nbsp;365 bauen wir deshalb eine eigene Schriftdatei, in der „l“ und „I“ von Anfang an die deutlichen Formen haben. Wir verwenden sie, sobald sie in PowerPoint unter Windows und auf dem Mac funktioniert hat. Bis dahin sind die einfachen Formen in Ordnung.
 
 ## Schriftgrößen am Bildschirm
 
-Fließtext ist 18&#8239;px groß, das sind 1,125&#8239;rem (Entscheidung D&#8209;059). Außer rechtlichen Fußnoten (15&#8239;px) ist kein Text kleiner als 16&#8239;px. Größe und Abstand helfen Menschen mit Seheinschränkungen und Legasthenie mehr als jede besondere Schrift (Legge und Bigelow 2011; Rello und andere 2016).
+Fließtext ist 18&#8239;px groß, das sind 1,125&#8239;rem. Außer rechtlichen Fußnoten (15&#8239;px) ist kein Text kleiner als 16&#8239;px. Größe und Abstand helfen Menschen mit Seheinschränkungen und Legasthenie mehr als jede besondere Schrift (Legge und Bigelow 2011; Rello und andere 2016).
 
 Wer größere Schrift braucht, vergrößert sie im Browser. Darum muss jede Seite auch mit doppelt so großer Schrift funktionieren.
 
-Eine App kann in ihren eigenen Einstellungen eine größere Schrift anbieten. Diese Wahl kommt zur Schriftgröße des Geräts hinzu und ersetzt sie nie (Entscheidung D&#8209;089). Wer auf dem Gerät große Schrift eingestellt hat, sieht in der App also dieselbe oder eine noch größere. Auch die europäische Norm EN&nbsp;301&nbsp;549 verlangt, dass Apps solchen Einstellungen folgen (Abschnitt&nbsp;11.7).
+Eine App kann in ihren eigenen Einstellungen eine größere Schrift anbieten. Diese Wahl kommt zur Schriftgröße des Geräts hinzu und ersetzt sie nie. Wer auf dem Gerät große Schrift eingestellt hat, sieht in der App also dieselbe oder eine noch größere. Auch die europäische Norm EN&nbsp;301&nbsp;549 verlangt, dass Apps solchen Einstellungen folgen (Abschnitt&nbsp;11.7).
 
 Große Überschriften wachsen mit der Breite des Bildschirms. Wer im Browser die Schrift vergrößert, vergrößert auch die Überschriften, meist aber weniger stark als den Fließtext.
 
@@ -80,9 +80,9 @@ Große Überschriften wachsen mit der Breite des Bildschirms. Wer im Browser die
 | `small` | 16&#8239;px | 1,55 | Bildunterschriften, Quellen, Beschriftungen |
 | `fine` | 15&#8239;px | 1,55 | Nur rechtliche Fußnoten, nie an Bedienelementen |
 
-Die WCAG schreiben keine kleinste Schriftgröße vor. Die europäische Norm EN&nbsp;301&nbsp;549 empfiehlt seit 2026 in einer Anmerkung, dass die Kleinbuchstaben auch im kleinsten Text mindestens 8&#8239;px hoch sind. In Inter sind sie bei 15&#8239;px 8,2&#8239;px hoch, bei 14&#8239;px nur 7,6&#8239;px. Darum sind rechtliche Fußnoten 15&#8239;px groß, das sind 0,9375&#8239;rem (Entscheidung D&#8209;047).
+Die WCAG schreiben keine kleinste Schriftgröße vor. Die europäische Norm EN&nbsp;301&nbsp;549 empfiehlt seit 2026 in einer Anmerkung, dass die Kleinbuchstaben auch im kleinsten Text mindestens 8&#8239;px hoch sind. In Inter sind sie bei 15&#8239;px 8,2&#8239;px hoch, bei 14&#8239;px nur 7,6&#8239;px. Darum sind rechtliche Fußnoten 15&#8239;px groß, das sind 0,9375&#8239;rem.
 
-Inter passt ihre Formen von selbst der Größe an. Ab 32&#8239;px zeigt sie die Formen für große Größen (Inter Display): Die Buchstaben stehen etwas enger und wirken ruhiger. PowerPoint wechselt die Formen nicht von selbst. Auf Folien hat deshalb auch große Schrift die Formen für Text (Vorschlag D&#8209;091).
+Inter passt ihre Formen von selbst der Größe an. Ab 32&#8239;px zeigt sie die Formen für große Größen (Inter Display): Die Buchstaben stehen etwas enger und wirken ruhiger. PowerPoint wechselt die Formen nicht von selbst. Auf Folien hat deshalb auch große Schrift die Formen für Text.
 
 <figure class="example">
   <div class="example-stage">
@@ -112,11 +112,11 @@ Inter passt ihre Formen von selbst der Größe an. Ab 32&#8239;px zeigt sie die 
 
 ### Lange Wörter in Überschriften
 
-Hat jemand die Schrift auf dem Smartphone verdoppelt, passen von einem Titel in der üblichen Größe nur acht oder neun Buchstaben in eine Zeile. Viele deutsche Wörter würden mittendrin umbrechen. In so schmalen Fenstern, unter 20&#8239;rem Breite, ist der Titel einer Seite auf Websites deshalb kleiner (Entscheidung D&#8209;092). Ab 390&#8239;px Bildschirmbreite bleibt so auch ein Wort wie „Präsentationen“ ganz.
+Hat jemand die Schrift auf dem Smartphone verdoppelt, passen von einem Titel in der üblichen Größe nur acht oder neun Buchstaben in eine Zeile. Viele deutsche Wörter würden mittendrin umbrechen. In so schmalen Fenstern, unter 20&#8239;rem Breite, ist der Titel einer Seite auf Websites deshalb kleiner. Ab 390&#8239;px Bildschirmbreite bleibt so auch ein Wort wie „Präsentationen“ ganz.
 
 <figure class="example"><div class="example-stage" inert><div class="demo-columns"><div class="demo-column stack"><p class="example-side-title">In üblicher Größe</p><div class="demo-column-window demo-phone-with-large-text demo-column-usual-headings stack"><p class="example-page-title">Typografie</p><p class="example-section-title">Schriftgrößen</p><p>Der Text bleibt gleich groß.</p></div></div><div class="demo-column stack"><p class="example-side-title">In kleinerer Größe</p><div class="demo-column-window demo-phone-with-large-text stack"><p class="example-page-title">Typografie</p><p class="example-section-title">Schriftgrößen</p><p>Der Text bleibt gleich groß.</p></div></div></div></div><figcaption class="example-caption">Dieselbe Seite auf einem Smartphone mit doppelter Textgröße, zuerst in der üblichen Größe, dann kleiner.</figcaption></figure>
 
-In Fenstern unter 20&#8239;rem Breite werden auch die Überschriften unter dem Titel und der Vorspann kleiner (Vorschlag D&#8209;092). Sonst wäre die Überschrift eines Abschnitts größer als der Titel der Seite. Wie groß jede Stufe dort höchstens ist, hängt von der Breite des Fensters ab (Vorschlag D&#8209;092):
+In Fenstern unter 20&#8239;rem Breite werden auch die Überschriften unter dem Titel und der Vorspann kleiner. Sonst wäre die Überschrift eines Abschnitts größer als der Titel der Seite. Wie groß jede Stufe dort höchstens ist, hängt von der Breite des Fensters ab:
 
 | Stufe | Höchstens | Nie kleiner als |
 | --- | --- | --- |
@@ -126,7 +126,7 @@ In Fenstern unter 20&#8239;rem Breite werden auch die Überschriften unter dem T
 | `h3` | 9&#8239;% der Fensterbreite | 1,125&#8239;rem, so groß wie Fließtext |
 | `h4` und `lead` | 9&#8239;% der Fensterbreite | 1,125&#8239;rem, so groß wie Fließtext |
 
-Auch die großen Ziffern von [Kennzahlen](/digital/bausteine#kennzahlen-key-figures) und [Schritten](/digital/bausteine#schritte-steps) werden in so schmalen Fenstern nie größer als `display` (Vorschlag D&#8209;092).
+Auch die großen Ziffern von [Kennzahlen](/digital/bausteine#kennzahlen-key-figures) und [Schritten](/digital/bausteine#schritte-steps) werden in so schmalen Fenstern nie größer als `display`.
 
 Die Untergrenze („Nie kleiner als“) ist nötig, weil das Fenster für den Browser schmaler wird, wenn jemand die ganze Seite vergrößert. Hinge die Größe nur vom Fenster ab, würden Überschriften dabei nicht mitwachsen. Die WCAG verlangen, dass sich Text auf das Doppelte vergrößern lässt (Erfolgskriterium 1.4.4).
 
@@ -140,9 +140,9 @@ Die Untergrenze („Nie kleiner als“) ist nötig, weil das Fenster für den Br
 
 ## Hervorheben
 
-- Wichtige Wörter setzt du in **Semibold**. Fett ist die Hervorhebung, die die British Dyslexia Association empfiehlt. Auf Folien nimmst du Fett statt Semibold (Vorschlag D&#8209;091, siehe [Schriftgrößen auf Folien](/digital/praesentationen#schriftgroßen)).
+- Wichtige Wörter setzt du in **Semibold**. Fett ist die Hervorhebung, die die British Dyslexia Association empfiehlt. Auf Folien nimmst du Fett statt Semibold (siehe [Schriftgrößen auf Folien](/digital/praesentationen#schriftgroßen)).
 - Kursiv ist keine Hervorhebung. Kursive Schrift ist für Menschen mit Legasthenie schwerer zu lesen (Rello und Baeza-Yates 2013). Wir verwenden sie nur für Werktitel und fremdsprachige Begriffe, höchstens einen Satz lang.
-- Großbuchstaben gibt es nur für kurze Beschriftungen mit höchstens drei Wörtern, mit etwas mehr Buchstabenabstand. In Fenstern unter 20&#8239;rem Breite fällt dieser Abstand weg, damit mehr lange Wörter in eine Zeile passen (Vorschlag D&#8209;092). Ganze Sätze in Großbuchstaben liest man langsamer, weil die Wortbilder fehlen. Schreib den Text normal und lass die Großbuchstaben per CSS (`text-transform`) entstehen. Dann bleibt er für Suche und Übersetzung normal geschrieben, und eine andere Gestaltung braucht keinen neuen Text. Manche Browser geben die Großbuchstaben trotzdem an Screenreader weiter. Darum steht dort immer ein ganzes Wort, nie eine Abkürzung.
+- Großbuchstaben gibt es nur für kurze Beschriftungen mit höchstens drei Wörtern, mit etwas mehr Buchstabenabstand. In Fenstern unter 20&#8239;rem Breite fällt dieser Abstand weg, damit mehr lange Wörter in eine Zeile passen. Ganze Sätze in Großbuchstaben liest man langsamer, weil die Wortbilder fehlen. Schreib den Text normal und lass die Großbuchstaben per CSS (`text-transform`) entstehen. Dann bleibt er für Suche und Übersetzung normal geschrieben, und eine andere Gestaltung braucht keinen neuen Text. Manche Browser geben die Großbuchstaben trotzdem an Screenreader weiter. Darum steht dort immer ein ganzes Wort, nie eine Abkürzung.
 - Unterstrichen ist nur, was man anklicken kann: Links und leise Buttons. Eine Unterstreichung zur Betonung halten viele für einen Link. Die einzige Ausnahme ist die [Markierung](/digital/bausteine#markierung) auf Papier und in den Kontrastmodi: Dort fehlt ihre Farbfläche, und eine kräftige Linie unter den Wörtern tritt an ihre Stelle.
 
 ## Facit auf Papier
@@ -167,7 +167,7 @@ Facit hat kleinere Kleinbuchstaben als Inter. Bei gleicher Punktgröße wirkt Fa
 
 ### Das kleine l austauschen
 
-Auch in Facit sehen das große „I“ und das kleine „l“ fast gleich aus. Facit hat ein zweites „l“ mit Bogen (`l.alt`), schaltet es aber nicht von selbst ein. Setze es überall ein, wo du Facit verwendest: in Überschriften, Fließtext, Tabellen, Bildunterschriften und Formularen (Entscheidung D&#8209;060). So hat das „l“ auch auf Papier einen Bogen, wie in Inter am Bildschirm. Das Logo bleibt, wie es ist. In InDesign geht das so:
+Auch in Facit sehen das große „I“ und das kleine „l“ fast gleich aus. Facit hat ein zweites „l“ mit Bogen (`l.alt`), schaltet es aber nicht von selbst ein. Setze es überall ein, wo du Facit verwendest: in Überschriften, Fließtext, Tabellen, Bildunterschriften und Formularen. So hat das „l“ auch auf Papier einen Bogen, wie in Inter am Bildschirm. Das Logo bleibt, wie es ist. In InDesign geht das so:
 
 1. Öffne „Suchen/Ersetzen“ und wähle den Reiter „Glyphe“.
 2. Suche das „l“ aus Facit und ersetze es durch `l.alt`.
@@ -175,7 +175,7 @@ Auch in Facit sehen das große „I“ und das kleine „l“ fast gleich aus. F
 4. Führ die Abfrage vor jedem Export als PDF noch einmal aus. Sonst steht in neuem Text das „l“ ohne Bogen.
 5. Prüf das fertige PDF: Kopierst du ein Wort mit „l“, muss ein normales „l“ herauskommen. Sonst lesen Screenreader das Wort falsch.
 
-In Word lässt sich das zweite „l“ nicht einstellen. Welche Schrift die Vorlagen für Word bekommen, legen wir in der Etappe mit den Vorlagen fest.
+In Word lässt sich das zweite „l“ nicht einstellen. Welche Schrift die Vorlagen für Word bekommen, legen wir fest, wenn wir diese Vorlagen bauen.
 
 Codes, Kennungen und Passwörter setzt du im Druck nicht in Facit, sondern in einer Schrift mit klar unterscheidbaren Zeichen.
 
@@ -196,15 +196,15 @@ InDesign darf im Fließtext trennen, aber zurückhaltend: nur Wörter ab 7 Buchs
 
 Am Bildschirm bleiben Wörter ganz, so wie auf unserer Website. Der Browser trennt nicht automatisch. Nur in sehr schmalen Fenstern, etwa auf einem Smartphone mit doppelter Textgröße, bricht ein zu langes Wort zwischen zwei Buchstaben um. Sonst liefe es aus dem Bild. Passt ein langes Wort nicht in die Zeile, bekommt es mehr Platz: weniger Spalten oder eine kleinere Schriftgröße (siehe [Lange Wörter in Überschriften](#lange-wörter-in-überschriften)). Erst wenn beides nicht geht, etwa in der ersten Spalte einer breiten Tabelle, hilft ein weiches Trennzeichen (`&shy;`). Du setzt es zwischen die Teile eines zusammengesetzten Worts, zum Beispiel `Handlungs&shy;empfehlungen`. In Buttons, Links und Überschriften setzt du es nie. Dort gerät das Zeichen in den Namen des Elements. Screenreader lesen diesen Namen vor, und die Sprachsteuerung muss ihn wiedererkennen.
 
-Dass Wörter am Bildschirm ganz bleiben, hat der Verein entschieden (Entscheidung D&#8209;017). Die Forschung für dieses Design-System hätte auch die automatische Trennung (`hyphens: auto`) mit korrekter Sprachangabe erlaubt. Browser trennen deutsche Wörter aber ungleichmäßig, und ganze Wörter lesen sich mit Screenreader, Braillezeile und bei Legasthenie leichter. Setze weiche Trennzeichen deshalb sparsam: Manche Kombinationen aus Screenreader und Braillezeile zeigen sie an.
+Dass Wörter am Bildschirm ganz bleiben, hat zwei Gründe. Die automatische Trennung der Browser (`hyphens: auto`) ist im Deutschen ungleichmäßig. Und ganze Wörter lesen sich mit Screenreader, Braillezeile und bei Legasthenie leichter. Setze auch weiche Trennzeichen sparsam: Manche Kombinationen aus Screenreader und Braillezeile zeigen sie an.
 
-Für Apps gibt es eine Ausnahme: Dort darf das Gerät lange Wörter in Überschriften automatisch trennen (Entscheidung D&#8209;017). Als Titel ist „Behindertengleichstellungsgesetzes“ fast doppelt so breit wie die Textspalte auf einem Smartphone. Ohne automatische Trennung bricht das Wort an einer beliebigen Stelle um, ohne Trennstrich. Alle anderen Texte in Apps werden nicht getrennt. Ob die Ausnahme auch für die Titel von Cards und Notices gilt und wie kurz ein abgetrennter Teil sein darf, ist noch offen.
+Für Apps gibt es eine Ausnahme: Dort darf das Gerät lange Wörter in Überschriften automatisch trennen. Als Titel ist „Behindertengleichstellungsgesetzes“ fast doppelt so breit wie die Textspalte auf einem Smartphone. Ohne automatische Trennung bricht das Wort an einer beliebigen Stelle um, ohne Trennstrich. Alle anderen Texte in Apps werden nicht getrennt. Ob die Ausnahme auch für die Titel von Cards und Notices gilt und wie kurz ein abgetrennter Teil sein darf, ist noch offen.
 
 ## Eine Serifenschrift für besondere Fälle
 
 Oft heißt es, lange gedruckte Texte lese man in einer Schrift mit Serifen leichter. Die Forschung bestätigt das nicht. Studien finden beim Lesetempo und beim Verstehen keinen Unterschied zwischen Schriften mit und ohne Serifen. Das gilt auf Papier wie am Bildschirm, und eine systematische Übersichtsarbeit kommt zum selben Ergebnis. Entscheidend sind Schriftgröße, Zeilenabstand, Zeilenlänge, eine große x-Höhe (die Höhe der Kleinbuchstaben), ein geringer Kontrast zwischen dicken und dünnen Strichen und Buchstaben, die sich deutlich unterscheiden. Der DBSV empfiehlt für Menschen, die schlecht sehen, sogar serifenlose Schriften für alle Textarten. Lange Texte setzt du deshalb in Facit.
 
-Für besondere Fälle, in denen eine Serifenschrift aus gestalterischen Gründen passt, nehmen wir im Druck und in PDFs **Literata** (Entscheidung D&#8209;029). Das gilt für Bücher, lange Berichte, redaktionelle Beiträge und Zitate. Literata wurde für langes Lesen auf Bildschirm und Papier entworfen. Ihre Serifen sind kräftig, und ihre x-Höhe ist fast so groß wie die von Facit. Sie steht unter einer freien Lizenz (<span lang="en">SIL Open Font License</span>). Darum dürfen wir sie kostenlos nutzen und in PDFs einbetten, die wir weitergeben.
+Für besondere Fälle, in denen eine Serifenschrift aus gestalterischen Gründen passt, nehmen wir im Druck und in PDFs **Literata**. Das gilt für Bücher, lange Berichte, redaktionelle Beiträge und Zitate. Literata wurde für langes Lesen auf Bildschirm und Papier entworfen. Ihre Serifen sind kräftig, und ihre x-Höhe ist fast so groß wie die von Facit. Sie steht unter einer freien Lizenz (<span lang="en">SIL Open Font License</span>). Darum dürfen wir sie kostenlos nutzen und in PDFs einbetten, die wir weitergeben.
 
 <figure class="example"><div class="example-stage"><div class="serif-specimen"><p class="serif-specimen-running-head">Kapitel 2</p><p class="serif-specimen-title">Lesen ohne Hürden</p><p>Ein langer Text braucht Ruhe. Die Zeilen sind nicht zu lang, zwischen ihnen bleibt Luft, und die Schrift drängt sich nicht vor. Wer liest, soll den Inhalt bemerken, nicht die Gestaltung. So beschreibt es Beatrice Warde in <cite lang="en">The Crystal Goblet</cite>.</p><p>Literata wurde für solche Texte entworfen, für Bücher auf Papier und am Bildschirm. Ihre Serifen sind kräftig, und auch ihre feinsten Striche bleiben gut sichtbar. Damit das so bleibt, nehmen wir in jeder Größe die Textfassung der Schrift – auch für Titel und Zitate.</p><p class="serif-specimen-folio" aria-hidden="true">15</p></div></div><figcaption class="example-caption">Eine Buchseite in Literata: Titel in Bold, Fließtext in Regular mit 22&#8239;px, ein Werktitel kursiv. Kopfzeile und Seitenzahl stehen in Inter.</figcaption></figure>
 
@@ -221,17 +221,17 @@ Deshalb gilt für Literata:
 - Setze Fließtext so groß wie in Facit: 11,5&#8239;pt, Fußnoten 9&#8239;pt.
 - Nimm die Serifenschrift nie für Bedienelemente, Formulare, Texte in Leichter Sprache, Großdruck oder Texte für Menschen mit Seheinschränkungen. Dort bleiben Facit und Inter, denn der DBSV empfiehlt für Menschen, die schlecht sehen, serifenlose Schriften.
 
-Auf Websites und in Apps bleibt es bei Inter (Entscheidung D&#8209;002). Nur die Schriftproben in diesem Handbuch zeigen Literata am Bildschirm. Literata enthält kein schmales geschütztes Leerzeichen. In InDesign setzt du dafür das schmale Leerzeichen des Programms.
+Auf Websites und in Apps bleibt es bei Inter. Nur die Schriftproben in diesem Handbuch zeigen Literata am Bildschirm. Literata enthält kein schmales geschütztes Leerzeichen. In InDesign setzt du dafür das schmale Leerzeichen des Programms.
 
 Belege: Richardson (2022) fasst die Forschung zu Schriften mit und ohne Serifen zusammen. Arditi und Cho (2005) haben Schriften verglichen, die sich nur in den Serifen unterscheiden. Minakata und andere (2023) haben Serifen und Strichkontrast bei Menschen untersucht, die schlecht sehen. Dazu kommen die Empfehlungen des DBSV zur Strichstärke und eigene Messungen im Forschungsbericht „<span lang="en">Serif typeface</span>“. Alle Angaben stehen bei den [Quellen](#quellen).
 
 ## Schrift und Farben für Code
 
-Für Programmcode nehmen wir **JetBrains Mono** (Entscheidung D&#8209;051). Sie steht unter einer freien Lizenz, hat große Kleinbuchstaben und unterscheidet „0“ und „O“ sowie „1“, „l“ und „I“ deutlich.
+Für Programmcode nehmen wir **JetBrains Mono**. Sie steht unter einer freien Lizenz, hat große Kleinbuchstaben und unterscheidet „0“ und „O“ sowie „1“, „l“ und „I“ deutlich.
 
 Die Schrift ist nur für Programmcode da, nicht für Tabellen. Zahlen in Tabellen stehen in Inter mit gleich breiten Ziffern (siehe oben). Neben Inter setzt du Code etwa 10&#8239;% kleiner, denn die Zeichen von JetBrains Mono sind breiter als die von Inter. So braucht Code etwa so viel Platz wie die Wörter daneben. Kleiner als 16&#8239;px wird er nie. Das CSS-Paket bringt die Schrift mit. Es schaltet ihre verbundenen Zeichen ab, die etwa aus `->` einen einzigen Pfeil machen: Code zeigt jedes Zeichen so, wie es getippt wird.
 
-Codebeispiele färben wir so ein, wie es in Programmen für Code üblich ist: Jede Art von Wörtern hat ihre Farbe. Namen aus unserem Design-System bekommen dabei eine eigene (Entscheidung D&#8209;079). So siehst du auf einen Blick, was von uns kommt und was HTML, Vue, Android oder iOS mitbringen.
+Codebeispiele färben wir so ein, wie es in Programmen für Code üblich ist: Jede Art von Wörtern hat ihre Farbe. Namen aus unserem Design-System bekommen dabei eine eigene. So siehst du auf einen Blick, was von uns kommt und was HTML, Vue, Android oder iOS mitbringen.
 
 Die Tabelle zeigt jede Farbe auf der Fläche von Codebeispielen und nennt ihre [Farbrolle](/marke/farben#farbrollen-farben-nach-ihrer-aufgabe) und ihren Kontrast zu dieser Fläche:
 
@@ -243,7 +243,7 @@ Die Tabelle zeigt jede Farbe auf der Fläche von Codebeispielen und nennt ihre [
 | Attribute, Eigenschaften und Parameter, etwa `href` und `font-size` | `code-attribute` | <code class="code-specimen code-specimen-light" style="color: var(--dbf-color-role-code-attribute)" aria-hidden="true">href</code>Braun 700<br>`#79460f`, 7,1&#8239;:&#8239;1 | <code class="code-specimen code-specimen-dark" style="color: var(--dbf-color-role-code-attribute)" aria-hidden="true">href</code>Braun 300<br>`#deb78a`, 7,6&#8239;:&#8239;1 |
 | Texte und Zahlen, etwa `"submit"` und `16` | `code-value` | <code class="code-specimen code-specimen-light" style="color: var(--dbf-color-role-code-value)" aria-hidden="true">"submit"</code>Moosgrün 700<br>`#1c5e30`, 7,1&#8239;:&#8239;1 | <code class="code-specimen code-specimen-dark" style="color: var(--dbf-color-role-code-value)" aria-hidden="true">"submit"</code>Moosgrün 300<br>`#96caa0`, 7,6&#8239;:&#8239;1 |
 
-Kommentare stehen in Grau (`text-muted`), alles andere in der Farbe des Fließtexts (`text`). Wer [mehr Kontrast](/marke/farben#mehr-kontrast) eingestellt hat, sieht die fünf Farben der Tabelle eine Stufe dunkler: 800 statt 700 (Vorschlag D&#8209;088). Im dunklen Modus sind sie eine Stufe heller: 200 statt 300 (Vorschlag D&#8209;088).
+Kommentare stehen in Grau (`text-muted`), alles andere in der Farbe des Fließtexts (`text`). Wer [mehr Kontrast](/marke/farben#mehr-kontrast) eingestellt hat, sieht die fünf Farben der Tabelle eine Stufe dunkler: 800 statt 700. Im dunklen Modus sind sie eine Stufe heller: 200 statt 300.
 
 Diese beiden Beispiele zeigen zusammen alle Farben. Das erste ist eine Regel aus dem CSS-Paket für Zellen mit Zahlen, das zweite eine solche Zelle:
 
@@ -272,7 +272,7 @@ In diesem Handbuch steht oben in jedem Codebeispiel die Sprache des Codes, etwa 
 
 Klappt das Kopieren nicht, erscheint unter dem Button eine Notice: Der Code ist dann schon markiert, und die Notice sagt dir, wie du ihn selbst kopierst. Ohne JavaScript und in Browsern, die Websites nicht in die Zwischenablage schreiben lassen, fehlt der Button. Dann markierst du den Code und kopierst ihn selbst. Auf Papier fehlt der Button ebenfalls.
 
-Passt eine Zeile nicht in das Beispiel, bricht sie um, am Bildschirm wie auf Papier (Entscheidung D&#8209;065). Sie geht in der nächsten Zeile weiter, zwei Zeichen weiter eingerückt als ihr eigener Anfang. Eine feine Linie vor solchen Zeilen zeigt, dass sie zur Zeile darüber gehören. So siehst du, wo eine Zeile weitergeht, und nichts bleibt verborgen. Du musst nie waagerecht scrollen, auch nicht auf einem Smartphone oder mit vergrößerter Schrift. In sehr schmalen Beispielen, etwa auf einem Smartphone bei 200&#8239;% Textgröße, sind die Zeilen weniger weit eingerückt. So bleibt dem Code auch in tief eingerückten Zeilen fast die Hälfte der Breite des Beispiels. Der Umbruch fügt keinen Zeilenwechsel ein. Kopierst du den Code mit dem Button oder von Hand, bekommst du die Zeilen so, wie sie geschrieben sind, mit allen Einrückungen.
+Passt eine Zeile nicht in das Beispiel, bricht sie um, am Bildschirm wie auf Papier. Sie geht in der nächsten Zeile weiter, zwei Zeichen weiter eingerückt als ihr eigener Anfang. Eine feine Linie vor solchen Zeilen zeigt, dass sie zur Zeile darüber gehören. So siehst du, wo eine Zeile weitergeht, und nichts bleibt verborgen. Du musst nie waagerecht scrollen, auch nicht auf einem Smartphone oder mit vergrößerter Schrift. In sehr schmalen Beispielen, etwa auf einem Smartphone bei 200&#8239;% Textgröße, sind die Zeilen weniger weit eingerückt. So bleibt dem Code auch in tief eingerückten Zeilen fast die Hälfte der Breite des Beispiels. Der Umbruch fügt keinen Zeilenwechsel ein. Kopierst du den Code mit dem Button oder von Hand, bekommst du die Zeilen so, wie sie geschrieben sind, mit allen Einrückungen.
 
 ## Quellen
 

@@ -13,9 +13,9 @@ const needsSupport = ref(false)
 
 # <span lang="en">Text Area</span>
 
-<p class="lead">Eine Text Area ist ein Eingabefeld für mehrere Zeilen Text, etwa für eine Nachricht. Das Feld wächst mit dem, was du schreibst (Vorschlag). So musst du darin nicht scrollen.</p>
+<p class="lead">Eine Text Area ist ein Eingabefeld für mehrere Zeilen Text, etwa für eine Nachricht. Das Feld wächst mit dem, was du schreibst. So musst du darin nicht scrollen.</p>
 
-Status: Entwurf. Aussehen und Schnittstelle können sich bis zur Prüfung durch den Verein noch ändern. Über einzelne Regeln hat der Verein noch nicht entschieden. Sie tragen den Zusatz „(Vorschlag)“ und stehen gesammelt im Vorschlag D&#8209;081.
+Status: Entwurf. Regeln und Schnittstellen können sich noch ändern.
 
 <figure class="example"><div class="example-stage"><div class="field"><label class="field-label" for="textarea-nachricht">Deine Nachricht</label><p class="field-hint" id="textarea-nachricht-hint">Schreib uns, worum es geht und wie wir dir helfen können.</p><textarea class="field-input" id="textarea-nachricht" rows="5" aria-required="true" aria-invalid="false" aria-describedby="textarea-nachricht-hint"></textarea></div></div><figcaption class="example-caption">Eine Text Area mit Platz für fünf Zeilen.<span class="example-on-screen"> Schreib mehr, und sie wird höher.</span></figcaption></figure>
 
@@ -37,7 +37,7 @@ Nimm eine Text Area, wenn jemand etwas in eigenen Worten schreiben soll und eine
 1. Beschriftung (<span lang="en">label</span>), Hilfetext (<span lang="en">hint</span>), Fehlermeldung (<span lang="en">error</span>) und Leiste (<span lang="en">bar</span>): wie in der [Anatomie des Text Fields](/komponenten/text-field#anatomie), auch in derselben Reihenfolge. Der Zusatz „(freiwillig)“ steht wie dort hinter der Beschriftung.
 2. Eingabefeld (<span lang="en">input</span>): die Fläche, in die du schreibst, mit Platz für mehrere Zeilen. Rahmen und Ecken sind wie beim Text Field.
 3. Ecke zum Ziehen (<span lang="en">resizer</span>), nur am Computer: Sie macht das Feld höher oder niedriger. Der Browser zeichnet sie.
-4. Zähler (<span lang="en">count</span>), nur bei begrenzter Länge (Vorschlag): sagt unter dem Feld, wie viele Zeichen noch passen oder wie viele zu viel sind.
+4. Zähler (<span lang="en">count</span>), nur bei begrenzter Länge: sagt unter dem Feld, wie viele Zeichen noch passen oder wie viele zu viel sind.
 
 ## Varianten
 
@@ -46,23 +46,23 @@ Die Höhe zeigt, wie viel Text du erwartest. Du legst sie mit dem HTML-Attribut 
 | Höhe | Wofür |
 | --- | --- |
 | `rows="3"` | Ein bis drei Sätze, etwa ein Alternativtext oder ein Hinweis |
-| `rows="5"`, der Standard (Vorschlag) | Eine Nachricht oder eine Begründung |
+| `rows="5"`, der Standard | Eine Nachricht oder eine Begründung |
 | `rows="10"` | Ein längerer Text, etwa ein Lebenslauf in eigenen Worten |
 
-Das Feld ist immer so breit wie eine Zeile Text, etwa 70 Zeichen (Vorschlag). Schmaler wird es nur auf schmalen Bildschirmen.
+Das Feld ist immer so breit wie eine Zeile Text, etwa 70 Zeichen. Schmaler wird es nur auf schmalen Bildschirmen.
 
 <figure class="example"><div class="example-stage"><div class="field"><label class="field-label" for="textarea-bedarf">Was brauchst du, um gut teilnehmen zu können? <span class="field-optional">(freiwillig)</span></label><p class="field-hint" id="textarea-bedarf-hint">Schreib einfach, was dir hilft. Eine Diagnose brauchen wir nicht.</p><textarea class="field-input" id="textarea-bedarf" rows="3" aria-invalid="false" aria-describedby="textarea-bedarf-hint"></textarea></div></div><figcaption class="example-caption">Eine freiwillige Frage mit Platz für drei Zeilen.</figcaption></figure>
 
 ### Begrenzte Länge
 
-Begrenze die Länge nur, wenn es einen Grund gibt (Vorschlag), etwa wenig Platz in einem gedruckten Programm. Dann gilt:
+Begrenze die Länge nur, wenn es einen Grund gibt, etwa wenig Platz in einem gedruckten Programm. Dann gilt:
 
-- Der Hilfetext nennt die Grenze, bevor jemand schreibt (Vorschlag): „Höchstens 300 Zeichen.“
-- Unter dem Feld steht, wie viele Zeichen noch passen (Vorschlag): „Noch 21 Zeichen“.
-- Ist der Text zu lang, steht dort in Semibold, um wie viel (Vorschlag): „12 Zeichen zu viel“. Abgeschnitten wird nichts (Vorschlag). Du kannst also erst alles aufschreiben und danach kürzen.
-- Erst wenn jemand das Formular abschickt, ist ein zu langer Text ein Fehler (Entscheidung D&#8209;068). Die Fehlermeldung nennt dann die Grenze (Vorschlag): „Der Alternativtext ist zu lang. Kürze ihn auf höchstens 80 Zeichen.“ Wie viele Zeichen zu viel sind, sagt der Zähler. In der Fehlermeldung wäre diese Zahl falsch, sobald jemand zu kürzen beginnt.
+- Der Hilfetext nennt die Grenze, bevor jemand schreibt: „Höchstens 300 Zeichen.“
+- Unter dem Feld steht, wie viele Zeichen noch passen: „Noch 21 Zeichen“.
+- Ist der Text zu lang, steht dort in Semibold, um wie viel: „12 Zeichen zu viel“. Abgeschnitten wird nichts. Du kannst also erst alles aufschreiben und danach kürzen.
+- Erst wenn jemand das Formular abschickt, ist ein zu langer Text ein Fehler. Die Fehlermeldung nennt dann die Grenze: „Der Alternativtext ist zu lang. Kürze ihn auf höchstens 80 Zeichen.“ Wie viele Zeichen zu viel sind, sagt der Zähler. In der Fehlermeldung wäre diese Zahl falsch, sobald jemand zu kürzen beginnt.
 
-Damit nichts abgeschnitten wird, bekommt das Feld kein `maxlength` (Vorschlag). Mit diesem Attribut nimmt der Browser ab der Grenze einfach keine Zeichen mehr an und sagt nicht, warum. Fügt man einen längeren Text ein, schneidet der Browser das Ende ab, und man merkt es leicht zu spät.
+Damit nichts abgeschnitten wird, bekommt das Feld kein `maxlength`. Mit diesem Attribut nimmt der Browser ab der Grenze einfach keine Zeichen mehr an und sagt nicht, warum. Fügt man einen längeren Text ein, schneidet der Browser das Ende ab, und man merkt es leicht zu spät.
 
 <figure class="example"><div class="example-stage"><DbfTextArea id="textarea-alternativtext" model-value="Zwei Personen lesen gemeinsam einen Brief auf einem Tablet." label="Alternativtext" hint="Sag in höchstens 80 Zeichen, was auf dem Bild zu sehen ist." :rows="3" :limit="80" /></div><figcaption class="example-caption">Der Zähler läuft mit, während du schreibst.<span class="example-on-screen"> Probier aus, was er sagt, wenn der Text zu lang wird.</span></figcaption></figure>
 
@@ -71,13 +71,13 @@ Damit nichts abgeschnitten wird, bekommt das Feld kein `maxlength` (Vorschlag). 
 | Maß | Wert |
 | --- | --- |
 | Höhe | mindestens so viele Zeilen wie in `rows`, dazu 20&#8239;px für Innenabstand und Rahmen. Bei fünf Zeilen sind das etwa 160&#8239;px. |
-| Breite | die Lesebreite, etwa 70 Zeichen (Vorschlag) |
+| Breite | die Lesebreite, etwa 70 Zeichen |
 | Innenabstand | 12&#8239;px an den Seiten, 8&#8239;px oben und unten, wie beim Text Field |
 | Rahmen | 2&#8239;px, Ecken ohne Rundung |
 | Abstand zwischen Eingabefeld und Zähler | 8&#8239;px |
 | Alle anderen Abstände | siehe [Größen und Abstände des Text Fields](/komponenten/text-field#größen-und-abstände) |
 
-Das Feld wächst mit dem Text, egal wie lang er wird (Vorschlag). So muss niemand darin scrollen. Wer an der Ecke zieht, legt die Höhe selbst fest. Dann wächst das Feld nicht mehr, und in einem längeren Text muss man scrollen.
+Das Feld wächst mit dem Text, egal wie lang er wird. So muss niemand darin scrollen. Wer an der Ecke zieht, legt die Höhe selbst fest. Dann wächst das Feld nicht mehr, und in einem längeren Text muss man scrollen.
 
 In älteren Browsern stimmt die Höhe noch nicht immer:
 
@@ -89,7 +89,7 @@ In älteren Browsern stimmt die Höhe noch nicht immer:
 | Zustand | Aussehen |
 | --- | --- |
 | Normal, Fokus, Fehler | siehe [Zustände des Text Fields](/komponenten/text-field#zustände) |
-| Text zu lang | Der Zähler steht in Semibold und in der Textfarbe. Er wird nicht rot (Vorschlag): Solange jemand schreibt, ist noch nichts falsch. |
+| Text zu lang | Der Zähler steht in Semibold und in der Textfarbe. Er wird nicht rot: Solange jemand schreibt, ist noch nichts falsch. |
 | Schreibgeschützt | Sieht aus wie Text, ohne Rahmen und ohne Fläche. Man kann den Text markieren und kopieren. |
 | Nicht verfügbar | Graue Fläche, blasser Rahmen. Der Hilfetext sagt, warum. |
 
@@ -99,7 +99,7 @@ In älteren Browsern stimmt die Höhe noch nicht immer:
 
 ### Schreibgeschützt und nicht verfügbar
 
-Beide Zustände sind selten. Einen langen Text, den niemand ändern kann, zeigst du am besten als Text auf der Seite. Steht er in einem Formular, bekommt die Text Area `readonly`. Wartet sie auf eine andere Antwort, zeigst du sie am besten erst nach dieser Antwort. Geht das nicht, bekommt sie `disabled`. In beiden Fällen sagt der Hilfetext, warum (Entscheidung D&#8209;071).
+Beide Zustände sind selten. Einen langen Text, den niemand ändern kann, zeigst du am besten als Text auf der Seite. Steht er in einem Formular, bekommt die Text Area `readonly`. Wartet sie auf eine andere Antwort, zeigst du sie am besten erst nach dieser Antwort. Geht das nicht, bekommt sie `disabled`. In beiden Fällen sagt der Hilfetext, warum.
 
 <figure class="example"><div class="example-stage"><div class="form"><DbfTextArea id="textarea-gesendet" model-value="Guten Tag, ich möchte Mitglied werden. Beim Ausfüllen des Antrags habe ich eine Frage zum Beitrag." label="Deine Nachricht" hint="Schon gesendet. Du kannst sie nicht mehr ändern." :rows="2" readonly /><DbfCheckboxGroup legend="Unterstützung bei der Veranstaltung" optional><DbfCheckbox v-model="needsSupport">Ich brauche vor Ort Unterstützung</DbfCheckbox></DbfCheckboxGroup><DbfTextArea id="textarea-unterstuetzung" model-value="" label="Welche Unterstützung brauchst du?" hint="Erst wenn du oben „Ich brauche vor Ort Unterstützung“ auswählst, kannst du hier schreiben." :rows="3" optional :disabled="!needsSupport" /></div></div><figcaption class="example-caption">Oben eine schreibgeschützte Text Area. Die untere ist nicht verfügbar, bis jemand die Checkbox darüber auswählt.</figcaption></figure>
 
@@ -118,14 +118,14 @@ Hier gilt dasselbe wie für das [Text Field im dunklen Modus und in den Kontrast
 
 - An der Ecke ziehen muss niemand (Erfolgskriterium 2.5.7), denn das Feld wächst von selbst.
 - Für Fehlermeldungen und Error Summary gilt dasselbe wie beim [Prüfen des Text Fields](/komponenten/text-field#prüfen): Geprüft wird erst beim Abschicken, nie beim Schreiben. Was jemand geschrieben hat, bleibt stehen.
-- Die Rechtschreibprüfung des Browsers bleibt an (Vorschlag). In einem längeren Text hilft sie.
+- Die Rechtschreibprüfung des Browsers bleibt an. In einem längeren Text hilft sie.
 
 ### Zähler
 
 Das Feld nennt seine Grenze in `data-limit`, und ein Skript schreibt den Zähler. Dafür gilt:
 
-- Auf dem Bildschirm ändert sich der Zähler mit jedem Zeichen. Screenreader lesen ihn erst vor, wenn jemand mindestens drei Sekunden lang nicht schreibt (Vorschlag). Sonst würde die Ansage jedes Wort übertönen, und wer langsam tippt, würde sie nach fast jedem Buchstaben hören.
-- Ist der Text schon zu lang, wenn jemand ins Feld kommt, lesen Screenreader den Zähler nach der ersten Pause vor (Vorschlag). So erfährt man, wie viele Zeichen zu viel sind. Die Fehlermeldung nennt nur die Grenze.
+- Auf dem Bildschirm ändert sich der Zähler mit jedem Zeichen. Screenreader lesen ihn erst vor, wenn jemand mindestens drei Sekunden lang nicht schreibt. Sonst würde die Ansage jedes Wort übertönen, und wer langsam tippt, würde sie nach fast jedem Buchstaben hören.
+- Ist der Text schon zu lang, wenn jemand ins Feld kommt, lesen Screenreader den Zähler nach der ersten Pause vor. So erfährt man, wie viele Zeichen zu viel sind. Die Fehlermeldung nennt nur die Grenze.
 - Verlässt jemand das Feld, wird nichts mehr angesagt. Sonst käme die Ansage erst beim nächsten Feld und würde dort verwirren.
 - Ein Zeilenumbruch zählt als ein Zeichen, ein Emoji meist auch.
 - Der Browser schickt jeden Zeilenumbruch als zwei Zeichen ab. Der Server muss ihn trotzdem als ein Zeichen zählen. Sonst gilt dort ein Text als zu lang, der im Feld noch kurz genug war.
@@ -251,18 +251,18 @@ WCAG&nbsp;2.2: alle [Erfolgskriterien des Text Fields](/komponenten/text-field#a
 
 - Die Beschriftung sagt, was du wissen willst: „Deine Nachricht“, „Was brauchst du, um gut teilnehmen zu können?“
 - Der Hilfetext sagt, was eine gute Antwort enthält: „Schreib uns, worum es geht und wie wir dir helfen können.“
-- In freie Texte schreiben Menschen oft mehr, als du wissen musst, etwa über ihre Gesundheit. Brauchst du das nicht, sag es im Hilfetext (Vorschlag).
-- Einen längeren Text zu schreiben, fällt nicht allen leicht. Manche strengt das Tippen an, für andere ist Deutsche Gebärdensprache die erste Sprache. Nenne beim Formular deshalb andere Wege (Vorschlag), etwa das Telefon oder ein Gespräch in Deutscher Gebärdensprache.
-- Ist ein Text zu lang, nennt die Fehlermeldung die Grenze (Vorschlag, siehe [Begrenzte Länge](#begrenzte-länge)).
+- In freie Texte schreiben Menschen oft mehr, als du wissen musst, etwa über ihre Gesundheit. Brauchst du das nicht, sag es im Hilfetext.
+- Einen längeren Text zu schreiben, fällt nicht allen leicht. Manche strengt das Tippen an, für andere ist Deutsche Gebärdensprache die erste Sprache. Nenne beim Formular deshalb andere Wege, etwa das Telefon oder ein Gespräch in Deutscher Gebärdensprache.
+- Ist ein Text zu lang, nennt die Fehlermeldung die Grenze (siehe [Begrenzte Länge](#begrenzte-länge)).
 
 ## So und nicht so
 
 | So | Nicht so |
 | --- | --- |
-| Ein Feld, das mit dem Text wächst (Vorschlag) | Ein niedriges Feld, in dem man den eigenen Text nur stückweise sieht |
-| Ein Zähler und eine klare Fehlermeldung, wenn der Text zu lang ist (Vorschlag) | `maxlength`, mit dem das Feld ab der Grenze nichts mehr annimmt und nicht sagt, warum |
-| Die Grenze im Hilfetext, bevor jemand schreibt (Vorschlag) | Die Grenze erst in der Fehlermeldung |
-| Eine Grenze, für die es einen Grund gibt (Vorschlag) | Eine Grenze, weil das Feld in der Datenbank kurz ist |
+| Ein Feld, das mit dem Text wächst | Ein niedriges Feld, in dem man den eigenen Text nur stückweise sieht |
+| Ein Zähler und eine klare Fehlermeldung, wenn der Text zu lang ist | `maxlength`, mit dem das Feld ab der Grenze nichts mehr annimmt und nicht sagt, warum |
+| Die Grenze im Hilfetext, bevor jemand schreibt | Die Grenze erst in der Fehlermeldung |
+| Eine Grenze, für die es einen Grund gibt | Eine Grenze, weil das Feld in der Datenbank kurz ist |
 | Ein eigenes Feld für jede einzelne Angabe | „Bitte nenne Name, Anschrift und Telefonnummer“ in einer Text Area |
 
 ## Schnittstelle: CSS-Klassen
@@ -370,7 +370,7 @@ const value = defineModel<string>({ required: true })
 | Name | Art | Typ | Standard | Beschreibung |
 | --- | --- | --- | --- | --- |
 | `rows` | Prop | `number` | `5` | Zahl der Zeilen, die das Feld mindestens zeigt |
-| `limit` | Prop | `number` | – | Die größte Länge in Zeichen. Mit `limit` zeigt die Komponente den Zähler, und Screenreader lesen ihn vor. Das Skript von oben brauchst du dann nicht. Den Text kürzt die Komponente nie (Vorschlag). Nur mit `hint`, der die Grenze nennt (Vorschlag); fehlt er, warnt die Komponente beim Entwickeln. |
+| `limit` | Prop | `number` | – | Die größte Länge in Zeichen. Mit `limit` zeigt die Komponente den Zähler, und Screenreader lesen ihn vor. Das Skript von oben brauchst du dann nicht. Den Text kürzt die Komponente nie. Nur mit `hint`, der die Grenze nennt; fehlt er, warnt die Komponente beim Entwickeln. |
 | `v-model` | Model | `string` | – | Pflicht. Der Text im Feld |
 
 `label`, `hint`, `error`, `optional`, `readonly` und `disabled` sind wie bei [`DbfTextField`](/komponenten/text-field#schnittstelle-vue-und-nuxt). Weitere Attribute wie `name` gibt die Komponente an das `<textarea>` weiter.
@@ -406,11 +406,11 @@ DbfTextArea(
 
 <figure class="example"><div class="example-stage"><picture><source srcset="/android/text-area_dark.png" media="screen and (prefers-color-scheme: dark)"><img src="/android/text-area_light.png" alt="Zwei Text Areas, unter der zweiten steht „Noch 38 Zeichen“" width="360" height="480"></picture></div><figcaption class="example-caption">Eine Text Area in einer Android-App, ohne und mit Zähler (<code>limit</code>).</figcaption></figure>
 
-- Grundlage ist dasselbe `BasicTextField` wie beim [Text Field in Jetpack Compose](/komponenten/text-field#schnittstelle-jetpack-compose), mit `lineLimits = TextFieldLineLimits.MultiLine(minHeightInLines = rows)`. Das Feld wächst mit dem Text, egal wie lang er wird (Vorschlag).
+- Grundlage ist dasselbe `BasicTextField` wie beim [Text Field in Jetpack Compose](/komponenten/text-field#schnittstelle-jetpack-compose), mit `lineLimits = TextFieldLineLimits.MultiLine(minHeightInLines = rows)`. Das Feld wächst mit dem Text, egal wie lang er wird.
 - Die Eingabetaste der Bildschirmtastatur beginnt eine neue Zeile. Eine Aktion wie „Senden“ bekommt sie nicht.
 - Auf einer angeschlossenen Tastatur führt die Tabulatortaste zum nächsten Element. In einem mehrzeiligen Feld von Compose schreibt sie sonst einen Tabulator in den Text. Aus dem Feld kommt man dann nur rückwärts wieder heraus (Erfolgskriterium 2.1.2). Die Komponente fängt die Taste deshalb ab: mit `Modifier.onPreviewKeyEvent` und `focusManager.moveFocus(FocusDirection.Next)`.
-- Mit `limit` steht unter dem Feld der Zähler (Vorschlag). `InputTransformation.maxLength` setzt die Komponente nicht (Vorschlag), denn damit nimmt das Feld ab der Grenze keine Zeichen mehr an.
-- Für TalkBack hat der Zähler `liveRegion = LiveRegionMode.Polite`. Die Komponente ändert den angesagten Text erst nach einer Pause von mindestens drei Sekunden (Vorschlag). Wie TalkBack ihn beim Schreiben vorliest, ist auf einem Gerät noch zu prüfen.
+- Mit `limit` steht unter dem Feld der Zähler. `InputTransformation.maxLength` setzt die Komponente nicht, denn damit nimmt das Feld ab der Grenze keine Zeichen mehr an.
+- Für TalkBack hat der Zähler `liveRegion = LiveRegionMode.Polite`. Die Komponente ändert den angesagten Text erst nach einer Pause von mindestens drei Sekunden. Wie TalkBack ihn beim Schreiben vorliest, ist auf einem Gerät noch zu prüfen.
 
 ## Schnittstelle: SwiftUI
 
@@ -438,8 +438,8 @@ public struct DbfTextArea: View {
 }
 ```
 
-- Grundlage ist `TextField` mit `axis: .vertical` und `.lineLimit(rows...)`: Das Feld zeigt mindestens so viele Zeilen und wächst mit dem Text (Vorschlag). Beschriftung, Hilfetext und Fehlermeldung sind wie beim [Text Field in SwiftUI](/komponenten/text-field#schnittstelle-swiftui).
-- Mit `limit` steht unter dem Feld der Zähler (Vorschlag). VoiceOver sagt ihn nach einer Pause von mindestens drei Sekunden an (Vorschlag). Dafür sorgt `AccessibilityNotification.Announcement` (ab iOS&nbsp;17), mit niedriger Priorität, damit die Ansage nichts unterbricht.
+- Grundlage ist `TextField` mit `axis: .vertical` und `.lineLimit(rows...)`: Das Feld zeigt mindestens so viele Zeilen und wächst mit dem Text. Beschriftung, Hilfetext und Fehlermeldung sind wie beim [Text Field in SwiftUI](/komponenten/text-field#schnittstelle-swiftui).
+- Mit `limit` steht unter dem Feld der Zähler. VoiceOver sagt ihn nach einer Pause von mindestens drei Sekunden an. Dafür sorgt `AccessibilityNotification.Announcement` (ab iOS&nbsp;17), mit niedriger Priorität, damit die Ansage nichts unterbricht.
 - Eine Taste zum Schließen der Tastatur steht über ihr (`ToolbarItemGroup(placement: .keyboard)`), denn die Eingabetaste beginnt hier eine neue Zeile.
 - Ob die Tabulatortaste einer angeschlossenen Tastatur das Feld verlässt, ist auf einem iPad noch zu prüfen.
 

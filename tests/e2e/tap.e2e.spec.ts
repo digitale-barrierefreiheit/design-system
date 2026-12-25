@@ -30,10 +30,22 @@ const CONTROLS = `
     <label class="field-choice"><input class="field-checkbox" type="checkbox"> Termine</label>
     <label class="field-choice"><input class="field-checkbox" type="checkbox" checked> Berichte</label>
     <label class="field-choice"><input class="field-radio" type="radio" name="art" checked> Brief</label>
-  </div>`
+  </div>
+  <details class="disclosure"><summary class="disclosure-title">Was kostet das?</summary></details>
+  <div class="data-table"><table class="data-table-records">
+    <thead><tr><th scope="col"><button type="button" class="data-table-sort">Name</button></th></tr></thead>
+    <tbody><tr><td>Satzung</td></tr></tbody>
+  </table></div>
+  <ul class="tree" role="list">
+    <li><details class="tree-branch"><summary class="tree-title">Berichte</summary></details></li>
+    <li><a class="tree-entry" href="#hier">Satzung</a></li>
+  </ul>
+  <div class="selection-list"><div class="field-choices">
+    <label class="field-choice"><input class="field-checkbox" type="checkbox"> Deutsch</label>
+  </div></div>`
 
 /** What people can tap in it. */
-const TARGETS = '#hier a, #hier button, #hier .field-choice'
+const TARGETS = '#hier a, #hier button, #hier summary, #hier .field-choice'
 
 /** The properties that a pointer changes, of a control, what it stands in or holds, and their pseudo-elements. */
 const PROPERTIES = [
@@ -87,15 +99,19 @@ for (const mode of ['usual', 'more contrast', 'contrast theme'] as const)
     const page = await context.newPage()
     await openWithStyles(page, `<main id="hier" class="prose">${CONTROLS}</main>`)
     const targets = await page.locator(TARGETS).all()
-    expect(targets.length).toBe(13)
+    expect(targets.length).toBe(18)
     for (const target of targets) {
       // In a contrast theme the browser itself draws the frame of a native button, also after a tap.
       const isNative = await target.evaluate((element) => element.matches('button'))
       if (isNative && mode === 'contrast theme') continue
       const rest = await look(target)
       await target.tap()
-      // A checkbox gets its first answer back; a radio button keeps the only one.
-      if (await target.locator('[type="checkbox"]').count()) await target.tap()
+      // A checkbox gets its first answer back, and what has unfolded closes; a radio button keeps the only one.
+      const turns = await target.evaluate(
+        (element) =>
+          element.matches('summary') || element.querySelector('[type="checkbox"]') !== null,
+      )
+      if (turns) await target.tap()
       expect(await target.evaluate((element) => element.matches(':hover'))).toBe(true)
       expect(await look(target), await target.innerText()).toEqual(rest)
     }

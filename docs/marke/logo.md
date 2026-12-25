@@ -36,7 +36,7 @@ Die Dateien sind für alle, die für den Verein gestalten. Alle Rechte am Logo b
 
 Nimm das Logo mit Namen, wenn der Name des Vereins nicht ohnehin danebensteht. Das ist der Normalfall: Briefbogen, Website, Plakat. Die Bildmarke allein passt dort, wo nur ein Quadrat Platz hat und der Name in der Nähe steht, etwa als Profilbild neben dem Kontonamen.
 
-Folien mit dem Ring sind eine Ausnahme: Dort steht der Name als Text, und nur die [Schlussfolie](/digital/praesentationen#schlussfolie) zeigt daneben die Bildmarke (Entscheidung D&#8209;091). Denn der große Ring ist selbst ein Teil des Logos. In der [Variante „Zeile für Zeile“](/digital/praesentationen#variante-zeile-fur-zeile) steht das Logo mit Namen auf der Titelfolie (Entscheidung D&#8209;091).
+Folien mit dem Ring sind eine Ausnahme: Dort steht der Name als Text, und nur die [Schlussfolie](/digital/praesentationen#schlussfolie) zeigt daneben die Bildmarke. Denn der große Ring ist selbst ein Teil des Logos. In der [Variante „Zeile für Zeile“](/digital/praesentationen#variante-zeile-fur-zeile) steht das Logo mit Namen auf der Titelfolie.
 
 Die Bezeichnungen „hell“ und „dunkel“ beziehen sich auf die Fläche, nicht auf das Logo. Die helle Fassung gehört auf helle Flächen.
 
@@ -58,7 +58,7 @@ Für besondere Fälle gibt es weitere Fassungen: einfarbig, mit dem Namen unter 
 
 Im hellen Modus ist die Grundfläche weiß und das ruhige Band hellblau. Im dunklen Modus zeigen beide Beispiele die dunkle Fassung: oben auf Fast-Schwarz, unten auf dem ruhigen Band, das dann Neutral 900 wird. Auf Papier sind beide Flächen weiß.
 
-Die Bedingung `screen and …` sorgt dafür, dass beim Drucken immer die helle Fassung kommt. Hat deine Website einen Umschalter für den hellen und dunklen Modus (Entscheidung D&#8209;064), folgt diese Bedingung trotzdem nur der Einstellung des Geräts. Dann kann die falsche Fassung erscheinen, etwa die helle Fassung auf einer dunklen Fläche. Wie du das löst, steht unter [Umschalter für den hellen und dunklen Modus](/marke/farben#schalter-fur-den-hellen-und-dunklen-modus).
+Die Bedingung `screen and …` sorgt dafür, dass beim Drucken immer die helle Fassung kommt. Hat deine Website einen Umschalter für den hellen und dunklen Modus, folgt diese Bedingung trotzdem nur der Einstellung des Geräts. Dann kann die falsche Fassung erscheinen, etwa die helle Fassung auf einer dunklen Fläche. Wie du das löst, steht unter [Umschalter für den hellen und dunklen Modus](/marke/farben#schalter-fur-den-hellen-und-dunklen-modus).
 
 ### Auf dunklen Flächen
 
@@ -131,7 +131,7 @@ Um das Logo herum bleibt eine Fläche frei. Dort steht kein Text, kein Bild, kei
 
 Die Schutzzone ist auf allen Seiten so breit wie ¼ der Breite der Bildmarke. Ist die Bildmarke 40&#8239;mm breit, bleiben rundherum 10&#8239;mm frei. Gemessen wird vom sichtbaren Rand des Logos, nicht vom Rand der Datei. Die Dateien mit Namen haben schon einen schmalen Rand eingebaut. Er ist kleiner als die Schutzzone.
 
-Wo es sehr eng ist, etwa in einer App-Leiste, reicht als Untergrenze die Höhe des Kopfes der Person im Logo. Das ist etwa 1⁄7 der Breite der Bildmarke (Entscheidung D&#8209;049).
+Wo es sehr eng ist, etwa in einer App-Leiste, reicht als Untergrenze die Höhe des Kopfes der Person im Logo. Das ist etwa 1⁄7 der Breite der Bildmarke.
 
 Freiraum lässt das Logo als eigenes Zeichen wirken. Ohne ihn verschmilzt der offene Ring mit Text oder Bildern in der Nähe.
 
@@ -149,7 +149,7 @@ Bei 120&#8239;px Breite sind die Großbuchstaben des Namens nur 8&#8239;px hoch.
 
 Bei 24&#8239;px sind die drei Punkte der Armbinde nicht mehr zu sehen. Für Favicon und App-Symbol gibt es deshalb eigene Fassungen (siehe [Varianten](#varianten)).
 
-<p><strong>Vorläufig.</strong> Die Mindestgrößen prüfen wir an Probedrucken, bevor sie verbindlich werden (Entscheidung D&#8209;049).</p>
+<p><strong>Vorläufig.</strong> Die Mindestgrößen prüfen wir an Probedrucken, bevor sie verbindlich werden.</p>
 
 ## Was du nie mit dem Logo machst
 
@@ -168,10 +168,9 @@ Einzelne Formen aus dem Logo darfst du trotzdem verwenden – als Motive mit eig
 
 ## Varianten
 
-Neben den vier Hauptdateien gibt es Fassungen für Fälle, in denen das farbige Logo nicht passt. Alle sind aus den Originalpfaden abgeleitet. Wir haben nichts neu gezeichnet. Wir haben nur Teile weggelassen, Lücken ausgespart, Farben geändert, Effekte hinzugefügt oder Bildmarke und Namen neu angeordnet (Entscheidung D&#8209;007).
+Neben den vier Hauptdateien gibt es Fassungen für Fälle, in denen das farbige Logo nicht passt. Alle sind aus den Originalpfaden abgeleitet. Wir haben nichts neu gezeichnet. Wir haben nur Teile weggelassen, Lücken ausgespart, Farben geändert, Effekte hinzugefügt oder Bildmarke und Namen neu angeordnet.
 
-- Bei der ersten Abnahme hat der Verein diese Fassungen freigegeben: die einfarbigen in Schwarz und Weiß, [das hohe Format](#logo-mit-namen-darunter), die App-Symbole, die Profilbilder und das Favicon (Entscheidung D&#8209;041). Ihre Dateien liegen im Ordner `/brand/logo/`.
-- Bei der zweiten Abnahme kamen dazu: die einfarbige Fassung in Blau, das aufgehellte Blau in allen dunklen Fassungen und die zwei Fassungen mit Effekten (Entscheidungen D&#8209;042 bis D&#8209;044). Auch ihre Dateien liegen im Ordner `/brand/logo/`.
+Es gibt Fassungen in nur einer Farbe (Schwarz, Weiß oder Blau), [im hohen Format](#logo-mit-namen-darunter) und mit Effekten. Dazu kommen App-Symbole, Profilbilder und ein Favicon. Alle Dateien liegen im Ordner `/brand/logo/`.
 
 ### Einfarbig schwarz und weiß
 
@@ -253,11 +252,11 @@ Die blaue Fassung ist aufgebaut wie die schwarze: mit der schmalen Lücke um die
 - [Bildmarke in Blau <span class="file-link-details">(SVG, 6&#8239;KB)</span>](/brand/logo/logo_blue.svg){.file-link}
 - [Logo mit Namen darunter in Blau <span class="file-link-details">(SVG, 16&#8239;KB)</span>](/brand/logo/logo-stacked_blue.svg){.file-link}
 
-Die Dateien verwenden das Blau des Logos, `#1d71b8`. Es erreicht auf Weiß 5,11&#8239;:&#8239;1 und auf Hellblau 4,54&#8239;:&#8239;1, und für den Druck gibt es schon CMYK- und Pantone-Werte (Entscheidung D&#8209;043).
+Die Dateien verwenden das Blau des Logos, `#1d71b8`. Es erreicht auf Weiß 5,11&#8239;:&#8239;1 und auf Hellblau 4,54&#8239;:&#8239;1, und für den Druck gibt es schon CMYK- und Pantone-Werte.
 
 ### Dunkle Fassung mit aufgehelltem Blau
 
-In den Originaldateien hatte die dunkle Fassung das Blau des Logos. Auf allen dunklen Flächen außer Fast-Schwarz blieb ihr blauer Fuß unter 3&#8239;:&#8239;1. Die dunkle Fassung hellt deshalb die drei blauen Teile auf: den Fuß und die zwei blauen Segmente des äußeren Rings. Sie nimmt dafür Blau 400, `#60a3e6`, aus unserer Farbpalette. Alles andere bleibt wie in den Originaldateien, auch der Weg von Blau nach Gelb (Entscheidung D&#8209;042). Das gilt für alle dunklen Fassungen: Logo, Bildmarke, hohes Format, App-Symbole, Profilbilder, das Favicon und die Fassungen mit Effekten.
+In den Originaldateien hatte die dunkle Fassung das Blau des Logos. Auf allen dunklen Flächen außer Fast-Schwarz blieb ihr blauer Fuß unter 3&#8239;:&#8239;1. Die dunkle Fassung hellt deshalb die drei blauen Teile auf: den Fuß und die zwei blauen Segmente des äußeren Rings. Sie nimmt dafür Blau 400, `#60a3e6`, aus unserer Farbpalette. Alles andere bleibt wie in den Originaldateien, auch der Weg von Blau nach Gelb. Das gilt für alle dunklen Fassungen: Logo, Bildmarke, hohes Format, App-Symbole, Profilbilder, das Favicon und die Fassungen mit Effekten.
 
 | Fläche | Blau des Logos | Blau 400 |
 | --- | ---: | ---: |
@@ -273,7 +272,7 @@ Im Druck steht auf Marineblau das Logo in Weiß: Gedruckt ist nur Weiß dort hel
 
 ### Mit Effekten
 
-Der Verein hat sich eine moderne Fassung gewünscht: mit Verläufen, Schatten oder anderen Effekten, aber ohne den Charakter oder die Form des Logos stark zu verändern. Es gibt zwei, beide hat der Verein freigegeben (Entscheidung D&#8209;044). Beide behalten Form und Aufbau des Logos. Jedes Beispiel zeigt die Bildmarke zum Vergleich zuerst ohne Effekt, beide 320&#8239;px breit, wo der Platz reicht.
+Für große Auftritte gibt es zwei Fassungen: eine mit einem Verlauf und eine mit Schatten. Beide behalten Form und Aufbau des Logos, damit man es sofort erkennt. Jedes Beispiel zeigt die Bildmarke zuerst ohne und dann mit Effekt, jeweils 320&#8239;px breit, wo der Platz reicht.
 
 
 #### Nachhall
@@ -298,7 +297,7 @@ Für die Fassungen mit Effekten gilt:
 - Zeige in einer Ansicht nur ein Logo mit Effekt, und daneben keine weiteren Effekte.
 - Die Dateien von „Ebenen“ sind gut 120&#8239;KB groß. In Microsoft&nbsp;365 testen wir beide Fassungen noch, bevor sie in Vorlagen kommen.
 - In Videos dürfen sich die Ebenen einzeln bewegen: höchstens fünf Sekunden lang, ohne Blinken, und am Ende steht das Logo still und unverändert. Auf Websites und in Apps bewegt sich nichts, wenn jemand im System „Bewegung reduzieren“ eingestellt hat.
-- Verlauf und Schatten gibt es nur in diesen Fassungen des Logos. Ausnahmen sind der weiche Rand der [Markierung](/digital/bausteine#markierung) (Entscheidung D&#8209;027) und der scharfe Schatten von [Cards, die mit Abstand stehen](/komponenten/card#varianten) (Entscheidung D&#8209;072) und von [Popovern](/komponenten/popover) (Entscheidung D&#8209;094). [Motive](/marke/motive) bleiben flach und zeigen den Weg von Blau nach Gelb in klaren Stufen.
+- Verlauf und Schatten gibt es nur in diesen Fassungen des Logos. Ausnahmen sind der weiche Rand der [Markierung](/digital/bausteine#markierung) und der scharfe Schatten von [Cards, die mit Abstand stehen](/komponenten/card#varianten) und von [Popovern](/komponenten/popover). Ein weicher Schatten würde die Kanten so kleiner Flächen verwischen. [Motive](/marke/motive) bleiben flach und zeigen den Weg von Blau nach Gelb in klaren Stufen.
 
 Die Dateien:
 
@@ -343,7 +342,7 @@ Auf weißem Papier steht immer die helle Fassung, auf farbigem dunklem Grund das
 
 Druckfertige Dateien in CMYK gibt es noch nicht. Bis dahin wandelt die Druckerei die SVG-Dateien mit den Werten aus der Tabelle um.
 
-<p><strong>Vorläufig.</strong> Die CMYK-Werte sind rekonstruiert. Wir vergleichen sie mit der Originaldatei der Gestalterin oder des Gestalters. Für das Blau legt der Verein eine Pantone-Sonderfarbe fest. Welche es wird, prüfen wir mit Probedrucken (Entscheidung D&#8209;050).</p>
+<p><strong>Vorläufig.</strong> Die CMYK-Werte sind rekonstruiert. Wir vergleichen sie mit der Originaldatei der Gestalterin oder des Gestalters. Für das Blau legt der Verein eine Pantone-Sonderfarbe fest. Welche es wird, prüfen wir mit Probedrucken.</p>
 
 ## Quellen
 

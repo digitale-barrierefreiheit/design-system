@@ -23,6 +23,47 @@ const direction = ([x1, y1]: Point, [x2, y2]: Point): Point => {
 }
 
 /**
+ * Opens a page with one checked checkbox near its corner.
+ *
+ * @param browser - The browser.
+ * @param baseURL - Where the manual is served.
+ * @param textSize - The size of its text in px.
+ * @param deviceScaleFactor - How many pixels it has for one of CSS.
+ */
+async function openCheckbox(
+  browser: Browser,
+  baseURL: string | undefined,
+  textSize: number,
+  deviceScaleFactor: number,
+): Promise<Page> {
+  const page = await browser.newPage({
+    baseURL,
+    colorScheme: 'light',
+    deviceScaleFactor,
+    viewport: { width: 320, height: 240 },
+  })
+  await openWithStyles(
+    page,
+    `<style>html { font-size: ${textSize}px }</style>
+      <input class="field-checkbox" type="checkbox" checked aria-label="Test"
+        style="position: absolute; inset: 24px auto auto 24px; margin: 0">`,
+  )
+  return page
+}
+
+/** Text sizes that people choose in their browser, and the scaling of a screen or a zoomed page. */
+const SIZES = [
+  [17, 1],
+  [18, 1],
+  [19, 1],
+  [21, 1],
+  [17, 2],
+  [16, 0.8],
+  [16, 0.9],
+  [16, 1.1],
+]
+
+/**
  * Reads from a picture of a checked checkbox how much of the color of its mark each point has.
  *
  * @param page - A page with one checked checkbox.
@@ -102,23 +143,7 @@ export async function checkPaintedMark(
       beside(to, way, inside, -inside),
     ]
   }
-  const open = async (textSize: number, deviceScaleFactor: number) => {
-    const page = await browser.newPage({
-      baseURL,
-      colorScheme: 'light',
-      deviceScaleFactor,
-      viewport: { width: 320, height: 240 },
-    })
-    await openWithStyles(
-      page,
-      `<style>html { font-size: ${textSize}px }</style>
-      <input class="field-checkbox" type="checkbox" checked aria-label="Test"
-        style="position: absolute; inset: 24px auto auto 24px; margin: 0">`,
-    )
-    return page
-  }
-
-  const page = await open(16, 4)
+  const page = await openCheckbox(browser, baseURL, 16, 4)
   for (const [where, list] of Object.entries(painted)) {
     for (const share of await shares(page, list)) {
       expect(share, `the check mark is painted ${where}`).toBeGreaterThan(0.75)
@@ -131,24 +156,57 @@ export async function checkPaintedMark(
   }
   await page.close()
 
-  // Text sizes that people choose in their browser, and the scaling of a screen or a zoomed page.
-  for (const [textSize, scale] of [
-    [17, 1],
-    [18, 1],
-    [19, 1],
-    [21, 1],
-    [17, 2],
-    [16, 0.8],
-    [16, 0.9],
-    [16, 1.1],
-  ]) {
-    const small = await open(textSize, scale)
+  for (const [textSize, scale] of SIZES) {
+    const small = await openCheckbox(browser, baseURL, textSize, scale)
     // Away from both ends, where a small picture blurs the edge. A pixel in the hole showed a fifth of the
     // color of the mark at most, one that the edge crosses shows two thirds.
     const line = await shares(small, axis.slice(0, 18).concat(axis.slice(21, 39)))
     expect(
       Math.min(...line),
       `no hole in the check mark at ${textSize} px text and a scaling of ${scale}`,
+    ).toBeGreaterThan(0.5)
+    await small.close()
+  }
+}
+
+/** Turns the checkbox of a page into one of which a part is chosen, which only a script can. */
+const showDash = (page: Page): Promise<void> =>
+  page.locator('.field-checkbox').evaluate((box: HTMLInputElement) => {
+    box.checked = false
+    box.indeterminate = true
+  })
+
+/**
+ * Checks the dash of a checkbox that stands for a list of which a part is chosen: half as wide as the box and a
+ * sixth of it thick, in its middle, with round ends, and at every size without a hole.
+ *
+ * @param browser - The browser.
+ * @param baseURL - Where the manual is served.
+ */
+export async function checkPaintedDash(
+  browser: Browser,
+  baseURL: string | undefined,
+): Promise<void> {
+  const axis = Array.from({ length: 21 }, (_, step): Point => [7 + step / 2, 12])
+  const page = await openCheckbox(browser, baseURL, 16, 4)
+  await showDash(page)
+  // From 6 to 18 of the 24 units of the box, and from 10 to 14.
+  const painted: Point[] = [...axis, [6.25, 12], [17.75, 12], [12, 10.25], [12, 13.75]]
+  for (const [index, share] of (await shares(page, painted)).entries())
+    expect(share, `the dash is painted at ${painted[index]}`).toBeGreaterThan(0.75)
+  const corners = [6.25, 17.75].flatMap((x) => [10.25, 13.75].map((y): Point => [x, y]))
+  const bare: Point[] = [...corners, [5.75, 12], [18.25, 12], [12, 9.75], [12, 14.25]]
+  for (const [index, share] of (await shares(page, bare)).entries())
+    expect(share, `nothing is painted at ${bare[index]}`).toBeLessThan(0.25)
+  await page.close()
+
+  for (const [textSize, scale] of SIZES) {
+    const small = await openCheckbox(browser, baseURL, textSize, scale)
+    await showDash(small)
+    const line = await shares(small, axis.slice(2, -2))
+    expect(
+      Math.min(...line),
+      `no hole in the dash at ${textSize} px text and a scaling of ${scale}`,
     ).toBeGreaterThan(0.5)
     await small.close()
   }

@@ -21,6 +21,10 @@
  * Safari before 26. There a popover lies in the middle of the window and ends with a button that closes it, and no
  * tooltip shows: far from its symbol it would name nothing.
  *
+ * And some do not know the option `focusVisible`, with which a script gives the focus without showing it: Chrome and
+ * Edge before 145, Safari before 18.4. There a click on a row of a Data Table or of a Selection List is left to the
+ * browser. A focus given by the script would show its ring, and the box of a list would scroll as after a key.
+ *
  * Firefox and Safari's engine run where they are installed, as in engines.e2e.spec.ts.
  *
  * @module
@@ -28,8 +32,10 @@
 import { existsSync } from 'node:fs'
 import { chromium, expect, firefox, test, webkit, type Browser, type Page } from '@playwright/test'
 import { openAbove, placeOf, sample } from './above-page'
+import { checkClickedBoxes } from './data-table-still'
 import { TEXT_SPACING } from './reader-settings'
 import { openWithStyles, samples } from './samples'
+import { checkClickedRows } from './selection-list-box'
 
 /** Twelve lines, more than any text area of the examples has room for at first. */
 const LONG = Array.from({ length: 12 }, (_, line) => `Zeile ${line + 1}`).join('\n')
@@ -340,5 +346,47 @@ for (const engine of [chromium, firefox, webkit]) {
       await page.keyboard.press('Escape')
       await expect(dialog).toBeHidden()
     })
+  })
+}
+
+/**
+ * Makes `focus()` as it is in a browser that does not know the option `focusVisible`: it never reads it, and what gets
+ * the focus shows it.
+ *
+ * @param page - The page, before it opens an address.
+ */
+async function withoutFocusVisible(page: Page): Promise<void> {
+  await page.addInitScript(() => {
+    const { focus } = HTMLElement.prototype
+    HTMLElement.prototype.focus = function ({ preventScroll }: FocusOptions = {}) {
+      focus.call(this, { preventScroll, focusVisible: true } as FocusOptions)
+    }
+  })
+}
+
+for (const engine of [chromium, firefox, webkit]) {
+  test.describe(`without a word about the focus that a script gives, in ${engine.name()}`, () => {
+    test.skip(
+      engine !== chromium && !existsSync(engine.executablePath()),
+      `${engine.name()} is not installed`,
+    )
+
+    let browser: Browser
+    let page: Page
+    test.beforeAll(async () => {
+      browser = await engine.launch()
+    })
+    test.beforeEach(async ({ baseURL }) => {
+      page = await browser.newPage({ baseURL })
+      await withoutFocusVisible(page)
+    })
+    test.afterEach(() => page.close())
+    test.afterAll(() => browser.close())
+
+    test('a click on a row moves nothing in the box of a Selection List and shows no focus ring', () =>
+      checkClickedRows(page))
+
+    test('a click beside a checkbox of a Data Table shows no focus ring', () =>
+      checkClickedBoxes(page))
   })
 }

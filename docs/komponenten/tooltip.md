@@ -9,7 +9,7 @@ platforms: [web, vue, compose, swiftui]
 
 <p class="lead">Ein Tooltip ist ein kleines Schild. Es zeigt den Namen eines Symbols, neben dem kein Wort steht. Es erscheint, wenn der Mauszeiger auf dem Symbol ruht oder der Fokus dort liegt.</p>
 
-Status: Entwurf. Aussehen und Schnittstelle können sich bis zur Prüfung durch den Verein noch ändern. Die meisten Regeln auf dieser Seite sind Vorschläge und tragen den Zusatz „(Vorschlag)“. Die Vorschläge stehen gesammelt in D&#8209;094. Die Beispiele sind noch Bilder, die man nicht bedienen kann.
+Status: Entwurf. Regeln und Schnittstellen können sich noch ändern. Die Beispiele sind noch Bilder, die man nicht bedienen kann.
 
 <figure class="example"><div class="example-stage" inert><div class="actions"><button class="button-quiet" type="button"><span class="icon icon-search" aria-hidden="true"></span><span class="visually-hidden">Suchen</span></button><span class="demo-tooltip"><button class="button-quiet demo-pointer" type="button"><span class="icon icon-print" aria-hidden="true"></span><span class="visually-hidden">Drucken</span></button><span class="demo-tooltip-sign" aria-hidden="true">Drucken</span><svg class="demo-cursor" viewBox="0 0 15 21" aria-hidden="true"><path d="M1.5 1.5v15.2l3.6-3.2 2.5 5.6 2.6-1.1-2.5-5.6h5z"/></svg></span><a class="button-quiet" href="/"><span class="icon icon-home" aria-hidden="true"></span><span class="visually-hidden">Startseite</span></a></div></div><figcaption class="example-caption">Der Zeiger ruht auf dem Drucker. Das Schild zeigt den Namen des Symbols: „Drucken“.</figcaption></figure>
 
@@ -17,43 +17,43 @@ Am Bildschirm kannst du einen Tooltip ganz oben auf dieser Seite ausprobieren, m
 
 ## Wann verwenden
 
-Jedes Bedienelement, das nur ein Symbol zeigt, bekommt einen Tooltip (Entscheidung D&#8209;048). Das sind wenige, denn fast alle Symbole brauchen ein Wort. Es sind:
+Jedes Bedienelement, das nur ein Symbol zeigt, bekommt einen Tooltip. Das sind wenige, denn fast alle Symbole brauchen ein Wort. Es sind:
 
 - Buttons und Links mit einem Symbol, das ohne Wort stehen darf, etwa „Suchen“, „Drucken“ oder „Startseite“ (siehe [Symbole ohne Wort](/marke/symbole#symbole-ohne-wort))
-- die Segmente im Umschalter für den hellen und dunklen Modus (Entscheidung D&#8209;075)
+- die Segmente im Umschalter für den hellen und dunklen Modus
 
 ## Wann nicht verwenden
 
-- Steht neben dem Symbol schon ein Wort, gibt es keinen Tooltip (Vorschlag). Er würde nur wiederholen, was man bereits liest.
-- Eine Erklärung gehört nicht in einen Tooltip (Vorschlag). Was alle wissen müssen, steht im Text. Was nur einige wissen wollen, steht in einer [Disclosure](/komponenten/disclosure) oder in einem [Popover](/komponenten/popover).
-- Ein abgekürztes oder abgeschnittenes Wort bekommt keinen Tooltip (Vorschlag). Schreib es aus und gib ihm Platz.
-- Ist ein Button gerade nicht verfügbar, steht der Grund sichtbar unter ihm, nie in einem Tooltip (Vorschlag, siehe [Buttons, die nicht verfügbar sind](/komponenten/button#nicht-verfugbar)).
-- Was man nicht anklicken kann, bekommt keinen Tooltip (Vorschlag), etwa ein Bild oder ein Wort im Text. Dort kommt der Fokus der Tastatur nie hin. Ohne Maus sieht den Tooltip dann niemand.
+- Steht neben dem Symbol schon ein Wort, gibt es keinen Tooltip. Er würde nur wiederholen, was man bereits liest.
+- Eine Erklärung gehört nicht in einen Tooltip. Was alle wissen müssen, steht im Text. Was nur einige wissen wollen, steht in einer [Disclosure](/komponenten/disclosure) oder in einem [Popover](/komponenten/popover).
+- Ein abgekürztes oder abgeschnittenes Wort bekommt keinen Tooltip. Schreib es aus und gib ihm Platz.
+- Ist ein Button gerade nicht verfügbar, steht der Grund sichtbar unter ihm, nie in einem Tooltip (siehe [Buttons, die nicht verfügbar sind](/komponenten/button#nicht-verfugbar)).
+- Was man nicht anklicken kann, bekommt keinen Tooltip, etwa ein Bild oder ein Wort im Text. Dort kommt der Fokus der Tastatur nie hin. Ohne Maus sieht den Tooltip dann niemand.
 
 Ein Tooltip macht ein unklares Symbol nicht verständlich. Er ist leicht zu übersehen. Auf Websites erscheint er auf Touchscreens gar nicht und beim Steuern mit den Augen meistens auch nicht (siehe [Quellen](#quellen)). Schreib deshalb im Zweifel das Wort neben das Symbol.
 
 ## Anatomie
 
 1. Bedienelement (<span lang="en">control</span>): der Button, der Link oder das Segment mit dem Symbol
-2. Schild (<span lang="en">sign</span>): eine dunkle Fläche mit einem feinen Rahmen, unter dem Bedienelement (Vorschlag)
-3. Name (<span lang="en">label</span>): dasselbe Wort, das auch Screenreader vorlesen (Entscheidung D&#8209;048)
+2. Schild (<span lang="en">sign</span>): eine dunkle Fläche mit einem feinen Rahmen, unter dem Bedienelement
+3. Name (<span lang="en">label</span>): dasselbe Wort, das auch Screenreader vorlesen
 
-Eine Spitze hat das Schild nicht (Vorschlag). Es steht so nah am Symbol, dass man sieht, wozu es gehört.
+Eine Spitze hat das Schild nicht. Es steht so nah am Symbol, dass man sieht, wozu es gehört.
 
 ## Varianten
 
-Es gibt nur eine Form (Vorschlag). In einem Tooltip steht nie ein Symbol, ein Link oder ein zweiter Satz (Vorschlag).
+Es gibt nur eine Form. In einem Tooltip steht nie ein Symbol, ein Link oder ein zweiter Satz.
 
 ## Größen und Abstände
 
 | Maß | Wert |
 | --- | --- |
-| Schrift | 18&#8239;px, so groß wie der Text der Seite (Vorschlag) |
-| Abstand zwischen Rahmen und Name | 8&#8239;px an den Seiten, 4&#8239;px oben und unten (Vorschlag) |
-| Rahmen | 1&#8239;px, mit geraden Ecken (Vorschlag) |
-| Abstand zum Bedienelement | 8&#8239;px (Vorschlag), also 2&#8239;px zum Fokusrahmen |
-| Abstand zum Rand des Fensters | mindestens 4&#8239;px (Vorschlag) |
-| Breite | so breit wie der Name, höchstens etwa 36 Zeichen (Vorschlag) |
+| Schrift | 18&#8239;px, so groß wie der Text der Seite |
+| Abstand zwischen Rahmen und Name | 8&#8239;px an den Seiten, 4&#8239;px oben und unten |
+| Rahmen | 1&#8239;px, mit geraden Ecken |
+| Abstand zum Bedienelement | 8&#8239;px, also 2&#8239;px zum Fokusrahmen |
+| Abstand zum Rand des Fensters | mindestens 4&#8239;px |
+| Breite | so breit wie der Name, höchstens etwa 36 Zeichen |
 
 Das Schild wächst mit der Schrift. Ein langer Name bricht um, statt über das Fenster hinauszuragen.
 
@@ -62,42 +62,42 @@ Das Schild wächst mit der Schrift. Ein langer Name bricht um, statt über das F
 | Zustand | Aussehen |
 | --- | --- |
 | Weder Zeiger noch Fokus | Das Schild ist nicht zu sehen. |
-| Zeiger ruht auf dem Symbol | Das Schild erscheint nach 0,3&nbsp;Sekunden (Vorschlag). |
-| Fokus mit der Tastatur | Das Schild erscheint sofort (Vorschlag). |
+| Zeiger ruht auf dem Symbol | Das Schild erscheint nach 0,3&nbsp;Sekunden. |
+| Fokus mit der Tastatur | Das Schild erscheint sofort. |
 | Nach der Escape-Taste | Das Schild ist weg. Es kommt erst wieder, wenn Zeiger oder Fokus neu auf ein Symbol treffen. |
 
 <figure class="example"><div class="example-stage" inert><div class="demo-columns"><div class="demo-column stack"><p class="example-side-title">Mit dem Zeiger</p><div class="actions"><button class="button-quiet" type="button"><span class="icon icon-search" aria-hidden="true"></span><span class="visually-hidden">Suchen</span></button><span class="demo-tooltip"><button class="button-quiet demo-pointer" type="button"><span class="icon icon-print" aria-hidden="true"></span><span class="visually-hidden">Drucken</span></button><span class="demo-tooltip-sign" aria-hidden="true">Drucken</span><svg class="demo-cursor" viewBox="0 0 15 21" aria-hidden="true"><path d="M1.5 1.5v15.2l3.6-3.2 2.5 5.6 2.6-1.1-2.5-5.6h5z"/></svg></span><a class="button-quiet" href="/"><span class="icon icon-home" aria-hidden="true"></span><span class="visually-hidden">Startseite</span></a></div></div><div class="demo-column stack"><p class="example-side-title">Mit dem Fokus</p><div class="actions"><button class="button-quiet" type="button"><span class="icon icon-search" aria-hidden="true"></span><span class="visually-hidden">Suchen</span></button><span class="demo-tooltip"><button class="button-quiet demo-focus" type="button"><span class="icon icon-print" aria-hidden="true"></span><span class="visually-hidden">Drucken</span></button><span class="demo-tooltip-sign" aria-hidden="true">Drucken</span></span><a class="button-quiet" href="/"><span class="icon icon-home" aria-hidden="true"></span><span class="visually-hidden">Startseite</span></a></div></div></div></div><figcaption class="example-caption">Das Schild steht in beiden Fällen an derselben Stelle. Den Fokusrahmen berührt es nicht.</figcaption></figure>
 
 ### Dunkler Modus, Kontrastmodi und Druck
 
-Das Schild ist im hellen und im dunklen Modus dunkel (Vorschlag). So hebt es sich von einer hellen Seite ab. Und wer den dunklen Modus gewählt hat, wird nicht geblendet.
+Das Schild ist im hellen und im dunklen Modus dunkel. So hebt es sich von einer hellen Seite ab. Und wer den dunklen Modus gewählt hat, wird nicht geblendet.
 
 In den Kontrastmodi von Windows nimmt das Schild die Farben des Kontrastmodus an. Dort zeigt allein der Rahmen, wo es endet.
 
-Auf Papier gibt es keinen Tooltip (Vorschlag), denn dort zeigt niemand auf etwas.
+Auf Papier gibt es keinen Tooltip, denn dort zeigt niemand auf etwas.
 
 ## Verhalten
 
-- Es ist immer nur ein Schild zu sehen (Vorschlag). Liegen Zeiger und Fokus auf verschiedenen Symbolen, zählt, was zuletzt bewegt wurde (Vorschlag).
-- Ist ein Schild offen und der Zeiger wandert zum nächsten Symbol, wechselt der Name ohne Wartezeit (Vorschlag).
-- Das Schild bleibt stehen, solange der Zeiger auf dem Symbol oder auf dem Schild ruht (Entscheidung D&#8209;048). Auch der Weg dazwischen zählt dazu. Das hilft allen, die den Bildschirm stark vergrößern und den Zeiger zum Lesen bewegen.
-- Das Schild verschwindet nie nach einer bestimmten Zeit (Vorschlag).
-- Die Escape-Taste schließt nur das Schild (Entscheidung D&#8209;048). Ein [Dialog](/komponenten/dialog), in dem es steht, bleibt offen.
-- Ein Klick auf das Schild schließt es ebenfalls (Vorschlag), denn es kann ein anderes Symbol verdecken.
-- Ändert sich der Name eines Symbols, ändert sich auch das Schild (Vorschlag), etwa wenn aus „Abspielen“ nach einem Klick „Pause“ wird.
-- Ist unter dem Symbol kein Platz, erscheint das Schild darüber (Vorschlag).
-- Klickt jemand mit der Maus auf das Symbol, zählt nur der Zeiger, nicht der Fokus (Vorschlag). Sonst bliebe das Schild stehen, obwohl der Zeiger längst woanders ist.
-- Auf Touchscreens erscheint auf Websites kein Tooltip (Vorschlag). In Android-Apps erscheint er, wenn man den Finger lange auf dem Symbol hält.
-- Browser, die das Schild nicht am Symbol platzieren können, zeigen keines (Vorschlag): Safari vor Version&nbsp;26 und Firefox vor Version&nbsp;147. Der Name für Screenreader bleibt.
+- Es ist immer nur ein Schild zu sehen. Liegen Zeiger und Fokus auf verschiedenen Symbolen, zählt, was zuletzt bewegt wurde.
+- Ist ein Schild offen und der Zeiger wandert zum nächsten Symbol, wechselt der Name ohne Wartezeit.
+- Das Schild bleibt stehen, solange der Zeiger auf dem Symbol oder auf dem Schild ruht. Auch der Weg dazwischen zählt dazu. Das hilft allen, die den Bildschirm stark vergrößern und den Zeiger zum Lesen bewegen.
+- Das Schild verschwindet nie nach einer bestimmten Zeit.
+- Die Escape-Taste schließt nur das Schild. Ein [Dialog](/komponenten/dialog), in dem es steht, bleibt offen.
+- Ein Klick auf das Schild schließt es ebenfalls, denn es kann ein anderes Symbol verdecken.
+- Ändert sich der Name eines Symbols, ändert sich auch das Schild, etwa wenn aus „Abspielen“ nach einem Klick „Pause“ wird.
+- Ist unter dem Symbol kein Platz, erscheint das Schild darüber.
+- Klickt jemand mit der Maus auf das Symbol, zählt nur der Zeiger, nicht der Fokus. Sonst bliebe das Schild stehen, obwohl der Zeiger längst woanders ist.
+- Auf Touchscreens erscheint auf Websites kein Tooltip. In Android-Apps erscheint er, wenn man den Finger lange auf dem Symbol hält.
+- Browser, die das Schild nicht am Symbol platzieren können, zeigen keines: Safari vor Version&nbsp;26 und Firefox vor Version&nbsp;147. Der Name für Screenreader bleibt.
 
 ## Barrierefreiheit
 
 ### Name, Rolle und Zustand
 
 - Der Name steht als versteckter Text im Bedienelement, mit der Klasse `.visually-hidden`. Screenreader lesen ihn vor, und Übersetzungsprogramme übersetzen ihn.
-- Das Schild selbst ist für Screenreader unsichtbar (Entscheidung D&#8209;048), mit `aria-hidden="true"`. Sonst stünde der Name ein zweites Mal auf der Seite.
-- Die Rolle `tooltip` und `aria-describedby` brauchst du deshalb nicht (Vorschlag). Die Rolle ändert kaum etwas an dem, was Screenreader sagen (siehe [Quellen](#quellen)).
-- Ein `title`-Attribut kommt nicht dazu (Vorschlag). Der Browser würde sonst ein zweites Schild zeigen, das niemand mit der Tastatur erreicht.
+- Das Schild selbst ist für Screenreader unsichtbar, mit `aria-hidden="true"`. Sonst stünde der Name ein zweites Mal auf der Seite.
+- Die Rolle `tooltip` und `aria-describedby` brauchst du deshalb nicht. Die Rolle ändert kaum etwas an dem, was Screenreader sagen (siehe [Quellen](#quellen)).
+- Ein `title`-Attribut kommt nicht dazu. Der Browser würde sonst ein zweites Schild zeigen, das niemand mit der Tastatur erreicht.
 
 ### Zielgröße
 
@@ -113,14 +113,14 @@ Das Schild ist kein Ziel. Das Bedienelement misst wie überall mindestens 44&#82
 
 ### Angestrebte Erfolgskriterien
 
-WCAG&nbsp;2.2: 1.4.6 Kontrast (erhöht), 1.4.10 Umfluss, 1.4.11 Nicht-Text-Kontrast, 1.4.12 Textabstand, 1.4.13 Inhalt bei Überfahren mit dem Zeiger oder Tastaturfokus, 2.1.1 Tastatur, 2.4.11 Fokus nicht verdeckt (Minimum), 2.5.3 Beschriftung im Namen, 3.2.4 Konsistente Bezeichnung, 4.1.2 Name, Rolle, Wert.
+WCAG&nbsp;2.2: 1.4.6 Kontrast (erhöht), 1.4.10 Umfluss, 1.4.11 Nicht-Text-Kontrast, 1.4.12 Textabstand, 1.4.13 Inhalt bei Überfahren mit dem Zeiger oder Tastaturfokus, 2.1.1 Tastatur, 2.4.11 Fokus nicht verdeckt (Minimum), 2.5.3 Beschriftung im Namen, 3.2.4 Konsistente Erkennung, 4.1.2 Name, Rolle, Wert.
 
 ## Inhaltliche Richtlinien
 
-- Der Tooltip zeigt genau den Namen des Bedienelements, kein Wort mehr und keines weniger (Entscheidung D&#8209;048).
+- Der Tooltip zeigt genau den Namen des Bedienelements, kein Wort mehr und keines weniger.
 - Der Name sagt, was passiert oder wohin es geht, nicht, was das Symbol zeigt: „Suchen“, nicht „Lupe“.
-- Der Name hat ein bis drei Wörter und keinen Punkt am Ende (Vorschlag).
-- Ein Tastenkürzel steht nicht im Tooltip, sondern in der Hilfe der Seite (Vorschlag). Dort finden es auch alle, die keinen Tooltip sehen.
+- Der Name hat ein bis drei Wörter und keinen Punkt am Ende.
+- Ein Tastenkürzel steht nicht im Tooltip, sondern in der Hilfe der Seite. Dort finden es auch alle, die keinen Tooltip sehen.
 
 ## So und nicht so
 
@@ -128,9 +128,9 @@ WCAG&nbsp;2.2: 1.4.6 Kontrast (erhöht), 1.4.10 Umfluss, 1.4.11 Nicht-Text-Kontr
 
 | So | Nicht so |
 | --- | --- |
-| „Einstellungen“ als Wort neben dem Zahnrad (Entscheidung D&#8209;048) | Ein Zahnrad allein, das erst sein Tooltip erklärt |
-| Die Regel für ein Passwort als Hilfetext am Feld (Vorschlag) | Die Regel in einem Tooltip an einem „i“ |
-| Das Schild bleibt, solange der Zeiger darauf ruht (Entscheidung D&#8209;048) | Das Schild verschwindet, während man es liest |
+| „Einstellungen“ als Wort neben dem Zahnrad | Ein Zahnrad allein, das erst sein Tooltip erklärt |
+| Die Regel für ein Passwort als Hilfetext am Feld | Die Regel in einem Tooltip an einem „i“ |
+| Das Schild bleibt, solange der Zeiger darauf ruht | Das Schild verschwindet, während man es liest |
 
 ## Schnittstelle: CSS-Klassen
 
@@ -153,7 +153,7 @@ In dein HTML schreibst du nur das Bedienelement:
 
 ### Skript für Websites ohne Vue
 
-Ein Schild genügt für die ganze Seite (Vorschlag). Dieses Skript legt es an, schreibt den passenden Namen hinein und zeigt es am richtigen Symbol. Das gilt auch für Bedienelemente, die erst später dazukommen.
+Ein Schild genügt für die ganze Seite. Dieses Skript legt es an, schreibt den passenden Namen hinein und zeigt es am richtigen Symbol. Das gilt auch für Bedienelemente, die erst später dazukommen.
 
 ```js
 // Das eine Schild der Seite. Screenreader kennen den
@@ -295,12 +295,12 @@ document.addEventListener(
 
 Die Abschnitte zu Vue und Jetpack Compose beschreiben nur die Schnittstelle. Die Umsetzung entsteht in der Komponentenbibliothek.
 
-Eine eigene Komponente gibt es nicht (Vorschlag). Komponenten, die nur ein Symbol zeigen, bringen den Tooltip mit:
+Eine eigene Komponente gibt es nicht. Komponenten, die nur ein Symbol zeigen, bringen den Tooltip mit:
 
 - der [`DbfIconButton`](/komponenten/button#dbficonbutton)
 - der `DbfToggleButton` und das `DbfSegment` mit `hide-label`
 
-Für einen eigenen Link nur mit Symbol, etwa zur Startseite, rufst du in deiner App einmal die Funktion `useTooltips()` auf (Vorschlag). Danach zeigt jedes Bedienelement nur mit Symbol seinen Namen:
+Für einen eigenen Link nur mit Symbol, etwa zur Startseite, rufst du in deiner App einmal die Funktion `useTooltips()` auf. Danach zeigt jedes Bedienelement nur mit Symbol seinen Namen:
 
 ```vue
 <script setup lang="ts">
@@ -312,7 +312,7 @@ useTooltips()
 
 ## Schnittstelle: Jetpack Compose
 
-Auch hier gibt es keine eigene Komponente (Vorschlag). `DbfIconButton`, `DbfToggleButton` und die Segmente mit `hideLabel = true` bringen den Tooltip mit:
+Auch hier gibt es keine eigene Komponente. `DbfIconButton`, `DbfToggleButton` und die Segmente mit `hideLabel = true` bringen den Tooltip mit:
 
 ```kotlin
 DbfIconButton(
@@ -322,19 +322,19 @@ DbfIconButton(
 )
 ```
 
-- Grundlage ist `TooltipBox` mit einem `PlainTooltip` aus Material&nbsp;3 in unseren Farben (Vorschlag).
+- Grundlage ist `TooltipBox` mit einem `PlainTooltip` aus Material&nbsp;3 in unseren Farben.
 - Der Tooltip erscheint, wenn man den Finger lange auf dem Symbol hält, mit einer Maus und mit dem Fokus einer Tastatur.
-- Der Tooltip steht über dem Symbol (Vorschlag). Darunter würde ihn der Finger verdecken.
-- Der Tooltip bleibt stehen, bis man woanders hintippt (Vorschlag), mit `rememberTooltipState(isPersistent = true)`. Sonst verschwindet er nach einem langen Druck schon nach 1,5&nbsp;Sekunden.
-- Der Tooltip übernimmt die Schriftgröße, die eine App selbst anbietet (Vorschlag, siehe [Android-Apps](/digital/android)).
+- Der Tooltip steht über dem Symbol. Darunter würde ihn der Finger verdecken.
+- Der Tooltip bleibt stehen, bis man woanders hintippt, mit `rememberTooltipState(isPersistent = true)`. Sonst verschwindet er nach einem langen Druck schon nach 1,5&nbsp;Sekunden.
+- Der Tooltip übernimmt die Schriftgröße, die eine App selbst anbietet (siehe [Android-Apps](/digital/android)).
 
 ## Schnittstelle: SwiftUI
 
 Auf iPhone und iPad gibt es keinen Tooltip. Ein Symbol ohne Wort muss dort also ohne ihn verständlich sein.
 
 - Auf dem Mac und auf der <span lang="en">Apple Vision Pro</span> zeigt `.help(label)` den Namen als Schild des Systems.
-- `.help` macht den Namen auch zum Hinweis für VoiceOver. Ein leerer Hinweis dahinter soll verhindern, dass VoiceOver den Namen zweimal vorliest (Vorschlag): `.accessibilityHint("")`. Auf einem Gerät ist das noch zu prüfen.
-- `DbfIconButton` und die Komponenten mit `isLabelHidden: true` bringen beides mit (Vorschlag).
+- `.help` macht den Namen auch zum Hinweis für VoiceOver. Ein leerer Hinweis dahinter soll verhindern, dass VoiceOver den Namen zweimal vorliest: `.accessibilityHint("")`. Auf einem Gerät ist das noch zu prüfen.
+- `DbfIconButton` und die Komponenten mit `isLabelHidden: true` bringen beides mit.
 
 ## Verwendete Design-Tokens
 

@@ -20,9 +20,9 @@ Dein Projekt bindet Tailwind CSS selbst ein, und zwar genau einmal. In die zentr
 @import '@digitale-barrierefreiheit/css';
 ```
 
-Danach stehen Schriften, Farben, Abstände, Fokusrahmen und alle Bausteine bereit. Heller und dunkler Modus, Farben mit mehr Kontrast, Druck und Kontrastmodi von Windows sind schon eingebaut. Für einen Umschalter zwischen hellem und dunklem Modus liest das Paket das Attribut `data-dbf-color-scheme` am Element `html` (Entscheidung D&#8209;064). Worauf du beim Umschalter selbst achten musst, steht unter [Umschalter für den hellen und dunklen Modus](/marke/farben#schalter-fur-den-hellen-und-dunklen-modus).
+Danach stehen Schriften, Farben, Abstände, Fokusrahmen und alle Bausteine bereit. Heller und dunkler Modus, Farben mit mehr Kontrast, Druck und Kontrastmodi von Windows sind schon eingebaut. Für einen Umschalter zwischen hellem und dunklem Modus liest das Paket das Attribut `data-dbf-color-scheme` am Element `html`. Worauf du beim Umschalter selbst achten musst, steht unter [Umschalter für den hellen und dunklen Modus](/marke/farben#schalter-fur-den-hellen-und-dunklen-modus).
 
-Das Paket steht unter der <span lang="en">MIT-</span>Lizenz, einer kurzen, weit verbreiteten Lizenz für Software. Du darfst es auch für eigene Projekte verwenden. Eine Ausnahme ist der Ring aus dem Logo im betonten Band und im Ladezeichen des Buttons: Er steht nicht unter dieser Lizenz. Du darfst ihn trotzdem als Teil des Pakets verwenden und weitergeben, aber nur unverändert und nur dort, wo das Paket ihn zeigt. Dein Projekt darf nicht so wirken, als käme es vom Verein (Entscheidung D&#8209;063). Mehr dazu steht im Abschnitt [Im Namen des Vereins spricht nur der Verein](/lizenzen#im-namen-des-vereins). Was sonst gilt, etwa für die Schriften, steht unter [Lizenzen](/lizenzen).
+Das Paket steht unter der <span lang="en">MIT-</span>Lizenz, einer kurzen, weit verbreiteten Lizenz für Software. Du darfst es auch für eigene Projekte verwenden. Eine Ausnahme ist der Ring aus dem Logo im betonten Band und im Ladezeichen des Buttons: Er steht nicht unter dieser Lizenz. Du darfst ihn trotzdem als Teil des Pakets verwenden und weitergeben, aber nur unverändert und nur dort, wo das Paket ihn zeigt. Dein Projekt darf nicht so wirken, als käme es vom Verein. Mehr dazu steht im Abschnitt [Im Namen des Vereins spricht nur der Verein](/lizenzen#im-namen-des-vereins). Was sonst gilt, etwa für die Schriften, steht unter [Lizenzen](/lizenzen).
 
 ### Im Markup nur sprechende Klassen
 
@@ -90,7 +90,7 @@ Die Beispiele auf dieser Seite setzen Überschriften als h4, damit die Gliederun
 
 Begrenzt den Inhalt auf die Seitenbreite von höchstens 80&#8239;rem (1280&#8239;px) und hält seitlich Abstand zum Bildschirmrand. Auf schmalen Bildschirmen ist der Rand 1,25&#8239;rem breit, ab 40&#8239;rem Breite 2,25&#8239;rem. So bleibt Text nie am Rand kleben, auch nicht auf einem Smartphone mit 320&#8239;px.
 
-In Fenstern unter 20&#8239;rem Breite, etwa auf einem Smartphone mit doppelter Textgröße, nimmt der Rand auf jeder Seite nur ein Sechzehntel der Breite ein (Vorschlag D&#8209;092). Er wächst dort also nicht mit der Schrift, und lange Wörter haben mehr Platz. Schmaler als 16&#8239;px wird der Rand nie (Vorschlag D&#8209;092). Steht `.page-content` in einem schmaleren Element, zählt dessen Breite (Vorschlag D&#8209;092).
+In Fenstern unter 20&#8239;rem Breite, etwa auf einem Smartphone mit doppelter Textgröße, nimmt der Rand auf jeder Seite nur ein Sechzehntel der Breite ein. Er wächst dort also nicht mit der Schrift, und lange Wörter haben mehr Platz. Schmaler als 16&#8239;px wird der Rand nie. Steht `.page-content` in einem schmaleren Element, zählt dessen Breite.
 
 ```html
 <div class="page-content">
@@ -101,7 +101,7 @@ In Fenstern unter 20&#8239;rem Breite, etwa auf einem Smartphone mit doppelter T
 
 ### Abschnitt: `.section`
 
-Gibt einem Abschnitt der Seite den Abstand nach oben und unten: 6&#8239;rem auf breiten, 3,5&#8239;rem auf schmalen Bildschirmen. Steht der Abschnitt in einem schmaleren Element, zählt dessen Breite (Vorschlag D&#8209;092). Gleichmäßige Abstände zwischen Abschnitten machen die Gliederung sichtbar, ohne Linien oder Kästen. `.section` und `.page-content` stehen oft am selben Element.
+Gibt einem Abschnitt der Seite den Abstand nach oben und unten: 6&#8239;rem auf breiten, 3,5&#8239;rem auf schmalen Bildschirmen. Steht der Abschnitt in einem schmaleren Element, zählt dessen Breite. Gleichmäßige Abstände zwischen Abschnitten machen die Gliederung sichtbar, ohne Linien oder Kästen. `.section` und `.page-content` stehen oft am selben Element.
 
 ```html
 <section class="section page-content">
@@ -110,14 +110,14 @@ Gibt einem Abschnitt der Seite den Abstand nach oben und unten: 6&#8239;rem auf 
 </section>
 ```
 
-Macht jemand das Fenster breiter oder schmaler, halten Browser wie Chrome und Firefox die Stelle fest, die man gerade liest. Ändert sich dabei ein Innenabstand um den Text, etwa durch eine Regel in `@media`, geht diese Stelle verloren. Die Innenabstände von `.page-content` und `.section` berechnet das CSS deshalb mit Prozentwerten (Vorschlag D&#8209;092). Lass in eigenen Bausteinen den Innenabstand um einen Text bei jeder Breite gleich, oder gib ihn in Prozent an (Vorschlag D&#8209;092).
+Macht jemand das Fenster breiter oder schmaler, halten Browser wie Chrome und Firefox die Stelle fest, die man gerade liest. Ändert sich dabei ein Innenabstand um den Text, etwa durch eine Regel in `@media`, geht diese Stelle verloren. Die Innenabstände von `.page-content` und `.section` berechnet das CSS deshalb mit Prozentwerten. Lass in eigenen Bausteinen den Innenabstand um einen Text bei jeder Breite gleich, oder gib ihn in Prozent an.
 
 ### Band: `.band`, `.band-calm`, `.band-emphasis`, `.band-without-ring`
 
 Ein Band ist eine Fläche über die ganze Breite der Seite. Es trennt Abschnitte stärker als ein Abstand. Ein Band setzt die Farbrollen für seinen Inhalt neu. Text, Links, Überschriften und Buttons im Band passen sich deshalb von selbst an. Formulare und Codebeispiele stellst du nie auf ein Band. Dort erreicht die Farbe für Fehler im hellen Modus keine 7&#8239;:&#8239;1, und die Farben für Code gelten nur auf dem Hintergrund der Seite.
 
 - `.band-calm` ist das ruhige Band, hellblau im hellen und dunkelgrau im dunklen Modus. Es setzt einen Abschnitt leicht ab, etwa ein Zitat oder die Kontaktdaten.
-- `.band-emphasis` ist das betonte Band mit heller Schrift, im hellen Modus Marineblau, im dunklen Blau 900. Oben rechts scheint ein Bogen des Rings aus dem Logo durch. Nimm es sparsam, höchstens einmal pro Seite – für das, worum es auf der Seite eigentlich geht. Auf dem betonten Band steht nie eine [Notice](/komponenten/notice) (Vorschlag D&#8209;095).
+- `.band-emphasis` ist das betonte Band mit heller Schrift, im hellen Modus Marineblau, im dunklen Blau 900. Oben rechts scheint ein Bogen des Rings aus dem Logo durch. Nimm es sparsam, höchstens einmal pro Seite – für das, worum es auf der Seite eigentlich geht. Auf dem betonten Band steht nie eine [Notice](/komponenten/notice).
 - `.band-without-ring` lässt den Bogen weg. Nimm die Klasse, wenn im Band schon ein Ring steht, etwa im Logo – zwei Ringe in einer Ansicht konkurrieren.
 
 Ist das betonte Band schmaler als 48&#8239;rem, zeigt es keinen Bogen, weil er dort quer durch den Text laufen würde. Den Inhalt eines Bandes setzt du in ein Element mit `.page-content`, das direkt im Band steht. Dann beginnt er auf derselben Linie wie der übrige Inhalt der Seite. Im betonten Band endet er vor dem Bogen, auch bei einer langen Überschrift.
@@ -242,7 +242,7 @@ Der erste Absatz einer Seite oder eines Abschnitts, größer gesetzt. Er sagt in
 
 ### Fließtext: `.prose`
 
-Für längere Texte aus dem Redaktionssystem oder aus Markdown. `.prose` setzt Abstände zwischen Absätzen, Überschriften und Listen und begrenzt die Zeilenlänge. Über einer `<h2>` bleiben 5&#8239;rem frei und über einer `<h3>` 2,5&#8239;rem, in diesem Handbuch (Entscheidung D&#8209;095) und auf jeder anderen Website (Vorschlag D&#8209;095). Über einer `<h4>` sind es 2&#8239;rem (Vorschlag D&#8209;095). So sieht man, was zusammengehört. In Fenstern unter 20&#8239;rem Breite sind es 3,5&#8239;rem, 1,75&#8239;rem und 1,5&#8239;rem (Vorschlag D&#8209;095). Listen behalten ihre Punkte und Nummern, damit Screenreader sie als Listen ansagen. Die Aufzählungszeichen sind blau. In Spalten unter 12&#8239;rem Breite sind die Punkte nicht eingerückt (Vorschlag D&#8209;092), etwa bei doppelter Schriftgröße auf dem Smartphone. So haben lange Wörter mehr Platz. Auch diese Seite steht in `.prose`.
+Für längere Texte aus dem Redaktionssystem oder aus Markdown. `.prose` setzt Abstände zwischen Absätzen, Überschriften und Listen und begrenzt die Zeilenlänge. Über einer `<h2>` bleiben 5&#8239;rem frei und über einer `<h3>` 2,5&#8239;rem. Über einer `<h4>` sind es 2&#8239;rem. So sieht man, was zusammengehört. In Fenstern unter 20&#8239;rem Breite sind es 3,5&#8239;rem, 1,75&#8239;rem und 1,5&#8239;rem. Listen behalten ihre Punkte und Nummern, damit Screenreader sie als Listen ansagen. Die Aufzählungszeichen sind blau. In Spalten unter 12&#8239;rem Breite sind die Punkte nicht eingerückt, etwa bei doppelter Schriftgröße auf dem Smartphone. So haben lange Wörter mehr Platz. Auch diese Seite steht in `.prose`.
 
 ```html
 <article class="prose">
@@ -258,7 +258,7 @@ Für längere Texte aus dem Redaktionssystem oder aus Markdown. `.prose` setzt A
 
 Wenige Zahlen, groß gesetzt, jede mit Beschriftung und Quelle. Unter jeder Zahl steht ein Streifen, der in vier Stufen von Blau nach Gelb geht – wie das Logo. Zahlen sind in Ziffern gleicher Breite gesetzt.
 
-Die Quelle ist Pflicht. Eine Zahl ohne Quelle ist eine Behauptung, und für einen Verein, der für Glaubwürdigkeit steht, reicht das nicht. Zeig höchstens vier Zahlen. Mehr Zahlen gehören in eine Tabelle. Auf Folien steht jede Kennzahl allein (Vorschlag D&#8209;091, siehe [Kennzahl auf Folien](/digital/praesentationen#kennzahl)).
+Die Quelle ist Pflicht. Eine Zahl ohne Quelle ist eine Behauptung, und für einen Verein, der für Glaubwürdigkeit steht, reicht das nicht. Zeig höchstens vier Zahlen. Mehr Zahlen gehören in eine Tabelle. Auf Folien steht jede Kennzahl allein (siehe [Kennzahl auf Folien](/digital/praesentationen#kennzahl)).
 
 <figure class="example"><div class="example-stage"><ul class="key-figures"><li class="key-figure"><p class="key-figure-value">7,8</p><p class="key-figure-label">Millionen Menschen in Deutschland haben eine amtlich anerkannte schwere Behinderung.</p><p class="key-figure-source">Stand: Ende 2025. Quelle: Statistisches Bundesamt, Pressemitteilung Nr.&nbsp;246, 2026</p></li><li class="key-figure"><p class="key-figure-value">12,1&#8239;%</p><p class="key-figure-label">der Erwachsenen in Deutschland können nur eingeschränkt lesen und schreiben.</p><p class="key-figure-source">Erwachsene von 18&nbsp;bis&nbsp;64 Jahren, die Deutsch sprechen. Quelle: LEO-Studie, Universität Hamburg, 2018</p></li></ul></div><figcaption class="example-caption">Zwei Kennzahlen mit Beschriftung und Quelle.</figcaption></figure>
 
@@ -375,7 +375,7 @@ Kennungen wie eine IBAN, eine Mitgliedsnummer oder ein Aktenzeichen bekommen `.i
 
 ### Symbole: `.icon`
 
-Ein Symbol steht neben einem Wort und trägt die Klasse seiner Bedeutung. Es nimmt die Farbe der Schrift daneben an und wächst mit ihr. Für Screenreader ist es verborgen, denn das Wort sagt schon alles. Welche Symbole es gibt und wann eines ohne Wort stehen darf, steht bei den [Symbolen](/marke/symbole). Die Symbole hat der Verein beschlossen (Entscheidung D&#8209;048).
+Ein Symbol steht neben einem Wort und trägt die Klasse seiner Bedeutung. Es nimmt die Farbe der Schrift daneben an und wächst mit ihr. Für Screenreader ist es verborgen, denn das Wort sagt schon alles. Welche Symbole es gibt und wann eines ohne Wort stehen darf, steht bei den [Symbolen](/marke/symbole).
 
 <figure class="example"><div class="example-stage"><p><button type="button" class="button-secondary"><span class="icon icon-print" aria-hidden="true"></span>Seite drucken</button></p></div><figcaption class="example-caption">Ein Symbol neben seinem Wort, in der Farbe der Beschriftung.</figcaption></figure>
 
@@ -388,7 +388,7 @@ Ein Symbol steht neben einem Wort und trägt die Klasse seiner Bedeutung. Es nim
 
 ### Links: `.file-link`, `.link-external`, `.link-list`
 
-Ein Link im Text braucht keine Klasse. Ein Link auf eine Datei bekommt `.file-link`: Er sagt, was die Datei enthält, und nennt Format und Größe in `.file-link-details`, etwa „Satzung (PDF,&nbsp;388&#8239;KB)“. Ein Link auf eine andere Website bekommt `.link-external` und am Ende den versteckten Text „(externer Link)“ (Entscheidung D&#8209;052). Links, die für sich stehen, kommen in eine Liste mit `.link-list`, ein Link pro Eintrag. Dort ist jeder Link mindestens 44&#8239;×&#8239;44 CSS-Pixel groß. Wie die Links aussehen und wann du welche Klasse nimmst, steht bei der [Komponente Link](/komponenten/link).
+Ein Link im Text braucht keine Klasse. Ein Link auf eine Datei bekommt `.file-link`: Er sagt, was die Datei enthält, und nennt Format und Größe in `.file-link-details`, etwa „Satzung (PDF,&nbsp;388&#8239;KB)“. Ein Link auf eine andere Website bekommt `.link-external` und am Ende den versteckten Text „(externer Link)“. Links, die für sich stehen, kommen in eine Liste mit `.link-list`, ein Link pro Eintrag. Dort ist jeder Link mindestens 44&#8239;×&#8239;44 CSS-Pixel groß. Wie die Links aussehen und wann du welche Klasse nimmst, steht bei der [Komponente Link](/komponenten/link).
 
 <figure class="example"><div class="example-stage"><ul class="link-list"><li><a class="file-link" href="/brand/logo/logo_light.svg">Bildmarke für helle Flächen <span class="file-link-details">(SVG, 5&#8239;KB)</span></a></li><li><a class="link-external" href="https://www.gesetze-im-internet.de/bitv_2_0/">BITV 2.0<span class="visually-hidden"> (externer Link)</span></a></li></ul></div><figcaption class="example-caption">Eine Linkliste mit einem Link auf eine Datei und einem auf eine andere Website.</figcaption></figure>
 
@@ -423,7 +423,7 @@ Text mit `.visually-hidden` sieht man am Bildschirm nicht, Screenreader lesen ih
 
 ### Doppelpunkt und Tausenderpunkt: `.gender-colon`, `.thousands-separator`
 
-Den Doppelpunkt in „Nutzer\:innen“ und den Punkt in großen Zahlen zeichnet das CSS (Entscheidung D&#8209;030). Screenreader lesen dann „Nutzerinnen“, also die weibliche Form, und die Zahl als Ganzes, ohne ein Satzzeichen anzusagen. Ein leeres `<span>` steht an der Stelle des Zeichens. Wann du die Zeichen setzt, steht unter [Wie die Website den Doppelpunkt zeigt](/marke/sprache#wie-die-website-den-doppelpunkt-zeigt) und unter [Zahlen](/marke/sprache#zahlen).
+Den Doppelpunkt in „Nutzer\:innen“ und den Punkt in großen Zahlen zeichnet das CSS. Screenreader lesen dann „Nutzerinnen“, also die weibliche Form, und die Zahl als Ganzes, ohne ein Satzzeichen anzusagen. Ein leeres `<span>` steht an der Stelle des Zeichens. Wann du die Zeichen setzt, steht unter [Wie die Website den Doppelpunkt zeigt](/marke/sprache#wie-die-website-den-doppelpunkt-zeigt) und unter [Zahlen](/marke/sprache#zahlen).
 
 ```html
 <p>Nutzer<span class="gender-colon"></span>innen</p>
@@ -442,11 +442,11 @@ Steht so ein Zeichen in der Beschriftung eines Bedienelements, setzt du die ganz
 
 ### Breite Tabellen: `.table-scroll`, `.record-note`, `.record-link` {#breite-tabellen-table-scroll}
 
-Eine Tabelle, die breiter ist als der Bildschirm, darf die Seite nicht seitlich verschieben. Leg sie in `.table-scroll`: Dann scrollt nur die Tabelle, und eine Linie am Rand zeigt, dass dort noch Spalten folgen. Damit auch Tastaturnutzer:innen sie scrollen können, bekommt der Bereich `tabindex="0"`, die Rolle `region` und einen eindeutigen Namen. Passt die Tabelle ganz in den Bereich, entfernt das Skript am Ende dieses Abschnitts alle drei Angaben wieder (Vorschlag D&#8209;093). Sonst hielte die Tabulatortaste dort an, obwohl es nichts zu scrollen gibt.
+Eine Tabelle, die breiter ist als der Bildschirm, darf die Seite nicht seitlich verschieben. Leg sie in `.table-scroll`: Dann scrollt nur die Tabelle, und eine Linie am Rand zeigt, dass dort noch Spalten folgen. Damit auch Tastaturnutzer:innen sie scrollen können, bekommt der Bereich `tabindex="0"`, die Rolle `region` und einen eindeutigen Namen. Passt die Tabelle ganz in den Bereich, entfernt das Skript am Ende dieses Abschnitts alle drei Angaben wieder. Sonst hielte die Tabulatortaste dort an, obwohl es nichts zu scrollen gibt.
 
-Die meisten Tabellen listen Einträge auf, etwa Klassen mit ihrer Wirkung. Jede Zeile ist ein Eintrag, und die erste Zelle nennt seinen Namen. Auf schmalen Bildschirmen wird so eine Tabelle besser gestapelt als gescrollt: Jede Zeile wird ein Block. Oben steht der Name des Eintrags in Semibold, darunter jeder Wert hinter dem Namen seiner Spalte (Entscheidung D&#8209;093). Ist der Bereich um die Tabelle schmaler als 36&#8239;rem, stapelt das CSS die Zeilen von selbst. Dafür braucht dein HTML drei Dinge:
+Die meisten Tabellen listen Einträge auf, etwa Klassen mit ihrer Wirkung. Jede Zeile ist ein Eintrag, und die erste Zelle nennt seinen Namen. Auf schmalen Bildschirmen wird so eine Tabelle besser gestapelt als gescrollt: Jede Zeile wird ein Block. Oben steht der Name des Eintrags in Semibold, darunter jeder Wert hinter dem Namen seiner Spalte. Ist der Bereich um die Tabelle schmaler als 36&#8239;rem, stapelt das CSS die Zeilen von selbst. Dafür braucht dein HTML drei Dinge:
 
-- Die erste Zelle jeder Zeile im `<tbody>` ist ein `<th scope="row">`, eine Kopfzelle für ihre Zeile (Vorschlag D&#8209;093). Dann nennen Screenreader den Eintrag auch, wenn jemand in einer Spalte nach unten geht.
+- Die erste Zelle jeder Zeile im `<tbody>` ist ein `<th scope="row">`, eine Kopfzelle für ihre Zeile. Dann nennen Screenreader den Eintrag auch, wenn jemand in einer Spalte nach unten geht.
 - Jede andere Zelle trägt den Namen ihrer Spalte in `data-label`.
 - Jedes Element außer `<colgroup>` und `<col>` sagt in `role`, was es ist, etwa `role="row"` bei einer Zeile. Sonst erkennen Screenreader die Tabelle womöglich nicht mehr, wenn sich ihre Darstellung ändert (Roselli 2018).
 
@@ -484,17 +484,19 @@ Die meisten Tabellen listen Einträge auf, etwa Klassen mit ihrer Wirkung. Jede 
 </div>
 ```
 
-Sind die Zeilen gestapelt, fehlt der Name der ersten Spalte. Der Name des Eintrags muss deshalb allein verständlich sein (Vorschlag D&#8209;093): „Seite 1 von 12“, nicht „1 von 12“ in einer Spalte „Aktuelle Seite“. Was sonst noch zum Namen gehört:
+Sind die Zeilen gestapelt, fehlt der Name der ersten Spalte. Der Name des Eintrags muss deshalb allein verständlich sein: „Seite 1 von 12“, nicht „1 von 12“ in einer Spalte „Aktuelle Seite“. Was sonst noch zum Namen gehört:
 
-- Haben zwei Einträge denselben Namen, etwa eine Farbe im hellen und im dunklen Modus, ist auch die Zelle, die sie unterscheidet, ein `<th scope="row">` (Vorschlag D&#8209;093).
-- Steht unter dem Namen noch eine Erklärung, bekommt sie die Klasse `.record-note` (Vorschlag D&#8209;093). Den Namen ohne die Erklärung schreibst du zusätzlich in das Attribut `abbr` der Zelle (Vorschlag D&#8209;093). Einige Screenreader lesen dann bei jedem Wert nur den Namen vor.
-- Ist der Name ein Link, bekommt die Zelle die Klasse `.record-link` (Vorschlag D&#8209;093). So ist der Link eine Trefferfläche von 44&#8239;px, ohne dass die Zeile wächst.
+- Haben zwei Einträge denselben Namen, etwa eine Farbe im hellen und im dunklen Modus, ist auch die Zelle, die sie unterscheidet, ein `<th scope="row">`.
+- Steht unter dem Namen noch eine Erklärung, bekommt sie die Klasse `.record-note`. Den Namen ohne die Erklärung schreibst du zusätzlich in das Attribut `abbr` der Zelle. Einige Screenreader lesen dann bei jedem Wert nur den Namen vor.
+- Ist der Name ein Link, bekommt die Zelle die Klasse `.record-link`. So ist der Link eine Trefferfläche von 44&#8239;px, ohne dass die Zeile wächst.
 
-Manche Tabellen vergleichen zwei Fassungen, etwa „So“ und „Nicht so“. Dort hat keine Zeile einen Namen. Deshalb ist auch die erste Zelle ein `<td>` mit `data-label`, und gestapelt stehen die Namen der Spalten in Semibold (Vorschlag D&#8209;093).
+Manche Tabellen vergleichen zwei Fassungen, etwa „So“ und „Nicht so“. Dort hat keine Zeile einen Namen. Deshalb ist auch die erste Zelle ein `<td>` mit `data-label`, und gestapelt stehen die Namen der Spalten in Semibold.
 
-Eine Matrix vergleicht kurze Werte derselben Art in beide Richtungen, etwa die Kontraste der Logofarben auf verschiedenen Flächen. Sie funktioniert nur als Raster: Ihre Zellen bekommen kein `data-label`, und passt sie nicht in den Bereich, scrollt sie. Kopfzellen hat sie oben (`<th scope="col">`) und am Anfang jeder Zeile (`<th scope="row">`) (Vorschlag D&#8209;093). Stehen in den Zellen Sätze oder gemischte Angaben, ist die Tabelle keine Matrix, auch wenn sie viele Spalten hat.
+Eine Matrix vergleicht kurze Werte derselben Art in beide Richtungen, etwa die Kontraste der Logofarben auf verschiedenen Flächen. Sie funktioniert nur als Raster: Ihre Zellen bekommen kein `data-label`, und passt sie nicht in den Bereich, scrollt sie. Kopfzellen hat sie oben (`<th scope="col">`) und am Anfang jeder Zeile (`<th scope="row">`). Stehen in den Zellen Sätze oder gemischte Angaben, ist die Tabelle keine Matrix, auch wenn sie viele Spalten hat.
 
-Stehen mehrere Tabellen auf einer Seite, lass ihre Spalten an denselben Stellen beginnen (Vorschlag D&#8209;093), etwa bei einem Viertel und bei der Hälfte der Breite. So findet das Auge jede Spalte an derselben Stelle wie in der Tabelle darüber. Die Breiten setzt du im HTML mit `<colgroup>`.
+Stehen mehrere Tabellen auf einer Seite, lass ihre Spalten an denselben Stellen beginnen, etwa bei einem Viertel und bei der Hälfte der Breite. So findet das Auge jede Spalte an derselben Stelle wie in der Tabelle darüber. Die Breiten setzt du im HTML mit `<colgroup>`.
+
+Soll man Einträge sortieren, filtern oder auswählen können, nimmst du eine [Data Table](/komponenten/data-table). Auch sie liegt in `.table-scroll`.
 
 Dieses Skript sorgt dafür, dass die Tabulatortaste nur an Tabellen hält, die scrollen:
 

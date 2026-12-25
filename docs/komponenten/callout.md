@@ -9,55 +9,55 @@ platforms: [web, vue, compose, swiftui]
 
 <p class="lead">Ein Callout ist eine Sprechblase, die auf eine Stelle der Seite zeigt und sie erklärt. Meistens geht es um eine neue Funktion. Wer den Callout gelesen hat, schließt ihn, und er kommt nicht wieder.</p>
 
-Status: Entwurf. Aussehen und Schnittstelle können sich bis zur Prüfung durch den Verein noch ändern. Einige Regeln sind schon entschieden und tragen den Zusatz „(Entscheidung …)“. Die meisten anderen sind Vorschläge und tragen den Zusatz „(Vorschlag)“. Die Vorschläge stehen gesammelt in D&#8209;094. Die Beispiele sind noch Bilder, die man nicht bedienen kann.
+Status: Entwurf. Regeln und Schnittstellen können sich noch ändern. Die Beispiele sind noch Bilder, die man nicht bedienen kann.
 
 <figure class="example"><div class="example-stage" inert><div class="callout"><p><strong>Neu:</strong> Du kannst dir die Termine jetzt auch als Kalender ansehen.</p><button class="button-quiet" type="button">Hinweis schließen</button></div><fieldset class="segmented-button" role="radiogroup"><legend>Termine zeigen als</legend><label class="segment"><input class="segment-control" type="radio" name="bild-ansicht" checked>Liste</label><label class="segment"><input class="segment-control" type="radio" name="bild-ansicht">Kalender</label></fieldset></div><figcaption class="example-caption">Der Callout steht direkt über dem Segmented Button, von dem er spricht.</figcaption></figure>
 
 ## Wann verwenden
 
-Nimm einen Callout in zwei Fällen (Vorschlag):
+Nimm einen Callout in zwei Fällen:
 
-- Eine Funktion ist neu, und wer die Seite schon kennt, würde die Funktion übersehen (Vorschlag).
-- Etwas funktioniert jetzt anders als bisher (Vorschlag).
+- Eine Funktion ist neu, und wer die Seite schon kennt, würde die Funktion übersehen.
+- Etwas funktioniert jetzt anders als bisher.
 
-Der Callout steht direkt an der Stelle, um die es geht (Entscheidung D&#8209;094).
+Der Callout steht direkt an der Stelle, um die es geht.
 
 ## Wann nicht verwenden
 
-- Fehler, Warnungen und Ergebnisse stehen in einer [Notice](/komponenten/notice) (Vorschlag).
-- Was man für eine Aufgabe wissen muss, steht im Text oder im Hilfetext eines Felds (Vorschlag). Wer den Callout geschlossen hat, sieht ihn nicht mehr.
-- Mehrere Callouts nacheinander, also ein Rundgang durch die Seite, gibt es nicht (Vorschlag). In einem Test mit 70 Menschen und vier Apps half auch eine Einführung am Anfang nicht (siehe [Quellen](#quellen)).
-- Werbung und Spendenaufrufe stehen nie in einem Callout (Vorschlag).
-- Ist das Neue ganz oben im Seitenkopf, fehlt darüber der Platz. Dann erklärt eine Notice am Anfang der Seite, was neu ist (Vorschlag).
-- Ein Callout steht nur auf dem Hintergrund der Seite, nie in einem Band, einer [Card](/komponenten/card) oder einer Notice (Vorschlag).
+- Fehler, Warnungen und Ergebnisse stehen in einer [Notice](/komponenten/notice).
+- Was man für eine Aufgabe wissen muss, steht im Text oder im Hilfetext eines Felds. Wer den Callout geschlossen hat, sieht ihn nicht mehr.
+- Mehrere Callouts nacheinander, also ein Rundgang durch die Seite, gibt es nicht. In einem Test mit 70 Menschen und vier Apps half auch eine Einführung am Anfang nicht (siehe [Quellen](#quellen)).
+- Werbung und Spendenaufrufe stehen nie in einem Callout.
+- Ist das Neue ganz oben im Seitenkopf, fehlt darüber der Platz. Dann erklärt eine Notice am Anfang der Seite, was neu ist.
+- Ein Callout steht nur auf dem Hintergrund der Seite, nie in einem Band, einer [Card](/komponenten/card) oder einer Notice.
 
 ## Anatomie
 
-1. Sprechblase (<span lang="en">bubble</span>): ein Umriss in Blau ohne Füllung (Entscheidung D&#8209;094)
-2. Fuß (<span lang="en">foot</span>): die kräftige Linie links, die unter der Sprechblase weiterläuft und auf das Element darunter zeigt (Entscheidung D&#8209;094)
-3. Text (<span lang="en">text</span>): ein oder zwei Sätze, die mit „Neu:“ beginnen (Vorschlag)
-4. Button (<span lang="en">close</span>): „Hinweis schließen“ (Vorschlag)
+1. Sprechblase (<span lang="en">bubble</span>): ein Umriss in Blau ohne Füllung
+2. Fuß (<span lang="en">foot</span>): die kräftige Linie links, die unter der Sprechblase weiterläuft und auf das Element darunter zeigt
+3. Text (<span lang="en">text</span>): ein oder zwei Sätze, die mit „Neu:“ beginnen
+4. Button (<span lang="en">close</span>): „Hinweis schließen“
 
-Die Sprechblase stammt aus dem Logo (siehe [Motive aus dem Logo](/marke/motive)). Im Logo steht sie dafür, dass der Verein digitaler Inklusion eine Stimme gibt. Auch hier spricht der Verein: Er erklärt, was neu ist. Für ein Zitat oder als Schmuck nimmst du den Callout nicht (Vorschlag).
+Die Sprechblase stammt aus dem Logo (siehe [Motive aus dem Logo](/marke/motive)). Im Logo steht sie dafür, dass der Verein digitaler Inklusion eine Stimme gibt. Auch hier spricht der Verein: Er erklärt, was neu ist. Für ein Zitat oder als Schmuck nimmst du den Callout nicht.
 
 Der Fuß ist vereinfacht nachgezeichnet. Wie im Logo steht er senkrecht, endet unten gerade und hat eine Lücke zum Rest der Form.
 
 ## Varianten
 
-Es gibt nur eine Form (Vorschlag). Der Callout steht immer über dem, was er erklärt (Entscheidung D&#8209;094). Deshalb sitzt sein Fuß immer unten, am Anfang der Zeile (Vorschlag): im Deutschen links, im Arabischen rechts.
+Es gibt nur eine Form. Der Callout steht immer über dem, was er erklärt. Deshalb sitzt sein Fuß immer unten, am Anfang der Zeile: im Deutschen links, im Arabischen rechts.
 
-Der Callout beginnt genau dort, wo sein Element beginnt (Vorschlag). Steht das Neue mitten in einer Reihe von Buttons, bekommt es eine eigene Zeile (Vorschlag). Sonst würde der Fuß auf den falschen Button zeigen.
+Der Callout beginnt genau dort, wo sein Element beginnt. Steht das Neue mitten in einer Reihe von Buttons, bekommt es eine eigene Zeile. Sonst würde der Fuß auf den falschen Button zeigen.
 
 ## Größen und Abstände
 
 | Maß | Wert |
 | --- | --- |
-| Breite | so breit wie seine Wörter, höchstens 432&#8239;px bei normaler Schriftgröße (Vorschlag) |
-| Linien | links 4&#8239;px, sonst 2&#8239;px (Vorschlag) |
-| Länge des Fußes | 22&#8239;px unter der Sprechblase (Vorschlag) |
-| Lücke zwischen dem Fuß und der unteren Linie | 12&#8239;px (Vorschlag) |
-| Abstand zwischen Linie und Text | links 18&#8239;px, rechts 20&#8239;px, oben 16&#8239;px (Vorschlag). In Fenstern unter 20&#8239;rem Breite an den Seiten 8&#8239;px (Vorschlag). |
-| Abstand zwischen Fuß und Element | 8&#8239;px (Vorschlag) |
+| Breite | so breit wie seine Wörter, höchstens 432&#8239;px bei normaler Schriftgröße |
+| Linien | links 4&#8239;px, sonst 2&#8239;px |
+| Länge des Fußes | 22&#8239;px unter der Sprechblase |
+| Lücke zwischen dem Fuß und der unteren Linie | 12&#8239;px |
+| Abstand zwischen Linie und Text | links 18&#8239;px, rechts 20&#8239;px, oben 16&#8239;px. In Fenstern unter 20&#8239;rem Breite an den Seiten 8&#8239;px. |
+| Abstand zwischen Fuß und Element | 8&#8239;px |
 
 Alle Maße wachsen mit der Schrift, auch die Linien.
 
@@ -67,29 +67,29 @@ Der Callout ist da, oder jemand hat ihn geschlossen. Andere Zustände hat er nic
 
 ### Dunkler Modus, Kontrastmodi und Druck
 
-Im dunklen Modus sind die Linien hellblau. In den Kontrastmodi von Windows nehmen sie die Farbe des Textes an (Vorschlag). Andere Motive aus dem Logo fehlen dort. Die Linien des Callouts bleiben, denn sie zeigen, was zusammengehört.
+Im dunklen Modus sind die Linien hellblau. In den Kontrastmodi von Windows nehmen sie die Farbe des Textes an. Andere Motive aus dem Logo fehlen dort. Die Linien des Callouts bleiben, denn sie zeigen, was zusammengehört.
 
-Auf Papier fehlt der Callout (Vorschlag). Er spricht von etwas, das man nur am Bildschirm tut.
+Auf Papier fehlt der Callout. Er spricht von etwas, das man nur am Bildschirm tut.
 
 ## Verhalten
 
-- Der Callout steht im Text der Seite wie jeder Absatz (Entscheidung D&#8209;094). Er verdeckt nichts und schiebt nichts weg, während jemand liest (Vorschlag).
-- Er ist schon da, wenn die Seite erscheint (Vorschlag). Später taucht er nicht mehr auf.
-- „Hinweis schließen“ blendet den Callout aus, und der Browser merkt sich das (Vorschlag). Beim nächsten Besuch erscheint der Callout nicht mehr.
-- Nach dem Schließen geht der Fokus zu dem Element, das der Callout erklärt hat (Vorschlag).
-- Wer doppelt klickt oder die Eingabetaste gedrückt hält, schließt nur den Callout (Vorschlag). Sonst löst der zweite Klick aus, was danach an dieser Stelle liegt.
-- Auf einer Seite steht höchstens ein Callout (Vorschlag).
-- Solange jemand auf der Seite ist, verschwindet der Callout nie von selbst (Vorschlag).
-- Nach drei Monaten ist nichts mehr neu. Dann nimmst du den Callout aus der Seite (Vorschlag).
-- Ohne JavaScript erscheint kein Callout (Vorschlag), denn niemand könnte ihn schließen.
+- Der Callout steht im Text der Seite wie jeder Absatz. Er verdeckt nichts und schiebt nichts weg, während jemand liest.
+- Er ist schon da, wenn die Seite erscheint. Später taucht er nicht mehr auf.
+- „Hinweis schließen“ blendet den Callout aus, und der Browser merkt sich das. Beim nächsten Besuch erscheint der Callout nicht mehr.
+- Nach dem Schließen geht der Fokus zu dem Element, das der Callout erklärt hat.
+- Wer doppelt klickt oder die Eingabetaste gedrückt hält, schließt nur den Callout. Sonst löst der zweite Klick aus, was danach an dieser Stelle liegt.
+- Auf einer Seite steht höchstens ein Callout.
+- Solange jemand auf der Seite ist, verschwindet der Callout nie von selbst.
+- Nach drei Monaten ist nichts mehr neu. Dann nimmst du den Callout aus der Seite.
+- Ohne JavaScript erscheint kein Callout, denn niemand könnte ihn schließen.
 
 ## Barrierefreiheit
 
 ### Name, Rolle und Zustand
 
-- Der Callout steht im HTML direkt vor dem Element, das er erklärt (Vorschlag). Wer mit einem Screenreader Zeile für Zeile liest, hört den Callout also kurz vor dem Element.
-- Wer mit der Tabulatortaste weitergeht, kommt nur zum Button. Deshalb ist der Text des Callouts auch die Beschreibung des Buttons (Vorschlag), mit `aria-describedby`.
-- Eine Rolle bekommt der Callout nicht, und er meldet sich nicht von selbst (Vorschlag). Er unterbricht also niemanden.
+- Der Callout steht im HTML direkt vor dem Element, das er erklärt. Wer mit einem Screenreader Zeile für Zeile liest, hört den Callout also kurz vor dem Element.
+- Wer mit der Tabulatortaste weitergeht, kommt nur zum Button. Deshalb ist der Text des Callouts auch die Beschreibung des Buttons, mit `aria-describedby`.
+- Eine Rolle bekommt der Callout nicht, und er meldet sich nicht von selbst. Er unterbricht also niemanden.
 - Das Wort „Neu:“ steht im Text. Auch ohne Farbe und Form versteht man, dass etwas neu ist.
 
 ### Zielgröße
@@ -111,9 +111,9 @@ WCAG&nbsp;2.2: 1.3.2 Bedeutungstragende Reihenfolge, 1.4.1 Benutzung von Farbe, 
 
 ## Inhaltliche Richtlinien
 
-- Schreib, was man jetzt tun kann, nicht, was neu gebaut wurde (Vorschlag). Gut ist „Du kannst dir die Termine jetzt auch als Kalender ansehen“, nicht „Neue Kalenderansicht verfügbar“.
-- Ein oder zwei Sätze genügen (Vorschlag). Wer mehr wissen will, bekommt einen Link (Vorschlag).
-- Auf Websites und in Android-Apps heißt der Button immer „Hinweis schließen“ (Vorschlag). „Verstanden“ und „Los geht’s“ sagen nicht, was der Button tut.
+- Schreib, was man jetzt tun kann, nicht, was neu gebaut wurde. Gut ist „Du kannst dir die Termine jetzt auch als Kalender ansehen“, nicht „Neue Kalenderansicht verfügbar“.
+- Ein oder zwei Sätze genügen. Wer mehr wissen will, bekommt einen Link.
+- Auf Websites und in Android-Apps heißt der Button immer „Hinweis schließen“. „Verstanden“ und „Los geht’s“ sagen nicht, was der Button tut.
 
 ## So und nicht so
 
@@ -121,9 +121,9 @@ WCAG&nbsp;2.2: 1.3.2 Bedeutungstragende Reihenfolge, 1.4.1 Benutzung von Farbe, 
 
 | So | Nicht so |
 | --- | --- |
-| Ein Callout über dem Button, um den es geht (Entscheidung D&#8209;094) | Eine Sprechblase, die einen anderen Button verdeckt |
-| Eine Notice für eine Warnung (Vorschlag) | Ein Callout mit „Achtung“ |
-| Der Callout bleibt, bis jemand „Hinweis schließen“ drückt (Vorschlag) | Der Callout verschwindet nach fünf Sekunden |
+| Ein Callout über dem Button, um den es geht | Eine Sprechblase, die einen anderen Button verdeckt |
+| Eine Notice für eine Warnung | Ein Callout mit „Achtung“ |
+| Der Callout bleibt, bis jemand „Hinweis schließen“ drückt | Der Callout verschwindet nach fünf Sekunden |
 
 ## Schnittstelle: CSS-Klassen
 
@@ -165,7 +165,7 @@ Die Klassen liegen im Paket `@digitale-barrierefreiheit/css`.
 
 ### Skript für Websites ohne Vue
 
-Das Skript steht im HTML direkt hinter dem Callout, ohne `defer` und ohne `type="module"` (Vorschlag). So ist der Callout schon da, wenn der Browser die Seite zum ersten Mal zeichnet. Käme er später, würde der Text darunter springen.
+Das Skript steht im HTML direkt hinter dem Callout, ohne `defer` und ohne `type="module"`. So ist der Callout schon da, wenn der Browser die Seite zum ersten Mal zeichnet. Käme er später, würde der Text darunter springen.
 
 ```js
 // Welche Callouts jemand schon geschlossen hat, merkt
@@ -280,9 +280,9 @@ defineSlots<{ default(): unknown }>()
 | `v-model:open` | Model | `boolean` | `true` | Ob der Callout da ist. Der Button setzt den Wert auf `false`. |
 | `default` | Slot | – | – | Ein oder zwei Sätze |
 
-Den Fokus setzt die Komponente nach dem Schließen selbst (Vorschlag). Wer doppelt klickt oder die Eingabetaste gedrückt hält, löst danach nichts weiter aus (Vorschlag). Die Komponente macht auch den Text zur Beschreibung des Buttons (Vorschlag).
+Den Fokus setzt die Komponente nach dem Schließen selbst. Wer doppelt klickt oder die Eingabetaste gedrückt hält, löst danach nichts weiter aus. Die Komponente macht auch den Text zur Beschreibung des Buttons.
 
-Ob jemand den Callout schon geschlossen hat, merkt sich deine App, zum Beispiel in einem Cookie. In Nuxt entscheidet deine App schon auf dem Server, ob der Callout erscheint (Vorschlag). So springt der Text beim Laden nicht.
+Ob jemand den Callout schon geschlossen hat, merkt sich deine App, zum Beispiel in einem Cookie. In Nuxt entscheidet deine App schon auf dem Server, ob der Callout erscheint. So springt der Text beim Laden nicht.
 
 ## Schnittstelle: Jetpack Compose
 
@@ -311,13 +311,13 @@ if (state.showsNews) {
 }
 ```
 
-- Material&nbsp;3 kennt keinen Callout. Die Linien und den Fuß zeichnet die Komponente selbst (Vorschlag), in der Farbe `ornament` und mit denselben Maßen wie auf Websites.
-- Der Callout steht in der Spalte über dem Element, das er erklärt, nicht in einem eigenen Fenster (Vorschlag).
+- Material&nbsp;3 kennt keinen Callout. Die Linien und den Fuß zeichnet die Komponente selbst, in der Farbe `ornament` und mit denselben Maßen wie auf Websites.
+- Der Callout steht in der Spalte über dem Element, das er erklärt, nicht in einem eigenen Fenster.
 - Ob jemand den Callout schon geschlossen hat, merkt sich deine App.
 
 ## Schnittstelle: SwiftUI
 
-Auf iOS nimmt die App `TipView` aus dem <span lang="en">Framework</span> TipKit (Vorschlag). Das System merkt sich dann, welche Tipps schon geschlossen sind.
+Auf iOS nimmt die App `TipView` aus dem <span lang="en">Framework</span> TipKit. Das System merkt sich dann, welche Tipps schon geschlossen sind.
 
 ```swift
 struct CalendarTip: Tip {
@@ -338,9 +338,9 @@ DbfSegmentedButton(
 ```
 
 - Ein Tipp erscheint nur, wenn die App beim Start `Tips.configure()` aufruft.
-- `TipView` steht in der Ansicht über dem Element und verdeckt nichts. `popoverTip` nimmst du nicht (Vorschlag), denn es legt sich über den Inhalt.
-- Form, Pfeil und das Kreuz zum Schließen kommen von iOS (Vorschlag), so wie Menschen sie aus anderen Apps kennen.
-- Die Fläche hat unsere Farbe und ist nicht durchscheinend (Vorschlag), mit `.tipBackground(.dbf(.surfaceRaised))`.
+- `TipView` steht in der Ansicht über dem Element und verdeckt nichts. `popoverTip` nimmst du nicht, denn es legt sich über den Inhalt.
+- Form, Pfeil und das Kreuz zum Schließen kommen von iOS, so wie Menschen sie aus anderen Apps kennen.
+- Die Fläche hat unsere Farbe und ist nicht durchscheinend, mit `.tipBackground(.dbf(.surfaceRaised))`.
 
 ## Verwendete Design-Tokens
 

@@ -9,26 +9,26 @@ platforms: [web, vue, compose]
 
 <p class="lead">Tabs sind die Namen mehrerer Abschnitte in einer Reihe, wie die Reiter eines Registers. Klickst du auf einen Namen, erscheint darunter sein Abschnitt. So siehst du nur, was du brauchst, etwa die Anleitung für dein Gerät.</p>
 
-Status: Entwurf. Wie Tabs aussehen, hat der Verein im Dezember 2026 entschieden (Entscheidung D&#8209;090). Alles andere kann sich bis zur Prüfung durch den Verein noch ändern. Regeln, über die er noch nicht entschieden hat, tragen den Zusatz „(Vorschlag)“. Auch sie stehen in D&#8209;090.
+Status: Entwurf. Regeln und Schnittstellen können sich noch ändern.
 
 <figure class="example"><div class="example-stage vp-raw"><div class="stack"><h2 class="example-subsection-title">Mehr Kontrast einstellen</h2><DbfTabs label="Dein Gerät" :heading-level="3"><DbfTab id="kontrast-mac" label="Mac" title="Mehr Kontrast auf dem Mac"><p>Öffne die Systemeinstellungen, dann „Bedienungshilfen“ und „Anzeige“. Schalte „Kontrast erhöhen“ ein.</p></DbfTab><DbfTab id="kontrast-ipad" label="iPad" title="Mehr Kontrast auf dem iPad"><p>Öffne die Einstellungen, dann „Bedienungshilfen“ und „Anzeige &amp; Textgröße“. Schalte „Kontrast erhöhen“ ein.</p></DbfTab></DbfTabs></div></div><figcaption class="example-caption">Eine Anleitung für zwei Geräte.<span class="example-on-screen"> Ein Klick auf „iPad“ führt zu seinem Abschnitt.</span></figcaption></figure>
 
 ## Wann verwenden
 
-- Nimm Tabs für zwei bis vier Abschnitte, von denen die meisten Menschen nur einen brauchen (Vorschlag). Ein gutes Beispiel ist eine Anleitung, die für jedes Gerät anders lautet.
-- Alle Abschnitte sind von derselben Art (Vorschlag), etwa einer für jedes Gerät. Dann ahnt man schon beim ersten Namen, was hinter den anderen steht.
-- Jeder Name hat ein oder zwei Wörter und höchstens etwa zehn Zeichen (Vorschlag), so wie „Mitglieder“. Für längere Namen reicht der Platz nebeneinander nicht.
+- Nimm Tabs für zwei bis vier Abschnitte, von denen die meisten Menschen nur einen brauchen. Ein gutes Beispiel ist eine Anleitung, die für jedes Gerät anders lautet.
+- Alle Abschnitte sind von derselben Art, etwa einer für jedes Gerät. Dann ahnt man schon beim ersten Namen, was hinter den anderen steht.
+- Jeder Name hat ein oder zwei Wörter und höchstens etwa zehn Zeichen, so wie „Mitglieder“. Für längere Namen reicht der Platz nebeneinander nicht.
 
 ## Wann nicht verwenden
 
-- Schreib den Inhalt zuerst ohne Tabs (Vorschlag). Oft genügen Überschriften oder eine Liste mit Links am Anfang. Tabs verstecken Text, und nicht alle Menschen bemerken das.
-- Was man vergleicht oder der Reihe nach liest, steht untereinander (Vorschlag). In Tabs sieht man immer nur einen Teil und müsste sich den anderen merken.
-- Die Hauptabschnitte einer langen Seite stehen nicht in Tabs (Vorschlag). In Tests mit Online-Shops übersahen Menschen immer wieder ganze Abschnitte, weil sie weiter unten suchten statt in der Reihe der Tabs (siehe [Quellen](#quellen)).
-- Wichtiges, das alle wissen müssen, steht nie in Tabs (Vorschlag), etwa Kosten, Fristen und Warnungen.
-- Auch Fragen eines Formulars stehen nie in Tabs (Vorschlag). Sonst übersieht man leicht ein Feld oder eine Fehlermeldung.
-- Für mehr als vier Abschnitte und für lange Namen nimmst du ein [Accordion](/komponenten/accordion) (Vorschlag).
-- Zu anderen Seiten führt die [Navigation](/komponenten/navigation), nie ein Tab (Vorschlag).
-- Zeigst du denselben Inhalt auf zwei Arten, etwa Termine als Liste oder als Kalender, nimmst du einen [Segmented Button](/komponenten/segmented-button) (Vorschlag).
+- Schreib den Inhalt zuerst ohne Tabs. Oft genügen Überschriften oder eine Liste mit Links am Anfang. Tabs verstecken Text, und nicht alle Menschen bemerken das.
+- Was man vergleicht oder der Reihe nach liest, steht untereinander. In Tabs sieht man immer nur einen Teil und müsste sich den anderen merken.
+- Die Hauptabschnitte einer langen Seite stehen nicht in Tabs. In Tests mit Online-Shops übersahen Menschen immer wieder ganze Abschnitte, weil sie weiter unten suchten statt in der Reihe der Tabs (siehe [Quellen](#quellen)).
+- Wichtiges, das alle wissen müssen, steht nie in Tabs, etwa Kosten, Fristen und Warnungen.
+- Auch Fragen eines Formulars stehen nie in Tabs. Sonst übersieht man leicht ein Feld oder eine Fehlermeldung.
+- Für mehr als vier Abschnitte und für lange Namen nimmst du ein [Accordion](/komponenten/accordion).
+- Zu anderen Seiten führt die [Navigation](/komponenten/navigation), nie ein Tab.
+- Zeigst du denselben Inhalt auf zwei Arten, etwa Termine als Liste oder als Kalender, nimmst du einen [Segmented Button](/komponenten/segmented-button).
 
 ## Anatomie
 
@@ -36,45 +36,45 @@ Status: Entwurf. Wie Tabs aussehen, hat der Verein im Dezember 2026 entschieden 
 
 Tabs haben vier Teile:
 
-1. Tab (<span lang="en">tab</span>): der Name eines Abschnitts auf einer blassen Fläche mit einem feinen Rahmen (Entscheidung D&#8209;090). Den Text in einem Tab nennen wir auf dieser Seite immer „Name“.
-2. Gewählter Tab (<span lang="en">selected tab</span>): der Name des Abschnitts, den man sieht. Dieser Tab hat die Farbe der Seite und einen Balken an der Oberkante, sein Name steht in Semibold (Entscheidung D&#8209;090). Einen solchen Balken hat auch der aktuelle Eintrag einer [Navigation](/komponenten/navigation).
+1. Tab (<span lang="en">tab</span>): der Name eines Abschnitts auf einer blassen Fläche mit einem feinen Rahmen. Den Text in einem Tab nennen wir auf dieser Seite immer „Name“.
+2. Gewählter Tab (<span lang="en">selected tab</span>): der Name des Abschnitts, den man sieht. Dieser Tab hat die Farbe der Seite und einen Balken an der Oberkante, sein Name steht in Semibold. Einen solchen Balken hat auch der aktuelle Eintrag einer [Navigation](/komponenten/navigation).
 3. Abschnitt (<span lang="en">panel</span>): eine Überschrift und ihr Text.
-4. Rahmen (<span lang="en">frame</span>): eine Linie um den gewählten Tab und seinen Abschnitt (Entscheidung D&#8209;090). Zwischen Tab und Abschnitt fehlt diese Linie. So sieht man, dass beide zusammengehören.
+4. Rahmen (<span lang="en">frame</span>): eine Linie um den gewählten Tab und seinen Abschnitt. Zwischen Tab und Abschnitt fehlt diese Linie. So sieht man, dass beide zusammengehören.
 
 ## Varianten
 
-Tabs gibt es nur in einer Form. Sie passen sich an den Platz an.
+Tabs gibt es nur in einer Form. Sie sehen aus wie Reiter, damit niemand sie mit einer [Navigation](/komponenten/navigation) verwechselt, die zu anderen Seiten führt. Tabs passen sich an den Platz an.
 
 <figure class="example"><div class="example-stage vp-raw"><div class="stack"><h3 class="example-subsection-title">Mehr Kontrast einstellen</h3><DbfTabs label="Dein Gerät" :heading-level="4"><DbfTab id="anleitung-mac" label="Mac" title="Mehr Kontrast auf dem Mac"><p>Öffne die Systemeinstellungen, dann „Bedienungshilfen“ und „Anzeige“. Schalte „Kontrast erhöhen“ ein.</p></DbfTab><DbfTab id="anleitung-iphone" label="iPhone" title="Mehr Kontrast auf dem iPhone"><p>Öffne die Einstellungen, dann „Bedienungshilfen“ und „Anzeige &amp; Textgröße“. Schalte „Kontrast erhöhen“ ein.</p></DbfTab><DbfTab id="anleitung-android" label="Android" title="Mehr Kontrast auf Android"><p>Öffne die Einstellungen, dann „Display“ und „Farbkontrast“. Wähle die höchste Stufe. Bei manchen Herstellern steht das anderswo.</p></DbfTab><DbfTab id="anleitung-windows" label="Windows" title="Mehr Kontrast unter Windows"><p>Öffne die Einstellungen, dann „Barrierefreiheit“ und „Kontrastdesigns“. Wähle ein Design. Es ersetzt alle Farben.</p></DbfTab></DbfTabs></div></div><figcaption class="example-caption">Eine Anleitung für vier Geräte. In einer schmalen Spalte und ohne JavaScript stehen die Namen als Links über allen Abschnitten.</figcaption></figure>
 
 ### Wenig Platz
 
-Für jeden Tab planen wir 9&#8239;rem ein (Vorschlag), das sind 144&#8239;px bei normaler Schrift. Zwei Tabs haben deshalb auch auf Smartphones ab 328&#8239;px Bildschirmbreite nebeneinander Platz, vier erst in einer Spalte von 36&#8239;rem.
+Für jeden Tab planen wir 9&#8239;rem ein, das sind 144&#8239;px bei normaler Schrift. Zwei Tabs haben deshalb auch auf Smartphones ab 328&#8239;px Bildschirmbreite nebeneinander Platz, vier erst in einer Spalte von 36&#8239;rem.
 
-Reicht der Platz nicht, werden die Tabs zu einer Liste mit Links, und alle Abschnitte stehen darunter (Vorschlag). So ist es oft auch, wenn jemand den Bildschirm stark vergrößert. Kein Name fehlt, und niemand muss eine Reihe von Tabs zur Seite schieben.
+Reicht der Platz nicht, werden die Tabs zu einer Liste mit Links, und alle Abschnitte stehen darunter. So ist es oft auch, wenn jemand den Bildschirm stark vergrößert. Kein Name fehlt, und niemand muss eine Reihe von Tabs zur Seite schieben.
 
 <figure class="example"><div class="example-stage"><div class="demo-columns"><div class="demo-column demo-column-phone"><div class="tabs"><ul class="tabs-list" role="list" aria-label="Dein Gerät"><li><a class="tab" href="#schmal-mac" data-words="Mac">Mac</a></li><li><a class="tab" href="#schmal-ipad" data-words="iPad">iPad</a></li></ul><section class="tab-panel" id="schmal-mac"><h4 class="example-panel-title">Mehr Kontrast auf dem Mac</h4><p>Öffne die Systemeinstellungen, dann „Bedienungshilfen“ und „Anzeige“. Schalte „Kontrast erhöhen“ ein.</p></section><section class="tab-panel" id="schmal-ipad"><h4 class="example-panel-title">Mehr Kontrast auf dem iPad</h4><p>Öffne die Einstellungen, dann „Bedienungshilfen“ und „Anzeige &amp; Textgröße“. Schalte „Kontrast erhöhen“ ein.</p></section></div></div></div></div><figcaption class="example-caption">Zwei Abschnitte, so schmal wie auf einem kleinen Smartphone. Jeder Link führt zu seinem Abschnitt.</figcaption></figure>
 
-Dieselbe Liste sehen Menschen, die JavaScript ausgeschaltet haben (Vorschlag). Lädt nur das Skript nicht, etwa bei schlechtem Netz, zeigt das CSS trotzdem Tabs (Vorschlag). Jeder Name ist dann ein Link, der seinen Abschnitt zeigt (Vorschlag).
+Dieselbe Liste sehen Menschen, die JavaScript ausgeschaltet haben. Lädt nur das Skript nicht, etwa bei schlechtem Netz, zeigt das CSS trotzdem Tabs. Jeder Name ist dann ein Link, der seinen Abschnitt zeigt.
 
 ### Wo Tabs stehen dürfen
 
-Tabs stehen nur auf dem Hintergrund der Seite, nie auf einem Band, in einer [Card](/komponenten/card) oder einer [Notice](/komponenten/notice) (Vorschlag). Denn der gewählte Tab hat die Farbe der Seite, und die anderen haben die Farbe des ruhigen Bands.
+Tabs stehen nur auf dem Hintergrund der Seite, nie auf einem Band, in einer [Card](/komponenten/card) oder einer [Notice](/komponenten/notice). Denn der gewählte Tab hat die Farbe der Seite, und die anderen haben die Farbe des ruhigen Bands.
 
-Auch in einem [Accordion](/komponenten/accordion) oder einer [Disclosure](/komponenten/disclosure) stehen keine Tabs (Vorschlag). Dort wären die Abschnitte doppelt versteckt.
+Auch in einem [Accordion](/komponenten/accordion) oder einer [Disclosure](/komponenten/disclosure) stehen keine Tabs. Dort wären die Abschnitte doppelt versteckt.
 
 ## Größen und Abstände
 
 | Maß | Wert |
 | --- | --- |
-| Trefferfläche | mindestens 48&#8239;px hoch und auf jeder Seite 20&#8239;px breiter als der Name (Vorschlag) |
+| Trefferfläche | mindestens 48&#8239;px hoch und auf jeder Seite 20&#8239;px breiter als der Name |
 | Schrift | 18&#8239;px, so groß wie der Text der Seite, beim gewählten Tab in Semibold |
-| Abstand zwischen zwei Tabs | 4&#8239;px (Vorschlag) |
+| Abstand zwischen zwei Tabs | 4&#8239;px |
 | Balken | 4&#8239;px stark, so breit wie der gewählte Tab |
-| Rahmen | 1&#8239;px, mit geraden Ecken (Vorschlag). Der feine und der kräftige unterscheiden sich nur in der Farbe. |
-| Abstand zur Überschrift darüber | 24&#8239;px (Vorschlag). Läge der Balken näher, sähe er aus wie eine Unterstreichung der Überschrift. |
+| Rahmen | 1&#8239;px, mit geraden Ecken. Der feine und der kräftige unterscheiden sich nur in der Farbe. |
+| Abstand zur Überschrift darüber | 24&#8239;px. Läge der Balken näher, sähe er aus wie eine Unterstreichung der Überschrift. |
 | Abstand zwischen Rahmen und Text | 24&#8239;px oben und unten, 20&#8239;px an den Seiten. So beginnt der Text genau unter dem ersten Namen. |
-| Breite | höchstens so breit wie der Text der Seite, 612&#8239;px (Vorschlag) |
+| Breite | höchstens so breit wie der Text der Seite, 612&#8239;px |
 
 Alles wächst mit der Schrift. Nur der Rahmen bleibt 1&#8239;px stark. Hat ein Name nicht genug Platz, bricht er in seinem Tab um.
 
@@ -82,12 +82,12 @@ Alles wächst mit der Schrift. Nur der Rahmen bleibt 1&#8239;px stark. Hat ein N
 
 | Zustand | Aussehen |
 | --- | --- |
-| Nicht gewählt | Der Name steht in der Textfarbe auf einer blassen Fläche mit einem feinen Rahmen, ohne Unterstreichung (Entscheidung D&#8209;090). |
-| Gewählt | Der Tab hat einen kräftigen Rahmen und einen Balken, und sein Name steht in Semibold (Entscheidung D&#8209;090). |
-| Zeiger darüber | Ein Tab, der nicht gewählt ist, bekommt einen Hauch der Linkfarbe, 8&#8239;% (Vorschlag). Sein Name nimmt die Farbe an, die ein Link unter dem Zeiger hat (Vorschlag). Nur bei Geräten mit Maus. |
+| Nicht gewählt | Der Name steht in der Textfarbe auf einer blassen Fläche mit einem feinen Rahmen, ohne Unterstreichung. |
+| Gewählt | Der Tab hat einen kräftigen Rahmen und einen Balken, und sein Name steht in Semibold. |
+| Zeiger darüber | Ein Tab, der nicht gewählt ist, bekommt einen Hauch der Linkfarbe, 8&#8239;%. Sein Name nimmt die Farbe an, die ein Link unter dem Zeiger hat. Nur bei Geräten mit Maus. |
 | Fokus | Der Fokusrahmen um den ganzen Tab. Er steht fast immer am gewählten, denn die Pfeiltasten wählen sofort. Hat der Abschnitt den Fokus, steht der Fokusrahmen um den ganzen Abschnitt. |
-| Besucht | Sieht aus wie vor dem Besuch (Vorschlag), auch in einer schmalen Spalte, wo die Namen Links sind. |
-| Nicht verfügbar, schreibgeschützt | Gibt es nicht (Vorschlag). Gibt es zu einem Gerät noch keine Anleitung, fehlt sein Tab. |
+| Besucht | Sieht aus wie vor dem Besuch, auch in einer schmalen Spalte, wo die Namen Links sind. |
+| Nicht verfügbar, schreibgeschützt | Gibt es nicht. Gibt es zu einem Gerät noch keine Anleitung, fehlt sein Tab. |
 
 ### Mauszeiger und Fokus
 
@@ -97,49 +97,49 @@ Alles wächst mit der Schrift. Nur der Rahmen bleibt 1&#8239;px stark. Hat ein N
 
 Im dunklen Modus ist der gewählte Tab fast schwarz, so wie die Seite, und die anderen sind etwas heller (Neutral 900). Der Balken ist hellblau (Blau 300).
 
-Hat jemand auf dem Gerät mehr Kontrast eingestellt, haben alle Tabs einen kräftigen Rahmen (Vorschlag, siehe [Farben mit mehr Kontrast](/marke/farben#mehr-kontrast)). Bei Tabs, die nicht gewählt sind, wird dieser Rahmen unter dem Zeiger doppelt so stark (Vorschlag).
+Hat jemand auf dem Gerät mehr Kontrast eingestellt, haben alle Tabs einen kräftigen Rahmen (siehe [Farben mit mehr Kontrast](/marke/farben#mehr-kontrast)). Bei Tabs, die nicht gewählt sind, wird dieser Rahmen unter dem Zeiger doppelt so stark.
 
-In den Kontrastmodi von Windows verschwinden die Flächen, und die Rahmen bleiben (Vorschlag). Bei den Tabs, die nicht gewählt sind, haben Name und Rahmen die Systemfarbe für Links, beim gewählten die für Text. Steht der Zeiger auf einem Tab, der nicht gewählt ist, hat dieser einen Rahmen von 2&#8239;px in der Hervorhebungsfarbe (Vorschlag).
+In den Kontrastmodi von Windows verschwinden die Flächen, und die Rahmen bleiben. Bei den Tabs, die nicht gewählt sind, haben Name und Rahmen die Systemfarbe für Links, beim gewählten die für Text. Steht der Zeiger auf einem Tab, der nicht gewählt ist, hat dieser einen Rahmen von 2&#8239;px in der Hervorhebungsfarbe.
 
-Auf Papier stehen alle Abschnitte untereinander, und die Namen fehlen (Vorschlag). Deshalb braucht jeder Abschnitt eine eigene Überschrift (Vorschlag). Nur in den Bildern dieser Seite, die man nicht bedienen kann, werden die Namen gedruckt.
+Auf Papier stehen alle Abschnitte untereinander, und die Namen fehlen. Deshalb braucht jeder Abschnitt eine eigene Überschrift. Nur in den Bildern dieser Seite, die man nicht bedienen kann, werden die Namen gedruckt.
 
 ## Verhalten
 
 | Taste | Wirkung |
 | --- | --- |
-| Tabulatortaste | Fokus auf den gewählten Tab, dann auf seinen Abschnitt (Vorschlag) und danach auf Links und Bedienelemente darin. Nur für die Links braucht Safari auf dem Mac eine [Einstellung für die Tabulatortaste](/komponenten/#web-tabulatortaste-in-safari-auf-dem-mac). |
-| Pfeiltaste nach rechts oder links | Wählt den Tab daneben und zeigt gleich seinen Abschnitt (Vorschlag). Nach dem letzten Tab kommt wieder der erste (Vorschlag). |
-| Pos1, Ende | Wählt den ersten oder den letzten Tab (Vorschlag) |
+| Tabulatortaste | Fokus auf den gewählten Tab, dann auf seinen Abschnitt und danach auf Links und Bedienelemente darin. Nur für die Links braucht Safari auf dem Mac eine [Einstellung für die Tabulatortaste](/komponenten/#web-tabulatortaste-in-safari-auf-dem-mac). |
+| Pfeiltaste nach rechts oder links | Wählt den Tab daneben und zeigt gleich seinen Abschnitt. Nach dem letzten Tab kommt wieder der erste. |
+| Pos1, Ende | Wählt den ersten oder den letzten Tab |
 | Eingabetaste oder Leertaste | Wählt den Tab mit dem Fokus. Meist ist er schon gewählt. |
 
-- Ein Abschnitt ist sofort da, ohne Bewegung (Vorschlag). Nur der Abschnitt wechselt, die Tabs bleiben an ihrem Platz.
-- Wenn die Seite lädt, ist der erste Tab gewählt (Vorschlag). Führt die Adresse zu einem anderen Abschnitt, ist dessen Tab gewählt (Vorschlag). So kann man jeden Abschnitt verlinken.
-- Die Adresse der Seite nennt den gewählten Abschnitt (Vorschlag), etwa mit `#kontrast-mac` am Ende. Nach dem Neuladen ist er noch da, und wer die Adresse verschickt, schickt ihn mit. Stehen auf einer Seite zweimal Tabs, nennt die Adresse nur die letzte Wahl.
-- Der Button „Zurück“ des Browsers führt zur vorigen Seite, nicht zum zuvor gewählten Tab (Vorschlag). Sonst müsste man durch jeden Tab zurück, an dem man mit den Pfeiltasten vorbeigekommen ist.
-- Die Suche des Browsers findet auch Wörter in einem Abschnitt, der nicht zu sehen ist, und wählt dann dessen Tab (Vorschlag). Chrome und Edge können das ab Version&nbsp;102, Firefox ab Version&nbsp;139 und Safari ab Version&nbsp;26.2. In Safari und in Firefox bis Version&nbsp;147 sieht man danach den Anfang des Abschnitts, nicht die Fundstelle.
+- Ein Abschnitt ist sofort da, ohne Bewegung. Nur der Abschnitt wechselt, die Tabs bleiben an ihrem Platz.
+- Wenn die Seite lädt, ist der erste Tab gewählt. Führt die Adresse zu einem anderen Abschnitt, ist dessen Tab gewählt. So kann man jeden Abschnitt verlinken.
+- Die Adresse der Seite nennt den gewählten Abschnitt, etwa mit `#kontrast-mac` am Ende. Nach dem Neuladen ist er noch da, und wer die Adresse verschickt, schickt ihn mit. Stehen auf einer Seite zweimal Tabs, nennt die Adresse nur die letzte Wahl.
+- Der Button „Zurück“ des Browsers führt zur vorigen Seite, nicht zum zuvor gewählten Tab. Sonst müsste man durch jeden Tab zurück, an dem man mit den Pfeiltasten vorbeigekommen ist.
+- Die Suche des Browsers findet auch Wörter in einem Abschnitt, der nicht zu sehen ist, und wählt dann dessen Tab. Chrome und Edge können das ab Version&nbsp;102, Firefox ab Version&nbsp;139 und Safari ab Version&nbsp;26.2. In Safari und in Firefox bis Version&nbsp;147 sieht man danach den Anfang des Abschnitts, nicht die Fundstelle.
 - Wer die Seite kopiert oder in der Leseansicht des Browsers liest, bekommt nur den Abschnitt, der gerade zu sehen ist.
-- Wird die Spalte schmal oder wieder breit, weil jemand den Bildschirm vergrößert oder das Smartphone dreht, bleibt der Absatz im Fenster, den man gerade liest (Vorschlag). In der breiten Spalte ist dann sein Abschnitt offen.
-- Auch der Fokus geht nicht verloren, wenn sich die Breite ändert (Vorschlag). Stand er auf einem Namen oder einem Link, der danach zu weit weg oder verborgen ist, bekommt ihn der Abschnitt, den man gerade liest (Vorschlag).
+- Wird die Spalte schmal oder wieder breit, weil jemand den Bildschirm vergrößert oder das Smartphone dreht, bleibt der Absatz im Fenster, den man gerade liest. In der breiten Spalte ist dann sein Abschnitt offen.
+- Auch der Fokus geht nicht verloren, wenn sich die Breite ändert. Stand er auf einem Namen oder einem Link, der danach zu weit weg oder verborgen ist, bekommt ihn der Abschnitt, den man gerade liest.
 
-In einer schmalen Spalte sind die Namen gewöhnliche Links (Vorschlag). Die Tabulatortaste geht dann von Link zu Link, und die Pfeiltasten scrollen die Seite.
+In einer schmalen Spalte sind die Namen gewöhnliche Links. Die Tabulatortaste geht dann von Link zu Link, und die Pfeiltasten scrollen die Seite.
 
 ## Barrierefreiheit
 
 ### Name, Rolle und Zustand
 
-- Im HTML bestehen Tabs aus einer Liste mit Links und allen Abschnitten darunter (Vorschlag). Das versteht jeder Browser, auch ohne Skript und ohne CSS.
-- Nur wo Platz für die Reihe ist, ergänzt ein Skript die Rollen `tablist`, `tab` und `tabpanel` (Vorschlag). Dann sagt NVDA bei jedem Namen „Tab“, dazu etwa „ausgewählt“ und „1 von 4“.
-- Wo die Namen Links sind, hören Menschen mit Screenreader „Link“ (Vorschlag). So passen Rolle und Aussehen zusammen, sobald das Skript läuft.
-- Für Screenreader hat auch die Liste einen Namen, der sagt, was man wählt (Vorschlag), etwa „Dein Gerät“.
-- Nur der offene Abschnitt hat eine Rolle und den Namen seines Tabs, und nur er kann den Fokus bekommen (Vorschlag). So führt die Tabulatortaste vom Tab zum Text.
-- In einer schmalen Spalte bekommt ein Abschnitt den Fokus nur, wenn sich die Breite ändert. Dann ist er für Screenreader eine Gruppe mit dem Namen seines Links (Vorschlag).
-- Jeder Abschnitt beginnt mit einer Überschrift, eine Ebene tiefer als die über den Tabs (Vorschlag).
+- Im HTML bestehen Tabs aus einer Liste mit Links und allen Abschnitten darunter. Das versteht jeder Browser, auch ohne Skript und ohne CSS.
+- Nur wo Platz für die Reihe ist, ergänzt ein Skript die Rollen `tablist`, `tab` und `tabpanel`. Dann sagt NVDA bei jedem Namen „Tab“, dazu etwa „ausgewählt“ und „1 von 4“.
+- Wo die Namen Links sind, hören Menschen mit Screenreader „Link“. So passen Rolle und Aussehen zusammen, sobald das Skript läuft.
+- Für Screenreader hat auch die Liste einen Namen, der sagt, was man wählt, etwa „Dein Gerät“.
+- Nur der offene Abschnitt hat eine Rolle und den Namen seines Tabs, und nur er kann den Fokus bekommen. So führt die Tabulatortaste vom Tab zum Text.
+- In einer schmalen Spalte bekommt ein Abschnitt den Fokus nur, wenn sich die Breite ändert. Dann ist er für Screenreader eine Gruppe mit dem Namen seines Links.
+- Jeder Abschnitt beginnt mit einer Überschrift, eine Ebene tiefer als die über den Tabs.
 
 ### Zielgröße
 
-Jeder Tab ist mindestens 48&#8239;px hoch und 44&#8239;px breit (Vorschlag, Erfolgskriterium 2.5.5).
+Jeder Tab ist mindestens 48&#8239;px hoch und 44&#8239;px breit (Erfolgskriterium 2.5.5).
 
-Zwischen zwei Tabs liegen nur 4&#8239;px statt der 8&#8239;px aus [Prinzip&nbsp;5](/marke/prinzipien#_5-leicht-zu-treffen-fur-jede-hand) (Vorschlag). So sieht man, dass die Tabs eine Reihe bilden. Wer den falschen trifft, wählt mit dem nächsten Klick den richtigen, und nichts geht dabei verloren.
+Zwischen zwei Tabs liegen nur 4&#8239;px statt der 8&#8239;px aus [Prinzip&nbsp;5](/marke/prinzipien#_5-leicht-zu-treffen-fur-jede-hand). So sieht man, dass die Tabs eine Reihe bilden. Wer den falschen trifft, wählt mit dem nächsten Klick den richtigen, und nichts geht dabei verloren.
 
 ### Kontraste
 
@@ -164,20 +164,20 @@ WCAG&nbsp;2.2: 1.3.1 Info und Beziehungen, 1.3.2 Bedeutungstragende Reihenfolge,
 
 ## Inhaltliche Richtlinien
 
-- Zuerst kommt, was die meisten brauchen (Vorschlag). Den ersten Abschnitt sehen alle, die anderen sieht nur, wer klickt.
-- Die Überschrift eines Abschnitts ist auch ohne seinen Tab verständlich (Vorschlag): „Mehr Kontrast auf dem Mac“ statt „Anleitung“. In einer schmalen Spalte und auf Papier steht kein Tab darüber.
-- Ein Abschnitt verweist nicht auf einen anderen (Vorschlag), etwa mit „wie beim Mac“. Denn der andere ist gerade nicht zu sehen.
-- In einem Abschnitt stehen Absätze, Listen, Bilder und Links, aber keine weiteren Tabs und kein Accordion (Vorschlag).
+- Zuerst kommt, was die meisten brauchen. Den ersten Abschnitt sehen alle, die anderen sieht nur, wer klickt.
+- Die Überschrift eines Abschnitts ist auch ohne seinen Tab verständlich: „Mehr Kontrast auf dem Mac“ statt „Anleitung“. In einer schmalen Spalte und auf Papier steht kein Tab darüber.
+- Ein Abschnitt verweist nicht auf einen anderen, etwa mit „wie beim Mac“. Denn der andere ist gerade nicht zu sehen.
+- In einem Abschnitt stehen Absätze, Listen, Bilder und Links, aber keine weiteren Tabs und kein Accordion.
 
 ## So und nicht so
 
 | So | Nicht so |
 | --- | --- |
-| Eine Anleitung für Mac, iPhone, Android und Windows (Vorschlag) | Eine Anleitung in vier Schritten, jeder in einem eigenen Tab |
-| „Mac“, „iPhone“, „Android“: lauter Geräte (Vorschlag) | „Mac“, „Fragen“, „Kontakt“: Namen ohne gemeinsames Thema |
-| „Mehr Kontrast auf dem Mac“ als Überschrift (Vorschlag) | „Anleitung“ als Überschrift in jedem Abschnitt |
-| In einer schmalen Spalte eine Liste mit Links (Vorschlag) | Eine Reihe von Tabs, die man zur Seite schieben muss |
-| Ein Tab weniger, wenn ein Abschnitt fehlt (Vorschlag) | Ein grauer Tab, den man nicht wählen kann |
+| Eine Anleitung für Mac, iPhone, Android und Windows | Eine Anleitung in vier Schritten, jeder in einem eigenen Tab |
+| „Mac“, „iPhone“, „Android“: lauter Geräte | „Mac“, „Fragen“, „Kontakt“: Namen ohne gemeinsames Thema |
+| „Mehr Kontrast auf dem Mac“ als Überschrift | „Anleitung“ als Überschrift in jedem Abschnitt |
+| In einer schmalen Spalte eine Liste mit Links | Eine Reihe von Tabs, die man zur Seite schieben muss |
+| Ein Tab weniger, wenn ein Abschnitt fehlt | Ein grauer Tab, den man nicht wählen kann |
 
 ## Schnittstelle: CSS-Klassen
 
@@ -227,7 +227,7 @@ Wo Skripte erlaubt sind, zeigt das CSS die Tabs schon, bevor das Skript läuft. 
 
 Führt die Adresse zu einem anderen Abschnitt, zeigt Firefox gleich diesen. Chrome, Edge und Safari kennen das Ziel erst, wenn alle Skripte der Seite geladen sind. So lange steht dort der erste Abschnitt.
 
-Das folgende Skript ergänzt, was CSS nicht kann (Vorschlag). Es setzt die Rollen für Screenreader, wechselt den Abschnitt und schreibt ihn in die Adresse. Wird die Spalte schmal, nimmt es die Rollen wieder weg. Etwa die Hälfte des Skripts sorgt dafür, dass dabei niemand beim Lesen die Stelle verliert.
+Das folgende Skript ergänzt, was CSS nicht kann. Es setzt die Rollen für Screenreader, wechselt den Abschnitt und schreibt ihn in die Adresse. Wird die Spalte schmal, nimmt es die Rollen wieder weg. Etwa die Hälfte des Skripts sorgt dafür, dass dabei niemand beim Lesen die Stelle verliert.
 
 ```js
 // Ob Tabs Platz haben, entscheidet das CSS. Das Skript
@@ -576,25 +576,25 @@ defineSlots<{ default(): unknown }>()
 | Name | Art | Typ | Standard | Beschreibung |
 | --- | --- | --- | --- | --- |
 | `label` | Prop von `DbfTabs` | `string` | – | Pflicht. Was man wählt, etwa „Dein Gerät“. Screenreader lesen es vor. |
-| `headingLevel` | Prop von `DbfTabs` | `2 \| 3 \| 4 \| 5 \| 6` | – | Pflicht. Die Ebene der Überschriften in den Abschnitten, eine tiefer als die Überschrift über den Tabs (Vorschlag), nach einer `<h2>` also `3` |
+| `headingLevel` | Prop von `DbfTabs` | `2 \| 3 \| 4 \| 5 \| 6` | – | Pflicht. Die Ebene der Überschriften in den Abschnitten, eine tiefer als die Überschrift über den Tabs, nach einer `<h2>` also `3` |
 | `v-model` | Model von `DbfTabs` | `string` | – | Die `id` des offenen Abschnitts. Ohne `v-model` merkt sich die Komponente die Wahl selbst. |
 | `id` | Prop von `DbfTab` | `string` | – | Pflicht. Die `id` des Abschnitts. Ein Link mit dieser `id` am Ende führt direkt zum Abschnitt. |
 | `label` | Prop von `DbfTab` | `string` | – | Pflicht. Der Name im Tab |
 | `title` | Prop von `DbfTab` | `string` | – | Pflicht. Die Überschrift des Abschnitts |
-| `default` | Slot von `DbfTabs` | – | – | Zwei bis vier `DbfTab` (Vorschlag) |
+| `default` | Slot von `DbfTabs` | – | – | Zwei bis vier `DbfTab` |
 | `default` | Slot von `DbfTab` | – | – | Der Inhalt des Abschnitts unter der Überschrift |
 
-Der Server liefert die Namen als Links und alle Abschnitte aus (Vorschlag). Das CSS zeigt sie sofort als Tabs, wo Platz ist. Danach macht die Komponente dasselbe wie das Skript für [Websites ohne Vue](#skript-fur-websites-ohne-vue).
+Der Server liefert die Namen als Links und alle Abschnitte aus. Das CSS zeigt sie sofort als Tabs, wo Platz ist. Danach macht die Komponente dasselbe wie das Skript für [Websites ohne Vue](#skript-fur-websites-ohne-vue).
 
-Welcher Abschnitt zuerst offen ist, liest die Komponente wie das Skript aus `location.hash` (Vorschlag). Nach `:target` kann sie nicht fragen, denn Vue Router wechselt die Seite ohne Neuladen, und der Browser kennt dann kein Ziel.
+Welcher Abschnitt zuerst offen ist, liest die Komponente wie das Skript aus `location.hash`. Nach `:target` kann sie nicht fragen, denn Vue Router wechselt die Seite ohne Neuladen, und der Browser kennt dann kein Ziel.
 
-Lass das Model am Anfang leer (Vorschlag). Nennst du dort schon einen Abschnitt, sieht man ihn erst, wenn die Skripte geladen sind. Sobald die Skripte geladen sind, schreibt die Komponente den offenen Abschnitt selbst ins Model, auch wenn noch niemand gewählt hat (Vorschlag).
+Lass das Model am Anfang leer. Nennst du dort schon einen Abschnitt, sieht man ihn erst, wenn die Skripte geladen sind. Sobald die Skripte geladen sind, schreibt die Komponente den offenen Abschnitt selbst ins Model, auch wenn noch niemand gewählt hat.
 
-Stehen alle Abschnitte untereinander, bleibt im Model der Abschnitt, der zuletzt offen war (Vorschlag). Ein Link zu einem anderen Abschnitt ändert das Model sofort. Wer nur weiterliest, ändert es erst, wenn die Tabs wieder Platz haben.
+Stehen alle Abschnitte untereinander, bleibt im Model der Abschnitt, der zuletzt offen war. Ein Link zu einem anderen Abschnitt ändert das Model sofort. Wer nur weiterliest, ändert es erst, wenn die Tabs wieder Platz haben.
 
-Nur ein Punkt ist anders als beim Skript: Die Komponente schreibt den gewählten Abschnitt mit `router.options.history.replace()` in die Adresse (Vorschlag). Mit `history.replaceState()` stünde nach „Zurück“ wieder die alte da, und mit `router.replace()` würde eine Seite mit Nuxt scrollen.
+Nur ein Punkt ist anders als beim Skript: Die Komponente schreibt den gewählten Abschnitt mit `router.options.history.replace()` in die Adresse. Mit `history.replaceState()` stünde nach „Zurück“ wieder die alte da, und mit `router.replace()` würde eine Seite mit Nuxt scrollen.
 
-Beim Entwickeln warnt die Komponente in zwei Fällen (Vorschlag):
+Beim Entwickeln warnt die Komponente in zwei Fällen:
 
 - Es gibt weniger als zwei oder mehr als vier Abschnitte.
 - Zwei Abschnitte haben dieselbe `id`.
@@ -641,17 +641,17 @@ DbfTabs(
 }
 ```
 
-- Grundlage ist `SecondaryTabRow` aus Material&nbsp;3 mit einem `Tab` für jeden Abschnitt (Vorschlag). Für Tabs innerhalb einer Seite empfiehlt Google diese Form (siehe [Quellen](#quellen)).
-- Der Balken liegt an der Unterkante des gewählten Tabs (Vorschlag, eine Ausnahme von Entscheidung D&#8209;074), wie Menschen es von Android kennen. Er ist 4&#8239;dp stark (`DbfTokens.Sizes.borderAccent`) und hat die Farbe `ornament` (Vorschlag). Eine Linie in `borderControl` trennt die Tabs vom Abschnitt (Vorschlag).
-- Der gewählte Name steht in Semibold in der Farbe `heading`, die anderen stehen in `text` (Vorschlag).
-- Haben die Namen bei großer Schrift nebeneinander keinen Platz, stehen alle Abschnitte untereinander, jeder unter seiner Überschrift (Vorschlag). Die Namen fehlen dann (Vorschlag).
-- `title` ist auch für TalkBack eine Überschrift (Vorschlag), gesetzt mit `Modifier.semantics { heading() }`.
+- Grundlage ist `SecondaryTabRow` aus Material&nbsp;3 mit einem `Tab` für jeden Abschnitt. Für Tabs innerhalb einer Seite empfiehlt Google diese Form (siehe [Quellen](#quellen)).
+- Der Balken liegt an der Unterkante des gewählten Tabs, wie Menschen es von Android kennen. Er ist 4&#8239;dp stark (`DbfTokens.Sizes.borderAccent`) und hat die Farbe `ornament`. Eine Linie in `borderControl` trennt die Tabs vom Abschnitt.
+- Der gewählte Name steht in Semibold in der Farbe `heading`, die anderen stehen in `text`.
+- Haben die Namen bei großer Schrift nebeneinander keinen Platz, stehen alle Abschnitte untereinander, jeder unter seiner Überschrift. Die Namen fehlen dann.
+- `title` ist auch für TalkBack eine Überschrift, gesetzt mit `Modifier.semantics { heading() }`.
 - TalkBack erfährt von Material, welcher Tab ausgewählt ist. Wie es das ansagt und wo es `label` vorliest, ist auf einem Gerät noch zu prüfen.
 - Jeder Tab ist mindestens 48&#8239;dp hoch (`DbfTokens.Sizes.targetAndroid`).
 
 ## In iOS-Apps
 
-Tabs innerhalb einer Seite gibt es unter iOS nicht. Apple empfiehlt stattdessen Segmente (siehe [Quellen](#quellen)). Eine iOS-App nimmt deshalb den [Segmented Button in SwiftUI](/komponenten/segmented-button#schnittstelle-swiftui) und zeigt darunter den gewählten Abschnitt (Vorschlag).
+Tabs innerhalb einer Seite gibt es unter iOS nicht. Apple empfiehlt stattdessen Segmente (siehe [Quellen](#quellen)). Eine iOS-App nimmt deshalb den [Segmented Button in SwiftUI](/komponenten/segmented-button#schnittstelle-swiftui) und zeigt darunter den gewählten Abschnitt.
 
 ## Verwendete Design-Tokens
 

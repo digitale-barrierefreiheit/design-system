@@ -22,7 +22,7 @@
  * @module
  */
 import { expect, test, type Page } from '@playwright/test'
-import { checkCutOffEntries, checkEdgeLines, checkLastEntry, checkPlaceInSections, checkPlaceWhenTurned, checkReturn, checkReturnToExample, checkReturnWithoutLink, checkTwoQuickReturns, checkWholeEntries, checkWidthChange } from './manual-navigation'
+import { checkCutOffEntries, checkEdgeLines, checkLastEntry, checkPlaceAfterReload, checkPlaceInSections, checkPlaceWhenTurned, checkReturn, checkReturnToExample, checkReturnWithoutLink, checkSectionAtStart, checkTwoQuickReturns, checkWholeEntries, checkWidthChange } from './manual-navigation'
 import { setTextSize } from './reader-settings'
 import { ROUTES } from './routes'
 import { TEXTS } from '../../docs/.vitepress/theme/page-return'
@@ -594,6 +594,7 @@ for (const { name, width, late, holds } of [
     for (const address of [
       '/komponenten/card#barrierefreiheit',
       '/komponenten/segmented-button#barrierefreiheit',
+      '/komponenten/selection-list#verhalten',
       '/digital/bausteine#zitat-quotation',
     ]) {
       await page.goto('about:blank')
@@ -609,6 +610,12 @@ for (const { name, width, late, holds } of [
     }
   })
 }
+
+test('a section to which a link leads stays in its place while the scripts of the page start', ({ page }) =>
+  checkSectionAtStart(page))
+
+test('a reload keeps the place that somebody has reached below the section of the address', ({ page }) =>
+  checkPlaceAfterReload(page))
 
 test('the skip link jumps past both navigations to the content', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })

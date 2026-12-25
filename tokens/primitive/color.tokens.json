@@ -139,6 +139,15 @@
     "hover": {
       "$value": 0.08,
       "$description": "Under a pointer, the secondary button, toggle buttons and segments that are off mix this share of the color of their words into their surface, and so do the empty track of a switch and a possibility in the open list of a dropdown (D-081, proposed) – the opacity of the state layer for hover in Material 3."
+    },
+    "stripe": {
+      "$value": 0.05,
+      "$description": "In a Data Table with stripes, every other row takes this share of the color of the text (D-099, proposed): pale enough for links and quiet text at 7:1 on it, and paler than a row that is chosen.",
+      "$extensions": {
+        "org.digitale-barrierefreiheit": {
+          "platforms": ["web"]
+        }
+      }
     }
   }
 }

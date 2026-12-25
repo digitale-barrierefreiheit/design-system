@@ -144,11 +144,14 @@
 
     /* Contrast themes draw a frame around the region. It keeps to the column of the text, like
        the frames of figures and code samples, and its padding still leaves room for the outline
-       of the focus indicator there (outline and gap). */
+       of the focus indicator there (outline and gap). A Data Table that does not scroll has none: its
+       checkboxes stand right below that of „Alle … auswählen“. */
     @media (forced-colors: active) {
-      border: var(--dbf-border-hairline) solid CanvasText;
-      margin-inline: 0;
-      max-width: 100%;
+      &:not(.data-table [data-fits]) {
+        border: var(--dbf-border-hairline) solid CanvasText;
+        margin-inline: 0;
+        max-width: 100%;
+      }
     }
   }
 
@@ -179,58 +182,11 @@
    * queries cannot read custom properties, so Tailwind writes the value of the theme into the query.
    */
   @variant @max-table-columns {
-    .table-scroll table:has(td[data-label]) {
-      @apply block;
-
-      & thead {
-        @apply sr-only;
-      }
-
-      & colgroup {
-        @apply hidden;
-      }
-
-      & :is(caption, tbody, tfoot, tr, td),
-      & :is(tbody, tfoot) th {
-        @apply block;
-      }
-
-      & tr {
-        @apply border-b border-border py-3;
-      }
-
-      & td,
-      & :is(tbody, tfoot) th {
-        @apply border-0 px-0 py-1 text-start;
-      }
-
-      & :is(tbody, tfoot) th:first-child {
-        @apply font-semibold;
-      }
-
-      & [data-label]::before {
-        @apply font-semibold;
-        content: attr(data-label) ': ';
-        content: attr(data-label) ': ' / '';
-      }
-
-      & :is(th, td + td) ~ [data-label]::before {
-        @apply font-normal text-text-muted;
-      }
-
-      & [data-label]:has(> br)::before {
-        @apply block;
-        content: attr(data-label);
-        content: attr(data-label) / '';
-      }
-
-      /* A value of code that does not fit behind the name of its column goes to the next line as a whole. */
-      & .code-value {
-        @apply inline-block;
-      }
+    .table-scroll table:not(.data-table-records):has(td[data-label]) {
+      @apply records-stacked;
     }
 
-    .table-scroll table:not(:has(td[data-label])) :is(th, td) {
+    .table-scroll table:not(.data-table-records, :has(td[data-label])) :is(th, td) {
       @apply px-1.5;
     }
   }
@@ -259,8 +215,8 @@
   /* In contrast themes the frame ends the table: the last row draws no line of its own beside it.
      After the stacked rows, whose own line this replaces. */
   @media (forced-colors: active) {
-    .table-scroll table tbody tr:last-child,
-    .table-scroll table tbody tr:last-child > :is(th, td) {
+    .table-scroll:not(.data-table [data-fits]) table tbody tr:last-child,
+    .table-scroll:not(.data-table [data-fits]) table tbody tr:last-child > :is(th, td) {
       border-block-end-width: 0;
     }
   }
@@ -299,5 +255,60 @@
     & > :is(ul, ol):not([class]) {
       @apply max-w-reading;
     }
+  }
+}
+
+/*
+ * The rows of a table one below the other, for a table that lists records (above) and for a Data Table
+ * (components/data-table.css), from one source: both look the same in a narrow region.
+ */
+@utility records-stacked {
+  @apply block;
+
+  & thead {
+    @apply sr-only;
+  }
+
+  & colgroup {
+    @apply hidden;
+  }
+
+  & :is(caption, tbody, tfoot, tr, td),
+  & :is(tbody, tfoot) th {
+    @apply block;
+  }
+
+  & tr {
+    @apply border-b border-border py-3;
+  }
+
+  & td,
+  & :is(tbody, tfoot) th {
+    @apply border-0 px-0 py-1 text-start;
+  }
+
+  & :is(tbody, tfoot) th:first-child {
+    @apply font-semibold;
+  }
+
+  & [data-label]::before {
+    @apply font-semibold;
+    content: attr(data-label) ': ';
+    content: attr(data-label) ': ' / '';
+  }
+
+  & :is(th, td + td) ~ [data-label]::before {
+    @apply font-normal text-text-muted;
+  }
+
+  & [data-label]:has(> br)::before {
+    @apply block;
+    content: attr(data-label);
+    content: attr(data-label) / '';
+  }
+
+  /* A value of code that does not fit behind the name of its column goes to the next line as a whole. */
+  & .code-value {
+    @apply inline-block;
   }
 }

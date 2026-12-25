@@ -88,6 +88,39 @@ export async function shownAt(page: Page, points: { x: number; y: number }[]): P
   )
 }
 
+/** Colors of two pictures that are at most this far apart, of 255, look the same to everybody. */
+export const LOOKS_THE_SAME = 4
+
+/**
+ * Compares two pictures of one place, point by point. A test never asks for equal files: at the round edge of
+ * the knob of a switch, Chrome 160 paints one point as 20 or as 19, depending on how much of the page it paints
+ * anew (seen in 11 of 2,400 pictures on 2026-12-25).
+ *
+ * @param page - A page of the browser, which reads the pictures.
+ * @param one - A picture, as `page.screenshot()` returns it.
+ * @param other - Another one, as large.
+ * @returns The largest difference in red, green or blue at any point, from 0 to 255.
+ */
+export async function farthestApart(page: Page, one: Buffer, other: Buffer): Promise<number> {
+  return page.evaluate(
+    async (files) => {
+      const [a, b] = await Promise.all(
+        files.map(async (data) => {
+          const bitmap = await createImageBitmap(
+            await (await fetch(`data:image/png;base64,${data}`)).blob(),
+          )
+          const context = new OffscreenCanvas(bitmap.width, bitmap.height).getContext('2d')!
+          context.drawImage(bitmap, 0, 0)
+          return context.getImageData(0, 0, bitmap.width, bitmap.height)
+        }),
+      )
+      if (a.width !== b.width || a.height !== b.height) throw new Error('not of one size')
+      return a.data.reduce((most, value, i) => Math.max(most, Math.abs(value - b.data[i])), 0)
+    },
+    [one.toString('base64'), other.toString('base64')],
+  )
+}
+
 /**
  * Relative luminance of an opaque color `rgb(r, g, b)`.
  *

@@ -39,10 +39,10 @@
 
 /*
  * A link in running text (D-073, D-077): in a paragraph, a list item, a description, a table cell, a
- * caption or a quotation. A link that stands alone – in a link list, a navigation, the title of a
+ * caption or a quotation. A link that stands alone – in a link list, a navigation, a tree, the title of a
  * card, the names of Tabs – and a call to action or a button are not running text. Adds no specificity.
  */
-@custom-variant in-running-text (&:where(:where(p, li, dd, td, th, figcaption, blockquote) *):not(:where(.link-list a, nav a, .card-title a, .tab, .call-to-action, .button, .button-secondary, .button-quiet)));
+@custom-variant in-running-text (&:where(:where(p, li, dd, td, th, figcaption, blockquote) *):not(:where(.link-list a, nav a, .tree-entry, .card-title a, .tab, .call-to-action, .button, .button-secondary, .button-quiet)));
 
 /*
  * Focus indicator (WCAG 2.4.13, D-021): a dark line right at the element and a yellow one around it, an
@@ -371,6 +371,14 @@
   mask-repeat: no-repeat;
   mask-position: center;
   mask-size: var(--dbf-icon-behind, calc(var(--dbf-icon-scale-inline) * 1em));
+
+  /* On paper the color ends 1 px inside the mask, as in `icon-mask`. Above and below the border of an inline box
+     lies outside the line of text, so it moves nothing. */
+  @media print {
+    padding-inline-start: calc(var(--dbf-icon-behind, calc(var(--dbf-icon-scale-inline) * 1em)) - 2px);
+    border: 1px solid transparent;
+    background-clip: padding-box;
+  }
 
   /* Contrast themes: the symbol takes the system color of the words, also of a visited link. */
   @media (forced-colors: active) {
@@ -707,16 +715,21 @@
 /*
  * The same margin below 40 rem, for what reaches from the text toward the edge of the window, such as the region of
  * a table: percentages measure the column between both margins there. In one value too, so that whoever reads in
- * it keeps the place.
+ * it keeps the place. In an `inset` they measure the box around it instead, padding included: an element that
+ * needs the same length there and as its margin names the column with `--dbf-text-column: 100cqi`, inside a container.
  */
 @utility margin-beside-text {
   --dbf-margin-beside-text: max(
     2 * var(--dbf-focus-halo) + var(--dbf-border-accent),
     min(
       var(--spacing) * 2 + var(--dbf-border-accent) + var(--dbf-focus-halo),
-      (var(--dbf-layout-gutter-share) * 40% + var(--dbf-border-accent) + var(--dbf-focus-halo)) / (1 - 0.8 * var(--dbf-layout-gutter-share))
+      (0.4 * var(--dbf-layout-gutter-share) * var(--dbf-text-column, 100%) + var(--dbf-border-accent) + var(--dbf-focus-halo)) /
+        (1 - 0.8 * var(--dbf-layout-gutter-share))
     ),
-    min(var(--dbf-layout-gutter-narrow), 100% * var(--dbf-layout-gutter-share) / (1 - 2 * var(--dbf-layout-gutter-share)))
+    min(
+      var(--dbf-layout-gutter-narrow),
+      var(--dbf-text-column, 100%) * var(--dbf-layout-gutter-share) / (1 - 2 * var(--dbf-layout-gutter-share))
+    )
   );
 }
 

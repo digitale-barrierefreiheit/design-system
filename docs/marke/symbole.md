@@ -20,8 +20,8 @@ Vertraute Symbole helfen Menschen mit kognitiven Einschränkungen, wenn die Symb
 ### Das machst du
 
 - Stell ein Symbol neben ein Wort: bei Buttons und Links, in Notices, bei Kontaktangaben und Terminen, bei Dateien und bei Angaben zur Barrierefreiheit.
-- Nimm für eine Bedeutung immer dasselbe Symbol, überall: auf der Website, in Apps, auf Papier und in Leichter Sprache.
-- Lass das Symbol in der Farbe des Worts daneben. In Notices bekommt es eine eigene Statusfarbe. Hinter einem Titel, der etwas aufklappt, hat es die Farbe von Links, und in [Breadcrumbs](/komponenten/breadcrumbs) ist es grau (Vorschlag D&#8209;084).
+- Nimm für eine Bedeutung immer dasselbe Symbol, überall: auf der Website, in Apps, auf Papier und in Leichter Sprache. Eine Ausnahme gibt es: Der Winkel nach unten heißt hinter einem Titel „geschlossen“, vor einem Titel in einem [Tree](/komponenten/tree) aber „offen“. In Trees ist das so üblich.
+- Lass das Symbol in der Farbe des Worts daneben. In Notices bekommt es eine eigene Statusfarbe. Hinter einem Titel, der etwas aufklappt, hat es die Farbe von Links. Weitere Ausnahmen stehen unter [Größe, Strich und Farbe](#größe-strich-und-farbe).
 - Zeig, was es gibt, nicht was fehlt: „Untertitel“, „Audiodeskription“, „stufenloser Zugang“.
 - Prüf neue Symbole mit Menschen, die sie später nutzen (siehe [Ein neues Symbol aufnehmen](#ein-neues-symbol-aufnehmen)).
 
@@ -41,17 +41,19 @@ Vertraute Symbole helfen Menschen mit kognitiven Einschränkungen, wenn die Symb
 Ohne sichtbares Wort dürfen nur diese Symbole stehen:
 
 - Suchen, Drucken und Startseite: Lupe, Drucker und Haus kennen fast alle (siehe oben).
-- Schließen, aber nur oben in der Ecke eines Dialogs, eines Popovers oder einer Notice. An anderen Stellen steht das Wort daneben. In der Ecke ist das Kreuz seit Langem üblich. Unsere [Dialoge](/komponenten/dialog) haben es trotzdem nur als Variante (Entscheidung D&#8209;094), unsere [Popover](/komponenten/popover) nie (Vorschlag D&#8209;094).
+- Schließen, aber nur oben in der Ecke eines Dialogs, eines Popovers oder einer Notice. An anderen Stellen steht das Wort daneben. In der Ecke ist das Kreuz seit Langem üblich. Unsere [Dialoge](/komponenten/dialog) haben es trotzdem nur als Variante, denn „Abbrechen“ sagt genauer, was passiert. Unsere [Popover](/komponenten/popover) haben nie ein Kreuz.
 - Abspielen und Pause in einem Video- oder Audioplayer.
-- Aufklappen am Ende eines [Dropdowns](/komponenten/dropdown) (Vorschlag D&#8209;081). Einen versteckten Namen hat das Symbol dort nicht: Dass sich eine Liste öffnet, sagt das Auswahlfeld den Screenreadern selbst.
-- Aufklappen und Zuklappen hinter einem Titel, der etwas öffnet (Vorschlag D&#8209;084), und am Button eines Popovers (Vorschlag D&#8209;094). Auch dort sagt der Browser den Screenreadern selbst, ob der Bereich offen ist.
-- „Weiter“ zwischen den Stufen von [Breadcrumbs](/komponenten/breadcrumbs) (Vorschlag D&#8209;084). Screenreader erfahren die Reihenfolge aus der Liste.
+- Aufklappen am Ende eines [Dropdowns](/komponenten/dropdown). Einen versteckten Namen hat das Symbol dort nicht: Dass sich eine Liste öffnet, sagt das Auswahlfeld den Screenreadern selbst.
+- Aufklappen und Zuklappen hinter einem Titel, der etwas öffnet, und am Button eines Popovers. Auch dort sagt der Browser den Screenreadern selbst, ob der Bereich offen ist.
+- „Weiter“ zwischen den Stufen von [Breadcrumbs](/komponenten/breadcrumbs). Screenreader erfahren die Reihenfolge aus der Liste.
+- Die Pfeile neben den Namen der Spalten in einer [Data Table](/komponenten/data-table). Wie eine Spalte sortiert ist, steht für Screenreader im HTML.
+- Der Winkel vor den Titeln in einem [Tree](/komponenten/tree). Ob etwas offen ist, sagt der Browser den Screenreadern auch hier selbst.
 
-Alle anderen Symbole bekommen ein Wort, auch Teilen, Einstellungen, Merken, Filtern und „Mehr“. Eine Ausnahme hat der Verein beschlossen (Entscheidung D&#8209;075): Im [Umschalter für den hellen und dunklen Modus](/marke/farben#schalter-fur-den-hellen-und-dunklen-modus) stehen Sonne, Bildschirm und Mond ohne Wort. Das gilt für jede Website des Vereins, die beide Modi hat (Entscheidung D&#8209;078). Kleine Schilder (Tooltips) zeigen die Namen der drei Symbole, aber nicht auf Touchscreens. Das Symbol für das Menü steht immer mit dem Wort „Menü“. Für Apps gibt es eine kleine Ausnahme (siehe [In Apps](#in-apps)).
+Alle anderen Symbole bekommen ein Wort, auch Teilen, Einstellungen, Merken, Filtern und „Mehr“. Eine Ausnahme ist der [Umschalter für den hellen und dunklen Modus](/marke/farben#schalter-fur-den-hellen-und-dunklen-modus) auf den Websites des Vereins: Dort stehen Sonne, Bildschirm und Mond ohne Wort. So passen alle drei Möglichkeiten in die Kopfzeile jeder Seite, und ein Klick genügt. Kleine Schilder (Tooltips) zeigen die Namen der drei Symbole, aber nicht auf Touchscreens. Das Symbol für das Menü steht immer mit dem Wort „Menü“. Für Apps gibt es eine kleine Ausnahme (siehe [In Apps](#in-apps)).
 
 <figure class="example"><div class="example-stage"><div class="actions"><button type="button" class="button-quiet"><span class="icon icon-close" aria-hidden="true"></span><span class="visually-hidden">Schließen</span></button><button type="button" class="button-quiet"><span class="icon icon-search" aria-hidden="true"></span><span class="visually-hidden">Suchen</span></button><button type="button" class="button-quiet"><span class="icon icon-print" aria-hidden="true"></span><span class="visually-hidden">Drucken</span></button><a class="button-quiet" href="/"><span class="icon icon-home" aria-hidden="true"></span><span class="visually-hidden">Startseite</span></a></div></div><figcaption class="example-caption">Vier Symbole, die ohne Wort stehen dürfen, jedes mit unsichtbarem Namen: Schließen, Suchen, Drucken, Startseite.</figcaption></figure>
 
-Auch ein Symbol ohne Wort hat einen Namen. Nur „Aufklappen“, „Zuklappen“ und das „Weiter“ in Breadcrumbs brauchen keinen (Vorschläge D&#8209;081, D&#8209;084 und D&#8209;094). Für die anderen gilt:
+Auch ein Symbol ohne Wort hat einen Namen. Keinen brauchen „Aufklappen“, „Zuklappen“ und das „Weiter“ in Breadcrumbs. Auch die Pfeile einer Data Table und die Winkel eines Trees brauchen keinen. Für alle anderen gilt:
 
 - Schreib den Namen als Text in das Bedienelement und versteck ihn mit der Klasse `.visually-hidden`. Screenreader lesen ihn vor, Übersetzungsprogramme im Browser übersetzen ihn mit, und ohne CSS erscheint er als Text. Ein `aria-label` erfüllt die WCAG auch, wird aber nicht immer übersetzt (Roselli 2025).
 - Benenn die Aktion, nicht die Form: „Schließen“, nicht „X“.
@@ -76,17 +78,22 @@ Unter jeder Bedeutung steht ihre Klasse. Die Spalte „Form“ beschreibt, was d
 | <span class="icon icon-search" aria-hidden="true"></span> Suchen<br>`icon-search` | Lupe (`search`) | darf ohne Wort stehen |
 | <span class="icon icon-print" aria-hidden="true"></span> Drucken<br>`icon-print` | Drucker (`printer`) | darf ohne Wort stehen |
 | <span class="icon icon-home" aria-hidden="true"></span> Startseite<br>`icon-home` | Haus mit Tür (`home`) | darf ohne Wort stehen |
-| <span class="icon icon-menu" aria-hidden="true"></span> Menü<br>`icon-menu` | drei waagrechte Striche (`menu-2`) | nur mit dem Wort „Menü“. In der [Navigation](/komponenten/navigation) einer Website steht hinter dem Wort stattdessen das Symbol „Aufklappen“ (Vorschlag D&#8209;084). |
+| <span class="icon icon-menu" aria-hidden="true"></span> Menü<br>`icon-menu` | drei waagrechte Striche (`menu-2`) | nur mit dem Wort „Menü“. In der [Navigation](/komponenten/navigation) einer Website steht hinter dem Wort stattdessen das Symbol „Aufklappen“. |
 | <span class="icon icon-back" aria-hidden="true"></span> Zurück<br>`icon-back` | Winkel nach links (`chevron-left`) | folgt der Leserichtung, steht vor dem Wort |
-| <span class="icon icon-forward" aria-hidden="true"></span> Weiter<br>`icon-forward` | Winkel nach rechts (`chevron-right`) | folgt der Leserichtung, steht hinter dem Wort; auch der Pfeil des Aufrufs. In [Breadcrumbs](/komponenten/breadcrumbs) steht es zwischen den Stufen und vor der aktuellen Seite (Vorschlag D&#8209;084). |
-| <span class="icon icon-expand" aria-hidden="true"></span> Aufklappen<br>`icon-expand` | Winkel nach unten (`chevron-down`) | steht am Ende eines [Dropdowns](/komponenten/dropdown), wo sich eine Liste öffnet (Vorschlag D&#8209;081), und hinter einem Titel, der einen Bereich darunter öffnet (Entscheidung D&#8209;084), etwa in einer [Disclosure](/komponenten/disclosure). In einem [Accordion](/komponenten/accordion) kann es auch am Ende der Zeile stehen (Entscheidung D&#8209;084). |
-| <span class="icon icon-collapse" aria-hidden="true"></span> Zuklappen<br>`icon-collapse` | Winkel nach oben (`chevron-up`) | ersetzt „Aufklappen“ hinter einem Titel, solange der Bereich darunter offen ist (Vorschlag D&#8209;084) |
+| <span class="icon icon-forward" aria-hidden="true"></span> Weiter<br>`icon-forward` | Winkel nach rechts (`chevron-right`) | folgt der Leserichtung, steht hinter dem Wort; auch der Pfeil des Aufrufs. In [Breadcrumbs](/komponenten/breadcrumbs) steht es zwischen den Stufen und vor der aktuellen Seite. In einem [Tree](/komponenten/tree) zeigt es einen geschlossenen Zweig an und steht vor dem Titel. |
+| <span class="icon icon-expand" aria-hidden="true"></span> Aufklappen<br>`icon-expand` | Winkel nach unten (`chevron-down`) | steht am Ende eines [Dropdowns](/komponenten/dropdown), wo sich eine Liste öffnet, und hinter einem Titel, der einen Bereich darunter öffnet, etwa in einer [Disclosure](/komponenten/disclosure). In einem [Accordion](/komponenten/accordion) kann es auch am Ende der Zeile stehen. In einem [Tree](/komponenten/tree) zeigt es einen offenen Zweig an und steht vor dem Titel. |
+| <span class="icon icon-collapse" aria-hidden="true"></span> Zuklappen<br>`icon-collapse` | Winkel nach oben (`chevron-up`) | ersetzt „Aufklappen“ hinter einem Titel, solange der Bereich darunter offen ist |
+| <span class="icon icon-branch-closed" aria-hidden="true"></span> Zweig geschlossen<br>`icon-branch-closed` | gefülltes Dreieck, das nach rechts zeigt (eigenes) | folgt der Leserichtung, zeigt nur in einem [Tree mit Dreiecken](/komponenten/tree#mit-dreiecken) einen geschlossenen Zweig an. Wir raten von dieser Variante ab. |
+| <span class="icon icon-branch-open" aria-hidden="true"></span> Zweig offen<br>`icon-branch-open` | gefülltes Dreieck, das nach unten zeigt (eigenes) | ersetzt „Zweig geschlossen“, solange der Zweig offen ist |
+| <span class="icon icon-sort" aria-hidden="true"></span> Sortierbar<br>`icon-sort` | zwei Pfeile nebeneinander, einer nach oben, einer nach unten (`arrows-sort`) | steht nur in einer [Data Table](/komponenten/data-table), hinter dem Namen einer Spalte, nach der man sortieren kann. In einer Spalte mit Zahlen steht es davor. |
+| <span class="icon icon-sort-ascending" aria-hidden="true"></span> Aufsteigend sortiert<br>`icon-sort-ascending` | Pfeil nach oben (`arrow-up`) | ersetzt „Sortierbar“, solange die Tabelle nach dieser Spalte aufsteigend sortiert ist |
+| <span class="icon icon-sort-descending" aria-hidden="true"></span> Absteigend sortiert<br>`icon-sort-descending` | Pfeil nach unten (`arrow-down`) | ersetzt „Sortierbar“, solange die Tabelle nach dieser Spalte absteigend sortiert ist |
 | <span class="icon icon-external" aria-hidden="true"></span> Externer Link<br>`icon-external` | Pfeil nach rechts oben aus einem Kasten (`external-link`) | folgt der Leserichtung, steht hinter dem Linktext. Ausnahme: Hinter einem Link im Fließtext zeigt es immer nach rechts oben, auch in Arabisch oder Hebräisch |
-| <span class="icon icon-protected" aria-hidden="true"></span> Geschützter Bereich<br>`icon-protected` | geschlossenes Schloss (`lock`) | steht hinter dem Linktext eines Links in einen Bereich, für den man sich anmelden muss, auf einer anderen Website nach „Externer Link“. Bei einer Datei steht es an der Stelle von „Herunterladen“ (Entscheidung D&#8209;070) |
+| <span class="icon icon-protected" aria-hidden="true"></span> Geschützter Bereich<br>`icon-protected` | geschlossenes Schloss (`lock`) | steht hinter dem Linktext eines Links in einen Bereich, für den man sich anmelden muss, auf einer anderen Website nach „Externer Link“. Bei einer Datei steht es an der Stelle von „Herunterladen“ |
 | <span class="icon icon-download" aria-hidden="true"></span> Herunterladen<br>`icon-download` | Pfeil nach unten in eine Schale (`download`) | Format und Größe stehen im Linktext |
-| <span class="icon icon-color-scheme-light" aria-hidden="true"></span> Hell<br>`icon-color-scheme-light` | Sonne mit acht Strahlen (`sun`) | nur im [Umschalter für den hellen und dunklen Modus](/marke/farben#schalter-fur-den-hellen-und-dunklen-modus), ohne Wort und mit Tooltip, noch nicht mit Menschen getestet (Entscheidung D&#8209;075) |
-| <span class="icon icon-color-scheme-device" aria-hidden="true"></span> Wie dein Gerät<br>`icon-color-scheme-device` | Bildschirm auf einem Fuß (`device-desktop`) | nur in diesem Umschalter, ohne Wort und mit Tooltip, noch nicht mit Menschen getestet (Entscheidung D&#8209;075) |
-| <span class="icon icon-color-scheme-dark" aria-hidden="true"></span> Dunkel<br>`icon-color-scheme-dark` | Mondsichel (`moon`) | nur in diesem Umschalter, ohne Wort und mit Tooltip, noch nicht mit Menschen getestet (Entscheidung D&#8209;075) |
+| <span class="icon icon-color-scheme-light" aria-hidden="true"></span> Hell<br>`icon-color-scheme-light` | Sonne mit acht Strahlen (`sun`) | nur im [Umschalter für den hellen und dunklen Modus](/marke/farben#schalter-fur-den-hellen-und-dunklen-modus), ohne Wort und mit Tooltip, noch nicht mit Menschen getestet |
+| <span class="icon icon-color-scheme-device" aria-hidden="true"></span> Wie dein Gerät<br>`icon-color-scheme-device` | Bildschirm auf einem Fuß (`device-desktop`) | nur in diesem Umschalter, ohne Wort und mit Tooltip, noch nicht mit Menschen getestet |
+| <span class="icon icon-color-scheme-dark" aria-hidden="true"></span> Dunkel<br>`icon-color-scheme-dark` | Mondsichel (`moon`) | nur in diesem Umschalter, ohne Wort und mit Tooltip, noch nicht mit Menschen getestet |
 
 </div>
 
@@ -113,7 +120,7 @@ Unter jeder Bedeutung steht ihre Klasse. Die Spalte „Form“ beschreibt, was d
 | <span class="icon icon-braille" aria-hidden="true"></span> Brailleschrift<br>`icon-braille` | sechs Punkte in zwei Spalten, drei davon groß (`braille`) | Angebote in Brailleschrift |
 | <span class="icon icon-captions" aria-hidden="true"></span> Untertitel<br>`icon-captions` | Rahmen mit den Buchstaben „CC“ (`badge-cc`) | Videos mit Untertiteln |
 | <span class="icon icon-audio-description" aria-hidden="true"></span> Audiodeskription<br>`icon-audio-description` | Rahmen mit den Buchstaben „AD“ (`badge-ad`) | Videos mit Audiodeskription |
-| <span class="icon icon-sign-language" aria-hidden="true"></span> Gebärdensprache<br>`icon-sign-language` | zwei offene Hände übereinander, als gefüllte Form (eigenes, Entscheidung D&#8209;080) | Toggle Button unter einem Video (Entscheidung D&#8209;080), andere Bedienelemente und Angaben zur Gebärdensprache (Vorschlag D&#8209;080), immer mit dem Wort. Noch nicht mit Menschen getestet (siehe [Zeichen für Barrierefreiheit](#zeichen-fur-barrierefreiheit)) |
+| <span class="icon icon-sign-language" aria-hidden="true"></span> Gebärdensprache<br>`icon-sign-language` | zwei offene Hände übereinander, als gefüllte Form (eigenes) | steht auf dem Toggle Button unter einem Video, auch in anderen Bedienelementen und in Angaben zur Gebärdensprache, immer mit dem Wort. Noch nicht mit Menschen getestet (siehe [Zeichen für Barrierefreiheit](#zeichen-fur-barrierefreiheit)) |
 | <span class="icon icon-keyboard" aria-hidden="true"></span> Tastatur<br>`icon-keyboard` | Tastatur mit Tasten und Leertaste (`keyboard`) | Bedienung mit der Tastatur, Tastenkürzel |
 | <span class="icon icon-text-size" aria-hidden="true"></span> Schriftgröße<br>`icon-text-size` | ein großes und ein kleines T (`text-size`) | Schriftgröße einstellen |
 | <span class="icon icon-contrast" aria-hidden="true"></span> Kontrast<br>`icon-contrast` | Kreis, in seiner rechten Hälfte ein Halbkreis (`contrast`) | Kontrast einstellen |
@@ -151,9 +158,9 @@ Symbole wachsen mit der Schrift. Ihre Größe hängt darum an der Schriftgröße
 - Alle Symbole aus Strichen haben dieselbe Strichstärke: 2 von 24 Einheiten. Bei 1,25&#8239;em ist ihr Strich so dick wie der Grundstrich von Inter Medium. Weil Symbole aus langen, geschlossenen Linien bestehen, wirken sie kräftiger und passen so zu Beschriftungen in Semibold.
 - Im Fließtext steht die Schrift in Regular, nicht in Semibold. Dort ist das Symbol etwas kleiner, damit es nicht schwerer wirkt als die Buchstaben. Das CSS regelt das selbst.
 - Kein Symbol ist kleiner als die Schrift daneben (1&#8239;em).
-- In Buttons und Beschriftungen steht das Symbol vor dem Wort. Symbole, die zeigen, wohin es geht, stehen hinter dem Wort: „Weiter“, „Externer Link“ und beim Aufruf zu einer Datei „Herunterladen“. Auch „Aufklappen“ und „Zuklappen“ stehen hinter dem Titel, der etwas öffnet (Entscheidung D&#8209;084). Im Fließtext steht das Symbol am Ende des Links, damit es den Satz nicht unterbricht.
+- In Buttons und Beschriftungen steht das Symbol vor dem Wort. Symbole, die zeigen, wohin es geht, stehen hinter dem Wort: „Weiter“, „Externer Link“ und beim Aufruf zu einer Datei „Herunterladen“. Auch „Aufklappen“ und „Zuklappen“ stehen direkt hinter dem Titel, der etwas öffnet. Am Ende einer breiten Zeile übersieht man sie, wenn man den Bildschirm stark vergrößert. Nur in einem Tree steht der Winkel vor dem Titel. Im Fließtext steht das Symbol am Ende des Links, damit es den Satz nicht unterbricht.
 
-Ein Symbol übernimmt die Farbe des Worts daneben: im Link die Linkfarbe, im Button die Farbe der Beschriftung. In Notices haben die Symbole für Status eigene Farben. In Tabellen und in Bestätigungen wie „Kopiert“ stehen auch sie in der Textfarbe. Die Winkel hinter Titeln, die etwas aufklappen, haben die Linkfarbe, und der Winkel in Breadcrumbs hat die Farbe von Nebentext (Vorschlag D&#8209;084). Die WCAG verlangen für Grafiken, die man zum Verstehen oder Bedienen braucht, einen Kontrast von 3&#8239;:&#8239;1 (Erfolgskriterium 1.4.11). Symbole in der Textfarbe erreichen mindestens 7&#8239;:&#8239;1, die Symbole der Notices auf ihren Flächen mindestens 6,2&#8239;:&#8239;1. Die Tests des Systems prüfen das für jede Farbrolle.
+Ein Symbol übernimmt die Farbe des Worts daneben: im Link die Linkfarbe, im Button die Farbe der Beschriftung. In Notices haben die Symbole für Status eigene Farben. In Tabellen und in Bestätigungen wie „Kopiert“ stehen auch sie in der Textfarbe. Die Winkel hinter Titeln, die etwas aufklappen, haben die Linkfarbe, und der Winkel in [Breadcrumbs](/komponenten/breadcrumbs) hat die Farbe von Nebentext. Auch die Winkel in einem Tree haben die Linkfarbe. In einer Data Table sind die zwei Pfeile einer Spalte, die sich sortieren lässt, grau. Der eine Pfeil der sortierten Spalte hat die Textfarbe. Die WCAG verlangen für Grafiken, die man zum Verstehen oder Bedienen braucht, einen Kontrast von 3&#8239;:&#8239;1 (Erfolgskriterium 1.4.11). Symbole in der Textfarbe erreichen mindestens 7&#8239;:&#8239;1, die Symbole der Notices auf ihren Flächen mindestens 6,2&#8239;:&#8239;1. Die Tests des Systems prüfen das für jede Farbrolle.
 
 ## Im Web
 
@@ -204,14 +211,14 @@ In Komponenten setzt das CSS ein Symbol ohne eigenes Element, etwa vor das Wort,
 
 ### Kontrastmodi, Druck und ohne CSS
 
-- Wer unter Windows einen Kontrastmodus nutzt, sieht jedes Symbol in der Systemfarbe des Worts daneben: in Links in der Linkfarbe, in Buttons in der Buttonfarbe, sonst in der Textfarbe. Auch die Winkel in [Breadcrumbs](/komponenten/breadcrumbs) haben die Textfarbe (Vorschlag D&#8209;084), denn sie gehören zu keinem Link. In Bedienelementen, die nicht verfügbar sind, sind Symbol und Wort grau.
-- Im Druck erscheinen die Symbole auch dann, wenn im Druckdialog die Hintergrundgrafiken abgeschaltet sind. Auf Papier klickt aber niemand. Deshalb fehlen dort „Herunterladen“, „Externer Link“ und „Geschützter Bereich“ hinter Links. Auch „Aufklappen“ und „Zuklappen“ fehlen (Vorschläge D&#8209;081 und D&#8209;084).
+- Wer unter Windows einen Kontrastmodus nutzt, sieht jedes Symbol in der Systemfarbe des Worts daneben: in Links in der Linkfarbe, in Buttons in der Buttonfarbe, sonst in der Textfarbe. Auch die Winkel in [Breadcrumbs](/komponenten/breadcrumbs) haben die Textfarbe, denn sie gehören zu keinem Link. Dasselbe gilt für den Pfeil der sortierten Spalte in einer Data Table. In Bedienelementen, die nicht verfügbar sind, sind Symbol und Wort grau.
+- Im Druck erscheinen die Symbole auch dann, wenn im Druckdialog die Hintergrundgrafiken abgeschaltet sind. Auf Papier klickt aber niemand. Deshalb fehlen dort „Herunterladen“, „Externer Link“ und „Geschützter Bereich“ hinter Links. Auch „Aufklappen“ und „Zuklappen“ fehlen, ebenso „Sortierbar“ in einer Data Table und die Winkel in einem Tree. Der Pfeil der sortierten Spalte bleibt stehen, denn er sagt, wie die Tabelle geordnet ist.
 - Ohne CSS verschwinden die Symbole, die Wörter bleiben. Der versteckte Name eines Buttons erscheint dann als Text.
 - Die Symbole stecken als `data:`-Adressen im CSS. Erlaubt eine Website Bilder nur vom eigenen Server, braucht sie in ihrer Sicherheitsregel für Inhalte (Content Security Policy) die Angabe `img-src 'self' data:`. Das [Häkchen in Bedienelementen](#das-häkchen-in-bedienelementen) erscheint auch ohne diese Angabe.
 
 ## In Apps
 
-Für Aktionen, die es in jeder App gibt, nehmen Apps die Symbole des Systems: SF Symbols auf iOS und Material Symbols in der runden Form (Rounded) auf Android. Menschen kennen sie aus anderen Apps. Unsere eigenen Symbole kommen nur für unsere Bedeutungen dazu: die Arten der Notice, Angaben zur Barrierefreiheit und Symbole aus dem Logo. Auch die Bereiche in der [Navigation einer App](/komponenten/navigation) und die Antworten in einem [Segmented Button](/komponenten/segmented-button) tragen unsere Symbole (Vorschlag D&#8209;084). So hat dieselbe Sache auf der Website und in der App dasselbe Symbol.
+Für Aktionen, die es in jeder App gibt, nehmen Apps die Symbole des Systems: SF Symbols auf iOS und Material Symbols in der runden Form (Rounded) auf Android. Menschen kennen sie aus anderen Apps. Unsere eigenen Symbole kommen nur für unsere Bedeutungen dazu: die Arten der Notice, Angaben zur Barrierefreiheit und Symbole aus dem Logo. Auch die Bereiche in der [Navigation einer App](/komponenten/navigation) und die Antworten in einem [Segmented Button](/komponenten/segmented-button) tragen unsere Symbole. So hat dieselbe Sache auf der Website und in der App dasselbe Symbol.
 
 | Aktion oder Zustand | Android (Material Symbols) | iOS (SF Symbols) |
 | --- | --- | --- |
@@ -222,13 +229,13 @@ Für Aktionen, die es in jeder App gibt, nehmen Apps die Symbole des Systems: SF
 | Mehr | `more_vert` | `ellipsis` |
 | Löschen | `delete` | `trash` |
 | Im Browser öffnen | `open_in_new` | `arrow.up.right.square` |
-| Liste aufklappen<br>am Ende eines Dropdowns (Vorschlag D&#8209;081) | `arrow_drop_down` | `chevron.up.chevron.down` |
-| Bereich aufklappen und zuklappen<br>am Ende der Zeile mit seinem Titel (Vorschlag D&#8209;084) | `keyboard_arrow_down`, `keyboard_arrow_up` | `chevron.forward`, `chevron.down` |
-| Ausgewählt<br>in der Liste eines Dropdowns und auf Android im Knopf eines Switches, der ein Häkchen zeigt (Vorschlag D&#8209;081), in iOS auch in einer Gruppe (Entscheidung D&#8209;069) | `check` | `checkmark` |
+| Liste aufklappen<br>am Ende eines Dropdowns | `arrow_drop_down` | `chevron.up.chevron.down` |
+| Bereich aufklappen und zuklappen<br>am Ende der Zeile mit seinem Titel | `keyboard_arrow_down`, `keyboard_arrow_up` | `chevron.forward`, `chevron.down` |
+| Ausgewählt<br>in der Liste eines Dropdowns und auf Android im Knopf eines Switches, der ein Häkchen zeigt, in iOS auch in einer Gruppe | `check` | `checkmark` |
 
 - Auch in Apps steht das Wort daneben, wo Platz ist. In der oberen Leiste einer App dürfen außer Schließen, Suchen und Drucken auch Zurück, Teilen und Mehr ohne Wort stehen, so wie es die Systeme vorsehen. Jedes hat dann einen Namen: `contentDescription` in Jetpack Compose, `Label` mit `.labelStyle(.iconOnly)` in SwiftUI.
 - Löschen steht immer mit Wort, denn es vernichtet Daten.
-- Das Symbol „Im Browser öffnen“ steht nach einem Link, der die App verlässt. Das gilt für jeden Link ins Web, auch für Links auf die Websites des Vereins, denn wichtig ist, dass man die App verlässt (Entscheidung D&#8209;066).
+- Das Symbol „Im Browser öffnen“ steht nach einem Link, der die App verlässt. Das gilt für jeden Link ins Web, auch für Links auf die Websites des Vereins, denn wichtig ist, dass man die App verlässt.
 - Symbole neben Text wachsen mit der Schriftgröße. In SwiftUI tun SF Symbols das von selbst. In Jetpack Compose bekommt ein solches Symbol seine Größe in `sp` statt in `dp`.
 - Unsere eigenen Symbole liegen bis auf Weiteres als SVG in `packages/icons/svg/`. Unsere [Bibliothek für Android](/digital/android) enthält sie schon, als `DbfIcons`. Dateien für Jetpack Compose (`ImageVector`) und eigene SF Symbols erzeugt das System in einer späteren Etappe.
 
@@ -236,7 +243,7 @@ Für Aktionen, die es in jeder App gibt, nehmen Apps die Symbole des Systems: SF
 
 Auf Papier gelten dieselben Regeln: dasselbe Symbol für dieselbe Bedeutung, immer neben dem Wort, in der Textfarbe. Ein Symbol misst das 1,25-Fache der Schriftgröße daneben, neben Fließtext in 11,5&#8239;pt also gut 14&#8239;pt. Auf Einladungen und Plakaten helfen Symbole neben dem Ort, dem Datum und den Angaben zur Barrierefreiheit einer Veranstaltung.
 
-Die Dateien liegen als SVG in `packages/icons/svg/`. Ihre Striche haben die Farbe `currentColor`, also die Textfarbe des Programms. Ob Microsoft&nbsp;365 und InDesign sie richtig darstellen, prüfen wir in der Etappe mit den Vorlagen.
+Die Dateien liegen als SVG in `packages/icons/svg/`. Ihre Striche haben die Farbe `currentColor`, also die Textfarbe des Programms. Ob Microsoft&nbsp;365 und InDesign sie richtig darstellen, prüfen wir, wenn wir die Vorlagen bauen.
 
 ## Zeichen für Barrierefreiheit
 
@@ -245,7 +252,7 @@ Für Barrierefreiheit gibt es Zeichen, die andere festgelegt haben. Sie gehören
 | Zeichen | Wofür | Was du beachtest |
 | --- | --- | --- |
 | Logo für Deutsche Gebärdensprache (BITV&nbsp;2.0) | Videos und Seiten in Deutscher Gebärdensprache | Die Farben darfst du an unsere anpassen. Daneben steht der Link „Gebärdensprache“. |
-| Zeichen „Leichte Sprache“ des Bundesministeriums für Arbeit und Soziales (BMAS) | Links zu Texten und Medien in Leichter Sprache | Frei nutzbar für Texte, die der DIN SPEC 33429 folgen. Es soll neben dem Link „Leichte Sprache“ stehen (Vorschlag D&#8209;056, vorerst zurückgestellt). |
+| Zeichen „Leichte Sprache“ des Bundesministeriums für Arbeit und Soziales (BMAS) | Links zu Texten und Medien in Leichter Sprache | Frei nutzbar für Texte, die der DIN SPEC 33429 folgen. Es soll neben dem Link „Leichte Sprache“ stehen. |
 | Logo „Accessibility“ der Vereinten Nationen | Barrierefreiheit allgemein: Informationen, Dienste, Technik und Gebäude | Nur das Original. Das Logo bedeutet nicht, dass die Vereinten Nationen uns unterstützen. Unser Symbol „Barrierefreiheit“ zeigt dieselbe Figur im Kreis. |
 | Internationales Symbol für Zugänglichkeit (Rollstuhl) | Nur für Gebäude: stufenloser Eingang, barrierefreie Toilette, barrierefreier Parkplatz | Nie für digitale Barrierefreiheit. |
 | Europäisches Logo für Leichte Sprache (Inclusion Europe) | Texte in Leichter Sprache | Nur, wenn alle Bedingungen erfüllt sind: unter anderem geprüft von Menschen mit Lernschwierigkeiten, deren Namen in der Veröffentlichung stehen, in der festen Farbe des Logos und mindestens 15&#8239;mm groß. |
@@ -257,13 +264,13 @@ Diese Zeichen nimmst du nicht:
 - Das Puzzleteil für Autismus. In zwei Studien weckte es negative Vorstellungen, auch bei Menschen, die dabei gar nicht an Autismus dachten (Gernsbacher und andere 2018).
 - Den Rollstuhl für Barrierefreiheit allgemein. Er zeigt nur eine Gruppe. Für Barrierefreiheit allgemein nimmst du das Symbol „Barrierefreiheit“ oder das Logo der Vereinten Nationen.
 - Durchgestrichene Augen oder Personen als Zeichen für eine Einschränkung.
-- Die drei Punkte der Armbinde als Symbol. Sie sind ein Motiv, das wir mit Respekt verwenden (Entscheidung D&#8209;034).
+- Die drei Punkte der Armbinde als Symbol. Sie sind als Zeichen blinder und sehbehinderter Menschen bekannt. Wir verwenden sie nur als Motiv, mit Respekt.
 
-Wir haben ein eigenes Symbol für Gebärdensprache: zwei offene Hände übereinander (Entscheidung D&#8209;080). Es steht auf dem [Toggle Button](/komponenten/toggle-button) unter einem Video (Entscheidung D&#8209;080). Auch in anderen Bedienelementen und in Angaben zur Gebärdensprache kannst du es verwenden (Vorschlag D&#8209;080). Es steht immer vor dem Wort „Gebärdensprache“. Unser Symbol ersetzt das Logo der BITV&nbsp;2.0 nicht (Vorschlag D&#8209;080): Videos und Seiten in Deutscher Gebärdensprache kennzeichnest du weiterhin mit diesem Logo. Die Symbole für Gebärdensprache aus großen Sammlungen nehmen wir nicht, denn sie zeigen meist Gebärden der Amerikanischen Gebärdensprache.
+Wir haben ein eigenes Symbol für Gebärdensprache: zwei offene Hände übereinander. Es steht auf dem [Toggle Button](/komponenten/toggle-button) unter einem Video. Auch in anderen Bedienelementen und in Angaben zur Gebärdensprache kannst du es verwenden. Es steht immer vor dem Wort „Gebärdensprache“. Unser Symbol ersetzt das Logo der BITV&nbsp;2.0 nicht: Videos und Seiten in Deutscher Gebärdensprache kennzeichnest du weiterhin mit diesem Logo. Die Symbole für Gebärdensprache aus großen Sammlungen nehmen wir nicht, denn sie zeigen meist Gebärden der Amerikanischen Gebärdensprache.
 
 <figure class="example"><div class="example-stage"><div class="actions"><DbfToggleButton :model-value="true" icon="sign-language">Gebärdensprache</DbfToggleButton><DbfToggleButton icon="captions">Untertitel</DbfToggleButton></div></div><figcaption class="example-caption">Zwei Toggle Buttons: „Gebärdensprache“ ist an, „Untertitel“ ist aus. In einer schmalen Zeile fehlen beide Symbole.</figcaption></figure>
 
-Mit Menschen, die Deutsche Gebärdensprache nutzen, haben wir unser Symbol noch nicht getestet. Du darfst es trotzdem schon verwenden (Entscheidung D&#8209;080). Nach dem Test kann sich die Zeichnung noch ändern. Auf Bildschirmen mit normaler Auflösung sind die Finger in einem Button kaum einzeln zu erkennen. Lass das Wort deshalb nie weg.
+Mit Menschen, die Deutsche Gebärdensprache nutzen, haben wir unser Symbol noch nicht getestet. Du darfst es trotzdem schon verwenden. Nach dem Test kann sich die Zeichnung noch ändern. Auf Bildschirmen mit normaler Auflösung sind die Finger in einem Button kaum einzeln zu erkennen. Lass das Wort deshalb nie weg.
 
 ## Eigene Symbole
 
@@ -305,10 +312,11 @@ So sind unsere Symbole gebaut:
 - Kreise mit Radius 9, Punkte als Strich der Länge null mit runden Enden;
 - die Farbe `currentColor`, also die Textfarbe.
 
-Zwei Zeichnungen weichen von dieser Bauweise ab:
+Drei Ausnahmen gibt es von dieser Bauweise:
 
-- „Gebärdensprache“ ist eine gefüllte Form ohne Strich (Entscheidung D&#8209;080). Das Symbol zeigt zehn Finger. Mit Strichen gezeichnet, würden die Finger ineinanderlaufen. Oben und unten reicht die Form eine halbe Einheit in den Rand (Vorschlag D&#8209;080). So sind die Finger etwas größer.
-- Das Häkchen in Bedienelementen hat einen Strich von 3 statt 2 Einheiten (Entscheidung D&#8209;081). So bleibt es auch in einer Checkbox von 24&#8239;px kräftig. Seine Enden sind rund wie bei allen Symbolen.
+- „Gebärdensprache“ ist eine gefüllte Form ohne Strich. Das Symbol zeigt zehn Finger. Mit Strichen gezeichnet, würden die Finger ineinanderlaufen. Oben und unten reicht die Form eine halbe Einheit in den Rand. So sind die Finger etwas größer.
+- Das Häkchen in Bedienelementen hat einen Strich von 3 statt 2 Einheiten. So bleibt es auch in einer Checkbox von 24&#8239;px kräftig. Seine Enden sind rund wie bei allen Symbolen.
+- „Zweig geschlossen“ und „Zweig offen“ sind gefüllte Dreiecke ohne Strich, mit runden Ecken. Es gibt sie nur für den [Tree mit Dreiecken](/komponenten/tree#mit-dreiecken), von dem wir abraten.
 
 <figure class="construction-drawing">
 <div class="construction-drawing-item">
@@ -330,7 +338,25 @@ Zwei Zeichnungen weichen von dieser Bauweise ab:
 </svg>
 <p>Das Häkchen: Der Strich ist 3&nbsp;Einheiten breit, das Raster so groß wie das Kästchen einer Checkbox.</p>
 </div>
-<figcaption>Die beiden Ausnahmen auf demselben Raster.</figcaption>
+<div class="construction-drawing-item">
+<svg viewBox="0 0 24 24" role="img" aria-label="Symbol „Zweig geschlossen“ auf dem Raster: ein Dreieck, das nach rechts zeigt">
+<path class="construction-drawing-margin" fill-rule="evenodd" d="M0 0H24V24H0ZM2 2V22H22V2Z"/>
+<path class="construction-drawing-grid" d="M0 0V24M1 0V24M2 0V24M3 0V24M4 0V24M5 0V24M6 0V24M7 0V24M8 0V24M9 0V24M10 0V24M11 0V24M12 0V24M13 0V24M14 0V24M15 0V24M16 0V24M17 0V24M18 0V24M19 0V24M20 0V24M21 0V24M22 0V24M23 0V24M24 0V24M0 0H24M0 1H24M0 2H24M0 3H24M0 4H24M0 5H24M0 6H24M0 7H24M0 8H24M0 9H24M0 10H24M0 11H24M0 12H24M0 13H24M0 14H24M0 15H24M0 16H24M0 17H24M0 18H24M0 19H24M0 20H24M0 21H24M0 22H24M0 23H24M0 24H24"/>
+<rect class="construction-drawing-keyline" x="2" y="2" width="20" height="20"/>
+<g class="construction-drawing-fill"><path d="M8 7.41A1.88 1.88 0 0 1 10.93 5.86L17.71 10.45A1.88 1.88 0 0 1 17.71 13.55L10.93 18.14A1.88 1.88 0 0 1 8 16.59Z"/></g>
+</svg>
+<p>„Zweig geschlossen“: Die Ecken sind mit einem Radius von knapp 2&nbsp;Einheiten gerundet.</p>
+</div>
+<div class="construction-drawing-item">
+<svg viewBox="0 0 24 24" role="img" aria-label="Symbol „Zweig offen“ auf dem Raster: dasselbe Dreieck, nach unten gedreht">
+<path class="construction-drawing-margin" fill-rule="evenodd" d="M0 0H24V24H0ZM2 2V22H22V2Z"/>
+<path class="construction-drawing-grid" d="M0 0V24M1 0V24M2 0V24M3 0V24M4 0V24M5 0V24M6 0V24M7 0V24M8 0V24M9 0V24M10 0V24M11 0V24M12 0V24M13 0V24M14 0V24M15 0V24M16 0V24M17 0V24M18 0V24M19 0V24M20 0V24M21 0V24M22 0V24M23 0V24M24 0V24M0 0H24M0 1H24M0 2H24M0 3H24M0 4H24M0 5H24M0 6H24M0 7H24M0 8H24M0 9H24M0 10H24M0 11H24M0 12H24M0 13H24M0 14H24M0 15H24M0 16H24M0 17H24M0 18H24M0 19H24M0 20H24M0 21H24M0 22H24M0 23H24M0 24H24"/>
+<rect class="construction-drawing-keyline" x="2" y="2" width="20" height="20"/>
+<g class="construction-drawing-fill"><path d="M16.59 8A1.88 1.88 0 0 1 18.14 10.93L13.55 17.71A1.88 1.88 0 0 1 10.45 17.71L5.86 10.93A1.88 1.88 0 0 1 7.41 8Z"/></g>
+</svg>
+<p>„Zweig offen“: dasselbe Dreieck, um ein Viertel gedreht.</p>
+</div>
+<figcaption>Die Ausnahmen auf demselben Raster.</figcaption>
 </figure>
 
 Spitze Formen wie das Dreieck von „Achtung“ dürfen mit der halben Strichbreite in den Rand ragen, damit sie nicht kleiner wirken als ein Kreis. Ihr Pfad, die Mitte des Strichs, reicht nie in den Rand.
@@ -339,15 +365,15 @@ Ein Symbol aus der Form des Logos folgt dem Vorbild „Wichtig“: Es überträg
 
 ### Das Häkchen in Bedienelementen
 
-Das Häkchen einer ausgewählten Checkbox gehört zum Bedienelement und ist kein Symbol, das du selbst neben ein Wort stellst. Dasselbe Häkchen steht in der offenen Liste eines [Dropdowns](/komponenten/dropdown) und in Toggle Buttons, Segmenten und Switches, wenn sie ein Häkchen zeigen (Entscheidung D&#8209;081). Wie es gezeichnet ist, siehst du im Abschnitt [Eigene Symbole](#eigene-symbole). Eine eigene Klasse für dein HTML hat das Häkchen nicht: Die Bedienelemente zeichnen es selbst. Willst du zeigen, dass etwas erledigt ist, nimmst du das Symbol „Erledigt“.
+Das Häkchen einer ausgewählten Checkbox gehört zum Bedienelement und ist kein Symbol, das du selbst neben ein Wort stellst. Dasselbe Häkchen steht in der offenen Liste eines [Dropdowns](/komponenten/dropdown) und in Toggle Buttons, Segmenten und Switches, wenn sie ein Häkchen zeigen. Wie es gezeichnet ist, siehst du im Abschnitt [Eigene Symbole](#eigene-symbole). Eine eigene Klasse für dein HTML hat das Häkchen nicht: Die Bedienelemente zeichnen es selbst. Willst du zeigen, dass etwas erledigt ist, nimmst du das Symbol „Erledigt“. Auch der Strich für [„teilweise ausgewählt“](/komponenten/checkbox#teilweise-ausgewahlt) ist kein Symbol, denn nur eine Checkbox zeichnet ihn.
 
 ### Ein neues Symbol aufnehmen
 
 1. Prüf, ob das Wort allein genügt. Ein Symbol braucht es nur bei Bedienelementen, Notices, Kontaktangaben, Terminen, Dateien und Angaben zur Barrierefreiheit.
 2. Such in [Tabler Icons](https://tabler.io/icons) ein Symbol, das die Bedeutung direkt zeigt. Je näher das Bild an der Bedeutung ist, desto schneller erkennen Menschen es (Isherwood und andere 2007). Fällt dir in fünf Sekunden kein passendes Bild ein, trägt ein Symbol die Bedeutung wahrscheinlich nicht (Harley 2014).
-3. Findest du keins, zeichne ein eigenes nach den Regeln oben und leg es als Entwurf in `icons/proposals/` ab (Vorschlag).
-4. Teste es mit Menschen, die es später nutzen. Dafür wollen wir mit Vereinen zusammenarbeiten, in denen Menschen mit Einschränkungen für sich selbst sprechen (Vorschlag D&#8209;056, vorerst zurückgestellt). Zeig das Symbol erst ohne Wort und frag, was es bedeutet. Zeig es dann mit Wort.
-5. Hat der Verein deine Zeichnung angenommen, leg sie in `icons/own/` ab (Vorschlag).
+3. Findest du keins, zeichne ein eigenes nach den Regeln oben und leg es als Entwurf in `icons/proposals/` ab.
+4. Teste es mit Menschen, die es später nutzen. Dafür wollen wir später mit Vereinen zusammenarbeiten, in denen Menschen mit Einschränkungen für sich selbst sprechen. Zeig das Symbol erst ohne Wort und frag, was es bedeutet. Zeig es dann mit Wort.
+5. Hat der Verein deine Zeichnung angenommen, leg sie in `icons/own/` ab.
 6. Trag das Symbol in die Liste `icons/icons.json` ein: mit einem englischen Namen nach der Bedeutung (`download`, nicht `arrow-down`) und dem deutschen Namen.
 7. Führ `npm run icons:build` aus. Das Skript prüft die Bauweise jedes Symbols – Raster, Strich, runde Enden und dass kein Pfad in den Rand reicht – und erzeugt die CSS-Klassen und die SVG-Dateien. Ob ein Symbol gut lesbar ist, prüft es nicht: Das zeigt nur der Test mit Menschen.
 
@@ -355,17 +381,15 @@ Das Häkchen einer ausgewählten Checkbox gehört zum Bedienelement und ist kein
 
 Die meisten Symbole zeichnen wir nicht selbst. Sie stammen aus [Tabler Icons](https://tabler.io/icons), einer freien Sammlung mit rund 5.700 Symbolen (Stand: Dezember 2026). Für Tabler spricht:
 
-- Bis auf „Gebärdensprache“ folgen unsere eigenen Symbole derselben Bauweise: Raster aus 24 Einheiten, Strich 2, runde Enden, Kreise mit Radius 9. Unsere fünf Symbole für Status passen ohne Änderung dazu.
+- Bis auf „Gebärdensprache“ und die beiden Dreiecke folgen unsere eigenen Symbole derselben Bauweise: Raster aus 24 Einheiten, Strich 2, runde Enden, Kreise mit Radius 9. Unsere fünf Symbole für Status passen ohne Änderung dazu.
 - Unter den Sammlungen mit Strichsymbolen hat Tabler die meisten Symbole zur Barrierefreiheit, etwa für Brailleschrift, Audiodeskription und Schriftgröße.
 - Die Lizenz ist frei (<span lang="en">MIT</span>), die Sammlung wird gepflegt, und es gibt sie als Paket für Vue.
 
 Die zweite Wahl wäre Lucide. Sie hat weniger Symbole zur Barrierefreiheit und größere Kreise, sodass unsere Symbole daneben kleiner wirken. Außerdem gehört Lucide zum Standardbaukasten vieler KI-Werkzeuge.
 
-Das CSS enthält nicht alle 5.700 Symbole, sondern nur die aus unserer Liste. Zusammen machen sie das komprimierte CSS um etwa 3&#8239;KB größer. Die <span lang="en">MIT-</span>Lizenz verlangt, den Lizenzhinweis mitzuliefern. Das CSS-Paket und das Symbol-Paket legen ihn als `LICENSES/tabler-icons.txt` bei, und das CSS nennt Tabler in seinem ersten Kommentar. Neue Versionen schlägt das Werkzeug Dependabot jede Woche vor (Entscheidung D&#8209;031). Ändert sich dabei ein Symbol, zeigt der Test des Systems das an.
+Das CSS enthält nicht alle 5.700 Symbole, sondern nur die aus unserer Liste. Zusammen machen sie das komprimierte CSS um etwa 4&#8239;KB größer. Die <span lang="en">MIT-</span>Lizenz verlangt, den Lizenzhinweis mitzuliefern. Das CSS-Paket und das Symbol-Paket legen ihn als `LICENSES/tabler-icons.txt` bei, und das CSS nennt Tabler in seinem ersten Kommentar. Neue Versionen schlägt das Werkzeug Dependabot jede Woche vor. Ändert sich dabei ein Symbol, zeigt der Test des Systems das an.
 
-Der Verein hat beschlossen (Entscheidung D&#8209;048): Tabler als Bibliothek, die Symbole ohne Wort, die Größen und die Regeln für Apps.
-
-Unsere eigenen Symbole stehen unter der <span lang="en">MIT-</span>Lizenz, wie die Symbole von Tabler (Entscheidung D&#8209;057). Andere dürfen sie verwenden, verändern und weitergeben, wenn sie den Lizenzhinweis mitliefern. Das gilt auch für das Symbol „Wichtig“: Es ist nach der Sprechblase aus dem Logo gezeichnet, aber ein Symbol wie die anderen. Für das Logo und die Motive aus dem Logo gilt die <span lang="en">MIT-</span>Lizenz nicht. Welche Lizenz wofür gilt, steht unter [Lizenzen](/lizenzen).
+Unsere eigenen Symbole stehen unter der <span lang="en">MIT-</span>Lizenz, wie die Symbole von Tabler. Andere dürfen sie verwenden, verändern und weitergeben, wenn sie den Lizenzhinweis mitliefern. Das gilt auch für das Symbol „Wichtig“: Es ist nach der Sprechblase aus dem Logo gezeichnet, aber ein Symbol wie die anderen. Für das Logo und die Motive aus dem Logo gilt die <span lang="en">MIT-</span>Lizenz nicht. Welche Lizenz wofür gilt, steht unter [Lizenzen](/lizenzen).
 
 ## Quellen
 

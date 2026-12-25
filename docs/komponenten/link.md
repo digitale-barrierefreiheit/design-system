@@ -9,7 +9,7 @@ platforms: [web, vue, compose, swiftui]
 
 <p class="lead">Ein Link führt zu einem Ziel: zu einer anderen Seite, zu einer Stelle auf derselben Seite, zu einer Datei, zu einer anderen Website oder in einen geschützten Bereich. Er ist unterstrichen und am Bildschirm farbig, wie Links fast überall im Netz.</p>
 
-Status: Entwurf. Aussehen und Schnittstelle können sich bis zur Prüfung durch den Verein noch ändern.
+Status: Entwurf. Regeln und Schnittstellen können sich noch ändern.
 
 <figure class="example"><div class="example-stage"><p>Welche Farben Schrift tragen dürfen, steht auf der Seite <a href="/marke/farben">Farben</a>. Was Websites von Behörden erfüllen müssen, regelt die <a class="link-external" href="https://www.gesetze-im-internet.de/bitv_2_0/">BITV 2.0<span class="visually-hidden"> (externer Link)</span></a>.</p></div><figcaption class="example-caption">Zwei Links im Text: einer zu einer Seite dieses Handbuchs, einer zu einer anderen Website.</figcaption></figure>
 
@@ -68,19 +68,19 @@ Den Aufruf (`.call-to-action`) beschreiben die [Varianten des Buttons](/komponen
 
 ### Link auf eine Datei
 
-Der Link sagt zuerst, was die Datei enthält. Dann folgen Format und Größe in Klammern, in KB oder MB (1&#8239;KB sind 1.024 Byte, Entscheidung D&#8209;053). Format, Größe und Symbol bleiben zusammen in einer Zeile. Nur in sehr schmalen Fenstern, etwa auf einem Smartphone mit doppelter Textgröße, dürfen sie umbrechen.
+Der Link sagt zuerst, was die Datei enthält. Dann folgen Format und Größe in Klammern, in KB oder MB (1&#8239;KB sind 1.024 Byte, wie in Windows). Format, Größe und Symbol bleiben zusammen in einer Zeile. Nur in sehr schmalen Fenstern, etwa auf einem Smartphone mit doppelter Textgröße, dürfen sie umbrechen.
 
 <figure class="example"><div class="example-stage"><ul class="link-list"><li><a class="file-link" href="/brand/logo/logo-wordmark_light.svg">Logo mit Namen für helle Flächen <span class="file-link-details">(SVG, 16&#8239;KB)</span></a></li><li><a class="file-link" href="/brand/logo/logo_light.svg">Bildmarke für helle Flächen <span class="file-link-details">(SVG, 5&#8239;KB)</span></a></li></ul></div><figcaption class="example-caption">Zwei Links auf Dateien in einer Linkliste, eine Datei pro Eintrag.</figcaption></figure>
 
 ### Link auf eine andere Website
 
-Ein Link auf eine andere Website zeigt nach seinem Text das Symbol „Externer Link“, und Screenreader lesen „externer Link“ vor (Entscheidung D&#8209;052). So wissen alle vorher, dass sie unsere Websites verlassen. Welche Adressen unsere eigenen sind, steht unter [Links auf andere Websites](/marke/sprache#links-auf-andere-websites). Liegt eine Datei auf einer anderen Website, zeigt ihr Link das Symbol „Externer Link“ statt „Herunterladen“. Links auf eine E-Mail-Adresse (`mailto:`) oder eine Telefonnummer (`tel:`) bekommen kein Symbol.
+Ein Link auf eine andere Website zeigt nach seinem Text das Symbol „Externer Link“, und Screenreader lesen „externer Link“ vor. So wissen alle vorher, dass sie unsere Websites verlassen. Welche Adressen unsere eigenen sind, steht unter [Links auf andere Websites](/marke/sprache#links-auf-andere-websites). Liegt eine Datei auf einer anderen Website, zeigt ihr Link das Symbol „Externer Link“ statt „Herunterladen“. Links auf eine E-Mail-Adresse (`mailto:`) oder eine Telefonnummer (`tel:`) bekommen kein Symbol.
 
 <figure class="example"><div class="example-stage"><div class="stack"><p>Die Regeln stehen in den <a class="link-external" href="https://www.w3.org/TR/WCAG22/" hreflang="en">WCAG&nbsp;2.2 (englisch)<span class="visually-hidden"> (externer Link)</span></a>.</p><ul class="link-list"><li><a class="file-link link-external" href="https://www.netzwerk-leichte-sprache.de/fileadmin/content/documents/regeln/Regelwerk_NLS_web.pdf">Regelwerk des Netzwerks Leichte Sprache <span class="file-link-details">(PDF, 6,4&#8239;MB)</span><span class="visually-hidden"> (externer Link)</span></a></li></ul></div></div><figcaption class="example-caption">Zwei Links auf andere Websites: einer im Text, einer auf eine Datei. Beide zeigen nur das Symbol „Externer Link“, auf Papier keines.</figcaption></figure>
 
 ### Link in einen geschützten Bereich
 
-Manche Ziele öffnen sich erst nach einer Anmeldung, etwa der Mitgliederbereich des Vereins. Ein Link dorthin zeigt nach seinem Text das Symbol „Geschützter Bereich“, ein Schloss. Screenreader lesen den versteckten Text „(Anmeldung nötig)“ vor (Entscheidung D&#8209;070). So weiß man, bevor man den Link öffnet, dass eine Anmeldung folgt. Wer kein Konto hat, spart sich den Weg.
+Manche Ziele öffnen sich erst nach einer Anmeldung, etwa der Mitgliederbereich des Vereins. Ein Link dorthin zeigt nach seinem Text das Symbol „Geschützter Bereich“, ein Schloss. Screenreader lesen den versteckten Text „(Anmeldung nötig)“ vor. So weiß man, bevor man den Link öffnet, dass eine Anmeldung folgt. Wer kein Konto hat, spart sich den Weg.
 
 Liegt der geschützte Bereich auf einer anderen Website, wie der Mitgliederbereich bei Microsoft, zeigt der Link beide Symbole: erst „Externer Link“, dann das Schloss. Denn man meldet sich dann auf einer Website an, die nicht dem Verein gehört, und das soll man vorher sehen. Der versteckte Text nennt beides: „(externer Link, Anmeldung nötig)“. Bei einer Datei im geschützten Bereich steht das Schloss an der Stelle von „Herunterladen“, so wie „Externer Link“: Dass eine Datei folgt, sagen schon Format und Größe.
 
@@ -123,7 +123,7 @@ Die Stärke der Unterstreichung ist in rem angegeben, ihr Abstand zur Grundlinie
 | Normal | Schrift in der Linkfarbe (`blue-700` hell, `blue-300` dunkel), 1&#8239;px unterstrichen |
 | Zeiger darüber | Schrift eine Stufe dunkler (hell, `blue-800`, auf dem ruhigen Band und in Notices `blue-900`) oder weiß (dunkel), 2&#8239;px unterstrichen; auf dem betonten Band bleibt sie weiß. Nur bei Geräten mit Maus. |
 | Fokus | Der Fokusrahmen wie bei allen Bedienelementen: eine dunkle Linie mit gelbem Saum. Um einen Link im Text ist er seitlich schmaler und unten kräftiger, und er ersetzt die Unterstreichung. Nur um einen Link im Text ist im dunklen Modus die Linie gelb und der Saum dunkel. |
-| Besucht | Im Text und in Linklisten ein gedämpftes Blau, gleich hell wie ein noch nicht besuchter Link: Blau 700 gedämpft, im dunklen Modus Blau 300 gedämpft, auf dem ruhigen Band und in Notices Blau 800 gedämpft; auf dem betonten Band und in betonten Cards bleibt er weiß. Navigation, Aufrufe, Buttons und die Titel von Cards zeigen keinen besuchten Zustand. In den Kontrastmodi von Windows wie ein noch nicht besuchter Link (Entscheidung D&#8209;066). Auch die Namen von [Tabs](/komponenten/tabs) und die Links einer [Pagination](/komponenten/pagination) sehen nach dem Besuch aus wie vorher (Vorschlag D&#8209;090). |
+| Besucht | Im Text und in Linklisten ein gedämpftes Blau, gleich hell wie ein noch nicht besuchter Link: Blau 700 gedämpft, im dunklen Modus Blau 300 gedämpft, auf dem ruhigen Band und in Notices Blau 800 gedämpft; auf dem betonten Band und in betonten Cards bleibt er weiß. Navigation, Aufrufe, Buttons und die Titel von Cards zeigen keinen besuchten Zustand. In den Kontrastmodi von Windows wie ein noch nicht besuchter Link. Auch die Namen von [Tabs](/komponenten/tabs) und die Links einer [Pagination](/komponenten/pagination) sehen nach dem Besuch aus wie vorher. |
 | Nicht verfügbar | Gibt es nicht. Ein Link, der nirgendwohin führt, gehört nicht auf die Seite. Gibt es ein Ziel noch nicht, steht sein Name als Text auf der Seite, mit dem Grund: „Die Tagesordnung kommt mit der Einladung, spätestens zwei Wochen vor der Versammlung.“ |
 | Schreibgeschützt | Gibt es nicht. Ein Link ändert nichts, er führt nur zu seinem Ziel. |
 
@@ -139,7 +139,7 @@ Im Beispiel darunter sind zwei Links besucht. Es ist nur zum Ansehen, die Tabula
 
 Den Fokus siehst du, wenn du mit der Tabulatortaste auf einen Link gehst. Steht der Link für sich, liegt um ihn derselbe Fokusrahmen wie um einen Button (siehe [Fokus bei Buttons](/komponenten/button#fokus)). Das ist eine 3&#8239;px breite dunkle Linie mit gelbem Saum. So ist es in einer Linkliste, in einer Navigation und im Titel einer Card. Ein Link in einer Linkliste ist ein Kasten, der Rahmen umschließt ihn als Ganzes.
 
-Um einen Link im Text passt dieser Rahmen nicht. Er reicht 6&#8239;px weit: Er würde das Satzzeichen hinter dem Link verdecken und das Wort davor berühren. In diesem Handbuch folgt auf etwa drei von vier Links im Text ein Satzzeichen. Deshalb hat der Rahmen dort eine eigene Form (Entscheidung D&#8209;077):
+Um einen Link im Text passt dieser Rahmen nicht. Er reicht 6&#8239;px weit: Er würde das Satzzeichen hinter dem Link verdecken und das Wort davor berühren. In diesem Handbuch folgt auf etwa drei von vier Links im Text ein Satzzeichen. Deshalb hat der Rahmen dort eine eigene Form:
 
 - Seitlich ist er schmaler. Linie und Saum sind dort zusammen 3&#8239;px breit, weniger als der Abstand zwischen zwei Wörtern.
 - Unten ist mehr Platz. Dort ist die Linie 5&#8239;px stark und ersetzt die Unterstreichung. Nach unserer Berechnung bleibt sie so auch sichtbar, wenn jemand unscharf sieht.
@@ -151,7 +151,7 @@ Um einen Link im Text passt dieser Rahmen nicht. Er reicht 6&#8239;px weit: Er w
 
 Im Absatz verschiebt sich dabei nichts. Nur ein Zeichen direkt vor dem Link verdeckt der Rahmen zum Teil, etwa eine öffnende Klammer. Schreib deshalb zuerst ein Wort in die Klammer: „(siehe Kontraste)“, nicht „(Kontraste)“. Steht ein Link in Anführungszeichen, gehören sie zum Linktext.
 
-In den Kontrastmodi von Windows entfällt der Saum, und die Linie nimmt die Hervorhebungsfarbe des Systems an (`Highlight`). Um einen Link, der für sich steht, liegt sie mit 2&#8239;px Abstand (Entscheidung D&#8209;067). Um einen Link im Text behält sie ihre Form. Mit Abstand würde sie den Punkt hinter dem Link größtenteils verdecken.
+In den Kontrastmodi von Windows entfällt der Saum, und die Linie nimmt die Hervorhebungsfarbe des Systems an (`Highlight`). Um einen Link, der für sich steht, liegt sie mit 2&#8239;px Abstand. Um einen Link im Text behält sie ihre Form. Mit Abstand würde sie den Punkt hinter dem Link größtenteils verdecken.
 
 Im Beispiel darunter zeigen zwei Links den Fokus dauerhaft. Es ist nur zum Ansehen, die Tabulatortaste überspringt es. An jedem anderen Link dieser Seite siehst du den Fokus, wenn du ihn mit der Tabulatortaste erreichst.
 
@@ -174,7 +174,7 @@ Im Druck ist ein Link anthrazit wie der Text und bleibt unterstrichen. Die Symbo
 
 Safari auf dem Mac springt mit der Tabulatortaste nur dann zu Links, wenn das in seinen Einstellungen unter „Erweitert“ eingeschaltet ist. Sonst geht es mit Wahltaste+Tabulatortaste.
 
-Jeder Link öffnet sich im selben Tab, auch ein Link auf eine andere Website (Entscheidung D&#8209;052). Ein neuer Tab, der ungefragt aufgeht, verwirrt viele Menschen, und der Zurück-Button des Browsers führt dort nicht mehr zurück. Wer einen neuen Tab will, öffnet ihn selbst, etwa über das Kontextmenü oder mit Strg+Klick, am Mac mit Befehlstaste+Klick.
+Jeder Link öffnet sich im selben Tab, auch ein Link auf eine andere Website. Ein neuer Tab, der ungefragt aufgeht, verwirrt viele Menschen, und der Zurück-Button des Browsers führt dort nicht mehr zurück. Wer einen neuen Tab will, öffnet ihn selbst, etwa über das Kontextmenü oder mit Strg+Klick, am Mac mit Befehlstaste+Klick.
 
 Ein Link zu einer Stelle auf derselben Seite springt dorthin. Mit der Tabulatortaste geht es danach an dieser Stelle weiter.
 
@@ -332,12 +332,12 @@ defineSlots<{
 | Name | Art | Typ | Standard | Beschreibung |
 | --- | --- | --- | --- | --- |
 | `to` | Prop | `string` | – | Ziel: ein Pfad, eine Adresse, `mailto:` oder `tel:` |
-| `file` | Prop | `{ format: string; bytes: number }` | – | Macht den Link zum Link auf eine Datei: setzt `.file-link` und schreibt Format und Größe in `.file-link-details`. Die Komponente rechnet die Größe um: unter 1&#8239;MB in ganze KB, mindestens 1&#8239;KB, sonst in MB mit einer Nachkommastelle, etwa „6,4&#8239;MB“. Vor der Einheit steht ein schmales geschütztes Leerzeichen. 1&#8239;KB sind 1.024 Byte (Entscheidung D&#8209;053). |
+| `file` | Prop | `{ format: string; bytes: number }` | – | Macht den Link zum Link auf eine Datei: setzt `.file-link` und schreibt Format und Größe in `.file-link-details`. Die Komponente rechnet die Größe um: unter 1&#8239;MB in ganze KB, mindestens 1&#8239;KB, sonst in MB mit einer Nachkommastelle, etwa „6,4&#8239;MB“. Vor der Einheit steht ein schmales geschütztes Leerzeichen. 1&#8239;KB sind 1.024 Byte. |
 | `hreflang` | Prop | `string` | – | Sprache des Ziels, wenn sie von der Sprache der Seite abweicht, etwa `'en'`. Den Zusatz im Linktext, etwa „(englisch)“, ersetzt das nicht. |
 | `signInRequired` | Prop | `boolean` | `false` | Macht den Link zum Link in einen geschützten Bereich: setzt `.link-protected` und den versteckten Text „(Anmeldung nötig)“, auf einer anderen Website „(externer Link, Anmeldung nötig)“. Auf Seiten, die nur angemeldete Menschen sehen, setzt die App den Wert auf `false`. |
 | `default` | Slot | – | – | Der Linktext |
 
-`DbfLink` rendert ein `<NuxtLink :to="to">`. Seiten der App öffnen sich so ohne Neuladen, alle anderen Ziele als normaler Link im selben Tab. Einen Seitenwechsel ohne Neuladen sagen Screenreader nicht von selbst an. Hat die Seite eine [`DbfNavigation`](/komponenten/navigation#schnittstelle-vue-und-nuxt), setzt diese den Fokus auf die Überschrift der neuen Seite (Vorschlag D&#8209;084). Sonst braucht die App für die Ansage `<NuxtRouteAnnouncer>` und setzt den Fokus selbst an den Anfang des neuen Inhalts. Bei Dateien setzt `DbfLink` den Prop `external`, damit der Browser die Datei lädt, statt dass die App sie als eigene Seite sucht. Liegt das Ziel auf einer anderen Website, setzt die Komponente `.link-external` und den versteckten Text „(externer Link)“ selbst. Auch `data-followed-by` setzt sie: Sobald die Seite geladen ist, prüft sie, welches Zeichen hinter dem Link steht. Welche Adressen unsere eigenen sind, steht unter [Links auf andere Websites](/marke/sprache#links-auf-andere-websites). Einen Prop `target` gibt es bewusst nicht: Jeder Link öffnet sich im selben Tab (Entscheidung D&#8209;052).
+`DbfLink` rendert ein `<NuxtLink :to="to">`. Seiten der App öffnen sich so ohne Neuladen, alle anderen Ziele als normaler Link im selben Tab. Einen Seitenwechsel ohne Neuladen sagen Screenreader nicht von selbst an. Hat die Seite eine [`DbfNavigation`](/komponenten/navigation#schnittstelle-vue-und-nuxt), setzt diese den Fokus auf die Überschrift der neuen Seite. Sonst braucht die App für die Ansage `<NuxtRouteAnnouncer>` und setzt den Fokus selbst an den Anfang des neuen Inhalts. Bei Dateien setzt `DbfLink` den Prop `external`, damit der Browser die Datei lädt, statt dass die App sie als eigene Seite sucht. Liegt das Ziel auf einer anderen Website, setzt die Komponente `.link-external` und den versteckten Text „(externer Link)“ selbst. Auch `data-followed-by` setzt sie: Sobald die Seite geladen ist, prüft sie, welches Zeichen hinter dem Link steht. Welche Adressen unsere eigenen sind, steht unter [Links auf andere Websites](/marke/sprache#links-auf-andere-websites). Einen Prop `target` gibt es bewusst nicht: Jeder Link öffnet sich im selben Tab.
 
 ### `DbfLinkList`
 
@@ -403,14 +403,14 @@ fun DbfLink(
 <figure class="example"><div class="example-stage"><picture><source srcset="/android/link_dark.png" media="screen and (prefers-color-scheme: dark)"><img src="/android/link_light.png" alt="Ein Text mit einem Link, darunter drei Links untereinander" width="360" height="292"></picture></div><figcaption class="example-caption">Ein Link im Text und drei <code>DbfLink</code> in einer Android-App. Den letzten öffnet nur, wer sich anmeldet.</figcaption></figure>
 
 - Links im Text sind `LinkAnnotation.Url` in einem `AnnotatedString`. `dbfLinkStyles()` gibt ihnen die Unterstreichung (`TextDecoration.Underline`) und die Linkfarbe der Fläche, auf der sie stehen. Auf welcher Fläche ein Text steht, sagt `LocalDbfSurface`. Danach wählt `dbfLinkStyles()` die Farbe: auf der Seite `link`, auf dem ruhigen Band und in Notices `calmLink`, auf dem betonten Band `emphasisLink`. Bänder und Notices setzen den Wert für ihren Inhalt, so wie sie im Web die Farbrollen neu setzen.
-- Im Fokus bekommt ein Link im Text eine Fläche (`focusedStyle`, Entscheidung D&#8209;073): `focusInText` mit der Schrift `onFocusInText`, auf dem betonten Band `emphasisFocusInText` mit `emphasisOnFocusInText`. Beide erreichen 14,2&#8239;:&#8239;1. Den Rahmen, den ein Link im Text auf Websites bekommt, kann Compose nicht zeigen: `SpanStyle` zeichnet keine Linie um ein Stück Text.
+- Im Fokus bekommt ein Link im Text eine Fläche (`focusedStyle`): `focusInText` mit der Schrift `onFocusInText`, auf dem betonten Band `emphasisFocusInText` mit `emphasisOnFocusInText`. Beide erreichen 14,2&#8239;:&#8239;1. Den Rahmen, den ein Link im Text auf Websites bekommt, kann Compose nicht zeigen: `SpanStyle` zeichnet keine Linie um ein Stück Text.
 - `hoveredStyle` bleibt leer. Eine Farbe für den Zeiger würde den Hintergrund im Fokus überdecken, sobald ein Zeiger auf einem Link im Fokus steht. Eine stärkere Unterstreichung kann `SpanStyle` nicht zeichnen. In Compose zeigt ein Link deshalb keinen Zustand „Zeiger darüber“.
 - `DbfLink` steht für sich, etwa in einer Liste. Die Zeile ist mindestens 48&#8239;dp hoch (`DbfTokens.Sizes.targetAndroid`). Ein Tippen auf die Zeile gibt die Adresse an den `UriHandler`. Für TalkBack ist ihr Text eine einzige `LinkAnnotation.Url`. TalkBack liest Text und Zeile als ein Element. Compose kennt keine Rolle „Link“. Wie TalkBack die Zeile ansagt, ist auf einem Gerät noch zu prüfen. Mit `file` hängt die Komponente Format und Größe an den Text an, wie im Web.
 - Links öffnet der `UriHandler`: Er gibt sie an den Browser oder an die zuständige App weiter.
-- Mit `signInRequired = true` steht hinter dem Text das Schloss (Material Symbols `lock`, `contentDescription = null`), und der Text, den TalkBack liest, endet mit „(Anmeldung nötig)“ (Entscheidung D&#8209;070).
-- Jeder Link aus der App ins Web zeigt das Symbol des Systems für „Im Browser öffnen“ (Material Symbols `open_in_new`), auch ein Link auf die Websites des Vereins, und TalkBack sagt nach dem Linktext „öffnet sich im Browser“ (Entscheidung D&#8209;066).
+- Mit `signInRequired = true` steht hinter dem Text das Schloss (Material Symbols `lock`, `contentDescription = null`), und der Text, den TalkBack liest, endet mit „(Anmeldung nötig)“.
+- Jeder Link aus der App ins Web zeigt das Symbol des Systems für „Im Browser öffnen“ (Material Symbols `open_in_new`). Das gilt auch für Links auf die Websites des Vereins, denn auch sie führen aus der App heraus. TalkBack sagt nach dem Linktext „öffnet sich im Browser“.
 
-Auf manchen Geräten fehlt eine App für die Adresse, etwa zum Telefonieren auf einem Tablet. Dann passiert nach dem Tippen nichts, und niemand erfährt, warum. Gib deiner App deshalb ganz außen einen eigenen `UriHandler` (Vorschlag D&#8209;086):
+Auf manchen Geräten fehlt eine App für die Adresse, etwa zum Telefonieren auf einem Tablet. Dann passiert nach dem Tippen nichts, und niemand erfährt, warum. Gib deiner App deshalb ganz außen einen eigenen `UriHandler`:
 
 ```kotlin
 class LinkHandler(
@@ -485,8 +485,8 @@ public struct DbfLink: View {
 - Links öffnet die Aktion `openURL` aus der Umgebung von SwiftUI: einen <span lang="en">Universal Link</span> in der zugehörigen App, wenn möglich, alle anderen im Standardbrowser.
 - Mit einer Tastatur, etwa am iPad oder über die Tastatursteuerung, zeichnet das System den Fokusrahmen. Ob die Links eines `Text` mit der Tastatur erreichbar sind, ist auf einem Gerät noch zu prüfen.
 - Die Schrift wächst mit <span lang="en">Dynamic Type</span>.
-- Mit `isSignInRequired: true` steht hinter dem Text das Schloss (SF Symbols `lock`, `.accessibilityHidden(true)`), und `.accessibilityLabel` hängt „(Anmeldung nötig)“ an den sichtbaren Text an (Entscheidung D&#8209;070).
-- Jeder Link aus der App ins Web zeigt das Symbol des Systems für „Im Browser öffnen“ (SF Symbols `arrow.up.right.square`), auch ein Link auf die Websites des Vereins, und VoiceOver sagt nach dem Linktext „öffnet sich im Browser“ (Entscheidung D&#8209;066).
+- Mit `isSignInRequired: true` steht hinter dem Text das Schloss (SF Symbols `lock`, `.accessibilityHidden(true)`), und `.accessibilityLabel` hängt „(Anmeldung nötig)“ an den sichtbaren Text an.
+- Jeder Link aus der App ins Web zeigt das Symbol des Systems für „Im Browser öffnen“ (SF Symbols `arrow.up.right.square`). Das gilt auch für Links auf die Websites des Vereins, denn auch sie führen aus der App heraus. VoiceOver sagt nach dem Linktext „öffnet sich im Browser“.
 
 ## Verwendete Design-Tokens
 
@@ -499,7 +499,7 @@ public struct DbfLink: View {
 | `--dbf-focus-outline`, `--dbf-focus-halo`, `--dbf-focus-gap` (über `focus-ring`) | Fokusrahmen eines Links, der für sich steht: Breite der Linie, Reichweite des Saums, Abstand der Linie in den Kontrastmodi |
 | `--dbf-focus-text-outline`, `--dbf-focus-text-base`, `--dbf-focus-text-halo`, `--dbf-focus-text-room` (über `focus-ring-in-text`) | Fokusrahmen eines Links im Text: Breite der Linie, ihre Stärke unten, Reichweite des Saums an den Seiten, Platz am Ende des Links für ein Satzzeichen |
 | `--dbf-color-role-focus-in-text`, `--dbf-color-role-on-focus-in-text`, auf dem betonten Band `--dbf-color-role-emphasis-focus-in-text`, `--dbf-color-role-emphasis-on-focus-in-text` | Linie und Saum des Fokusrahmens um einen Link im Text |
-| In Compose `focusInText`, `onFocusInText`, auf dem betonten Band `emphasisFocusInText`, `emphasisOnFocusInText` | Fläche und Schrift eines Links im Text mit dem Fokus (Entscheidung D&#8209;073) |
+| In Compose `focusInText`, `onFocusInText`, auf dem betonten Band `emphasisFocusInText`, `emphasisOnFocusInText` | Fläche und Schrift eines Links im Text mit dem Fokus |
 | `--dbf-target-web`; in Compose `DbfTokens.Sizes.targetAndroid` (48&#8239;dp), in SwiftUI `DbfTokens.Sizes.targetIos` (44&#8239;pt) | Mindestgröße der Trefferfläche in Linklisten |
 | `--dbf-icon-scale-inline`, `icon-download`, `icon-external`, `icon-protected` | Größe und Form der Symbole „Herunterladen“, „Externer Link“ und „Geschützter Bereich“ |
 | `--dbf-color-role-ornament` | Aufzählungspunkte der Linkliste |
@@ -514,6 +514,7 @@ Mehr zu Tokens und Farbrollen auf der Seite [Design-Tokens](/digital/tokens).
 - [Verzeichnis](/digital/bausteine#verzeichnis-entry-list) – Links mit einer kurzen Beschreibung, in zwei Spalten
 - [Linktexte](/marke/sprache#linktexte) – wie du Linktexte schreibst
 - [Symbole](/marke/symbole) – die Symbole „Herunterladen“, „Externer Link“ und „Geschützter Bereich“
+- [Tree](/komponenten/tree){lang=en} – für Links auf mehreren Ebenen, etwa Dateien in Ordnern
 - [Alle Komponenten](/komponenten/) – Übersicht mit dem Status jeder Komponente
 
 ## Quellen

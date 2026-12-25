@@ -4,8 +4,10 @@
  * page is as people left it, with the focus in the window even where the link that they had followed is not
  * known any more, also after a link of an example that the router leaves to the browser; a navigation that holds the focus stays open when the window gets narrow, one that folds
  * leaves the text in its place, the Tab key shows every entry of a list that scrolls on its own whole, with
- * its bar and its focus ring, and the lines at its edges leave no trace where no entries follow. Chromium runs these checks in
- * navigation.e2e.spec.ts, the engines of Firefox and Safari in engines.e2e.spec.ts.
+ * its bar and its focus ring, and the lines at its edges leave no trace where no entries follow; and a section to
+ * which a link from another website leads stays at the top of the window while the scripts of the page start, but a
+ * reload keeps the place that somebody has reached below it. Chromium runs these checks in navigation.e2e.spec.ts, the
+ * engines of Firefox and Safari in engines.e2e.spec.ts.
  *
  * @module
  */
@@ -638,4 +640,78 @@ export async function checkEdgeLines(browser: Browser, baseURL?: string): Promis
   }
   expect(looked, 'edges without more entries').toBeGreaterThan(90)
   expect(traces).toEqual([])
+}
+
+/**
+ * Checks that a link from another website shows the heading of its section at the top of the window although the
+ * scripts of the page make something above it lower while they start: the box in the picture of a Selection List. The
+ * engine of Safari does not hold the place of a section there (docs/.vitepress/theme/Layout.vue).
+ *
+ * @param page - A page.
+ */
+export async function checkSectionAtStart(page: Page): Promise<void> {
+  for (const width of [390, 360]) {
+    await page.setViewportSize({ width, height: 800 })
+    await page.goto('about:blank')
+    await page.goto('/komponenten/selection-list#verhalten')
+    await expect(page.locator('.manual-header .color-scheme')).toHaveClass(/is-ready/)
+    const lower = () =>
+      page.locator('.selection-list-scrolling > .field-choices').evaluate((box) => {
+        const height = box.getBoundingClientRect().height
+        const { style } = box as HTMLElement
+        const set = style.getPropertyValue('--dbf-selection-list-height')
+        style.removeProperty('--dbf-selection-list-height')
+        const before = box.getBoundingClientRect().height
+        style.setProperty('--dbf-selection-list-height', set)
+        return before - height
+      })
+    expect(await lower(), `the box gets lower at ${width} px`).toBeGreaterThan(10)
+    const off = () =>
+      page.locator('#verhalten').evaluate((heading) => {
+        const margin = parseFloat(getComputedStyle(heading).scrollMarginBlockStart)
+        return Math.abs(heading.getBoundingClientRect().top - margin)
+      })
+    for (const moment of ['at once', 'later']) {
+      await expect.poll(off, `the heading at ${width} px, ${moment}`).toBeLessThan(2)
+      await page.waitForTimeout(200)
+    }
+  }
+}
+
+/**
+ * Checks that a reload keeps the place that somebody has reached below the section of the address: the script that
+ * holds this section while the page starts leaves it alone then. The fonts arrive a little later each time, in two
+ * windows, because only what they move right after the script has started could mislead it. Safari goes back to the
+ * section by itself, on every website.
+ *
+ * @param page - A page.
+ */
+export async function checkPlaceAfterReload(page: Page): Promise<void> {
+  let delay = 0
+  await page.route(/\.woff2/, async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, delay))
+    await route.continue()
+  })
+  const heading = page.locator('#barrierefreiheit')
+  const top = () => heading.evaluate((element) => element.getBoundingClientRect().top)
+  for (const width of [1440, 1100]) {
+    await page.setViewportSize({ width, height: 800 })
+    await page.goto('about:blank')
+    await page.goto('/komponenten/selection-list#barrierefreiheit')
+    await settled(page)
+    for (delay = 0; delay < 45; delay += 5) {
+      await heading.evaluate((element) => {
+        const below = element.getBoundingClientRect().top + 150
+        scrollBy({ top: below, behavior: 'instant' })
+      })
+      await settled(page)
+      const before = await top()
+      expect(before, 'the heading above the window').toBeCloseTo(-150, -1)
+      await page.reload()
+      await settled(page)
+      await page.waitForTimeout(100)
+      const moved = Math.abs((await top()) - before)
+      expect(moved, `at ${width} px with fonts ${delay} ms late`).toBeLessThan(20)
+    }
+  }
 }

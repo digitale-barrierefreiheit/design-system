@@ -9,7 +9,7 @@ platforms: [web, vue, compose, swiftui]
 
 <p class="lead">Eine Navigation ist eine Liste von Links, mit der du dich auf einer Website oder in einer App zurechtfindest. Sie zeigt, welche Bereiche und Seiten es gibt, und markiert, wo du gerade bist.</p>
 
-Status: Entwurf. Aussehen und Schnittstelle können sich bis zur Prüfung durch den Verein noch ändern. Einige Regeln sind schon entschieden und tragen den Zusatz „(Entscheidung …)“. Die meisten anderen sind Vorschläge und tragen den Zusatz „(Vorschlag)“. Die Vorschläge stehen gesammelt in D&#8209;084.
+Status: Entwurf. Regeln und Schnittstellen können sich noch ändern.
 
 <figure class="example"><div class="example-stage"><DbfNavigation label="Beispiel: Bereiche" row menu-title="Menü"><DbfNavigationList><DbfNavigationLink to="/marke/logo">Logo</DbfNavigationLink><DbfNavigationLink to="/marke/farben">Farben</DbfNavigationLink><DbfNavigationLink to="/marke/typografie">Typografie</DbfNavigationLink><DbfNavigationLink to="/marke/symbole">Symbole</DbfNavigationLink><DbfNavigationLink to="/komponenten/" current="area">Komponenten</DbfNavigationLink></DbfNavigationList></DbfNavigation></div><figcaption class="example-caption">Eine Navigation mit fünf Bereichen. Der Balken markiert den aktuellen.<span class="example-on-screen"> In einem schmalen Fenster steht alles unter „Menü“, auch der Balken.</span></figcaption></figure>
 
@@ -17,24 +17,24 @@ Status: Entwurf. Aussehen und Schnittstelle können sich bis zur Prüfung durch 
 
 - Im Kopf jeder Website mit mehreren Bereichen
 - Neben dem Inhalt, wenn ein Bereich viele Seiten hat
-- Auf langen Seiten für die Abschnitte der Seite, ab drei Abschnitten (Vorschlag)
+- Auf langen Seiten für die Abschnitte der Seite, ab drei Abschnitten
 - Im Fuß für Impressum, Datenschutz und die Erklärung zur Barrierefreiheit
 
 ## Wann nicht verwenden
 
 - Soll ein Klick etwas auslösen, etwa speichern oder löschen, nimmst du einen [Button](/komponenten/button).
 - Für ein paar weiterführende Links am Ende eines Textes nimmst du eine [Linkliste](/komponenten/link#linkliste).
-- Wo eine Seite in der Website liegt, zeigen [Breadcrumbs](/komponenten/breadcrumbs). Sie ergänzen die Navigation und ersetzen sie nicht (Vorschlag).
-- Eine Liste aller Seiten gehört nicht in die Navigation (Vorschlag). Dafür gibt es eine eigene Seite, die Seitenübersicht.
+- Wo eine Seite in der Website liegt, zeigen [Breadcrumbs](/komponenten/breadcrumbs). Sie ergänzen die Navigation und ersetzen sie nicht.
+- Eine Liste aller Seiten gehört nicht in die Navigation. Dafür gibt es eine eigene Seite, die Seitenübersicht.
 
 ## Anatomie
 
 <figure class="example"><div class="example-stage"><nav class="navigation" aria-label="Beispiel: Kapitel"><details class="navigation-menu" open><summary class="navigation-menu-title">Menü</summary><p class="navigation-title" id="beispiel-marke">Marke</p><ul class="navigation-list" aria-labelledby="beispiel-marke"><li><a href="/marke/logo">Logo</a></li><li><a href="/marke/farben">Farben</a></li></ul><p class="navigation-title" id="beispiel-komponenten">Komponenten</p><ul class="navigation-list" aria-labelledby="beispiel-komponenten"><li><a href="/komponenten/link">Link</a></li><li><a href="/komponenten/navigation" aria-current="page">Navigation</a></li></ul></details></nav></div><figcaption class="example-caption">Ein offenes Menü mit zwei Zwischentiteln und vier Einträgen. „Navigation“ ist die aktuelle Seite.</figcaption></figure>
 
-1. „Menü“ (<span lang="en">menu title</span>): öffnet und schließt die Navigation, wenn wenig Platz ist. Hinter dem Wort steht ein Winkel, das [Symbol einer Disclosure](/komponenten/disclosure#anatomie) (Vorschlag), nicht das verbreitete Symbol mit drei Strichen.
+1. „Menü“ (<span lang="en">menu title</span>): öffnet und schließt die Navigation, wenn wenig Platz ist. Hinter dem Wort steht ein Winkel, das [Symbol einer Disclosure](/komponenten/disclosure#anatomie), nicht das verbreitete Symbol mit drei Strichen.
 2. Zwischentitel (<span lang="en">title</span>): steht über Seiten, die zusammengehören. Er ist kein Link.
-3. Eintrag (<span lang="en">link</span>): führt zu einer Seite. Er ist nicht unterstrichen (Vorschlag), denn hier erwartet man Links.
-4. Aktueller Eintrag (<span lang="en">current link</span>): trägt einen Balken und steht in Semibold (Vorschlag). Es sind zwei Zeichen, weil man eines allein leicht übersieht.
+3. Eintrag (<span lang="en">link</span>): führt zu einer Seite. Er ist nicht unterstrichen, denn hier erwartet man Links.
+4. Aktueller Eintrag (<span lang="en">current link</span>): trägt einen Balken und steht in Semibold. Es sind zwei Zeichen, weil man eines allein leicht übersieht.
 
 Zwei weitere Teile siehst du weiter unten: den Titel einer Gruppe (<span lang="en">group title</span>) unter [Gruppen zum Aufklappen](#gruppen-zum-aufklappen) und den [Sprunglink](#sprunglink) (<span lang="en">skip link</span>).
 
@@ -47,67 +47,67 @@ Zwei weitere Teile siehst du weiter unten: den Titel einer Gruppe (<span lang="e
 | [Auf dieser Seite](#auf-dieser-seite) | neben dem Text, auf langen Seiten | zu den Abschnitten der Seite |
 | [Zeile im Fuß](#zeile-im-fuss) | unten auf jeder Seite | zu Impressum, Datenschutz und ähnlichen Seiten |
 
-Eine Navigation steht auf dem Hintergrund der Seite oder auf einem Band (Vorschlag). Auf dem ruhigen und dem betonten Band passen sich die Farben von selbst an.
+Eine Navigation steht auf dem Hintergrund der Seite oder auf einem Band. Auf dem ruhigen und dem betonten Band passen sich die Farben von selbst an.
 
 ### Zeile im Kopf
 
-Die Bereiche der Website stehen nebeneinander. Der Balken des aktuellen Bereichs liegt unter den Wörtern (Entscheidung D&#8209;084), wie auf vielen anderen Websites. Von der Unterstreichung eines Links unterscheidet er sich deutlich: Er ist dicker, hat mehr Abstand zu den Wörtern und ragt auf beiden Seiten über sie hinaus.
+Die Bereiche der Website stehen nebeneinander. Der Balken des aktuellen Bereichs liegt unter den Wörtern, wie auf vielen anderen Websites. Von der Unterstreichung eines Links unterscheidet er sich deutlich: Er ist dicker, hat mehr Abstand zu den Wörtern und ragt auf beiden Seiten über sie hinaus.
 
-Bis zu vier Bereiche sind immer zu sehen, auch auf einem Smartphone (Vorschlag). Der letzte Eintrag darf ein [Aufruf](/komponenten/button#varianten) sein (Vorschlag), also ein Link, der wie ein Button aussieht. Der Aufruf steht dann auf jeder Seite, auch neben ihrer Hauptaktion. Das ist eine Ausnahme von [Prinzip 2](/marke/prinzipien#_2-eine-sache-fallt-auf) (Vorschlag). Nimm den Aufruf deshalb nur für das, was auf der ganzen Website am wichtigsten ist (Vorschlag), etwa „Mitglied werden“.
+Bis zu vier Bereiche sind immer zu sehen, auch auf einem Smartphone. Der letzte Eintrag darf ein [Aufruf](/komponenten/button#varianten) sein, also ein Link, der wie ein Button aussieht. Der Aufruf steht dann auf jeder Seite, auch neben ihrer Hauptaktion. Das ist eine Ausnahme von [Prinzip 2](/marke/prinzipien#_2-eine-sache-fallt-auf). Nimm den Aufruf deshalb nur für das, was auf der ganzen Website am wichtigsten ist, etwa „Mitglied werden“.
 
 <figure class="example"><div class="example-stage"><nav class="navigation navigation-row" aria-label="Beispiel: Bereiche mit Aufruf"><ul class="navigation-list"><li><a href="/marke/farben">Farben</a></li><li><a href="/marke/typografie">Typografie</a></li><li><a href="/komponenten/" aria-current="true">Komponenten</a></li><li><a class="call-to-action" href="/marke/logo#die-dateien">Zu den Logo-Dateien</a></li></ul></nav></div><figcaption class="example-caption">Drei Bereiche und ein Aufruf. Alle vier bleiben in jedem Fenster sichtbar.</figcaption></figure>
 
 ### Unter „Menü“ {#unter-menu}
 
-Bei mehr als vier Bereichen reicht der Platz auf einem Smartphone nicht. Dann stehen sie in einem schmalen Fenster unter „Menü“ (Vorschlag). Ist die Zeile breit genug, sind immer alle zu sehen.
+Bei mehr als vier Bereichen reicht der Platz auf einem Smartphone nicht. Dann stehen sie in einem schmalen Fenster unter „Menü“. Ist die Zeile breit genug, sind immer alle zu sehen.
 
 Was versteckt ist, wird seltener benutzt. Eine Untersuchung mit 179 Menschen hat das gemessen: Am Computer nutzten sie eine versteckte Navigation in 27&#8239;% der Fälle, eine sichtbare in 48&#8239;%.
 
 <figure class="example"><div class="example-stage"><div class="demo-columns"><div class="demo-column demo-column-phone"><nav class="navigation navigation-row" aria-label="Beispiel: Menü geschlossen"><details class="navigation-menu"><summary class="navigation-menu-title">Menü</summary><ul class="navigation-list"><li><a href="/marke/logo">Logo</a></li><li><a href="/marke/farben">Farben</a></li><li><a href="/marke/typografie">Typografie</a></li><li><a href="/marke/symbole">Symbole</a></li><li><a href="/komponenten/" aria-current="true">Komponenten</a></li></ul></details></nav></div><div class="demo-column demo-column-phone"><nav class="navigation navigation-row" aria-label="Beispiel: Menü offen"><details class="navigation-menu" open><summary class="navigation-menu-title">Menü</summary><ul class="navigation-list"><li><a href="/marke/logo">Logo</a></li><li><a href="/marke/farben">Farben</a></li><li><a href="/marke/typografie">Typografie</a></li><li><a href="/marke/symbole">Symbole</a></li><li><a href="/komponenten/" aria-current="true">Komponenten</a></li></ul></details></nav></div></div></div><figcaption class="example-caption">Zweimal dieselbe Navigation, so schmal wie auf einem Smartphone: zuerst geschlossen, dann offen.</figcaption></figure>
 
-- Der Titel besteht immer aus Wörtern, nie nur aus einem Symbol mit drei Strichen (Entscheidung D&#8209;048). Meist heißt er „Menü“ (Vorschlag).
-- Nur wenn eine Seite mehrere Navigationen zum Aufklappen hat, steht statt „Menü“ bei jeder, was sie enthält (Vorschlag), etwa „Kapitel“ und „Auf dieser Seite“.
-- Das Menü ist geschlossen, wenn die Seite lädt (Vorschlag).
-- Das geöffnete Menü schiebt die Seite nach unten und verdeckt nichts (Vorschlag). So bleibt die Reihenfolge auch bei starker Vergrößerung klar: erst das Menü, dann der Inhalt.
-- Im offenen Menü steht der Balken vor den Wörtern, wie in einer Spalte (Vorschlag).
+- Der Titel besteht immer aus Wörtern, nie nur aus einem Symbol mit drei Strichen. Ohne Wort versteht man nur wenige Symbole. Meist heißt der Titel „Menü“.
+- Nur wenn eine Seite mehrere Navigationen zum Aufklappen hat, steht statt „Menü“ bei jeder, was sie enthält, etwa „Kapitel“ und „Auf dieser Seite“.
+- Das Menü ist geschlossen, wenn die Seite lädt.
+- Das geöffnete Menü schiebt die Seite nach unten und verdeckt nichts. So bleibt die Reihenfolge auch bei starker Vergrößerung klar: erst das Menü, dann der Inhalt.
+- Im offenen Menü steht der Balken vor den Wörtern, wie in einer Spalte.
 
 ### Spalte neben dem Inhalt
 
-Die Seiten eines Bereichs stehen untereinander. Hier steht der Balken vor den Wörtern (Vorschlag), im Rand neben der Spalte. So beginnen alle Wörter auf einer Linie.
+Die Seiten eines Bereichs stehen untereinander. Hier steht der Balken vor den Wörtern, im Rand neben der Spalte. So beginnen alle Wörter auf einer Linie.
 
-Zwischentitel ordnen eine lange Liste. Mehr als zwei Ebenen hat eine Spalte nicht (Vorschlag). Links zu noch tieferen Seiten stehen auf der Seite, zu der sie gehören.
+Zwischentitel ordnen eine lange Liste. Mehr als zwei Ebenen hat eine Spalte nicht. Links zu noch tieferen Seiten stehen auf der Seite, zu der sie gehören.
 
-Hat die Seite auch eine Navigation im Kopf, bekommt die Spalte kleine Schrift (Vorschlag). So sieht man, welche Navigation durch die ganze Website führt.
+Hat die Seite auch eine Navigation im Kopf, bekommt die Spalte kleine Schrift. So sieht man, welche Navigation durch die ganze Website führt.
 
 ### Gruppen zum Aufklappen
 
-Jede Navigation ist eine gegliederte Liste. Untermenüs, die sich beim Darüberfahren mit der Maus oder als Ausklappmenü öffnen, hat eine Hauptnavigation nicht (Entscheidung D&#8209;028). Hat ein Bereich sehr viele Seiten, teilst du sie in der Spalte in Gruppen auf, die man per Klick öffnet (Vorschlag).
+Jede Navigation ist eine gegliederte Liste. Untermenüs, die sich beim Darüberfahren mit der Maus oder als Ausklappmenü öffnen, hat eine Hauptnavigation nicht. Mit zittriger Hand trifft man solche Menüs schwer, und bei starker Vergrößerung übersieht man sie leicht. Hat ein Bereich sehr viele Seiten, teilst du sie in der Spalte in Gruppen auf, die man per Klick öffnet.
 
 <figure class="example"><div class="example-stage"><div class="demo-columns"><div class="demo-column"><nav class="navigation" aria-label="Beispiel: Kapitel in Gruppen, aktuelle Gruppe offen"><details class="navigation-group"><summary class="navigation-group-title">Marke</summary><ul class="navigation-list"><li><a href="/marke/logo">Logo</a></li><li><a href="/marke/farben">Farben</a></li><li><a href="/marke/typografie">Typografie</a></li></ul></details><details class="navigation-group" open><summary class="navigation-group-title" aria-current="true">Komponenten</summary><ul class="navigation-list"><li><a href="/komponenten/">Alle Komponenten</a></li><li><a href="/komponenten/link">Link</a></li><li><a href="/komponenten/navigation" aria-current="page">Navigation</a></li></ul></details><details class="navigation-group"><summary class="navigation-group-title">Digital</summary><ul class="navigation-list"><li><a href="/digital/bausteine">Bausteine</a></li><li><a href="/digital/tokens">Design-Tokens</a></li></ul></details></nav></div><div class="demo-column"><nav class="navigation" aria-label="Beispiel: Kapitel in Gruppen, aktuelle Gruppe geschlossen"><details class="navigation-group"><summary class="navigation-group-title">Marke</summary><ul class="navigation-list"><li><a href="/marke/logo">Logo</a></li><li><a href="/marke/farben">Farben</a></li><li><a href="/marke/typografie">Typografie</a></li></ul></details><details class="navigation-group"><summary class="navigation-group-title" aria-current="true">Komponenten</summary><ul class="navigation-list"><li><a href="/komponenten/">Alle Komponenten</a></li><li><a href="/komponenten/link">Link</a></li><li><a href="/komponenten/navigation" aria-current="page">Navigation</a></li></ul></details><details class="navigation-group"><summary class="navigation-group-title">Digital</summary><ul class="navigation-list"><li><a href="/digital/bausteine">Bausteine</a></li><li><a href="/digital/tokens">Design-Tokens</a></li></ul></details></nav></div></div></div><figcaption class="example-caption">Zweimal dieselbe Navigation. Ist die Gruppe mit der aktuellen Seite geschlossen, trägt ihr Titel den Balken.</figcaption></figure>
 
-- Ein Titel öffnet entweder seine Gruppe, oder er ist ein Link, nie beides (Vorschlag). Denn Menschen tippen mal auf die Wörter, mal auf den Winkel und erwarten beide Male dasselbe. In einer Untersuchung trafen 29&#8239;% der Fingertipps die Wörter, obwohl daneben ein Winkel stand.
-- Gibt es zu einer Gruppe eine eigene Seite, ist diese der erste Eintrag der Gruppe (Vorschlag). Dort trägt sie einen eigenen Namen (Vorschlag), etwa „Alle Komponenten“. Stünde in jeder Gruppe „Übersicht“, hätten Links zu verschiedenen Seiten denselben Namen.
-- Die Gruppe mit der aktuellen Seite ist offen, wenn die Seite lädt (Vorschlag). Schließt man diese Gruppe, trägt ihr Titel den Balken (Vorschlag).
-- Mehrere Gruppen dürfen gleichzeitig offen sein (Vorschlag). Anders als in einem Accordion schließt sich keine von selbst. So bleibt die Gruppe mit der aktuellen Seite offen, auch wenn man eine andere öffnet.
-- Der Winkel steht direkt hinter dem letzten Wort, nie am Ende der Zeile (Vorschlag).
-- Der Titel einer Gruppe steht in Semibold, wie jeder Titel, der etwas aufklappt (Vorschlag). So unterscheidet er sich von den Einträgen darunter.
-- Gruppen stehen nur in einer Spalte, nie in einer Zeile (Vorschlag). In einer Zeile müssten sie sich über die Seite legen, und das wäre ein Ausklappmenü.
+- Ein Titel öffnet entweder seine Gruppe, oder er ist ein Link, nie beides. Denn Menschen tippen mal auf die Wörter, mal auf den Winkel und erwarten beide Male dasselbe. In einer Untersuchung trafen 29&#8239;% der Fingertipps die Wörter, obwohl daneben ein Winkel stand.
+- Gibt es zu einer Gruppe eine eigene Seite, ist diese der erste Eintrag der Gruppe. Dort trägt sie einen eigenen Namen, etwa „Alle Komponenten“. Stünde in jeder Gruppe „Übersicht“, hätten Links zu verschiedenen Seiten denselben Namen.
+- Die Gruppe mit der aktuellen Seite ist offen, wenn die Seite lädt. Schließt man diese Gruppe, trägt ihr Titel den Balken.
+- Mehrere Gruppen dürfen gleichzeitig offen sein. Anders als in einem Accordion schließt sich keine von selbst. So bleibt die Gruppe mit der aktuellen Seite offen, auch wenn man eine andere öffnet.
+- Der Winkel steht direkt hinter dem letzten Wort, nie am Ende der Zeile.
+- Der Titel einer Gruppe steht in Semibold, wie jeder Titel, der etwas aufklappt. So unterscheidet er sich von den Einträgen darunter.
+- Gruppen stehen nur in einer Spalte, nie in einer Zeile. In einer Zeile müssten sie sich über die Seite legen, und das wäre ein Ausklappmenü.
 
 ### Auf dieser Seite
 
-Auf langen Seiten führt eine Spalte mit dem Namen „Auf dieser Seite“ zu den Abschnitten (Vorschlag). Sie steht in kleiner Schrift und markiert den Abschnitt, den man gerade liest (Vorschlag).
+Auf langen Seiten führt eine Spalte mit dem Namen „Auf dieser Seite“ zu den Abschnitten. Sie steht in kleiner Schrift und markiert den Abschnitt, den man gerade liest.
 
 <figure class="example"><div class="example-stage"><nav class="navigation navigation-secondary" aria-labelledby="beispiel-auf-dieser-seite"><p class="navigation-title" id="beispiel-auf-dieser-seite"><span class="visually-hidden">Beispiel: </span>Auf dieser Seite</p><ul class="navigation-list"><li><a href="#anatomie">Anatomie</a></li><li><a href="#varianten" aria-current="location">Varianten</a><ul class="navigation-list"><li><a href="#zeile-im-kopf">Zeile im Kopf</a></li><li><a href="#spalte-neben-dem-inhalt">Spalte neben dem Inhalt</a></li></ul></li><li><a href="#verhalten">Verhalten</a></li></ul></nav></div><figcaption class="example-caption">Links zu Abschnitten dieser Seite, zwei davon eine Ebene tiefer. Markiert ist „Varianten“.</figcaption></figure>
 
 ### Zeile im Fuß {#zeile-im-fuss}
 
-Im Fuß stehen die Links zu den Seiten, die jede Website braucht, nebeneinander und in kleiner Schrift (Vorschlag). Hier sind die Links unterstrichen (Vorschlag), weil im Fuß oft auch gewöhnlicher Text steht. Nur der Link zur aktuellen Seite trägt stattdessen den Balken, auch hier unter den Wörtern, und steht in Semibold (Vorschlag). In einem schmalen Fenster stehen die Links untereinander, und der Balken steht vor den Wörtern (Vorschlag).
+Im Fuß stehen die Links zu den Seiten, die jede Website braucht, nebeneinander und in kleiner Schrift. Hier sind die Links unterstrichen, weil im Fuß oft auch gewöhnlicher Text steht. Nur der Link zur aktuellen Seite trägt stattdessen den Balken, auch hier unter den Wörtern, und steht in Semibold. In einem schmalen Fenster stehen die Links untereinander, und der Balken steht vor den Wörtern.
 
 <figure class="example"><div class="example-stage"><div class="band band-emphasis band-without-ring"><div class="page-content example-footer"><nav class="navigation navigation-row navigation-secondary" aria-label="Beispiel: Rechtliches"><ul class="navigation-list"><li><a href="https://digitale-barrierefreiheit.org/legal-notice" aria-current="page">Impressum</a></li><li><a href="https://digitale-barrierefreiheit.org/privacy-policy">Datenschutz</a></li><li><a href="https://digitale-barrierefreiheit.org/accessibility-statement">Erklärung zur Barrierefreiheit</a></li></ul></nav></div></div></div><figcaption class="example-caption">Drei Links in kleiner Schrift auf dem betonten Band. Der Balken markiert die aktuelle Seite.<span class="example-in-contrast-theme"> Im Kontrastmodus entfällt die Fläche.</span><span class="example-on-paper"> Auf Papier ist das Band weiß.</span></figcaption></figure>
 
 ### Sprunglink
 
-Der Sprunglink ist der erste Link jeder Seite (Vorschlag). Er führt an Kopf und Navigation vorbei zum Inhalt. Wer mit der Tastatur arbeitet, muss dann nicht auf jeder Seite alle Einträge durchgehen (Erfolgskriterium 2.4.1). Der Link erscheint erst, wenn man ihn mit der Tabulatortaste erreicht (Vorschlag).
+Der Sprunglink ist der erste Link jeder Seite. Er führt an Kopf und Navigation vorbei zum Inhalt. Wer mit der Tastatur arbeitet, muss dann nicht auf jeder Seite alle Einträge durchgehen (Erfolgskriterium 2.4.1). Der Link erscheint erst, wenn man ihn mit der Tabulatortaste erreicht.
 
 <figure class="example"><div class="example-stage" inert><a class="skip-link demo-focus" href="#inhalt">Zum Inhalt springen</a></div><figcaption class="example-caption">Der Sprunglink mit dem Fokus. Auf einer echten Seite steht er dann oben in der Ecke des Fensters.</figcaption></figure>
 
@@ -115,30 +115,30 @@ Der Sprunglink ist der erste Link jeder Seite (Vorschlag). Er führt an Kopf und
 
 | Maß | Wert |
 | --- | --- |
-| Eintrag in einer Spalte | mindestens 44&#8239;px hoch, so breit wie die Spalte, ohne Abstand zum nächsten (Vorschlag) |
+| Eintrag in einer Spalte | mindestens 44&#8239;px hoch, so breit wie die Spalte, ohne Abstand zum nächsten |
 | Eintrag in einer Zeile | 48&#8239;px hoch, wie ein Aufruf daneben. 8&#8239;px Abstand zum nächsten Eintrag, 16&#8239;px zur nächsten Zeile, mit einem Aufruf 24&#8239;px |
 | Schrift | 18&#8239;px, kleine Schrift 16&#8239;px |
-| Balken | 4&#8239;px stark. In einer Zeile wächst er mit der Schrift, wie die Unterstreichung eines Links (Vorschlag). Dort liegt er 14&#8239;px unter der Linie, auf der die Buchstaben stehen. Auf beiden Seiten ragt er 12&#8239;px über die Wörter hinaus, in Fenstern unter 20&#8239;rem Breite 4&#8239;px. |
-| Platz im Rand vor einer Spalte | mindestens 20&#8239;px (Vorschlag), in Fenstern unter 20&#8239;rem Breite so viel wie am Rand der Seite (Vorschlag D&#8209;092). Der Balken ragt 12&#8239;px weit hinein, der Fokusrahmen 18&#8239;px. |
+| Balken | 4&#8239;px stark. In einer Zeile wächst er mit der Schrift, wie die Unterstreichung eines Links. Dort liegt er 14&#8239;px unter der Linie, auf der die Buchstaben stehen. Auf beiden Seiten ragt er 12&#8239;px über die Wörter hinaus, in Fenstern unter 20&#8239;rem Breite 4&#8239;px. |
+| Platz im Rand vor einer Spalte | mindestens 20&#8239;px, in Fenstern unter 20&#8239;rem Breite so viel wie am Rand der Seite. Der Balken ragt 12&#8239;px weit hinein, der Fokusrahmen 18&#8239;px. |
 | Titel einer Gruppe | so hoch und so breit wie ein Eintrag. Nach einer offenen Gruppe bleiben 16&#8239;px frei. |
-| „Menü“ | 48&#8239;px hoch, mit geraden Ecken (Entscheidung D&#8209;064) und einem Rahmen von 2&#8239;px |
-| Breite, ab der die Einträge eines Menüs und die Links im Fuß nebeneinanderstehen | 40&#8239;rem (Vorschlag), also 640&#8239;px bei normaler Schrift |
+| „Menü“ | 48&#8239;px hoch, mit geraden Ecken und einem Rahmen von 2&#8239;px |
+| Breite, ab der die Einträge eines Menüs und die Links im Fuß nebeneinanderstehen | 40&#8239;rem, also 640&#8239;px bei normaler Schrift |
 
-Alles wächst mit der Schrift, auch die Breite von 40&#8239;rem. Wer die Schrift vergrößert, sieht das „Menü“ deshalb auch in einem breiteren Fenster. Gleich stark bleiben nur die Rahmen und der Balken in einer Spalte. In Fenstern unter 20&#8239;rem Breite wächst auch der Platz im Rand nicht mit der Schrift (Vorschlag D&#8209;092). So haben lange Wörter mehr Platz. Ein langer Name bricht um.
+Alles wächst mit der Schrift, auch die Breite von 40&#8239;rem. Wer die Schrift vergrößert, sieht das „Menü“ deshalb auch in einem breiteren Fenster. Gleich stark bleiben nur die Rahmen und der Balken in einer Spalte. In Fenstern unter 20&#8239;rem Breite wächst auch der Platz im Rand nicht mit der Schrift. So haben lange Wörter mehr Platz. Ein langer Name bricht um.
 
 ## Zustände
 
 | Zustand | Aussehen |
 | --- | --- |
-| Normal | Wörter in der Textfarbe, ohne Unterstreichung (Vorschlag). Im Fuß unterstrichen und in der Farbe von Links, außer beim aktuellen Eintrag (Vorschlag). |
-| Zeiger darüber | Die Wörter bekommen die Farbe, die Links unter dem Zeiger haben, und eine Unterstreichung (Vorschlag), auch beim aktuellen Eintrag. Nur bei Geräten mit Maus. |
+| Normal | Wörter in der Textfarbe, ohne Unterstreichung. Im Fuß unterstrichen und in der Farbe von Links, außer beim aktuellen Eintrag. |
+| Zeiger darüber | Die Wörter bekommen die Farbe, die Links unter dem Zeiger haben, und eine Unterstreichung, auch beim aktuellen Eintrag. Nur bei Geräten mit Maus. |
 | Fokus | Der Fokusrahmen um die ganze Trefferfläche |
-| Aktuell | Ein Balken und Wörter in Semibold (Vorschlag), auch im Fuß. Der Balken ist blau, auf dem betonten Band gelb (Vorschlag). Die Wörter haben die Farbe der Überschriften (Vorschlag). |
-| Besucht | Sieht aus wie jeder andere Eintrag (Entscheidung D&#8209;066). |
-| „Menü“ unter dem Zeiger | Der Rahmen bekommt die Textfarbe und wird nach innen doppelt so breit (Vorschlag), wie bei einem [Dropdown unter dem Zeiger](/komponenten/dropdown#zustande). |
-| Gruppe unter dem Zeiger | Eine Fläche mit einem Hauch der Linkfarbe, wie bei einer [Disclosure unter dem Zeiger](/komponenten/disclosure#zustande) (Vorschlag) |
-| Geschlossene Gruppe mit der aktuellen Seite | Ihr Titel trägt den Balken und hat die Farbe der Überschriften (Vorschlag). |
-| Nicht verfügbar, schreibgeschützt | Gibt es nicht. Eine Seite, die es noch nicht gibt, steht auch nicht in der Navigation. Und ein Link ändert nichts, er führt nur zu seinem Ziel. Auch eine Gruppe lässt sich immer öffnen (Vorschlag). |
+| Aktuell | Ein Balken und Wörter in Semibold, auch im Fuß. Der Balken ist blau, auf dem betonten Band gelb. Die Wörter haben die Farbe der Überschriften. |
+| Besucht | Sieht aus wie jeder andere Eintrag. |
+| „Menü“ unter dem Zeiger | Der Rahmen bekommt die Textfarbe und wird nach innen doppelt so breit, wie bei einem [Dropdown unter dem Zeiger](/komponenten/dropdown#zustande). |
+| Gruppe unter dem Zeiger | Eine Fläche mit einem Hauch der Linkfarbe, wie bei einer [Disclosure unter dem Zeiger](/komponenten/disclosure#zustande) |
+| Geschlossene Gruppe mit der aktuellen Seite | Ihr Titel trägt den Balken und hat die Farbe der Überschriften. |
+| Nicht verfügbar, schreibgeschützt | Gibt es nicht. Eine Seite, die es noch nicht gibt, steht auch nicht in der Navigation. Und ein Link ändert nichts, er führt nur zu seinem Ziel. Auch eine Gruppe lässt sich immer öffnen. |
 
 ### Mauszeiger und Fokus
 
@@ -150,9 +150,9 @@ Alles wächst mit der Schrift, auch die Breite von 40&#8239;rem. Wer die Schrift
 
 Im dunklen Modus sind die Einträge hellgrau und der aktuelle fast weiß, mit einem hellblauen Balken.
 
-In den Kontrastmodi von Windows haben die Einträge die Systemfarbe für Links. Nur der aktuelle trägt einen Balken, in der Textfarbe des Systems. Auch „Menü“ und die Titel der Gruppen haben die Farbe für Links (Vorschlag), denn ein Klick darauf bewirkt etwas. Unter dem Zeiger bekommt der Titel einer Gruppe einen Rahmen von 2&#8239;px in der Hervorhebungsfarbe (Vorschlag). Der Rahmen von „Menü“ nimmt diese Farbe an und wird doppelt so breit (Vorschlag).
+In den Kontrastmodi von Windows haben die Einträge die Systemfarbe für Links. Nur der aktuelle trägt einen Balken, in der Textfarbe des Systems. Auch „Menü“ und die Titel der Gruppen haben die Farbe für Links, denn ein Klick darauf bewirkt etwas. Unter dem Zeiger bekommt der Titel einer Gruppe einen Rahmen von 2&#8239;px in der Hervorhebungsfarbe. Der Rahmen von „Menü“ nimmt diese Farbe an und wird doppelt so breit.
 
-Auf Papier fehlen Navigationen und Sprunglink (Vorschlag). Nur die Beispiele dieser Seite werden gedruckt.
+Auf Papier fehlen Navigationen und Sprunglink. Nur die Beispiele dieser Seite werden gedruckt.
 
 ## Verhalten
 
@@ -163,15 +163,15 @@ Auf Papier fehlen Navigationen und Sprunglink (Vorschlag). Nur die Beispiele die
 | Leertaste | Auf „Menü“ oder dem Titel einer Gruppe öffnet oder schließt sie das Menü oder die Gruppe. |
 
 - Die Einträge haben auf jeder Seite dieselben Namen und dieselbe Reihenfolge, und die Navigation steht immer an derselben Stelle (Erfolgskriterium 3.2.3).
-- Ein offenes Menü bleibt offen, bis man es mit „Menü“ schließt oder eine andere Seite öffnet (Vorschlag). Ein Klick daneben und die Escape-Taste ändern nichts (Vorschlag), denn das Menü verdeckt nichts.
-- Nach dem Öffnen bleibt der Fokus auf „Menü“ (Vorschlag). Die Tabulatortaste führt dann zum ersten Eintrag.
-- Manche Websites tauschen beim Klick auf einen Link nur den Inhalt aus, statt die ganze Seite neu zu laden. Auch dort ist das Menü nach dem Klick wieder geschlossen (Vorschlag). Der Fokus steht auf der Überschrift der neuen Seite (Vorschlag). So lesen Screenreader die Überschrift vor, und die Tabulatortaste geht von dort weiter. Auch der Titel im Tab des Browsers wechselt (Erfolgskriterium 2.4.2).
-- „Zurück“ führt auf einer solchen Website an die Stelle, an der man war (Vorschlag). War das Menü offen, ist es wieder offen, und der Fokus steht auf dem Link, dem man gefolgt ist (Vorschlag).
-- Führt ein Eintrag zu einem Abschnitt derselben Seite, bleibt das Menü offen (Vorschlag). Sonst würde der Abschnitt beim Schließen nach oben rutschen.
-- „Auf dieser Seite“ markiert den Abschnitt, dessen Überschrift zuletzt im oberen Drittel des Fensters angekommen ist (Vorschlag). Am Ende der Seite ist immer der letzte Abschnitt markiert (Vorschlag).
-- Der Kopf scrollt mit der Seite weg (Vorschlag). Bliebe er stehen, würde er auf einem stark vergrößerten Bildschirm viel verdecken, auch Links mit dem Fokus. Eine Spalte neben dem Text darf stehen bleiben (Vorschlag). Ist sie höher als das Fenster, muss sie selbst scrollen (Vorschlag). Sonst sieht man ihre letzten Einträge nicht, auch nicht den mit dem Fokus.
-- Eine Linie am oberen oder unteren Rand dieser Spalte zeigt, dass dort noch Einträge folgen (Vorschlag). Der aktuelle Eintrag ist zu sehen, wenn die Seite lädt (Vorschlag). Auch der Eintrag mit dem Fokus ist immer ganz zu sehen (Vorschlag).
-- Wird der Platz knapp, etwa weil jemand die Seite vergrößert oder ein Tablet dreht, verschwinden die Einträge wieder unter „Menü“. Der Text unter der Navigation verrutscht dabei nicht (Vorschlag). Steht der Fokus gerade in der Navigation, bleibt sie offen (Vorschlag). Sonst ginge er verloren.
+- Ein offenes Menü bleibt offen, bis man es mit „Menü“ schließt oder eine andere Seite öffnet. Ein Klick daneben und die Escape-Taste ändern nichts, denn das Menü verdeckt nichts.
+- Nach dem Öffnen bleibt der Fokus auf „Menü“. Die Tabulatortaste führt dann zum ersten Eintrag.
+- Manche Websites tauschen beim Klick auf einen Link nur den Inhalt aus, statt die ganze Seite neu zu laden. Auch dort ist das Menü nach dem Klick wieder geschlossen. Der Fokus steht auf der Überschrift der neuen Seite. So lesen Screenreader die Überschrift vor, und die Tabulatortaste geht von dort weiter. Auch der Titel im Tab des Browsers wechselt (Erfolgskriterium 2.4.2).
+- „Zurück“ führt auf einer solchen Website an die Stelle, an der man war. War das Menü offen, ist es wieder offen, und der Fokus steht auf dem Link, dem man gefolgt ist.
+- Führt ein Eintrag zu einem Abschnitt derselben Seite, bleibt das Menü offen. Sonst würde der Abschnitt beim Schließen nach oben rutschen.
+- „Auf dieser Seite“ markiert den Abschnitt, dessen Überschrift zuletzt im oberen Drittel des Fensters angekommen ist. Am Ende der Seite ist immer der letzte Abschnitt markiert.
+- Der Kopf scrollt mit der Seite weg. Bliebe er stehen, würde er auf einem stark vergrößerten Bildschirm viel verdecken, auch Links mit dem Fokus. Eine Spalte neben dem Text darf stehen bleiben. Ist sie höher als das Fenster, muss sie selbst scrollen. Sonst sieht man ihre letzten Einträge nicht, auch nicht den mit dem Fokus.
+- Eine Linie am oberen oder unteren Rand dieser Spalte zeigt, dass dort noch Einträge folgen. Der aktuelle Eintrag ist zu sehen, wenn die Seite lädt. Auch der Eintrag mit dem Fokus ist immer ganz zu sehen.
+- Wird der Platz knapp, etwa weil jemand die Seite vergrößert oder ein Tablet dreht, verschwinden die Einträge wieder unter „Menü“. Der Text unter der Navigation verrutscht dabei nicht. Steht der Fokus gerade in der Navigation, bleibt sie offen. Sonst ginge er verloren.
 
 Wo die Spalte neben dem Text steht und ab welcher Fensterbreite, beschreiben wir später in einem Kapitel über Layouts.
 
@@ -180,12 +180,12 @@ Wo die Spalte neben dem Text steht und ab welcher Fensterbreite, beschreiben wir
 ### Name, Rolle und Zustand
 
 - Jede Navigation ist ein `<nav>` mit einem eigenen Namen. Er steht in `aria-label`, oder `aria-labelledby` verweist auf den sichtbaren Titel. Mit einem Screenreader kann man direkt zu jeder Navigation springen und hört dabei ihren Namen.
-- Der Name kommt ohne das Wort „Navigation“ aus (Vorschlag): „Bereiche“, „Kapitel“, „Rechtliches“. Screenreader sagen „Navigation“ selbst dazu.
+- Der Name kommt ohne das Wort „Navigation“ aus: „Bereiche“, „Kapitel“, „Rechtliches“. Screenreader sagen „Navigation“ selbst dazu.
 - Die Einträge sind eine Liste (`<ul>`). So sagen Screenreader, wie viele es sind. Ein `role="list"` braucht sie hier nicht: In einem `<nav>` meldet Safari sie auch ohne Punkte als Liste.
 - Der aktuelle Eintrag bekommt `aria-current`: `page` für die Seite selbst, `true` für den Bereich, in dem sie liegt, und `location` für den Abschnitt, den man liest. NVDA sagt dann „Aktuelle Seite“, „Aktuell“ oder „Aktueller Speicherort“.
-- In jeder Navigation ist höchstens ein Eintrag markiert (Vorschlag), nämlich der genaueste.
-- Auch der Titel der Gruppe mit der aktuellen Seite bekommt `aria-current="true"` (Vorschlag). So erfahren Screenreader auch bei einer geschlossenen Gruppe, dass die aktuelle Seite darin liegt.
-- Auch der aktuelle Eintrag ist ein Link (Vorschlag). So findet man ihn mit der Tabulatortaste und in der Liste der Links, die Screenreader anbieten.
+- In jeder Navigation ist höchstens ein Eintrag markiert, nämlich der genaueste.
+- Auch der Titel der Gruppe mit der aktuellen Seite bekommt `aria-current="true"`. So erfahren Screenreader auch bei einer geschlossenen Gruppe, dass die aktuelle Seite darin liegt.
+- Auch der aktuelle Eintrag ist ein Link. So findet man ihn mit der Tabulatortaste und in der Liste der Links, die Screenreader anbieten.
 - „Menü“ und die Titel der Gruppen sind im HTML ein `<summary>`. Screenreader erfahren, ob das Menü oder die Gruppe offen ist (siehe [Rolle und Zustand einer Disclosure](/komponenten/disclosure#name-rolle-und-zustand)).
 - `role="menu"` gehört nicht in eine Navigation. Screenreader erwarten damit ein Menü wie in einem Programm, mit anderen Tasten.
 
@@ -193,7 +193,7 @@ Wo die Spalte neben dem Text steht und ab welcher Fensterbreite, beschreiben wir
 
 Jeder Eintrag ist eine Trefferfläche von mindestens 44&#8239;×&#8239;44&#8239;px (Erfolgskriterium 2.5.5), auch in kleiner Schrift.
 
-In einer Spalte stoßen die Einträge aneinander, ohne die 8&#8239;px Abstand aus [Prinzip&nbsp;5](/marke/prinzipien#_5-leicht-zu-treffen-fur-jede-hand) (Vorschlag). Das ist vertretbar, denn jeder Eintrag ist so breit wie die Spalte und lässt sich leicht treffen. Wer trotzdem den falschen erwischt, kommt mit dem Button „Zurück“ des Browsers wieder her.
+In einer Spalte stoßen die Einträge aneinander, ohne die 8&#8239;px Abstand aus [Prinzip&nbsp;5](/marke/prinzipien#_5-leicht-zu-treffen-fur-jede-hand). Das ist vertretbar, denn jeder Eintrag ist so breit wie die Spalte und lässt sich leicht treffen. Wer trotzdem den falschen erwischt, kommt mit dem Button „Zurück“ des Browsers wieder her.
 
 ### Kontraste
 
@@ -222,10 +222,10 @@ WCAG&nbsp;2.2: 1.3.1 Info und Beziehungen, 1.4.1 Benutzung von Farbe, 1.4.6 Kont
 
 ## Inhaltliche Richtlinien
 
-- Ein Eintrag heißt wie die Seite, zu der er führt, oder trägt eine Kurzform ihres Titels (Vorschlag). So merkt man, dass man richtig ist. Nur die eigene Seite einer Gruppe heißt dort anders (Vorschlag), etwa „Alle Komponenten“.
-- Ein Eintrag hat ein bis drei Wörter (Vorschlag): „Farben“, nicht „Alles über unsere Farben“.
-- Zuerst kommt, was die meisten suchen (Vorschlag).
-- Auf Websites stehen vor den Einträgen keine Symbole (Vorschlag). Die Wörter genügen, und Symbole brauchen Platz.
+- Ein Eintrag heißt wie die Seite, zu der er führt, oder trägt eine Kurzform ihres Titels. So merkt man, dass man richtig ist. Nur die eigene Seite einer Gruppe heißt dort anders, etwa „Alle Komponenten“.
+- Ein Eintrag hat ein bis drei Wörter: „Farben“, nicht „Alles über unsere Farben“.
+- Zuerst kommt, was die meisten suchen.
+- Auf Websites stehen vor den Einträgen keine Symbole. Die Wörter genügen, und Symbole brauchen Platz.
 - Führt ein Eintrag zu einer anderen Website oder in einen geschützten Bereich, trägt er das Symbol dafür, wie [jeder andere Link](/komponenten/link#varianten).
 - Zu jeder Seite führt neben der Navigation ein zweiter Weg, etwa eine Suche oder eine Seitenübersicht (Erfolgskriterium 2.4.5).
 
@@ -235,9 +235,9 @@ WCAG&nbsp;2.2: 1.3.1 Info und Beziehungen, 1.4.1 Benutzung von Farbe, 1.4.6 Kont
 | --- | --- |
 | Ein Klick auf einen Bereich führt zu dessen Seite. Dort stehen die Unterseiten als Liste. | Unter dem Mauszeiger klappt ein Untermenü auf. |
 | Das Wort „Menü“ | Drei Striche ohne Wort |
-| Vier Bereiche, die immer zu sehen sind (Vorschlag) | Vier Bereiche, versteckt unter „Menü“ |
-| Der aktuelle Eintrag mit Balken und in Semibold (Vorschlag) | Der aktuelle Eintrag nur in einer anderen Farbe |
-| Das offene Menü schiebt die Seite nach unten (Vorschlag). | Das offene Menü liegt über der Seite und verdeckt sie. |
+| Vier Bereiche, die immer zu sehen sind | Vier Bereiche, versteckt unter „Menü“ |
+| Der aktuelle Eintrag mit Balken und in Semibold | Der aktuelle Eintrag nur in einer anderen Farbe |
+| Das offene Menü schiebt die Seite nach unten. | Das offene Menü liegt über der Seite und verdeckt sie. |
 
 ## Schnittstelle: CSS-Klassen
 
@@ -245,7 +245,7 @@ Die Klassen liegen im Paket `@digitale-barrierefreiheit/css`.
 
 | Klasse oder Attribut | Wirkung |
 | --- | --- |
-| `.navigation` | Auf `<nav>`: die Einträge stehen untereinander. Balken und Fokusrahmen ragen in den Rand. Dort bleibt mindestens so viel frei wie am Rand der Seite auf dem Smartphone (Vorschlag D&#8209;092, siehe [Seitenbreite](/digital/bausteine#seitenbreite-page-content)). |
+| `.navigation` | Auf `<nav>`: die Einträge stehen untereinander. Balken und Fokusrahmen ragen in den Rand. Dort bleibt mindestens so viel frei wie am Rand der Seite auf dem Smartphone (siehe [Seitenbreite](/digital/bausteine#seitenbreite-page-content)). |
 | `.navigation-row` | Zusammen mit `.navigation`: die Einträge stehen nebeneinander. |
 | `.navigation-secondary` | Zusammen mit `.navigation`: kleine Schrift. Zusammen mit `.navigation-row` sind die Links unterstrichen, bis auf den aktuellen, und stehen in einem schmalen Fenster untereinander. |
 | `.navigation-list` | Auf `<ul>`: die Einträge. Eine Liste in einer Liste ist eingerückt. |
@@ -281,7 +281,7 @@ Die Klassen liegen im Paket `@digitale-barrierefreiheit/css`.
 <main id="inhalt" tabindex="-1">…</main>
 ```
 
-Bis zu vier Bereiche brauchen kein Menü (Vorschlag). Dann steht die Liste direkt im `<nav>`:
+Bis zu vier Bereiche brauchen kein Menü. Dann steht die Liste direkt im `<nav>`:
 
 ```html
 <nav class="navigation navigation-row"
@@ -334,7 +334,7 @@ Eine Spalte mit Gruppen:
 
 ### Navigation neben dem Logo
 
-Neben dem Logo nimmt die Navigation den Rest der Zeile. Reicht der nicht, rutscht sie unter das Logo (Vorschlag):
+Neben dem Logo nimmt die Navigation den Rest der Zeile. Reicht der nicht, rutscht sie unter das Logo:
 
 ```css
 @layer components {
@@ -352,7 +352,7 @@ Neben dem Logo nimmt die Navigation den Rest der Zeile. Reicht der nicht, rutsch
 
 ### Spalte, die stehen bleibt
 
-Eine Spalte, die beim Scrollen neben dem Text stehen bleibt, bekommt in deinem CSS `@apply navigation-beside` (Vorschlag). Im Beispiel steht sie im HTML direkt vor dem `<main>`:
+Eine Spalte, die beim Scrollen neben dem Text stehen bleibt, bekommt in deinem CSS `@apply navigation-beside`. Im Beispiel steht sie im HTML direkt vor dem `<main>`:
 
 ```css
 @layer components {
@@ -364,15 +364,15 @@ Eine Spalte, die beim Scrollen neben dem Text stehen bleibt, bekommt in deinem C
 
 `lg` ist die Fensterbreite, ab der dein Layout die Spalte neben den Text stellt, hier 64&#8239;rem. Ab dieser Breite gilt:
 
-- Die Spalte ist höchstens so hoch wie das Fenster und scrollt selbst (Vorschlag).
+- Die Spalte ist höchstens so hoch wie das Fenster und scrollt selbst.
 - Ein Menü in der Spalte ist immer offen, und sein Titel fehlt.
 - Neben den Einträgen ist Platz für den Balken und den Fokusrahmen. Eine Spalte, die selbst scrollt, schneidet sonst beide ab.
-- Eine Linie am oberen oder unteren Rand zeigt, dass dort noch Einträge folgen (Vorschlag).
+- Eine Linie am oberen oder unteren Rand zeigt, dass dort noch Einträge folgen.
 
 Passen nicht immer alle Einträge ins Fenster, etwa auf einem kleinen Bildschirm, brauchst du außerdem ein Skript. Es hat zwei Aufgaben:
 
-- Es zeigt den aktuellen Eintrag, wenn die Seite lädt (Vorschlag). Oben auf der Seite beginnt die Spalte erst unter dem Kopf. Deshalb reicht sie unten über das Fenster hinaus, und ihre letzten Einträge lassen sich nicht ins Fenster scrollen. Das Skript misst, um wie viel die Spalte am Anfang der Seite tiefer steht als später beim Scrollen. Diesen Wert schreibt es in `--dbf-list-room`. So viel Platz bekommt die Spalte an ihrem Ende (Vorschlag). Danach scrollt das Skript die Spalte zum aktuellen Eintrag. Die Seite bewegt sich dabei nicht.
-- Es sorgt dafür, dass der Eintrag mit dem Fokus ganz zu sehen ist (Vorschlag). Firefox schneidet einen solchen Eintrag am Rand der Spalte sonst manchmal ab. Erreicht jemand mit der Tastatur einen Eintrag (`:focus-visible`), ruft das Skript für diesen Eintrag `scrollIntoView({ block: 'nearest' })` auf. Bei einem Klick scrollt das Skript die Spalte nicht (Vorschlag). Sonst rutscht der Eintrag unter dem Mauszeiger weg, und der Klick geht verloren.
+- Es zeigt den aktuellen Eintrag, wenn die Seite lädt. Oben auf der Seite beginnt die Spalte erst unter dem Kopf. Deshalb reicht sie unten über das Fenster hinaus, und ihre letzten Einträge lassen sich nicht ins Fenster scrollen. Das Skript misst, um wie viel die Spalte am Anfang der Seite tiefer steht als später beim Scrollen. Diesen Wert schreibt es in `--dbf-list-room`. So viel Platz bekommt die Spalte an ihrem Ende. Danach scrollt das Skript die Spalte zum aktuellen Eintrag. Die Seite bewegt sich dabei nicht.
+- Es sorgt dafür, dass der Eintrag mit dem Fokus ganz zu sehen ist. Firefox schneidet einen solchen Eintrag am Rand der Spalte sonst manchmal ab. Erreicht jemand mit der Tastatur einen Eintrag (`:focus-visible`), ruft das Skript für diesen Eintrag `scrollIntoView({ block: 'nearest' })` auf. Bei einem Klick scrollt das Skript die Spalte nicht. Sonst rutscht der Eintrag unter dem Mauszeiger weg, und der Klick geht verloren.
 
 Steht um das `<nav>` noch ein Element, das so hoch ist wie der Text, gibst du diesem Element `overflow-anchor: none`. Sonst kann ein Link zu einem Abschnitt an der falschen Stelle enden.
 
@@ -380,7 +380,7 @@ Steht um das `<nav>` noch ein Element, das so hoch ist wie der Text, gibst du di
 
 In einer breiten Zeile fehlt dem Menü das Attribut `open`, obwohl man die Einträge sieht. Die Engine von Safari, also der Teil, der die Seiten darstellt, meldet Screenreadern das Menü dann als geschlossen. Programme wie axe, die eine Seite auf Barrieren prüfen, halten die Einträge für versteckt.
 
-Das folgende Skript setzt das Attribut und dazu `data-has-room` (Vorschlag). Zu sehen ist davon nichts. In einer schmalen Zeile lässt es ein geöffnetes Menü offen. Wird die Zeile schmal, während der Fokus auf einem Eintrag steht, öffnet es das Menü und bringt den Eintrag ins Fenster.
+Das folgende Skript setzt das Attribut und dazu `data-has-room`. Zu sehen ist davon nichts. In einer schmalen Zeile lässt es ein geöffnetes Menü offen. Wird die Zeile schmal, während der Fokus auf einem Eintrag steht, öffnet es das Menü und bringt den Eintrag ins Fenster.
 
 ```js
 const titles = document.querySelectorAll(
@@ -502,32 +502,32 @@ defineSlots<{ default?(): unknown }>()
 
 | Name | Art | Typ | Standard | Beschreibung |
 | --- | --- | --- | --- | --- |
-| `label` | Prop der Navigation | `string` | – | Pflicht. Der Name der Navigation für Screenreader, ohne das Wort „Navigation“ (Vorschlag) |
+| `label` | Prop der Navigation | `string` | – | Pflicht. Der Name der Navigation für Screenreader, ohne das Wort „Navigation“ |
 | `row` | Prop der Navigation | `boolean` | `false` | Mit `true` stehen die Einträge nebeneinander. |
 | `secondary` | Prop der Navigation | `boolean` | `false` | Kleine Schrift, für die Spalte neben dem Text, für „Auf dieser Seite“ und für den Fuß |
 | `menuTitle` | Prop der Navigation | `string` | – | Der Titel, unter dem die Einträge stehen, wenn wenig Platz ist, etwa „Menü“. Ohne ihn sind sie immer zu sehen. |
 | `title` | Prop der Liste | `string` | – | Der Zwischentitel. Die Liste ist mit ihm verbunden. |
 | `title` | Prop der Gruppe | `string` | – | Pflicht. Der Titel, der die Gruppe öffnet und schließt |
-| `v-model:open` | Model der Gruppe | `boolean` | – | Ob die Gruppe offen ist. Ohne `v-model` öffnet sich die Gruppe mit der aktuellen Seite von selbst (Vorschlag). Öffnet der Browser eine Gruppe, etwa bei einer Suche mit Strg+F, folgt das Model (Vorschlag). |
+| `v-model:open` | Model der Gruppe | `boolean` | – | Ob die Gruppe offen ist. Ohne `v-model` öffnet sich die Gruppe mit der aktuellen Seite von selbst. Öffnet der Browser eine Gruppe, etwa bei einer Suche mit Strg+F, folgt das Model. |
 | `to` | Prop des Links und des Sprunglinks | `string` | – | Pflicht. Das Ziel: ein Pfad, eine Adresse oder ein Abschnitt, etwa `#inhalt` |
 | `current` | Prop des Links | `'page' \| 'area' \| 'section' \| 'none'` | – | Setzt `aria-current` auf `page`, `true` oder `location`; mit `none` fehlt es. Ohne Angabe erkennt die Komponente den aktuellen Eintrag selbst. |
-| `signInRequired` | Prop des Links | `boolean` | `false` | Macht den Eintrag zum Link in einen geschützten Bereich (Entscheidung D&#8209;070), wie bei [`DbfLink`](/komponenten/link#schnittstelle-vue-und-nuxt). |
-| `default` | Slot aller Teile | – | – | Die Listen, Gruppen oder Links. Beim Link und beim Sprunglink der Text. Ist er beim Sprunglink leer, steht dort „Zum Inhalt springen“. Als letzter Eintrag einer Liste darf auch ein `<li>` mit einem [`DbfCallToAction`](/komponenten/button#schnittstelle-vue-und-nuxt) stehen (Vorschlag). |
+| `signInRequired` | Prop des Links | `boolean` | `false` | Macht den Eintrag zum Link in einen geschützten Bereich, wie bei [`DbfLink`](/komponenten/link#schnittstelle-vue-und-nuxt). |
+| `default` | Slot aller Teile | – | – | Die Listen, Gruppen oder Links. Beim Link und beim Sprunglink der Text. Ist er beim Sprunglink leer, steht dort „Zum Inhalt springen“. Als letzter Eintrag einer Liste darf auch ein `<li>` mit einem [`DbfCallToAction`](/komponenten/button#schnittstelle-vue-und-nuxt) stehen. |
 | `children` | Slot des Links | – | – | Links eine Ebene tiefer, in einer eigenen Liste |
 
-`DbfNavigation` rendert ein `<nav>`, `DbfNavigationLink` ein `<li>` mit einem [`DbfLink`](/komponenten/link#schnittstelle-vue-und-nuxt). Der Server liefert die Navigation schon mit dem markierten Eintrag und der offenen Gruppe aus (Vorschlag). So funktioniert sie, bevor die Skripte geladen sind.
+`DbfNavigation` rendert ein `<nav>`, `DbfNavigationLink` ein `<li>` mit einem [`DbfLink`](/komponenten/link#schnittstelle-vue-und-nuxt). Der Server liefert die Navigation schon mit dem markierten Eintrag und der offenen Gruppe aus. So funktioniert sie, bevor die Skripte geladen sind.
 
-Die Skripte schreibt, wer die Bibliothek baut (Entscheidung D&#8209;083). Sie tun Folgendes:
+Die Skripte sind Teil der Komponentenbibliothek. Sie tun Folgendes:
 
-- Sie markieren den aktuellen Eintrag (Vorschlag): den Link zur aktuellen Seite, sonst den Bereich, mit dem ihre Adresse beginnt, etwa `/komponenten/`. Passen mehrere, gilt der genaueste (Vorschlag). Die Startseite ist dabei kein Bereich (Vorschlag), denn mit `/` beginnt jede Adresse.
-- Führen die Links zu Abschnitten der Seite, markieren die Skripte den Link zu dem Abschnitt, den man gerade liest (Vorschlag).
-- Sie setzen `aria-current="true"` auch auf den Titel der Gruppe mit der aktuellen Seite (Vorschlag).
-- Nach einem Seitenwechsel ohne Neuladen schließen sie das Menü und setzen den Fokus auf die `<h1>` der neuen Seite (Vorschlag). Führt der Link zu einem Abschnitt der neuen Seite, steht der Fokus auf dessen Überschrift (Vorschlag).
-- Nach „Zurück“ öffnen sie das Menü wieder, wenn es offen war, und setzen den Fokus auf den Link, dem man gefolgt ist (Vorschlag). Ist dieser Link nicht im Fenster, bekommt die erste Überschrift im Fenster den Fokus (Vorschlag). Ist auch keine Überschrift zu sehen, bekommt ihn der erste andere Text (Vorschlag). Die Seite scrollt dabei nicht (Vorschlag). Eine Spalte, die selbst scrollt, steht wieder da, wo man sie verlassen hat (Vorschlag).
-- In einer Spalte, die neben dem Text stehen bleibt, sorgen sie dafür, dass der aktuelle Eintrag und der mit dem Fokus ganz zu sehen sind (Vorschlag). Wie das geht, steht unter [Spalte, die stehen bleibt](#spalte-die-stehen-bleibt).
-- Sie setzen `open` und `data-has-room`, solange eine breite Zeile die Einträge ohne „Menü“ zeigt (Vorschlag). Wird die Zeile schmal, behalten sie den Fokus (Vorschlag). Beides macht das Skript für [Websites ohne Vue](#skript-fur-websites-ohne-vue) ebenso.
+- Sie markieren den aktuellen Eintrag: den Link zur aktuellen Seite, sonst den Bereich, mit dem ihre Adresse beginnt, etwa `/komponenten/`. Passen mehrere, gilt der genaueste. Die Startseite ist dabei kein Bereich, denn mit `/` beginnt jede Adresse.
+- Führen die Links zu Abschnitten der Seite, markieren die Skripte den Link zu dem Abschnitt, den man gerade liest.
+- Sie setzen `aria-current="true"` auch auf den Titel der Gruppe mit der aktuellen Seite.
+- Nach einem Seitenwechsel ohne Neuladen schließen sie das Menü und setzen den Fokus auf die `<h1>` der neuen Seite. Führt der Link zu einem Abschnitt der neuen Seite, steht der Fokus auf dessen Überschrift.
+- Nach „Zurück“ öffnen sie das Menü wieder, wenn es offen war, und setzen den Fokus auf den Link, dem man gefolgt ist. Ist dieser Link nicht im Fenster, bekommt die erste Überschrift im Fenster den Fokus. Ist auch keine Überschrift zu sehen, bekommt ihn der erste andere Text. Die Seite scrollt dabei nicht. Eine Spalte, die selbst scrollt, steht wieder da, wo man sie verlassen hat.
+- In einer Spalte, die neben dem Text stehen bleibt, sorgen sie dafür, dass der aktuelle Eintrag und der mit dem Fokus ganz zu sehen sind. Wie das geht, steht unter [Spalte, die stehen bleibt](#spalte-die-stehen-bleibt).
+- Sie setzen `open` und `data-has-room`, solange eine breite Zeile die Einträge ohne „Menü“ zeigt. Wird die Zeile schmal, behalten sie den Fokus. Beides macht das Skript für [Websites ohne Vue](#skript-fur-websites-ohne-vue) ebenso.
 
-Beim Entwickeln warnt die Komponente in drei Fällen (Vorschlag):
+Beim Entwickeln warnt die Komponente in drei Fällen:
 
 - `label` fehlt.
 - Eine Gruppe steht in einer Zeile.
@@ -570,12 +570,12 @@ DbfNavigation(
 
 <figure class="example"><div class="example-stage"><picture><source srcset="/android/navigation-tablet_dark.png" media="screen and (prefers-color-scheme: dark)"><img src="/android/navigation-tablet_light.png" alt="Links eine Leiste mit Start, Termine und Kontakt, „Termine“ ist markiert" width="1024" height="400"></picture></div><figcaption class="example-caption">Dasselbe Beispiel auf einem Tablet. Die Leiste liegt an der Seite.</figcaption></figure>
 
-- In einer App führt die Navigation zu drei bis fünf gleich wichtigen Bereichen (Vorschlag). So empfiehlt es Material&nbsp;3.
-- Grundlage ist `NavigationSuiteScaffold`. In einem schmalen Fenster liegt die Leiste am unteren Rand (`NavigationSuiteType.NavigationBar`), in einem breiten an der Seite (`NavigationSuiteType.NavigationRail`). Breit ist ein Fenster ab 640&#8239;dp (Vorschlag D&#8209;086). Bei großer Schrift muss es breiter sein. In einem niedrigen Fenster, etwa auf einem Smartphone im Querformat, bleibt die Leiste unten, wie Material&nbsp;3 es empfiehlt.
-- Jeder Bereich hat ein Symbol und ein Wort, und das Wort ist immer zu sehen (Vorschlag). Bei großer Schrift ist jeder Bereich so breit wie sein längstes Wort. Passen dann nicht alle auf den Bildschirm, scrollt die Leiste (Vorschlag D&#8209;086). Die Symbole der Bereiche kommen aus [unserem Satz](/marke/symbole#in-apps), nicht vom System (Vorschlag).
-- Der aktuelle Bereich hat eine Fläche in `selected` hinter dem Symbol, das Symbol steht in `onSelected` und das Wort in Semibold (Vorschlag).
+- In einer App führt die Navigation zu drei bis fünf gleich wichtigen Bereichen. So empfiehlt es Material&nbsp;3.
+- Grundlage ist `NavigationSuiteScaffold`. In einem schmalen Fenster liegt die Leiste am unteren Rand (`NavigationSuiteType.NavigationBar`), in einem breiten an der Seite (`NavigationSuiteType.NavigationRail`). Breit ist ein Fenster ab 640&#8239;dp. Bei großer Schrift muss es breiter sein. In einem niedrigen Fenster, etwa auf einem Smartphone im Querformat, bleibt die Leiste unten, wie Material&nbsp;3 es empfiehlt.
+- Jeder Bereich hat ein Symbol und ein Wort, und das Wort ist immer zu sehen. Bei großer Schrift ist jeder Bereich so breit wie sein längstes Wort. Passen dann nicht alle auf den Bildschirm, scrollt die Leiste. Die Symbole der Bereiche kommen aus [unserem Satz](/marke/symbole#in-apps), nicht vom System.
+- Der aktuelle Bereich hat eine Fläche in `selected` hinter dem Symbol, das Symbol steht in `onSelected` und das Wort in Semibold.
 - TalkBack erfährt von Material, welcher Bereich ausgewählt ist. Wie es das ansagt, ist auf einem Gerät noch zu prüfen.
-- Die Seiten eines Bereichs zeigt die App als Liste mit Zeilen von mindestens 48&#8239;dp Höhe (`DbfTokens.Sizes.targetAndroid`), nicht als zweite Leiste (Vorschlag).
+- Die Seiten eines Bereichs zeigt die App als Liste mit Zeilen von mindestens 48&#8239;dp Höhe (`DbfTokens.Sizes.targetAndroid`), nicht als zweite Leiste.
 
 ## Schnittstelle: SwiftUI
 
@@ -614,13 +614,13 @@ DbfNavigation(
 ```
 
 - Grundlage ist `TabView` mit einem `Tab` für jeden Bereich. Auf dem iPhone liegt die Tab-Leiste unten, auf dem iPad oben. Dort lässt sie sich in eine Seitenleiste verwandeln (`.tabViewStyle(.sidebarAdaptable)`).
-- Drei bis fünf Bereiche, jeder mit einem Wort und einem Symbol aus unserem Satz (Vorschlag). Passen nicht alle in die Leiste, versteckt iOS die übrigen unter „Mehr“. Apple rät, das zu vermeiden.
-- Ist der Wert von `selection` keiner der Bereiche, erscheint der erste (Vorschlag). Beim Entwickeln warnt die Komponente davor.
-- Die Tab-Leiste bleibt immer sichtbar (Vorschlag), auch auf tieferen Seiten eines Bereichs.
+- Drei bis fünf Bereiche, jeder mit einem Wort und einem Symbol aus unserem Satz. Passen nicht alle in die Leiste, versteckt iOS die übrigen unter „Mehr“. Apple rät, das zu vermeiden.
+- Ist der Wert von `selection` keiner der Bereiche, erscheint der erste. Beim Entwickeln warnt die Komponente davor.
+- Die Tab-Leiste bleibt immer sichtbar, auch auf tieferen Seiten eines Bereichs.
 - Die Wörter in der Leiste wachsen nicht mit <span lang="en">Dynamic Type</span>. Bei sehr großer Schrift zeigt iOS einen Tab groß an, solange man ihn gedrückt hält. Auf einem Gerät ist das noch zu prüfen.
-- Der aktuelle Bereich steht in der Farbe `link` (Vorschlag), gesetzt mit `.tint()`. Das Material der Leiste bestimmt iOS.
+- Der aktuelle Bereich steht in der Farbe `link`, gesetzt mit `.tint()`. Das Material der Leiste bestimmt iOS.
 - VoiceOver erfährt von `TabView`, welcher Tab ausgewählt ist. Wie es das ansagt, ist auf einem Gerät noch zu prüfen.
-- Die Seiten eines Bereichs zeigt die App in einem `NavigationStack` als `List` (Vorschlag).
+- Die Seiten eines Bereichs zeigt die App in einem `NavigationStack` als `List`.
 
 ## Verwendete Design-Tokens
 
@@ -646,6 +646,7 @@ DbfNavigation(
 - [Disclosure](/komponenten/disclosure){lang=en} – klappt Text auf statt Links
 - [Tabs](/komponenten/tabs) – wechseln zwischen Abschnitten an derselben Stelle
 - [Pagination](/komponenten/pagination){lang=en} – führt Seite für Seite durch eine lange Liste
+- [Tree](/komponenten/tree){lang=en} – für Links auf mehreren Ebenen, etwa Dateien in Ordnern
 - [Alle Komponenten](/komponenten/) – Übersicht mit dem Status jeder Komponente
 
 ## Quellen

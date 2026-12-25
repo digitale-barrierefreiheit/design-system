@@ -14,6 +14,7 @@ import { expect, test } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 import { TEXT_SPACING } from './reader-settings'
 import { ROUTES } from './routes'
+import { untilScriptsHaveRun } from './samples'
 
 /** Screen widths: wide and the narrowest supported (400 % zoom of 1280 px). */
 const WIDTHS = [1440, 320]
@@ -25,6 +26,7 @@ for (const route of ROUTES) {
         await page.setViewportSize({ width, height: 900 })
         await page.emulateMedia({ colorScheme })
         await page.goto(route)
+        await untilScriptsHaveRun(page)
         await page.evaluate(() => document.fonts.ready)
 
         const results = await new AxeBuilder({ page })

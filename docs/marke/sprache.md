@@ -19,7 +19,7 @@ Wir klingen ruhig, kompetent und freundlich. Wir erklären, statt zu belehren, u
 
 ### Du oder Sie
 
-Wir sprechen unsere Leser:innen mit „du“ an, wie auf unserer Website. Das gilt auch für Beschriftungen, zum Beispiel für „Du bist hier“, den Namen der [Breadcrumbs](/komponenten/breadcrumbs) für Screenreader (Vorschlag D&#8209;084). Texte, die sich an Unternehmen richten, dürfen beim „Sie“ bleiben. Ein Beispiel ist die Einladung an Anbieter von Barrierefreiheitsprüfungen. Zitate behalten immer die Worte ihrer Quelle.
+Wir sprechen unsere Leser:innen mit „du“ an, wie auf unserer Website. Das gilt auch für Beschriftungen, zum Beispiel für „Du bist hier“, den Namen der [Breadcrumbs](/komponenten/breadcrumbs) für Screenreader. Texte, die sich an Unternehmen richten, dürfen beim „Sie“ bleiben. Ein Beispiel ist die Einladung an Anbieter von Barrierefreiheitsprüfungen. Zitate behalten immer die Worte ihrer Quelle.
 
 ## Einfach verständlich schreiben
 
@@ -34,15 +34,21 @@ Rund 6,2 Millionen Deutsch sprechende Erwachsene von 18&nbsp;bis&nbsp;64 Jahren 
 
 ### Namen der Komponenten
 
-Komponenten tragen ihre englischen Namen, etwa Card, Notice und Toggle Button (Entscheidung D&#8209;076). So heißen sie im Handbuch, in den CSS-Klassen und in den Apps gleich. Alles, was sie beschreibt, bleibt Deutsch. Das gilt auch für jedes Wort, das Besucher:innen auf einer Seite lesen.
+Komponenten tragen ihre englischen Namen, etwa Card, Notice und Toggle Button. So heißen sie im Handbuch, in den CSS-Klassen und in den Apps gleich. Alles, was sie beschreibt, bleibt Deutsch. Das gilt auch für jedes Wort, das Besucher:innen auf einer Seite lesen.
 
-In deutschen Sätzen stehen die Namen ohne Anführungszeichen. Ihr Artikel ist fest: die Card, die Notice, die Error Summary, das Text Field, die Text Area, das Dropdown, das Segment, der Radio Button, der Toggle Button, der Segmented Button und der Switch. Neu sind die Disclosure, das Accordion, die Navigation und, immer in der Mehrzahl, die Breadcrumbs (Vorschlag D&#8209;084). Dazu kommen die Tabs, einzeln der Tab, und die Pagination (Vorschlag D&#8209;090), außerdem der Dialog, das Popover, der Tooltip und der Callout (Vorschlag D&#8209;094). Zusammensetzungen bekommen Bindestriche. Jede Seite sagt im ersten Satz auf Deutsch, was die Komponente ist.
+In deutschen Sätzen stehen die Namen ohne Anführungszeichen. Ihr Artikel ist fest:
+
+- die: Card, Notice, Error Summary, Text Area, Disclosure, Navigation, Pagination, Data Table und Selection List
+- das: Text Field, Dropdown, Segment, Accordion und Popover
+- der: Radio Button, Toggle Button, Segmented Button, Switch, Dialog, Tooltip, Callout und Tree
+
+Die Breadcrumbs stehen immer in der Mehrzahl, und die Einzahl von Tabs ist der Tab. Zusammensetzungen bekommen Bindestriche. Jede Seite sagt im ersten Satz auf Deutsch, was die Komponente ist.
 
 ### Leichte Sprache
 
 Leichte Sprache ist eine eigene, stark vereinfachte Form des Deutschen: kurze Sätze, bekannte Wörter, ein Satz pro Zeile. Sie hilft vielen Menschen: Menschen mit Lernschwierigkeiten, Menschen mit Demenz, Menschen, die nicht gut lesen können, und Menschen, die Deutsch lernen. Manche lesen sie einfach lieber. Leichte Sprache ist ein Angebot an alle, die sie nutzen wollen, keine Sonderfassung.
 
-Wer bei uns mitmachen will, soll alles Nötige auch in Leichter Sprache finden (Entscheidung D&#8209;032). Eine Seite oder ein Dokument bekommt eine Fassung in Leichter Sprache, wenn Menschen sie brauchen, um zu verstehen, wer wir sind, oder um mitzumachen. Dazu gehört: Mitglied werden, spenden, uns erreichen, an einer Veranstaltung teilnehmen, eine Barriere melden oder ein Recht wahrnehmen. Das sind vor allem:
+Wer bei uns mitmachen will, soll alles Nötige auch in Leichter Sprache finden. Eine Seite oder ein Dokument bekommt eine Fassung in Leichter Sprache, wenn Menschen sie brauchen, um zu verstehen, wer wir sind, oder um mitzumachen. Dazu gehört: Mitglied werden, spenden, uns erreichen, an einer Veranstaltung teilnehmen, eine Barriere melden oder ein Recht wahrnehmen. Das sind vor allem:
 
 - die Startseite: was wir tun, wie die Website funktioniert und wo es Leichte Sprache gibt
 - wer wir sind und was wir wollen
@@ -69,13 +75,13 @@ Für Texte in Leichter Sprache folgen wir dem Ratgeber Leichte Sprache des Bunde
 - Die Schrift ist am Bildschirm mindestens 20&#8239;px groß. Die BITV&nbsp;2.0 verlangt 120&#8239;% der normalen Schriftgröße, also gut 19&#8239;px. Im Druck setzen wir 16&#8239;pt mit 150&#8239;% Zeilenabstand. Der Ratgeber empfiehlt mindestens 14&#8239;pt und einen Zeilenabstand vom 1,3-Fachen.
 - Bilder stehen neben dem Text, nie hinter ihm. Kursivschrift und viele Sonderzeichen vermeiden wir.
 
-Auch in Leichter Sprache sagen wir „du“ (Entscheidung D&#8209;046). Der Ratgeber und das Netzwerk Leichte Sprache empfehlen für Erwachsene das „Sie“, der Entwurf der DIN SPEC für alle ab 14 Jahren. Wir bleiben beim „du“ wie auf unserer Website: Wer Leichte Sprache liest, wird genauso angesprochen wie alle anderen. Ein Text wechselt nie zwischen „du“ und „Sie“.
+Auch in Leichter Sprache sagen wir „du“. Der Ratgeber und das Netzwerk Leichte Sprache empfehlen für Erwachsene das „Sie“, der Entwurf der DIN SPEC für alle ab 14 Jahren. Wir bleiben beim „du“ wie auf unserer Website: Wer Leichte Sprache liest, wird genauso angesprochen wie alle anderen. Ein Text wechselt nie zwischen „du“ und „Sie“.
 
 Ein Text in Leichter Sprache ist erst fertig, wenn eine Prüfgruppe ihn gelesen und verstanden hat. Der Ratgeber empfiehlt mindestens zwei Prüfer:innen mit Lernschwierigkeiten. Die Prüfgruppe hat das letzte Wort. Das gilt auch für Texte, die ein KI-Programm vorbereitet hat.
 
-<div class="proposal">
+<div class="postponed">
 
-<p><strong>Vorschlag – vorerst zurückgestellt.</strong> Der Verein hat noch keine eigene Prüfgruppe und beauftragt zurzeit auch kein Büro für Leichte Sprache (Entscheidung D&#8209;056). Neue Texte in Leichter Sprache gibt es darum erst später. Dann soll gelten:</p>
+<p><strong>Vorerst zurückgestellt.</strong> Der Verein hat noch keine eigene Prüfgruppe und beauftragt zurzeit auch kein Büro für Leichte Sprache. Neue Texte in Leichter Sprache gibt es darum erst später. Dann soll gelten:</p>
 
 - Ein Büro für Leichte Sprache übersetzt unsere Texte und lässt sie von seiner Prüfgruppe prüfen. Die Prüfer:innen werden bezahlt. Wir beginnen mit der Startseite, der Mitgliedschaft und dem Kontakt.
 - Oben auf jeder Seite steht ein Link „Leichte Sprache“ mit dem [Zeichen des BMAS](/marke/symbole#zeichen-fur-barrierefreiheit). Der Entwurf der DIN SPEC empfiehlt, dass man Leichte Sprache im oberen Bereich einer Website findet.
@@ -83,7 +89,7 @@ Ein Text in Leichter Sprache ist erst fertig, wenn eine Prüfgruppe ihn gelesen 
 - Videos in Deutscher Gebärdensprache nehmen wir mit tauben Menschen auf, für die Gebärdensprache die erste Sprache ist. Computerfiguren, die gebärden (Avatare), nehmen wir nicht. Die Weltverbände der Gehörlosen und der Gebärdensprachdolmetscher:innen warnen davor, Avatare statt Menschen gebärden zu lassen (WFD und WASLI 2018). Das erste Video erklärt die Startseite, sobald Geld dafür da ist.
 - Auf Dauer arbeiten wir mit Vereinen zusammen, in denen Menschen mit Einschränkungen für sich selbst sprechen. Diese Vereine prüfen auch Bilder und neue Symbole.
 
-Sobald der Verein über diese Vorschläge entschieden hat, bekommt auch dieses Handbuch eine Seite in Leichter Sprache.
+Auch dieses Handbuch bekommt eine Seite in Leichter Sprache, sobald eine Prüfgruppe sie prüfen kann.
 
 </div>
 
@@ -114,7 +120,7 @@ Unsere Standardform ist **„Menschen mit Einschränkungen“**. Sie stellt den 
 
 ## Sprache für alle Geschlechter {#geschlechtergerechte-sprache}
 
-Wir schreiben geschlechtergerecht mit dem Doppelpunkt: „Nutzer\:innen“ (Entscheidung D&#8209;030). Wo eine neutrale Formulierung natürlich klingt, nehmen wir sie: „Mitglieder“, „alle, die …“. Besonders wichtig ist das in Überschriften, Linktexten, Beschriftungen von Buttons und Formularfeldern, Alternativtexten und Seitentiteln. Diese Texte hören Menschen mit Screenreader oft für sich allein. Wir gendern nicht in Eigennamen und Zitaten.
+Wir schreiben geschlechtergerecht mit dem Doppelpunkt: „Nutzer\:innen“. Wo eine neutrale Formulierung natürlich klingt, nehmen wir sie: „Mitglieder“, „alle, die …“. Besonders wichtig ist das in Überschriften, Linktexten, Beschriftungen von Buttons und Formularfeldern, Alternativtexten und Seitentiteln. Diese Texte hören Menschen mit Screenreader oft für sich allein. Wir gendern nicht in Eigennamen und Zitaten.
 
 | Form | Beispiel | Was dafür und dagegen spricht |
 | --- | --- | --- |
@@ -126,7 +132,7 @@ Bisher hat sich keine neuere Form durchgesetzt (Stand: Dezember 2026).
 
 ### Wie die Website den Doppelpunkt zeigt
 
-Auf Websites zeichnet das CSS den Doppelpunkt (Entscheidung D&#8209;030). Im HTML steht `Nutzer<span class="gender-colon"></span>innen`. Sehende Menschen lesen „Nutzer\:innen“, Screenreader bekommen das Wort ohne Doppelpunkt. In diesem Handbuch setzt das Programm, das das Handbuch erzeugt, die Klasse selbst. Du schreibst einfach „Nutzer\:innen“. Wo der Doppelpunkt selbst das Thema ist, wie in der Tabelle oben, schreibst du `\:`. Dann bleibt er ein echtes Zeichen.
+Auf Websites zeichnet das CSS den Doppelpunkt. Im HTML steht `Nutzer<span class="gender-colon"></span>innen`. Sehende Menschen lesen „Nutzer\:innen“, Screenreader bekommen das Wort ohne Doppelpunkt. In diesem Handbuch setzt das Programm, das das Handbuch erzeugt, die Klasse selbst. Du schreibst einfach „Nutzer\:innen“. Wo der Doppelpunkt selbst das Thema ist, wie in der Tabelle oben, schreibst du `\:`. Dann bleibt er ein echtes Zeichen.
 
 Das hat Folgen, die du kennen solltest:
 
@@ -134,11 +140,11 @@ Das hat Folgen, die du kennen solltest:
 - Wer den Text kopiert, auf der Seite sucht oder übersetzen lässt, bekommt das Wort ebenfalls ohne Doppelpunkt.
 - In Word, PDF und Apps gibt es diesen Kniff nicht. Dort steht der Doppelpunkt als echtes Zeichen.
 
-Wir haben geprüft, ob ein echter Doppelpunkt besser wäre. Der verbreitete Screenreader NVDA sagt in seiner Grundeinstellung nicht „Doppelpunkt“, sondern macht eine kurze Pause. Sie klingt wie die Pause, mit der viele Menschen „Nutzer\:innen“ sprechen. JAWS sagt dagegen „Doppelpunkt“. Der Verein hat entschieden: Der Doppelpunkt bleibt für Screenreader verborgen (Entscheidung D&#8209;045).
+Wir haben geprüft, ob ein echter Doppelpunkt besser wäre. Der verbreitete Screenreader NVDA sagt in seiner Grundeinstellung nicht „Doppelpunkt“, sondern macht eine kurze Pause. Sie klingt wie die Pause, mit der viele Menschen „Nutzer\:innen“ sprechen. JAWS sagt dagegen „Doppelpunkt“. Damit niemand das mitten in einem Wort hört, bleibt der Doppelpunkt für Screenreader verborgen.
 
 ## Deutsche Typografie
 
-Sorgfältig gesetzter Text liest sich ruhiger und wirkt glaubwürdiger. Diese Regeln folgen dem Duden und der DIN 5008. Nur bei großen Zahlen weichen wir ab: Wir gliedern sie immer mit Punkt, auch außerhalb von Geldbeträgen, so wie auf unserer Website (Entscheidung D&#8209;030). Der Duden nimmt dafür vor allem ein schmales Leerzeichen.
+Sorgfältig gesetzter Text liest sich ruhiger und wirkt glaubwürdiger. Diese Regeln folgen dem Duden und der DIN 5008. Nur bei großen Zahlen weichen wir ab: Wir gliedern sie immer mit Punkt, auch außerhalb von Geldbeträgen, so wie auf unserer Website. Der Duden nimmt dafür vor allem ein schmales Leerzeichen.
 
 | Was | Richtig | Falsch |
 | --- | --- | --- |
@@ -149,7 +155,7 @@ Sorgfältig gesetzter Text liest sich ruhiger und wirkt glaubwürdiger. Diese Re
 | Dezimalzahlen | 3,2 | 3.2 |
 | Große Zahlen | 10.670, bei Geld 10.000&#8239;€ (Punkt als Tausendertrennzeichen) | 10,670 |
 | Verhältnisse | 7&#8239;:&#8239;1 | 7:1 |
-| Dateigrößen | 120&#8239;KB, 2,6&#8239;MB (1&#8239;KB sind 1.024 Byte, wie in Windows; Entscheidung D&#8209;053) | 120KB, 120&#8239;kB (kB sind 1.000 Byte) |
+| Dateigrößen | 120&#8239;KB, 2,6&#8239;MB (1&#8239;KB sind 1.024 Byte, wie in Windows) | 120KB, 120&#8239;kB (kB sind 1.000 Byte) |
 | Datum | 17.12.2026 oder 17. Dezember 2026 | 12/17/2026 |
 | Abkürzungen | z.&#8239;B., d.&#8239;h., S.&#8239;12 | z.B., zB |
 | Telefonnummern | +49 911 1234567 | 0911/1234567 |
@@ -168,7 +174,7 @@ Eine Zahl ohne Quelle ist eine Behauptung. Für einen Verein, der von Vertrauen 
 - Mitgliederzahlen nennen wir nur echt und mit Datum.
 - In Spalten mit Zahlen stehen die Ziffern gleich breit untereinander.
 
-Den Punkt in großen Zahlen zeichnet auf Websites das CSS (Entscheidung D&#8209;030). Screenreader bekommen dann nur die Ziffern und lesen sie als eine Zahl vor. Braillezeilen zeigen die Zahl allerdings ohne Gliederung. Im HTML steht `10<span class="thousands-separator"></span>670`. In diesem Handbuch setzt das Programm, das das Handbuch erzeugt, auch diese Klasse selbst. Du schreibst einfach 10.670. Bei IP-Adressen und Versionsnummern mit mehreren Punkten setzt es sie nicht. Eine Versionsnummer wie 1\.100 schreibst du als `1\.100`. Wo es passt, schreib große Zahlen als Wort: „1,2 Millionen“. Das lesen alle leicht, auch Menschen mit Braillezeile. Wie das für den Doppelpunkt beim Gendern funktioniert, steht unter [Sprache für alle Geschlechter](#geschlechtergerechte-sprache).
+Den Punkt in großen Zahlen zeichnet auf Websites das CSS. Screenreader bekommen dann nur die Ziffern und lesen sie als eine Zahl vor. Braillezeilen zeigen die Zahl allerdings ohne Gliederung. Im HTML steht `10<span class="thousands-separator"></span>670`. In diesem Handbuch setzt das Programm, das das Handbuch erzeugt, auch diese Klasse selbst. Du schreibst einfach 10.670. Bei IP-Adressen und Versionsnummern mit mehreren Punkten setzt es sie nicht. Eine Versionsnummer wie 1\.100 schreibst du als `1\.100`. Wo es passt, schreib große Zahlen als Wort: „1,2 Millionen“. Das lesen alle leicht, auch Menschen mit Braillezeile. Wie das für den Doppelpunkt beim Gendern funktioniert, steht unter [Sprache für alle Geschlechter](#geschlechtergerechte-sprache).
 
 <figure class="example"><div class="example-stage">
 <ul class="key-figures">
@@ -233,9 +239,9 @@ Auch diese Muster vermeiden wir:
 Ein Alternativtext ersetzt das Bild für Menschen, die es nicht sehen. Er sagt, was das Bild in diesem Zusammenhang mitteilt. Er beschreibt nicht jedes Detail.
 
 - Auf der Website hat ein Alternativtext höchstens 80 Zeichen. So passt er auf eine Zeile einer Braillezeile. Die Tests unserer Website prüfen diese Grenze.
-- Auf Folien hat ein Alternativtext höchstens 120&nbsp;Zeichen (Vorschlag D&#8209;091).
+- Auf Folien hat ein Alternativtext höchstens 120&nbsp;Zeichen.
 - In sozialen Medien schreiben wir 120 bis 250 Zeichen. Dort steht oft Text im Bild, und der gehört vollständig in den Alternativtext.
-- Bei Diagrammen steht die Aussage im Alternativtext. Die Werte stehen im Text daneben oder im Beitrag. Bei einem [Diagramm auf Folien](/digital/praesentationen#diagramm) stehen sie auf einer eigenen Folie nach der Schlussfolie (Vorschlag D&#8209;091).
+- Bei Diagrammen steht die Aussage im Alternativtext. Die Werte stehen im Text daneben oder im Beitrag. Bei einem [Diagramm auf Folien](/digital/praesentationen#diagramm) stehen sie auf einer eigenen Folie nach der Schlussfolie.
 - Rein schmückende Bilder bekommen auf der Website ein leeres `alt=""`. Dann überspringt der Screenreader sie.
 - Beginne nicht mit „Bild von“ oder „Foto von“. Der Screenreader sagt schon, dass ein Bild folgt. Nur der Alternativtext eines KI-Bilds ohne Bildunterschrift beginnt mit „KI-generiertes Bild:“ (siehe [Prinzip 10 „Echte Menschen zuerst“](/marke/prinzipien#_10-echte-menschen-zuerst)).
 - Nenne Menschen mit Namen und Rolle, wenn sie eingewilligt haben. Erwähne eine Einschränkung nur, wenn sie für die Aussage wichtig ist.
@@ -265,7 +271,7 @@ Wer eine Datei öffnet, will vorher wissen, was kommt. Ein PDF öffnet sich ande
 
 ### Links auf andere Websites
 
-Jeder Link öffnet sich im selben Tab, auch ein Link auf eine andere Website (Entscheidung D&#8209;052). Ein neuer Tab, der ungefragt aufgeht, verwirrt viele Menschen, besonders mit Screenreader oder Bildschirmlupe. Oft bemerken sie den neuen Tab nicht. Und der Zurück-Button des Browsers führt dort nicht mehr zurück. Wer einen neuen Tab will, öffnet ihn selbst.
+Jeder Link öffnet sich im selben Tab, auch ein Link auf eine andere Website. Ein neuer Tab, der ungefragt aufgeht, verwirrt viele Menschen, besonders mit Screenreader oder Bildschirmlupe. Oft bemerken sie den neuen Tab nicht. Und der Zurück-Button des Browsers führt dort nicht mehr zurück. Wer einen neuen Tab will, öffnet ihn selbst.
 
 Ein Link auf eine andere Website zeigt, dass er von unseren Websites wegführt. Am Bildschirm steht nach dem Linktext das Symbol „Externer Link“. Screenreader lesen dazu „externer Link“ vor. Links auf unsere eigenen Adressen bekommen kein Symbol: auf digitale-barrierefreiheit.org und auf alle Adressen, die darauf enden, zum Beispiel design.digitale-barrierefreiheit.org.
 

@@ -13,7 +13,7 @@
  * where they fall between two pixels (WebKit, InlineBoxPainter::paintMask). The layer is a transparent
  * gradient, not `none`: with that, Firefox draws no symbol at all.
  */
-@source inline("icon-{close,search,menu,back,forward,expand,collapse,external,protected,download,print,home,mail,phone,location,date,accessibility,braille,captions,audio-description,sign-language,keyboard,text-size,contrast,color-scheme-light,color-scheme-device,color-scheme-dark,status-error,status-warning,status-info,status-success,status-important}");
+@source inline("icon-{close,search,menu,back,forward,expand,collapse,branch-closed,branch-open,external,protected,download,print,home,mail,phone,location,date,accessibility,braille,captions,audio-description,sign-language,keyboard,text-size,contrast,color-scheme-light,color-scheme-device,color-scheme-dark,status-error,status-warning,status-info,status-success,status-important}");
 
 /* Schließen (tabler:x) */
 @utility icon-close {
@@ -61,6 +61,39 @@
 @utility icon-collapse {
   --dbf-icon-collapse: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 15l6 -6l6 6'/%3E%3C/svg%3E");
   mask-image: var(--dbf-icon-collapse), linear-gradient(transparent, transparent);
+}
+
+/* Sortierbar (tabler:arrows-sort) – proposed (D-099), not decided: it may still change */
+@utility icon-sort {
+  --dbf-icon-sort: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 9l4 -4l4 4m-4 -4v14'/%3E%3Cpath d='M21 15l-4 4l-4 -4m4 4v-14'/%3E%3C/svg%3E");
+  mask-image: var(--dbf-icon-sort), linear-gradient(transparent, transparent);
+}
+
+/* Aufsteigend sortiert (tabler:arrow-up) – proposed (D-099), not decided: it may still change */
+@utility icon-sort-ascending {
+  --dbf-icon-sort-ascending: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5l0 14'/%3E%3Cpath d='M18 11l-6 -6'/%3E%3Cpath d='M6 11l6 -6'/%3E%3C/svg%3E");
+  mask-image: var(--dbf-icon-sort-ascending), linear-gradient(transparent, transparent);
+}
+
+/* Absteigend sortiert (tabler:arrow-down) – proposed (D-099), not decided: it may still change */
+@utility icon-sort-descending {
+  --dbf-icon-sort-descending: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5l0 14'/%3E%3Cpath d='M18 13l-6 6'/%3E%3Cpath d='M6 13l6 6'/%3E%3C/svg%3E");
+  mask-image: var(--dbf-icon-sort-descending), linear-gradient(transparent, transparent);
+}
+
+/* Zweig geschlossen (own:branch-closed) */
+@utility icon-branch-closed {
+  --dbf-icon-branch-closed: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='currentColor'%3E%3Cpath d='M8 7.41A1.88 1.88 0 0 1 10.93 5.86L17.71 10.45A1.88 1.88 0 0 1 17.71 13.55L10.93 18.14A1.88 1.88 0 0 1 8 16.59Z'/%3E%3C/svg%3E");
+  mask-image: var(--dbf-icon-branch-closed), linear-gradient(transparent, transparent);
+
+  /* Points the way: mirrored in right-to-left text (base.css). */
+  scale: var(--dbf-reading-direction, 1) 1;
+}
+
+/* Zweig offen (own:branch-open) */
+@utility icon-branch-open {
+  --dbf-icon-branch-open: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='currentColor'%3E%3Cpath d='M16.59 8A1.88 1.88 0 0 1 18.14 10.93L13.55 17.71A1.88 1.88 0 0 1 10.45 17.71L5.86 10.93A1.88 1.88 0 0 1 7.41 8Z'/%3E%3C/svg%3E");
+  mask-image: var(--dbf-icon-branch-open), linear-gradient(transparent, transparent);
 }
 
 /* Externer Link (tabler:external-link) */

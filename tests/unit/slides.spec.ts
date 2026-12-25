@@ -98,9 +98,7 @@ const colorsBelow = (heading: string): Row[] =>
     what,
     colors: cells.map((cell) => {
       const [[sample, , name, hex] = []] = [...cell.matchAll(SAMPLE)]
-      expect(cell.replace(sample ?? '', '').trim(), `${what}: ${cell}`).toMatch(
-        /^(\(Vorschlag\))?$/,
-      )
+      expect(cell.replace(sample ?? '', '').trim(), `${what}: ${cell}`).toBe('')
       return { name, hex }
     }),
   }))
@@ -214,7 +212,10 @@ describe('the values for the time until there is a template', () => {
     },
   }
   const sizes = Object.fromEntries(tableBelow('## Schriftgrößen'))
-  const rows = tableBelow('## Bis es eine Vorlage für PowerPoint gibt {#bis-es-eine-vorlage-gibt}', 1)
+  const rows = tableBelow(
+    '## Bis es eine Vorlage für PowerPoint gibt {#bis-es-eine-vorlage-gibt}',
+    1,
+  )
 
   /** The fields in which PowerPoint takes the colors of a file, and what each colors on a light slide. */
   const FIELDS: Record<string, string> = {
@@ -227,13 +228,14 @@ describe('the values for the time until there is a template', () => {
   }
 
   it('give each field of PowerPoint the color of the long table', () => {
-    const fields = tableBelow('## Bis es eine Vorlage für PowerPoint gibt {#bis-es-eine-vorlage-gibt}')
+    const fields = tableBelow(
+      '## Bis es eine Vorlage für PowerPoint gibt {#bis-es-eine-vorlage-gibt}',
+    )
     expect(fields.map(([field]) => field)).toEqual(Object.keys(FIELDS))
     for (const [field, cell] of fields) {
       const [[, , name] = []] = [...cell.matchAll(SAMPLE)]
       const row = TABLES['### Folien auf Weiß'].find(({ what }) => what === FIELDS[field])
       expect(name, field).toBe(row!.colors[0].name)
-      expect(cell, field).toMatch(/\(Vorschlag\)$/)
     }
   })
 
@@ -243,18 +245,12 @@ describe('the values for the time until there is a template', () => {
 
   it.each(rows)('%s: %s is a size of the long table, and so is the color', (what, size, color) => {
     const same = SAME[what]
-    const [, points, weight] = /^(\d+), (fett|normal) \(Vorschlag\)$/.exec(size)!
+    const [, points, weight] = /^(\d+), (fett|normal)$/.exec(size)!
     expect(sizes[same.size]).toMatch(new RegExp(`\\b${points}\\b.*\\b${weight}\\b`))
     // The first color of a row is that of the words or the bars; the ground follows it.
     const name = [...color.matchAll(SAMPLE)][0]?.[2]
     const row = TABLES[same.ground as keyof typeof TABLES].find(({ what }) => what === same.color)!
     expect(name).toBe(row.colors[0].name)
-  })
-
-  it('are proposals, like every size', () => {
-    for (const [what, size] of [...Object.entries(sizes), ...rows.map(([a, b]) => [a, b])]) {
-      expect(size, what).toMatch(/\(Vorschlag\)$/)
-    }
   })
 })
 
@@ -312,7 +308,7 @@ describe('the layouts of slides', () => {
     // Every description says once how much fits.
     for (const description of details.split(/^### /m).slice(1)) {
       const [name] = description.split('\n')
-      expect(description.match(/^\*\*Platz:\*\* .+\(Vorschlag\)/gm), name).toHaveLength(1)
+      expect(description.match(/^\*\*Platz:\*\* .+/gm), name).toHaveLength(1)
     }
   })
 
@@ -321,7 +317,6 @@ describe('the layouts of slides', () => {
     expect(rows.flatMap(([names]) => names.split(', ')).sort()).toEqual([...overview].sort())
     for (const [names, order] of rows) {
       expect(order, names).toMatch(/^(Titel|Name des Teils|Zahl und Satz|Zitat|Aussage)\b/)
-      expect(order, names).toMatch(/\(Vorschlag\)$/)
     }
   })
 })
@@ -440,8 +435,7 @@ describe('the variant „Zeile für Zeile“', () => {
       'Neuer Teil als Liste',
       'Zitat mit Streifen',
     ])
-    for (const one of layouts)
-      expect(one.match(/^\*\*Platz:\*\* .+\(Vorschlag\)/gm)).toHaveLength(1)
+    for (const one of layouts) expect(one.match(/^\*\*Platz:\*\* .+/gm)).toHaveLength(1)
   })
 
   it('has the places with which its pictures are drawn', () => {
@@ -461,7 +455,7 @@ describe('the variant „Zeile für Zeile“', () => {
     expect(rows[0][1]).toContain('acht Spalten breit')
     expect(rows[1][1]).toContain('neun Spalten breit')
     expect(LINES.begin).toBe(MEASURES.begin.title)
-    expect(PAGE).toContain('die Wörter neben einem Streifen in der dritten Spalte (Vorschlag)')
+    expect(PAGE).toContain('die Wörter neben einem Streifen in der dritten Spalte.')
     expect(PAGE).toContain(
       `ragt rechts ${motif.x + motif.w - width}&nbsp;Punkt über die Folie hinaus`,
     )
@@ -483,10 +477,8 @@ describe('the variant „Zeile für Zeile“', () => {
     // The table of stripes names one height for up to four parts, and one for five and six.
     expect(lists.map((of) => heights[of])).toEqual([84, 84, 84, 60, 60])
     expect(stripes.now.h).toBe(84)
-    expect(PAGE).toContain(
-      `Neben dem Teil, der beginnt, sind es ${more}&nbsp;Punkt mehr (Vorschlag)`,
-    )
-    expect(PAGE).toContain(`Die anderen Teile stehen in Schriftgröße ${size.body} (Vorschlag)`)
+    expect(PAGE).toContain(`Neben dem Teil, der beginnt, sind es ${more}&nbsp;Punkt mehr`)
+    expect(PAGE).toContain(`Die anderen Teile stehen in Schriftgröße ${size.body}`)
   })
 
   it('ends the title of a talk before the dots, a word space away from them', () => {
@@ -557,7 +549,7 @@ describe('the variant „Zeile für Zeile“', () => {
     const [title, ...others] = [...heard].sort((a, b) => a.element.localeCompare(b.element))
     expect([title.element, others.length]).toEqual(['h1', 3])
     expect(PAGE.replaceAll('&nbsp;', ' ')).toContain(
-      `(Vorschlag): „${[title, ...others].map(({ words }) => words).join(', ')}“`,
+      `: „${[title, ...others].map(({ words }) => words).join(', ')}“`,
     )
   })
 

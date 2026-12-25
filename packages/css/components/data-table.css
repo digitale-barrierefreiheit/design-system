@@ -1,0 +1,664 @@
+/*
+ * Data Table (docs/komponenten/data-table.md): many records of one kind in rows and columns, which people
+ * sort, filter and choose. A real `<table>` in a `.table-scroll`, like every table that lists records
+ * (bricks/layout.css), with what belongs to it above and below.
+ *
+ * - `.data-table`: everything together, a container that the rules below ask for its width. Up to two forms
+ *   stand in it, which look like nothing: `<form method="get">` around filters, count and sorting,
+ *   which shows other records or another order, and `<form method="post" autocomplete="off">` around the table,
+ *   when people can do something with the rows that they have chosen. A `.pagination` stands inside it too, at the
+ *   end: by it a script knows that the server sorts.
+ * - `.data-table-filters`: up to three fields, each in a `.field` or a `.field-group`, and the button that applies
+ *   them. On paper they stay without the button: they say what the table shows.
+ * - `.data-table-count`: a `<p role="status">` with how many records show and how many there are, the visible
+ *   title of the table, and a link behind it that shows all of them again while something is filtered. The
+ *   address leads here after filtering (`id`), with the filters still in view where they stand in one row.
+ * - `.data-table-sorting`: a dropdown and its button, for a narrow region, where the rows stack and the heads of
+ *   the columns are missing. It holds the order at every width, so that filtering keeps it.
+ * - `.data-table-choose-all`: a `.field-choice` in line with the checkboxes below it. While only a part is
+ *   chosen, its checkbox shows a dash (choice.css). A link behind it leads to the actions, past all rows. It shows
+ *   as soon as the Tab key reaches it, like the skip link of a page (navigation.css).
+ * - `.data-table-records`: the `<table>` itself. Its rows stack like those of other tables that list records
+ *   (`records-stacked`), but their first cell may hold a checkbox, and its heads hold buttons.
+ * - `.data-table-sort-hint`: in the `<caption>`, the sentence that the buttons in the first row sort. It goes with
+ *   them where the rows stack.
+ * - `.data-table-choice`: the first cell of a row, with a checkbox whose name is hidden.
+ * - `.data-table-with-stripes`, also on the `.data-table`: a tint in every other row instead of the lines between
+ *   them, and the lines above and below all rows as wide as that tint. A variant (decided, D-099); lines are the
+ *   default.
+ * - `.data-table-sort`: a `<button>` in the head of a column that people can sort. Two arrows say so; one arrow
+ *   stands behind the column that is sorted (`aria-sort` on the `<th>`), up for ascending, down for
+ *   descending, and a bar below its head, as below the current entry of a navigation. In a column of numbers
+ *   (`.numeric`) the arrows stand before the words, whose end is in line with the numbers.
+ * - `.data-table-actions`: what people can do with the rows that they have chosen, below the table: an empty
+ *   region with `role="alert"`, which waits for the message that nothing is chosen, then the buttons and last
+ *   `.data-table-chosen`, into which a script writes how many rows are chosen: so no button moves when that number
+ *   changes. The words that show stand in a `<span>`, because the line keeps the room of its longest words, those for
+ *   one row or for all rows (`data-words-one` and `data-words-all`, from the script): the bar would get higher with
+ *   the first choice otherwise. The message stands above the buttons, as above a field: while the bar stays in view at
+ *   the lower edge of the window, no other button comes under the pointer. With the first choice the script only hides
+ *   it, and takes it away as soon as somebody scrolls: the rows could move under the finger otherwise.
+ * - `.data-table-actions-at-top`, also on the `.data-table`: the actions above the rows, first in their form, and at
+ *   the upper edge of the window while people scroll, with the heads right below them. A variant (decided, D-099);
+ *   below the rows is the default. The message stands below the buttons there, or they would move under the pointer.
+ * - `.data-table-to-actions`: in that variant a link behind the table, back to the actions, past all rows. The link
+ *   behind „Alle … auswählen“ is missing there, because the actions come before it.
+ *
+ * What stays in view while the rows scroll, in a window at least 40 rem high (`container.high`). Where only a part of
+ * the page scrolls, such as its `<main>`, nothing does: the script of the page gives neither of its two signs there,
+ * because `scroll-padding` on the root would keep no room free in that part.
+ *
+ * - The heads, where the table fits into its region, because a box that scrolls holds what sticks. The script of the
+ *   page says so with `data-fits` on the `.table-scroll`.
+ * - The bar with the actions, from the first row on: if it came with the first choice, it would come under the
+ *   finger that has just chosen. Only while it takes at most a quarter of the window, together with a bar of the page
+ *   itself, and only with the script, which writes its height without an error message into `--dbf-data-table-bar`,
+ *   and its height as it is into `--dbf-data-table-bar-now`, for the heads below a bar at the upper edge.
+ *
+ * The script then keeps the edges of the window free that both cover, with `scroll-padding` on the root: so neither
+ * covers what the keyboard gives the focus (2.4.11), and nobody misses a row who pages with the space bar. What sticks
+ * there itself takes that room back, or the page would scroll whenever one of its buttons gets the focus; for that the
+ * script names both heights, `--dbf-covered-start` and `--dbf-covered-end`. A page with a bar of its own at the top of
+ * the window names its height in `--dbf-sticky-top`; the links and buttons in that bar take the same room back, with
+ * `scroll-margin-block-start: calc(-1 * var(--dbf-covered-start, var(--dbf-sticky-top)))`.
+ */
+@layer components {
+  .data-table {
+    /* The distance between two parts, and how far the surface of a row reaches beyond its words. */
+    --dbf-data-table-gap: calc(var(--spacing) * 4);
+    --dbf-data-table-room: calc(var(--spacing) * 2);
+    /* 0 where heads and bar stay in view, else a length so great that they never do: one value with `svh`, the
+       height of the window that a phone always has. A media query would follow the one that changes as the
+       browser hides its bars, and what sticks would come and go while people scroll. */
+    --dbf-data-table-low: max(0px, (theme(--container-high) - 100svh) * 999);
+    --dbf-data-table-loose: max(
+      var(--dbf-data-table-low),
+      (var(--dbf-data-table-bar, 100svh) + var(--dbf-sticky-top, 0px) - 25svh) * 999
+    );
+    /* What the bar covers at the upper edge while it stays in view there. */
+    --dbf-data-table-stuck: 0px;
+    /* The room that the page keeps free for the heads, as a negative length, for what stands above them or beside. */
+    --dbf-data-table-back: min(0px, var(--dbf-sticky-top, 0px) - var(--dbf-covered-start, 0px));
+    @apply flex flex-col w-full;
+    gap: var(--dbf-data-table-gap);
+    container-type: inline-size;
+
+    /* A box of its own, so that the bar with the actions comes into view with the table, not with the filters. */
+    & > form {
+      @apply flex flex-col;
+      gap: var(--dbf-data-table-gap);
+    }
+  }
+
+  .data-table-filters,
+  .data-table-sorting {
+    @apply flex flex-wrap items-end gap-4;
+
+    & > .field {
+      @apply min-w-0;
+    }
+  }
+
+  /* Fields of several kinds stand side by side: toggle buttons are as high as a text field here, so that all labels
+     share a line, and their row is as wide as their words. It is no container here, whose width would have to be
+     known: the toggle buttons ask the whole Data Table, and where that is narrow, every field has a line of its
+     own. */
+  .data-table-filters {
+    @apply gap-x-8 mb-6;
+
+    & > .field-group > .actions > .toggle-button {
+      @apply min-h-12;
+    }
+
+    & > .field-group > .actions:has(> .toggle-button):not(:has(> .toggle-button > .visually-hidden)) {
+      container-type: normal;
+    }
+
+    @variant @max-table-columns {
+      & > :is(.field, .field-group) {
+        @apply basis-full;
+      }
+    }
+  }
+
+  /* The visible title of the table. The address leads here after filtering. */
+  .data-table-count {
+    --dbf-data-table-above: calc(var(--spacing) * 4);
+    @apply flex flex-wrap items-center gap-x-6;
+    scroll-margin-block-start: calc(var(--dbf-data-table-above) + var(--dbf-data-table-back));
+
+    & > p {
+      @apply m-0 font-semibold;
+    }
+
+    & > a {
+      @apply inline-flex items-center min-h-(--dbf-target-web) print:hidden;
+    }
+  }
+
+  /* Where all filters stand in one row, that row stays in view above the title. Where they wrap, the edge of the window
+     would cut through their fields. */
+  @variant @filters-two {
+    .data-table-filters:not(:has(> :nth-child(4))) + .data-table-count {
+      --dbf-data-table-above: calc(var(--spacing) * 34);
+    }
+  }
+
+  @variant @filters-three {
+    .data-table-filters:has(> :nth-child(4)) + .data-table-count {
+      --dbf-data-table-above: calc(var(--spacing) * 34);
+    }
+  }
+
+  .data-table-sorting {
+    @apply hidden;
+  }
+
+  /* The bar with the actions stays within the content of its form (`sticky`), and that begins only after the first row:
+     so the bar comes into view together with it. Otherwise it would lie over „Alle … auswählen“, the heads and that
+     row until people have scrolled further, and the table would look empty. The room holds heads of three lines and a
+     row of one, or on a phone the block of a record with three columns. What stands first in the form takes it back. */
+  @media screen {
+    .data-table:not(.data-table-actions-at-top) > form:has(> .data-table-actions) {
+      --dbf-data-table-lead: calc(var(--spacing) * 52);
+      padding-block-start: var(--dbf-data-table-lead);
+
+      & > .table-scroll:first-child {
+        margin-block-start: calc(-1 * var(--dbf-data-table-lead));
+      }
+    }
+  }
+
+  /* Right above the column of checkboxes, as its head, and right below the title: from there on everything is one
+     block. Without a script the checkbox could do nothing. */
+  .data-table-choose-all {
+    @apply relative flex items-center gap-x-6 print:hidden;
+    margin-block-start: calc(-1 * (var(--dbf-data-table-gap) + var(--dbf-data-table-lead, 0px)));
+
+    & > .field-choice {
+      @apply noscript:hidden;
+    }
+
+    /* The link behind it takes no room before it has the focus, and none away then: where the row is narrow, it lies
+       over its end. It stands above the heads, whose surface reaches a little up, or its ring would lose an edge. */
+    & > a {
+      @apply sr-only;
+
+      &:focus {
+        @apply skip-link-shown relative z-2 min-h-(--dbf-target-web) py-2;
+
+        @variant @max-table-columns {
+          @apply absolute end-0;
+        }
+      }
+    }
+
+    & + .table-scroll {
+      @apply -mt-3;
+    }
+
+    /* Below the button „Sortieren“. */
+    @variant @max-table-columns {
+      margin-block-start: calc(-1 * var(--dbf-data-table-lead, 0px));
+    }
+  }
+
+  /* The region of the table reaches further than elsewhere: it holds what reaches beyond the words of a row, and
+     the focus ring around that. */
+  .data-table .table-scroll {
+    --dbf-table-scroll-room: min(
+      var(--dbf-data-table-room) + var(--dbf-focus-halo),
+      var(--dbf-margin-beside-text) - var(--dbf-focus-halo)
+    );
+
+    /* The actions follow right away: the line that closes the table lies over the line of its last row. The table
+       brings this distance along, or the actions could stand above their own form, over the focus ring of what
+       stands before it. */
+    &:has(+ .data-table-actions) {
+      margin-block-end: calc(-1 * (var(--dbf-data-table-gap) + var(--dbf-border-hairline)));
+    }
+  }
+
+  /* Up to three columns, without that of the checkboxes: no wider than `layout.data-table`, and so is the bar below
+     them. */
+  .data-table .table-scroll:not(:has(> .data-table-records > thead > tr > :nth-child(4 of :not(.data-table-choice)))) {
+    max-width: calc(min(100%, var(--dbf-layout-data-table)) + 2 * var(--dbf-table-scroll-room));
+
+    & + .data-table-actions {
+      max-width: calc(min(100%, var(--dbf-layout-data-table)) + 2 * var(--dbf-data-table-reach));
+    }
+  }
+
+  /* No collapsed borders: they would stay behind where the heads stay in view, and as they lie half in each of two
+     rows, rounding would hide some of them behind the surface of a row that is chosen. */
+  .data-table-records {
+    @apply border-separate border-spacing-0;
+    /* After sorting, the page scrolls to the beginning of the table: there the heads stand where they stick. */
+    scroll-margin-block-start: calc(var(--dbf-data-table-stuck) + var(--dbf-focus-halo) + var(--dbf-data-table-back));
+
+    & > :is(thead, tbody) > tr {
+      @apply relative z-0;
+    }
+
+    & > thead > tr > * {
+      @apply align-bottom border-b-(length:--dbf-border-control) border-border-control;
+    }
+
+    /* The first cell of a row draws the surface of the whole row, which reaches a little beyond its words: a
+       pseudo-element of the row itself would become a cell. Firefox and Safari paint it over the lines of the other
+       cells: in the head it ends above them, and in a row that is chosen a second one draws the line anew, as long
+       as every other. */
+    & > thead > tr > :first-child::before,
+    & > tbody > tr > .data-table-choice:has(> .field-choice > :checked)::before {
+      @apply absolute top-0 -z-1 bg-background;
+      content: '';
+      inset-block-end: var(--dbf-border-control);
+      inset-inline: calc(-1 * var(--dbf-data-table-room));
+    }
+
+    /* While the heads stick, they stand a little below the edge of the window, so that the focus ring around a button
+       is whole there. Their surface reaches up to the edge, and takes no click away from what stands above it. */
+    & > thead > tr > :first-child::before {
+      @apply pointer-events-none;
+      inset-block-start: calc(-1 * var(--dbf-focus-halo));
+    }
+
+    & > thead :focus-visible {
+      scroll-margin-block-start: calc(var(--dbf-data-table-stuck) + var(--dbf-focus-halo) + var(--dbf-data-table-back));
+    }
+
+    /* A button brings the padding of its cell along. */
+    & > thead > tr > :has(> .data-table-sort) {
+      @apply p-0;
+    }
+
+    /* A row that is chosen stands on the calm surface. Paper and contrast themes show none. */
+    & > tbody > tr:has(> .data-table-choice > .field-choice > :checked) {
+      @apply roles-calm;
+
+      & > .data-table-choice::before {
+        @apply print:hidden forced-colors:hidden;
+        inset-block-end: var(--dbf-data-table-line, 0px);
+      }
+
+      & > .data-table-choice::after {
+        @apply absolute inset-x-0 -z-1 border-b border-border print:hidden forced-colors:hidden;
+        content: '';
+        inset-block-end: var(--dbf-data-table-line, 0px);
+      }
+    }
+  }
+
+  /* Stripes instead of lines, a variant: every other row, from the first one on, takes a share of the color of the
+     text, also where the rows stack. The row of a notice takes none. A rule of little weight, so that the surface of
+     a chosen row wins. */
+  .data-table-with-stripes .data-table-records :where(tbody > tr:has(> th) > :first-child)::before {
+    @apply absolute top-0 -z-1 border-b border-border print:hidden forced-colors:hidden;
+    content: '';
+    inset-block-end: var(--dbf-data-table-line, 0px);
+    inset-inline: calc(-1 * var(--dbf-data-table-room));
+  }
+
+  .data-table-with-stripes .data-table-records :where(tbody > tr:nth-child(odd):has(> th) > :first-child)::before {
+    background-color: color-mix(in oklab, var(--dbf-color-role-text) calc(var(--dbf-tint-stripe) * 100%), transparent);
+  }
+
+  /* The surfaces draw the lines anew, as wide as they are themselves: a stripe that reaches beyond the lines above
+     and below it would look like a mistake. */
+  @media screen and (forced-colors: none) {
+    .data-table-with-stripes .data-table-records > thead > tr > :first-child::before {
+      @apply border-b-(length:--dbf-border-control) border-border-control;
+      inset-block-end: 0;
+    }
+
+    .data-table-with-stripes .data-table-actions::before {
+      inset-inline: calc(var(--dbf-data-table-reach) - var(--dbf-data-table-room));
+    }
+  }
+
+  /* The lines stay on paper, in contrast themes and for people who have asked for more contrast, for whom a surface so
+     pale says nothing, and so does the line that ends the table. A chosen row keeps its own where another one follows,
+     or both would melt into one surface. */
+  @media screen and (forced-colors: none) and (not (prefers-contrast: more)) {
+    .data-table-with-stripes .data-table-records > tbody > tr:not(:last-child) {
+      &,
+      & > *,
+      & > :first-child::before {
+        border-color: transparent;
+      }
+
+      &:not(:has(+ tr > .data-table-choice > .field-choice > :checked)) > .data-table-choice::after {
+        content: none;
+      }
+    }
+  }
+
+  /* In dark mode the calm surface is gray, like the stripes: a chosen row takes the blue of the emphasis surface. */
+  @variant dark {
+    .data-table-with-stripes .data-table-records > tbody > tr:has(> .data-table-choice > .field-choice > :checked) {
+      --dbf-color-role-background: var(--dbf-color-role-surface-emphasis);
+    }
+  }
+
+  /* As wide as the checkbox: with the padding of the next cell its words begin in line with those of „Alle …
+     auswählen“. The target of 44 px reaches over that padding, and therefore lies above the next cell, and as far to
+     the other side, never over words. */
+  .data-table-choice {
+    width: var(--dbf-control-choice);
+    @apply px-0 py-1;
+
+    & > .field-choice {
+      --dbf-choice-room: calc((var(--dbf-target-web) - var(--dbf-control-choice)) / 2);
+      @apply relative z-1 max-w-none;
+      width: var(--dbf-target-web);
+      padding-inline: var(--dbf-choice-room);
+      margin-inline: calc(-1 * var(--dbf-choice-room));
+    }
+  }
+
+  /* As wide as its words and its arrow. */
+  .data-table-sort {
+    --dbf-icon-behind: calc(var(--dbf-icon-scale-default) * 1em);
+    --dbf-data-table-sort-start: calc(var(--spacing) * 3);
+    --dbf-data-table-sort-end: calc(var(--spacing) * 3);
+    @apply relative block w-fit min-w-(--dbf-target-web) min-h-(--dbf-target-web) py-3 bg-transparent border-0;
+    @apply text-link cursor-pointer;
+    padding-inline: var(--dbf-data-table-sort-start) var(--dbf-data-table-sort-end);
+    font: inherit;
+    text-align: inherit;
+  }
+
+  /* At both ends of the table the words are in line with those below, and the button reaches as far beyond them as
+     the surface of a row. */
+  :first-child > .data-table-sort {
+    --dbf-data-table-sort-start: var(--dbf-data-table-room);
+    margin-inline-start: calc(-1 * var(--dbf-data-table-room));
+  }
+
+  /* Its words end above the numbers. The alignment of the text puts it there, not a margin that is `auto`: where such a
+     button is nearly as wide as its column, Safari leaves it at the start, up to 8 px away from the end. */
+  .numeric > .data-table-sort {
+    @apply inline-block align-top;
+  }
+
+  .numeric:last-child > .data-table-sort {
+    --dbf-data-table-sort-end: var(--dbf-data-table-room);
+    margin-inline-end: calc(-1 * var(--dbf-data-table-room));
+  }
+
+  /* On paper nobody sorts: only the arrow of the column that is sorted stays. */
+  :where(:not(.numeric)) > .data-table-sort::after,
+  :where(.numeric) > .data-table-sort::before {
+    @apply icon-behind icon-sort ms-1.5 print:hidden;
+    background-color: var(--dbf-color-role-text-muted);
+  }
+
+  :where(.numeric) > .data-table-sort::before {
+    @apply ms-0 me-1.5;
+  }
+
+  [aria-sort]:where(:not(.numeric)) > .data-table-sort::after,
+  [aria-sort]:where(.numeric) > .data-table-sort::before {
+    @apply icon-sort-ascending print:inline;
+    background-color: var(--dbf-color-role-text);
+  }
+
+  [aria-sort='descending']:where(:not(.numeric)) > .data-table-sort::after,
+  [aria-sort='descending']:where(.numeric) > .data-table-sort::before {
+    @apply icon-sort-descending;
+  }
+
+  /* The other one of both pseudo-elements is the bar of the column that is sorted: on the line below the head, as
+     wide as words and arrow. With the focus it stands clear of the ring. */
+  [aria-sort]:where(:not(.numeric)) > .data-table-sort::before,
+  [aria-sort]:where(.numeric) > .data-table-sort::after {
+    @apply absolute border-t-(length:--dbf-border-accent) border-ornament;
+    content: '';
+    inset-block-end: calc(-1 * var(--dbf-border-control));
+    inset-inline: var(--dbf-data-table-sort-start) var(--dbf-data-table-sort-end);
+  }
+
+  [aria-sort] > .data-table-sort:focus-visible {
+    &::before,
+    &::after {
+      inset-block-end: var(--dbf-border-control);
+    }
+  }
+
+  @media screen and (hover: hover) {
+    .data-table-sort:hover {
+      @apply disclosure-pointer;
+    }
+  }
+
+  /* A line like the one below the heads closes the table. The surface covers that of a chosen row, also beyond its
+     words, and reaches as far as the region of the table: where that scrolls to the side, pieces of the rows would pass
+     beside the bar otherwise. The bar stays in view at the lower edge of the window (see `--dbf-data-table-loose`). */
+  .data-table-actions {
+    @apply sticky z-1 flex flex-wrap items-center gap-x-4 gap-y-2 pt-4 pb-3 bg-background print:hidden;
+    /* The line in it is as long as those of the rows only if its place is measured like the margin around it. */
+    --dbf-text-column: 100cqi;
+    @apply margin-beside-text;
+    --dbf-data-table-reach: max(
+      var(--dbf-data-table-room),
+      min(var(--dbf-data-table-room) + var(--dbf-focus-halo), var(--dbf-margin-beside-text) - var(--dbf-focus-halo))
+    );
+    inset-block-end: calc(-1 * var(--dbf-data-table-loose));
+    margin-inline: calc(-1 * var(--dbf-data-table-reach));
+    padding-inline: var(--dbf-data-table-reach);
+
+    &::before {
+      @apply absolute top-0 border-t-(length:--dbf-border-control) border-border-control;
+      content: '';
+      inset-inline: var(--dbf-data-table-reach);
+    }
+
+    & p {
+      @apply m-0;
+    }
+
+    /* A script counts the rows that are chosen, and without one nothing stands here. The number belongs to all
+       buttons, so it stands further from the last one than the buttons from each other. The words for one row and
+       for all rows lie behind it in the same cell of a grid, which is as wide and as high as the longest of them, also
+       where they wrap: if the line got longer with the first choice, the bar would get higher, and a second tap on the
+       same place would hit one of its buttons. */
+    & > .data-table-chosen {
+      @apply grid empty:hidden noscript:hidden;
+      font-variant-numeric: tabular-nums;
+
+      & > span,
+      &::before,
+      &::after {
+        grid-area: 1 / 1;
+      }
+
+      &::before {
+        @apply invisible;
+        content: '';
+        content: attr(data-words-one) / '';
+      }
+
+      &::after {
+        @apply invisible;
+        content: '';
+        content: attr(data-words-all) / '';
+      }
+    }
+
+    & > :has(+ .data-table-chosen) {
+      @apply me-2;
+    }
+
+    /* The message stands on a line of its own above the buttons. Until then its region takes back the gap beside
+       it. */
+    & > [role='alert'] {
+      @apply basis-full empty:basis-0 empty:-me-4;
+    }
+
+    & :is(button, .field-error) {
+      scroll-margin-block-end: calc(var(--spacing) * 2 - var(--dbf-covered-end, 0px));
+    }
+  }
+
+  /* Above the rows, a variant. The bar begins as far below the number of records as „Alle … auswählen“ stands above
+     the heads, and stands above these where it stays in view: they begin right below it. */
+  .data-table-actions-at-top {
+    --dbf-data-table-stuck: max(0px, var(--dbf-data-table-bar-now, 0px) - var(--dbf-data-table-loose));
+
+    & > form:has(> .data-table-actions) {
+      @apply relative;
+    }
+
+    .data-table-actions {
+      @apply z-2 py-3;
+      inset-block: calc(var(--dbf-sticky-top, 0px) - var(--dbf-data-table-loose)) auto;
+
+      /* The heads below it bring a line of their own. */
+      &::before {
+        @apply hidden;
+        inset-block: auto 0;
+      }
+
+      & > [role='alert'] {
+        @apply order-1 empty:me-0 empty:-ms-4;
+      }
+
+      & :is(button, .field-error) {
+        scroll-margin-block: calc(var(--spacing) * 2 + var(--dbf-data-table-back)) calc(var(--spacing) * 2);
+      }
+    }
+
+    .data-table-choose-all {
+      margin-block-start: calc(-1 * var(--dbf-data-table-gap));
+    }
+
+    /* No heads stay in view below it where the table scrolls to the side and where the rows stack: there a line divides
+       the bar from the rows, and stands further from „Alle … auswählen“. */
+    &:has(.table-scroll:not([data-fits])) {
+      .data-table-actions::before {
+        @apply block noscript:hidden;
+      }
+
+      .data-table-choose-all {
+        margin-block-start: calc(var(--spacing) * 2 - var(--dbf-data-table-gap));
+      }
+    }
+
+    @variant @max-table-columns {
+      .data-table-actions::before {
+        @apply block;
+      }
+
+      .data-table-choose-all {
+        margin-block-start: calc(var(--spacing) * 2 - var(--dbf-data-table-gap));
+      }
+    }
+  }
+
+  /* It lies over what follows the table while it has the focus, and takes no room. */
+  .data-table-to-actions {
+    @apply sr-only print:hidden;
+    inset-block-start: 100%;
+
+    &:focus {
+      @apply skip-link-shown absolute z-2 min-h-(--dbf-target-web) py-2;
+    }
+  }
+
+  /* As wide as a table of up to three columns: across a wide page „Nächste Seite“ would stand far from the numbers. */
+  .data-table > .pagination {
+    max-width: min(100%, var(--dbf-layout-data-table));
+  }
+
+  @media screen {
+    .data-table .table-scroll[data-fits] {
+      @apply overflow-visible;
+
+      & > .data-table-records > thead {
+        @apply sticky z-1;
+        inset-block-start: calc(
+          var(--dbf-sticky-top, 0px) + var(--dbf-data-table-stuck) + var(--dbf-focus-halo) - var(--dbf-data-table-low)
+        );
+      }
+    }
+  }
+
+  /* Below 36 rem the rows stack. The heads are missing for everybody then, because nobody would see the focus on
+     their buttons: a dropdown sorts instead, and screen readers read the name of a column before its value. The
+     sentence of the caption about these buttons goes with them. */
+  @variant @max-table-columns {
+    /* Twice the usual distance below it: whatever follows is not what this button belongs to. */
+    .data-table-sorting {
+      @apply flex print:hidden;
+      margin-block-end: var(--dbf-data-table-gap);
+    }
+
+    .data-table-sort-hint {
+      @apply hidden;
+    }
+
+    /* A little less room above the buttons: with it, two of them below each other and the number stay within a
+       quarter of the window of common phones. Below several buttons the number has a line of its own, or it would
+       read as if it belonged to the last one. */
+    .data-table-actions {
+      @apply pt-3;
+
+      & > button ~ button ~ .data-table-chosen {
+        @apply basis-full;
+      }
+    }
+
+    .data-table-records {
+      /* A stacked row draws its line itself, below the box in which its surface lies. */
+      --dbf-data-table-line: calc(-1 * var(--dbf-border-hairline));
+      @apply records-stacked;
+
+      & > thead {
+        @apply hidden;
+      }
+
+      & > tbody > tr > th {
+        @apply font-semibold;
+      }
+
+      & > tbody > tr > [data-label]::before {
+        content: attr(data-label) ': ';
+      }
+
+      /* The checkbox stands before the name, and everything else below the name. In a window narrower than 20 rem
+         it stands above the name, or a word such as „Authentifizierung“ would break between two letters. */
+      & > tbody > tr:has(> .data-table-choice) {
+        @apply grid gap-x-3 max-narrow:block;
+        grid-template-columns: var(--dbf-control-choice) minmax(0, 1fr);
+
+        & > * {
+          grid-column: 2;
+        }
+
+        & > .data-table-choice {
+          @apply -mt-1 py-0;
+          grid-column: 1;
+          grid-row: 1 / span 2;
+        }
+      }
+    }
+  }
+
+  /* The words of a head that sorts take the color of what answers a click, like the title of a disclosure, and so do
+     its two arrows. The one arrow of the column that is sorted keeps the color of the text. */
+  @media (forced-colors: active) {
+    .data-table-sort {
+      color: LinkText;
+
+      &::before,
+      &::after {
+        background-color: LinkText;
+      }
+
+      [aria-sort] > &::before,
+      [aria-sort] > &::after {
+        background-color: CanvasText;
+      }
+    }
+  }
+}

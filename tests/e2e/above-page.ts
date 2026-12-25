@@ -1069,6 +1069,9 @@ export async function checkPopoverScroll(page: Page): Promise<void> {
     await openAbove(page, body, ['popover'])
     const first = page.locator('.popover').first()
     await page.locator('.popover-button').first().press('Enter')
+    // The script measures the popover a moment after it has opened, on a busy computer later than the next key.
+    if (scrolls) await expect(first, 'a popover that scrolls').toHaveAttribute('tabindex', '0')
+    else await drawn(page)
     await page.keyboard.press(tab)
     if (scrolls) {
       await expect(first, 'a popover that scrolls').toBeFocused()

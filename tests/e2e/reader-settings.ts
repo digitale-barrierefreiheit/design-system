@@ -25,3 +25,17 @@ export async function setTextSize(page: Page, standard: number): Promise<void> {
   const cdp = await page.context().newCDPSession(page)
   await cdp.send('Page.setFontSizes', { fontSizes: { standard, fixed: (standard * 13) / 16 } })
 }
+
+/**
+ * Gives a page of a test text of 200 % in every engine: in Chromium as readers do, in their settings. The other engines
+ * let no test change these, so the page gets a style there, which media queries in rem do not follow.
+ *
+ * @param page - The page, before it opens what it shows.
+ * @returns What the body of the page has to hold for that, nothing in Chromium.
+ */
+export async function withLargeText(page: Page): Promise<string> {
+  if (page.context().browser()?.browserType().name() !== 'chromium')
+    return '<style>html { font-size: 200% !important }</style>'
+  await setTextSize(page, 32)
+  return ''
+}

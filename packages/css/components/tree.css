@@ -1,0 +1,217 @@
+/*
+ * Tree (docs/komponenten/tree.md): entries on up to three levels, such as folders and files. A click on a
+ * title opens its branch below it and closes it again; an entry is a link. Nested lists with a native
+ * `<details>` for every branch: that works without a script, opens by itself when a search in the page finds
+ * something inside, and tells screen readers whether a branch is open. It is no `role="tree"`: in that, one
+ * stop of the Tab key holds everything, arrow keys lead from entry to entry, which is not common on websites,
+ * and VoiceOver on the Mac does not always say there whether a branch is open (D-100; the reports stand in
+ * research/data-components.md, 3.2).
+ *
+ * - `.tree`: the outer list, a `<ul role="list">`. Safari drops a list without bullets from what screen
+ *   readers hear, unless it has the role.
+ * - `.tree-branch`: a `<details>`, the only thing in its `<li>`.
+ * - `.tree-title`: its `<summary>`, with the angle of a disclosure before the words (the angle: decided,
+ *   D-100): it points at them while the branch is closed and down while it is open. Before the words, not
+ *   behind them as in a disclosure: there the angles of one level stand one below the other and show how
+ *   deep a title lies. So an angle that points down says „offen“ before a title here, and „geschlossen“
+ *   behind the title of a disclosure, as in most trees and menus that people know.
+ * - `.tree-with-triangles`, also on the outer list: solid triangles instead of the angles. A variant that we
+ *   advise against (both decided, D-100), because a second sign for the same thing has to be learned.
+ * - `.tree-list`: the list that a title opens, a `<ul role="list">`. A line runs down from the angle of the
+ *   title to the words of the last entry, so that people see what belongs to it.
+ * - `.tree-entry`: a link to a page or, with `.file-link`, to a file. With `aria-current` it is the one that
+ *   shows beside the tree: a bar on the line and semibold words, as in a navigation. While its branch is
+ *   closed, the title carries both, and `aria-current="true"`.
+ */
+@layer components {
+  .tree {
+    /* The room of the angle, and how far the words stand from it. */
+    --dbf-tree-sign: calc(var(--dbf-icon-scale-default) * 1em);
+    --dbf-tree-gap: calc(var(--spacing) * 1.5);
+    /* From the start of a title to the line below its angle, and from there to the angles of the next level. */
+    --dbf-tree-line: calc((var(--dbf-tree-sign) - var(--dbf-border-hairline)) / 2);
+    --dbf-tree-step: calc(var(--dbf-tree-line) + var(--dbf-tree-gap));
+    /* Where the words of an entry begin: below those of the titles beside it. */
+    --dbf-tree-words: calc(var(--dbf-tree-sign) + var(--dbf-tree-gap));
+    /* Where the bar of the current entry stands: on the first level in the margin, as in a navigation, below that on
+       the line. */
+    --dbf-tree-bar: calc(-1 * (var(--dbf-hanging-room) + var(--dbf-border-accent)));
+    @apply hanging-room max-w-reading;
+  }
+
+  .tree,
+  .tree-list {
+    @apply m-0 p-0 list-none;
+  }
+
+  /* A link leads to a branch by the `id` of its list, and the browser opens it. The margin keeps the title above
+     it in the window, as with a disclosure. */
+  .tree-list {
+    --dbf-tree-bar: calc(-1 * var(--dbf-tree-step) - (var(--dbf-border-accent) + var(--dbf-border-hairline)) / 2);
+    @apply relative scroll-mt-28;
+    margin-inline-start: calc(var(--dbf-tree-line) + var(--dbf-border-hairline));
+    padding-inline-start: var(--dbf-tree-step);
+
+    /* The line begins close to the angle and ends with the words of the last entry. As a border of the list it
+       would lie as far from its own title as from the next one, and seem to join the two. */
+    &::before {
+      @apply absolute border-s border-border;
+      content: '';
+      inset-block: calc(var(--spacing) * -2) calc((var(--dbf-target-web) - 1lh) / 2);
+      inset-inline-start: calc(-1 * var(--dbf-border-hairline));
+    }
+  }
+
+  /* Some room after what is open, for the same reason. */
+  li:not(:last-child) > .tree-branch[open] > .tree-list {
+    @apply mb-2;
+  }
+
+  /* A block, never `inline-block`, for the same reason as the title of a disclosure (disclosure.css), and only
+     as wide as its words. Titles and entries are targets of 44 px, one right below the other. */
+  .tree-title,
+  .tree-entry {
+    @apply relative block w-fit max-w-full pe-2;
+    padding-block: max(0px, (var(--dbf-target-web) - 1lh) / 2);
+    overflow-wrap: anywhere;
+  }
+
+  .tree-title {
+    @apply font-semibold text-text cursor-pointer list-none;
+    padding-inline-start: calc(var(--dbf-tree-sign) + var(--dbf-tree-gap));
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    /* Beside the first line of the words, in the color of what answers a click. */
+    &::before {
+      @apply icon-mask icon-forward absolute start-0 print:hidden;
+      content: '';
+      inline-size: var(--dbf-tree-sign);
+      block-size: var(--dbf-tree-sign);
+      margin-block-start: calc((1lh - var(--dbf-tree-sign)) / 2);
+      background-color: var(--dbf-color-role-link);
+    }
+
+    /* The line below reaches into the title: it stays behind the focus ring. */
+    &:focus-visible {
+      @apply z-1;
+    }
+  }
+
+  .tree-branch[open] > .tree-title::before {
+    @apply icon-expand;
+  }
+
+  .tree-with-triangles .tree-title::before {
+    @apply icon-branch-closed;
+  }
+
+  .tree-with-triangles .tree-branch[open] > .tree-title::before {
+    @apply icon-branch-open;
+  }
+
+  .tree-entry {
+    padding-inline-start: var(--dbf-tree-words);
+
+    /* A visited entry takes the washed-out blue of visited links in running text and in link lists (D-066). */
+    &:visited {
+      @apply text-link-visited;
+    }
+
+    @media (hover: hover) {
+      &:visited:hover {
+        @apply text-link-hover;
+      }
+    }
+  }
+
+  /* On paper every branch is open, so no title carries the signs of an entry there. */
+  .tree-entry[aria-current]:not([aria-current='false']),
+  .tree-branch:not([open]):has([aria-current]:not([aria-current='false'])) > .tree-title {
+    @apply font-semibold no-underline text-heading;
+
+    &::after {
+      @apply absolute inset-y-0 border-s-(length:--dbf-border-accent) border-ornament;
+      content: '';
+      inset-inline-start: var(--dbf-tree-bar);
+    }
+  }
+
+  .tree-title::after {
+    @apply print:hidden;
+  }
+
+  /* Under a pointer, not after a tap: a touchscreen keeps the pointer on what was tapped last. */
+  @media screen and (hover: hover) {
+    .tree-title:hover {
+      @apply disclosure-pointer;
+    }
+  }
+
+  /* In a window narrower than 20 rem the levels move closer together, and the words of an entry begin where the
+     angles of the titles beside it stand. */
+  @variant max-narrow {
+    /* The angle keeps its size: only the box around it gets narrower, which the drawing does not fill. */
+    .tree {
+      --dbf-tree-sign: 1em;
+      --dbf-tree-gap: var(--spacing);
+      --dbf-tree-step: calc(var(--spacing) * 2);
+      --dbf-tree-words: 0px;
+    }
+
+    .tree-title::before {
+      mask-size: calc(var(--dbf-icon-scale-default) * 1em);
+    }
+  }
+
+  /* On paper nobody can click: every branch shows its entries, no title has an angle, and the lines stand
+     closer together. */
+  @media print {
+    .tree {
+      --dbf-tree-sign: 0px;
+      --dbf-tree-gap: 0px;
+      --dbf-tree-line: 0px;
+      --dbf-tree-step: calc(var(--spacing) * 3);
+      --dbf-tree-words: 0px;
+    }
+
+    .tree-title,
+    .tree-entry {
+      @apply py-1;
+    }
+
+    .tree-title {
+      @apply break-after-avoid;
+    }
+
+    .tree-list {
+      @apply mt-1 mb-2;
+
+      &::before {
+        inset-block: 0;
+      }
+    }
+  }
+
+  /* In a rule of its own, because browsers that do not know the pseudo-element drop the whole rule. */
+  @media print {
+    .tree-branch::details-content {
+      content-visibility: visible;
+      block-size: auto;
+    }
+  }
+
+  /* Words and angle of a title in the color of what answers a click. Chromium takes it for the words by
+     itself, and only for them. */
+  @media (forced-colors: active) {
+    .tree-title {
+      color: LinkText;
+
+      &::before {
+        background-color: LinkText;
+      }
+    }
+  }
+}

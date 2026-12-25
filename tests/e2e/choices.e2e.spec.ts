@@ -24,17 +24,19 @@
  * the dot of a radio button does everywhere. The bar beside a group with an error is one piece at
  * every scaling of the screen. Every control that shows a check mark – a checkbox, a toggle button, a
  * segment, a switch whose author wants one and the open list of a dropdown – shows the same one, and a
- * picture shows it as it is drawn, with round ends and without a hole. In contrast themes, where
- * browsers color controls themselves, no checkbox, radio button, switch or field keeps the frame of the
- * pointer or of the focus once both have left. What assistive technology receives is read from the
- * browser's accessibility tree.
+ * picture shows it as it is drawn, with round ends and without a hole. A checkbox that stands for a list of
+ * which only a part is chosen shows a dash in its place, in the same colors in every mode (D-099). In
+ * contrast themes, where browsers color controls themselves, no checkbox, radio button, switch or field
+ * keeps the frame of the pointer or of the focus once both have left. What assistive technology receives is
+ * read from the browser's accessibility tree.
  *
  * @module
  */
 import { readFileSync } from 'node:fs'
 import { expect, test, type Locator, type Page } from '@playwright/test'
-import { checkPaintedMark } from './check-mark'
-import { computed, luminance, painted, ratio } from './contrast'
+import { accessibleElements } from './accessibility-tree'
+import { checkPaintedDash, checkPaintedMark } from './check-mark'
+import { computed, farthestApart, LOOKS_THE_SAME, luminance, painted, ratio } from './contrast'
 import { setTextSize, TEXT_SPACING } from './reader-settings'
 import { ROUTES } from './routes'
 import { openWithStyles } from './samples'
@@ -243,7 +245,13 @@ for (const scale of [1, 1.25, 1.5, 1.75, 2]) {
           for (let at = 0; at < pixels.length; at += 4) found.add(`rgb(${pixels.slice(at, at + 3).join(', ')})`)
           return [...found]
         }, strip.toString('base64'))
-        expect(colors, `${route}, group ${index + 1}`).toEqual([place.color])
+        // Where both parts meet between two pixels, the browser mixes the color with itself, and rounding may
+        // change it by one step of 255, which nobody sees.
+        const channels = (color: string) => color.match(/\d+/g)!.map(Number)
+        const others = colors.filter((color) =>
+          channels(color).some((value, at) => Math.abs(value - channels(place.color)[at]) > 1),
+        )
+        expect(others, `${route}, group ${index + 1}: other colors than ${place.color}`).toEqual([])
         bars++
       }
     }
@@ -688,7 +696,8 @@ test('one check mark, equally large and strong, on every control that shows one'
     const marks = await page.locator(`main :is(${control})`).evaluateAll(
       (elements, name) =>
         elements
-          .filter((element) => element.checkVisibility())
+          // A dash says that only a part of a list is chosen: the tests below look at it.
+          .filter((element) => element.checkVisibility() && !element.matches('.demo-mixed'))
           .map((element) => {
             const style = getComputedStyle(element, name)
             const size = parseFloat(getComputedStyle(document.documentElement).fontSize) * 1.5
@@ -734,6 +743,94 @@ test('one check mark, equally large and strong, on every control that shows one'
   expect([...new Set(drawn)], 'the shapes of all check marks').toEqual([
     `border-box, height 1, one border fills it, other sides 0px 0px 0px, turned none, drawn true, ${outline}`,
   ])
+})
+
+test('the dash for a part of a list is painted in the middle of its checkbox, with round ends, and without a hole at any size', ({
+  browser,
+  baseURL,
+}) => checkPaintedDash(browser, baseURL))
+
+/** Checkboxes above a list, of which everything or a part is chosen, and radio buttons without an answer. */
+const PARTS = `
+  <main style="padding: 24px">
+    <label class="field-choice"><input class="field-checkbox" type="checkbox" id="all" checked>Alle 7 auswählen</label>
+    <label class="field-choice"><input class="field-checkbox" type="checkbox" id="part">Alle 7 auswählen</label>
+    <label class="field-choice"><input class="field-checkbox" type="checkbox" id="all-disabled" checked disabled>Alle 7 auswählen</label>
+    <label class="field-choice"><input class="field-checkbox" type="checkbox" id="part-disabled" disabled>Alle 7 auswählen</label>
+    <label class="field-choice"><input class="field-radio" type="radio" name="offen" id="open">Ja</label>
+    <label class="field-choice"><input class="field-radio" type="radio" name="offen">Nein</label>
+    <label class="field-choice"><input class="field-radio" type="radio" name="beantwortet" id="empty">Ja</label>
+    <label class="field-choice"><input class="field-radio" type="radio" name="beantwortet" checked>Nein</label>
+  </main>`
+
+for (const { name, media } of [
+  { name: 'in light mode', media: { colorScheme: 'light' } },
+  { name: 'in dark mode', media: { colorScheme: 'dark' } },
+  { name: 'in light mode with more contrast', media: { colorScheme: 'light', contrast: 'more' } },
+  { name: 'in dark mode with more contrast', media: { colorScheme: 'dark', contrast: 'more' } },
+  { name: 'in a light contrast theme', media: { colorScheme: 'light', forcedColors: 'active' } },
+  { name: 'in a dark contrast theme', media: { colorScheme: 'dark', forcedColors: 'active' } },
+  { name: 'on paper', media: { media: 'print' } },
+] as const) {
+  test(`${name} the dash for a part of a list has every color of the check mark and stands out by 3 : 1, and a group without an answer looks empty`, async ({
+    page,
+  }) => {
+    await page.emulateMedia(media)
+    await openWithStyles(page, PARTS)
+    await page.locator('#part, #part-disabled').evaluateAll((boxes) => {
+      for (const box of boxes as HTMLInputElement[]) box.indeterminate = true
+    })
+    const look = (id: string) =>
+      page.locator(`#${id}`).evaluate((box) => {
+        const frame = getComputedStyle(box)
+        const mark = getComputedStyle(box, '::before')
+        return {
+          fill: frame.backgroundColor,
+          frame: `${frame.borderTopColor} ${frame.borderTopWidth} ${frame.outline}`,
+          mark: mark.content === 'none' ? 'none' : `${mark.borderTopColor} ${mark.display} ${mark.width} ${mark.height}`,
+          color: mark.borderTopColor,
+          shape: mark.clipPath,
+        }
+      })
+    const [background] = await computed(page, ['var(--dbf-color-role-background)'])
+    for (const [all, part] of [
+      ['all', 'part'],
+      ['all-disabled', 'part-disabled'],
+    ]) {
+      for (const pointer of [false, true]) {
+        if (pointer) await page.locator(`#${all}`).hover({ force: true })
+        const checked = await look(all)
+        if (pointer) await page.locator(`#${part}`).hover({ force: true })
+        const mixed = await look(part)
+        await page.mouse.move(0, 0)
+        expect({ ...mixed, shape: '' }, `${part}${pointer ? ' under a pointer' : ''}`).toEqual({ ...checked, shape: '' })
+        expect(mixed.shape, `${part}: a dash`).toMatch(/^inset\(/)
+        expect(checked.shape, `${all}: a check mark`).toMatch(/^polygon\(/)
+        const surface = await painted(page, [background, mixed.fill])
+        const mark = await painted(page, [surface, mixed.color])
+        expect(ratio(luminance(mark), luminance(surface)), `${part}: the dash on its box`).toBeGreaterThanOrEqual(3)
+      }
+    }
+    // Radio buttons match `:indeterminate` as long as nobody has chosen one of them.
+    expect(await look('open'), 'a radio button in a group without an answer').toEqual(await look('empty'))
+  })
+}
+
+test('screen readers hear „teilweise ausgewählt“ from the browser, and the picture of it looks like the real one', async ({ page }) => {
+  await openWithStyles(page, PARTS)
+  await page.locator('#part').evaluate((box: HTMLInputElement) => (box.indeterminate = true))
+  const [part] = await accessibleElements(page, '#part')
+  expect(part).toMatchObject({ role: 'checkbox', name: 'Alle 7 auswählen' })
+  expect(part.state('checked')).toBe('mixed')
+  const look = (box: Locator) =>
+    box.evaluate((element) => {
+      const { backgroundColor, borderTopColor } = getComputedStyle(element)
+      const { clipPath, borderTopColor: color, width } = getComputedStyle(element, '::before')
+      return [backgroundColor, borderTopColor, clipPath, color, width]
+    })
+  const real = await look(page.locator('#part'))
+  await page.goto('/komponenten/checkbox')
+  expect(await look(page.locator('.demo-mixed'))).toEqual(real)
 })
 
 /** Every control whose frame the browser colors itself in contrast themes, on a page that does not scroll. */
@@ -793,11 +890,10 @@ for (const colorScheme of ['light', 'dark'] as const) {
         await picture()
         await page.mouse.click(...middle)
         await use()
-        expect((await picture()).equals(rest), `${id}: it answers`).toBe(false)
+        const difference = async () => farthestApart(page, await picture(), rest)
+        expect(await difference(), `${id}: it answers`).toBeGreaterThan(LOOKS_THE_SAME)
         await leave()
-        await expect
-          .poll(async () => (await picture()).equals(rest), `${id}: as before, left with ${how}`)
-          .toBe(true)
+        await expect.poll(difference, `${id}: as before, left with ${how}`).toBeLessThanOrEqual(LOOKS_THE_SAME)
       }
     }
     await context.close()

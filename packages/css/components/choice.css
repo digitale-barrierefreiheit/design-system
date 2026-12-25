@@ -20,13 +20,15 @@
  * - `.field-choice-hint`: a sentence about one possibility, right after its label, referenced by
  *   the input's `aria-describedby`.
  * - `.field-checkbox`: an `<input type="checkbox">`, a square of 1.5 rem. Checked, it is filled in
- *   the color of actions and shows a check mark.
+ *   the color of actions and shows a check mark. One that stands for a whole list, such as „Alle 12
+ *   auswählen“ above a Data Table, shows a dash instead while only a part is chosen: a script sets
+ *   `indeterminate` (D-099).
  * - `.field-radio`: an `<input type="radio">`, a circle of 1.5 rem. Checked, its ring takes the
  *   color of actions and a dot appears in it.
  *
- * Both show their state by a shape, not by color alone: the check mark and the dot. Both are drawn
- * with borders, which print and which contrast themes draw in their colors; they exist only in the
- * checked state, so that no contrast theme can show a mark that is not there. On paper a checked
+ * Both show their state by a shape, not by color alone: the check mark, the dash and the dot. All are drawn
+ * with borders, which print and which contrast themes draw in their colors; they exist only in their
+ * state, so that no contrast theme can show a mark that is not there. On paper a checked
  * control takes the color of text for its box or ring and its mark; an unchecked one keeps the
  * border of controls. Square boxes and round radio buttons follow the rule that only what is
  * round in the logo is round (D-069).
@@ -159,14 +161,18 @@
   .field-checkbox {
     @apply rounded-control;
 
-    &:checked {
+    &:is(:checked, :indeterminate) {
       @apply bg-action border-action print:border-text;
     }
 
-    &:checked::before {
+    &:is(:checked, :indeterminate)::before {
       --dbf-check-mark: var(--dbf-choice-size);
       @apply check-mark border-on-action;
       content: '';
+    }
+
+    &:indeterminate::before {
+      @apply check-mark-dash;
     }
   }
 
@@ -203,7 +209,7 @@
      toggle button that is on (toggle-button.css): beside an empty one it stands out by 4.3 : 1, in
      dark mode by 3.7 : 1, so that people see at a glance what is chosen. On paper no checkbox has a
      fill, so there it keeps the lighter border and a gray check mark. */
-  .field-checkbox:disabled:checked {
+  .field-checkbox:disabled:is(:checked, :indeterminate) {
     @apply bg-selected-disabled border-selected-disabled print:bg-surface-disabled print:border-border-disabled;
 
     &::before {
@@ -234,8 +240,8 @@
       }
     }
 
-    .field-choice:hover > .field-checkbox:checked:not(:disabled) {
-      @apply bg-action-hover;
+    .field-choice:hover > .field-checkbox:is(:checked, :indeterminate):not(:disabled) {
+      @apply bg-action-hover border-action-hover;
     }
 
     .field-choice:hover > .field-radio:checked:not(:disabled)::before {
@@ -251,7 +257,8 @@
         outline: calc(2 * var(--dbf-border-control)) solid var(--dbf-color-role-text);
         outline-offset: calc(-1 * var(--dbf-border-control));
 
-        &:checked {
+        &:checked,
+        &:is(.field-checkbox):indeterminate {
           outline-color: var(--dbf-color-role-action-hover);
         }
       }
@@ -273,7 +280,9 @@
 
     :is(.field-checkbox, .field-radio):disabled,
     :is(.field-checkbox, .field-radio):disabled:checked,
-    :is(.field-checkbox, .field-radio):disabled:checked::before {
+    .field-checkbox:disabled:indeterminate,
+    :is(.field-checkbox, .field-radio):disabled:checked::before,
+    .field-checkbox:disabled:indeterminate::before {
       border-color: GrayText;
     }
   }
@@ -313,4 +322,12 @@
   block-size: var(--dbf-check-mark, var(--dbf-control-choice));
   border: 0 solid currentColor;
   border-block-start-width: var(--dbf-check-mark, var(--dbf-control-choice));
+}
+
+/*
+ * A part of a list is chosen: the box of the check mark, clipped to a dash with round ends, half as wide as the
+ * control and a sixth of it thick, so that both edges fall on whole pixels. Together with `check-mark`.
+ */
+@utility check-mark-dash {
+  clip-path: inset(calc(100% * 5 / 12) 25% round calc(var(--dbf-check-mark, var(--dbf-control-choice)) / 12));
 }

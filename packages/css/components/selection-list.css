@@ -1,0 +1,293 @@
+/*
+ * Selection List (docs/komponenten/selection-list.md): a long list of possibilities in a frame, from which
+ * people choose one or several. Checkboxes or radio buttons (choice.css) in a `.field-group`, with its
+ * question, its hint and its error message. A search above them leaves only what fits; without it the first
+ * ones show, and the title of a disclosure opens the rest.
+ *
+ * - `.selection-list`: the frame around everything that belongs to the list, below the question.
+ * - `.selection-list-search`: the `.field` with the search, which only a script can answer: without one it is
+ *   missing. Its input has no `name`, so it is not sent.
+ * - `.selection-list-count`: how many possibilities there are and how many are chosen, while somebody searches only
+ *   how many were found, because nothing else stands below it then. It keeps the room of its longest words
+ *   (`data-words`, from the script): with a line less after the first choice the rows would move up, and a second tap
+ *   on the same place would choose the next one. Screen readers hear that number from a hidden region with
+ *   `role="status"`, once people have stopped writing.
+ * - Two `.field-choices`: the first possibilities, below a `.selection-list-title` that says why these come first,
+ *   and the rest in a `<details class="disclosure">`. That works without a script, too, and the search of the
+ *   browser finds what lies inside.
+ * - `.selection-list-chosen`: what is chosen and does not fit the search. A `<p>` says so, and the script writes one
+ *   name after the other into `<ul class="selection-list-chosen-names" role="list">`; while that is empty, nothing of
+ *   it shows. A list of radio buttons has none: there the one that is chosen stays in view, because without it the Tab
+ *   key would miss the whole group in Firefox and Safari.
+ *
+ * What is chosen in the rest stays in view below its title while that is closed.
+ *
+ * - `.selection-list-scrolling`: a variant for a list in which nothing is chosen more often than the rest, or whose
+ *   order helps: all possibilities in one `.field-choices`, a box that scrolls by itself, at most seven and a half
+ *   rows high and never higher than half of the window; a small window shows the whole list. `tabindex="-1"` keeps
+ *   the box out of the Tab order of Firefox, where what scrolls is a stop of its own. Below it `.selection-list-chosen`
+ *   names everything that is chosen, also a radio button, because much of it is out of view.
+ * - `.selection-list-skip`: there, a link past the list at the start of the frame, which shows only with the focus:
+ *   otherwise the Tab key would stop at every checkbox before it gets to what follows.
+ * - `--dbf-selection-list-height`, from the script: the height that cuts the last row through the middle of its
+ *   words, also where names wrap, so that everybody sees that the list goes on. Phones show no bar until somebody
+ *   scrolls. It is `none` where fewer than three whole rows fit, as on a small phone: the whole list shows there.
+ * - `--dbf-selection-list-room`, from the script, for both forms: the room that stays free below the list at the very
+ *   end of a page once a name below it has gone. The page would get shorter, and everything in the window would move.
+ *
+ * The rows are as wide as the frame, and each answers a click over its whole width, as in the open list of a
+ * dropdown.
+ */
+@layer components {
+  .selection-list {
+    @apply flex flex-col gap-2 w-full max-w-setting p-4 border border-border;
+    /* In a window narrower than 20 rem long words need the room of both sides. */
+    @apply max-narrow:px-0 max-narrow:border-x-0;
+  }
+
+  /* As close to the question, the hint or the message as every other control with an edge that people see. */
+  .field-group > .selection-list {
+    @apply mt-2;
+  }
+
+  @media screen {
+    .selection-list {
+      margin-block-end: var(--dbf-selection-list-room, 0px);
+    }
+  }
+
+  .selection-list-count {
+    @apply flow-root;
+
+    /* The longest words lie behind the others, without any width of their own. */
+    &::before {
+      @apply float-start w-full -me-[100%] invisible;
+      content: '';
+      content: attr(data-words) / '';
+    }
+  }
+
+  .selection-list-search,
+  .selection-list-count,
+  .selection-list-chosen {
+    @apply noscript:hidden print:hidden;
+  }
+
+  .selection-list-count,
+  .selection-list-chosen {
+    @apply mx-0 my-1;
+  }
+
+  .selection-list-count,
+  .selection-list-chosen > p {
+    @apply text-text-muted;
+  }
+
+  .selection-list-chosen {
+    @apply not-has-[li]:hidden;
+
+    & > p {
+      @apply m-0;
+    }
+  }
+
+  /* One name on each line, or people would have to look for the comma between two of them. The second line of a long
+     name begins a little further in: without bullets it would look like the next name. */
+  .selection-list-chosen-names {
+    @apply m-0 ps-4 -indent-4 list-none;
+  }
+
+  .selection-list-title {
+    @apply mx-0 mt-1 mb-0 font-semibold;
+  }
+
+  .selection-list .field-choices {
+    @apply mt-0;
+  }
+
+  /* The checkboxes stand in line with the words above them, and the row reaches a little further on both sides. In a
+     window narrower than 20 rem the words stand closer to their checkbox, too: a word such as „Gebärdensprache“ stays
+     whole that way on a phone of 390 px at 200 % text. */
+  .selection-list .field-choice {
+    --dbf-selection-room: calc(var(--spacing) * 2);
+    @apply px-(--dbf-selection-room) -mx-(--dbf-selection-room) max-w-none max-narrow:gap-2;
+    @apply max-narrow:[--dbf-selection-room:var(--spacing)];
+    inline-size: calc(100% + 2 * var(--dbf-selection-room));
+  }
+
+  /* The number in the title of the closed rest changes with every choice below it. Its figures are equally wide, and so
+     is the whole title: Chrome rounds the widths of letters to whole pixels on some systems, unless it is asked for
+     precision. With a line more or less in the title the rows would move, and a second tap would hit something else. */
+  .selection-list > .disclosure > .disclosure-title {
+    font-variant-numeric: tabular-nums;
+    text-rendering: geometricPrecision;
+  }
+
+  /* The title of the rest and what it opens stand as far from the possibilities around them as those from each
+     other. The margin makes up for the one with which a title takes its room back (disclosure.css). */
+  .selection-list > .disclosure,
+  .selection-list > .disclosure > .field-choices {
+    @apply mt-2;
+  }
+
+  /* What is chosen in the rest shows while that is closed: the browser draws its content, and of that only the rows
+     that are chosen, or were when it closed (`data-stays`, from the script), so that none disappears under the
+     pointer that takes its check mark away. Where nothing is chosen, the content stays as closed as usual, or the
+     search of the browser would not find it. The second rule stands alone, because browsers that do not know the
+     pseudo-element drop the whole rule. */
+  @media screen {
+    .selection-list
+      > .disclosure:not([open]):has(> .field-choices > .field-choice > :checked, > .field-choices > [data-stays]) {
+      & > .field-choices > .field-choice:not([data-stays], :has(> :checked)) {
+        @apply hidden;
+      }
+
+      /* As far from the title as while the rest is open. */
+      & > .disclosure-title {
+        margin-block-end: 0;
+      }
+    }
+  }
+
+  @media screen {
+    .selection-list
+      > .disclosure:not([open]):has(> .field-choices > .field-choice > :checked, > .field-choices > [data-stays])::details-content {
+      content-visibility: visible;
+      block-size: auto;
+    }
+  }
+
+  /* While somebody searches, everything that fits stands in one list: both titles are gone, both parts are as far
+     apart as two rows, and a first part in which nothing fits takes no room. On screens only: paper shows no
+     search, so it shows every possibility. That is why the script sets an attribute of its own on what does not
+     fit, and never `hidden`. */
+  @media screen {
+    .selection-list[data-searching] > .disclosure,
+    .selection-list[data-searching] > .disclosure > .field-choices {
+      @apply mt-0;
+    }
+
+    .selection-list .field-choice[data-does-not-fit],
+    .selection-list[data-searching] > .selection-list-title,
+    .selection-list[data-searching] > .disclosure > .disclosure-title,
+    .selection-list[data-searching] > .field-choices:not(:has(> :not([data-does-not-fit]))) {
+      @apply hidden;
+    }
+  }
+
+  /* The box reaches over the whole width of the frame, so that its bar stands at the edge. It takes back the room of
+     the frame below it, too: where nothing is found, the box is gone and the frame keeps that room. There is no box
+     where it would show fewer than three rows and a half: in a window lower than 24 rem, and in one narrower than
+     20 rem, as on a phone at 200 % text, where one name takes several lines. The whole list shows there. In a window
+     a little larger that depends on the names, and the script decides it. */
+  @media screen and (width >= theme(--breakpoint-narrow)) and (height >= theme(--container-low)) {
+    .selection-list-scrolling > .field-choices {
+      --dbf-selection-row: calc(var(--dbf-target-web) + var(--spacing) * 2);
+      --dbf-selection-cut: calc(var(--dbf-border-hairline) + var(--spacing) * 2 + var(--dbf-target-web) / 2);
+      --dbf-selection-rows: calc(5 * var(--dbf-selection-row));
+      @apply relative -mx-4 -mb-4 px-4 py-2 border-t border-border overflow-y-auto;
+      max-block-size: var(--dbf-selection-list-height, calc(var(--dbf-selection-cut) + var(--dbf-selection-rows)));
+      scrollbar-gutter: stable;
+
+      /* Whole rows, and half of the next one. Browsers that cannot round show five and a half. */
+      @supports (block-size: round(down, 1px, 1px)) {
+        --dbf-selection-rows: min(
+          7 * var(--dbf-selection-row),
+          round(down, 50svh - var(--dbf-selection-cut), var(--dbf-selection-row))
+        );
+      }
+    }
+
+    /* In a box with a greatest height the rows would shrink to one line. A row that gets the focus stands in the
+       middle of the box, except near both ends of the list: people see all lines of its name, and the rows before
+       and after it. The margin counts from the checkbox, which stands at the first of these lines; where names wrap,
+       the script measures the whole row. */
+    .selection-list-scrolling > .field-choices > .field-choice {
+      @apply shrink-0;
+
+      & > :focus-visible {
+        scroll-margin-block: calc(
+          (var(--dbf-selection-cut) + var(--dbf-selection-rows) - var(--dbf-target-web)) / 2
+        );
+      }
+    }
+
+    .selection-list-scrolling > .selection-list-chosen {
+      @apply -mx-4 mt-2 -mb-4 px-4 py-3 border-t border-border;
+    }
+  }
+
+  /* The bar is there before anybody scrolls, wherever a browser leaves that to the page. It keeps the width that
+     people know from their device. Contrast themes draw their own. */
+  @media screen and (forced-colors: none) {
+    .selection-list-scrolling > .field-choices {
+      --dbf-selection-track: color-mix(
+        in oklab,
+        var(--dbf-color-role-text) calc(var(--dbf-tint-hover) * 100%),
+        transparent
+      );
+
+      &::-webkit-scrollbar {
+        min-inline-size: calc(var(--spacing) * 3.5);
+      }
+
+      &::-webkit-scrollbar-track {
+        background-color: var(--dbf-selection-track);
+      }
+
+      &::-webkit-scrollbar-thumb {
+        @apply rounded-full bg-border-control bg-clip-padding;
+        min-block-size: var(--dbf-target-web);
+        border: calc(var(--spacing) * 0.75) solid transparent;
+      }
+
+      @supports not selector(::-webkit-scrollbar) {
+        scrollbar-color: var(--dbf-color-role-border-control) var(--dbf-selection-track);
+      }
+    }
+  }
+
+  /* The link past the list shows at the start of the frame, over the words above the search. It leads to the region
+     for screen readers, the last element of the list: without a place of its own that would stand at the start of the
+     frame, too, as everything does that a flex container does not lay out. */
+  .selection-list-scrolling {
+    @apply relative;
+
+    & > [role='status'] {
+      inset-block-end: 0;
+    }
+  }
+
+  .selection-list-skip {
+    @apply sr-only print:hidden;
+
+    &:focus {
+      @apply skip-link-shown absolute z-1 min-h-(--dbf-target-web) py-2;
+      inset-block-start: 0;
+    }
+  }
+
+  /* On paper nobody can open the rest, so every possibility shows (disclosure.css): closer together, because
+     nobody clicks there, and in as many columns as fit. One below the other, 24 languages are higher than a page.
+     The columns stand further from each other than the words from their box, or somebody could tick the box of the
+     neighbor. */
+  @media print {
+    .selection-list {
+      @apply max-w-reading;
+    }
+
+    .selection-list .field-choices {
+      @apply block columns-tight gap-x-8;
+    }
+
+    .selection-list .field-choice {
+      @apply min-h-0 py-1 break-inside-avoid;
+    }
+  }
+
+  @media screen and (hover: hover) {
+    .selection-list .field-choice:hover:not(:has(> :disabled)) {
+      @apply option-pointer;
+    }
+  }
+}

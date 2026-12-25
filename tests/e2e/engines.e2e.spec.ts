@@ -12,7 +12,11 @@
  * narrow window and the Tab key change in ways of their own; and Tabs, whose closed sections the browser leaves
  * in the page for its search, and where the engine of Safari does not keep the place of a text below them; and a
  * table that stops being a region while it holds the focus, which an element without `tabindex` can lose; and what lies
- * above a page, which each engine opens, places and closes in ways of its own. On 2026-12-22 an
+ * above a page, which each engine opens, places and closes in ways of its own; and a Data Table, whose heads and
+ * actions stay in view while the page scrolls below them, and whose check marks one engine gives back to other rows
+ * after „Zurück“; and a Tree, whose angles and bars each engine
+ * places on its own; and a Selection List, where the arrow keys pass what a search has taken away and „Zurück“
+ * brings back what somebody has chosen. On 2026-12-22 an
  * Error Summary that a script inserts had the focus in WebKit 27 and stayed out of sight, the open list lost
  * its frame there as soon as it stood above its field, its check marks stood 3 px too high, because the
  * engine gives them a type of their own, the Tab key dropped the possibility with the focus, in five of 16
@@ -52,16 +56,74 @@ import {
   checkTooltipChanges,
   checkTooltipInDialog,
 } from './above-page'
-import { checkPaintedMark } from './check-mark'
+import { checkPaintedDash, checkPaintedMark } from './check-mark'
+import {
+  checkActionsInPictures,
+  checkChoosing,
+  checkClearedChoice,
+  checkCoveredNames,
+  checkDeletedRows,
+  checkFirstRow,
+  checkFocusAfterDeleting,
+  checkKeptChoice,
+  checkLateScroll,
+  checkLinkToActions,
+  checkMessageOfActions,
+  checkNamesAboveNumbers,
+  checkPaging,
+  checkPlaceAfterSorting,
+  checkPrintedTable,
+  checkRoomOfNumber,
+  checkSortedValues,
+  checkSorting,
+  checkSortingOnPhone,
+  checkSurfaceOfEdges,
+  checkTableInView,
+  checkTableWithoutScript,
+  checkWideTable,
+  LONG_TABLES,
+} from './data-table'
+import {
+  checkClickedBoxes,
+  checkCoveredRows,
+  checkFirstChoiceInLargeText,
+  checkFocusInMain,
+  checkGoneMessage,
+  checkKeysAfterClick,
+  checkMessageInMain,
+  checkMessageInOtherWindow,
+  checkMessageInSpacedText,
+  checkNamesAtEnd,
+  checkNamesFromText,
+  checkPressedInLowWindow,
+  checkReadingBelow,
+  checkScrollAfterMessage,
+  checkWayAfterMessage,
+} from './data-table-still'
+import {
+  checkBesideActions,
+  checkPrintedTop,
+  checkTopDeleted,
+  checkTopInView,
+  checkTopLink,
+  checkTopMessage,
+  checkTopPaging,
+  checkTopSorting,
+  checkTopSurface,
+  checkTopWithoutScript,
+  TOP_TABLES,
+} from './data-table-top'
 import {
   checkCutOffEntries,
   checkEdgeLines,
+  checkPlaceAfterReload,
   checkPlaceInSections,
   checkPlaceWhenTurned,
   checkLastEntry,
   checkReturn,
   checkReturnToExample,
   checkReturnWithoutLink,
+  checkSectionAtStart,
   checkTwoQuickReturns,
   checkWholeEntries,
   checkWidthChange,
@@ -75,6 +137,45 @@ import {
 } from './notice-into-view'
 import { checkEnds, checkTab } from './open-list'
 import { openWithStyles, samples } from './samples'
+import {
+  checkClearedList,
+  checkListAfterReturn,
+  checkListOnPaper,
+  checkListWithoutScript,
+  checkNumbers,
+  checkOlderBrowser,
+  checkPrintedList,
+  checkRadioList,
+  checkSaidAnswer,
+  checkSaidNumber,
+  checkSearch,
+  checkStillRows,
+  checkTitleOfRest,
+} from './selection-list'
+import {
+  checkAnswerInBox,
+  checkBar,
+  checkBoxAfterChanges,
+  checkBoxAfterZooming,
+  checkBoxAtEndOfPage,
+  checkBoxHeight,
+  checkBoxOnPaper,
+  checkBoxOnReturn,
+  checkBoxPicture,
+  checkBoxWithoutScript,
+  checkChosenNames,
+  checkClearedBox,
+  checkClickedAnswer,
+  checkClickedRows,
+  checkCutRows,
+  checkFocusInBox,
+  checkKeysInBox,
+  checkLinkPastList,
+  checkListBesideColumn,
+  checkListOnShortPage,
+  checkPrintedBox,
+  checkSearchInBox,
+} from './selection-list-box'
 import { checkSentNotice } from './sent-notice'
 import { checkNotice } from './switch-notice'
 import { checkSymbolEdges } from './symbol-edges'
@@ -90,6 +191,14 @@ import {
   checkTabsWidth,
   checkTextAboveTabs,
 } from './tabs'
+import {
+  checkBranches,
+  checkCurrentEntry,
+  checkLines,
+  checkLinkIntoBranch,
+  checkTreeOnPaper,
+  checkTreeSigns,
+} from './tree'
 import {
   checkClosedAreaOnPaper,
   checkFocusInFoldingRow,
@@ -289,6 +398,10 @@ for (const engine of [firefox, webkit]) {
       baseURL,
     }) => checkPaintedMark(browser, baseURL))
 
+    test('the dash of a checkbox for a part of a list has round ends and no hole at any size', ({
+      baseURL,
+    }) => checkPaintedDash(browser, baseURL))
+
     test('a symbol behind words is painted without a line at its edges, wherever it stands', ({
       baseURL,
     }) => checkSymbolEdges(browser, baseURL))
@@ -380,6 +493,14 @@ for (const engine of [firefox, webkit]) {
       checkCutOffEntries(page))
 
     test('the last entry of the chapters is in view on its own page', () => checkLastEntry(page))
+
+    test('a section to which a link leads stays in its place while the scripts of the page start', () =>
+      checkSectionAtStart(page))
+
+    test('a reload keeps the place that somebody has reached below the section of the address', () => {
+      test.skip(engine === webkit, 'Safari goes back to the section, on every website')
+      return checkPlaceAfterReload(page)
+    })
 
     test('a navigation that scrolls on its own shows no trace of its lines where no entries follow', ({
       baseURL,
@@ -537,5 +658,209 @@ for (const engine of [firefox, webkit]) {
     test('a callout closes for good and gives the focus to what it explains', () =>
       checkCallout(page))
     test('nothing above a page is printed', () => checkNothingAboveOnPaper(page))
+
+    test('a click on the name of a column sorts a Data Table', () => checkSorting(page))
+    test('a Data Table sorts words, numbers and dates by their value', () =>
+      checkSortedValues(page))
+    test('the name of a column of numbers ends above them at every width of a Data Table', () =>
+      checkNamesAboveNumbers(page))
+    test('on a phone a dropdown sorts a Data Table', () => checkSortingOnPhone(page))
+    test('checkboxes choose rows, and an action without a choice says what is missing', () =>
+      checkChoosing(page))
+    test('the message of an action without a choice stands above the buttons, in view with the pressed one', () =>
+      checkMessageOfActions(page))
+    test('no choice makes the actions of a Data Table higher', () => checkRoomOfNumber(page))
+    test('the same rows of a Data Table are chosen after a reload and after „Zurück“', () =>
+      checkKeptChoice(page))
+    test('a button that takes all check marks away at once changes the number of a Data Table too', () =>
+      checkClearedChoice(page))
+    test('the actions of a Data Table come into view together with its first row', () =>
+      checkFirstRow(page))
+    for (const table of LONG_TABLES)
+      test(`the heads and the actions of a Data Table stay in view and cover nothing with the focus, or neither does: ${table.name}`, () =>
+        checkTableInView(page, table))
+    test('no row of a Data Table shines through its heads and actions', () =>
+      checkSurfaceOfEdges(page))
+    test('nobody misses a row of a Data Table who pages with the keyboard', () => {
+      test.skip(engine === webkit, 'Safari pages by the window, whatever `scroll-padding` says')
+      return checkPaging(page)
+    })
+    test('a name in a Data Table that is a link comes out from behind heads and actions with the focus', () =>
+      checkCoveredNames(page))
+    test('after deleting and after „Rückgängig machen“ nothing covers what has the focus in a Data Table', () =>
+      checkFocusAfterDeleting(page))
+    test('what has the focus in a Data Table comes into view as a whole also where the browser scrolls late, and nobody is held there', () =>
+      checkLateScroll(page))
+    test('whoever sorts further down gets the beginning of a Data Table into view', () =>
+      checkPlaceAfterSorting(page))
+    test('a link leads past all rows of a Data Table to the actions', () =>
+      checkLinkToActions(page))
+    test('in the pictures of a Data Table the actions stand right below it', () =>
+      checkActionsInPictures(page))
+    test('a Data Table wider than its region scrolls to the side', () => checkWideTable(page))
+    test('a notice in the place of deleted rows has the focus', () => checkDeletedRows(page))
+    test('a Data Table works as the page prints it', () => checkPrintedTable(page))
+    for (const width of [1000, 390])
+      test(`without JavaScript a Data Table sends its order to the server, at ${width} px`, async ({
+        baseURL,
+      }) => {
+        const viewport = { width, height: 800 }
+        const context = await browser.newContext({ baseURL, viewport, javaScriptEnabled: false })
+        await checkTableWithoutScript(await context.newPage())
+        await context.close()
+      })
+
+    for (const table of TOP_TABLES)
+      test(`actions above the rows of a Data Table stay in view with the heads right below them, or neither does: ${table.name}`, () =>
+        checkTopInView(page, table))
+    test('the message of actions above the rows of a Data Table moves no button', () =>
+      checkTopMessage(page))
+    test('nobody misses a row of a Data Table below its actions who pages with the keyboard', () => {
+      test.skip(engine === webkit, 'Safari pages by the window, whatever `scroll-padding` says')
+      return checkTopPaging(page)
+    })
+    test('whoever sorts a Data Table further down gets its beginning into view below the actions', () =>
+      checkTopSorting(page))
+    test('a link behind a Data Table leads back to the actions above its rows', () =>
+      checkTopLink(page))
+    test('a notice in a Data Table comes out from behind the actions above its rows', () =>
+      checkTopDeleted(page))
+    test('no row of a Data Table shines through the actions above its rows', () =>
+      checkTopSurface(page))
+    test('no piece of a row of a Data Table shows beside its actions', () =>
+      checkBesideActions(page))
+    test('a Data Table with the actions above its rows works as the page prints it', () =>
+      checkPrintedTop(page))
+    test('without JavaScript a link leads to the actions above the rows of a Data Table', async ({
+      baseURL,
+    }) => {
+      const viewport = { width: 1000, height: 800 }
+      const context = await browser.newContext({ baseURL, viewport, javaScriptEnabled: false })
+      await checkTopWithoutScript(await context.newPage())
+      await context.close()
+    })
+
+    test('a click beside a checkbox of a Data Table shows no focus ring', () =>
+      checkClickedBoxes(page))
+    test('the keyboard shows a row of a Data Table whole that somebody has clicked while the edge cut it', () =>
+      checkKeysAfterClick(page))
+    for (const isAtTop of [false, true]) {
+      const form = `actions ${isAtTop ? 'above' : 'below'} the rows`
+      test(`a click on a row of a Data Table that something half covers scrolls nothing: ${form}`, () =>
+        checkCoveredRows(page, isAtTop))
+      test(`no row of a Data Table moves when a message goes: ${form}`, () =>
+        checkGoneMessage(page, isAtTop))
+      test(`the room of a message in a Data Table counts in no window for the height of its actions: ${form}`, () =>
+        checkMessageInOtherWindow(page, isAtTop))
+      test(`whoever presses an action of a Data Table in a low window sees button and message: ${form}`, () =>
+        checkPressedInLowWindow(page, isAtTop))
+      test(`the Tab key brings the names of the columns of a Data Table back: ${form}`, () =>
+        checkNamesAtEnd(page, isAtTop))
+      test(`the Tab key brings the name of the last column back from a text below a Data Table: ${form}`, () =>
+        checkNamesFromText(page, isAtTop))
+      test(`whoever reads far below a Data Table stays there with the focus on the name of a column: ${form}`, () =>
+        checkReadingBelow(page, isAtTop))
+      test(`button and message of a Data Table are in the window with a reader’s own text spacing: ${form}`, () =>
+        checkMessageInSpacedText(page, isAtTop))
+      test(`the first choice moves no row of a Data Table with text of 200 %: ${form}`, () =>
+        checkFirstChoiceInLargeText(page, isAtTop))
+      test(`the way back up shows every row of a Data Table whole after a choice that hides a message: ${form}`, () =>
+        checkWayAfterMessage(page, isAtTop))
+      test(`keys, wheel and links scroll a Data Table as far as usual after a choice that hides a message: ${form}`, () =>
+        checkScrollAfterMessage(page, isAtTop))
+      test(`the room of a message in a Data Table stays where only a part of the page scrolls: ${form}`, () =>
+        checkMessageInMain(page, isAtTop))
+      test(`nothing covers what the Tab key reaches in a Data Table where only a part of the page scrolls: ${form}`, () =>
+        checkFocusInMain(page, isAtTop))
+    }
+
+    test('a title opens the branch of a Tree and closes it', () => checkBranches(page))
+    test('a link into a closed branch opens it and shows its title', () =>
+      checkLinkIntoBranch(page))
+    test('the angles of a Tree point at the words or down', async ({ baseURL }) => {
+      test.slow() // 72 screenshots, which take longer on a busy computer
+      const fine = await browser.newPage({ baseURL, deviceScaleFactor: 4 })
+      await checkTreeSigns(fine)
+      await fine.close()
+    })
+    test('the line of a branch runs from its angle to its last entry, behind the focus ring', () =>
+      checkLines(page))
+    test('the bar of the current entry lies on the line of its branch', () =>
+      checkCurrentEntry(page))
+    test('paper shows every branch of a Tree', () => checkTreeOnPaper(page))
+
+    test('the search of a Selection List leaves what fits', () => checkSearch(page))
+    test('screen readers hear how many were found once nobody has written for a moment', () =>
+      checkSaidNumber(page))
+    test('a Selection List of radio buttons names no answer from before while somebody searches', () =>
+      checkSaidAnswer(page))
+    test('the numbers of a Selection List follow every choice, and its closed rest shows what is chosen', () =>
+      checkNumbers(page))
+    test('no row of a Selection List moves with a choice', () => checkStillRows(page))
+    test('the title of the closed rest of a Selection List is as wide with every number', () =>
+      checkTitleOfRest(page))
+    test('a Selection List works as the page prints it', () => checkPrintedList(page))
+    test('after „Zurück“ the choice and its numbers are there again', () =>
+      checkListAfterReturn(page))
+    test('a button that clears the form empties the search of a Selection List too', () =>
+      checkClearedList(page))
+    test('the Tab key reaches the radio buttons of a Selection List, and the arrow keys pass what does not show', () =>
+      checkRadioList(page))
+    test('a browser that can show nothing of the closed rest of a Selection List has it open where the answer lies', () =>
+      checkOlderBrowser(page))
+    test('paper shows a whole Selection List', () => checkListOnPaper(page))
+    test('without JavaScript a title opens the rest of a Selection List', async ({ baseURL }) => {
+      const context = await browser.newContext({ baseURL, javaScriptEnabled: false })
+      await checkListWithoutScript(await context.newPage())
+      await context.close()
+    })
+    test('the box of a Selection List ends inside the words of a row and is at most half as high as the window', () =>
+      checkBoxHeight(page))
+    test('the box of a Selection List ends inside the words of a row whatever changes its rows', () =>
+      checkBoxAfterChanges(page))
+    test('the picture of the box of a Selection List ends inside the words of a row at every width', () =>
+      checkBoxPicture(page))
+    test('the Tab key goes through the box of a Selection List, and the box is no stop of its own', () =>
+      checkKeysInBox(page))
+    test('the row with the focus stays in view in the box of a Selection List, and a click moves nothing', () =>
+      checkFocusInBox(page))
+    test('a click on a row in the box of a Selection List shows no focus ring', () =>
+      checkClickedRows(page))
+    test('a click on a row that an edge of the box of a Selection List cuts moves nothing', () =>
+      checkCutRows(page))
+    test('no row moves with a name less below the box of a Selection List at the very end of a page', () =>
+      checkBoxAtEndOfPage(page))
+    test('a choice pushes nothing down that follows a Selection List on a page shorter than the window', () =>
+      checkListOnShortPage(page))
+    test('a Selection List beside a longer column pushes no button away at the end of the page', () =>
+      checkListBesideColumn(page))
+    test('the box of a Selection List stays where somebody reads on, also when they zoom', () =>
+      checkBoxAfterZooming(page))
+    test('the box of a Selection List stays after a click on the answer that is already chosen', () =>
+      checkClickedAnswer(page))
+    test('the box of a Selection List stays where somebody reads when they come back from another window', () =>
+      checkBoxOnReturn(page))
+    test('the box of a Selection List shows the same rows as at the start once a button has cleared the form', () =>
+      checkClearedBox(page))
+    test('every name below the box of a Selection List begins on a line of its own', () =>
+      checkChosenNames(page))
+    test('a link leads past the box of a Selection List', () => checkLinkPastList(page))
+    test('a search in the box of a Selection List begins at its first row', () =>
+      checkSearchInBox(page))
+    test('an answer further down in the box of a Selection List is in view', () =>
+      checkAnswerInBox(page))
+    test('the frame of a Selection List with a box works as the page prints it', () =>
+      checkPrintedBox(page))
+    test('paper shows no box of a Selection List but every row', () => checkBoxOnPaper(page))
+    test('the bar of the box of a Selection List is there before anybody scrolls', async () => {
+      test.skip(engine === firefox, 'Firefox leaves the bar to the device')
+      await checkBar(page)
+    })
+    test('without JavaScript the box of a Selection List scrolls', async ({ baseURL }) => {
+      const viewport = { width: 1100, height: 800 }
+      const context = await browser.newContext({ baseURL, viewport, javaScriptEnabled: false })
+      await checkBoxWithoutScript(await context.newPage())
+      await context.close()
+    })
   })
 }

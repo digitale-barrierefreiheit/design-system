@@ -377,7 +377,7 @@ export function generateIcons() {
     const exception = icon.drawing ? { drawing: icon.drawing, decision: icon.decision } : {}
     const proposal = icon.status ? { status: icon.status, decision: icon.decision } : {}
     metadata.push({ name: icon.name, de: icon.de, mirror: Boolean(icon.mirror), source: icon.source, ...exception, ...proposal, svg })
-    const note = icon.status ? ` – proposed (${icon.decision}), not decided: only for the examples of the manual` : ''
+    const note = icon.status ? ` – proposed (${icon.decision}), not decided: it may still change` : ''
     css += `\n/* ${icon.de} (${icon.source})${note} */\n@utility icon-${icon.name} {\n  --dbf-icon-${icon.name}: ${dataUri(svg)};\n  mask-image: var(--dbf-icon-${icon.name}), linear-gradient(transparent, transparent);\n`
     // A plain declaration, not a nested selector: it must also work on ::before and ::after.
     if (icon.mirror) css += `\n  /* Points the way: mirrored in right-to-left text (base.css). */\n  scale: var(--dbf-reading-direction, 1) 1;\n`

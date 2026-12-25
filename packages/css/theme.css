@@ -131,12 +131,16 @@
   --spacing-section: var(--dbf-layout-section);
   --spacing-card: var(--dbf-layout-card);
   --spacing-dialog: var(--dbf-layout-dialog);
+  --spacing-data-table: var(--dbf-layout-data-table);
   --spacing-speech-foot: var(--dbf-layout-speech-foot);
   --container-page: var(--dbf-layout-page-max);
   --container-page-wide: var(--dbf-layout-page-max-wide);
   --container-narrowest: 10rem;
   --container-tight: 12rem;
   --container-low: 24rem;
+  --container-filters-two: 48rem;
+  --container-filters-three: 70rem;
+  --container-high: 40rem;
   --container-narrow: 20rem;
   --container-segments-two: 20rem;
   --container-segments-three: 30rem;

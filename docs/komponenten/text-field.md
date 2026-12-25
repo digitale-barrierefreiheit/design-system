@@ -15,7 +15,7 @@ const hasDisability = ref(false)
 
 <p class="lead">Ein Text Field ist ein Eingabefeld für eine Zeile Text, etwa für deinen Namen oder deine E-Mail-Adresse. Über dem Feld steht, was hineingehört. Stimmt etwas nicht, steht dort auch, was zu tun ist.</p>
 
-Status: Entwurf. Aussehen und Schnittstelle können sich bis zur Prüfung durch den Verein noch ändern.
+Status: Entwurf. Regeln und Schnittstellen können sich noch ändern.
 
 <figure class="example"><div class="example-stage"><div class="field"><label class="field-label" for="textfeld-email">E-Mail-Adresse</label><p class="field-hint" id="textfeld-email-hint">Über diese Adresse erreichen wir dich zu deinem Antrag.</p><input class="field-input" id="textfeld-email" inputmode="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" aria-required="true" aria-invalid="false" aria-describedby="textfeld-email-hint"></div></div><figcaption class="example-caption">Ein Text Field mit Beschriftung und Hilfetext.</figcaption></figure>
 
@@ -26,7 +26,7 @@ Nimm ein Text Field für eine Antwort, die in eine Zeile passt und für die es k
 ## Wann nicht verwenden
 
 - Für längere Texte, etwa eine Nachricht, nimmst du eine [Text Area](/komponenten/text-area), ein Eingabefeld mit mehreren Zeilen.
-- Für eine Auswahl aus wenigen Möglichkeiten nimmst du [Radio Buttons](/komponenten/radio-button) oder [Checkboxen](/komponenten/checkbox). Für mehr als sechs Möglichkeiten nimmst du ein [Dropdown](/komponenten/dropdown), das du aufklappst (Vorschlag D&#8209;081). Geplant ist außerdem die Selection List, die immer offen ist.
+- Für eine Auswahl aus wenigen Möglichkeiten nimmst du [Radio Buttons](/komponenten/radio-button) oder [Checkboxen](/komponenten/checkbox). Für 7 bis etwa 15 Möglichkeiten nimmst du ein [Dropdown](/komponenten/dropdown), das du aufklappst, für noch mehr eine [Selection List](/komponenten/selection-list) mit einer Suche.
 - Frag nur, was du wirklich wissen musst. Jedes Feld kostet Zeit und Kraft, und viele Menschen geben ungern mehr von sich preis als nötig.
 
 ## Anatomie
@@ -37,7 +37,7 @@ Nimm ein Text Field für eine Antwort, die in eine Zeile passt und für die es k
 2. Zusatz „(freiwillig)“ (<span lang="en">optional</span>), nur bei freiwilligen Feldern: steht am Ende der Beschriftung, in Regular.
 3. Hilfetext (<span lang="en">hint</span>), optional: ein kurzer Satz, der beim Ausfüllen hilft, etwa zum Format. Er steht in der Farbe für Nebentext.
 4. Fehlermeldung (<span lang="en">error</span>), nur nach einer Prüfung: nennt das Feld und sagt, was nicht stimmt und was zu tun ist. Sie beginnt mit dem Symbol „Fehler“ und dem Wort „Fehler:“ und steht in der Farbe für Fehler, in Semibold.
-5. Eingabefeld (<span lang="en">input</span>): die Fläche, in die du schreibst, mit einem Rahmen von 2&#8239;px. Seine Ecken sind nicht gerundet: Rund ist im Design-System nur, was auch im Logo rund ist (siehe [Woran man unsere Gestaltung erkennt](/marke/prinzipien#woran-man-unsere-gestaltung-erkennt); Entscheidung D&#8209;069).
+5. Eingabefeld (<span lang="en">input</span>): die Fläche, in die du schreibst, mit einem Rahmen von 2&#8239;px. Seine Ecken sind nicht gerundet: Rund ist im Design-System nur, was auch im Logo rund ist (siehe [Woran man unsere Gestaltung erkennt](/marke/prinzipien#woran-man-unsere-gestaltung-erkennt)).
 6. Leiste (<span lang="en">bar</span>), nur bei einem Fehler: 4&#8239;px breit, in der Farbe für Fehler, am Anfang des ganzen Felds. Wie bei der [Notice](/komponenten/notice) hebt die Leiste das Feld mit dem Fehler vom übrigen Formular ab. Sie ragt in den Rand: So bleibt die Beschriftung auf der Linie der anderen Beschriftungen, und das Eingabefeld endet, wo die anderen enden.
 
 Beschriftung, Hilfetext und Fehlermeldung stehen über dem Eingabefeld, in dieser Reihenfolge. So liest man sie, bevor man schreibt. Auf dem Smartphone verdeckt die Tastatur sie nicht, und die Vorschläge des Browsers zum automatischen Ausfüllen legen sich nicht darüber.
@@ -59,7 +59,7 @@ Manche Browser können die Zahl aus `size` noch nicht in CSS lesen. Sie berechne
 
 ### Freiwillige Felder
 
-Manche Felder sind freiwillig. Nach Entscheidung D&#8209;068 sagt in einem längeren Formular die Überschrift jeder Gruppe von Feldern, ob ihre Angaben Pflicht oder freiwillig sind. So macht es der Mitgliedsantrag des Vereins schon: „Gesundheitliche Angaben (optional/freiwillig)“. Ein einzelnes freiwilliges Feld in einer Gruppe von Pflichtfeldern trägt „(freiwillig)“ in seiner Beschriftung, in Regular statt in Semibold. Pflichtfelder haben das Attribut `aria-required="true"`: Screenreader am Computer sagen dann „erforderlich“. Sternchen verwenden wir nicht: Screenreader lesen „Stern“, und nicht alle kennen seine Bedeutung.
+Manche Felder sind freiwillig. Damit niemand raten muss, sagt in einem längeren Formular die Überschrift jeder Gruppe von Feldern, ob ihre Angaben Pflicht oder freiwillig sind. So macht es der Mitgliedsantrag des Vereins schon: „Gesundheitliche Angaben (optional/freiwillig)“. Ein einzelnes freiwilliges Feld in einer Gruppe von Pflichtfeldern trägt „(freiwillig)“ in seiner Beschriftung, in Regular statt in Semibold. Pflichtfelder haben das Attribut `aria-required="true"`: Screenreader am Computer sagen dann „erforderlich“. Sternchen verwenden wir nicht: Screenreader lesen „Stern“, und nicht alle kennen seine Bedeutung.
 
 Eine Gruppe von Feldern ist ein Abschnitt des Formulars: ein `<fieldset>`, dessen `<legend>` die Überschrift trägt. Screenreader sagen sie an, sobald der Fokus in die Gruppe kommt. Eine Überschrift über der Gruppe, etwa ein `<h3>`, hört nicht, wer mit der Tabulatortaste von Feld zu Feld springt. Zwischen zwei Abschnitten bleibt doppelt so viel Platz wie zwischen zwei Feldern.
 
@@ -81,9 +81,9 @@ Im Web fragt ein Feld nach Straße und Hausnummer zusammen. Dann füllt der Brow
 | Leiste bei einem Fehler | 4&#8239;px breit, mit 8&#8239;px Abstand zum Feld, auf breiteren Bildschirmen (ab 40&#8239;rem, bei normaler Textgröße 640&#8239;px) 12&#8239;px. Sie ragt um Breite und Abstand in den Rand. |
 | Größte Breite | die Lesebreite, etwa 70 Zeichen |
 
-Abstände in rem wachsen mit der Textgröße, auch der Abstand der Leiste. Nur in Fenstern unter 20&#8239;rem Breite wächst er nicht mit (Vorschlag D&#8209;092), denn dort ist der Rand der Seite schmal. Auf einem Smartphone sind es bei doppelter Textgröße 8 bis 11&#8239;px, bei 200&#8239;% Zoom 6&#8239;px. Weniger werden es nie: So weit reicht der Fokusrahmen über das Eingabefeld hinaus. Fokusrahmen und Leiste liegen deshalb nie aufeinander.
+Abstände in rem wachsen mit der Textgröße, auch der Abstand der Leiste. Nur in Fenstern unter 20&#8239;rem Breite wächst er nicht mit, denn dort ist der Rand der Seite schmal. Auf einem Smartphone sind es bei doppelter Textgröße 8 bis 11&#8239;px, bei 200&#8239;% Zoom 6&#8239;px. Weniger werden es nie: So weit reicht der Fokusrahmen über das Eingabefeld hinaus. Fokusrahmen und Leiste liegen deshalb nie aufeinander.
 
-Ein Formular steht nur auf dem Hintergrund der Seite oder, mit höchstens drei Feldern, in einem [Dialog](/komponenten/dialog) (Vorschlag D&#8209;094). Vor dem Formular bleibt mindestens so viel frei wie am Rand der Seite auf dem Smartphone (Vorschlag D&#8209;092, siehe [Seitenbreite](/digital/bausteine#seitenbreite-page-content)). Diesen Platz braucht die Leiste, die bei einem Fehler erscheint. Auf einem Band oder in einer Notice steht kein Formular. Auf ihren Flächen erreicht die Farbe für Fehler im hellen Modus keine 7&#8239;:&#8239;1, auf dem betonten Band nicht einmal 3&#8239;:&#8239;1. Außerdem hat eine Notice schon eine eigene Leiste. Auch ein Bereich, der seinen Inhalt abschneidet, etwa eine Tabelle, die man seitlich verschiebt, würde die Leiste abschneiden.
+Ein Formular steht nur auf dem Hintergrund der Seite oder, mit höchstens drei Feldern, in einem [Dialog](/komponenten/dialog). Vor dem Formular bleibt mindestens so viel frei wie am Rand der Seite auf dem Smartphone (siehe [Seitenbreite](/digital/bausteine#seitenbreite-page-content)). Diesen Platz braucht die Leiste, die bei einem Fehler erscheint. Auf einem Band oder in einer Notice steht kein Formular. Auf ihren Flächen erreicht die Farbe für Fehler im hellen Modus keine 7&#8239;:&#8239;1, auf dem betonten Band nicht einmal 3&#8239;:&#8239;1. Außerdem hat eine Notice schon eine eigene Leiste. Auch ein Bereich, der seinen Inhalt abschneidet, etwa eine Tabelle, die man seitlich verschiebt, würde die Leiste abschneiden.
 
 Die Schrift im Feld ist so groß wie der Fließtext, 18&#8239;px. Unter 16&#8239;px darf sie nie liegen: Sonst vergrößert Safari auf dem iPhone die Seite, sobald jemand das Feld antippt.
 
@@ -92,7 +92,7 @@ Die Schrift im Feld ist so groß wie der Fließtext, 18&#8239;px. Unter 16&#8239
 | Zustand | Aussehen |
 | --- | --- |
 | Normal | Fläche in der Farbe der Seite: weiß, im dunklen Modus Neutral 950. Rahmen in Neutral 600, im dunklen Modus Neutral 400. |
-| Fokus | Der Fokusrahmen wie bei Buttons: eine dunkle Linie mit gelbem Saum. In den Kontrastmodi von Windows eine Linie in der Hervorhebungsfarbe des Systems, 2&#8239;px vom Feld entfernt (Entscheidung D&#8209;067). |
+| Fokus | Der Fokusrahmen wie bei Buttons: eine dunkle Linie mit gelbem Saum. In den Kontrastmodi von Windows eine Linie in der Hervorhebungsfarbe des Systems, 2&#8239;px vom Feld entfernt. |
 | Fehler | Rahmen und Leiste in der Farbe für Fehler, darüber die Fehlermeldung |
 | Ausgefüllt | Wie normal. Was jemand geschrieben hat, steht in der Textfarbe. |
 | Schreibgeschützt | Sieht aus wie Text: unter der Beschriftung der Wert in der Textfarbe, ohne Rahmen und ohne Fläche. Mit der Tabulatortaste erreichbar. |
@@ -110,7 +110,7 @@ Ein Text Field zeigt den Fokusrahmen auch, wenn du hineinklickst. Dann blinkt di
 
 ### Schreibgeschützt
 
-Manche Werte darf jemand sehen, aber hier nicht ändern, etwa die Mitgliedsnummer, die der Verein vergibt. Steht ein solcher Wert in einem Formular, bekommt sein Feld das Attribut `readonly` (Entscheidung D&#8209;071). Es sieht dann aus wie Text: oben die Beschriftung, darunter der Wert, ohne Rahmen. So versucht niemand, hineinzuschreiben. Man erreicht es mit der Tabulatortaste, kann den Wert markieren und kopieren, und er wird mit dem Formular gesendet. Sein Wert behält den vollen Kontrast der Schrift.
+Manche Werte darf jemand sehen, aber hier nicht ändern, etwa die Mitgliedsnummer, die der Verein vergibt. Steht ein solcher Wert in einem Formular, bekommt sein Feld das Attribut `readonly`. Es sieht dann aus wie Text: oben die Beschriftung, darunter der Wert, ohne Rahmen. So versucht niemand, hineinzuschreiben. Man erreicht es mit der Tabulatortaste, kann den Wert markieren und kopieren, und er wird mit dem Formular gesendet. Sein Wert behält den vollen Kontrast der Schrift.
 
 Der Hilfetext sagt, warum sich der Wert nicht ändern lässt, und wenn es geht, wo man ihn ändern kann. Auf ihn kommt es an, denn Screenreader sagen den Zustand verschieden an: NVDA und JAWS sagen, dass das Feld schreibgeschützt ist. VoiceOver auf dem Mac sagt nur, dass man den Text auswählen kann, und TalkBack meldet das Feld sogar als deaktiviert (Roselli 2024, mit englischen Ansagen).
 
@@ -140,11 +140,11 @@ Im dunklen Modus wird das Feld fast schwarz (Neutral 950), sein Rahmen grau (Neu
 
 ### Prüfen
 
-Nach Entscheidung D&#8209;068 prüft ein Formular die Eingaben erst, wenn jemand es abschickt. Findet es Fehler, gilt:
+Ein Formular prüft die Eingaben erst, wenn jemand es abschickt. Findet es Fehler, gilt:
 
-- Oben im Formular steht eine Übersicht der Fehler, die Error Summary, und der Fokus springt auf sie. Sie nennt jeden Fehler und verlinkt auf sein Feld. Ein Link der Übersicht setzt den Fokus ins Feld und scrollt die Seite so, dass auch die Beschriftung zu sehen ist (Vorschlag D&#8209;081). Wie das geht, zeigt der Abschnitt [Verhalten der Error Summary](/komponenten/error-summary#verhalten).
+- Oben im Formular steht eine Übersicht der Fehler, die Error Summary, und der Fokus springt auf sie. Sie nennt jeden Fehler und verlinkt auf sein Feld. Ein Link der Übersicht setzt den Fokus ins Feld und scrollt die Seite so, dass auch die Beschriftung zu sehen ist. Wie das geht, zeigt der Abschnitt [Verhalten der Error Summary](/komponenten/error-summary#verhalten).
 - Der Titel der Seite beginnt mit „Fehler:“. So hört man schon beim Laden der Seite, dass etwas nicht stimmt.
-- Jedes Feld mit einem Fehler zeigt seine Fehlermeldung, mit denselben Worten wie in der Übersicht (Vorschlag D&#8209;081).
+- Jedes Feld mit einem Fehler zeigt seine Fehlermeldung, mit denselben Worten wie in der Übersicht.
 - Was jemand eingegeben hat, bleibt stehen, auch das Falsche. Niemand muss etwas zweimal schreiben.
 - Die Fehlermeldungen bleiben stehen, bis jemand das Formular wieder abschickt. So lange melden Screenreader das Feld als ungültig, auch wenn jemand den Fehler schon behoben hat.
 
@@ -192,11 +192,11 @@ Das Eingabefeld ist mindestens 48&#8239;px hoch und auch mit `size="3"` über 60
 | Wert eines nicht verfügbaren Felds `neutral-700` auf `neutral-100` | hell | 6,5&#8239;:&#8239;1 | keine (ausgenommen) |
 | Wert eines nicht verfügbaren Felds `neutral-300` auf `neutral-900` | dunkel | 7,6&#8239;:&#8239;1 | keine (ausgenommen) |
 
-Die Werte beziehen sich auf den Hintergrund der Seite. Nur der Wert eines nicht verfügbaren Felds steht auf der grauen Fläche des Felds. Die Fläche eines Dialogs ist im dunklen Modus etwas heller als die Seite. Die Fehlermeldung erreicht dort 7,3&#8239;:&#8239;1 (Vorschlag D&#8209;094). Der Rahmen in der Farbe für Fehler unterscheidet sich vom normalen Rahmen fast nur durch den Farbton. Allein würde er einen Fehler nicht zeigen. Das tun das Wort „Fehler:“, das Symbol und die Leiste, die nur bei einem Fehler erscheint. Auch Hilfetext und Fehlermeldung sind in beiden Modi fast gleich hell. Darum steht die Fehlermeldung in Semibold: So unterscheidet sie sich auch ohne Farbe vom Hilfetext.
+Die Werte beziehen sich auf den Hintergrund der Seite. Nur der Wert eines nicht verfügbaren Felds steht auf der grauen Fläche des Felds. Die Fläche eines Dialogs ist im dunklen Modus etwas heller als die Seite. Die Fehlermeldung erreicht dort 7,3&#8239;:&#8239;1. Der Rahmen in der Farbe für Fehler unterscheidet sich vom normalen Rahmen fast nur durch den Farbton. Allein würde er einen Fehler nicht zeigen. Das tun das Wort „Fehler:“, das Symbol und die Leiste, die nur bei einem Fehler erscheint. Auch Hilfetext und Fehlermeldung sind in beiden Modi fast gleich hell. Darum steht die Fehlermeldung in Semibold: So unterscheidet sie sich auch ohne Farbe vom Hilfetext.
 
 ### Angestrebte Erfolgskriterien
 
-WCAG&nbsp;2.2: 1.3.1 Info und Beziehungen, 1.3.5 Bestimmung des Eingabezwecks, 1.4.1 Benutzung von Farbe, 1.4.6 Kontrast (erhöht), 1.4.10 Umfluss, 1.4.11 Nicht-Text-Kontrast, 1.4.12 Textabstand, 2.4.6 Überschriften und Beschriftungen, 2.4.7 Fokus sichtbar, 2.4.13 Fokus-Aussehen, 2.5.3 Beschriftung im Namen, 2.5.5 Zielgröße (erweitert), 2.5.8 Zielgröße (Minimum), 3.2.2 Bei Eingabe, 3.3.1 Fehlererkennung, 3.3.2 Beschriftungen oder Anweisungen, 3.3.3 Fehlerempfehlung, 3.3.4 Fehlervermeidung (rechtlich, finanziell, Daten), 3.3.5 Hilfe, 3.3.6 Fehlervermeidung (alle), 3.3.7 Redundante Eingabe, 3.3.8 Barrierefreie Authentifizierung (Minimum), 4.1.2 Name, Rolle, Wert.
+WCAG&nbsp;2.2: 1.3.1 Info und Beziehungen, 1.3.5 Bestimmung des Eingabezwecks, 1.4.1 Benutzung von Farbe, 1.4.6 Kontrast (erhöht), 1.4.10 Umfluss, 1.4.11 Nicht-Text-Kontrast, 1.4.12 Textabstand, 2.4.6 Überschriften und Beschriftungen, 2.4.7 Fokus sichtbar, 2.4.13 Fokus-Aussehen, 2.5.3 Beschriftung im Namen, 2.5.5 Zielgröße (erweitert), 2.5.8 Zielgröße (Minimum), 3.2.2 Bei Eingabe, 3.3.1 Fehlererkennung, 3.3.2 Beschriftungen oder Anweisungen, 3.3.3 Fehlerempfehlung, 3.3.4 Fehlervermeidung (rechtliche, finanzielle, Daten), 3.3.5 Hilfe, 3.3.6 Fehlervermeidung (alle), 3.3.7 Redundante Eingabe, 3.3.8 Barrierefreie Authentifizierung (Minimum), 4.1.2 Name, Rolle, Wert.
 
 ## Inhaltliche Richtlinien
 
@@ -220,7 +220,7 @@ WCAG&nbsp;2.2: 1.3.1 Info und Beziehungen, 1.3.5 Bestimmung des Eingabezwecks, 1
 | Einfügen erlauben, auch bei Passwörtern | Einfügen sperren |
 | Die E-Mail-Adresse einmal erfragen und vor dem Absenden zum Prüfen zeigen | Die E-Mail-Adresse ein zweites Mal eingeben lassen |
 | `aria-required="true"` an Pflichtfeldern | `required`, mit dem Browser ein leeres Feld als ungültig melden |
-| Prüfen, wenn jemand das Formular abschickt (Entscheidung D&#8209;068) | Fehler zeigen, während jemand noch tippt |
+| Prüfen, wenn jemand das Formular abschickt | Fehler zeigen, während jemand noch tippt |
 | Ein Formular auf dem Hintergrund der Seite | Ein Formular auf einem Band oder in einer Notice |
 
 ## Schnittstelle: CSS-Klassen
@@ -231,16 +231,16 @@ Die Klassen liegen im Paket `@digitale-barrierefreiheit/css`.
 | --- | --- |
 | `.form` | Die Felder eines Formulars untereinander, 32&#8239;px voneinander entfernt |
 | `.form-section` | Ein Abschnitt eines längeren Formulars auf einem `<fieldset>`, 64&#8239;px vom vorigen entfernt |
-| `.form-section-title` | Die Überschrift des Abschnitts auf seiner `<legend>`. Sie sagt, ob seine Angaben Pflicht oder freiwillig sind (Entscheidung D&#8209;068). |
+| `.form-section-title` | Die Überschrift des Abschnitts auf seiner `<legend>`. Sie sagt, ob seine Angaben Pflicht oder freiwillig sind. |
 | `.field` | Das ganze Feld: Beschriftung, Hilfetext, Fehlermeldung und Eingabefeld |
 | `.field-label` | Die Beschriftung auf einem `<label>` |
-| `.field-optional` | „(freiwillig)“ in der Beschriftung, in Regular (Entscheidung D&#8209;068) |
+| `.field-optional` | „(freiwillig)“ in der Beschriftung, in Regular |
 | `.field-hint` | Der Hilfetext, in der Farbe für Nebentext |
 | `.field-error` | Die Fehlermeldung mit dem Symbol „Fehler“. Sie beginnt mit dem Wort „Fehler:“. |
 | `.field-input` | Das Eingabefeld auf einem `<input>` |
 | `.identifier` | Zusätzlich auf dem Eingabefeld für eine Kennung wie eine Mitgliedsnummer: Ziffern gleicher Breite und eine Null mit Schrägstrich |
 | `size` | Breite des Eingabefelds in Zeichen |
-| `aria-required` | `true` an Pflichtfeldern (Entscheidung D&#8209;068) |
+| `aria-required` | `true` an Pflichtfeldern |
 | `aria-invalid` | `false` ohne Fehler, `true` nach einem Fehler: Rahmen und Leiste in der Farbe für Fehler |
 | `aria-describedby` | Verbindet Hilfetext und Fehlermeldung mit dem Eingabefeld |
 | `readonly` | Schreibgeschützt: Das Feld sieht aus wie Text. Immer mit einem Hilfetext, der sagt, warum. |
@@ -340,7 +340,7 @@ Die Klassen liegen im Paket `@digitale-barrierefreiheit/css`.
 </form>
 ```
 
-Das Formular bekommt `novalidate` (Entscheidung D&#8209;068). Dann prüft der Browser beim Absenden nicht, und das Formular zeigt seine Fehler selbst. In `action` steht eine Adresse ohne `#`. Sonst bekommt die Error Summary nach einem Fehler nicht immer den Fokus (siehe [Fokus auf die Error Summary setzen](/komponenten/error-summary#fokus-setzen)).
+Das Formular bekommt `novalidate`. Dann prüft der Browser beim Absenden nicht, und das Formular zeigt seine Fehler selbst. In `action` steht eine Adresse ohne `#`. Sonst bekommt die Error Summary nach einem Fehler nicht immer den Fokus (siehe [Fokus auf die Error Summary setzen](/komponenten/error-summary#fokus-setzen)).
 
 ## Schnittstelle: Vue und Nuxt
 
@@ -406,7 +406,7 @@ const value = defineModel<string>({ required: true })
 | `label` | Prop | `string` | – | Pflicht. Die Beschriftung |
 | `hint` | Prop | `string` | – | Der Hilfetext |
 | `error` | Prop | `string` | – | Die Fehlermeldung ohne das Wort „Fehler:“, das die Komponente davorsetzt. Ist sie gesetzt, bekommt das Eingabefeld `aria-invalid="true"`, sonst `aria-invalid="false"`. |
-| `optional` | Prop | `boolean` | `false` | Setzt „(freiwillig)“ in die Beschriftung. Ohne `optional` bekommt das Feld `aria-required="true"` (Entscheidung D&#8209;068). |
+| `optional` | Prop | `boolean` | `false` | Setzt „(freiwillig)“ in die Beschriftung. Ohne `optional` bekommt das Feld `aria-required="true"`. |
 | `readonly` | Prop | `boolean` | `false` | [Schreibgeschützt](#schreibgeschützt): Das Feld sieht aus wie Text. Nur mit `hint`, der sagt, warum; fehlt er, warnt die Komponente beim Entwickeln. |
 | `disabled` | Prop | `boolean` | `false` | [Nicht verfügbar](#nicht-verfügbar). Nur mit `hint`, der sagt, warum; fehlt er, warnt die Komponente beim Entwickeln. Mit `readonly` oder `disabled` bekommt das Feld weder `aria-required` noch `aria-invalid`. |
 | `inputmode` | Prop | `'text' \| 'email' \| 'tel' \| 'url' \| 'numeric'` | `'text'` | Art der Eingabe; sie wählt auf dem Smartphone die Tastatur. Das Eingabefeld bleibt ein einfaches Feld für Text, das der Browser nicht prüft. Bei `email` und `url` setzt die Komponente auch `autocapitalize="none"`, `autocorrect="off"` und `spellcheck="false"`. |
@@ -453,7 +453,7 @@ DbfTextField(
 
 <figure class="example"><div class="example-stage"><picture><source srcset="/android/text-field_dark.png" media="screen and (prefers-color-scheme: dark)"><img src="/android/text-field_light.png" alt="Zwei Text Fields, das zweite mit einer Fehlermeldung" width="360" height="424"></picture></div><figcaption class="example-caption">Ein Text Field in einer Android-App, mit Hilfetext und nach einer Prüfung.</figcaption></figure>
 
-- Grundlage ist `BasicTextField` mit `TextFieldState` (Vorschlag D&#8209;086). Darauf baut auch `OutlinedTextField` aus Material&nbsp;3 auf, aber die Stärke seines Rahmens lässt sich nicht einstellen. Die Beschriftung steht über dem Feld, nie als Platzhalter darin. Sie ist so groß wie der Fließtext und steht in Semibold, wie im Web.
+- Grundlage ist `BasicTextField` mit `TextFieldState`. Darauf baut auch `OutlinedTextField` aus Material&nbsp;3 auf, aber die Stärke seines Rahmens lässt sich nicht einstellen. Die Beschriftung steht über dem Feld, nie als Platzhalter darin. Sie ist so groß wie der Fließtext und steht in Semibold, wie im Web.
 - Hilfetext und Fehlermeldung stehen wie im Web über dem Feld, unter der Beschriftung. Unter dem Feld, wo Material sie vorsieht, könnte die Bildschirmtastatur sie verdecken. Alle drei gehören zum `decorator` des Felds. Darum führt auch ein Fingertipp auf die Beschriftung ins Feld. Die Fehlermeldung beginnt mit dem Symbol „Fehler“ und dem Wort „Fehler:“.
 - Bei einem Fehler setzt die Komponente `Modifier.semantics { error(error) }`. So sagt TalkBack die Fehlermeldung als Fehler an. Ihren sichtbaren Text blendet die Komponente für TalkBack aus (`Modifier.clearAndSetSemantics {}`), damit TalkBack ihn nicht zweimal vorliest. Wie TalkBack Beschriftung und Hilfetext vorliest, ist auf einem Gerät noch zu prüfen.
 - Ohne `optional` ist das Feld ein Pflichtfeld. Android kennt seit Version&nbsp;16 eine Eigenschaft für Pflichtfelder (`AccessibilityNodeInfo.setFieldRequired`), die Semantik von Compose bietet sie aber noch nicht an. Bis dahin zeigt nur „(freiwillig)“ den Unterschied.
@@ -514,7 +514,7 @@ public struct DbfTextField: View {
 | `--dbf-icon-scale-default`, `icon-status-error` | Größe und Form des Symbols „Fehler“ |
 | `--dbf-text-measure-reading` (über `max-w-reading`) | Größte Breite |
 | `--dbf-color-role-focus-inner`, `--dbf-color-role-focus-outer` | Fokusrahmen |
-| `--dbf-focus-outline`, `--dbf-focus-halo`, `--dbf-focus-gap` | Stärke von Fokuslinie und Fokussaum, Abstand der Linie in den Kontrastmodi (Entscheidung D&#8209;067) |
+| `--dbf-focus-outline`, `--dbf-focus-halo`, `--dbf-focus-gap` | Stärke von Fokuslinie und Fokussaum, Abstand der Linie in den Kontrastmodi |
 | `DbfTokens.Sizes.targetAndroid` (48&#8239;dp), `DbfTokens.Sizes.targetIos` (44&#8239;pt) | Mindesthöhe in den Apps |
 
 Mehr zu Tokens und Farbrollen auf der Seite [Design-Tokens](/digital/tokens).
@@ -527,7 +527,7 @@ Mehr zu Tokens und Farbrollen auf der Seite [Design-Tokens](/digital/tokens).
 - [Text Area](/komponenten/text-area){lang=en} – für längere Texte, etwa eine Nachricht
 - [Checkbox](/komponenten/checkbox) und [Radio Button](/komponenten/radio-button){lang=en} – für eine Auswahl aus wenigen Möglichkeiten
 - [Dropdown](/komponenten/dropdown) – für eine Auswahl aus einer längeren Liste
-- <span lang="en">Selection List</span> – für eine längere Liste, die immer offen ist (geplant)
+- [Selection List](/komponenten/selection-list){lang=en} – für mehr als etwa 15 Möglichkeiten, mit einer Suche
 - [Alle Komponenten](/komponenten/) – Übersicht mit dem Status jeder Komponente
 
 ## Quellen

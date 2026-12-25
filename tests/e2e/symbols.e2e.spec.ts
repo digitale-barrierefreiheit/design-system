@@ -31,11 +31,11 @@ test('a button with a symbol only is named by its hidden text; other symbols sta
   const buttons = (nodes as AXNode[]).filter((node) => node.role?.value === 'button').map((node) => node.name?.value)
   expect(buttons).toContain('Schließen')
   // The symbols in the tables stand next to their words and are hidden: the only images of the
-  // page are the logo and the four construction drawings, all of them named.
+  // page are the logo and the six construction drawings, all of them named.
   const images = (nodes as AXNode[]).filter((node) => node.role?.value === 'image' && !node.ignored)
   expect(images.every((node) => node.name?.value)).toBe(true)
-  expect(images.filter((node) => node.name?.value?.includes('auf dem Raster'))).toHaveLength(4)
-  expect(images).toHaveLength(5)
+  expect(images.filter((node) => node.name?.value?.includes('auf dem Raster'))).toHaveLength(6)
+  expect(images).toHaveLength(7)
   // Drawn: every symbol has a shape and a size.
   const drawn = await page.locator('.icon').evaluateAll((icons) =>
     icons.map((icon) => {
@@ -92,7 +92,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
         }
       }),
     )
-    expect(drawings).toHaveLength(4)
+    expect(drawings).toHaveLength(6)
     for (const { grid, square } of drawings) {
       expect(square.color).not.toBe(grid.color)
       expect(square.width).toBeGreaterThanOrEqual(3 * grid.width)

@@ -9,6 +9,9 @@
  *   the sentences of the pages about links and about the Error Summary.
  * - The colors of code samples on the page about typography: each row names a color role and shows,
  *   for light and dark mode, the hex value of the role and its contrast on the surface of code.
+ * - Two pictures of a Data Table that people can only sort, one of them with stripes: colors of ours with their hex
+ *   values and their contrast to white, in the second one also to the background of dark mode, the highest contrast to
+ *   white first, as the arrow says.
  *
  * @module
  */
@@ -123,6 +126,45 @@ describe('the contrasts on the surfaces of notices', () => {
     expect(sentenceOf('error-summary.md', 'Text und Links haben')).toContain(
       `mindestens ${light} im hellen und ${dark} im dunklen Modus`,
     )
+  })
+})
+
+describe.each([
+  ['with lines', 'tabelle-zahlen', ['#ffffff']],
+  ['with stripes', 'tabelle-streifen', ['#ffffff', colors.get('neutral-950')!]],
+])('the colors in the picture of a Data Table %s', (_, id, backgrounds) => {
+  /** The names of the picture and the tokens that they stand for. */
+  const NAMED: Record<string, string> = {
+    Anthrazit: 'anthracite',
+    'Marineblau (Blau&nbsp;800)': 'blue-800',
+    'Blau&nbsp;700': 'blue-700',
+    Blau: 'brand-blue',
+    Gelb: 'yellow',
+  }
+  const picture = readFileSync(new URL('data-table.md', FOLDER), 'utf8').split(`id="${id}"`)[1]?.split('</table>')[0] ?? ''
+  const shown = [...picture.matchAll(/<tr role="row"><th scope="row".*?<\/tr>/g)].map(([row]) => ({
+    name: /role="rowheader">([^<]+)</.exec(row)?.[1],
+    hex: /<span class="identifier">([^<]+)</.exec(row)?.[1],
+    contrasts: [...row.matchAll(/data-value="([^"]+)">([^<]+)</g)].map(([, value, words]) => ({ value, words })),
+  }))
+
+  it('have the values of their tokens', () => {
+    expect(shown).toEqual(
+      Object.keys(NAMED).map((name) => ({
+        name,
+        hex: colors.get(NAMED[name]),
+        contrasts: backgrounds.map((background) => {
+          const measured = written(wcagContrast(colors.get(NAMED[name])!, background))
+          return { value: measured.replace(',', '.'), words: `${measured}&#8239;:&#8239;1` }
+        }),
+      })),
+    )
+  })
+
+  it('begin with the highest contrast to white', () => {
+    const contrasts = shown.map(({ contrasts: [{ value }] }) => Number(value))
+    expect(contrasts).toEqual([...contrasts].sort((first, second) => second - first))
+    expect(picture).toMatch(/aria-sort="descending"><button[^>]*value="kontrast-aufsteigend"/)
   })
 })
 

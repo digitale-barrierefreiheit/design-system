@@ -63,7 +63,7 @@ Zwei weitere Dateien gelten für Menschen, die mehr Kontrast eingestellt haben: 
 
 <ul class="swatches"><li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-role-action)"></div><div class="swatch-text"><p><strong>Aktion</strong></p><p><code class="token-name"><span>--dbf-color-role-</span><span>action</span></code></p><p>Hell: <code>blue-700</code></p><p>Dunkel: <code>blue-300</code></p></div></li><li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-role-surface-calm)"></div><div class="swatch-text"><p><strong>Ruhiges Band</strong></p><p><code class="token-name"><span>--dbf-color-role-</span><span>surface-calm</span></code></p><p>Hell: <code>blue-75</code></p><p>Dunkel: <code>neutral-900</code></p></div></li><li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-role-surface-emphasis)"></div><div class="swatch-text"><p><strong>Betontes Band</strong></p><p><code class="token-name"><span>--dbf-color-role-</span><span>surface-emphasis</span></code></p><p>Hell: <code>blue-800</code></p><p>Dunkel: <code>blue-900</code></p></div></li></ul>
 
-Diese Felder zeigen die Rollen im Modus, in dem du diese Seite gerade siehst. Wählst du oben auf der Seite einen anderen Modus (Entscheidung D&#8209;064), ändern sich auch die Farben der Felder. Ohne JavaScript folgen sie der Einstellung deines Geräts. Hast du auf deinem Gerät mehr Kontrast eingestellt, zeigen „Aktion“ und „Betontes Band“ andere Farben als die, die hier stehen. Bei „Betontes Band“ gilt das nur im hellen Modus. Auf Papier sind alle drei Felder weiß.
+Diese Felder zeigen die Rollen im Modus, in dem du diese Seite gerade siehst. Wählst du oben auf der Seite einen anderen Modus, ändern sich auch die Farben der Felder. Ohne JavaScript folgen sie der Einstellung deines Geräts. Hast du auf deinem Gerät mehr Kontrast eingestellt, zeigen „Aktion“ und „Betontes Band“ andere Farben als die, die hier stehen. Bei „Betontes Band“ gilt das nur im hellen Modus. Auf Papier sind alle drei Felder weiß.
 
 ## Der Generator
 
@@ -123,7 +123,7 @@ Jedes Token wird zu einer CSS-Variable mit dem Präfix `--dbf-` und dem Pfad des
 
 Der dunkle Modus gilt nur für Bildschirme. Ein Ausdruck ist deshalb immer hell, auch wenn das Gerät oder die Seite gerade dunkel eingestellt ist.
 
-Ein Umschalter auf deiner Website kann das Attribut `data-dbf-color-scheme` am Element `html` setzen (Entscheidung D&#8209;064). Mit `light` oder `dark` gilt dann dieser Modus statt der Einstellung des Geräts (siehe [Umschalter für den hellen und dunklen Modus](/marke/farben#schalter-fur-den-hellen-und-dunklen-modus)). Ersetzt ein [Kontrastmodus](/marke/farben#erzwungene-farben-und-hoher-kontrast) die Farben, etwa ein Kontrastdesign von Windows, entscheidet er allein zwischen hell und dunkel.
+Ein Umschalter auf deiner Website kann das Attribut `data-dbf-color-scheme` am Element `html` setzen. Mit `light` oder `dark` gilt dann dieser Modus statt der Einstellung des Geräts (siehe [Umschalter für den hellen und dunklen Modus](/marke/farben#schalter-fur-den-hellen-und-dunklen-modus)). Ersetzt ein [Kontrastmodus](/marke/farben#erzwungene-farben-und-hoher-kontrast) die Farben, etwa ein Kontrastdesign von Windows, entscheidet er allein zwischen hell und dunkel.
 
 ### Tailwind-Theme
 
@@ -193,7 +193,7 @@ public enum DbfTokens {
 
 ### Mehr Kontrast
 
-Viele Rollen haben eine zweite Farbe für Menschen, die auf ihrem Gerät oder in einer App mehr Kontrast eingestellt haben (Entscheidung D&#8209;088). Welche Rollen das sind, steht unter [Farben mit mehr Kontrast](/marke/farben#mehr-kontrast).
+Viele Rollen haben eine zweite Farbe für Menschen, die auf ihrem Gerät oder in einer App mehr Kontrast eingestellt haben. Welche Rollen das sind, steht unter [Farben mit mehr Kontrast](/marke/farben#mehr-kontrast).
 
 Auf Websites musst du nichts tun, wenn du die Farbrollen nutzt. `tokens.css` setzt sie neu, sobald auf dem Gerät mehr Kontrast eingestellt ist:
 
@@ -210,7 +210,7 @@ Für den dunklen Modus enthält `tokens.css` weitere Regeln. Sie machen die Farb
 
 Eine eigene Regel schreibst du nur, wenn sich mehr ändern soll als eine Farbe, etwa die Breite einer Linie. Dafür gibt es im CSS-Paket die Variante `more-contrast:`. Sie wirkt auch auf Papier. Eine Regel, die nur am Bildschirm gelten soll, schreibst du deshalb in `@media screen`. Auch in den meisten Kontrastmodi von Windows wirkt die Variante.
 
-Die Dateien für Apps enthalten vier vollständige Sätze von Rollen: `LightRoles` und `DarkRoles` mit den üblichen Farben, `LightRolesMoreContrast` und `DarkRolesMoreContrast` mit mehr Kontrast. Deine App wählt den Satz nach dem Modus und nach der Einstellung des Geräts (Vorschlag D&#8209;088). Kann man mehr Kontrast auch in der App einschalten, genügt eines von beiden: die Einstellung des Geräts oder die Wahl in der App (Vorschlag D&#8209;088). In Compose fragst du beides so ab:
+Die Dateien für Apps enthalten vier vollständige Sätze von Rollen: `LightRoles` und `DarkRoles` mit den üblichen Farben, `LightRolesMoreContrast` und `DarkRolesMoreContrast` mit mehr Kontrast. Deine App wählt den Satz nach dem Modus und nach der Einstellung des Geräts. Kann man mehr Kontrast auch in der App einschalten, genügt eines von beiden: die Einstellung des Geräts oder die Wahl in der App. In Compose fragst du beides so ab:
 
 ```kotlin
 val moreContrast = chosenInApp ||
@@ -233,7 +233,7 @@ var link: Color {
 }
 ```
 
-Die Seiten der Komponenten nennen oft nur `LightRoles` und `DarkRoles`. Mit mehr Kontrast kommen dieselben Rollen aus `LightRolesMoreContrast` und `DarkRolesMoreContrast` (Vorschlag D&#8209;088).
+Die Seiten der Komponenten nennen oft nur `LightRoles` und `DarkRoles`. Mit mehr Kontrast kommen dieselben Rollen aus `LightRolesMoreContrast` und `DarkRolesMoreContrast`.
 
 Android hat außerdem eine Einstellung für Text mit hohem Kontrast. Ist sie eingeschaltet, gibt Android der Schrift von sich aus mehr Kontrast. Abfragen musst du diese Einstellung nur, wenn deine App ihre Schrift selbst zeichnet (Google 2026).
 
@@ -287,7 +287,7 @@ Eine Fläche mit eigener Hintergrundfarbe bestimmt die Farbrollen für alles, wa
 }
 ```
 
-Ebenso setzt das ruhige Band seine Rollen mit `roles-calm`. Jede [Notice](/komponenten/notice) setzt ihre Rollen mit der <span lang="en">Utility-</span>Klasse ihrer Art, etwa `roles-notice-error`. Das gilt auch für die Notice „Wichtig“ (Entscheidung D&#8209;040). Die [schlichte Card](/komponenten/card#karten-mit-schatten) setzt mit `roles-raised` nur ihre Fläche neu: Im dunklen Modus ist sie eine Stufe heller als die Seite (Entscheidung D&#8209;072).
+Ebenso setzt das ruhige Band seine Rollen mit `roles-calm`. Jede [Notice](/komponenten/notice) setzt ihre Rollen mit der <span lang="en">Utility-</span>Klasse ihrer Art, etwa `roles-notice-error`. Die [schlichte Card](/komponenten/card#karten-mit-schatten) setzt mit `roles-raised` nur ihre Fläche neu: Im dunklen Modus ist sie eine Stufe heller als die Seite.
 
 Ein Button, ein Link oder eine Überschrift im Band muss davon nichts wissen. Jedes Element fragt nur nach seiner Rolle und bekommt die passende Farbe. Deshalb gilt: Komponenten verwenden immer Rollen, nie Grundwerte. Sonst steht eines Tages blaue Schrift auf blauem Grund. Mehr dazu auf der Seite [Bausteine für Seiten](/digital/bausteine).
 
@@ -295,9 +295,9 @@ Ein Button, ein Link oder eine Überschrift im Band muss davon nichts wissen. Je
 
 1. Ändere den Wert in der JSON-Datei unter `tokens/`. Ein neuer Grundwert gehört nach `tokens/primitive/`, eine neue Rolle in die drei Dateien für hell, dunkel und Druck unter `tokens/semantic/`. Soll die Rolle eine andere Farbe haben, wenn mehr Kontrast eingestellt ist, trägst du diese Farbe in `light-more-contrast.tokens.json`, in `dark-more-contrast.tokens.json` oder in beide ein.
 2. Schreib in `$description` auf Englisch, wofür der Wert da ist und wofür nicht.
-3. Gilt ein Wert nur für Websites, schreib unter `$extensions` dazu: `"org.digitale-barrierefreiheit": { "platforms": ["web"] }`. Dann fehlt er in den Dateien für Compose und SwiftUI. So ist es beim Abstand des Fokusrahmens im Kontrastmodus (`focus.gap`, Entscheidung D&#8209;067), denn Apps kennen keinen Kontrastmodus, der Farben ersetzt. Auch der Fokusrahmen um einen Link im Text gilt nur für Websites (`focus.text*`, Entscheidung D&#8209;077): Compose zeichnet keine Linie um ein Stück Text. Ebenso ist es bei der Unterstreichung von Links (`link.underline*`): Apps zeichnen die Unterstreichung ihres Systems.
+3. Gilt ein Wert nur für Websites, schreib unter `$extensions` dazu: `"org.digitale-barrierefreiheit": { "platforms": ["web"] }`. Dann fehlt er in den Dateien für Compose und SwiftUI. So ist es beim Abstand des Fokusrahmens im Kontrastmodus (`focus.gap`), denn Apps kennen keinen Kontrastmodus, der Farben ersetzt. Auch der Fokusrahmen um einen Link im Text gilt nur für Websites (`focus.text*`): Compose zeichnet keine Linie um ein Stück Text. Ebenso ist es bei der Unterstreichung von Links (`link.underline*`): Apps zeichnen die Unterstreichung ihres Systems.
 4. Erzeuge die Ausgaben neu mit `npm run tokens:build`. Der Befehl kopiert auch die Logos und Motive für das Handbuch.
-5. Führe die Tests aus. Die Kontrasttests rechnen für jede Paarung aus Schrift und Fläche das Kontrastverhältnis nach WCAG aus – im hellen und dunklen Modus und im Druck. Fließtext braucht 7&#8239;:&#8239;1, große Schrift 4,5&#8239;:&#8239;1, Rahmen, Symbole und der Fokusrahmen 3&#8239;:&#8239;1. Mit mehr Kontrast sind es 13&#8239;:&#8239;1 für Fließtext, 9&#8239;:&#8239;1 für andere Schrift und 4,5&#8239;:&#8239;1 für Linien, Rahmen und Symbole (Vorschlag D&#8209;088). Weniger genügt dann nur für Schrift auf der Markierung (7&#8239;:&#8239;1) und für alles, was nicht verfügbar ist (Vorschlag D&#8209;088).
+5. Führe die Tests aus. Die Kontrasttests rechnen für jede Paarung aus Schrift und Fläche das Kontrastverhältnis nach WCAG aus – im hellen und dunklen Modus und im Druck. Fließtext braucht 7&#8239;:&#8239;1, große Schrift 4,5&#8239;:&#8239;1, Rahmen, Symbole und der Fokusrahmen 3&#8239;:&#8239;1. Mit mehr Kontrast sind es 13&#8239;:&#8239;1 für Fließtext, 9&#8239;:&#8239;1 für andere Schrift und 4,5&#8239;:&#8239;1 für Linien, Rahmen und Symbole. Weniger genügt dann nur für Schrift auf der Markierung (7&#8239;:&#8239;1) und für alles, was nicht verfügbar ist.
 6. Sieh dir die Änderung im Handbuch an, im hellen und dunklen Modus, auch mit mehr Kontrast, und in der Druckansicht.
 
 Ändert sich ein Markenwert, etwa eine Farbe des Logos, entscheidet darüber der Verein. Schreib einen Vorschlag in `DECISIONS.md` und warte auf die Entscheidung.

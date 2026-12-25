@@ -24,7 +24,7 @@ import { expect, test, type Locator, type Page } from '@playwright/test'
 import { computed, luminance, ratio } from './contrast'
 import { setTextSize } from './reader-settings'
 import { ROUTES } from './routes'
-import { openWithStyles } from './samples'
+import { openWithStyles, untilScriptsHaveRun } from './samples'
 
 /** The colors of every role in every set, as the token build has written them. */
 const { roles } = JSON.parse(
@@ -224,6 +224,7 @@ for (const route of ROUTES) {
       await page.setViewportSize({ width: 1440, height: 900 })
       await page.emulateMedia({ colorScheme, contrast: 'more' })
       await page.goto(route)
+      await untilScriptsHaveRun(page)
       await page.evaluate(() => document.fonts.ready)
       expect(await faintLines(page, 4.5), 'lines and frames below 4.5 : 1').toEqual([])
 

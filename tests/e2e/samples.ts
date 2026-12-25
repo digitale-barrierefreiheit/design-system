@@ -4,7 +4,7 @@
  * @module
  */
 import { readFileSync } from 'node:fs'
-import { expect, type Page } from '@playwright/test'
+import { expect, type Page, type Route } from '@playwright/test'
 
 /**
  * Reads the samples of one language from the Markdown of a page, in their order.
@@ -18,6 +18,32 @@ export function samples(page: string, language: string): string[] {
     (match) => match[1],
   )
 }
+
+/**
+ * Reads what the stages of a page hold, each with these attributes behind its class.
+ */
+function stages(page: string, attributes: string): string[] {
+  const source = readFileSync(new URL(`../../docs/${page}.md`, import.meta.url), 'utf8')
+  const pattern = new RegExp(`<div class="example-stage"${attributes}>(.*?)</div><figcaption`, 'g')
+  return [...source.matchAll(pattern)].map((match) => match[1])
+}
+
+/**
+ * Reads the pictures of a page from its Markdown: the examples that nobody can use, as the HTML of the
+ * component in them. A test that uses one like the real thing sees what the page shows.
+ *
+ * @param page - Name of the page below docs/, without `.md`, e.g. „komponenten/data-table“.
+ * @returns The content of each stage that is inert, in their order.
+ */
+export const pictures = (page: string): string[] => stages(page, ' inert')
+
+/**
+ * Reads the examples of a page that people can use from its Markdown, as the HTML in them.
+ *
+ * @param page - Name of the page below docs/, without `.md`, e.g. „komponenten/tree“.
+ * @returns The content of each stage that is not inert, in their order.
+ */
+export const examples = (page: string): string[] => stages(page, '')
 
 /**
  * Keeps the manual's own scripts from loading, so that a page stays as the server sends it, with its
@@ -46,6 +72,21 @@ export async function untilFontsAreThere(page: Page): Promise<void> {
 }
 
 /**
+ * Waits until the scripts of a page of the manual have run once (`onMounted()` in Layout.vue). On a busy
+ * device that is long after the browser calls the page loaded. Until then CSS alone shows that a navigation
+ * is open, and programs that check a page, such as axe, take its entries for hidden.
+ *
+ * @param page - A page of the manual with its scripts, after it has loaded.
+ */
+export async function untilScriptsHaveRun(page: Page): Promise<void> {
+  await page.locator('html[data-code-copy]').waitFor({ state: 'attached' })
+}
+
+/** For the body of a page of a test: its `<main>` scrolls and not the page itself, as in the frame of an app. */
+export const SCROLLING_MAIN =
+  '<style>html, body { block-size: 100%; overflow: hidden } main { block-size: 100%; box-sizing: border-box; overflow: auto }</style>'
+
+/**
  * Opens a page of a test's own, such as a sample of the manual, with the styles of the manual and no
  * script but its own, and waits for its fonts.
  *
@@ -57,12 +98,14 @@ export async function openWithStyles(page: Page, body: string): Promise<void> {
   const styles = await page
     .locator('link[rel~="stylesheet"]')
     .evaluateAll((links) => links.map((link) => link.outerHTML).join(''))
-  await page.route('**/page-of-a-test', (route) =>
+  const answer = (route: Route) =>
     route.fulfill({
       contentType: 'text/html; charset=utf-8',
       body: `<!doctype html><html lang="de"><head>${styles}</head><body>${body}</body></html>`,
-    }),
-  )
+    })
+  await page.route('**/page-of-a-test', answer)
+  // Also with a query, such as the order in which a table is sorted.
+  await page.route(/\/page-of-a-test\?/, answer)
   await page.goto('/page-of-a-test')
   await untilFontsAreThere(page)
 }

@@ -7,7 +7,7 @@
  * package): they are closed in the HTML, work without JavaScript, and the page does not jump when the
  * scripts arrive. A script only repeats it in the HTML (`tellWhatIsOpen()`).
  */
-import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeMount, onMounted, onUnmounted, ref, watch } from 'vue'
 import { Content, useData, useRoute, useRouter, withBase } from 'vitepress'
 import ColorSchemeSwitch from './components/ColorSchemeSwitch.vue'
 import { clearStatus, copyAsPlainCode, copyCode } from './code-copy'
@@ -56,6 +56,30 @@ const chapters = computed<Chapter[]>(() => theme.value.sidebar ?? [])
 /** From these widths on a navigation stands beside the content: the chapter and the in-page navigation. */
 const CHAPTERS_BESIDE = '(min-width: 64rem)'
 const OUTLINE_BESIDE = '(min-width: 80rem)'
+
+/**
+ * Holds the section in its place to which the address leads while the scripts of a page start: something above it can
+ * get lower then, such as the box of a Selection List that ends in the middle of a row, and pull it out of the window.
+ * Browsers hold it themselves, but Safari 27.2 does not where a container (`container-type`) is a direct sibling of
+ * what changes or of an element around it, as on nearly every page, where code samples and tables are containers. So
+ * the page follows a section that has moved, unless it has been scrolled by then, by the browser or by a person. It
+ * does so only for a section that the browser has just put at the top of the window: after a reload it stands
+ * elsewhere, and the browser brings people back to the place that they had reached.
+ */
+onBeforeMount(() => {
+  const section = document.querySelector(':target')
+  if (!section) return
+  const from = section.getBoundingClientRect().top
+  if (Math.abs(from - Number.parseFloat(getComputedStyle(section).scrollMarginTop)) > 2) return
+  const scrolled = window.scrollY
+  // The first frame shows what the scripts have changed, and the browser scrolls after that.
+  requestAnimationFrame(() =>
+    requestAnimationFrame(() => {
+      const moved = section.getBoundingClientRect().top - from
+      if (window.scrollY === scrolled) window.scrollBy({ top: moved, behavior: 'instant' })
+    }),
+  )
+})
 
 /** The chapter navigation, which people open and close on narrow screens. */
 const navigation = ref<HTMLDetailsElement>()
@@ -393,7 +417,12 @@ const REGIONS = '.table-scroll'
 let regionObserver: ResizeObserver | undefined
 function updateRegion(region: HTMLElement): void {
   region.dataset.regionName ??= region.getAttribute('aria-label') ?? ''
-  if (region.scrollWidth > region.clientWidth + 1) {
+  const fits = region.scrollWidth <= region.clientWidth + 1
+  // Only then does the head of a Data Table stay in view (D-099): a region that can scroll would hold it. Its height
+  // keeps what gets the focus below it.
+  region.toggleAttribute('data-fits', fits)
+  region.style.setProperty('--dbf-table-head', `${region.querySelector('thead')?.offsetHeight ?? 0}px`)
+  if (!fits) {
     region.setAttribute('role', 'region')
     region.setAttribute('aria-label', region.dataset.regionName)
     region.tabIndex = 0

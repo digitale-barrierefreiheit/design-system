@@ -88,6 +88,7 @@
   --dbf-color-chart-7: var(--dbf-color-brand-anthracite);
   --dbf-tint-backdrop: 0.72;
   --dbf-tint-hover: 0.08;
+  --dbf-tint-stripe: 0.05;
   --dbf-icon-scale-default: 1.25;
   --dbf-icon-scale-inline: 1.125;
   --dbf-icon-scale-status: 1.5;
@@ -136,10 +137,14 @@
   --dbf-layout-page-max: 80rem;
   --dbf-layout-page-max-wide: 90rem;
   --dbf-layout-dialog: 32rem;
+  --dbf-layout-data-table: 48rem;
   --dbf-layout-speech-foot: 1.375rem;
   --dbf-container-narrowest: 10rem;
   --dbf-container-tight: 12rem;
   --dbf-container-low: 24rem;
+  --dbf-container-filters-two: 48rem;
+  --dbf-container-filters-three: 70rem;
+  --dbf-container-high: 40rem;
   --dbf-container-narrow: 20rem;
   --dbf-container-segments-two: 20rem;
   --dbf-container-segments-three: 30rem;

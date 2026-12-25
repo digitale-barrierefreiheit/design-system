@@ -9,7 +9,7 @@ platforms: [web, vue, compose, swiftui]
 
 <p class="lead">Eine Notice ist eine Meldung auf der Seite. Sie sagt dir, dass etwas schiefging, Vorsicht nötig ist, etwas wissenswert ist oder geklappt hat. Die fünfte Art ist für Botschaften des Vereins: Sie sagt, dass etwas wichtig ist. Jede Notice zeigt ihre Art dreifach: mit Farbe, Symbol und Wort.</p>
 
-Status: Entwurf. Entschieden sind die Farben von „Wichtig“ (Entscheidung D&#8209;040) und die getönten Flächen im dunklen Modus (Entscheidung D&#8209;095). Entschieden ist auch, wann die Seite zu einer Notice scrollt und wann nicht (Entscheidung D&#8209;081). Dasselbe gilt für das Rückgängigmachen statt einer Rückfrage und dafür, dass es auf Websites keine Toasts gibt (Entscheidung D&#8209;094). Alles andere kann sich bis zur Prüfung durch den Verein noch ändern.
+Status: Entwurf. Regeln und Schnittstellen können sich noch ändern.
 
 <figure class="example"><div class="example-stage"><div class="notice notice-error"><p class="notice-label">Fehler</p><p class="notice-title">Der Antrag wurde nicht gesendet.</p><p>Die Verbindung ist abgebrochen. Deine Eingaben bleiben erhalten. Versuch es in ein paar Minuten noch einmal.</p></div></div><figcaption class="example-caption">Eine Notice der Art „Fehler“ mit Titel und Text.</figcaption></figure>
 
@@ -22,23 +22,23 @@ Nimm eine Notice, wenn eine Person etwas wissen muss, das über den normalen Inh
 - für eine Zusatzinformation, die an dieser Stelle hilft
 - für eine Botschaft des Vereins, die alle sehen sollen, etwa eine Frist oder eine verlegte Veranstaltung
 
-Nur wenn sich eine Aktion nicht rückgängig machen lässt, fragst du nach dem Klick noch einmal nach, und zwar in einem [Dialog](/komponenten/dialog) (Entscheidung D&#8209;094).
+Nur wenn sich eine Aktion nicht rückgängig machen lässt, fragst du nach dem Klick noch einmal nach, und zwar in einem [Dialog](/komponenten/dialog). Denn auf Fragen, die oft kommen, achten viel weniger Menschen.
 
 ## Wann nicht verwenden
 
 - Für Fehler in einem einzelnen Formularfeld: Die Fehlermeldung steht direkt am Feld, wie beim [Text Field](/komponenten/text-field). Eine Notice oben im Formular fasst die Fehler nur zusammen. Diese Übersicht ist eine eigene Komponente, die [Error Summary](/komponenten/error-summary).
 - Für Werbung, Spendenaufrufe oder Einladungen: Dafür gibt es das betonte Band mit einem Aufruf. Eine Notice ist kein Werbeplatz. Wer sie zu oft sieht, übersieht sie, wenn es darauf ankommt.
 - Für Zitate und hervorgehobene Sätze: Dafür gibt es das Zitat und die Markierung in den [Bausteinen](/digital/bausteine).
-- Für kurze Einblendungen am Rand des Bildschirms, sogenannte Toasts: Auf unseren Websites gibt es keine (Entscheidung D&#8209;094, siehe [Keine Toasts](#keine-toasts)), in iOS-Apps auch keine (Vorschlag D&#8209;094).
+- Für kurze Einblendungen am Rand des Bildschirms, sogenannte Toasts: Auf unseren Websites gibt es keine (siehe [Keine Toasts](#keine-toasts)), in iOS-Apps auch keine.
 - „Wichtig“ in einem Formular oder neben einer Fehlermeldung: Eine Botschaft des Vereins steht oben auf der Seite, ein Fehler dort, wo er passiert ist.
-- Mehrere Notices untereinander: Fasse sie zu einer zusammen. Drei Notices untereinander sagen: Hier ist alles dringend. Nur an der Stelle gelöschter Einträge bleibt jede Notice für sich (Entscheidung D&#8209;094).
+- Mehrere Notices untereinander: Fasse sie zu einer zusammen. Drei Notices untereinander sagen: Hier ist alles dringend. Nur an der Stelle gelöschter Einträge bleibt jede Notice für sich (siehe [Rückgängig machen](#rückgängig-machen)).
 
 ## Anatomie
 
 <figure class="example"><div class="example-stage"><div class="notice notice-error"><p class="notice-label">Fehler</p><p class="notice-title">Der Antrag wurde nicht gesendet.</p><p>Die Verbindung ist abgebrochen. Deine Eingaben bleiben erhalten.</p><div class="actions"><button type="button" class="button-secondary">Noch einmal senden</button></div></div></div><figcaption class="example-caption">Eine Notice mit allen Teilen: Leiste, Fläche, Symbol, Art, Titel, Text und Aktion.</figcaption></figure>
 
 1. Leiste (<span lang="en">bar</span>): 4&#8239;px breit, am Anfang der Notice, in der Farbe der Art. Wie beim Zitat hebt die Leiste die Notice vom übrigen Text ab.
-2. Fläche (<span lang="en">surface</span>): leicht getönt in der Farbe der Art, bei „Wichtig“ Neutral 50, ein sehr helles Grau. Im dunklen Modus ist sie bei allen Arten dunkelgrau und leicht getönt: in Rot, Bernstein, Blau, Grün oder Gelb (Entscheidung D&#8209;095).
+2. Fläche (<span lang="en">surface</span>): leicht getönt in der Farbe der Art, bei „Wichtig“ Neutral 50, ein sehr helles Grau. Im dunklen Modus ist sie bei allen Arten dunkelgrau und leicht getönt: in Rot, Bernstein, Blau, Grün oder Gelb.
 3. Symbol (<span lang="en">icon</span>): steht vor der Art, in der Farbe der Art.
 4. Art (<span lang="en">label</span>): das Wort „Fehler“, „Achtung“, „Hinweis“, „Erledigt“ oder „Wichtig“. Es ist gebaut wie eine Dachzeile: klein, in Semibold und in Großbuchstaben. Wo eine Dachzeile ihren Streifen hat, steht hier das Symbol. Ist der Titel eine Überschrift, steht das Wort in ihr (siehe [Verhalten](#verhalten)).
 5. Titel (<span lang="en">title</span>), optional: was passiert ist, in einem Satz.
@@ -61,21 +61,19 @@ Es gibt fünf Arten. Jede hat eine Farbe, ein Symbol und ein Wort. Farbe und Fl�
 
 ### Die Farben von „Wichtig“
 
-„Wichtig“ ist die Stimme des Vereins. Darum tragen Leiste und Symbol Farben der Marke: im hellen Modus und auf Papier Marineblau, im dunklen Modus das Gelb aus dem Logo. Die Fläche ist im hellen Modus Neutral 50, ein sehr helles Grau. Denn getönte Flächen in Rot, Bernstein, Blau und Grün gehören schon den anderen vier Arten. Im dunklen Modus hat die Fläche einen Hauch von Gelb (Entscheidung D&#8209;095). So bleibt „Wichtig“ in beiden Modi ruhig. Gelb ist bei uns nie eine Warnfarbe, Warnungen bekommen Bernstein.
+„Wichtig“ ist die Stimme des Vereins. Darum tragen Leiste und Symbol Farben der Marke: im hellen Modus und auf Papier Marineblau, im dunklen Modus das Gelb aus dem Logo. Die Fläche ist im hellen Modus Neutral 50, ein sehr helles Grau. Denn getönte Flächen in Rot, Bernstein, Blau und Grün gehören schon den anderen vier Arten. Neben diesen blassen Flächen wäre eine marineblaue zu kräftig. Im dunklen Modus hat die Fläche von „Wichtig“ einen Hauch von Gelb. So bleibt „Wichtig“ in beiden Modi ruhig. Gelb ist bei uns nie eine Warnfarbe, Warnungen bekommen Bernstein.
 
 Wer Farben nicht unterscheiden kann, erkennt „Wichtig“ an Symbol und Wort. Das Symbol ist die Sprechblase aus dem Logo mit einem Ausrufezeichen. Dieses Symbol gibt es nur bei „Wichtig“.
 
-Die Farben von „Wichtig“ hat der Verein beschlossen (Entscheidung D&#8209;040), den Hauch von Gelb im dunklen Modus erst später (Entscheidung D&#8209;095). Eine erste Fassung mit marineblauer Fläche war neben den blassen Flächen der anderen Arten zu kräftig.
-
 ### Wo eine Notice stehen darf
 
-Eine Notice steht auf dem Hintergrund der Seite oder auf dem ruhigen [Band](/digital/bausteine#band-band-band-calm-band-emphasis-band-without-ring) (Vorschlag D&#8209;095). Auf dem betonten Band und in einer betonten Card steht sie nie (Vorschlag D&#8209;095). Denn dort ist die Schrift weiß, und auf der blassen Fläche der Notice könnte sie im hellen Modus niemand lesen. Auch in einer schlichten [Card](/komponenten/card) steht keine Notice (Vorschlag D&#8209;095). Sonst läge ein Kasten im anderen.
+Eine Notice steht auf dem Hintergrund der Seite oder auf dem ruhigen [Band](/digital/bausteine#band-band-band-calm-band-emphasis-band-without-ring). Auf dem betonten Band und in einer betonten Card steht sie nie. Denn dort ist die Schrift weiß, und auf der blassen Fläche der Notice könnte sie im hellen Modus niemand lesen. Auch in einer schlichten [Card](/komponenten/card) steht keine Notice. Sonst läge ein Kasten im anderen.
 
-Bleibt ein Dialog nach einer Aktion offen, steht die Notice dazu in diesem Dialog (Vorschlag D&#8209;081). Was dahinter erscheint, lesen Screenreader nicht vor.
+Bleibt ein Dialog nach einer Aktion offen, steht die Notice dazu in diesem Dialog. Was dahinter erscheint, lesen Screenreader nicht vor.
 
 ## Größen und Abstände
 
-Es gibt eine Größe. Die Notice ist so breit wie ihr Platz im Layout. In einem Formular ist sie nur so breit wie die Felder (Vorschlag D&#8209;081). Der Text der Notice wird nie breiter als eine gut lesbare Zeile (Lesebreite). Innen hat die Notice oben und unten 20&#8239;px Abstand und an den Seiten 16&#8239;px, damit lange Wörter auch auf schmalen Bildschirmen Platz haben. Ab 640&#8239;px Bildschirmbreite sind es 24&#8239;px oben und unten und 28 bis 32&#8239;px an den Seiten. In Fenstern unter 20&#8239;rem Breite, etwa auf einem Smartphone mit doppelter Textgröße, sind es an den Seiten 0,5&#8239;rem. Passen Symbol und Art dort nicht in eine Zeile, steht das Symbol über der Art. Zwischen Art, Titel und Text liegen 8&#8239;px.
+Es gibt eine Größe. Die Notice ist so breit wie ihr Platz im Layout. In einem Formular ist sie nur so breit wie die Felder. Der Text der Notice wird nie breiter als eine gut lesbare Zeile (Lesebreite). Innen hat die Notice oben und unten 20&#8239;px Abstand und an den Seiten 16&#8239;px, damit lange Wörter auch auf schmalen Bildschirmen Platz haben. Ab 640&#8239;px Bildschirmbreite sind es 24&#8239;px oben und unten und 28 bis 32&#8239;px an den Seiten. In Fenstern unter 20&#8239;rem Breite, etwa auf einem Smartphone mit doppelter Textgröße, sind es an den Seiten 0,5&#8239;rem. Passen Symbol und Art dort nicht in eine Zeile, steht das Symbol über der Art. Zwischen Art, Titel und Text liegen 8&#8239;px.
 
 Das Symbol ist 24&#8239;px groß und wächst mit der Schrift. Eine Notice hat keine feste Höhe: Bei 200&#8239;% Textgröße wird sie höher, nichts wird abgeschnitten.
 
@@ -83,11 +81,11 @@ Das Symbol ist 24&#8239;px groß und wächst mit der Schrift. Eine Notice hat ke
 
 Eine Notice selbst hat keine Zustände wie „Zeiger darüber“ oder „gedrückt“, und weder „nicht verfügbar“ noch „schreibgeschützt“: Sie ist Text, den man nur liest. Links und Buttons in ihr haben ihre eigenen Zustände und passen sich der Fläche an. Links sind auf allen fünf Flächen marineblau (Blau 800), im dunklen Modus Blau 300. Unter dem Mauszeiger werden sie dunkler (Blau 900), im dunklen Modus weiß, und ihre Unterstreichung wird stärker.
 
-Eine Notice bleibt stehen, bis ihr Anlass vorbei ist. Eine Notice der Art „Fehler“ verschwindet, wenn der Fehler behoben ist oder jemand es noch einmal versucht (Vorschlag D&#8209;081, siehe [Der nächste Versuch](#der-nächste-versuch)). Eine [Error Summary](/komponenten/error-summary) bleibt dagegen stehen, bis jemand das Formular wieder abschickt, auch wenn alle Fehler schon behoben sind (Entscheidung D&#8209;068). Ein Button zum Schließen für Hinweise und Erfolgsmeldungen ist geplant.
+Eine Notice bleibt stehen, bis ihr Anlass vorbei ist. Eine Notice der Art „Fehler“ verschwindet, wenn der Fehler behoben ist oder jemand es noch einmal versucht (siehe [Der nächste Versuch](#der-nächste-versuch)). Eine [Error Summary](/komponenten/error-summary) bleibt dagegen stehen, bis jemand das Formular wieder abschickt, auch wenn alle Fehler schon behoben sind. Denn erst beim Abschicken prüft das Formular die Eingaben neu. Ein Button zum Schließen für Hinweise und Erfolgsmeldungen ist geplant.
 
 ### Dunkler Modus, Kontrastmodi und Druck
 
-- Im dunklen Modus ist die Fläche dunkelgrau und leicht in der Farbe der Leiste getönt (Entscheidung D&#8209;095). Leiste und Symbol nehmen die hellen Statusfarben, etwa Rot 300, bei „Wichtig“ das Gelb des Logos.
+- Im dunklen Modus ist die Fläche dunkelgrau und leicht in der Farbe der Leiste getönt. Leiste und Symbol nehmen die hellen Statusfarben, etwa Rot 300, bei „Wichtig“ das Gelb des Logos.
 - In den Kontrastmodi von Windows entfällt die Fläche. Ein Rahmen in der Systemfarbe hält die Notice zusammen, Leiste und Symbol erscheinen in der Systemtextfarbe. Das Wort sagt weiterhin, um welche Art es geht.
 - Im Druck bleiben Fläche, Leiste und Symbol erhalten, denn sie tragen Bedeutung. Eine Notice wird nie über zwei Seiten getrennt.
 
@@ -109,28 +107,28 @@ Dann muss der Screenreader sie vorlesen, ohne dass jemand danach sucht:
 - Alle anderen Notices stehen in einem Bereich mit `role="status"`. Der Screenreader liest sie vor, sobald er fertig ist.
 - Der Bereich steht schon beim Laden leer im HTML. Das Skript schreibt die Notice erst hinein, wenn sie gebraucht wird. Fügt das Skript den Bereich zusammen mit der Notice ein, lesen manche Screenreader sie nicht vor.
 - Der Fokus bleibt, wo er ist. Wer gerade tippt, wird nicht herausgerissen. Eine Ausnahme gibt es, wenn der Button verschwindet, auf dem der Fokus steht (siehe [Rückgängig machen](#rückgängig-machen)).
-- Löst jemand die Aktion in einem [Dialog](/komponenten/dialog) aus, der danach offen bleibt, steht der Bereich in diesem Dialog (Vorschlag D&#8209;081, siehe [Wo eine Notice stehen darf](#wo-eine-notice-stehen-darf)).
-- Schließt sich der Dialog, steht die Notice unter dem Button, der ihn geöffnet hat (Vorschlag D&#8209;094). Schreib sie erst nach dem Schließen in ihren Bereich (Vorschlag D&#8209;094).
+- Löst jemand die Aktion in einem [Dialog](/komponenten/dialog) aus, der danach offen bleibt, steht der Bereich in diesem Dialog (siehe [Wo eine Notice stehen darf](#wo-eine-notice-stehen-darf)).
+- Schließt sich der Dialog, steht die Notice unter dem Button, der ihn geöffnet hat. Schreib sie erst nach dem Schließen in ihren Bereich.
 
-Die Notice steht direkt unter dem Button oder Feld, mit dem jemand die Aktion ausgelöst hat (Vorschlag D&#8209;081). Dort schaut man zuerst hin, und die Seite muss kaum scrollen.
+Die Notice steht direkt unter dem Button oder Feld, mit dem jemand die Aktion ausgelöst hat. Dort schaut man zuerst hin, und die Seite muss kaum scrollen.
 
 ### Zur Notice scrollen
 
-Wer auf den Bildschirm schaut, soll die Notice sofort bemerken. Oft ist sie aber nicht ganz zu sehen, vor allem auf einem Smartphone und bei großer Schrift. Nach einer Aktion scrollt die Seite deshalb zuerst zum Button oder Feld, mit dem jemand die Aktion ausgelöst hat, und dann zur Notice (Entscheidung D&#8209;081). Ist das Fenster hoch genug, sieht man beides.
+Wer auf den Bildschirm schaut, soll die Notice sofort bemerken. Oft ist sie aber nicht ganz zu sehen, vor allem auf einem Smartphone und bei großer Schrift. Nach einer Aktion scrollt die Seite deshalb zuerst zum Button oder Feld, mit dem jemand die Aktion ausgelöst hat, und dann zur Notice. Ist das Fenster hoch genug, sieht man beides.
 
-Erscheint eine Notice dagegen von selbst, etwa weil beim Schreiben die Verbindung abbricht, scrollt die Seite nicht (Entscheidung D&#8209;081). Sonst könnte das Feld, in dem jemand gerade tippt, aus dem Bild rutschen.
+Erscheint eine Notice dagegen von selbst, etwa weil beim Schreiben die Verbindung abbricht, scrollt die Seite nicht. Sonst könnte das Feld, in dem jemand gerade tippt, aus dem Bild rutschen.
 
 Nach einer Aktion gilt außerdem:
 
-- Sieht man die Notice und den Button oder das Feld schon ganz, bewegt sich nichts (Vorschlag D&#8209;081).
-- Die Seite scrollt sofort und ohne Animation (Vorschlag D&#8209;081).
-- Ist die Notice höher als das Fenster, sieht man ihren Anfang (Vorschlag D&#8209;081).
-- Hat jemand nach der Aktion schon weitergeschrieben, gescrollt oder den Fokus bewegt, bleibt die Seite stehen (Vorschlag D&#8209;081). Sonst verliert man die Stelle, an der man gerade ist.
-- Stand der Button in einem Dialog, der jetzt geschlossen ist, scrollt die Seite zuerst zu dem Button, der den Dialog geöffnet hat (Vorschlag D&#8209;094).
-- Ist der Button zusammen mit seinem Eintrag verschwunden, scrollt die Seite nur zur Notice, die an seiner Stelle steht (Vorschlag D&#8209;094). Mehr dazu steht unter [Rückgängig machen](#rückgängig-machen).
-- Bleibt beim Scrollen eine Leiste am Rand des Fensters stehen, bekommt `<html>` ein `scroll-padding` in der Höhe dieser Leiste (Vorschlag D&#8209;081). Sonst verdeckt sie die Notice.
+- Sieht man die Notice und den Button oder das Feld schon ganz, bewegt sich nichts.
+- Die Seite scrollt sofort und ohne Animation.
+- Ist die Notice höher als das Fenster, sieht man ihren Anfang.
+- Hat jemand nach der Aktion schon weitergeschrieben, gescrollt oder den Fokus bewegt, bleibt die Seite stehen. Sonst verliert man die Stelle, an der man gerade ist.
+- Stand der Button in einem Dialog, der jetzt geschlossen ist, scrollt die Seite zuerst zu dem Button, der den Dialog geöffnet hat.
+- Ist der Button zusammen mit seinem Eintrag verschwunden, scrollt die Seite nur zur Notice, die an seiner Stelle steht. Mehr dazu steht unter [Rückgängig machen](#rückgängig-machen).
+- Bleibt beim Scrollen eine Leiste am Rand des Fensters stehen, bekommt `<html>` ein `scroll-padding` in der Höhe dieser Leiste. Sonst verdeckt sie die Notice. Links und Buttons in der Leiste nehmen diese Höhe mit einem negativen `scroll-margin` zurück. Sonst springt die Seite, sobald einer von ihnen den Fokus bekommt.
 
-In Vue übernimmt die Komponente das Scrollen (Vorschlag D&#8209;081, siehe [Schnittstelle für Vue und Nuxt](#schnittstelle-vue-und-nuxt)), in Android-Apps ebenso (Vorschlag D&#8209;086, siehe [Schnittstelle für Jetpack Compose](#schnittstelle-jetpack-compose)). Auf einer Website ohne Vue nimmst du dieses Skript:
+In Vue übernimmt die Komponente das Scrollen (siehe [Schnittstelle für Vue und Nuxt](#schnittstelle-vue-und-nuxt)), in Android-Apps ebenso (siehe [Schnittstelle für Jetpack Compose](#schnittstelle-jetpack-compose)). Auf einer Website ohne Vue nimmst du dieses Skript:
 
 ```js
 // Worauf jemand zuletzt geklickt hat: ein Button,
@@ -222,36 +220,37 @@ So findet das Skript den Button oder das Feld:
 
 ### Der nächste Versuch
 
-Hat etwas nicht geklappt, versuchen es viele noch einmal. Die Notice verschwindet, sobald der neue Versuch beginnt (Vorschlag D&#8209;081). Klappt es wieder nicht, erscheint sie neu, und die Seite scrollt wieder zu ihr (Vorschlag D&#8209;081). Der Titel sagt dann, der wievielte Versuch es war (Vorschlag D&#8209;081), etwa: „Der Antrag wurde wieder nicht gesendet (Versuch&nbsp;2).“ Mit denselben Wörtern würde man kaum merken, dass auch dieser Versuch nicht geklappt hat.
+Hat etwas nicht geklappt, versuchen es viele noch einmal. Die Notice verschwindet, sobald der neue Versuch beginnt. Klappt es wieder nicht, erscheint sie neu, und die Seite scrollt wieder zu ihr. Der Titel sagt dann, der wievielte Versuch es war, etwa: „Der Antrag wurde wieder nicht gesendet (Versuch&nbsp;2).“ Mit denselben Wörtern würde man kaum merken, dass auch dieser Versuch nicht geklappt hat.
 
-Auch eine Notice, die von selbst erschienen ist, verschwindet beim nächsten Versuch (Vorschlag D&#8209;081), etwa wenn jemand das Formular abschickt. Klappt das Abschicken nicht, gehört die neue Notice zu dieser Aktion, und die Seite scrollt zur neuen Notice (Vorschlag D&#8209;081).
+Auch eine Notice, die von selbst erschienen ist, verschwindet beim nächsten Versuch, etwa wenn jemand das Formular abschickt. Klappt das Abschicken nicht, gehört die neue Notice zu dieser Aktion, und die Seite scrollt zur neuen Notice.
 
 Anders ist es, wenn der Button für den neuen Versuch in der Notice steht, etwa „Noch einmal senden“:
 
-- Die Notice bleibt stehen, solange der neue Versuch läuft (Vorschlag D&#8209;081). Sonst verschwindet der Button, auf dem der Fokus steht. Der Button zeigt, dass er [lädt](/komponenten/button#ladt).
-- Klappt es wieder nicht, ändert sich nur der Titel, und die Seite scrollt so, dass man ihn sieht (Vorschlag D&#8209;081). Ohne neue Wörter würden Screenreader die Notice nicht noch einmal vorlesen.
-- Klappt es, geht der Fokus zurück zu dem Button oder Feld, das jemand zuletzt vor der Notice benutzt hat, und die Seite scrollt dorthin (Vorschlag D&#8209;081). Erst danach verschwindet die Notice, und die nächste erscheint (Vorschlag D&#8209;081). So unterbricht der Fokus den Screenreader nicht beim Vorlesen. Firefox meldet Screenreadern die nächste Notice trotzdem vor dem Fokus. Ob das beim Vorlesen stört, ist noch zu prüfen.
-- Gibt es den Button oder das Feld nicht mehr, weil die Seite jetzt etwas anderes zeigt, geht der Fokus auf die Überschrift des neuen Inhalts (Vorschlag D&#8209;081).
-- Steht der Fokus inzwischen außerhalb der Notice, bleibt er, wo er ist (Vorschlag D&#8209;081).
+- Die Notice bleibt stehen, solange der neue Versuch läuft. Sonst verschwindet der Button, auf dem der Fokus steht. Der Button zeigt, dass er [lädt](/komponenten/button#ladt).
+- Klappt es wieder nicht, ändert sich nur der Titel, und die Seite scrollt so, dass man ihn sieht. Ohne neue Wörter würden Screenreader die Notice nicht noch einmal vorlesen.
+- Klappt es, geht der Fokus zurück zu dem Button oder Feld, das jemand zuletzt vor der Notice benutzt hat, und die Seite scrollt dorthin. Erst danach verschwindet die Notice, und die nächste erscheint. So unterbricht der Fokus den Screenreader nicht beim Vorlesen. Firefox meldet Screenreadern die nächste Notice trotzdem vor dem Fokus. Ob das beim Vorlesen stört, ist noch zu prüfen.
+- Gibt es den Button oder das Feld nicht mehr, weil die Seite jetzt etwas anderes zeigt, geht der Fokus auf die Überschrift des neuen Inhalts.
+- Steht der Fokus inzwischen außerhalb der Notice, bleibt er, wo er ist.
 
 Auf einer Website ohne Vue übergibst du die alte Notice an `returnFocus()`, bevor du sie entfernst. Die Funktion steht im Skript unter [Zur Notice scrollen](#zur-notice-scrollen). Setzt du den Fokus ohne diese Funktion auf ein Feld, nimmt das Skript an, dass jemand schon weitergemacht hat. Dann kommt die nächste Notice nicht ins Bild.
 
 ### Rückgängig machen
 
-Was sich rückgängig machen lässt, passiert sofort und ohne Rückfrage (Entscheidung D&#8209;094). Danach sagt eine Notice, was passiert ist, und bietet den Weg zurück an (Entscheidung D&#8209;094). Hat jemand einen Eintrag aus einer Liste gelöscht, steht die Notice an seiner Stelle (Entscheidung D&#8209;094).
+Was sich rückgängig machen lässt, passiert sofort und ohne Rückfrage. Danach sagt eine Notice, was passiert ist, und bietet den Weg zurück an. Hat jemand einen Eintrag aus einer Liste gelöscht, steht die Notice an seiner Stelle.
 
 <figure class="example"><div class="example-stage"><div class="stack"><h4 class="example-subsection-title">Deine Dateien</h4><ul class="demo-files" role="list"><li><span>Checkliste für Kontraste</span><button type="button" class="button-quiet" aria-label="Checkliste für Kontraste löschen">Löschen</button></li><li><div class="notice notice-success"><h5 class="notice-title"><span class="notice-label">Erledigt<span class="visually-hidden">:</span></span> Die Datei „Einladung zum Vortrag“ ist gelöscht.</h5><p>Sie liegt noch 30&nbsp;Tage im Papierkorb.</p><div class="actions"><button type="button" class="button-secondary">Rückgängig machen</button></div></div></li><li><span>Anleitung für Alternativtexte</span><button type="button" class="button-quiet" aria-label="Anleitung für Alternativtexte löschen">Löschen</button></li></ul></div></div><figcaption class="example-caption">Nach dem Löschen: Die Notice steht dort, wo die Datei stand, und bietet den Weg zurück an.</figcaption></figure>
 
 Dort schaut man gerade hin, und mit der Tastatur ist man schnell beim nächsten Eintrag. Außerdem gilt:
 
-- Mit dem Eintrag verschwindet der Button, auf dem der Fokus steht. Deshalb geht der Fokus auf den Titel der Notice (Vorschlag D&#8209;094). Screenreader lesen den Titel dann vor, auch ohne eine Rolle (`role`).
-- Der Titel ist eine Überschrift mit `tabindex="-1"`, eine Ebene unter der Überschrift der Liste (Vorschlag D&#8209;094).
-- Hat jemand den Fokus inzwischen woandershin bewegt, bleibt er dort (Vorschlag D&#8209;094). Damit Screenreader den Titel trotzdem vorlesen, schreibt das Skript ihn dann in eine leere, versteckte Zeile mit `role="status"` (Vorschlag D&#8209;094).
-- Die Notice bleibt stehen, solange die Seite offen ist (Entscheidung D&#8209;094). Löscht jemand noch mehr Einträge, bleibt jede Notice an ihrer Stelle (Entscheidung D&#8209;094). So lässt sich auch das erste Löschen noch rückgängig machen.
-- Die Notice sagt auch, wo das Gelöschte jetzt liegt und wie lange (Vorschlag D&#8209;094). Denn beim nächsten Besuch steht sie nicht mehr in der Liste.
-- Nach „Rückgängig machen“ ist der Eintrag wieder da, und der Fokus geht auf seinen Titel (Vorschlag D&#8209;094). Der Titel ist dafür ein Link oder eine Überschrift mit `tabindex="-1"`.
-- Klicks in den ersten 0,5&nbsp;Sekunden nach dem Löschen oder Zurückholen zählen nicht (Vorschlag D&#8209;094). Sonst trifft der zweite Klick eines Doppelklicks, was inzwischen unter dem Zeiger liegt, etwa „Rückgängig machen“ oder einen anderen Eintrag.
-- Wer die Eingabetaste gedrückt hält, löst nur einmal etwas aus (Vorschlag D&#8209;094). Sonst öffnen manche Browser nach „Rückgängig machen“ sofort den Eintrag, auf dem dann der Fokus steht.
+- Mit dem Eintrag verschwindet der Button, auf dem der Fokus steht. Deshalb geht der Fokus auf den Titel der Notice. Screenreader lesen den Titel dann vor, auch ohne eine Rolle (`role`).
+- Der Titel ist eine Überschrift mit `tabindex="-1"`, eine Ebene unter der Überschrift der Liste.
+- Hat jemand den Fokus inzwischen woandershin bewegt, bleibt er dort. Damit Screenreader den Titel trotzdem vorlesen, schreibt das Skript ihn dann in eine leere, versteckte Zeile mit `role="status"`.
+- Die Notice bleibt stehen, solange die Seite offen ist. Löscht jemand noch mehr Einträge, bleibt jede Notice an ihrer Stelle. So lässt sich auch das erste Löschen noch rückgängig machen.
+- Hat jemand in einer Data Table mehrere Zeilen auf einmal gelöscht, steht eine einzige Notice an der Stelle der ersten (siehe [Data Table nach dem Löschen](/komponenten/data-table#nach-dem-loschen)).
+- Die Notice sagt auch, wo das Gelöschte jetzt liegt und wie lange. Denn beim nächsten Besuch steht sie nicht mehr in der Liste.
+- Nach „Rückgängig machen“ ist der Eintrag wieder da, und der Fokus geht auf seinen Titel. Der Titel ist dafür ein Link oder eine Überschrift mit `tabindex="-1"`.
+- Klicks in den ersten 0,5&nbsp;Sekunden nach dem Löschen oder Zurückholen zählen nicht. Sonst trifft der zweite Klick eines Doppelklicks, was inzwischen unter dem Zeiger liegt, etwa „Rückgängig machen“ oder einen anderen Eintrag.
+- Wer die Eingabetaste gedrückt hält, löst nur einmal etwas aus. Sonst öffnen manche Browser nach „Rückgängig machen“ sofort den Eintrag, auf dem dann der Fokus steht.
 
 So sieht der Eintrag nach dem Löschen aus. Die versteckte Zeile hinter der Liste steht schon beim Laden leer im HTML:
 
@@ -346,7 +345,7 @@ Notices verschwinden nie von selbst. Wer langsam liest, eine Vergrößerung nutz
 
 ### Keine Toasts
 
-Ein Toast ist eine kleine Meldung, die am Rand des Fensters auftaucht und nach ein paar Sekunden wieder verschwindet. Auf unseren Websites gibt es keine Toasts (Entscheidung D&#8209;094), in iOS-Apps auch keine (Vorschlag D&#8209;094). Stattdessen steht eine Notice direkt an der Stelle, an der jemand gerade etwas getan hat.
+Ein Toast ist eine kleine Meldung, die am Rand des Fensters auftaucht und nach ein paar Sekunden wieder verschwindet. Auf unseren Websites gibt es keine Toasts, in iOS-Apps auch keine. Stattdessen steht eine Notice direkt an der Stelle, an der jemand gerade etwas getan hat.
 
 Drei Gründe sprechen gegen einen Toast:
 
@@ -356,7 +355,7 @@ Drei Gründe sprechen gegen einen Toast:
 
 GitHub rät deshalb davon ab, Toasts zu verwenden (siehe [Quellen](#quellen)).
 
-In Android-Apps kennen viele Menschen eine ähnliche Leiste am unteren Rand, die <span lang="en">Snackbar</span>. Dort darf sie stehen, wenn sich die Ansicht, zu der die Meldung gehört, schon geschlossen hat (Vorschlag D&#8209;094). Ein Beispiel: Jemand hat einen Eintrag gelöscht und sieht wieder die Liste. Auch die <span lang="en">Snackbar</span> bleibt, bis jemand sie schließt (Vorschlag D&#8209;094): mit `SnackbarDuration.Indefinite` und `withDismissAction = true`.
+In Android-Apps kennen viele Menschen eine ähnliche Leiste am unteren Rand, die <span lang="en">Snackbar</span>. Dort darf sie stehen, wenn sich die Ansicht, zu der die Meldung gehört, schon geschlossen hat. Ein Beispiel: Jemand hat einen Eintrag gelöscht und sieht wieder die Liste. Auch die <span lang="en">Snackbar</span> bleibt, bis jemand sie schließt: mit `SnackbarDuration.Indefinite` und `withDismissAction = true`.
 
 ## Barrierefreiheit
 
@@ -403,8 +402,8 @@ WCAG&nbsp;2.2: 1.3.1 Info und Beziehungen, 1.4.1 Benutzung von Farbe, 1.4.6 Kont
 | --- | --- |
 | „Fehler“ mit Symbol und Titel „Der Antrag wurde nicht gesendet.“ | Nur ein roter Rahmen um das Formular |
 | Eine Notice, die drei Fehler zusammenfasst | Drei Notices übereinander |
-| Die Notice bleibt stehen, bis der Fehler behoben ist oder jemand es noch einmal versucht (Vorschlag D&#8209;081) | Die Notice verschwindet nach fünf Sekunden |
-| Nach einer Aktion scrollt die Seite zur Notice (Entscheidung D&#8209;081) | Die Notice erscheint unterhalb des Fensters, und niemand sieht sie |
+| Die Notice bleibt stehen, bis der Fehler behoben ist oder jemand es noch einmal versucht | Die Notice verschwindet nach fünf Sekunden |
+| Nach einer Aktion scrollt die Seite zur Notice | Die Notice erscheint unterhalb des Fensters, und niemand sieht sie |
 | Ein leerer Bereich mit `role="status"` steht im HTML, das Skript füllt ihn | Das Skript fügt den Bereich samt Notice ein |
 | `role="alert"` nur für dringende Fehler | `role="alert"` für jede Erfolgsmeldung |
 | „Wichtig“ für eine verlegte Mitgliederversammlung | „Wichtig“ für einen Spendenaufruf |
@@ -536,21 +535,21 @@ defineSlots<{
 | `label` | Prop | `string` | Wort der Art | Ein genaueres Wort, etwa „Gespeichert“ statt „Erledigt“. Es muss die Art eindeutig nennen. |
 | `headingLevel` | Prop | `2 \| 3 \| 4` | – | Macht den Titel zur Überschrift `<h2>` bis `<h4>`, wenn die Notice für sich steht. Das Wort der Art steht dann in der Überschrift. |
 | `live` | Prop | `'off' \| 'polite' \| 'assertive'` | `'off'` | `polite` ergibt `role="status"`, `assertive` ergibt `role="alert"` auf einem Bereich um die Notice |
-| `unprompted` | Prop | `boolean` | `false` | Für eine Notice, die von selbst erscheint, etwa weil die Verbindung abbricht (Vorschlag D&#8209;081). Die Seite scrollt dann nicht. |
-| `takesFocus` | Prop | `boolean` | `false` | Für eine Notice an der Stelle eines gelöschten Eintrags (Vorschlag D&#8209;094). Ihr Titel bekommt den Fokus, sobald sie erscheint, außer jemand hat ihn schon woandershin bewegt. Dazu gehört `headingLevel`. |
+| `unprompted` | Prop | `boolean` | `false` | Für eine Notice, die von selbst erscheint, etwa weil die Verbindung abbricht. Die Seite scrollt dann nicht. |
+| `takesFocus` | Prop | `boolean` | `false` | Für eine Notice an der Stelle eines gelöschten Eintrags. Ihr Titel bekommt den Fokus, sobald sie erscheint, außer jemand hat ihn schon woandershin bewegt. Dazu gehört `headingLevel`. |
 | `open` | Model | `boolean` | `true` | Ob die Notice zu sehen ist. Mit `live` bleibt der Bereich auch bei `false` im DOM; nur die Notice darin erscheint und verschwindet. |
 | `default` | Slot | – | – | Der Text |
 | `actions` | Slot | – | – | Buttons oder Links unter dem Text |
 
 Steuere eine Notice mit `live` über `v-model:open`, nicht mit `v-if` an der Komponente. Mit `v-if` würde der Bereich zusammen mit der Notice eingefügt, und manche Screenreader würden sie nicht vorlesen.
 
-Öffnet sich die Notice nach einer Aktion, scrollt die Komponente nach den Regeln im Abschnitt [Zur Notice scrollen](#zur-notice-scrollen) (Vorschlag D&#8209;081). Das Skript aus diesem Abschnitt brauchst du dann nicht. Ist die Notice schon beim Laden zu sehen, scrollt die Komponente nicht (Vorschlag D&#8209;081).
+Öffnet sich die Notice nach einer Aktion, scrollt die Komponente nach den Regeln im Abschnitt [Zur Notice scrollen](#zur-notice-scrollen). Das Skript aus diesem Abschnitt brauchst du dann nicht. Ist die Notice schon beim Laden zu sehen, scrollt die Komponente nicht.
 
-Bei einem [neuen Versuch](#der-nächste-versuch) schließt du die Notice und öffnest sie erst wieder, wenn auch dieser Versuch nicht geklappt hat (Vorschlag D&#8209;081). Dazwischen muss Vue das DOM einmal aktualisieren, sonst ändert sich auf der Seite nichts. Steht das Ergebnis sofort fest, etwa nach einer Prüfung im Browser, wartest du vor dem Öffnen mit `await nextTick()`. Steht der Button für den neuen Versuch in der Notice, lässt du die Notice offen (Vorschlag D&#8209;081).
+Bei einem [neuen Versuch](#der-nächste-versuch) schließt du die Notice und öffnest sie erst wieder, wenn auch dieser Versuch nicht geklappt hat. Dazwischen muss Vue das DOM einmal aktualisieren, sonst ändert sich auf der Seite nichts. Steht das Ergebnis sofort fest, etwa nach einer Prüfung im Browser, wartest du vor dem Öffnen mit `await nextTick()`. Steht der Button für den neuen Versuch in der Notice, lässt du die Notice offen.
 
-Schließt du die Notice, nachdem jemand einen Button in ihr gedrückt hat, setzt die Komponente den Fokus zurück (Vorschlag D&#8209;081). Er geht zu dem Button oder Feld, das jemand zuletzt vor der Notice benutzt hat. Beim Entwickeln warnt die Komponente, wenn sich eine Notice ohne `live` und ohne `takesFocus` öffnet (Vorschlag D&#8209;081). Screenreader würden die Notice dann nicht vorlesen.
+Schließt du die Notice, nachdem jemand einen Button in ihr gedrückt hat, setzt die Komponente den Fokus zurück. Er geht zu dem Button oder Feld, das jemand zuletzt vor der Notice benutzt hat. Beim Entwickeln warnt die Komponente, wenn sich eine Notice ohne `live` und ohne `takesFocus` öffnet. Screenreader würden die Notice dann nicht vorlesen.
 
-Löscht jemand einen Eintrag aus einer Liste, setzt deine App die Notice mit `takesFocus` an seine Stelle (Vorschlag D&#8209;094):
+Löscht jemand einen Eintrag aus einer Liste, setzt deine App die Notice mit `takesFocus` an seine Stelle:
 
 ```vue-html
 <li v-for="file in files" :key="file.id">
@@ -571,7 +570,7 @@ Löscht jemand einen Eintrag aus einer Liste, setzt deine App die Notice mit `ta
 </li>
 ```
 
-Hier darfst du `v-if` verwenden. Die Komponente sorgt selbst dafür, dass Screenreader den Titel vorlesen (Vorschlag D&#8209;094), auch wenn der Fokus schon woanders steht. Alles andere aus dem Abschnitt [Rückgängig machen](#rückgängig-machen) übernimmt die Komponente (Vorschlag D&#8209;094). Nur nach „Rückgängig machen“ setzt deine App den Fokus auf den Titel des Eintrags (Vorschlag D&#8209;094).
+Hier darfst du `v-if` verwenden. Die Komponente sorgt selbst dafür, dass Screenreader den Titel vorlesen, auch wenn der Fokus schon woanders steht. Alles andere aus dem Abschnitt [Rückgängig machen](#rückgängig-machen) übernimmt die Komponente. Nur nach „Rückgängig machen“ setzt deine App den Fokus auf den Titel des Eintrags.
 
 Einen Timer, der die Notice schließt, gibt es bewusst nicht.
 
@@ -622,12 +621,12 @@ DbfNotice(
 - Material&nbsp;3 hat keine Komponente für Meldungen. `DbfNotice` baut auf `Surface` auf, mit den Farben aus den Tokens, etwa `DbfTokens.LightRoles.errorSurface` und `DbfTokens.DarkRoles.errorSurface`.
 - Die Leiste ist 4&#8239;dp breit (`DbfTokens.Sizes.borderAccent`) und steht am Anfang. `Start` folgt der Leserichtung.
 - `liveRegion` lässt TalkBack Änderungen vorlesen: `Polite` für die meisten Notices, `Assertive` nur für dringende Fehler.
-- Mit `liveRegion` kommt eine Notice nach einer Aktion auch von selbst ins Bild (Entscheidung D&#8209;081). Es gelten dieselben Regeln wie im Abschnitt [Zur Notice scrollen](#zur-notice-scrollen) (Vorschlag D&#8209;081). Die Komponente merkt sich, was jemand zuletzt benutzt hat: einen Button, eine Checkbox, einen Radio Button, einen Switch oder ein Dropdown mit einer [Einstellung](/komponenten/dropdown#einstellung). Sie scrollt zuerst dorthin und dann zur Notice.
-- Compose verschiebt die Seite dabei mit einer kurzen Bewegung, wie bei einem Element, das den Fokus bekommt (Vorschlag D&#8209;086). Hat jemand auf dem Gerät Animationen entfernt, steht die Seite sofort an ihrer neuen Stelle.
-- Für eine Notice, die von selbst erscheint, setzt du `unprompted = true` (Vorschlag D&#8209;086). Dann bleibt die Seite stehen.
-- Buttons, die nicht aus unserer Bibliothek stammen, kennt die Komponente nicht. Ein Beispiel ist ein Button in der `TopAppBar` von Material&nbsp;3. Löst jemand damit etwas aus, holt deine App die Notice selbst ins Bild, mit `BringIntoViewRequester` (Vorschlag D&#8209;086).
-- Für den [nächsten Versuch](#der-nächste-versuch) gelten dieselben Regeln wie im Web (Vorschlag D&#8209;081). Ändert sich der Titel einer offenen Notice, scrollt die Komponente wieder zu ihr. Den Fokus setzt deine App zurück, mit einem `FocusRequester`.
-- Auch in Apps steht die Notice nach dem Löschen an der Stelle des Eintrags (Vorschlag D&#8209;094). Den Fokus setzt deine App auf den Titel der Notice, mit einem `FocusRequester`. Steht er schon woanders, bekommt die Notice stattdessen eine `liveRegion` (Vorschlag D&#8209;094). Mit TalkBack haben wir beides noch nicht geprüft.
+- Mit `liveRegion` kommt eine Notice nach einer Aktion auch von selbst ins Bild. Es gelten dieselben Regeln wie im Abschnitt [Zur Notice scrollen](#zur-notice-scrollen). Die Komponente merkt sich, was jemand zuletzt benutzt hat: einen Button, eine Checkbox, einen Radio Button, einen Switch oder ein Dropdown mit einer [Einstellung](/komponenten/dropdown#einstellung). Sie scrollt zuerst dorthin und dann zur Notice.
+- Compose verschiebt die Seite dabei mit einer kurzen Bewegung, wie bei einem Element, das den Fokus bekommt. Hat jemand auf dem Gerät Animationen entfernt, steht die Seite sofort an ihrer neuen Stelle.
+- Für eine Notice, die von selbst erscheint, setzt du `unprompted = true`. Dann bleibt die Seite stehen.
+- Buttons, die nicht aus unserer Bibliothek stammen, kennt die Komponente nicht. Ein Beispiel ist ein Button in der `TopAppBar` von Material&nbsp;3. Löst jemand damit etwas aus, holt deine App die Notice selbst ins Bild, mit `BringIntoViewRequester`.
+- Für den [nächsten Versuch](#der-nächste-versuch) gelten dieselben Regeln wie im Web. Ändert sich der Titel einer offenen Notice, scrollt die Komponente wieder zu ihr. Den Fokus setzt deine App zurück, mit einem `FocusRequester`.
+- Auch in Apps steht die Notice nach dem Löschen an der Stelle des Eintrags. Den Fokus setzt deine App auf den Titel der Notice, mit einem `FocusRequester`. Steht er schon woanders, bekommt die Notice stattdessen eine `liveRegion`. Mit TalkBack haben wir beides noch nicht geprüft.
 - Wort der Art und Titel bilden zusammen die Überschrift: ein Element um beide mit `Modifier.semantics(mergeDescendants = true) { heading() }`. Das Symbol hat `contentDescription = null`, denn das Wort der Art steht im Text.
 - Das Symbol ist 1,5&#8209;mal so groß wie die Schrift der Art (`DbfTokens.Icon.scaleStatus`), also in `sp`, damit es mit der Schrift wächst. Es kommt als `ImageVector` aus denselben SVG-Dateien wie im Web.
 - Die Schrift ist in `sp` gesetzt und wächst bis 200&#8239;%. Die Notice hat keine feste Höhe.
@@ -672,8 +671,8 @@ public struct DbfNotice<
 - Die Leiste liegt mit `.overlay(alignment: .leading)` am Anfang. `Leading` folgt der Leserichtung.
 - Wort der Art und Titel bilden zusammen die Überschrift: `.accessibilityElement(children: .combine)` und `.accessibilityAddTraits(.isHeader)` um beide. Das Symbol bekommt `.accessibilityHidden(true)`.
 - Erscheint eine Notice nach einer Aktion, liest VoiceOver sie über `AccessibilityNotification.Announcement` vor, mit dem Wort der Art am Anfang: „Fehler: Der Antrag wurde nicht gesendet.“ Dringende Fehler bekommen dabei die hohe Priorität (`accessibilitySpeechAnnouncementPriority = .high`).
-- Erscheint eine Notice nach einer Aktion, scrollt die App wie im Web zuerst zum Button oder Feld und dann zur Notice (Entscheidung D&#8209;081), mit `ScrollViewReader`. Es gelten dieselben Regeln wie in den Abschnitten [Zur Notice scrollen](#zur-notice-scrollen) und [Der nächste Versuch](#der-nächste-versuch) (Vorschlag D&#8209;081).
-- Auch in Apps steht die Notice nach dem Löschen an der Stelle des Eintrags (Vorschlag D&#8209;094). Den Fokus von VoiceOver setzt deine App auf den Titel der Notice, mit `@AccessibilityFocusState`. Steht er schon woanders, liest VoiceOver den Titel als Ansage vor (Vorschlag D&#8209;094). Mit VoiceOver haben wir beides noch nicht geprüft.
+- Erscheint eine Notice nach einer Aktion, scrollt die App wie im Web zuerst zum Button oder Feld und dann zur Notice, mit `ScrollViewReader`. Es gelten dieselben Regeln wie in den Abschnitten [Zur Notice scrollen](#zur-notice-scrollen) und [Der nächste Versuch](#der-nächste-versuch).
+- Auch in Apps steht die Notice nach dem Löschen an der Stelle des Eintrags. Den Fokus von VoiceOver setzt deine App auf den Titel der Notice, mit `@AccessibilityFocusState`. Steht er schon woanders, liest VoiceOver den Titel als Ansage vor. Mit VoiceOver haben wir beides noch nicht geprüft.
 - Schrift und Symbol wachsen mit <span lang="en">Dynamic Type</span>, das Symbol über `@ScaledMetric(relativeTo: .body)`.
 
 ## Verwendete Design-Tokens
@@ -700,6 +699,7 @@ Mehr zu Tokens und Farbrollen auf der Seite [Design-Tokens](/digital/tokens) und
 - [Error Summary](/komponenten/error-summary){lang=en} – fasst die Fehler eines Formulars zusammen
 - [Dialog](/komponenten/dialog) – fragt, bevor etwas passiert, das sich nicht rückgängig machen lässt
 - [Bausteine für Seiten](/digital/bausteine) – das Zitat, dessen Leiste die Notice aufgreift, und das betonte Band für Aufrufe
+- [Data Table](/komponenten/data-table){lang=en} – mit einer Notice an der Stelle gelöschter Zeilen
 - [Alle Komponenten](/komponenten/) – Übersicht mit dem Status jeder Komponente
 
 ## Quellen
