@@ -7,6 +7,7 @@
  */
 import { expect, test } from '@playwright/test'
 import { ROUTES } from './routes'
+import { untilReady, untilScriptsHaveRun } from './samples'
 
 /**
  * Printable widths of A4 in CSS px: with the browser's default margins of about 10 mm, and with
@@ -20,7 +21,9 @@ test('nothing is cut off on paper', async ({ page }) => {
     await page.setViewportSize({ width, height: 1000 })
     for (const route of ROUTES) {
       await page.goto(route)
-      await page.evaluate(() => document.fonts.ready)
+      // Which tables fit, a script finds out once it knows the sizes.
+      await untilScriptsHaveRun(page)
+      await untilReady(page)
       const cut = await page.evaluate(() => {
         const root = document.documentElement
         const found: string[] = []

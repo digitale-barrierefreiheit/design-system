@@ -148,7 +148,8 @@ test('the chapter navigation shows a line at an edge only while entries follow t
   await page.setViewportSize({ width: 1280, height: 800 })
   await page.goto('/komponenten/notice')
   // Scrolled so far that the navigation sticks: all of it is in the window.
-  await page.evaluate(() => window.scrollTo(0, 600))
+  await page.evaluate(() => window.scrollTo({ top: 600, behavior: 'instant' }))
+  await settled(page)
   const line = 'var(--dbf-color-role-border-control)'
   const scrollTo = (position: 'start' | 'end') =>
     page.locator(CHAPTERS).evaluate((box, position) => {

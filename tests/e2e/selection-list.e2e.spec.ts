@@ -33,6 +33,7 @@ import {
   checkSaidNumber,
   checkSearch,
   checkStillRows,
+  checkTitleAtOnce,
   checkTitleOfRest,
   FIRST,
   LIST,
@@ -84,6 +85,10 @@ test('while somebody searches, a list of radio buttons names no answer from befo
 test('the numbers follow every choice, and the closed rest shows what is chosen in it', ({
   page,
 }) => checkNumbers(page))
+
+test('the title of the rest says how many are chosen as soon as the rest is closed, before the browser has painted it', ({
+  page,
+}) => checkTitleAtOnce(page))
 
 test('no row moves with a choice on a phone, so that a second tap hits the same one', ({ page }) =>
   checkStillRows(page))

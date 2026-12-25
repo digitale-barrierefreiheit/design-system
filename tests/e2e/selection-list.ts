@@ -376,6 +376,29 @@ export async function checkNumbers(page: Page): Promise<void> {
 }
 
 /**
+ * Checks that the title of the rest says how many are chosen from the first moment in which the rest is closed, after a
+ * search as after a click. Chrome tells the page with `toggle` that something has closed, and sometimes only after it
+ * has painted that; here this event never comes.
+ *
+ * @param page - A page.
+ */
+export async function checkTitleAtOnce(page: Page): Promise<void> {
+  await openList(page)
+  await page.evaluate(() =>
+    window.addEventListener('toggle', (event) => event.stopImmediatePropagation(), true),
+  )
+  const title = async () => (await words(page))[1]
+  await search(page).fill('dän')
+  await choice(page, 'Dänisch').check()
+  await search(page).fill('')
+  expect(await title(), 'closed after a search').toBe('21 weitere Sprachen, 1 ausgewählt')
+  await restTitle(page).click()
+  expect(await title(), 'open').toBe('21 weitere Sprachen')
+  await restTitle(page).click()
+  expect(await title(), 'closed with a click').toBe('21 weitere Sprachen, 1 ausgewählt')
+}
+
+/**
  * Checks that nothing in a list moves with a choice, so that two taps on one place choose a row and take it back, and
  * never choose its neighbor. Each window is one in which the line above the list would get lower with the first choice,
  * and the title of the open rest higher, if they followed their words.

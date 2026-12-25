@@ -14,7 +14,7 @@
  */
 import { expect, type Locator, type Page } from '@playwright/test'
 import { tabKey } from './manual-navigation'
-import { openWithStyles, samples, untilFontsAreThere } from './samples'
+import { openWithStyles, samples, untilReady } from './samples'
 
 const [SCRIPT] = samples('komponenten/tabs', 'js')
 
@@ -69,7 +69,7 @@ export async function openTabs(
   if (!hash) return
   await page.goto('about:blank')
   await page.goto(`/page-of-a-test${hash}`)
-  await untilFontsAreThere(page)
+  await untilReady(page)
 }
 
 /** What people see and hear of the Tabs, each section by its name. */

@@ -581,15 +581,18 @@ function keepChoicesInView(rest) {
   for (const choice of rest.querySelectorAll('.field-choice'))
     choice.toggleAttribute('data-stays', isChoiceOn(choice))
 }
-document.addEventListener(
-  'toggle',
-  ({ target }) => {
-    if (!target.matches('.selection-list > details')) return
+// Das Ereignis `toggle` käme dafür zu spät: Manchmal wäre
+// der Titel dann kurz ohne seine Zahl zu sehen.
+new MutationObserver((changes) => {
+  for (const { target } of changes) {
+    if (!target.matches('.selection-list > details')) continue
     keepChoicesInView(target)
     countChoices(target.parentElement)
-  },
-  true,
-)
+  }
+}).observe(document, {
+  subtree: true,
+  attributeFilter: ['open'],
+})
 
 // Am Rand eines Kastens ist eine Zeile abgeschnitten. Klickt
 // jemand sie an, rückt der Browser sie ganz ins Bild, und

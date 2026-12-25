@@ -56,19 +56,32 @@ export async function withoutManualScripts(page: Page): Promise<void> {
 }
 
 /**
- * Waits until a page shows its words in their own typefaces. A place that a test measures earlier is another
- * one once they are there, and a picture that the browser takes waits for them by itself. It asks again and
- * again, because `document.fonts.ready` never answers in Firefox on a page without JavaScript.
+ * Waits until a page of a test is as people get it. Its words stand in their own typefaces then: a place that
+ * a test measures earlier is another one once they are there. And its scripts know how large its parts are:
+ * browsers tell them just before they paint, on a busy device long after they call the page loaded.
  *
  * @param page - The page, after it has loaded.
  */
-export async function untilFontsAreThere(page: Page): Promise<void> {
+export async function untilReady(page: Page): Promise<void> {
+  // It asks again and again, because `document.fonts.ready` never answers in Firefox without JavaScript.
   const state = () => {
     // A browser fetches a font only when it places words that need it.
     document.body.getBoundingClientRect()
     return document.fonts.status
   }
   await expect.poll(() => page.evaluate(state), 'fonts of the page').toBe('loaded')
+  await page.evaluate(
+    () =>
+      matchMedia('(scripting: none)').matches ||
+      // Browsers tell about places after they have told about sizes. One more observer of sizes would
+      // change when Safari reports a loop of them.
+      new Promise<void>((resolve) => {
+        new IntersectionObserver((_, observer) => {
+          observer.disconnect()
+          resolve()
+        }).observe(document.body)
+      }),
+  )
 }
 
 /**
@@ -88,7 +101,7 @@ export const SCROLLING_MAIN =
 
 /**
  * Opens a page of a test's own, such as a sample of the manual, with the styles of the manual and no
- * script but its own, and waits for its fonts.
+ * script but its own, and waits until it is ready.
  *
  * @param page - The page.
  * @param body - HTML of its body.
@@ -107,5 +120,5 @@ export async function openWithStyles(page: Page, body: string): Promise<void> {
   // Also with a query, such as the order in which a table is sorted.
   await page.route(/\/page-of-a-test\?/, answer)
   await page.goto('/page-of-a-test')
-  await untilFontsAreThere(page)
+  await untilReady(page)
 }

@@ -30,7 +30,7 @@ import { expect, type Locator, type Page } from '@playwright/test'
 import { shownAt } from './contrast'
 import { tabKey } from './manual-navigation'
 import { TEXT_SPACING } from './reader-settings'
-import { openWithStyles, pictures, samples, untilFontsAreThere } from './samples'
+import { openWithStyles, pictures, samples, untilReady } from './samples'
 
 const PAGE = 'komponenten/data-table'
 const [SORT, CHOOSE, EDGES] = samples(PAGE, 'js')
@@ -187,7 +187,7 @@ export async function openDataTable(
   )
   if (!search) return
   await page.goto(`/page-of-a-test${search}`)
-  await untilFontsAreThere(page)
+  await untilReady(page)
 }
 
 /**
