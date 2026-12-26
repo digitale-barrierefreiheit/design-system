@@ -11,4 +11,5 @@ playwright-report/
 .review/
 .DS_Store
 docs/public/brand/
+docs/public/pictures/
 __pycache__/

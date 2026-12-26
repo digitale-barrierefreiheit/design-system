@@ -234,11 +234,11 @@ Gelb ist die fröhliche Farbe unserer Marke. In der Forschung wird Gelb über vi
 
 - Gelb nimmt höchstens 10&#8239;% einer Fläche ein. So bleibt es ein Akzent. Ein Hauch von Gelb, wie auf der Fläche von „Wichtig“ im dunklen Modus, zählt nicht mit.
 - Setze Farben mit starkem Unterschied nicht in dichten Streifen oder vielen kleinen Flächen nebeneinander. Auch die Segmente des Rings werden nie zu einem blau-gelben, gelb-schwarzen oder blau-weißen Streifenmuster. Solche Muster können Unbehagen auslösen (Haigh und andere 2013; Penacchio und andere 2021). Menschen mit häufigen Kopfschmerzen sehen in Streifenmustern öfter Farben, Formen oder Bewegungen, die es nicht gibt. Bei Menschen mit lichtempfindlicher (fotosensitiver) Epilepsie können ähnliche Muster auffällige Hirnströme auslösen (Wilkins und andere 1984).
-- Gelb trägt auf hellem Grund nie Schrift und nie eine Bedeutung. Auf Weiß erreicht es nur 1,2&#8239;:&#8239;1. Für manche Menschen mit Blau-Gelb-Schwäche, die im Alter häufig wird, ist ein gelbes Element auf Weiß unsichtbar.
+- Gelb trägt auf hellem Grund nie Schrift und nie eine Bedeutung. Auf Weiß erreicht es nur 1,2&#8239;:&#8239;1. Für manche Menschen mit Blau-Gelb-Schwäche, die im Alter häufig wird, ist ein gelbes Element auf Weiß unsichtbar. In unseren [Zeichnungen](/marke/bilder) darf Gelb auch auf hellem Grund etwas bedeuten, wenn eine dunkle Linie es umgibt.
 - Gelb ist nie eine Warnfarbe. Warnungen bekommen ein eigenes Bernstein. So bleibt Gelb positiv.
 - Gelb wirkt am besten auf dunklem Grund: auf Marineblau 8,7&#8239;:&#8239;1, auf Anthrazit 10,6&#8239;:&#8239;1. Hier darf Gelb auch Schrift sein.
 
-Gute Orte für Gelb sind die drei Punkte, die Markierung hinter einem Wort, der Fokusrahmen und kleine Details auf dunklen Flächen.
+Gute Orte für Gelb sind die drei Punkte, die Markierung hinter einem Wort, der Fokusrahmen, die wichtigste Sache in einer Zeichnung und kleine Details auf dunklen Flächen.
 
 Hinter heller Schrift ist Gelb zu hell. Für die Markierung im dunklen Modus und auf dem betonten Band gibt es deshalb zwei dunkle Stufen im Farbton des Logo-Gelbs. Gelb 700 `#6e5600` erreicht mit weißer Schrift 7,0&#8239;:&#8239;1, Gelb 800 `#5a4600` mit Hellgrau 7,1&#8239;:&#8239;1. Beide wirken wie Gold und sind nur für die Markierung da.
 

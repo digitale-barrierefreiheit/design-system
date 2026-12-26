@@ -13,8 +13,9 @@ It does not cover:
 - The ring of the logo in the CSS package. You may use it and pass it on
   unchanged, only as part of the package and only in the two components that
   show it, as packages/css/LICENSE.md says.
-- The texts and images of the manual, the research digests and the documents of
-  the repository. They are under CC BY 4.0:
+- The texts and images of the manual, the pictures in the folder pictures/, also
+  those that the code in scripts/pictures/ draws, the research digests and the
+  documents of the repository. They are under CC BY 4.0:
   https://creativecommons.org/licenses/by/4.0/
 - Typefaces and symbols of others. They keep their licences.
 

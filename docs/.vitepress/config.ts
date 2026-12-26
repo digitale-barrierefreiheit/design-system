@@ -105,6 +105,7 @@ const sidebar = [
       { text: 'Typografie', link: '/marke/typografie' },
       { text: 'Motive aus dem Logo', link: '/marke/motive' },
       { text: 'Symbole', link: '/marke/symbole' },
+      { text: 'Bilder', link: '/marke/bilder' },
       { text: 'Sprache und Ton', link: '/marke/sprache' },
     ],
   },

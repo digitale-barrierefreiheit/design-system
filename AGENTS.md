@@ -39,6 +39,8 @@ Audience of the association: German-speaking persons with disabilities, politics
   - Gender-inclusive colon; the gender colon and the thousands separator are drawn by CSS and hidden from screen readers (`.gender-colon`, `.thousands-separator`, D-030). In the manual's Markdown, write "Nutzer:innen" and "10.670"; the build sets the spans (escape `\:` for a literal colon).
   - Every important page also in Leichte Sprache; technical specifications are not translated (D-032). New texts in Leichte Sprache wait: there is no test group for now (D-056, postponed).
   - Real people first; AI images only labelled, never of real persons (D-033). For now there are no photos of people: pictures are drawn or generated, may show people with disabilities and never make a showpiece of a disability; they show what people do; somebody who lives with the disability checks an AI image (D-033), and where nobody can be found, its aids are compared with real photos (D-080). Still proposed there: a drawing is the first choice; an AI image shows signs of sign language or Braille only after somebody who knows them has checked it. Our own symbol for sign language, two solid hands (`icon-sign-language`), was adopted by the association on 2026-12-22 and is used before people who sign have tested it, on the button below a video (decided the same day); it always stands with the word. It has not been tested with people who sign yet, and the manual says so. Proposed: it stands in other controls and in details about a video or an event too, and never in the place of the logo of BITV 2.0, which marks videos and pages in German Sign Language.
+  - Pictures (D-102, decided; the rules of the page „Bilder“ and the licence of its pictures as a whole on 2026-12-26, and what stands only in the log is proposed): look into `pictures/` first, then into the library of the project for marketing, `../marketing/library`, and make a new one when none fits. That library keeps every good one; the very good ones of broad use are part of the design system and its manual. On a page with drawings one sentence about AI at its end is enough, and a label about AI stands beside a picture, a GIF or a film, never in it. Our drawings show things on a table and people who do something, mostly from above, flat, in the blues and grays of the palette, with exactly one yellow thing, which has a dark line around it on light ground, crisp shadows to the lower right that are darker than whatever they fall on, and plain stripes in the place of invented text, which are no motif of the logo; hands and faces take colors of the palette, never those of skin. An aid is compared with photos of real ones.
+  - The intranet of the association is built with SharePoint and may differ from the design system in justified cases (D-098); proposed: the reason lies in SharePoint and is named, and for accessibility no difference is allowed.
   - The three dots of the armband are a motif, used with respect and always rotated as in the logo (D-034).
   - Dependencies follow their latest versions without exact pins; Dependabot proposes updates weekly (D-031).
   - Fonts: Literata as the serif in print and PDF only (D-029); JetBrains Mono for code, ligatures off (D-051); body text 18 px on screens (D-059); legal footnotes 15 px (D-047); in every text set in Facit, `l.alt` replaces `l` (D-060).
@@ -49,7 +51,7 @@ Audience of the association: German-speaking persons with disabilities, politics
   - Besides components, the system specifies layouts – app frames, slides, print – each with the reasons for its layout (D-054).
   - Slides and talks (D-091; decided are the look with the ring, a variant with the dots and stripes of the logo, „Zeile für Zeile“, a project of its own for all Microsoft 365 templates, `../office`, whose files come into a library „Vorlagen“, into the menu „Neu“ and into PowerPoint itself, each step after a yes of its own (PowerPoint itself last, proposed), and a font file with our l and I, used once it has worked on Windows and on a Mac; everything else is proposed): a slide accompanies somebody who speaks, and its title is a sentence. Ten layouts, light by default; Inter in Regular and Bold, 28 pt for text and never below 20; every word at 7 : 1. The ring stands on the title slide, at a new part and with a quotation, never behind words; in the variant dots and stripes take its place there, and the page says when to take it (proposed): five or six parts, everybody should see the whole talk at every part, our logo has to stand on the first slide, a long quotation. This repository says how slides look and why; files for PowerPoint and Word do not belong here. Where `../office` lies beside this repository, its `npm test` names the templates that a change of the tokens, of the logo or of `scripts/slides/` has made out of date: name them in the report.
   - LaTeX template (D-096): the classes `dbfdoc` for documents and `dbftalk` for talks, with both looks of D-091, live in the public repository `digitale-barrierefreiheit/tex`, the sibling checkout `../tex`. Here stands only the page `docs/digital/latex.md`, which links to the files of its latest release and names their sizes. The template takes the tokens, the ink values of the page „Farben“, the logo, the motifs, the symbols and the measures of the slides from this repository: when you change one of them, tell the association that the template needs a new release. After every release, compare the sizes on the page with the new files and draw the two pictures in `docs/public/latex/` again. Proposed are the looks of documents until Milestone 3 and what differs in talks from a PDF file.
-  - Licences (D-057, details in `README.md`): MIT for code – CSS, tokens and the outputs generated from tokens and symbols, the symbol manifest and the association's own symbols (also „Wichtig“, but no draft in `icons/proposals/`, proposed in D-080), the manual's build code and code samples, scripts and tests (`LICENSE`); CC BY 4.0 for the manual's texts and images, the research digests and the repository's documents (D-063); the logo, the word mark, the name and the motifs taken from the logo keep all rights reserved – only the ring in the CSS package may be used unchanged as part of the package (D-063), and the lines that the CSS itself draws after the foot of the speech bubble, beside a quotation and around a callout, are code under MIT like the rest (D-094). Nobody else speaks for the association or looks as if they were it: `LICENSE`, `brand/README.md`, `packages/css/LICENSE.md`, the README and the page „Lizenzen“ all say so and name what no licence covers (D-057, D-063, D-097). Material of others keeps its licence; Facit never leaves the computers that hold its licence (D-058).
+  - Licences (D-057, details in `README.md`): MIT for code – CSS, tokens and the outputs generated from tokens and symbols, the symbol manifest and the association's own symbols (also „Wichtig“, but no draft in `icons/proposals/`, proposed in D-080), the manual's build code and code samples, scripts and tests (`LICENSE`); CC BY 4.0 for the manual's texts and images, the research digests and the repository's documents (D-063), and for what stands in `pictures/`, which `scripts/pictures/` draws or an image generator has made, as far as the association has rights to it (D-102); the logo, the word mark, the name and the motifs taken from the logo keep all rights reserved – only the ring in the CSS package may be used unchanged as part of the package (D-063), and the lines that the CSS itself draws after the foot of the speech bubble, beside a quotation and around a callout, are code under MIT like the rest (D-094). Nobody else speaks for the association or looks as if they were it: `LICENSE`, `brand/README.md`, `packages/css/LICENSE.md`, the README and the page „Lizenzen“ all say so and name what no licence covers (D-057, D-063, D-097). Material of others keeps its licence; Facit never leaves the computers that hold its licence (D-058).
 - `LESSONS.md` collects what reviews found and the rules derived from them. Read it before designing; extend it after every review round (see "Improving the system").
 
 ## Design quality
@@ -107,6 +109,11 @@ icons/               Symbols: the manifest icons.json (meaning → glyph, German
                      `marks` names what only controls draw, now the check mark (D-081); an
                      exception to the shared construction names its decision. New drafts wait in
                      proposals/, which no build reads (none now)
+pictures/            The pictures of the design system (D-102): pictures.json with the title, alternative
+                     text, use and origin of each, and with what an aid in it was compared; drawings/ (SVG
+                     and PNG, written by scripts/pictures/) and photo-like/ (JPEG from an image generator,
+                     every name begins with ki-bild-). Only what fits many subjects; all others live in the
+                     library of the project for marketing
 packages/
   css/               Tailwind CSS v4 package `@digitale-barrierefreiheit/css`: tokens (tokens.css),
                      theme and symbol utilities (icons.css), all generated; base styles, semantic
@@ -137,6 +144,9 @@ docs/                VitePress manual (German) with a custom theme; theme/manual
                      public/slides/ holds the pictures of slides, which scripts/slides/ draws (D-091);
                      public/latex/ holds two pages of the sample document of the LaTeX template (D-096),
                      made with `pdftoppm -png -scale-to-x 720 -scale-to-y -1` and `optipng`;
+                     pictures.data.ts reads the list of the pictures with the sizes of their files, and
+                     theme/components/PictureList.vue shows them on the page „Bilder“, below an
+                     overview of all drawings (PictureOverview.vue, D-102);
                      public/robots.txt names the sitemap of the website, which lists the pages of the manual
                      (D-039);
                      public/android/ holds the pictures of the components in apps, which
@@ -177,7 +187,9 @@ tests/               Unit tests: contrast of all color roles, symbols up to date
                      of the manual in the sitemap of the website, no page that names one of our decisions, says
                      who has made it or marks a rule as a proposal, the surfaces of notices in dark
                      mode as the share of their color that the decision names, both tables of text sizes on the
-                     page „Typografie“ as the tokens have them (unit/). Tests of the
+                     page „Typografie“ as the tokens have them, the list of pictures, their files, the
+                     scripts that draw them and their page in step, with what every aid in them was
+                     compared (unit/). Tests of the
                      build: every page starting as the build has written it, with every component that
                      it names and nothing for the browser to report, and nothing but links and controls
                      listening for clicks on itself,
@@ -549,6 +561,9 @@ tests/               Unit tests: contrast of all color roles, symbols up to date
                      more space above a chapter than above its parts, also in the second half of a surface,
                      and a heading close to its table; the notices of dark mode in a picture for everybody but
                      on paper and in contrast themes;
+                     the overview of our drawings, where each small picture leads to its drawing with the
+                     picture at the top of the window, also without JavaScript, and on paper the words of
+                     a picture beside it;
                      headings: the title of a start page and the four levels in their order at every width, a
                      lead, a quotation, a large number and the titles of cards and dialogs in the same scale,
                      none larger than its share of a narrow window, each at least twice its usual size when
@@ -653,7 +668,11 @@ scripts/             Build and review helpers: build-tokens.mjs, build-icons.mjs
                      and what its list for visitors lacks),
                      slides/ (draws the slides of the manual and the plan of a room, and stops where a word
                      leaves its field; layouts.mjs holds their sizes and places, lines.mjs those of the
-                     variant „Zeile für Zeile“)
+                     variant „Zeile für Zeile“), pictures/ (draws the
+                     pictures of the design system: kit.mjs explains their look, scenes/ holds the
+                     drawings, files.mjs writes their files, for the library of the project for marketing
+                     too, and names what is wrong with a drawing: nothing or too much in yellow, or a
+                     shadow lighter than what it falls on, also when that is the shadow of another thing)
 .claude/agents/      Critic agents: design-critic, a11y-auditor, brand-guardian, german-editor
 .claude/skills/      review-design: build, test, render, review, fix, learn
 .github/             Dependabot configuration (npm and GitHub Actions) and workflows/pages.yml:
@@ -696,6 +715,9 @@ node scripts/slides/draw.mjs             # draws the slides of the manual into d
                                          # their sizes and places stand in scripts/slides/layouts.mjs,
                                          # those of the variant in scripts/slides/lines.mjs
 node scripts/slides/room-plan.mjs        # draws the plan of a room into the page „Vorträge“
+node scripts/pictures/draw.mjs [name …]  # draws the pictures of the design system into pictures/drawings/ (D-102)
+node scripts/pictures/photo.mjs <file> <name>   # makes the file of a picture from an image generator, which has
+                                         # its entry in pictures/pictures.json
 (cd ../office && npm test)               # which templates for PowerPoint are out of date (D-091)
 node scripts/website-sitemap.mjs         # lists the published pages of the manual in the sitemap of
                                          # ../website and names what its list for visitors lacks (D-039,

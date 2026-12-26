@@ -1,0 +1,236 @@
+{
+  "$comment": "The pictures of the design system: drawings made by scripts/pictures, and pictures that look like photos and come from an image generator (D-102). `title`, `alt`, `shows`, `for` and `compared` are German, because the page docs/marke/bilder.md shows them. `alt` has at most 80 characters. `shows` says what the alternative text leaves out, above all every word that stands in the picture. `for` completes the sentence „Passt zu Texten über …“. `group` is the part of the page that shows a drawing. `made` says when and with which tool a picture was made. `compared` completes the sentence „Mit echten Fotos verglichen haben wir …“, `with` says which photos those were, and `checkedBy` names who lives with the disability shown and has checked the picture, or is null (D-033, D-080).",
+  "drawings": [
+    {
+      "name": "round-table",
+      "group": "association",
+      "title": "Runder Tisch",
+      "alt": "Acht Menschen, einer im Rollstuhl, an einem runden Tisch, ein Stuhl ist frei.",
+      "shows": "Der freie Stuhl ist gelb. Auf dem Tisch liegen ein Blatt Papier und ein Smartphone, daneben stehen zwei Tassen.",
+      "for": "den Verein, seine Mitglieder und alle, die mitmachen wollen",
+      "made": "2026-12-24, drawn by an AI agent with scripts/pictures",
+      "compared": "den Rollstuhl von oben",
+      "with": "photos",
+      "checkedBy": null
+    },
+    {
+      "name": "vote",
+      "group": "association",
+      "title": "Abstimmung",
+      "alt": "Fünf Hände halten gleich große weiße Stimmkarten mit einer Eins hoch.",
+      "shows": "Einer der fünf Ärmel ist gelb.",
+      "for": "Abstimmungen und Wahlen",
+      "made": "2026-12-24, drawn by an AI agent with scripts/pictures"
+    },
+    {
+      "name": "my-topic",
+      "group": "association",
+      "title": "Eigenes Thema",
+      "alt": "Eine Hand schreibt mit gelbem Stift auf ein Blatt mit dem Titel „Mein Thema“.",
+      "for": "Vorschläge und Anträge",
+      "made": "2026-12-24, drawn by an AI agent with scripts/pictures"
+    },
+    {
+      "name": "calendar",
+      "group": "association",
+      "title": "Kalender",
+      "alt": "Eine Hand zeigt mit einem Stift auf einen gelb markierten Tag im Kalender.",
+      "shows": "Oben auf dem Kalender steht „Termine“. Markiert ist Mittwoch, der 14.",
+      "for": "Termine, Veranstaltungen und Fristen",
+      "made": "2026-12-24, drawn by an AI agent with scripts/pictures"
+    },
+    {
+      "name": "papers",
+      "group": "association",
+      "title": "Unterlagen",
+      "alt": "Mappe mit Satzung und Antrag, ein gelber Pfeil zeigt, wo man unterschreibt.",
+      "shows": "Neben der Mappe liegt ein Stift. In der Satzung stehen § 1 bis § 4.",
+      "for": "Mitgliedschaft und Formulare",
+      "made": "2026-12-24, drawn by an AI agent with scripts/pictures"
+    },
+    {
+      "name": "money",
+      "group": "association",
+      "title": "Geld",
+      "alt": "Smartphone mit einer gelben Euromünze, daneben Münzen und ein Geldschein.",
+      "shows": "Auf dem Geldschein steht die Zahl 20.",
+      "for": "Beiträge und Spenden",
+      "made": "2026-12-24, drawn by an AI agent with scripts/pictures"
+    },
+    {
+      "name": "contact",
+      "group": "contact",
+      "title": "Telefon und Brief",
+      "alt": "Telefon mit Hörer und Tasten, dahinter ein Brief mit gelber Briefmarke.",
+      "for": "Kontakt und Beratung",
+      "made": "2026-12-24, drawn by an AI agent with scripts/pictures"
+    },
+    {
+      "name": "report-barrier",
+      "group": "contact",
+      "title": "Barriere melden",
+      "alt": "Auf einer Website ist „Barriere melden“ gelb umrandet, daneben eine E-Mail.",
+      "shows": "Ein Bild auf der Website zeigt Menschen an einem runden Tisch. Ganz unten stehen auch „Kontakt“, „Impressum“ und „Datenschutz“. Die E-Mail ist auf einem Smartphone geöffnet.",
+      "for": "Rückmeldungen und Erklärungen zur Barrierefreiheit",
+      "made": "2026-12-24, drawn by an AI agent with scripts/pictures"
+    },
+    {
+      "name": "newspaper",
+      "group": "contact",
+      "title": "Nachrichten",
+      "alt": "Auf einer Zeitung liegt eine gelbe Brille, daneben liest ein Smartphone vor.",
+      "shows": "Die Zeitung hat die Überschrift „Nachrichten“.",
+      "for": "Nachrichten, Newsletter und Presse",
+      "made": "2026-12-24, drawn by an AI agent with scripts/pictures"
+    },
+    {
+      "name": "ai-draft",
+      "group": "contact",
+      "title": "Text von KI",
+      "alt": "Smartphone mit einem Text von KI, daneben ein Blatt mit Korrekturen und Haken.",
+      "shows": "Über dem Text auf dem Smartphone steht „KI“ auf gelbem Grund. Ein Stift berührt mit der Spitze den Haken.",
+      "for": "künstliche Intelligenz",
+      "made": "2026-12-24, drawn by an AI agent with scripts/pictures"
+    },
+    {
+      "name": "tab-key",
+      "group": "barriers",
+      "title": "Tabulatortaste",
+      "alt": "Ein Finger drückt auf einer Tastatur die gelbe Tabulatortaste.",
+      "shows": "Auf der Taste stehen „Tab“ und zwei Pfeile, die in entgegengesetzte Richtungen zeigen.",
+      "for": "die Bedienung ohne Maus",
+      "made": "2026-12-24, drawn by an AI agent with scripts/pictures"
+    },
+    {
+      "name": "zoom",
+      "group": "barriers",
+      "title": "Stark vergrößert",
+      "alt": "Stark vergrößerte Website, ein Finger drückt auf die gelbe Plustaste.",
+      "shows": "Auf der Website stehen „Kontakt“ und „400 %“. Über der Plustaste liegt die Taste „Strg“.",
+      "for": "große Schrift und Seheinschränkungen",
+      "made": "2026-12-24, drawn by an AI agent with scripts/pictures"
+    },
+    {
+      "name": "reading-aloud",
+      "group": "barriers",
+      "title": "Vorlesen lassen",
+      "alt": "Ein Finger tippt auf ein Smartphone, das die gelb umrandete Stelle vorliest.",
+      "shows": "Neben dem Smartphone liegt ein Kopfhörer.",
+      "for": "Screenreader und Texte zum Anhören",
+      "made": "2026-12-24, drawn by an AI agent with scripts/pictures"
+    },
+    {
+      "name": "sunlight",
+      "group": "barriers",
+      "title": "In der Sonne",
+      "alt": "Zwei Smartphones in der Sonne: Eine Seite ist blass, die andere gut lesbar.",
+      "shows": "Auf der gut lesbaren Seite ist ein Button gelb. Die Smartphones liegen auf einem Badetuch neben einem Sonnenschirm.",
+      "for": "Kontrast und Farben",
+      "made": "2026-12-24, drawn by an AI agent with scripts/pictures"
+    },
+    {
+      "name": "subtitles",
+      "group": "barriers",
+      "title": "Untertitel",
+      "alt": "Film mit gelben Untertiteln: „[Telefon klingelt] Gehst du bitte ran?“",
+      "shows": "Im Film sind zwei Menschen zu sehen. Neben dem Bildschirm liegt eine Fernbedienung mit der Taste „Stumm“.",
+      "for": "Videos, Fernsehen und Höreinschränkungen",
+      "made": "2026-12-24, drawn by an AI agent with scripts/pictures"
+    },
+    {
+      "name": "website-check",
+      "group": "barriers",
+      "title": "Website im Test",
+      "alt": "Website auf einem Tablet, daneben eine Liste mit Haken und Kreuzen.",
+      "shows": "Auf der Website ist ein Button gelb umrandet. Ein Bild dort zeigt einen Menschen mit Langstock.",
+      "for": "Tests und Studien",
+      "made": "2026-12-24, drawn by an AI agent with scripts/pictures",
+      "compared": "den Langstock von oben",
+      "with": "photos",
+      "checkedBy": null
+    },
+    {
+      "name": "law",
+      "group": "everyday",
+      "title": "Gesetz",
+      "alt": "Gesetzbuch mit Paragrafenzeichen, eine Lupe vergrößert das Wort „Recht“.",
+      "shows": "Die Stelle unter der Lupe ist gelb markiert.",
+      "for": "Gesetze und Urteile",
+      "made": "2026-12-24, drawn by an AI agent with scripts/pictures"
+    },
+    {
+      "name": "standard",
+      "group": "everyday",
+      "title": "Norm",
+      "alt": "Blatt mit der Überschrift „Norm“, davor eine Uhr mit einer gelben Zeitspanne.",
+      "for": "Normen, Richtlinien und Übergangsfristen",
+      "made": "2026-12-24, drawn by an AI agent with scripts/pictures"
+    },
+    {
+      "name": "sign-in",
+      "group": "everyday",
+      "title": "Anmelden",
+      "alt": "Laptop mit einem Formular zum Anmelden, daneben liegt ein gelber Schlüssel.",
+      "for": "Konten, Passwörter und geschützte Bereiche",
+      "made": "2026-12-24, drawn by an AI agent with scripts/pictures"
+    },
+    {
+      "name": "platform",
+      "group": "everyday",
+      "title": "Bahnsteig",
+      "alt": "Vier Reisende auf dem Bahnsteig, mit gelbem Koffer, Langstock und Rollstuhl.",
+      "shows": "Der Langstock berührt den Leitstreifen im Boden. Auf dem Gleis steht ein Zug.",
+      "for": "Reisen mit der Bahn",
+      "made": "2026-12-24, drawn by an AI agent with scripts/pictures",
+      "compared": "Langstock, Rollstuhl und Leitstreifen von oben",
+      "with": "photos, and the distance of the strip from the edge with a guide of Deutsche Bahn",
+      "checkedBy": null
+    }
+  ],
+  "photoLike": [
+    {
+      "name": "ki-bild-explaining-at-laptop",
+      "title": "Erklären am Laptop",
+      "alt": "Ein Mann erklärt zwei Menschen etwas am Laptop, vor ihm liegt sein Langstock.",
+      "shows": "Eine Frau hört zu, ein zweiter Mann hat Stift und Notizbuch bereit.",
+      "for": "Schulungen und Tests im Allgemeinen, nie über unsere eigenen",
+      "made": "2026-12-24, ChatGPT image generator, corrected twice with it: the cane, and eyes that were closed",
+      "compared": "den zusammengefalteten Langstock",
+      "with": "photos of its manufacturers",
+      "checkedBy": null
+    },
+    {
+      "name": "ki-bild-sound-check",
+      "title": "Tonprobe im Saal",
+      "alt": "Tonprobe im Saal: Eine Frau im Rollstuhl hebt den Arm, vorn spricht ein Mann.",
+      "shows": "Zwischen den Stühlen ist ein breiter Gang mit gelben Streifen frei. Eine Frau rückt einen Stuhl zurecht.",
+      "for": "barrierefreie Veranstaltungen im Allgemeinen, nie über eine bestimmte",
+      "made": "2026-12-24, ChatGPT image generator; a second cable of the microphone painted out by our own script",
+      "compared": "den Rollstuhl von hinten",
+      "with": "photos of its manufacturers",
+      "checkedBy": null
+    },
+    {
+      "name": "ki-bild-phone-reads-aloud",
+      "title": "Das Smartphone liest vor",
+      "alt": "Eine Frau hört ihrem Smartphone zu und wischt darüber, ein Mann tippt am Laptop.",
+      "shows": "Die beiden sitzen an einem Tisch in der Küche.",
+      "for": "Screenreader im Alltag",
+      "made": "2026-12-24, ChatGPT image generator; the mark of a manufacturer on the phone painted out by our own script",
+      "compared": "die Haltung des Smartphones beim Zuhören",
+      "with": "press photos",
+      "checkedBy": null
+    },
+    {
+      "name": "ki-bild-close-to-screen",
+      "title": "Nah am Bildschirm",
+      "alt": "Eine Frau sitzt nah am Bildschirm und zeigt einem Kollegen eine Stelle.",
+      "shows": "Der Kollege trägt ein Hörgerät. Auf dem Tisch liegen zwei Smartphones und ein gelber Notizblock.",
+      "for": "Arbeit am Bildschirm und Seheinschränkungen",
+      "made": "2026-12-24, ChatGPT image generator",
+      "compared": "das Hörgerät und den Abstand zum Bildschirm",
+      "with": "photos, of the hearing aid those of its manufacturers",
+      "checkedBy": null
+    }
+  ]
+}

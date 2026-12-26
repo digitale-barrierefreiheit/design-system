@@ -110,9 +110,9 @@ Prüfe: Verschwindet jede nicht nötige Bewegung, wenn im System „Bewegung red
 
 Wir zeigen Menschen mit Einschränkungen als Fachleute, Handelnde und Teil des Alltags. Mitleid und Heldengeschichten lehnen wir ab. Wir stellen auch keine Einschränkung zur Schau: Unsere Bilder zeigen, was jemand tut, zum Beispiel arbeiten, lesen oder sich mit anderen unterhalten.
 
-Fotos echter Menschen haben bei uns Vorrang: Sie zeigen echte Situationen und echte Hilfsmittel, und sie schaffen Vertrauen. Viele Menschen möchten aber nicht, dass ein Foto ihre Einschränkung zur Schau stellt. Das achten wir. Solange wir keine eigenen Fotos haben, zeichnen wir neue Bilder oder lassen sie von einem KI-Programm erzeugen. Zeichnungen und KI-Bilder dürfen Menschen mit Einschränkungen zeigen.
+Fotos echter Menschen haben bei uns Vorrang: Sie zeigen echte Situationen und echte Hilfsmittel, und sie schaffen Vertrauen. Viele Menschen möchten aber nicht, dass ein Foto ihre Einschränkung zur Schau stellt. Das achten wir. Solange wir keine eigenen Fotos haben, nehmen wir Zeichnungen oder KI-Bilder. KI-Bilder sehen wie Fotos aus, und ein KI-Programm hat sie erzeugt. Zeichnungen und KI-Bilder dürfen Menschen mit Einschränkungen zeigen.
 
-Fehlt ein Foto, ist eine Zeichnung die erste Wahl. Niemand hält sie für ein Foto, und sie passt zu unserem Logo. Außerdem bestimmen wir selbst, wie Menschen und ihre Hilfsmittel aussehen. Ein KI-Bild nehmen wir nur, wenn eine Szene wie ein Foto wirken muss.
+Fehlt ein Foto, ist eine Zeichnung die erste Wahl. Niemand hält sie für ein Foto, und sie passt zu unserem Logo. Außerdem bestimmen wir selbst, wie Menschen und ihre Hilfsmittel aussehen. Ein KI-Bild nehmen wir nur, wenn eine Szene wie ein Foto wirken muss. Fertige Zeichnungen und KI-Bilder für viele Themen stehen auf der Seite [Bilder](/marke/bilder).
 
 KI-Programme zeigen Menschen mit Einschränkungen oft nach Klischee: meist im Rollstuhl, traurig oder hilflos, mit falsch gezeichneten Hilfsmitteln (Mack und andere 2024).
 
@@ -125,9 +125,11 @@ Für jedes KI-Bild gilt:
 - Wir lassen mehrere Fassungen erzeugen und wählen die Fassung, die am wenigsten dem Klischee folgt.
 - Wir halten fest, mit welchem Werkzeug es wann entstanden ist und wer es geprüft hat.
 
+Bei Zeichnungen, die ein KI-Programm gemacht hat, genügt als Hinweis ein einziger Satz, auf einer Website zum Beispiel am Ende der Seite. Wie er lautet und wo er sonst steht, sagt die Seite Bilder unter [Der Hinweis auf KI](/marke/bilder#der-hinweis-auf-ki). Hilfsmittel prüfen wir in Zeichnungen genauso wie in KI-Bildern.
+
 Korrigierst du an einem Foto mit KI-Werkzeugen nur Farbe, Licht oder Bildrauschen, braucht das Foto kein Kennzeichen. Ändert ein KI-Werkzeug, wer zu sehen ist oder was geschehen ist, braucht das Foto eines.
 
-Prüfe: Haben alle Menschen auf Fotos eingewilligt? Steht bei jedem KI-Bild „KI-generiertes Bild“ in der Bildunterschrift oder am Anfang des Alternativtexts? Sagt es in sozialen Medien auch der Text des Beitrags? Stellt kein Bild eine Einschränkung zur Schau? Stimmen Hilfsmittel wie Langstock, Rollstuhl oder Hörgerät? Hat jemand mit eigener Erfahrung jedes KI-Bild von Menschen mit Einschränkungen geprüft, oder haben wir es mit echten Fotos verglichen?
+Prüfe: Haben alle Menschen auf Fotos eingewilligt? Steht bei jedem KI-Bild „KI-generiertes Bild“ in der Bildunterschrift oder am Anfang des Alternativtexts? Sagt es in sozialen Medien auch der Text des Beitrags? Sagen wir bei Zeichnungen in einem Satz, dass ein KI-Programm sie gemacht hat? Stellt kein Bild eine Einschränkung zur Schau? Stimmen Hilfsmittel wie Langstock, Rollstuhl oder Hörgerät? Hat jemand mit eigener Erfahrung jedes KI-Bild von Menschen mit Einschränkungen geprüft, oder haben wir es mit echten Fotos verglichen?
 
 ### 11. Mit Wahrheit überzeugen
 

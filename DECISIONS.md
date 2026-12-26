@@ -51,9 +51,11 @@ Since 2026-12-22 the components carry English names (D-076). Older entries keep 
 | D-095 | 2026-12-24 | decided by the association on 2026-12-24 (a hint of their color for notices in dark mode; in the manual more space above a chapter and less above its parts; marks such as „(Vorschlag)“ gray and smaller, with a list of the decisions at the end of each page), built on the same day; changed by the association on 2026-12-25: the manual names no decisions any more, neither by number nor in a list, and marks no proposals; what the pictures did not show is proposed; open: whether notices get a frame for people who have asked for more contrast |
 | D-096 | 2026-12-24 | decided by the association on 2026-12-24 (a LaTeX template for documents and talks beside those for Microsoft 365, in a public repository of its own, `../tex`, with its manuals and samples as a release that the manual links to; the licences of this repository; CMYK for print shops that ask for it); the ZIP file with its fixed names, how documents look until Milestone 3 and what differs when people give a talk from a PDF file are proposed |
 | D-097 | 2026-12-24 | proposed by the agent (who may speak for the association, and licence texts that name what they do not cover first); answers a question of the association about D-057; decided by the association on 2026-12-25, as proposed |
+| D-098 | 2026-12-24 | decided by the association on 2026-12-24 (four white cards on a field in navy on the start page of the intranet; the intranet may differ from the design system in justified cases); proposed by the agent: what counts as such a case |
 | D-099 | 2026-12-25 | proposed by the agent in batch 2b of M2 (Data Table: filters, order, choosing rows and acting on them, what stays in view, the dash of a checkbox, three symbols); partly decided by the association on 2026-12-25 (4 a bar below the name of the sorted column, 8 the actions below the rows, at the lower edge of the window, and as a variant above them, at its upper edge, 11 lines between the rows, stripes in their place as a variant); the other items open |
 | D-100 | 2026-12-25 | proposed by the agent in batch 2b of M2 (Tree: lists that unfold on two or three levels, a sign before their titles, two symbols of our own); partly decided by the association on 2026-12-25 (3 the angle of a disclosure as that sign, a triangle as a variant that we advise against); the other items open |
 | D-101 | 2026-12-25 | proposed by the agent in batch 2b of M2 (Selection List: a list with a search, with the most frequent possibilities first or in a box that scrolls); partly decided by the association on 2026-12-25 (2 both forms, according to the case); the other items open |
+| D-102 | 2026-12-24 | decided by the association on 2026-12-24 (a library of all good pictures that a program has made, where people look first; the best that fit many subjects in the design system and its manual; for drawings one sentence about AI at the end of a page, for the intranet), on 2026-12-25 (12 such a label stands beside a picture, a GIF or a film, never in it) and on 2026-12-26, as proposed by the agent (5 to 11, with the page „Bilder“: where the pictures live, how our drawings look, what people do with them, the words of the sentence and other media, their files, their licence, and how aids in drawings are checked) |
 
 ## Decided
 
@@ -998,7 +1000,7 @@ Items 2 to 9 stood in the report as one question, which got no answer: they stay
 
 **Proposal:**
 
-1. **Drawings come first.** Figures built from the shapes of the logo – round heads, the rounded stripes, the segments of the ring – in the colors of the brand. Nobody takes a drawing for a photo; the association decides how people and their aids look, while generators tend to show people with disabilities by cliché (Mack and others 2024); and a drawing works in light and dark mode, on paper and in contrast themes.
+1. **Drawings come first.** Figures built from the shapes of the logo – round heads, the rounded stripes, the segments of the ring (no segments any more, D-102, item 6) – in the colors of the brand. Nobody takes a drawing for a photo; the association decides how people and their aids look, while generators tend to show people with disabilities by cliché (Mack and others 2024); and a drawing works in light and dark mode, on paper and in contrast themes.
 2. **AI images only where a scene has to look real**, labelled, without real persons. D-033 also asks that somebody who lives with the impairment shown checks the image before it is published. The association has nobody for that yet (D-056), so for now AI images show no people with disabilities.
 3. **For sign language no symbol of our own** until Deaf people can draw or check one: controls show the word „Gebärdensprache“, videos and pages in German Sign Language the official logo of BITV 2.0.
 4. **Drafts in batch 2d.** To decide with them: whether drawings that an AI program has made carry the label of D-033 too, and who checks how people with disabilities and their aids are drawn.
@@ -1019,7 +1021,7 @@ Applied the same day in principle 10 („Haltung und Prinzipien“) and in „Sy
 - An AI picture shows signs of sign language and Braille only after somebody who knows them has checked it; otherwise we do not show them (a11y-auditor, 2026-12-22): a wrong sign says something else, and wrong dots say nothing.
 - On posters and slides, too, an AI picture has a caption, which says „KI-generiertes Bild“ (review of 2026-12-22).
 - **Place and licence of drafts.** A drawing of our own waits in `icons/proposals/` until it has been tested and the association has adopted it, as drafts of the logo did (D-007); only then it moves to `icons/own/`. Until now the manual sent every new drawing straight there, under MIT, which cannot be taken back (D-057). A draft carries no licence. With (b), a second symbol after the speech bubble would come under MIT; the motif itself stays reserved (brand-guardian, 2026-12-22).
-- Item 4.
+- Item 4; for the intranet its first half is answered by D-102.
 
 To decide (superseded for the symbol on 2026-12-22, see below): (a) or (b), with a picture of both at the size of a button and large (`.review/question-sign-language.png`, not part of the repository; the answer of 2026-12-22, "Yes and you can commit", names neither); whether Deaf people see the symbol before it is adopted, and who asks them; the rules for pictures, with the drafts of batch 2d; place and licence of drafts.
 
@@ -1715,6 +1717,21 @@ For talks from a PDF file, which D-091 does not foresee (its item 21 sends the P
 
 Open: who looks after the template; tests with people who use screen readers; a CMYK file checked by a print shop; whether the template goes to CTAN too, the archive from which TeX Live takes its packages. The logo and the motifs would have to stay out of it there, because TeX Live only takes what has a free licence.
 
+### D-098 The intranet may differ from the design system
+
+**Decided by the association on 2026-12-24** ("Yes it is ok. We have to handle SharePoints specifica, so differences from the design system are ok in justified cases.", to the question whether white cards may stand on the dark blue field of the intranet's start page, where D-072 allows cards on the background of a page only):
+
+1. **On the start page of the intranet four white cards stand on a field in navy.** The field holds the greeting and the ways into the intranet together.
+2. **The intranet may differ from the design system in justified cases,** because SharePoint, with which it is built, has ways of its own: its blocks bring their own type, spacing and controls.
+
+**Proposed by the agent:**
+
+3. **Every difference names its reason,** and that lies in SharePoint, such as a block that offers no other way.
+4. **Accessibility is no such case:** the rules for it hold in the intranet too.
+5. **On our own websites D-072 stays as it is.**
+
+The other differences stand with the intranet, in the project for marketing.
+
 ### D-099 Data Table
 
 **Proposal** (2026-12-25, step 4 of batch 2b; `packages/css/components/data-table.css`). The row of the association in the overview says what it is: „Zeigt viele gleich aufgebaute Einträge in Zeilen und Spalten. Du kannst sie sortieren, filtern und auswählen.“ This entry proposes how; what the association has decided since stands at its end. The evidence, with its limits, stands in `research/data-components.md`. Decided before are the English name (D-076), that the name of a record heads its block on a narrow screen (D-093) and that what people can bring back is deleted at once (D-094). In German sentences the name reads „die Data Table“.
@@ -1862,3 +1879,33 @@ Open: who looks after the template; tests with people who use screen readers; a 
   - *Where fewer than three whole rows fit, there is no box:* in every window narrower than 20 rem or lower than 24 rem, and with long names on a narrow phone. The whole list stands on the page there, also while somebody searches, as on paper.
   - *Not in apps,* where the list has a screen of its own.
   - *Not tried with people.* The page names the five difficulties that the tests of the Baymard Institute found and what our box does about each. The fifth stays: people click into a box to activate it and choose something by accident.
+
+### D-102 A library of pictures, and how our drawings look
+
+**Decided by the association on 2026-12-24** ("I think we should have an asset library containing all the generated assets which have good quality (not even the used ones), so we have a good library we can use in future (but we will also generate new one, if there is no matching/useful one in asset library). Very good quality and assets you think they are useful to have in design system manual, please also include there. These are especially assets that should be broadly used."). The agent reads "assets" as pictures:
+
+1. **A library keeps every generated picture of good quality,** also those that nothing shows at the moment.
+2. **People look there first** and make a new picture when none fits.
+3. **The very good ones that can be used broadly are part of the design system and its manual.**
+
+**Decided on the same day for the pages of the intranet** ("yes, at page bottom is much better thatn at the pictures", to the question whether one sentence about AI on a page is enough):
+
+4. **For drawings that a program with AI has made, one sentence at the end of the page says so.** This answers the first half of item 4 of D-080. The question was about drawings: a picture that looks like a photo keeps „KI-generiertes Bild“ beside it (D-033, and Article 50 of the AI Act).
+
+**Proposal** (2026-12-24, with the page `docs/marke/bilder.md` „Bilder“):
+
+5. **Where they live.** `pictures/` in this repository holds what fits many subjects, for now 20 drawings and four pictures that look like photos, with their list `pictures.json`; the manual shows them all, and people look there first. Everything else, such as pictures for one item of news, lives in the library of the project for marketing, `../marketing/library`, which draws with the scripts of this repository. People without access to it ask the association, and where nothing fits, they write what the picture should say and where it will stand.
+6. **How our drawings look.** Things on a table and people who do something, mostly seen from above, flat and without gradients, on a ground that mostly has one color. Exactly one thing is yellow, mostly the one that the text is about, as the focus on a screen shows one thing at a time; among equals it is something that ranks nobody, such as a sleeve. On light ground a dark line surrounds it, because yellow has only 1.2 : 1 on white; with this line it may mean something there, which yellow on light ground does nowhere else. It never covers more than 10 % (D-037). Everything else is blue, gray, white or nearly black. Light comes from the upper left, so everything throws a crisp shadow to the lower right, darker than whatever it falls on. Hands and faces take colors of the palette and never those of skin, nor those of the shadow behind them. Words are few, short and set in Inter, no closer than the headings of our pages. Plain stripes, round where they begin and straight where they end, stand for text that nobody has to read, because invented words or handwriting look like something that people cannot make out. The idea for them comes from the logo, but they are no motif of it, so they are not reserved like one (D-057). No drawing shows the logo or its ring; that the round table has nine places, as many as the ring has segments, is an idea behind it, and its chairs draw no ring. What lies at an edge has room there or reaches well beyond it.
+7. **What people do with a picture.** They choose one that shows what the text is about, give it an alternative text, and write words of the picture that people need into their text too. In a small place they take a drawing without words. They cut only a little from its edges: everything that its alternative text names stays in view, and the yellow thing stays whole. They neither recolor, distort nor mirror it, and no words lie on it. A picture that looks like a photo never stands beside a text about a real event, a real project or real members (D-033).
+8. **The words of the sentence of item 4, and other media:** „Die Zeichnungen auf dieser Seite hat ein Programm mit künstlicher Intelligenz (KI) gemacht.“ The same sentence stands on websites. Elsewhere it goes without „auf dieser Seite“: at the end of a newsletter, on a slide after the closing slide, in the text of a post in social media, and in the imprint or at the end of what is printed.
+9. **Files.** A drawing comes as SVG for websites and print shops, and as PNG, 1,920 px wide, for Word, PowerPoint, the intranet and social media; a picture that looks like a photo comes as JPEG, with a name that begins with `ki-bild-`. All of them say in their own data that a program has made them (IPTC, `trainedAlgorithmicMedia`), because the mark of a generator gets lost when a picture is converted. Each has a title, an alternative text of at most 80 characters and a line that says what it is for, and the list says of drawings too when and with which tool they were made and who has checked them. A new one is shown to the association before it joins.
+10. **Licence.** They stand under CC BY 4.0 like the other pictures of the manual (D-057), as far as the association has rights to them at all: whether anybody has rights to a picture that a program has made depends on the share that people had in it, and on the law of a country. The page „Lizenzen“ says so, and so does every file. A licence cannot be taken back, so the association was asked before the pictures were published.
+11. **Aids in drawings are checked like those in AI pictures:** by somebody who lives with the disability, or else against photos of real ones. D-080 says so for AI pictures only.
+
+**Decided by the association on 2026-12-25** ("Please remove "KI-generiert" from the image, GIF and video and remember not to put in these things into media, cause it is meta information not content!", about its post for Christmas):
+
+12. **A label about AI stands beside a picture, a GIF or a film, never in it.** It says something about the picture and is no part of it.
+
+What was checked: the long cane, the wheelchair and the guiding strip from above were compared with photos of real ones, and so were the folded cane, the wheelchair, the hearing aid and how a phone is held in the pictures that look like photos (D-080). The strip lies 90 cm from the edge of the platform, as a guide of Deutsche Bahn asks; how wide it is, 30 cm, is our own guess. Nobody who uses these aids has seen them yet. `pictures.json` says how and when each picture was made, what was compared and who has checked it (D-033).
+
+**Decided by the association on 2026-12-26** ("Yes, publish the page „Bilder“"): items 5 to 11, as proposed. The question, with pictures of the page, was whether to publish it with its rules and all 24 pictures, which puts these under CC BY 4.0 for good. It named what speaks against that: nobody can take the licence back, and nobody who uses a cane, a wheelchair or a hearing aid has seen the pictures yet. It named the rules as a whole, so whoever has a better one proposes it; what stands only here and not on the page is proposed.

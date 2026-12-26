@@ -197,6 +197,8 @@ Die Streifen stecken im System an drei Stellen:
 
 Auf Folien steht ein kurzer Streifen über dem Titel und ein langer unter einer Kennzahl. Beide beginnen am Rand der Folie und sind nur am rechten Ende rund. In der [Variante „Zeile für Zeile“](/digital/praesentationen#variante-zeile-fur-zeile) stehen Punkte und Streifen groß auf der Titelfolie. Bei jedem neuen Teil zeigen Streifen, wie weit der Vortrag ist.
 
+In unseren [Zeichnungen](/marke/bilder) stehen einfache Streifen für Text, den niemand lesen muss. Sie sind kein Motiv.
+
 <figure class="example"><div class="example-stage"><div class="stack"><p class="kicker">Unser Logo sagt</p><p class="lead">Wir geben <span class="key-phrase">digitaler Inklusion eine Stimme</span>.</p></div></div><figcaption class="example-caption">Dachzeile mit Streifen und eine Markierung als Betonung der Marke (<code>.key-phrase</code>).</figcaption></figure>
 
 ```html

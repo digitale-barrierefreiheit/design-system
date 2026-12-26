@@ -1184,20 +1184,98 @@
     @apply mt-6;
   }
 
-  /* All layouts of slides at a glance: small pictures side by side, two in a row on a phone 320 px wide and four
-     or five where the column is wide, each with its name below. Picture and name are one link, as wide as its
-     place in the grid; a word wider than that breaks, as with the text spacing of 1.4.12 on a phone. */
-  .slide-overview {
+  /* All layouts of slides at a glance, and all our drawings: small pictures side by side, two in a row on a phone
+     320 px wide and four or five where the column is wide, each with its name below. Picture and name are one link,
+     which keeps the focus ring 4 px off both, as in every list of links: the picture stays as wide as its place in
+     the grid. A word wider than that breaks, as with the text spacing of 1.4.12 on a phone. */
+  .slide-overview,
+  .picture-overview {
     @apply grid gap-x-4 gap-y-6 m-0 p-0 list-none max-w-none space-y-0 text-small wrap-anywhere print:break-inside-avoid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, --spacing(33)), 1fr));
   }
 
-  .slide-overview a {
-    @apply w-full m-0 px-0 pt-0;
+  .slide-overview a,
+  .picture-overview a {
+    @apply w-auto -mx-1 -mt-1 mb-0 px-1 pt-1;
   }
 
   .slide-overview .slide-picture {
     @apply mb-2;
+  }
+
+  .picture-overview img {
+    @apply block w-full h-auto mb-2;
+  }
+
+  /* On paper five of our drawings stand in a row, so that all of them fit below the beginning of their page, and
+     where they do not, they may go on on the next one. */
+  .picture-overview {
+    @apply print:grid-cols-5 print:gap-x-3 print:gap-y-4 print:break-inside-auto;
+  }
+
+  .picture-overview > li {
+    @apply print:break-inside-avoid;
+  }
+
+  /* Pictures to take along (D-102): two beside each other where both have room, each with its name, its
+     files and its words. */
+  .picture-list {
+    @apply grid gap-x-8 gap-y-12 m-0 p-0 list-none max-w-none space-y-0;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, --spacing(72)), 1fr));
+  }
+
+  .picture-list > li {
+    @apply flex flex-col gap-2 m-0 scroll-mt-4;
+  }
+
+  /* On paper the words stand beside their picture, so that several fit on a page, and both stay on one. */
+  .picture-list {
+    @apply print:grid-cols-1 print:gap-y-6;
+  }
+
+  .picture-list > li {
+    @apply print:grid print:grid-cols-[2fr_3fr] print:grid-rows-[auto_auto_1fr] print:gap-x-6 print:gap-y-1 print:break-inside-avoid;
+  }
+
+  .picture-list > li > * {
+    @apply m-0;
+  }
+
+  /* The name comes first in the HTML, the picture stands on top. */
+  .picture-list figure {
+    @apply order-first print:row-span-full;
+  }
+
+  .picture-list img {
+    @apply block w-full h-auto;
+  }
+
+  .picture-list figcaption {
+    @apply mt-2;
+  }
+
+  /* One size, whatever level the title has: drawings stand in groups, pictures that look like photos do not. */
+  .picture-list > li > .picture-title {
+    @apply mt-2 text-lead font-semibold max-sm:text-body print:mt-0;
+  }
+
+  /* In a window narrower than many German words the links to the files need the room of their bullets.
+     Nobody can load a file from paper. */
+  .picture-list .link-list {
+    @apply max-narrow:list-none max-narrow:ps-0 print:hidden;
+  }
+
+  /* Quiet labels, so that the names of the pictures lead. On paper a label stands on the line of its words. */
+  .picture-words {
+    @apply space-y-2 print:space-y-0;
+  }
+
+  .picture-words dt {
+    @apply text-small font-semibold text-text-muted print:inline print:text-body print:after:content-[':_'];
+  }
+
+  .picture-words dd {
+    @apply m-0 print:inline;
   }
 
   .swatches {

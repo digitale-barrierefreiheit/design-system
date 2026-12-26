@@ -198,9 +198,12 @@ Part 2 – the others that the association lists ☐
 - Manual: examples shown as they look on the web, on a phone and on paper, side by side or to switch, so that people apply the system the right way on each medium
 - Manual: „Ausprobieren“ – open an example in an online editor (CodePen or JSFiddle for HTML and CSS; the Vue Playground once the component library exists). The editor loads the CSS package from the published manual; the manual itself still makes no request to others until someone clicks
 
-### Batch 2d – Imagery, symbols and Leichte Sprache ☐
+### Batch 2d – Imagery, symbols and Leichte Sprache ◐
 
-- Imagery (D-033, D-080): figures drawn from the shapes of the logo first, AI images only where a scene has to look real (both proposed), representation of disability; the association gets drafts to choose from
+- ◐ Imagery (D-033, D-080, D-102): drawings first, AI images only where a scene has to look real (both proposed), representation of disability
+  - ☑ Twenty drawings and four pictures that look like photos in `pictures/`, drawn by `scripts/pictures/` or made with an image generator, with the page „Bilder“ of the manual, the library of all others in the project for marketing (the association's wish of 2026-12-24) and tests that keep list, files and page in step
+  - ☑ Decided by the association on 2026-12-26, with the page as a whole: the look of the drawings, the rules for using them, the sentence about AI and where it stands outside the intranet, their files, their licence and how aids in drawings are checked (D-102, items 5 to 11)
+  - ☐ People who use a long cane, a wheelchair or a hearing aid look at the pictures that show one
 - Symbols: symbols aligned with the first line of wrapped labels; generated outputs for Jetpack Compose (`ImageVector`) and custom SF Symbols, also of the check mark and of the solid symbol for sign language; a symbol „Kopieren“ for the confirmation of copied code, which shows „Erledigt“ until then
 - Leichte Sprache: a page of the manual in Leichte Sprache, a layout brick for texts in Leichte Sprache and the link "Leichte Sprache" (postponed by the association with D-056)
 

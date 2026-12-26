@@ -25,7 +25,7 @@ title: Über dieses Design-System
       </div>
       <div>
         <dt>Echte Menschen, echte Inhalte</dt>
-        <dd>Wir zeigen Menschen mit Einschränkungen als Handelnde, nicht als Objekte von Mitleid. Fotos echter Menschen haben Vorrang. Solange wir keine eigenen haben, zeichnen wir neue Bilder oder lassen sie von einem KI-Programm erzeugen. KI-Bilder kennzeichnen wir. Zahlen nennen ihre Quelle.</dd>
+        <dd>Wir zeigen Menschen mit Einschränkungen als Handelnde, nicht als Objekte von Mitleid. Fotos echter Menschen haben Vorrang. Solange wir keine eigenen haben, nehmen wir Zeichnungen oder Bilder, die wie Fotos aussehen. Hat ein KI-Programm sie gemacht, sagen wir das dazu. Zahlen nennen ihre Quelle.</dd>
       </div>
     </dl>
   </div>
@@ -57,6 +57,10 @@ title: Über dieses Design-System
     <div>
       <dt><a href="/marke/symbole">Symbole</a></dt>
       <dd>Welche Symbole es gibt, wann ein Symbol hilft und warum das Wort fast immer daneben steht.</dd>
+    </div>
+    <div>
+      <dt><a href="/marke/bilder">Bilder</a></dt>
+      <dd>Zeichnungen zum Herunterladen für viele Themen – und wie du sie einsetzt und beschreibst.</dd>
     </div>
     <div>
       <dt><a href="/marke/sprache">Sprache und Ton</a></dt>

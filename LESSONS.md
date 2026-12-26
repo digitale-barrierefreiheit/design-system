@@ -2,6 +2,12 @@
 
 Findings of reviews that could recur, and the rules derived from them. Newest first. When a rule proves general, move it into `AGENTS.md`, a checklist or a test and note that here.
 
+## 2026-12-25 – The page about pictures without its marks
+
+- **A rule for several kinds can lose one of them with its mark** (german-editor). „Das gilt für KI-Bilder und genauso für Zeichnungen“ seemed to carry nothing but its two marks and went with them. What stayed named AI programs only, so the rule read as one for AI pictures alone. Rule: before a sentence goes, ask which things on the page it names.
+- **A name says what it leaves out** (german-editor). The page called pictures that an AI program has made „KI-Bilder“ and said further down that such a program has made the drawings too, so every rule for AI pictures seemed to hold for drawings. Rule: where a name is introduced, the nearest thing that it does not mean stands beside it.
+- **A reason is read with the exception behind it** (german-editor). „So fällt sie zuerst auf“ was right for the yellow thing, and the next sentence said that among equals yellow stresses nobody. Rule: whoever adds a reason reads on to the end of the rule.
+
 ## 2026-12-25 – Our decisions and proposals in the manual
 
 - **What is open is asked, not marked** (the association: "Yes, take it out and ask me for things where you need a decision."). „(Vorschlag)“ stood 2,157 times between the rules, up to 250 times on one page. It told people who apply a page nothing that they could use, and it let us put off our questions: a rule with its mark looked done to us. Rule: what needs the association goes to it as a question at the end of a step. Which rules are open, the log alone says; the older lessons here that ask for a mark hold for the log now, where every rule that nobody has decided has its item.
@@ -122,6 +128,33 @@ Findings of reviews that could recur, and the rules derived from them. Newest fi
 - **A promise stands beside its limits** (a11y-auditor). The page said what a screen reader finds in the files, and only at its end that nobody who uses one had tried them. Rule: what has not been tested stands right below what is promised.
 - **Decided is what the association wrote** (brand-guardian). The entry called decided what only followed from the answer: the ZIP file, the names of the files, the look of documents. Rule: a decided item can be backed with the words of the association; an item without them is a proposal.
 - **„Ihre“ at the start of a sentence talks to the reader** (german-editor). „Ihre PDF-Dateien haben wir geprüft“ meant the files of the template and read like the polite form. Rule: such a sentence begins with its noun.
+
+## 2026-12-24 – Pictures (batch 2d)
+
+What the critics found in the drawings and the generated pictures for the intranet and the manual (D-102).
+
+- **Yellow says something by itself.** A raised yellow card read as the caution of a referee, one yellow card among white ones as a vote that counts more, „Es brennt!“ in yellow as a warning. Rule: ask of the one yellow thing what it says without the text beside it. Among equals, yellow is something that ranks nobody, such as a sleeve.
+- **Yellow on a light ground needs a dark line** around it, as our focus has one: alone it has 1.2 : 1 on white and is missing for some people.
+- **Round shapes become our ring.** The arcs of chair backs around a table read as a changed logo. Rule: straight backs, no segments, and no motif of the logo in a drawing.
+- **Hands take no color of skin, and none of the shadow behind them.** Two hands in the blue of the shadow read as shadows. Rule: the color of a hand differs from the ground, from the shadow and from what it holds.
+- **No invented words or handwriting.** People with low vision try to read them. Plain stripes stand for text that nobody has to read; what is written in words is real, short and in Inter as outlines.
+- **A drawing says things too.** Marked days beside „Zurzeit steht kein Termin fest“, a code on a train ticket and an arrow on the wrong key were wrong although they were only decoration. Rule: read a drawing like a sentence and compare it with the text beside it.
+- **Generators draw aids wrongly:** a cane that floated above the table, a second cable on a wireless microphone, closed eyes for a blind man. Rule: compare every aid and how it is held with photos of real ones, and look at the whole picture at full size for things that cannot be.
+- **A converted picture loses the mark of its generator** (C2PA). Our scripts write one of their own (IPTC, `trainedAlgorithmicMedia`) into every file.
+- **Programs crop pictures.** SharePoint cut the sides of pictures in lists and broke words in them. Rule: a drawing for such a place is looked at as the program cuts it. Whoever crops a picture keeps everything that its alternative text names, and the yellow thing as a whole.
+- **A shadow is darker than whatever it falls on** (design-critic). One color for all shadows of a picture glowed on a dark sleeve, on dark clothes and on a guiding strip. Rule: a shadow takes its color from its ground, and `draw.mjs` compares every drawing with the same one without its shadows and names the places that got lighter. Later the shadow of a magnifier glowed on the shadow of a book, and that comparison could not see it: now each shadow is left out once, too.
+- **A light finger on the yellow thing needs a line too** (a11y-auditor). Both are almost equally light, so the finger melted into the key that it pressed.
+- **Nothing almost touches an edge** (design-critic). Ringed calendars, phones and chair backs ended a few units before the edge of their picture and looked like a mistake. Rule: a thing has at least 40 of 900 units of room there, or at least an eighth of it lies outside.
+- **What our websites draw looks like that in a picture too** (design-critic, brand-guardian). Buttons with four round corners, a gray box with mountains and a sun, and letters closer than those of our headings stood in our own drawings. Rule: a button is straight where it begins and round where it points to, a small picture on a screen is one of our own drawings, and big words take the letter spacing of our headings.
+- **A figure of dots is read as Braille** (a11y-auditor). Two columns of three round keys on a remote control were a cell of Braille without a meaning. Rule: count the dots before they are drawn.
+- **People from above walk only with their arms** (design-critic). With both arms in front they seemed to grope. Rule: one arm swings to the front and one to the back, a free arm hangs, and whoever pulls something reaches behind.
+- **Safety is drawn as it is** (a11y-auditor). People walked between the guiding strip of a platform and the train. Rule: before a place with rules is drawn, its rules are looked up; here the strip lies 90 cm from the edge, and nobody walks beyond it.
+- **A set must not show its recipe** (design-critic). Taken one by one the drawings were good, beside each other most of them held a phone, turned by nearly the same angle. Rule: look at the whole set at once, and vary angles, sizes and what is cut off.
+- **Look at the people of all pictures together** (design-critic). Each generated picture was plausible, and all ten people in them were white. Rule: whoever orders pictures of people names who is missing in the set. In two later ones, one above the other, the same man seemed to sit: people who look alike stand far apart, or one of them gets other hair and clothes. Then the first two pictures changed places, and two other men who look alike sat side by side: whoever moves one picture compares every pair again.
+- **Cables have two ends** (design-critic). Three cables left a monitor from one plug, and one was tied into a loop. Rule: follow every cable, strap and handle of a generated picture with a finger, or ask for a scene without cables.
+- **Paper has no use for links to files.** Two of them stood under every picture. Printed they helped nobody, and they pushed every second row of pictures onto a page of its own, which stayed half empty. Rule: what only a click can use stays on the screen, and the sentence that names it changes with it (`.example-on-screen`); then look at the A4 pages, not only at the window. Beside its picture instead of below it, the text of four entries fits on a page.
+- **Whoever has to choose sees everything first** (design-critic). The page showed 20 drawings one after the other, each with its files and its words, and nobody could compare them. Rule: a collection begins with all its pieces, small and side by side, each leading to its place. A link to a picture leads to the entry that holds it: where the heading stands below the picture, a link to the heading leaves the picture above the window.
+- **A number of a decision can be taken** (another session). Two projects that work on this repository at the same time had both written a D-097, and on the next day both a D-096; the entry that is published first keeps its number. Rule: before a new entry, ask who else is writing one, and name the numbers that belong to entries elsewhere.
 
 ## 2026-12-24 – The answers to fourteen questions
 

@@ -34,6 +34,8 @@ creativecommons.org/<wbr>licenses/<wbr>by/<wbr>4.0/<wbr>deed.de</p>
 
 Für einen Text aus dem Repository nenne die Adresse des Repositorys statt der Adresse des Handbuchs. Online kannst du „<span lang="en">CC&nbsp;BY</span>&nbsp;4.0“ mit der Lizenz verlinken, statt ihre Adresse auszuschreiben. Hast du etwas verändert, schreib das dazu, zum Beispiel „gekürzt“ oder „bearbeitet“.
 
+Alle Bilder auf der Seite [Bilder](/marke/bilder) hat ein Programm mit künstlicher Intelligenz (KI) gemacht. Ob jemand Rechte an solchen Bildern hat, hängt vom Einzelfall und vom Land ab. Soweit der Verein Rechte hat, stehen auch diese Bilder unter <span lang="en">CC&nbsp;BY</span>&nbsp;4.0. Nenne deshalb auch bei ihnen die Quelle, so wie oben beschrieben.
+
 ## Ausgenommen: Logo, Name und Motive
 
 An diesen Teilen behält der Verein alle Rechte:
@@ -43,6 +45,8 @@ An diesen Teilen behält der Verein alle Rechte:
 - an den Motiven aus dem Logo, etwa am Ring, an der Sprechblase und an den drei Punkten der Armbinde
 
 Das gilt auch, wenn das Logo oder ein Motiv in einem Bild dieses Handbuchs zu sehen ist, zum Beispiel auf den [Folien](/digital/praesentationen#alle-layouts-auf-einen-blick).
+
+Die einfachen Streifen, die in unseren [Zeichnungen](/marke/bilder) anstelle von Text stehen, gehören nicht zu den Motiven. Für sie gilt dieselbe Lizenz wie für die Zeichnungen.
 
 Logo, Name und Motive zeigen, dass etwas vom Verein kommt. Wer für den Verein gestaltet, verwendet sie nach den Regeln auf den Seiten [Logo](/marke/logo) und [Motive aus dem Logo](/marke/motive). Dazu gehörst du, wenn der Verein dich darum gebeten hat. Alle anderen fragen den Verein vorher: [verein@digitale-barrierefreiheit.org](mailto:verein@digitale-barrierefreiheit.org). Nennen darfst du den Verein ohne Erlaubnis, etwa als Quelle.
 
