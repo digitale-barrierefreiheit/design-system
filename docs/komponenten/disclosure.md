@@ -57,7 +57,7 @@ Eine Disclosure darf auf dem Hintergrund der Seite stehen, auf dem ruhigen und d
 | Abstand zum Text darüber und darunter | Wie zwischen zwei Absätzen. Die Trefferfläche reicht 8&#8239;px in diesen Abstand hinein. |
 | Symbol | 1,25&#8209;mal so groß wie die Schrift, also 22,5&#8239;px bei einer Schrift von 18&#8239;px. Abstand zum letzten Wort: 6&#8239;px |
 | Abstand zwischen Titel und Bereich | 8&#8239;px |
-| Linie | 2&#8239;px breit, 16&#8239;px vor dem Text |
+| Linie | 2&#8239;px breit, 16&#8239;px vor dem Text, in Fenstern unter 20&#8239;rem Breite 8&#8239;px |
 | Breite des Bereichs | höchstens die Lesebreite, etwa 70 Zeichen |
 
 Alles wächst mit der Schrift, nur die Linie bleibt 2&#8239;px breit. In Fenstern unter 20&#8239;rem Breite wachsen auch die 8&#8239;px auf beiden Seiten des Titels nicht mit. Ist der Titel länger als eine Zeile, bricht er um. Das Symbol steht dann hinter dem letzten Wort. Nur wenn beide zusammen nicht in eine Zeile passen, rutscht es allein in die nächste.

@@ -182,6 +182,28 @@ async function recordFrames(page: Page): Promise<void> {
 }
 
 /**
+ * Notes how long the arrow keys have rested before the last press, as the page has seen it: on a busy computer a key
+ * comes later than the test has asked for.
+ *
+ * @param page - A page of the manual.
+ * @returns Reads that time, in milliseconds.
+ */
+async function recordRest(page: Page): Promise<() => Promise<number>> {
+  await page.evaluate(() => {
+    let released = 0
+    addEventListener('keyup', () => (released = performance.now()), true)
+    addEventListener(
+      'keydown',
+      () => {
+        ;(window as unknown as { rest: number }).rest = performance.now() - released
+      },
+      true,
+    )
+  })
+  return () => page.evaluate(() => (window as unknown as { rest: number }).rest)
+}
+
+/**
  * Waits until the switch in the header works.
  *
  * @param page - A page of the manual.
@@ -703,15 +725,26 @@ for (const interval of [80, 250]) {
     page,
   }) => {
     await page.emulateMedia({ colorScheme: 'dark' })
-    await page.goto('/')
-    const dark = await background(page)
-    const group = await workingSwitch(page)
-    await group.getByRole('radio', { name: 'Wie dein Gerät' }).focus()
-    await recordFrames(page)
-    // From „Wie dein Gerät“ past „Hell“ to „Dunkel“, on a dark device.
-    await page.keyboard.press('ArrowUp')
-    await page.waitForTimeout(interval)
-    await page.keyboard.press('ArrowUp')
+    let dark = ''
+    let rest = Infinity
+    // The page shows a choice once the keys have rested for 300 ms: a second key that comes that late says nothing here.
+    for (let attempt = 0; attempt < 20 && rest > 290; attempt++) {
+      await page.goto('/')
+      await page.evaluate(() => localStorage.clear())
+      await page.reload()
+      dark = await background(page)
+      const group = await workingSwitch(page)
+      await group.getByRole('radio', { name: 'Wie dein Gerät' }).focus()
+      await recordFrames(page)
+      const readRest = await recordRest(page)
+      // From „Wie dein Gerät“ past „Hell“ to „Dunkel“, on a dark device.
+      await page.keyboard.press('ArrowUp')
+      await page.waitForTimeout(interval)
+      await page.keyboard.press('ArrowUp')
+      rest = await readRest()
+    }
+    expect(rest, 'the computer was too busy for this test').toBeLessThan(290)
+    expect(rest).toBeGreaterThan(interval - 10)
     await page.waitForTimeout(1000)
     await expect(page.locator('html')).toHaveAttribute('data-dbf-color-scheme', 'dark')
     const frames = await page.evaluate(() => (window as unknown as { frames: string[] }).frames)

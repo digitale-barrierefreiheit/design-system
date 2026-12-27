@@ -1,0 +1,19 @@
+{
+  "ring": {
+    "$description": "How far the outer ring of the logo is filled, for a goal that people reach together (D-104).",
+    "filled": {
+      "$type": "number",
+      "$description": "The angle in degrees, clockwise from the top, from which a sweep up to 360 fills none to nine segments: the middle of the gap behind the last filled one. The segments count from the upper end of the ring against the clock, as on slides (D-091). Measured on the paths of the logo.",
+      "0": { "$value": 360 },
+      "1": { "$value": 331 },
+      "2": { "$value": 307 },
+      "3": { "$value": 269 },
+      "4": { "$value": 233.5 },
+      "5": { "$value": 209 },
+      "6": { "$value": 181 },
+      "7": { "$value": 152.5 },
+      "8": { "$value": 128 },
+      "9": { "$value": 90 }
+    }
+  }
+}

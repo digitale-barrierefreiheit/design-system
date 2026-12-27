@@ -154,16 +154,9 @@
    the tint. Its words may wrap inside it. With more contrast the frame gets as strong as that of a control. */
 @utility tab-card {
   @apply relative w-auto h-full min-h-12 ms-0 px-5 py-2;
-  @apply border border-border border-b-0 bg-surface-calm no-underline text-text cursor-pointer;
+  @apply border border-border border-b-0 bg-surface-calm no-underline text-text cursor-pointer tab-name-room;
   align-content: center;
   overflow-wrap: anywhere;
-
-  /* The room that the words take in semibold, so that no name moves when another one is chosen. */
-  &::after {
-    @apply block h-0 overflow-hidden invisible font-semibold;
-    content: '';
-    content: attr(data-words) / '';
-  }
 
   /* The names beside it stand closer than the ring is wide and would cover it: the chosen one lies higher, the next
      one comes later. */
@@ -173,6 +166,16 @@
 
   @media (prefers-contrast: more) {
     border-color: var(--dbf-color-role-border-control);
+  }
+}
+
+/* The room that the words take in semibold, so that no name moves when another one is chosen. The cards of a Ribbon
+   take it too. */
+@utility tab-name-room {
+  &::after {
+    @apply block h-0 overflow-hidden invisible font-semibold;
+    content: '';
+    content: attr(data-words) / '';
   }
 }
 
@@ -215,7 +218,8 @@
   }
 }
 
-/* The colors of a link on the calm surface, on which the card lies. */
+/* The colors of a link on the calm surface, the color of the card. A closed card of a Ribbon, which has the color of
+   the page, takes them too: it comes closer to the open one, and a hint on white would look like what is not available. */
 @utility tab-card-pointer {
   background-color: color-mix(in oklab, var(--dbf-color-role-calm-link) calc(var(--dbf-tint-hover) * 100%), var(--dbf-color-role-surface-calm));
   @apply text-calm-link-hover;
@@ -224,7 +228,10 @@
     box-shadow: inset 0 0 0 var(--dbf-border-hairline) var(--dbf-color-role-border-control);
   }
 
+  /* In words, because browsers give a button, such as a card of a Ribbon, their own colors for buttons otherwise. */
   @media (forced-colors: active) {
+    background-color: Canvas;
+    color: LinkText;
     outline: var(--dbf-border-control) solid Highlight;
     outline-offset: calc(-1 * var(--dbf-border-control));
   }

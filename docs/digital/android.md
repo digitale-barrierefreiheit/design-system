@@ -69,7 +69,7 @@ fun DbfTheme(
 - Wer auf dem Gerät mehr Kontrast eingestellt hat, sieht von selbst die [Farben mit mehr Kontrast](/marke/farben#mehr-kontrast). Android nennt die Einstellung „Farbkontrast“. Sie hat drei Stufen, und unsere Farben ändern sich ab der mittleren.
 - Deine App kann mehr Kontrast auch selbst anbieten. Das hilft vor allem auf Geräten mit Android&nbsp;14 oder älter, denn dort fehlen die drei Stufen meist noch. Die Wahl gibst du als `moreContrast` weiter. Sie erhöht den Kontrast, senkt ihn aber nie: Was auf dem Gerät eingestellt ist, gilt immer.
 - Auch Komponenten von Material&nbsp;3, die dieses Handbuch nicht beschreibt, bekommen unsere Farben und unsere Schrift. Ein Beispiel ist der Kalender, in dem man ein Datum wählt.
-- Mit Balken und Kreisen zeigt Material&nbsp;3, dass etwas lädt oder wie weit es ist. Gib ihnen `trackColor = Color.Transparent` mit. Sonst haben der volle und der leere Teil dieselbe Farbe, und man kann sie kaum unterscheiden.
+- Dass etwas lädt oder wie weit es ist, zeigen `DbfLoading` und `DbfProgress` (siehe [Progress in Jetpack Compose](/komponenten/progress#schnittstelle-jetpack-compose)). Bis die Bibliothek beide hat, nimmst du die Balken und Kreise von Material&nbsp;3. Gib ihnen `trackColor = Color.Transparent` mit. Sonst haben der volle und der leere Teil dieselbe Farbe, und man kann sie kaum unterscheiden.
 - Farben aus dem Hintergrundbild des Geräts übernimmt das Theme nicht (siehe [Material&nbsp;3 in unseren Farben](/komponenten/#android-material-3-in-unseren-farben)).
 
 ### Hell oder dunkel wählen
@@ -190,7 +190,7 @@ fun DbfIcon(
 - `DbfTheme.colors` enthält die [Farbrollen](/digital/tokens#farbrollen-semantic). Eine Farbrolle sagt, wofür eine Farbe da ist, etwa `text`, `textMuted` oder `link`. Sie hat von selbst die richtige Farbe für den hellen und den dunklen Modus und für die Fläche, auf der sie steht. Auch mehr Kontrast bringt sie von selbst mit. Im Code verwendest du nie feste Farbwerte.
 - `DbfTheme.hasMoreContrast` sagt dir, ob gerade die Farben mit mehr Kontrast gelten. Für die Farben selbst brauchst du das nicht. Du kannst damit aber etwas zusätzlich zeigen, wie der [Switch](/komponenten/switch) sein Häkchen.
 - `DbfIcon` zeigt ein Symbol neben einem Wort. Unsere Symbole stehen in `DbfIcons`. Das Symbol hat die Farbe des Wortes und wächst mit ihm. TalkBack, der Screenreader von Android, überspringt es, weil das Wort schon alles sagt.
-- Darum zeigst du mit `DbfIcon` nie ein Symbol ohne Wort. Dafür gibt es [`DbfIconButton`](/komponenten/button#schnittstelle-jetpack-compose). Welche Symbole ohne Wort stehen dürfen, steht unter [Symbole ohne Wort](/marke/symbole#symbole-ohne-wort).
+- Darum zeigst du mit `DbfIcon` nie ein Symbol ohne Wort. Dafür gibt es [`DbfIconButton`](/komponenten/button#schnittstelle-jetpack-compose) und in einer Toolbar [`DbfToolbarButton`](/komponenten/toolbar#schnittstelle-jetpack-compose). Welche Symbole ohne Wort stehen dürfen, steht unter [Symbole ohne Wort](/marke/symbole#symbole-ohne-wort).
 - Abstände und Größen stehen in `DbfTokens.Sizes`.
 
 Für Texte, die du selbst setzt, nimmst du die Textstile von Material&nbsp;3. In `DbfTheme` haben sie unsere Schrift und unsere [Schriftgrößen am Bildschirm](/marke/typografie#schriftgroßen-am-bildschirm):
@@ -529,7 +529,7 @@ Prüfe deine eigene App auf dieselbe Weise, auch mit sehr großer Schrift, und b
 
 Der Code der Bibliothek soll unter der <span lang="en">MIT-</span>Lizenz stehen, wie der übrige Code des Design-Systems. Das ist eine kurze, weit verbreitete Lizenz für Software (siehe [Lizenzen](/lizenzen)). Für die Schrift Inter und die Symbole aus den Sammlungen Material Symbols und Tabler Icons gelten die Lizenzen, die der Bibliothek beiliegen.
 
-Der Ring aus dem Logo erscheint in der Bibliothek an zwei Stellen: im betonten Band und im Button, während er lädt. Dieser Ring steht nicht unter der <span lang="en">MIT-</span>Lizenz. Für ihn soll dasselbe gelten wie im CSS-Paket: Du darfst ihn als Teil der Bibliothek verwenden und weitergeben, auch wenn du nicht für den Verein gestaltest. Dabei muss er unverändert bleiben, und er darf nur an diesen beiden Stellen erscheinen. Außerhalb der Bibliothek bleibt er dem Verein vorbehalten wie alle Motive.
+Der Ring aus dem Logo erscheint in der Bibliothek bisher an zwei Stellen: im betonten Band und im Button, während er lädt. Dieser Ring steht nicht unter der <span lang="en">MIT-</span>Lizenz. Für ihn soll dasselbe gelten wie im CSS-Paket: Du darfst ihn als Teil der Bibliothek weitergeben. Im betonten Band, im Button, als [Ladezeichen](/komponenten/progress#ladezeichen) und neben einem [Ziel](/komponenten/progress#ziel-mit-ring) darfst du ihn auch verwenden, wenn du nicht für den Verein gestaltest. Dabei muss er unverändert bleiben. Außerhalb der Bibliothek bleibt der Ring dem Verein vorbehalten wie alle Motive.
 
 Die Lizenz für den Code und die Erlaubnis für den Ring gelten noch nicht. Arbeitest du nicht für den Verein, frag ihn deshalb, bevor du die Bibliothek verwendest.
 

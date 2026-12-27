@@ -15,12 +15,13 @@ Status: Entwurf. Regeln und Schnittstellen können sich noch ändern. Die Beispi
 
 ## Wann verwenden
 
-Nimm ein Popover in zwei Fällen:
+Nimm ein Popover in drei Fällen:
 
 - Einige wenige Einstellungen gehören zu etwas, das man beim Einstellen sehen will. Ein Beispiel sind die Untertitel eines Videos: Man ändert ihre Größe und sieht sofort das Ergebnis.
-- Eine kurze Erklärung hilft nur einigen, und an dieser Stelle darf sich nichts verschieben, etwa in einer Leiste mit Buttons.
+- Eine kurze Erklärung hilft nur einigen, und an dieser Stelle darf sich nichts verschieben, etwa in einer Zeile mit Buttons.
+- In einer Toolbar ist ein Button grau, weil er gerade nichts bewirken kann. Drückt ihn jemand, sagt ein Popover, warum (siehe [Der Grund eines grauen Buttons](#der-grund-eines-grauen-buttons)).
 
-Der Button steht unter dem, worum es geht, etwa unter dem Video. Denn meistens öffnet sich das Popover nach unten und verdeckt, was dort steht.
+Der Button steht unter dem, worum es geht, etwa unter dem Video. Denn meistens öffnet sich das Popover nach unten und verdeckt, was dort steht. In einer [Toolbar](/komponenten/toolbar) steht der Button über dem Inhalt, und das Popover verdeckt dessen Anfang. Für Einstellungen nimmst du es dort deshalb nur, wenn man den Inhalt dabei nicht sehen muss.
 
 ## Wann nicht verwenden
 
@@ -48,7 +49,7 @@ Die Seite dahinter wird nicht dunkler, denn man kann sie weiter benutzen.
 
 ### Eine Erklärung
 
-<figure class="example"><div class="example-stage" inert><div class="demo-popover"><div class="actions"><div class="demo-popover-place"><button class="button-quiet popover-button" type="button">Was ist Audiodeskription?</button><div class="popover"><p>Bei einer Audiodeskription beschreibt eine Stimme in den Sprechpausen, was im Bild zu sehen ist. Das hilft allen, die wenig oder nichts sehen.</p></div></div><button class="button-quiet" type="button">Text zum Video lesen</button></div><div class="demo-popover-page stack"><p>Das Video erklärt in drei Minuten, worauf es bei Untertiteln ankommt. Wer lieber liest, findet hier alles als Text.</p><p>Schreib zuerst auf, was im Video gesagt wird. Viele Programme machen dir dafür einen Vorschlag.</p></div></div></div><figcaption class="example-caption">Eine Erklärung in der Leiste unter einem Video. Die Leiste und der Text bleiben an ihrem Platz.</figcaption></figure>
+<figure class="example"><div class="example-stage" inert><div class="demo-popover"><div class="actions"><div class="demo-popover-place"><button class="button-quiet popover-button" type="button">Was ist Audiodeskription?</button><div class="popover"><p>Bei einer Audiodeskription beschreibt eine Stimme in den Sprechpausen, was im Bild zu sehen ist. Das hilft allen, die wenig oder nichts sehen.</p></div></div><button class="button-quiet" type="button">Text zum Video lesen</button></div><div class="demo-popover-page stack"><p>Das Video erklärt in drei Minuten, worauf es bei Untertiteln ankommt. Wer lieber liest, findet hier alles als Text.</p><p>Schreib zuerst auf, was im Video gesagt wird. Viele Programme machen dir dafür einen Vorschlag.</p></div></div></div><figcaption class="example-caption">Eine Erklärung in der Zeile mit Buttons unter einem Video. Die Buttons und der Text bleiben an ihrem Platz.</figcaption></figure>
 
 Eine Erklärung hat ein bis drei Sätze. Der Button stellt die Frage, das Popover beantwortet sie.
 
@@ -60,11 +61,19 @@ Das Beispiel am Anfang der Seite zeigt zwei Einstellungen. Einstellungen in eine
 
 Erlaubt sind [Switches](/komponenten/switch) und [Segmented Buttons](/komponenten/segmented-button). [Radio Buttons](/komponenten/radio-button) sind erlaubt, wenn sie nur das Aussehen ändern. [Checkboxen](/komponenten/checkbox) und Felder zum Schreiben gehören nicht hinein, denn sie gelten erst, wenn man sie abschickt.
 
+### Der Grund eines grauen Buttons
+
+In einer Toolbar bleibt ein Button stehen und wird grau, wenn er gerade nichts bewirken kann (siehe [Nicht verfügbar in einer Toolbar](/komponenten/toolbar#nicht-verfügbar)). Drückt ihn jemand, sagt ein Popover, warum. Dieses Popover ist kleiner als die anderen und schließt sich leichter:
+
+- Es enthält einen einzigen Satz und ist nur so breit wie dieser Satz.
+- Der Button behält seine Form und bekommt kein Symbol. Solange der Satz zu sehen ist, hat der Button einen Rahmen in der Textfarbe, doppelt so stark wie sonst.
+- Das Popover schließt sich mit jedem Klick, auch mit einem Klick auf den Satz. Nur wer noch einmal auf den grauen Button klickt, sieht den Satz weiter. Das Popover schließt sich auch, sobald jemand weiterschreibt oder den Fokus bewegt. Einen Button „Schließen“ braucht es deshalb nie.
+
 ## Größen und Abstände
 
 | Maß | Wert |
 | --- | --- |
-| Breite | bei jedem Popover gleich, 432&#8239;px bei normaler Schriftgröße. In einem schmalen Fenster bleiben auf beiden Seiten 20&#8239;px frei. |
+| Breite | 432&#8239;px bei normaler Schriftgröße, bei jedem Popover gleich. Nur das Popover mit dem Grund eines grauen Buttons ist so breit wie sein Satz. In einem schmalen Fenster bleiben auf beiden Seiten 20&#8239;px frei. |
 | Abstand zum Button | 8&#8239;px |
 | Abstand zwischen Rahmen und Inhalt | 12&#8239;px, ab einem 640&#8239;px breiten Fenster 16&#8239;px, in Fenstern unter 20&#8239;rem Breite 8&#8239;px |
 | Rahmen | kräftig, 2&#8239;px stark und mit geraden Ecken |
@@ -105,7 +114,7 @@ In einem Fenster unter 20&#8239;rem Höhe darf das Popover auch so hoch sein wie
 
 Unter dem Zeiger und mit dem Fokus sieht der Button aus wie jeder andere (siehe [Zustände eines Buttons](/komponenten/button#zustande)).
 
-Der Button ist immer verfügbar. Gibt es gerade nichts einzustellen, sagt das Popover, warum: „Dieses Video hat keine Untertitel.“ `aria-disabled` würde nicht helfen, denn der Browser öffnet das Popover trotzdem.
+Ein Button, der Einstellungen oder eine Erklärung öffnet, ist immer verfügbar, auch in einer Toolbar. Gibt es gerade nichts einzustellen, sagt das Popover, warum: „Dieses Video hat keine Untertitel.“ `aria-disabled` würde nicht helfen, denn der Browser öffnet das Popover trotzdem.
 
 ### Dunkler Modus, Kontrastmodi und Druck
 
@@ -191,6 +200,7 @@ Die Klassen liegen im Paket `@digitale-barrierefreiheit/css`.
 | `.popover` | Die Fläche. Sie steht im HTML direkt hinter ihrem Button. |
 | `.popover-button` | Am Button, zusätzlich zu `.button-secondary` oder `.button-quiet`: gerade Ecken und das Symbol „Aufklappen“, offen „Zuklappen“ |
 | `.popover-close` | An einem Button am Ende der Fläche: Er ist nur zu sehen, wo das Popover seinen Button verdecken kann. |
+| `.popover-reason` | Zusatz für den Grund eines grauen Buttons in einer Toolbar: ein `<div>` mit einem einzigen Satz, so breit wie seine Wörter (siehe [CSS-Klassen der Toolbar](/komponenten/toolbar#schnittstelle-css-klassen)) |
 | `popover` | Auf der Fläche: Sie bleibt geschlossen, bis jemand den Button drückt. |
 | `popovertarget` | An beiden Buttons: die `id` der Fläche. Mit `popovertargetaction="hide"` schließt ein Button sie nur. |
 | `role="group"`, `aria-labelledby` | Auf der Fläche: eine Gruppe mit dem Namen des Buttons |
@@ -268,8 +278,8 @@ function findLastLine(popover) {
   return last || end
 }
 
-// Nach dem Öffnen ist der Inhalt da. Scrollt die Seite oder
-// ändert sich das Fenster, ändert sich auch der Platz.
+// Scrollt die Seite oder ändert sich das Fenster, ändert
+// sich auch der Platz.
 function fitOpenPopover({ type, target }) {
   const popover = document.querySelector(
     '.popover:popover-open',
@@ -277,7 +287,7 @@ function fitOpenPopover({ type, target }) {
   const isInside = type === 'scroll' && target === popover
   if (popover && !isInside) fitPopover(popover)
 }
-for (const type of ['toggle', 'scroll', 'resize'])
+for (const type of ['scroll', 'resize'])
   window.addEventListener(type, fitOpenPopover, true)
 
 // Verlässt der Fokus Button und Popover, schließt sich
@@ -288,8 +298,8 @@ document.addEventListener('focusin', ({ target }) => {
     '.popover:popover-open',
   )
   for (const popover of popovers) {
-    const isButton = popover.previousElementSibling === target
-    if (!isButton && !popover.contains(target))
+    const button = popover.previousElementSibling
+    if (!button.contains(target) && !popover.contains(target))
       popover.hidePopover()
   }
 })
@@ -304,6 +314,10 @@ document.addEventListener(
       popoverOpenedAt = performance.now()
       target.removeAttribute('tabindex')
       fitPopover(target)
+      // Seine Zeilen lassen sich erst messen, wenn es offen
+      // ist. Das Ereignis `toggle` käme dafür manchmal zu
+      // spät: Dann wäre das Popover schon zu sehen.
+      requestAnimationFrame(fitOpenPopover)
     } else {
       // Beim nächsten Öffnen beginnt der Inhalt wieder oben
       target.scrollTop = 0
@@ -485,6 +499,7 @@ Button("Untertitel einstellen") {
 - [Disclosure](/komponenten/disclosure){lang=en} – eine Erklärung im laufenden Text, die nichts verdeckt
 - [Dialog](/komponenten/dialog) – eine Frage oder eine kleine Aufgabe, während die Seite dahinter wartet
 - [Tooltip](/komponenten/tooltip) – der Name eines Symbols ohne Wort
+- [Toolbar](/komponenten/toolbar) – eine Leiste mit Buttons, in der auch der Button eines Popovers stehen darf
 - [Switch](/komponenten/switch){lang=en} – schaltet eine Einstellung sofort um
 - [Alle Komponenten](/komponenten/) – Übersicht mit dem Status jeder Komponente
 

@@ -403,6 +403,7 @@ public enum DbfTokens {
         public static let layoutSpeechFoot: CGFloat = 22
         public static let containerNarrowest: CGFloat = 160
         public static let containerNarrow: CGFloat = 320
+        public static let containerCarouselArrows: CGFloat = 480
         public static let containerCardsTwo: CGFloat = 608
         public static let containerCardsThree: CGFloat = 928
         public static let containerCardsFour: CGFloat = 1152
@@ -438,6 +439,20 @@ public enum DbfTokens {
 
     /// Tints: the share of a color that a control mixes into its surface, as an opacity.
     public enum Tint {
+        public static let badge: Double = 0.1
         public static let hover: Double = 0.08
+    }
+
+    /// Layout: the part of a width or of a height that something takes, such as a picture in a Carousel.
+    public enum Layout {
+        public static let carouselShare: CGFloat = 0.88
+        public static let carouselGapShare: CGFloat = 0.02
+        public static let pictureHeightShare: CGFloat = 0.7
+        public static let goalRingShare: CGFloat = 1.6
+    }
+
+    /// The ring of a goal: the angle, clockwise from the top, from which a sweep up to 360 degrees fills none to nine segments.
+    public enum Ring {
+        public static let filledFrom: [Double] = [360, 331, 307, 269, 233.5, 209, 181, 152.5, 128, 90]
     }
 }

@@ -28,7 +28,7 @@ Nimm eine Text Area, wenn jemand etwas in eigenen Worten schreiben soll und eine
 - Für eine Antwort, die in eine Zeile passt, nimmst du ein [Text Field](/komponenten/text-field).
 - Für jede einzelne Angabe nimmst du ein eigenes Feld. Fragst du in einer Text Area zugleich nach Name, Anschrift und Termin, vergisst man leicht etwas. Auch kann der Browser nichts davon ausfüllen.
 - Für eine Auswahl aus festen Möglichkeiten nimmst du [Radio Buttons](/komponenten/radio-button), [Checkboxen](/komponenten/checkbox) oder ein [Dropdown](/komponenten/dropdown).
-- Für Text, den man formatieren soll, etwa mit Überschriften und Links, ist ein Rich Text Editor geplant.
+- Für einen längeren Text, den andere auf einer Seite lesen, gibt es den [Rich Text Editor](/komponenten/rich-text-editor). Dort macht man Überschriften, Listen und Links.
 
 ## Anatomie
 
@@ -457,7 +457,7 @@ Die Text Area nimmt die [Design-Tokens des Text Fields](/komponenten/text-field#
 - [Text Field](/komponenten/text-field){lang=en} – für eine Antwort, die in eine Zeile passt
 - [Error Summary](/komponenten/error-summary){lang=en} – nennt oben im Formular alle Fehler und verlinkt auf ihre Felder
 - [Dropdown](/komponenten/dropdown) – für eine Möglichkeit aus einer längeren Liste
-- <span lang="en">Rich Text Editor</span> – für Text, den man formatiert (geplant)
+- [Rich Text Editor](/komponenten/rich-text-editor){lang=en} – für längeren Text mit Überschriften, Listen und Links
 - [Alle Komponenten](/komponenten/) – Übersicht mit dem Status jeder Komponente
 
 ## Quellen

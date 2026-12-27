@@ -82,8 +82,11 @@ export async function narrowPicture(
   await page.setViewportSize({ width: window * 16, height: 900 })
   await page.goto(route)
   await column.evaluate((element, width) => {
+    const { style } = element as HTMLElement
+    // The picture of a phone at 200 % text draws its words in the form that the typeface gives to large ones.
+    style.fontVariationSettings = getComputedStyle(element).fontVariationSettings
     // Out of the example, whose room at the sides would make the column narrower still.
-    ;(element as HTMLElement).style.inlineSize = `${width}px`
+    style.inlineSize = `${width}px`
     element.className = 'copy-of-the-picture'
     document.querySelector('main')!.append(element)
   }, width)

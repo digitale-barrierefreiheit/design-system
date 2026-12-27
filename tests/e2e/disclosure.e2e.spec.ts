@@ -332,6 +332,16 @@ test('a disclosure keeps the measures that its page states', async ({ page }) =>
   expect(measures.line).toBe(2)
   expect(measures.toText).toBeCloseTo(16, 1)
   expect(measures.measure).toBeLessThanOrEqual(measures.reading + 0.5)
+
+  // Half as far in a window narrower than 20 rem, where long words need the room.
+  for (const [width, room] of [
+    [320, 16],
+    [319, 8],
+  ]) {
+    await page.setViewportSize({ width, height: 700 })
+    const area = page.locator('.disclosure-content').first()
+    await expect(area, `${width} px`).toHaveCSS('padding-inline-start', `${room}px`)
+  }
 })
 
 for (const { colorScheme, onPage, inAccordion } of [

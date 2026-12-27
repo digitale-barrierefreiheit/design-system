@@ -16,10 +16,14 @@ Die Regeln auf dieser Seite können sich noch ändern.
 
 ### Dolmetschen und Mitschreiben
 
-- Such etwa drei Monate vorher nach Menschen, die in Gebärdensprache dolmetschen oder deine Worte als Text mitschreiben. Das Mitschreiben nennt man Schriftdolmetschen.
+Unser Ziel ist, dass bei jeder öffentlichen Veranstaltung jemand in Gebärdensprache dolmetscht und jemand mitschreibt, was gesagt wird. Versprechen können wir das noch nicht. Das Mitschreiben nennt man Schriftdolmetschen.
+
+- Klär früh, ob bei deiner Veranstaltung jemand dolmetschen und jemand mitschreiben kann. Versprich in der Einladung nur, was fest vereinbart ist.
+- Ist Dolmetschen oder Mitschreiben möglich, such etwa drei Monate vorher nach Menschen, die das übernehmen.
 - Warte damit nicht auf Antworten auf deine Einladung. Mach stattdessen mit diesen Menschen aus, bis wann du kostenlos absagen kannst.
-- Dauert die Veranstaltung länger als eine Stunde, brauchst du jeweils zwei, die sich abwechseln.
+- Dauert die Veranstaltung länger als eine Stunde, brauchst du fürs Dolmetschen und fürs Mitschreiben je zwei Personen, die sich abwechseln.
 - Untertitel ersetzen das Dolmetschen in Gebärdensprache nicht. Viele taube Menschen haben geschriebenes Deutsch gelernt wie andere eine Fremdsprache (Zentrum für Kultur und visuelle Kommunikation der Gehörlosen 2023).
+- Dolmetscht niemand oder schreibt niemand mit, steht auch das in der Einladung. Nenn dort, welche Hilfen es gibt, etwa die Folien vorab und die [Untertitel](#untertitel) von PowerPoint. So weiß jede Person vorher, was sie erwartet.
 
 ### Fragen, was Menschen brauchen
 
@@ -110,9 +114,9 @@ Nenn zuerst immer Nummer und Titel der Folie. Danach sagst du:
 
 PowerPoint kann beim Vortrag Untertitel zeigen. Ein Programm im Internet schreibt mit, was du sagst, und macht dabei Fehler. Ohne Internet gibt es keine Untertitel.
 
-- Bei öffentlichen Veranstaltungen schreibt ein Mensch mit, was du sagst. Die Untertitel von PowerPoint bleiben dann aus.
+- Schreibt ein Mensch mit, was du sagst, bleiben die Untertitel von PowerPoint aus.
 - Schreibt niemand mit, schaltest du die Untertitel von PowerPoint ein. Das geht unter „Bildschirmpräsentation“ mit „Immer Untertitel verwenden“. Unter Windows und im Browser schaltest du sie beim Vortrag auch mit der Taste <kbd>J</kbd> ein und aus.
-- Solche Programme verstehen manche Stimmen schlecht, etwa wenn jemand stottert (Lea und andere 2023). Dann schreibt auch bei einer kleinen Veranstaltung besser ein Mensch mit.
+- Solche Programme verstehen manche Stimmen schlecht, etwa wenn jemand stottert (Lea und andere 2023). Dann hilft es, wenn ein Mensch mitschreibt, auch bei einer kleinen Veranstaltung.
 - Schließ dein Mikrofon an den Computer an, auf dem PowerPoint läuft. Stell unter „Untertiteleinstellungen“ vorher Deutsch als gesprochene Sprache ein und wähl dort dieses Mikrofon.
 - Hat der Raum eine Tonanlage, bekommt der Computer seinen Ton von ihr. Sonst wiederholst du jede Frage, damit sie auch in den Untertiteln steht.
 - Mach die Untertitel so groß, dass man sie in der letzten Reihe lesen kann. Das geht unter „Untertiteleinstellungen“, unter Windows mit „Weitere Einstellungen“, auf dem Mac mit „Systemuntertitel-Voreinstellungen“.

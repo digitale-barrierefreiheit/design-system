@@ -37,6 +37,7 @@ import {
   standing,
 } from './data-table'
 import { tabKey } from './manual-navigation'
+import type { Look } from './toolbar'
 
 /** A window with a long table whose actions stand above its rows, and whether they stay in view there. */
 interface TopTable {
@@ -46,6 +47,8 @@ interface TopTable {
   height: number
   actions?: number
   columns?: string[]
+  /** The look of the Toolbar in which the actions stand, if they do. */
+  toolbar?: Look
   /** Whether a bar of the page, 72 px high, sticks to the upper edge of the window. */
   hasOwnBar?: boolean
   /** Whether the actions stay. */
@@ -79,11 +82,36 @@ export const TOP_TABLES: TopTable[] = [
   { name: 'a low window', width: 900, height: 620, stays: false },
   { name: 'two actions on a phone', width: 390, height: 664, actions: 2, stays: true },
   { name: 'three actions on a phone', width: 390, height: 844, actions: 3, stays: false },
+  {
+    name: 'three actions in a Toolbar',
+    width: 900,
+    height: 700,
+    actions: 3,
+    toolbar: 'separate',
+    stays: true,
+  },
+  {
+    name: 'blocks and a bar of the page',
+    width: 900,
+    height: 900,
+    actions: 3,
+    toolbar: 'in-blocks',
+    hasOwnBar: true,
+    stays: true,
+  },
+  {
+    name: 'one frame on a phone',
+    width: 390,
+    height: 844,
+    actions: 2,
+    toolbar: 'in-frame',
+    stays: true,
+  },
 ]
 
 /** The table of a window from the list above. */
-const contentOf = ({ actions, columns }: TopTable): string =>
-  longTable({ actions, columns, hasActionsAtTop: true })
+const contentOf = ({ actions, columns, toolbar }: TopTable): string =>
+  longTable({ actions, columns, toolbar, hasActionsAtTop: true })
 
 /**
  * Where actions and heads begin in the window, how far the heads begin below the actions, and where the lower one of
@@ -480,7 +508,9 @@ export async function checkPrintedTop(page: Page): Promise<void> {
   await openDataTable(page, { content })
   expect(await choice(page)).toBe('empty, Nichts ausgewählt, button-secondary')
   await action(page).click()
-  await expect(page.getByRole('alert')).toHaveText('Fehler: Wähle mindestens ein Kriterium aus.')
+  await expect(page.locator('.data-table-actions [aria-live="assertive"]')).toHaveText(
+    'Fehler: Wähle mindestens ein Kriterium aus.',
+  )
   await page.getByRole('checkbox', { name: 'Alle 7 auswählen', exact: true }).check()
   expect(await choice(page)).toBe('check mark, 1 Kriterium ausgewählt, button')
   await page.getByRole('link', { name: 'Zu den Aktionen' }).focus()

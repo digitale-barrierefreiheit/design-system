@@ -1,0 +1,273 @@
+/*
+ * Rich Text Editor (docs/komponenten/rich-text-editor.md, D-109): a field for a longer text that others read on a page,
+ * with headings, lists and links. It is a text area whose place a script takes (Tiptap, chosen and not built), below a
+ * bar with buttons. Both stand in a `.field`, after its label, hint and error message, and the keys follow them in a
+ * `.disclosure`. Without JavaScript the text area remains.
+ *
+ * - `.rich-text-editor`: around bar and text, which form one box. The bar stays in view while the text scrolls, but
+ *   only where it leaves room: in a window at least 40 rem high (`container.high`), and while it takes at most a
+ *   quarter of the window. The script measures it (`--dbf-editor-bar`) and tells the browser how much of the window it
+ *   covers, so that nobody writes behind it. Where only a part of the page scrolls, it would lie over most lines in
+ *   which somebody writes: there the script names a height that no window has, and the bar scrolls along. It never
+ *   leaves this box, so it covers nothing that follows the text.
+ * - `.rich-text-editor-text`: the text itself, which the script makes: a `.field-input`, at least ten lines high, that
+ *   grows. What stands in it looks like running text, with smaller headings than on a wide page.
+ * - `.rich-text-editor-selection`: the marked words while the focus is on a button of the bar. Browsers do not show
+ *   them then, and people would not see what the button is going to change.
+ * - `.shortcut-list`: the keys, a `<dl>` with one `<div>` for each: what somebody wants to do, and beside it how. Where
+ *   the buttons show symbols alone, each symbol stands before its word there, because touchscreens show no tooltip.
+ *
+ * The text shows its ring inside its edges: outside, a part would lie below the bar. The bar draws the upper line of
+ * that frame once more, right over it, and takes it along when it stays in view while the text scrolls. Paper shows
+ * neither bar nor keys.
+ */
+@layer components {
+  .rich-text-editor {
+    /* As wide as the field, and as far below the hint as an input alone. */
+    @apply self-stretch mt-1;
+    --dbf-editor-low: max(
+      0px,
+      (theme(--container-high) - 100svh) * 999,
+      (4 * (var(--dbf-sticky-top, 0px) + var(--dbf-editor-bar, 0px)) - 100svh) * 999
+    );
+  }
+
+  @media screen {
+    .rich-text-editor > .toolbar {
+      /* Above the text, which rises with the focus (toolbar.css). */
+      @apply sticky z-2;
+      inset-block-start: calc(var(--dbf-sticky-top, 0px) - var(--dbf-editor-low));
+
+      /* A border of the bar itself would end in slanted corners beside its transparent sides. The line runs from one
+         side of the text's frame to the other, and these sides draw its corners: one as wide as the bar stuck out by a
+         pixel of the screen at 80, 90, 125 and 175 %, because browsers round both on their own. */
+      &::after {
+        @apply absolute inset-x-0 border-t-(length:--dbf-toolbar-line) border-border-control;
+        content: '';
+        inset-block-start: 100%;
+      }
+
+      &:has(+ [aria-invalid='true'])::after {
+        @apply border-error;
+      }
+    }
+  }
+
+  /* As far from the text as its words would stand from another paragraph's. */
+  .rich-text-editor + .disclosure {
+    @apply mt-3 print:hidden;
+  }
+
+  /* What an older text would lose here, right above it. */
+  .field > .notice:has(+ .rich-text-editor) {
+    @apply self-stretch mt-3 mb-2;
+  }
+
+  /* Until the script has come, the text area would show HTML in the place of the text. Where it has not come after
+     three seconds, the text area shows after all, so that nobody waits for good. */
+  .rich-text-editor:not([data-has-script]) {
+    @media (scripting: enabled) {
+      & > :is(.toolbar, textarea),
+      & + .disclosure {
+        @apply invisible;
+      }
+
+      & > textarea {
+        animation: dbf-editor-wait 0s var(--dbf-motion-duration-without-script) forwards;
+      }
+    }
+
+    @media (scripting: none) {
+      & > .toolbar,
+      & + .disclosure {
+        @apply hidden;
+      }
+    }
+  }
+
+  @keyframes dbf-editor-wait {
+    to {
+      visibility: visible;
+    }
+  }
+
+  /* Ten lines, and more room above and below them than in a field for one line: the text stands apart from the bar, and
+     its first heading does not seem to belong to the buttons. The text area takes the same room, or what follows
+     would move when the script comes. */
+  .rich-text-editor-text,
+  .rich-text-editor > textarea {
+    @apply py-4;
+    min-block-size: calc(10lh + 2 * (var(--spacing) * 4 + var(--dbf-border-control)));
+  }
+
+  .rich-text-editor-text {
+    /* Room for the bar and what stands above it: label, hint and a message, on a phone in two lines. */
+    scroll-margin-block-start: min(calc(var(--dbf-editor-bar, 0px) + var(--spacing) * 36), 60svh);
+    /* Every space that people type counts, and none stands at the start of a line, as in a text area. */
+    white-space: pre-wrap;
+
+    &:focus-visible {
+      --dbf-focus-frame: var(--dbf-border-control);
+      @apply focus-ring-inside;
+    }
+
+    /* No line that stands above the caret changes while somebody writes. */
+    & :is(p, li, h2, h3) {
+      text-wrap: stable;
+    }
+
+    & > * + * {
+      @apply mt-5;
+    }
+
+    /* As large as level 3 on a wide page, in every window, and with large text no larger than level 2 may be there: on a
+       phone levels 3 and 4 of a page are equally large, and nobody could tell a heading from one below it here. */
+    & > h2 {
+      --dbf-text-size-min-h3: var(--dbf-text-size-h3);
+      --dbf-text-size-share-h3: var(--dbf-text-size-share-h2);
+      --dbf-text-size-least-h3: var(--dbf-text-size-least-h2);
+      @apply heading-3 mt-8;
+    }
+
+    & > h3 {
+      @apply heading-4 mt-6;
+    }
+
+    & > :first-child {
+      @apply mt-0;
+    }
+
+    & > :is(h2, h3) + * {
+      @apply mt-2;
+    }
+
+    & ul {
+      @apply bullet-indent list-disc space-y-2;
+    }
+
+    /* Room for numbers of two digits from the start: the list would move otherwise when somebody writes its tenth
+       item. */
+    & ol {
+      @apply list-decimal ps-8 space-y-2;
+    }
+
+    & li::marker {
+      @apply text-ornament;
+    }
+
+    /* A click puts the caret there and opens nothing, so a link shows neither a pointer nor a visit. */
+    & a {
+      @apply cursor-text text-link link-underline;
+    }
+
+    /* Words in another language, which look like all others on the page: only here somebody has to see what is marked. */
+    & [lang] {
+      background-color: color-mix(in oklab, var(--dbf-color-role-text) calc(var(--dbf-tint-badge) * 100%), transparent);
+    }
+
+    /* On this tint the color of links stays below 7 : 1. The underline says all the same that the words are a link. */
+    & a [lang] {
+      @apply text-text;
+    }
+  }
+
+  /* As below every bar (toolbar.css), also in a picture that leaves the bar out. */
+  @variant max-narrow {
+    .rich-text-editor-text {
+      @apply field-below-bar-narrow;
+    }
+  }
+
+  /* All in the color of text, because that of links stays below 7 : 1 here, too. The tint lets nothing show through, or
+     words in another language would lie on two of them. */
+  .rich-text-editor-selection {
+    background-color: color-mix(in oklab, var(--dbf-color-role-text) calc(var(--dbf-tint-selection) * 100%), var(--dbf-color-role-background));
+    @apply text-text more-contrast:bg-selected more-contrast:text-on-selected;
+  }
+
+  /* Both columns are as narrow as their words, so that the keys stand close to what they do. In a list narrower than
+     20 rem their longest words have no room side by side, at least not with a reader's own text spacing: there the
+     keys stand below what they do, which heads them like the name of a record in a table that stacks its rows. */
+  .shortcut-list {
+    @apply grid justify-start gap-x-6 gap-y-2;
+    container-type: inline-size;
+    grid-template-columns: auto auto;
+
+    & > div {
+      @apply grid grid-cols-subgrid col-span-full;
+    }
+
+    & dd {
+      @apply m-0;
+    }
+
+    @variant @max-narrow {
+      @apply shortcuts-stacked;
+    }
+  }
+
+  /* Beside symbols both columns need more room. All words begin on one line, also those without a symbol, and so do the
+     keys below them. */
+  .shortcut-list:has(.icon) {
+    --dbf-shortcut-symbol: calc(var(--dbf-icon-scale-default) * 1em);
+    --dbf-shortcut-indent: calc(var(--dbf-shortcut-symbol) + var(--spacing) * 2);
+
+    & dt {
+      @apply relative;
+      padding-inline-start: var(--dbf-shortcut-indent);
+    }
+
+    /* In the middle of the first line, also where the words take two. */
+    & .icon {
+      @apply absolute inset-s-0;
+      inset-block-start: calc((1lh - var(--dbf-shortcut-symbol)) / 2);
+    }
+
+    @variant @max-shortcuts-symbol {
+      @apply shortcuts-stacked;
+
+      & dd {
+        padding-inline-start: var(--dbf-shortcut-indent);
+      }
+    }
+
+    /* In a narrow window long words need the whole width: a symbol stands before its word there, or above it. */
+    @variant max-narrow {
+      --dbf-shortcut-indent: 0px;
+
+      & .icon {
+        @apply static;
+      }
+    }
+  }
+
+  @media (forced-colors: active) {
+    .rich-text-editor-selection {
+      background-color: Highlight;
+      color: HighlightText;
+    }
+
+    /* Clear of the words and of the sign that follows them: a line right at both read like a letter, and a full stop
+       melted into it. */
+    .rich-text-editor-text [lang] {
+      margin-inline: var(--dbf-border-hairline);
+      padding-inline: var(--dbf-border-hairline);
+      outline: var(--dbf-border-hairline) solid CanvasText;
+    }
+  }
+}
+
+/* The list of keys where its columns have no room side by side: what somebody wants to do heads its keys. */
+@utility shortcuts-stacked {
+  & > div {
+    @apply block;
+  }
+
+  & > div + div {
+    @apply mt-2;
+  }
+
+  & dt {
+    @apply font-semibold;
+  }
+}

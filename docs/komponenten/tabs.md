@@ -108,7 +108,7 @@ Auf Papier stehen alle Abschnitte untereinander, und die Namen fehlen. Deshalb b
 | Taste | Wirkung |
 | --- | --- |
 | Tabulatortaste | Fokus auf den gewählten Tab, dann auf seinen Abschnitt und danach auf Links und Bedienelemente darin. Nur für die Links braucht Safari auf dem Mac eine [Einstellung für die Tabulatortaste](/komponenten/#web-tabulatortaste-in-safari-auf-dem-mac). |
-| Pfeiltaste nach rechts oder links | Wählt den Tab daneben und zeigt gleich seinen Abschnitt. Nach dem letzten Tab kommt wieder der erste. |
+| Pfeiltaste nach rechts oder links | Wählt den Tab daneben und zeigt gleich seinen Abschnitt. Nach dem letzten Tab kommt wieder der erste. Wer die Taste gedrückt hält, kommt nur einen Tab weiter. Sonst könnten Bilder in den Abschnitten schnell hintereinander aufblitzen. |
 | Pos1, Ende | Wählt den ersten oder den letzten Tab |
 | Eingabetaste oder Leertaste | Wählt den Tab mit dem Fokus. Meist ist er schon gewählt. |
 
@@ -160,7 +160,7 @@ Die Fläche der Tabs, die nicht gewählt sind, hebt sich mit 1,1&#8239;:&#8239;1
 
 ### Angestrebte Erfolgskriterien
 
-WCAG&nbsp;2.2: 1.3.1 Info und Beziehungen, 1.3.2 Bedeutungstragende Reihenfolge, 1.4.1 Benutzung von Farbe, 1.4.6 Kontrast (erhöht), 1.4.10 Umfluss, 1.4.11 Nicht-Text-Kontrast, 1.4.12 Textabstand, 2.1.1 Tastatur, 2.4.3 Fokus-Reihenfolge, 2.4.6 Überschriften und Beschriftungen, 2.4.7 Fokus sichtbar, 2.4.10 Abschnittsüberschriften, 2.4.13 Fokus-Aussehen, 2.5.3 Beschriftung im Namen, 2.5.5 Zielgröße (erweitert), 2.5.8 Zielgröße (Minimum), 3.2.1 Bei Fokus, 4.1.2 Name, Rolle, Wert.
+WCAG&nbsp;2.2: 1.3.1 Info und Beziehungen, 1.3.2 Bedeutungstragende Reihenfolge, 1.4.1 Benutzung von Farbe, 1.4.6 Kontrast (erhöht), 1.4.10 Umfluss, 1.4.11 Nicht-Text-Kontrast, 1.4.12 Textabstand, 2.1.1 Tastatur, 2.3.1 Grenzwert von dreimaligem Blitzen oder weniger, 2.4.3 Fokus-Reihenfolge, 2.4.6 Überschriften und Beschriftungen, 2.4.7 Fokus sichtbar, 2.4.10 Abschnittsüberschriften, 2.4.13 Fokus-Aussehen, 2.5.3 Beschriftung im Namen, 2.5.5 Zielgröße (erweitert), 2.5.8 Zielgröße (Minimum), 3.2.1 Bei Fokus, 4.1.2 Name, Rolle, Wert.
 
 ## Inhaltliche Richtlinien
 
@@ -240,7 +240,6 @@ for (const tabs of document.querySelectorAll('.tabs')) {
   let current = -1
   let place = null
   let end = null
-  let isHeld = false
   let isChoice = true
   let highest = Infinity
 
@@ -436,16 +435,13 @@ for (const tabs of document.querySelectorAll('.tabs')) {
 
   const choose = (event, index) => {
     event.preventDefault()
+    // Hält jemand die Taste gedrückt, zählt sie nur einmal.
+    // Sonst könnten Bilder in den Abschnitten aufblitzen.
+    if (event.repeat) return
     show(index)
     names[index].focus()
-    isHeld = event.repeat
-    if (!isHeld) writeAddress()
-  }
-  // Die Adresse nennt den gewählten Abschnitt. Wer eine Taste
-  // hält, kommt an vielen vorbei: Dann zählt der letzte.
-  const writeAddress = () => {
-    isHeld = false
-    const { hash } = names[current]
+    // Die Adresse nennt den gewählten Abschnitt.
+    const { hash } = names[index]
     history.replaceState(history.state, '', hash)
     startChoice()
   }
@@ -478,9 +474,6 @@ for (const tabs of document.querySelectorAll('.tabs')) {
     }[key]
     if (next === undefined) return
     choose(event, (next + count) % count)
-  })
-  list.addEventListener('keyup', () => {
-    if (isHeld) writeAddress()
   })
 
   // Die Suche des Browsers oder ein Link führt zu einem
@@ -677,6 +670,7 @@ Tabs innerhalb einer Seite gibt es unter iOS nicht. Apple empfiehlt stattdessen 
 - [Segmented Button](/komponenten/segmented-button){lang=en} – zeigt denselben Inhalt auf eine andere Art
 - [Navigation](/komponenten/navigation) – führt zu anderen Seiten
 - [Disclosure](/komponenten/disclosure){lang=en} – für einen einzelnen Bereich
+- [Ribbon](/komponenten/ribbon){lang=en} – hat Tabs, von denen jeder eine Toolbar zeigt
 - [Alle Komponenten](/komponenten/) – Übersicht mit dem Status jeder Komponente
 
 ## Quellen

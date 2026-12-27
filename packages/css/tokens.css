@@ -87,7 +87,9 @@
   --dbf-color-chart-6: #cc79a7;
   --dbf-color-chart-7: var(--dbf-color-brand-anthracite);
   --dbf-tint-backdrop: 0.72;
+  --dbf-tint-badge: 0.1;
   --dbf-tint-hover: 0.08;
+  --dbf-tint-selection: 0.2;
   --dbf-tint-stripe: 0.05;
   --dbf-icon-scale-default: 1.25;
   --dbf-icon-scale-inline: 1.125;
@@ -95,8 +97,19 @@
   --dbf-motion-duration-quick: 120ms;
   --dbf-motion-duration-moderate: 240ms;
   --dbf-motion-duration-segment: 90ms;
+  --dbf-motion-duration-without-script: 3000ms;
   --dbf-motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
   --dbf-motion-easing-exit: cubic-bezier(0.3, 0, 1, 1);
+  --dbf-ring-filled-0: 360;
+  --dbf-ring-filled-1: 331;
+  --dbf-ring-filled-2: 307;
+  --dbf-ring-filled-3: 269;
+  --dbf-ring-filled-4: 233.5;
+  --dbf-ring-filled-5: 209;
+  --dbf-ring-filled-6: 181;
+  --dbf-ring-filled-7: 152.5;
+  --dbf-ring-filled-8: 128;
+  --dbf-ring-filled-9: 90;
   --dbf-radius-none: 0rem;
   --dbf-radius-control: 0rem;
   --dbf-radius-dot: 999px;
@@ -139,6 +152,10 @@
   --dbf-layout-dialog: 32rem;
   --dbf-layout-data-table: 48rem;
   --dbf-layout-speech-foot: 1.375rem;
+  --dbf-layout-carousel-share: 0.88;
+  --dbf-layout-carousel-gap-share: 0.02;
+  --dbf-layout-picture-height-share: 0.7;
+  --dbf-layout-goal-ring-share: 1.6;
   --dbf-container-narrowest: 10rem;
   --dbf-container-tight: 12rem;
   --dbf-container-low: 24rem;
@@ -152,6 +169,9 @@
   --dbf-container-segments-symbol-two: 21rem;
   --dbf-container-segments-symbol-three: 31.5rem;
   --dbf-container-segments-symbol-four: 42rem;
+  --dbf-container-segments-short-two: 11.75rem;
+  --dbf-container-segments-short-three: 17.5rem;
+  --dbf-container-segments-short-four: 23.25rem;
   --dbf-container-toggle-symbol: 15rem;
   --dbf-container-code-bar: 28rem;
   --dbf-container-table-columns: 36rem;
@@ -160,6 +180,9 @@
   --dbf-container-tabs-three: 27rem;
   --dbf-container-tabs-four: 36rem;
   --dbf-container-pagination-row: 38rem;
+  --dbf-container-carousel-arrows: 30rem;
+  --dbf-container-carousel-row: 24rem;
+  --dbf-container-shortcuts-symbol: 22rem;
   --dbf-container-accordion-icons: 18rem;
   --dbf-container-cards-two: 38rem;
   --dbf-container-band-ring: 48rem;
@@ -168,6 +191,7 @@
   --dbf-control-choice: 1.5rem;
   --dbf-target-web: 2.75rem;
   --dbf-target-web-floor: 44px;
+  --dbf-target-gap-floor: 8px;
   --dbf-font-family-screen: Inter, "Inter Fallback", Arial, sans-serif;
   --dbf-font-family-print: Facit, Inter, Arial, sans-serif;
   --dbf-font-family-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;

@@ -87,12 +87,14 @@ export async function untilReady(page: Page): Promise<void> {
 /**
  * Waits until the scripts of a page of the manual have run once (`onMounted()` in Layout.vue). On a busy
  * device that is long after the browser calls the page loaded. Until then CSS alone shows that a navigation
- * is open, and programs that check a page, such as axe, take its entries for hidden.
+ * is open, and programs that check a page, such as axe, take its entries for hidden. An editor fetches its
+ * library before it takes the place of its text area.
  *
  * @param page - A page of the manual with its scripts, after it has loaded.
  */
 export async function untilScriptsHaveRun(page: Page): Promise<void> {
   await page.locator('html[data-code-copy]').waitFor({ state: 'attached' })
+  await expect(page.locator('main .rich-text-editor:not([data-has-script])')).toHaveCount(0)
 }
 
 /** For the body of a page of a test: its `<main>` scrolls and not the page itself, as in the frame of an app. */

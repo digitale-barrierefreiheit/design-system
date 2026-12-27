@@ -43,15 +43,17 @@ Ohne sichtbares Wort dürfen nur diese Symbole stehen:
 - Suchen, Drucken und Startseite: Lupe, Drucker und Haus kennen fast alle (siehe oben).
 - Schließen, aber nur oben in der Ecke eines Dialogs, eines Popovers oder einer Notice. An anderen Stellen steht das Wort daneben. In der Ecke ist das Kreuz seit Langem üblich. Unsere [Dialoge](/komponenten/dialog) haben es trotzdem nur als Variante, denn „Abbrechen“ sagt genauer, was passiert. Unsere [Popover](/komponenten/popover) haben nie ein Kreuz.
 - Abspielen und Pause in einem Video- oder Audioplayer.
+- „Zurück“ und „Weiter“ in einem [Carousel](/komponenten/carousel). Viele kennen die beiden Pfeile von anderen Websites. Ihr versteckter Name sagt, was kommt, zum Beispiel „Nächstes Foto“.
+- Symbole zum Bearbeiten von Texten, etwa „Fett“ und „Rückgängig“, aber nur in einer [Toolbar](/komponenten/toolbar) oder einem [Ribbon](/komponenten/ribbon). Viele kennen sie aus Textprogrammen. Alle acht stehen unter [Texte bearbeiten](#texte-bearbeiten).
 - Aufklappen am Ende eines [Dropdowns](/komponenten/dropdown). Einen versteckten Namen hat das Symbol dort nicht: Dass sich eine Liste öffnet, sagt das Auswahlfeld den Screenreadern selbst.
 - Aufklappen und Zuklappen hinter einem Titel, der etwas öffnet, und am Button eines Popovers. Auch dort sagt der Browser den Screenreadern selbst, ob der Bereich offen ist.
 - „Weiter“ zwischen den Stufen von [Breadcrumbs](/komponenten/breadcrumbs). Screenreader erfahren die Reihenfolge aus der Liste.
 - Die Pfeile neben den Namen der Spalten in einer [Data Table](/komponenten/data-table). Wie eine Spalte sortiert ist, steht für Screenreader im HTML.
 - Der Winkel vor den Titeln in einem [Tree](/komponenten/tree). Ob etwas offen ist, sagt der Browser den Screenreadern auch hier selbst.
 
-Alle anderen Symbole bekommen ein Wort, auch Teilen, Einstellungen, Merken, Filtern und „Mehr“. Eine Ausnahme ist der [Umschalter für den hellen und dunklen Modus](/marke/farben#schalter-fur-den-hellen-und-dunklen-modus) auf den Websites des Vereins: Dort stehen Sonne, Bildschirm und Mond ohne Wort. So passen alle drei Möglichkeiten in die Kopfzeile jeder Seite, und ein Klick genügt. Kleine Schilder (Tooltips) zeigen die Namen der drei Symbole, aber nicht auf Touchscreens. Das Symbol für das Menü steht immer mit dem Wort „Menü“. Für Apps gibt es eine kleine Ausnahme (siehe [In Apps](#in-apps)).
+Alle anderen Symbole bekommen ein Wort, auch Löschen, Teilen, Einstellungen, Merken, Filtern und „Mehr“. Eine Ausnahme ist der [Umschalter für den hellen und dunklen Modus](/marke/farben#schalter-fur-den-hellen-und-dunklen-modus) auf den Websites des Vereins: Dort stehen Sonne, Bildschirm und Mond ohne Wort. So passen alle drei Möglichkeiten in die Kopfzeile jeder Seite, und ein Klick genügt. Kleine Schilder (Tooltips) zeigen die Namen der drei Symbole, aber nicht auf Touchscreens. Das Symbol für das Menü steht immer mit dem Wort „Menü“. Für Apps gibt es eine kleine Ausnahme (siehe [In Apps](#in-apps)).
 
-<figure class="example"><div class="example-stage"><div class="actions"><button type="button" class="button-quiet"><span class="icon icon-close" aria-hidden="true"></span><span class="visually-hidden">Schließen</span></button><button type="button" class="button-quiet"><span class="icon icon-search" aria-hidden="true"></span><span class="visually-hidden">Suchen</span></button><button type="button" class="button-quiet"><span class="icon icon-print" aria-hidden="true"></span><span class="visually-hidden">Drucken</span></button><a class="button-quiet" href="/"><span class="icon icon-home" aria-hidden="true"></span><span class="visually-hidden">Startseite</span></a></div></div><figcaption class="example-caption">Vier Symbole, die ohne Wort stehen dürfen, jedes mit unsichtbarem Namen: Schließen, Suchen, Drucken, Startseite.</figcaption></figure>
+<figure class="example"><div class="example-stage"><div class="actions"><button type="button" class="button-quiet button-icon-only"><span class="icon icon-close" aria-hidden="true"></span><span class="visually-hidden">Schließen</span></button><button type="button" class="button-quiet button-icon-only"><span class="icon icon-search" aria-hidden="true"></span><span class="visually-hidden">Suchen</span></button><button type="button" class="button-quiet button-icon-only"><span class="icon icon-print" aria-hidden="true"></span><span class="visually-hidden">Drucken</span></button><a class="button-quiet button-icon-only" href="/"><span class="icon icon-home" aria-hidden="true"></span><span class="visually-hidden">Startseite</span></a></div></div><figcaption class="example-caption">Vier Symbole, die ohne Wort stehen dürfen, jedes mit unsichtbarem Namen: Schließen, Suchen, Drucken, Startseite.</figcaption></figure>
 
 Auch ein Symbol ohne Wort hat einen Namen. Keinen brauchen „Aufklappen“, „Zuklappen“ und das „Weiter“ in Breadcrumbs. Auch die Pfeile einer Data Table und die Winkel eines Trees brauchen keinen. Für alle anderen gilt:
 
@@ -78,9 +80,10 @@ Unter jeder Bedeutung steht ihre Klasse. Die Spalte „Form“ beschreibt, was d
 | <span class="icon icon-search" aria-hidden="true"></span> Suchen<br>`icon-search` | Lupe (`search`) | darf ohne Wort stehen |
 | <span class="icon icon-print" aria-hidden="true"></span> Drucken<br>`icon-print` | Drucker (`printer`) | darf ohne Wort stehen |
 | <span class="icon icon-home" aria-hidden="true"></span> Startseite<br>`icon-home` | Haus mit Tür (`home`) | darf ohne Wort stehen |
+| <span class="icon icon-delete" aria-hidden="true"></span> Löschen<br>`icon-delete` | Papierkorb mit Deckel (`trash`) | nur mit seinem Wort, denn es vernichtet Daten |
 | <span class="icon icon-menu" aria-hidden="true"></span> Menü<br>`icon-menu` | drei waagrechte Striche (`menu-2`) | nur mit dem Wort „Menü“. In der [Navigation](/komponenten/navigation) einer Website steht hinter dem Wort stattdessen das Symbol „Aufklappen“. |
-| <span class="icon icon-back" aria-hidden="true"></span> Zurück<br>`icon-back` | Winkel nach links (`chevron-left`) | folgt der Leserichtung, steht vor dem Wort |
-| <span class="icon icon-forward" aria-hidden="true"></span> Weiter<br>`icon-forward` | Winkel nach rechts (`chevron-right`) | folgt der Leserichtung, steht hinter dem Wort; auch der Pfeil des Aufrufs. In [Breadcrumbs](/komponenten/breadcrumbs) steht es zwischen den Stufen und vor der aktuellen Seite. In einem [Tree](/komponenten/tree) zeigt es einen geschlossenen Zweig an und steht vor dem Titel. |
+| <span class="icon icon-back" aria-hidden="true"></span> Zurück<br>`icon-back` | Winkel nach links (`chevron-left`) | folgt der Leserichtung, steht vor dem Wort. In einem [Carousel](/komponenten/carousel) steht es ohne Wort. |
+| <span class="icon icon-forward" aria-hidden="true"></span> Weiter<br>`icon-forward` | Winkel nach rechts (`chevron-right`) | folgt der Leserichtung, steht hinter dem Wort; auch der Pfeil des Aufrufs. In einem [Carousel](/komponenten/carousel) steht es ohne Wort. In [Breadcrumbs](/komponenten/breadcrumbs) steht es zwischen den Stufen und vor der aktuellen Seite. In einem [Tree](/komponenten/tree) zeigt es einen geschlossenen Zweig an und steht vor dem Titel. |
 | <span class="icon icon-expand" aria-hidden="true"></span> Aufklappen<br>`icon-expand` | Winkel nach unten (`chevron-down`) | steht am Ende eines [Dropdowns](/komponenten/dropdown), wo sich eine Liste öffnet, und hinter einem Titel, der einen Bereich darunter öffnet, etwa in einer [Disclosure](/komponenten/disclosure). In einem [Accordion](/komponenten/accordion) kann es auch am Ende der Zeile stehen. In einem [Tree](/komponenten/tree) zeigt es einen offenen Zweig an und steht vor dem Titel. |
 | <span class="icon icon-collapse" aria-hidden="true"></span> Zuklappen<br>`icon-collapse` | Winkel nach oben (`chevron-up`) | ersetzt „Aufklappen“ hinter einem Titel, solange der Bereich darunter offen ist |
 | <span class="icon icon-branch-closed" aria-hidden="true"></span> Zweig geschlossen<br>`icon-branch-closed` | gefülltes Dreieck, das nach rechts zeigt (eigenes) | folgt der Leserichtung, zeigt nur in einem [Tree mit Dreiecken](/komponenten/tree#mit-dreiecken) einen geschlossenen Zweig an. Wir raten von dieser Variante ab. |
@@ -94,6 +97,25 @@ Unter jeder Bedeutung steht ihre Klasse. Die Spalte „Form“ beschreibt, was d
 | <span class="icon icon-color-scheme-light" aria-hidden="true"></span> Hell<br>`icon-color-scheme-light` | Sonne mit acht Strahlen (`sun`) | nur im [Umschalter für den hellen und dunklen Modus](/marke/farben#schalter-fur-den-hellen-und-dunklen-modus), ohne Wort und mit Tooltip, noch nicht mit Menschen getestet |
 | <span class="icon icon-color-scheme-device" aria-hidden="true"></span> Wie dein Gerät<br>`icon-color-scheme-device` | Bildschirm auf einem Fuß (`device-desktop`) | nur in diesem Umschalter, ohne Wort und mit Tooltip, noch nicht mit Menschen getestet |
 | <span class="icon icon-color-scheme-dark" aria-hidden="true"></span> Dunkel<br>`icon-color-scheme-dark` | Mondsichel (`moon`) | nur in diesem Umschalter, ohne Wort und mit Tooltip, noch nicht mit Menschen getestet |
+
+</div>
+
+### Texte bearbeiten
+
+In einer Toolbar oder einem Ribbon dürfen diese acht Symbole ohne Wort stehen. Ein [Tooltip](/komponenten/tooltip) zeigt dort ihren Namen (siehe [Nur Symbole in einer Toolbar](/komponenten/toolbar#nur-symbole)). An allen anderen Stellen steht das Wort daneben.
+
+<div class="symbol-table">
+
+| Bedeutung | Form | Verwendung |
+| --- | --- | --- |
+| <span class="icon icon-undo" aria-hidden="true"></span> Rückgängig<br>`icon-undo` | Pfeil, der im Bogen nach links zurückführt (`arrow-back-up`) | folgt der Leserichtung; nimmt den letzten Schritt zurück |
+| <span class="icon icon-redo" aria-hidden="true"></span> Wiederholen<br>`icon-redo` | derselbe Pfeil, nach rechts (`arrow-forward-up`) | folgt der Leserichtung; holt zurück, was „Rückgängig“ gerade weggenommen hat |
+| <span class="icon icon-heading" aria-hidden="true"></span> Überschrift<br>`icon-heading` | der Buchstabe H (`heading`) | macht aus einem Absatz eine Überschrift |
+| <span class="icon icon-subheading" aria-hidden="true"></span> Unterüberschrift<br>`icon-subheading` | ein H und eine kleine 2 (`h-2`) | nur neben „Überschrift“ |
+| <span class="icon icon-bold" aria-hidden="true"></span> Fett<br>`icon-bold` | der Buchstabe B (`bold`) | B steht für das englische Wort <span lang="en">bold</span>, wie in vielen Texteditoren im Web |
+| <span class="icon icon-link" aria-hidden="true"></span> Verlinken<br>`icon-link` | zwei Glieder einer Kette (`link`) | fügt einen Link in einen Text ein. Vor oder hinter einem Link steht es nie. |
+| <span class="icon icon-list" aria-hidden="true"></span> Liste<br>`icon-list` | drei Punkte, neben jedem ein Strich (eigenes) | folgt der Leserichtung |
+| <span class="icon icon-list-numbered" aria-hidden="true"></span> Nummerierung<br>`icon-list-numbered` | die Ziffern 1 und 2 neben drei Strichen (`list-numbers`) | macht aus Absätzen eine nummerierte Liste |
 
 </div>
 
@@ -183,7 +205,7 @@ Die Symbole stecken im CSS-Paket. Du brauchst keine Bilddateien und kein JavaScr
     class="file-link-details">(PDF, 96&#8239;KB)</span></a>
 
 <!-- Nur Symbol: Der Name steht unsichtbar im Button. -->
-<button type="button" class="button-quiet">
+<button type="button" class="button-quiet button-icon-only">
   <span class="icon icon-close" aria-hidden="true"></span>
   <span class="visually-hidden">Schließen</span>
 </button>
@@ -218,7 +240,7 @@ In Komponenten setzt das CSS ein Symbol ohne eigenes Element, etwa vor das Wort,
 
 ## In Apps
 
-Für Aktionen, die es in jeder App gibt, nehmen Apps die Symbole des Systems: SF Symbols auf iOS und Material Symbols in der runden Form (Rounded) auf Android. Menschen kennen sie aus anderen Apps. Unsere eigenen Symbole kommen nur für unsere Bedeutungen dazu: die Arten der Notice, Angaben zur Barrierefreiheit und Symbole aus dem Logo. Auch die Bereiche in der [Navigation einer App](/komponenten/navigation) und die Antworten in einem [Segmented Button](/komponenten/segmented-button) tragen unsere Symbole. So hat dieselbe Sache auf der Website und in der App dasselbe Symbol.
+Für Aktionen, die es in jeder App gibt, nehmen Apps die Symbole des Systems: SF Symbols auf iOS und Material Symbols in der runden Form (Rounded) auf Android. Menschen kennen sie aus anderen Apps. Unsere eigenen Symbole kommen nur für unsere Bedeutungen dazu: die Arten der Notice, Angaben zur Barrierefreiheit und Symbole aus dem Logo. Auch die Bereiche in der [Navigation einer App](/komponenten/navigation), die Antworten in einem [Segmented Button](/komponenten/segmented-button) und die Buttons einer [Toolbar](/komponenten/toolbar) tragen unsere Symbole. So hat dieselbe Sache auf der Website und in der App dasselbe Symbol.
 
 | Aktion oder Zustand | Android (Material Symbols) | iOS (SF Symbols) |
 | --- | --- | --- |
@@ -312,11 +334,12 @@ So sind unsere Symbole gebaut:
 - Kreise mit Radius 9, Punkte als Strich der Länge null mit runden Enden;
 - die Farbe `currentColor`, also die Textfarbe.
 
-Drei Ausnahmen gibt es von dieser Bauweise:
+Vier Ausnahmen gibt es von dieser Bauweise:
 
 - „Gebärdensprache“ ist eine gefüllte Form ohne Strich. Das Symbol zeigt zehn Finger. Mit Strichen gezeichnet, würden die Finger ineinanderlaufen. Oben und unten reicht die Form eine halbe Einheit in den Rand. So sind die Finger etwas größer.
 - Das Häkchen in Bedienelementen hat einen Strich von 3 statt 2 Einheiten. So bleibt es auch in einer Checkbox von 24&#8239;px kräftig. Seine Enden sind rund wie bei allen Symbolen.
 - „Zweig geschlossen“ und „Zweig offen“ sind gefüllte Dreiecke ohne Strich, mit runden Ecken. Es gibt sie nur für den [Tree mit Dreiecken](/komponenten/tree#mit-dreiecken), von dem wir abraten.
+- Die Punkte im Symbol „Liste“ sind 3,25 statt 2 Einheiten groß. Kleinere Punkte fallen auf einem Button kaum auf, und dann sieht das Symbol aus wie „Menü“.
 
 <figure class="construction-drawing">
 <div class="construction-drawing-item">
@@ -356,7 +379,7 @@ Drei Ausnahmen gibt es von dieser Bauweise:
 </svg>
 <p>„Zweig offen“: dasselbe Dreieck, um ein Viertel gedreht.</p>
 </div>
-<figcaption>Die Ausnahmen auf demselben Raster.</figcaption>
+<figcaption>Die ersten drei Ausnahmen auf demselben Raster.</figcaption>
 </figure>
 
 Spitze Formen wie das Dreieck von „Achtung“ dürfen mit der halben Strichbreite in den Rand ragen, damit sie nicht kleiner wirken als ein Kreis. Ihr Pfad, die Mitte des Strichs, reicht nie in den Rand.

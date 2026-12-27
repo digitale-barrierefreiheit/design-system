@@ -455,6 +455,12 @@ const iconScales = appPrimitives.filter((token) => token.type === 'number' && to
 /** Shares of a color that a control mixes into its surface, as an opacity (`tint.*`). */
 const tints = appPrimitives.filter((token) => token.type === 'number' && token.path[0] === 'tint')
 
+/** Shares of a width or of a height, such as the part of a Carousel that one picture takes (`layout.*-share`). */
+const layoutShares = appPrimitives.filter((token) => token.type === 'number' && token.path[0] === 'layout')
+
+/** Angles from which none to nine segments of the logo's ring are filled (`ring.filled.*`, D-104). */
+const ringAngles = appPrimitives.filter((token) => token.type === 'number' && token.path[0] === 'ring').map((token) => token.value)
+
 const roleObject = (mode, format) =>
   colorTokens(roles[mode])
     .filter((token) => !webOnly(token))
@@ -511,6 +517,16 @@ ${iconScales.map((t) => `        const val ${identifier(t.path.slice(1))} = ${t.
     object Tint {
 ${tints.map((t) => `        const val ${identifier(t.path.slice(1))} = ${t.value}f`).join('\n')}
     }
+
+    /** Layout: the part of a width or of a height that something takes, such as a picture in a Carousel. */
+    object Layout {
+${layoutShares.map((t) => `        const val ${identifier(t.path.slice(1))} = ${t.value}f`).join('\n')}
+    }
+
+    /** The ring of a goal: the angle, clockwise from the top, from which a sweep up to 360 degrees fills none to nine segments. */
+    object Ring {
+        val filledFrom = listOf(${ringAngles.map((angle) => `${angle}f`).join(', ')})
+    }
 }
 `,
 )
@@ -561,6 +577,16 @@ ${iconScales.map((t) => `        public static let ${identifier(t.path.slice(1))
     /// Tints: the share of a color that a control mixes into its surface, as an opacity.
     public enum Tint {
 ${tints.map((t) => `        public static let ${identifier(t.path.slice(1))}: Double = ${t.value}`).join('\n')}
+    }
+
+    /// Layout: the part of a width or of a height that something takes, such as a picture in a Carousel.
+    public enum Layout {
+${layoutShares.map((t) => `        public static let ${identifier(t.path.slice(1))}: CGFloat = ${t.value}`).join('\n')}
+    }
+
+    /// The ring of a goal: the angle, clockwise from the top, from which a sweep up to 360 degrees fills none to nine segments.
+    public enum Ring {
+        public static let filledFrom: [Double] = [${ringAngles.join(', ')}]
     }
 }
 `,

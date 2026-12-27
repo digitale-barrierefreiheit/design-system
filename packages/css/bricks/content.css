@@ -68,8 +68,8 @@
     }
 
     /* What lies above the page, such as a dialog, is no part of the text: its margins say where it stands in the
-       window. */
-    & > * + :where(:not(dialog, [popover])) {
+       window. And a field right below a bar with buttons shares a frame with it. */
+    & > * + :where(:not(dialog, [popover], :is(.toolbar, .ribbon) + .field-input)) {
       @apply mt-5;
     }
 
@@ -117,14 +117,18 @@
       @apply mt-1;
     }
 
-    /* In a very narrow column the bullets stand right at the edge of the text. Numbers of two digits keep their
-       room. */
+    /* In a very narrow column the bullets stand right at the edge of the text. Numbers keep their room, those of two
+       digits need more of it, or they would stand in the margin. */
     & ul:not([class]) {
       @apply bullet-indent list-disc space-y-2;
     }
 
     & ol:not([class]) {
       @apply list-decimal ps-6 space-y-2;
+
+      &:has(> li:nth-child(10)) {
+        @apply ps-8;
+      }
     }
 
     & :is(ul, ol):not([class]) > li::marker {

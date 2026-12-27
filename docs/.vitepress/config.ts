@@ -4,9 +4,13 @@
  *
  * @module
  */
+import { appendFileSync, readFileSync } from 'node:fs'
+import { createRequire } from 'node:module'
+import { dirname, join } from 'node:path'
 import { defineConfig } from 'vitepress'
 import tailwindcss from '@tailwindcss/vite'
 import { CODE_THEME, recolor } from './code-colors.ts'
+import { pageScripts } from './page-scripts.ts'
 import { writeRedirects } from './redirects.ts'
 import { vueLibrary } from './vue-library.ts'
 import { adaptMediaQuery, showStoredColorSchemeEarly } from './theme/color-scheme.ts'
@@ -17,6 +21,23 @@ import { adaptMediaQuery, showStoredColorSchemeEarly } from './theme/color-schem
  * from actions/configure-pages; locally the manual is served at "/".
  */
 const base = `/${(process.env.DOCS_BASE ?? '').replace(/^\/+|\/+$/g, '')}/`.replace('//', '/')
+
+/** File of the build with the licences of all programs that the manual holds, for the page „Lizenzen“. */
+const LICENCES = 'licenses.txt'
+
+/**
+ * Adds the licence of Tailwind CSS to that file: Vite lists only what the scripts hold, and the style sheet begins with
+ * the rules that Tailwind CSS brings along.
+ *
+ * @param outDir - Folder of the build.
+ */
+function addLicenceOfStyles(outDir: string): void {
+  const { resolve } = createRequire(import.meta.url)
+  const about = resolve('tailwindcss/package.json')
+  const { name, version, license } = JSON.parse(readFileSync(about, 'utf8'))
+  const text = readFileSync(join(dirname(about), 'LICENSE'), 'utf8').trim()
+  appendFileSync(join(outDir, LICENCES), `\n## ${name} - ${version} (${license})\n\n${text}\n`)
+}
 
 /** Domain of the association: its websites and their subdomains are never "other websites". */
 const OWN_DOMAIN = 'digitale-barrierefreiheit.org'
@@ -127,9 +148,12 @@ const sidebar = [
       { text: 'Card', link: '/komponenten/card', lang: 'en' },
       { text: 'Notice', link: '/komponenten/notice', lang: 'en' },
       { text: 'Error Summary', link: '/komponenten/error-summary', lang: 'en' },
+      { text: 'Progress', link: '/komponenten/progress', lang: 'en' },
+      { text: 'Badge', link: '/komponenten/badge', lang: 'en' },
       { text: 'Disclosure', link: '/komponenten/disclosure', lang: 'en' },
       { text: 'Accordion', link: '/komponenten/accordion', lang: 'en' },
       { text: 'Tabs', link: '/komponenten/tabs' },
+      { text: 'Carousel', link: '/komponenten/carousel', lang: 'en' },
       { text: 'Dialog', link: '/komponenten/dialog' },
       { text: 'Tooltip', link: '/komponenten/tooltip' },
       { text: 'Callout', link: '/komponenten/callout', lang: 'en' },
@@ -139,6 +163,7 @@ const sidebar = [
       { text: 'Breadcrumbs', link: '/komponenten/breadcrumbs', lang: 'en' },
       { text: 'Pagination', link: '/komponenten/pagination', lang: 'en' },
       { text: 'Button', link: '/komponenten/button' },
+      { text: 'Toolbar', link: '/komponenten/toolbar' },
       { text: 'Text Field', link: '/komponenten/text-field', lang: 'en' },
       { text: 'Text Area', link: '/komponenten/text-area', lang: 'en' },
       { text: 'Switch', link: '/komponenten/switch', lang: 'en' },
@@ -148,6 +173,8 @@ const sidebar = [
       { text: 'Radio Button', link: '/komponenten/radio-button', lang: 'en' },
       { text: 'Dropdown', link: '/komponenten/dropdown' },
       { text: 'Selection List', link: '/komponenten/selection-list', lang: 'en' },
+      { text: 'Ribbon', link: '/komponenten/ribbon', lang: 'en' },
+      { text: 'Rich Text Editor', link: '/komponenten/rich-text-editor', lang: 'en' },
       { text: 'Data Table', link: '/komponenten/data-table', lang: 'en' },
       { text: 'Tree', link: '/komponenten/tree', lang: 'en' },
     ],
@@ -1199,9 +1226,13 @@ export default defineConfig({
     outline: 2,
   },
   vite: {
-    plugins: [tailwindcss()],
+    plugins: [tailwindcss(), pageScripts()],
+    build: { license: { fileName: LICENCES } },
     ...vueLibrary(),
   },
-  // Published addresses that have changed keep leading to their pages.
-  buildEnd: ({ outDir }) => writeRedirects(outDir, base),
+  buildEnd({ outDir }) {
+    // Published addresses that have changed keep leading to their pages.
+    writeRedirects(outDir, base)
+    addLicenceOfStyles(outDir)
+  },
 })

@@ -16,11 +16,17 @@
  * actions stay in view while the page scrolls below them, and whose check marks one engine gives back to other rows
  * after „Zurück“; and a Tree, whose angles and bars each engine
  * places on its own; and a Selection List, where the arrow keys pass what a search has taken away and „Zurück“
- * brings back what somebody has chosen. On 2026-12-22 an
- * Error Summary that a script inserts had the focus in WebKit 27 and stayed out of sight, the open list lost
- * its frame there as soon as it stood above its field, its check marks stood 3 px too high, because the
- * engine gives them a type of their own, the Tab key dropped the possibility with the focus, in five of 16
- * cases a long list ended exactly below a possibility, and the check mark had a hole at a scaling of 80 %.
+ * brings back what somebody has chosen; and Progress, whose bar each engine draws from parts of its own and whose
+ * ring stops after five seconds; and a sentence for screen readers, which has to come a moment after the change,
+ * because one engine reports all new words of one moment in an order of its own; and a Badge, whose underline, gap
+ * and line each engine places on its own; and a Toolbar, whose groups and segments wrap by the width that each
+ * engine gives their words and whose blocks share lines, which some engines round to whole pixels; and a Ribbon, whose names wrap by that width, too, and are open to their toolbar only
+ * in the last row, and from which people come back to their place in a long text, which some engines lose; and a Rich
+ * Text Editor, where each engine marks, writes, pastes and scrolls to the caret in ways of its own. On
+ * 2026-12-22 an Error Summary that a script inserts had the focus in WebKit 27 and stayed out of sight, the open
+ * list lost its frame there as soon as it stood above its field, its check marks stood 3 px too high, because the
+ * engine gives them a type of their own, the Tab key dropped the possibility with the focus, in five of 16 cases a
+ * long list ended exactly below a possibility, and the check mark had a hole at a scaling of 80 %.
  *
  * The tests run where these browsers are installed (`npx playwright install firefox webkit`) and are
  * skipped elsewhere, as in the workflow, which installs Chromium alone.
@@ -56,6 +62,17 @@ import {
   checkTooltipChanges,
   checkTooltipInDialog,
 } from './above-page'
+import {
+  checkBadgeInTable,
+  checkBadgePlace,
+  checkBadgeShape,
+  checkBarAtScalings,
+  checkEmptyCount,
+  checkLinesWithBadges,
+  checkLongBadge,
+  checkNameStaysTogether,
+  checkUnderlineAboveBadge,
+} from './badge'
 import { checkPaintedDash, checkPaintedMark } from './check-mark'
 import {
   checkActionsInPictures,
@@ -113,6 +130,7 @@ import {
   checkTopWithoutScript,
   TOP_TABLES,
 } from './data-table-top'
+import { checkActionsInToolbar, checkPrintedToolbar } from './data-table-toolbar'
 import {
   checkCutOffEntries,
   checkEdgeLines,
@@ -136,6 +154,67 @@ import {
   checkReturnedFocus,
 } from './notice-into-view'
 import { checkEnds, checkTab } from './open-list'
+import {
+  checkRibbonBlocks,
+  checkRibbonExample,
+  checkRibbonInLowWindow,
+  checkRibbonKeysElsewhere,
+  checkRibbonLongText,
+  checkRibbonOpening,
+  checkRibbonPlaces,
+  checkRibbonReturn,
+  checkRibbonScript,
+  checkRibbonWriting,
+} from './ribbon'
+import {
+  checkEditorAddresses,
+  checkEditorBar,
+  checkEditorBeforeScript,
+  checkEditorButtons,
+  checkEditorChoice,
+  checkEditorDictation,
+  checkEditorError,
+  checkEditorExample,
+  checkEditorField,
+  checkEditorForms,
+  checkEditorHeld,
+  checkEditorHeldByKeys,
+  checkEditorKinds,
+  checkEditorLinks,
+  checkEditorOldAddress,
+  checkEditorLists,
+  checkEditorNames,
+  checkEditorNumbers,
+  checkEditorOldText,
+  checkEditorPlace,
+  checkEditorReturn,
+  checkEditorSelection,
+  checkEditorShortcuts,
+  checkEditorUndo,
+  checkEditorWays,
+  checkEditorWriting,
+  checkTwoEditors,
+  LABELS,
+} from './rich-text-editor'
+import {
+  checkEditorLostPictures,
+  checkEditorOldParts,
+  checkEditorPastedAddresses,
+  checkEditorPasting,
+} from './rich-text-editor-paste'
+import {
+  checkEmptyRegion,
+  checkEndOfBar,
+  checkGoalBar,
+  checkGoalRing,
+  checkGoalWords,
+  checkLoadEvents,
+  checkLoadingSign,
+  checkOverlappingLoads,
+  checkProgressBar,
+  checkTurningRing,
+} from './progress'
+import { checkSaidLater, PLACES } from './said-later'
 import { openWithStyles, samples } from './samples'
 import {
   checkClearedList,
@@ -181,6 +260,35 @@ import { checkNotice } from './switch-notice'
 import { checkSymbolEdges } from './symbol-edges'
 import { checkTableRegions } from './table-regions'
 import {
+  checkArrowKeys,
+  checkBarWithoutScript,
+  checkByHand,
+  checkCarouselHeldKeys,
+  checkCarouselOnPaper,
+  checkCarouselSteps,
+  checkCarouselWithoutJavaScript,
+  checkFormats,
+  checkGliding,
+  checkHomeAndEnd,
+  checkPressAfterRest,
+  checkKeysElsewhere,
+  checkLinksInCaptions,
+  checkQuickClicks,
+  checkRoomForControls,
+  checkSaidPicture,
+  checkTurn,
+} from './carousel'
+import {
+  checkArrowPlaces,
+  checkArrowRing,
+  checkArrowsBeside,
+  checkCardsInView,
+  checkCardsWhole,
+  checkDots,
+  checkLargeCarousel,
+  checkRingBesideCards,
+} from './carousel-looks'
+import {
   checkTabKeys,
   checkTabsAddress,
   checkTabsBeforeScript,
@@ -191,6 +299,26 @@ import {
   checkTabsWidth,
   checkTextAboveTabs,
 } from './tabs'
+import { checkShortSegments } from './short-segments'
+import {
+  checkReasonInView,
+  checkReasonPlaces,
+  checkToolbarDictation,
+  checkToolbarExample,
+  checkToolbarReason,
+  checkToolbarRow,
+  checkToolbarSegments,
+  checkToolbarStandsStill,
+  checkToolbarWidths,
+  checkToolbarWriting,
+} from './toolbar'
+import {
+  checkNamesInBar,
+  checkSymbolsAlone,
+  checkToolbarBlocks,
+  checkToolbarFrame,
+  checkToolbarLooks,
+} from './toolbar-looks'
 import {
   checkBranches,
   checkCurrentEntry,
@@ -217,13 +345,20 @@ for (const engine of [firefox, webkit]) {
 
     let browser: Browser
     let page: Page
+    /** Errors that the scripts of the page throw. */
+    let errors: string[]
     test.beforeAll(async () => {
       browser = await engine.launch()
     })
     test.beforeEach(async ({ baseURL }) => {
       page = await browser.newPage({ baseURL, viewport: { width: 1280, height: 720 } })
+      errors = []
+      page.on('pageerror', ({ message }) => errors.push(message))
     })
-    test.afterEach(() => page.close())
+    test.afterEach(async () => {
+      await page.close()
+      expect(errors, 'errors of the scripts').toEqual([])
+    })
     test.afterAll(() => browser.close())
 
     test('an Error Summary that a script inserts takes the focus and comes into view', async () => {
@@ -715,6 +850,9 @@ for (const engine of [firefox, webkit]) {
         checkTopInView(page, table))
     test('the message of actions above the rows of a Data Table moves no button', () =>
       checkTopMessage(page))
+    test('a Toolbar with the actions of a Data Table shows its message outside of itself and fills no button', () =>
+      checkActionsInToolbar(page))
+    test('the Toolbar of a Data Table works as the page prints it', () => checkPrintedToolbar(page))
     test('nobody misses a row of a Data Table below its actions who pages with the keyboard', () => {
       test.skip(engine === webkit, 'Safari pages by the window, whatever `scroll-padding` says')
       return checkTopPaging(page)
@@ -777,6 +915,194 @@ for (const engine of [firefox, webkit]) {
     test('a title opens the branch of a Tree and closes it', () => checkBranches(page))
     test('a link into a closed branch opens it and shows its title', () =>
       checkLinkIntoBranch(page))
+    test('the loading sign comes after a second and says more after five', () =>
+      checkLoadingSign(page))
+    test('one loading sign stands for everything that loads in its place', () =>
+      checkOverlappingLoads(page))
+    test('the ring of the loading sign turns for five seconds, and not at all with less motion', () =>
+      checkTurningRing(page))
+    test('a region in which nothing loads takes no room', () => checkEmptyRegion(page))
+    test('the script of a list says when it is there, and gives up after 15 seconds', () =>
+      checkLoadEvents(page))
+    test('a bar is filled as far as its value says', () => checkProgressBar(page))
+    test('at the end of a bar the focus goes on to what stands in its place', () =>
+      checkEndOfBar(page))
+    test('the ring of a goal fills segment by segment', async ({ baseURL }) => {
+      const fine = await browser.newPage({ baseURL, deviceScaleFactor: 4 })
+      await checkGoalRing(fine)
+      await fine.close()
+    })
+    test('the bar of a goal is as full as the goal is near', () => checkGoalBar(page))
+
+    test('the words of a goal stay whole, at its bar and at its ring', () => checkGoalWords(page))
+
+    test('a badge stands right behind its name, and no line runs on to it', () =>
+      checkBadgePlace(page))
+    test('a name stays together while its badge goes to the next line', () =>
+      checkNameStaysTogether(page))
+    test('the whole underline of a name shows above a label on two lines', () =>
+      checkUnderlineAboveBadge(page))
+    test('the bar of an emphasized word is as high as its label at every scaling', ({ baseURL }) =>
+      checkBarAtScalings(browser, baseURL))
+    test('in a table the word of a badge stands below the words of its column', () =>
+      checkBadgeInTable(page))
+    test('an empty number shows nothing and keeps its room', () => checkEmptyCount(page))
+    test('a line with a badge is as high as every other one', () => checkLinesWithBadges(page))
+    test('a word stands on a square label, a number in a circle', () => checkBadgeShape(page))
+    test('a long label breaks inside a narrow window', () => checkLongBadge(page))
+
+    test('the buttons of a bar are equally high and stand in groups', () => checkToolbarRow(page))
+    test('whole groups wrap, and every button stays a target inside its bar', () =>
+      checkToolbarWidths(page))
+    test('the segments of a bar stand side by side where they have room', () =>
+      checkToolbarSegments(page))
+    test('single buttons, blocks and one frame have the measures and the ends of the page', () =>
+      checkToolbarLooks(page))
+    test('a symbol without a word stands in the middle of its button as people see it', () =>
+      checkSymbolsAlone(page))
+    test('in blocks every button keeps its target, its whole focus ring and its strong frame', () =>
+      checkToolbarBlocks(page))
+    test('in one frame every button keeps its whole focus ring, and segments stand clear of the line', () =>
+      checkToolbarFrame(page))
+    test('the name of a symbol in a bar goes while somebody writes and as a reason opens', () =>
+      checkNamesInBar(page))
+    test('segments with short words stand side by side on a phone', () => checkShortSegments(page))
+    test('a gray button keeps the focus, changes nothing and says why', () =>
+      checkToolbarReason(page))
+    test('the reason stands at its button and is as wide as its words', () =>
+      checkReasonPlaces(page))
+    test('the reason of a gray button shows at the top where the button is out of view', () =>
+      checkReasonInView(page))
+    test('whoever writes stays in the text while they click in the bar', () =>
+      checkToolbarWriting(page))
+    test('whoever dictates and names a button stays in the text, too', () =>
+      checkToolbarDictation(page))
+    test('people can try gray buttons on the page', () => checkToolbarExample(page))
+    test('nothing moves when something in a bar changes', () => checkToolbarStandsStill(page))
+    test('names, groups and buttons of a Ribbon begin on one line, and nothing moves when another tab opens', () =>
+      checkRibbonPlaces(page))
+    test('in blocks a group of a Ribbon begins with its name, and nothing moves when another tab opens', () =>
+      checkRibbonBlocks(page))
+    test('the open card of a Ribbon is open to its toolbar, and closed all around in an upper row', () =>
+      checkRibbonOpening(page))
+    test('the keys open a tab of a Ribbon at once, and three ways lead between the bar and its text', () =>
+      checkRibbonScript(page))
+    test('whoever comes back from the bar of a Ribbon finds their place in a long text', () =>
+      checkRibbonLongText(page))
+    test('whoever comes back to that text finds it also where the text or the window has changed', () =>
+      checkRibbonReturn(page))
+    test('the keys of a Ribbon leave a dialog and all other combinations alone', () =>
+      checkRibbonKeysElsewhere(page))
+    test('in a very low window a tab with the focus shows its first buttons, too', () =>
+      checkRibbonInLowWindow(page))
+    test('whoever writes stays in the text while they click in the bar of a Ribbon', () =>
+      checkRibbonWriting(page))
+    test('people can try a Ribbon on the page, and the recipe stays in its place', () =>
+      checkRibbonExample(page))
+    test('an editor takes the place of its text area, with its name and its state', () =>
+      checkEditorField(page))
+    test('every button of an editor does what its page says, and „Rückgängig“ says what has changed', () =>
+      checkEditorButtons(page))
+    test('in an editor one kind of paragraph takes the place of another', () =>
+      checkEditorKinds(page))
+    test('„Rückgängig“ in an editor leads to what it has changed and says what stands there', () =>
+      checkEditorUndo(page))
+    test('„Rückgängig“ in an editor stays under the pointer, and what has changed shows below', () =>
+      checkEditorHeld(page))
+    test('„Rückgängig“ in an editor keeps its place for people who press it with a key', () =>
+      checkEditorHeldByKeys(page))
+    test('each marked paragraph of an editor becomes an entry of one list', () =>
+      checkEditorLists(page))
+    test('marked words of an editor stay marked while people go to its buttons', () =>
+      checkEditorSelection(page))
+    test('whoever dictates and names a button of an editor stays in the text', () =>
+      checkEditorDictation(page))
+    test('the keys of an editor do what its buttons do, and no others do anything', () =>
+      checkEditorShortcuts(page))
+    test('the Tab key leaves the text of an editor, and three ways lead between it and the bar', () =>
+      checkEditorWays(page))
+    test('in an editor nothing turns into something else while people write', () =>
+      checkEditorWriting(page))
+    test('the dialog of an editor makes, changes and removes a link', () => checkEditorLinks(page))
+    test('a new address of a link takes the place of the old one in an editor', () =>
+      checkEditorOldAddress(page))
+    test('an address that somebody types into the dialog of an editor is completed', () =>
+      checkEditorAddresses(page))
+    test('two editors share one dialog', () => checkTwoEditors(page))
+    test('what people paste into an editor keeps its meaning and nothing else', () =>
+      checkEditorPasting(page))
+    test('an address that somebody pastes into an editor becomes a link or makes one', () =>
+      checkEditorPastedAddresses(page))
+    test('a picture stays out of an editor, says so and changes nothing', () =>
+      checkEditorLostPictures(page))
+    test('the bar of an editor stays in view where it leaves room, and never covers the caret', () =>
+      checkEditorBar(page))
+    test('the link of an Error Summary leads into the text of an editor', () =>
+      checkEditorError(page))
+    test('after „Zurück“ the text of an editor is there again', () => checkEditorReturn(page))
+    test('nobody sees HTML before the script of an editor comes', () =>
+      checkEditorBeforeScript(page))
+    test('an older text says in an editor what it would lose, and stays as it is until then', () =>
+      checkEditorOldText(page))
+    test('an older text loses no word in an editor', () => checkEditorOldParts(page))
+    test('a script of the website marks a place in the text of an editor', () =>
+      checkEditorPlace(page))
+    test('the numbers of a long list stand inside the text of an editor', () =>
+      checkEditorNumbers(page))
+    for (const labels of LABELS)
+      test(`an editor does the same in every form of its bar, and names every symbol, ${labels}`, () =>
+        checkEditorForms(page, labels))
+    test('one key leads to the symbols of an editor and back, and a click on their names leaves the marked words', () =>
+      checkEditorNames(page))
+    test('people can try an editor on the page', () => checkEditorExample(page))
+    test('people choose the form of its bar there, and get what the pages print for it', () =>
+      checkEditorChoice(page))
+    for (const [what, place] of Object.entries(PLACES))
+      test(`screen readers hear a moment after the change ${what}`, () =>
+        checkSaidLater(page, place))
+    test('a click in a Carousel leads one content on, and its controls stay where they are', () =>
+      checkCarouselSteps(page))
+    test('three quick clicks lead three contents on', () => checkQuickClicks(page))
+    test('a held key leads one content on', () => checkCarouselHeldKeys(page))
+    test('the arrow keys move a Carousel, also from right to left', () => checkArrowKeys(page))
+    test('a press counts from the content before it, also just after the list has come to rest', () =>
+      checkPressAfterRest(page))
+    test('Home and End lead to the first and to the last content at once', () =>
+      checkHomeAndEnd(page))
+    test('keys elsewhere on a Carousel stay those of the browser', () => checkKeysElsewhere(page))
+    test('dots and number follow whoever moves a Carousel by hand', () => checkByHand(page))
+    test('screen readers hear number and picture or title after a click', () =>
+      checkSaidPicture(page))
+    test('the content in front stays when somebody turns a phone', () => checkTurn(page))
+    test('the pictures of a Carousel keep their format, and beside words the next one shows', () =>
+      checkFormats(page))
+    test('the Tab key brings a link of a caption or a Card into view', () =>
+      checkLinksInCaptions(page))
+    test('the controls of a Carousel have their room before the script runs', () =>
+      checkRoomForControls(page))
+    test('the bar of a Carousel shows where its script never arrives', () =>
+      checkBarWithoutScript(page))
+    test('without JavaScript the pictures move by themselves', ({ baseURL }) =>
+      checkCarouselWithoutJavaScript(browser, baseURL))
+    test('a Carousel glides, and with less motion the next content is there at once', () =>
+      checkGliding(page))
+    test('paper shows all contents of a Carousel in two columns', () => checkCarouselOnPaper(page))
+    test('the arrows of a Carousel stand on the picture, or below it in a narrow one', () =>
+      checkArrowPlaces(page))
+    test('arrows beside the pictures of a Carousel cover nothing of them', () =>
+      checkArrowsBeside(page))
+    test('one, two or three Cards of a Carousel show, and three that fit need no arrows', () =>
+      checkCardsInView(page))
+    test('the focus ring of a Carousel with Cards is clear of both arrows', () =>
+      checkRingBesideCards(page))
+    test('in a contrast theme the focus ring of an arrow shows on every picture', () =>
+      checkArrowRing(page))
+    test('a Card of a Carousel has room for its shadow and is a target as a whole', () =>
+      checkCardsWhole(page))
+    test('with text of 200 % arrows, dots and words of a Carousel stay whole', () =>
+      checkLargeCarousel(page))
+    test('the dot of the picture in view is a filled circle', () => checkDots(page))
+
     test('the angles of a Tree point at the words or down', async ({ baseURL }) => {
       test.slow() // 72 screenshots, which take longer on a busy computer
       const fine = await browser.newPage({ baseURL, deviceScaleFactor: 4 })

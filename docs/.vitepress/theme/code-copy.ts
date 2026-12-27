@@ -24,8 +24,10 @@ let pendingMessage: ReturnType<typeof setTimeout> | undefined
 
 /**
  * Says something in the status line of the page, which screen readers read out politely. The line
- * is emptied first, so that the same message is read again after a second copy; a message still
- * waiting gives way, so that two quick copies say it once.
+ * is emptied first, so that the same message is read again after a second copy, and the message
+ * comes a moment after the visible „Kopiert“, because Orca 48 in Firefox leaves out one that comes
+ * together with other new words. A message still waiting gives way, so that two quick copies say it
+ * once.
  *
  * @param message - The sentences to say.
  */
@@ -36,7 +38,7 @@ function announce(message: string): void {
   status.textContent = ''
   pendingMessage = setTimeout(() => {
     status.textContent = message
-  }, 100)
+  }, 150)
 }
 
 /**

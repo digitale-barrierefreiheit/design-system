@@ -4,7 +4,6 @@ title: Über dieses Design-System
 ---
 
 <section class="section page-content home-intro">
-  <p class="kicker">Design-System von Digitale Barrierefreiheit e.V.</p>
   <h1>So sieht es aus, wenn wir <span class="key-phrase">digitaler Inklusion eine Stimme</span> geben.</h1>
   <p class="lead">Dieses Handbuch beschreibt, wie unser Verein auftritt: auf Papier, am Bildschirm, in Videos, in sozialen Medien und in unserer App. Es ist für alle, die für uns gestalten, schreiben oder entwickeln – ob Mitglied, Agentur oder Druckerei.</p>
   <p class="lead">Kommunikation beginnt mit Haltung und Prinzipien.</p>

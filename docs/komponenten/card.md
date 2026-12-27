@@ -17,7 +17,8 @@ Status: Entwurf. Regeln und Schnittstellen können sich noch ändern.
 
 - Betonte Cards nimmst du für gleichrangige Punkte, die eine Seite hervorhebt und die man auf einen Blick erfassen soll. Sind sie Teile eines Ganzen, verbindest du die Cards, wie die vier Wege, auf denen der Verein seine Vision verfolgt. Steht jeder Punkt für sich, stellst du die Cards mit Abstand, wie die Gründe gegen Overlay-Tools.
 - Schlichte Cards nimmst du, wenn eine Seite zu anderen Seiten führt, etwa zu Artikeln im Bereich „Wissenswertes“ der Website. Jede Card stellt ihr Ziel in ein bis drei Sätzen vor. Ohne Link zeigen schlichte Cards gleichrangige Inhalte, die nicht so stark hervortreten sollen wie betonte Cards.
-- Eine Liste hat zwei bis sechs Cards, jede mit einem Titel und ein bis drei Sätzen.
+- Eine Liste hat zwei bis sechs Cards, jede mit einem Titel und ein bis drei Sätzen. In einem Carousel dürfen es sieben sein.
+- Ist auf einer Seite wenig Platz, etwa für die nächsten Termine, können schlichte Cards auch in einem Carousel stehen (siehe [Cards in einem Carousel](/komponenten/carousel#cards)). Cards, die man vergleichen soll, stehen immer in einer Liste.
 
 ## Wann nicht verwenden
 
@@ -351,7 +352,7 @@ defineSlots<{
 | Name | Art | Typ | Standard | Beschreibung |
 | --- | --- | --- | --- | --- |
 | `joined` | Prop von `DbfCardList` | `boolean` | `false` | Verbindet betonte Cards zu einer Fläche, ohne Schatten. Nur mit betonten Cards. |
-| `default` | Slot von `DbfCardList` | – | – | Zwei bis sechs `DbfCard` |
+| `default` | Slot von `DbfCardList` | – | – | Zwei bis sechs `DbfCard`. Eine `DbfCard` ohne `emphasis` darf auch in einem `DbfCarousel` stehen. |
 | `headingLevel` | Prop | `2 \| 3 \| 4` | – | Pflicht. Ebene des Titels, eine Ebene unter der Überschrift über der Liste |
 | `emphasis` | Prop | `boolean` | `false` | Macht die Card zur betonten Card. Ohne `emphasis` ist sie eine schlichte Card. |
 | `to` | Prop | `string` | – | Nur ohne `emphasis`: Die Card führt zu diesem Ziel, ihr Titel wird ein `DbfLink`. Ohne `to` informiert sie nur. |
@@ -495,6 +496,7 @@ Mehr zu Tokens und Farbrollen auf der Seite [Design-Tokens](/digital/tokens).
 
 - [Link](/komponenten/link) – der Titel einer Card, die zu einer anderen Seite führt, ist ein Link, mit allen Regeln für Links
 - [Verzeichnis](/digital/bausteine#verzeichnis-entry-list) – viele Links mit einer kurzen Beschreibung, ruhiger als Cards
+- [Carousel](/komponenten/carousel){lang=en} – zeigt Bilder oder schlichte Cards nacheinander an derselben Stelle
 - [Schritte](/digital/bausteine#schritte-steps) – für Abläufe, deren Reihenfolge zählt
 - [Band](/digital/bausteine#band-band-band-calm-band-emphasis-band-without-ring) – für eine einzelne Botschaft mit Aufruf
 - [Alle Komponenten](/komponenten/) – Übersicht mit dem Status jeder Komponente

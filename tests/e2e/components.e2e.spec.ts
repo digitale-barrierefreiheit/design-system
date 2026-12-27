@@ -5,13 +5,26 @@
  * page names is one that the library has; Vue would write any other into the page as an element that does
  * nothing.
  *
- * Only links and controls listen for clicks on themselves. NVDA says „anklickbar“ before every text in any
- * other element that does, such as the stage of an example, and TalkBack may stop at it.
+ * The scripts that the pages print for websites without Vue stand in one file, which such a website loads on every page,
+ * also on those that have none of these components: there they report nothing and take no key and no click from anybody.
+ *
+ * Only links and controls, also the text of an editor, listen for clicks on themselves. NVDA says „anklickbar“ before
+ * every text in any other element that does, such as the stage of an example, and TalkBack may stop at it.
  *
  * @module
  */
+import { readdirSync } from 'node:fs'
 import { expect, test } from '@playwright/test'
+import { bundled } from './bundled-scripts'
 import { ROUTES } from './routes'
+import { openWithStyles, samples, untilScriptsHaveRun } from './samples'
+
+/** Every page that can print a script, as `samples()` takes it. */
+const PAGES = ['digital', 'komponenten'].flatMap((folder) =>
+  readdirSync(new URL(`../../docs/${folder}/`, import.meta.url))
+    .filter((name) => name.endsWith('.md'))
+    .map((name) => `${folder}/${name.replace(/\.md$/, '')}`),
+)
 
 test('every page starts as the build has written it, with every component that it names', async ({
   page,
@@ -37,6 +50,61 @@ test('every page starts as the build has written it, with every component that i
   expect(said, 'messages of the browser').toEqual([])
 })
 
+test('the printed scripts leave a page alone that has none of their components', async ({
+  page,
+}) => {
+  const said: string[] = []
+  page.on('console', (message) => said.push(`${message.type()}: ${message.text()}`))
+  page.on('pageerror', (error) => said.push(error.message))
+  const scripts = PAGES.filter((name) => samples(name, 'js').length)
+  expect(scripts.length).toBeGreaterThan(15)
+  await openWithStyles(
+    page,
+    `<main style="min-height: 3000px">
+      <p><a href="#ende">Link</a></p>
+      <form action="/" onsubmit="event.preventDefault()">
+        <label>Name <input type="text"></label>
+        <label><input type="checkbox"> Newsletter</label>
+        <label><input type="radio" name="tag" checked> Montag</label>
+        <label><input type="radio" name="tag"> Dienstag</label>
+        <label>Ort <select><option>Nürnberg</option><option>Fürth</option></select></label>
+        <label>Nachricht <textarea></textarea></label>
+        <button type="button">Weiter</button>
+        <button type="reset">Leeren</button>
+        <button type="submit">Senden</button>
+      </form>
+      <details><summary>Mehr</summary><p id="ende">Text</p></details>
+      <table><tbody><tr><td>Zelle</td></tr></tbody></table>
+    </main><script>${await bundled(...scripts.map((name) => `../${name}`))}</script>`,
+  )
+  // The last listener of all: what a script has taken for itself shows there.
+  await page.evaluate(() => {
+    const taken: string[] = []
+    Object.assign(window, { taken })
+    for (const type of ['keydown', 'mousedown', 'click'])
+      addEventListener(type, (event) => {
+        const { key = '' } = event as KeyboardEvent
+        if (event.defaultPrevented)
+          taken.push(`${type} ${key} on ${(event.target as Element).outerHTML}`)
+      })
+  })
+  const controls = page.locator('main :is(a, input, select, textarea, button, summary)')
+  for (const control of await controls.all()) {
+    await control.focus()
+    for (const key of ['ArrowDown', 'ArrowRight', 'Home', 'End', 'a', 'Alt+F10', 'Escape', 'Enter'])
+      await page.keyboard.press(key)
+    await control.click()
+    await page.keyboard.press('Escape')
+  }
+  await page.getByText('Zelle').click()
+  await page.evaluate(() => scrollTo({ top: 1500, behavior: 'instant' }))
+  await page.setViewportSize({ width: 390, height: 600 })
+  await page.emulateMedia({ media: 'print' })
+  await page.evaluate(() => new Promise(requestAnimationFrame))
+  expect(await page.evaluate('taken'), 'keys and clicks').toEqual([])
+  expect(said, 'messages of the browser').toEqual([])
+})
+
 test('a notice stands on the page or on the calm band, where its text takes the color of the page', async ({
   page,
 }) => {
@@ -57,6 +125,7 @@ test('nothing but links and controls listens for clicks on itself', async ({ pag
   for (const route of ROUTES) {
     await page.goto(route)
     await expect(page.locator('.manual-header .color-scheme'), route).toHaveClass(/is-ready/)
+    await untilScriptsHaveRun(page)
     const { result } = await cdp.send('Runtime.evaluate', { expression: 'document.body' })
     const { listeners } = await cdp.send('DOMDebugger.getEventListeners', {
       objectId: result.objectId!,
@@ -65,8 +134,10 @@ test('nothing but links and controls listens for clicks on itself', async ({ pag
     for (const { type, backendNodeId } of listeners) {
       if (!['click', 'mousedown', 'mouseup'].includes(type)) continue
       const { node } = await cdp.send('DOM.describeNode', { backendNodeId })
-      if (/^(a|button|input|label|select|summary|textarea)$/i.test(node.nodeName)) controls += 1
-      else others.push(`${route}: ${type} on ${node.localName} ${node.attributes?.join(' ')}`)
+      const attributes = node.attributes?.join(' ') ?? ''
+      const isControl = /^(a|button|input|label|select|summary|textarea)$/i.test(node.nodeName)
+      if (isControl || /\brole textbox\b/.test(attributes)) controls += 1
+      else others.push(`${route}: ${type} on ${node.localName} ${attributes}`)
     }
   }
   expect(controls).toBeGreaterThan(0)

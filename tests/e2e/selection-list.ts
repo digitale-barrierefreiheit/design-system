@@ -548,7 +548,7 @@ export async function checkListAfterReturn(page: Page): Promise<void> {
 }
 
 /**
- * Clears the form around a list with a button beside „Weiter“, as „Eingaben löschen“ on the page of the Button.
+ * Clears the form around a list with a button beside „Weiter“, as many websites have it although we advise against it.
  *
  * @param page - A page that `openList()` has opened.
  */

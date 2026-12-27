@@ -86,6 +86,7 @@ Eine Notice bleibt stehen, bis ihr Anlass vorbei ist. Eine Notice der Art „Feh
 ### Dunkler Modus, Kontrastmodi und Druck
 
 - Im dunklen Modus ist die Fläche dunkelgrau und leicht in der Farbe der Leiste getönt. Leiste und Symbol nehmen die hellen Statusfarben, etwa Rot 300, bei „Wichtig“ das Gelb des Logos.
+- Hat jemand auf dem Gerät mehr Kontrast eingestellt, bekommt die Notice rundherum einen dünnen Rahmen in der Farbe ihrer Leiste. Denn die blasse Fläche der Notice hebt sich kaum von der Seite ab. Der Rahmen zeigt, wo die Notice endet (siehe [Farben mit mehr Kontrast](/marke/farben#mehr-kontrast)).
 - In den Kontrastmodi von Windows entfällt die Fläche. Ein Rahmen in der Systemfarbe hält die Notice zusammen, Leiste und Symbol erscheinen in der Systemtextfarbe. Das Wort sagt weiterhin, um welche Art es geht.
 - Im Druck bleiben Fläche, Leiste und Symbol erhalten, denn sie tragen Bedeutung. Eine Notice wird nie über zwei Seiten getrennt.
 
@@ -103,9 +104,12 @@ Dann ist sie normaler Inhalt und braucht keine ARIA-Rolle (`role`). Steht sie f�
 
 Dann muss der Screenreader sie vorlesen, ohne dass jemand danach sucht:
 
-- Fehler, die sofort Aufmerksamkeit brauchen, stehen in einem Bereich mit `role="alert"`. Der Screenreader unterbricht dafür, was er gerade vorliest.
-- Alle anderen Notices stehen in einem Bereich mit `role="status"`. Der Screenreader liest sie vor, sobald er fertig ist.
-- Der Bereich steht schon beim Laden leer im HTML. Das Skript schreibt die Notice erst hinein, wenn sie gebraucht wird. Fügt das Skript den Bereich zusammen mit der Notice ein, lesen manche Screenreader sie nicht vor.
+- Fehler, die sofort Aufmerksamkeit brauchen, stehen in einem Bereich mit `aria-live="assertive"`. Manche Screenreader unterbrechen dafür, was sie gerade vorlesen. Andere lesen den Fehler in der nächsten Pause vor.
+- Alle anderen Notices stehen in einem Bereich mit `aria-live="polite"`. Der Screenreader liest sie vor, sobald er fertig ist.
+- Der Bereich steht schon beim Laden leer im HTML und bleibt dort, auch wenn die Notice wieder verschwindet. Das Skript schreibt die Notice erst hinein, wenn sie gebraucht wird. Fügt das Skript den Bereich zusammen mit der Notice ein, lesen manche Screenreader sie nicht vor.
+- Das Skript ersetzt immer den ganzen Inhalt des Bereichs. Ändert es nur einen Teil, liest ein Screenreader vielleicht auch nur diesen Teil vor.
+- Der Bereich bekommt keine Rolle, obwohl viele Websites `role="alert"` und `role="status"` dafür nehmen. Mit `aria-live` liest auch Orca, der Screenreader von Linux, die ganze Notice vor. In `role="alert"` überging er sie in Firefox, und in `role="status"` las er in Chrome oft nur einen Teil (nachgeprüft im Dezember 2026 mit Version&nbsp;48).
+- Manchmal schreibt ein Skript nur einen einzelnen Satz, und zwar in eine unsichtbare Zeile mit `role="status"`, zum Beispiel „Sortiert nach Datum, aufsteigend“. Ändert das Skript dabei noch anderen Text auf der Seite, schreibt es den Satz erst 150&#8239;ms später. Sonst lesen manche Screenreader diesen Satz nicht vor, zum Beispiel Orca&nbsp;48 mit Firefox (nachgeprüft im Dezember 2026).
 - Der Fokus bleibt, wo er ist. Wer gerade tippt, wird nicht herausgerissen. Eine Ausnahme gibt es, wenn der Button verschwindet, auf dem der Fokus steht (siehe [Rückgängig machen](#rückgängig-machen)).
 - Löst jemand die Aktion in einem [Dialog](/komponenten/dialog) aus, der danach offen bleibt, steht der Bereich in diesem Dialog (siehe [Wo eine Notice stehen darf](#wo-eine-notice-stehen-darf)).
 - Schließt sich der Dialog, steht die Notice unter dem Button, der ihn geöffnet hat. Schreib sie erst nach dem Schließen in ihren Bereich.
@@ -209,7 +213,7 @@ function returnFocus(notice) {
 }
 ```
 
-Schreib die Notice in ihren Bereich (`role="status"` oder `role="alert"`) und übergib sie danach an `scrollToNotice()`. Erscheint eine Notice von selbst, rufst du die Funktion nicht auf. Hat die Notice einen Button für einen neuen Versuch, brauchst du außerdem `returnFocus()` (siehe [Der nächste Versuch](#der-nächste-versuch)).
+Schreib die Notice in ihren Bereich mit `aria-live` und übergib sie danach an `scrollToNotice()`. Erscheint eine Notice von selbst, rufst du die Funktion nicht auf. Hat die Notice einen Button für einen neuen Versuch, brauchst du außerdem `returnFocus()` (siehe [Der nächste Versuch](#der-nächste-versuch)).
 
 So findet das Skript den Button oder das Feld:
 
@@ -244,7 +248,7 @@ Dort schaut man gerade hin, und mit der Tastatur ist man schnell beim nächsten 
 
 - Mit dem Eintrag verschwindet der Button, auf dem der Fokus steht. Deshalb geht der Fokus auf den Titel der Notice. Screenreader lesen den Titel dann vor, auch ohne eine Rolle (`role`).
 - Der Titel ist eine Überschrift mit `tabindex="-1"`, eine Ebene unter der Überschrift der Liste.
-- Hat jemand den Fokus inzwischen woandershin bewegt, bleibt er dort. Damit Screenreader den Titel trotzdem vorlesen, schreibt das Skript ihn dann in eine leere, versteckte Zeile mit `role="status"`.
+- Hat jemand den Fokus inzwischen woandershin bewegt, bleibt er dort. Damit Screenreader den Titel trotzdem vorlesen, schreibt das Skript ihn dann in eine leere, unsichtbare Zeile mit `role="status"`.
 - Die Notice bleibt stehen, solange die Seite offen ist. Löscht jemand noch mehr Einträge, bleibt jede Notice an ihrer Stelle. So lässt sich auch das erste Löschen noch rückgängig machen.
 - Hat jemand in einer Data Table mehrere Zeilen auf einmal gelöscht, steht eine einzige Notice an der Stelle der ersten (siehe [Data Table nach dem Löschen](/komponenten/data-table#nach-dem-loschen)).
 - Die Notice sagt auch, wo das Gelöschte jetzt liegt und wie lange. Denn beim nächsten Besuch steht sie nicht mehr in der Liste.
@@ -252,7 +256,7 @@ Dort schaut man gerade hin, und mit der Tastatur ist man schnell beim nächsten 
 - Klicks in den ersten 0,5&nbsp;Sekunden nach dem Löschen oder Zurückholen zählen nicht. Sonst trifft der zweite Klick eines Doppelklicks, was inzwischen unter dem Zeiger liegt, etwa „Rückgängig machen“ oder einen anderen Eintrag.
 - Wer die Eingabetaste gedrückt hält, löst nur einmal etwas aus. Sonst öffnen manche Browser nach „Rückgängig machen“ sofort den Eintrag, auf dem dann der Fokus steht.
 
-So sieht der Eintrag nach dem Löschen aus. Die versteckte Zeile hinter der Liste steht schon beim Laden leer im HTML:
+So sieht der Eintrag nach dem Löschen aus. Die unsichtbare Zeile hinter der Liste steht schon beim Laden leer im HTML:
 
 ```html
 <ul role="list">
@@ -295,17 +299,24 @@ function replaceWithNotice(entry, notice) {
   replace(notice)
   const title = notice.querySelector('.notice-title')
   const line = document.querySelector('#geloescht')
+  let timer
   if (isHere) {
     title.focus({ preventScroll: true })
     scrollToNotice(notice)
   } else {
     // Wer schon woanders ist, behält den Fokus dort.
-    // Screenreader lesen die Zeile trotzdem vor.
-    line.textContent = title.textContent
+    // Screenreader lesen dann die Zeile vor. Der Satz kommt
+    // etwas später als die Notice, sonst lesen ihn manche
+    // nicht vor.
+    line.textContent = ''
+    timer = setTimeout(() => {
+      line.textContent = title.textContent
+    }, 150)
   }
 
   const undo = notice.querySelector('.actions button')
   undo.addEventListener('click', () => {
+    clearTimeout(timer)
     line.textContent = ''
     replace(...parts)
     entry.querySelector('a, [tabindex]').focus()
@@ -404,8 +415,8 @@ WCAG&nbsp;2.2: 1.3.1 Info und Beziehungen, 1.4.1 Benutzung von Farbe, 1.4.6 Kont
 | Eine Notice, die drei Fehler zusammenfasst | Drei Notices übereinander |
 | Die Notice bleibt stehen, bis der Fehler behoben ist oder jemand es noch einmal versucht | Die Notice verschwindet nach fünf Sekunden |
 | Nach einer Aktion scrollt die Seite zur Notice | Die Notice erscheint unterhalb des Fensters, und niemand sieht sie |
-| Ein leerer Bereich mit `role="status"` steht im HTML, das Skript füllt ihn | Das Skript fügt den Bereich samt Notice ein |
-| `role="alert"` nur für dringende Fehler | `role="alert"` für jede Erfolgsmeldung |
+| Ein leerer Bereich mit `aria-live="polite"` steht im HTML, das Skript füllt ihn | Das Skript fügt den Bereich samt Notice ein |
+| `aria-live="assertive"` nur für dringende Fehler | `aria-live="assertive"` für jede Erfolgsmeldung |
 | „Wichtig“ für eine verlegte Mitgliederversammlung | „Wichtig“ für einen Spendenaufruf |
 | „Gib die E-Mail-Adresse mit @ ein, etwa name@example.org.“ | „Ungültige Eingabe!“ |
 
@@ -420,7 +431,7 @@ Die Klassen liegen im Paket `@digitale-barrierefreiheit/css`.
 | `.notice-label` | Das Wort der Art mit dem Symbol davor. In einer Überschrift steht es als `<span>` in ihr. |
 | `.notice-title` | Der Titel, auch auf `<h2>` bis `<h4>`; er behält die Größe der Notice. Als Überschrift enthält er das Wort der Art. |
 | `.actions` | Reihe aus Buttons oder Links unter dem Text |
-| `role="status"`, `role="alert"` | Nur auf dem Bereich, in den ein Skript Notices schreibt |
+| `aria-live="polite"`, `aria-live="assertive"` | Nur auf dem Bereich, in den ein Skript Notices schreibt |
 
 ```html
 <!-- Steht beim Laden auf der Seite -->
@@ -439,10 +450,10 @@ Die Klassen liegen im Paket `@digitale-barrierefreiheit/css`.
 
 <!-- Erscheint nach einer Aktion:
      Der Bereich steht leer im HTML … -->
-<div role="status" id="meldungen"></div>
+<div aria-live="polite" id="meldungen"></div>
 
 <!-- … und das Skript schreibt die Notice hinein. -->
-<div role="status" id="meldungen">
+<div aria-live="polite" id="meldungen">
   <div class="notice notice-success">
     <p class="notice-label">Erledigt</p>
     <p class="notice-title">Dein Antrag ist angekommen.</p>
@@ -451,7 +462,7 @@ Die Klassen liegen im Paket `@digitale-barrierefreiheit/css`.
 </div>
 
 <!-- Dringender Fehler, mit Aktion -->
-<div role="alert" id="fehler">
+<div aria-live="assertive" id="fehler">
   <div class="notice notice-error">
     <p class="notice-label">Fehler</p>
     <p class="notice-title">
@@ -470,7 +481,7 @@ Die Klassen liegen im Paket `@digitale-barrierefreiheit/css`.
 </div>
 ```
 
-Die Rolle steht auf dem äußeren Bereich, nicht auf der Notice. So bleibt der Bereich bestehen, auch wenn die Notice wechselt oder verschwindet. Bei einer Error Summary steht die Rolle dagegen innen, denn außen liegt der Fokus (siehe [Name, Rolle und Fokus der Error Summary](/komponenten/error-summary#name-rolle-und-fokus)).
+Das `aria-live` steht auf dem äußeren Bereich, nicht auf der Notice. So bleibt der Bereich bestehen, auch wenn die Notice wechselt oder verschwindet. Eine Error Summary hat dagegen innen einen Bereich mit `role="alert"`, denn außen liegt der Fokus (siehe [Name, Rolle und Fokus der Error Summary](/komponenten/error-summary#name-rolle-und-fokus)).
 
 ## Schnittstelle: Vue und Nuxt
 
@@ -534,7 +545,7 @@ defineSlots<{
 | `title` | Prop | `string` | – | Der Titel |
 | `label` | Prop | `string` | Wort der Art | Ein genaueres Wort, etwa „Gespeichert“ statt „Erledigt“. Es muss die Art eindeutig nennen. |
 | `headingLevel` | Prop | `2 \| 3 \| 4` | – | Macht den Titel zur Überschrift `<h2>` bis `<h4>`, wenn die Notice für sich steht. Das Wort der Art steht dann in der Überschrift. |
-| `live` | Prop | `'off' \| 'polite' \| 'assertive'` | `'off'` | `polite` ergibt `role="status"`, `assertive` ergibt `role="alert"` auf einem Bereich um die Notice |
+| `live` | Prop | `'off' \| 'polite' \| 'assertive'` | `'off'` | Ein Bereich um die Notice, aus dem Screenreader sie vorlesen: `polite` ergibt `aria-live="polite"`, `assertive` ergibt `aria-live="assertive"` |
 | `unprompted` | Prop | `boolean` | `false` | Für eine Notice, die von selbst erscheint, etwa weil die Verbindung abbricht. Die Seite scrollt dann nicht. |
 | `takesFocus` | Prop | `boolean` | `false` | Für eine Notice an der Stelle eines gelöschten Eintrags. Ihr Titel bekommt den Fokus, sobald sie erscheint, außer jemand hat ihn schon woandershin bewegt. Dazu gehört `headingLevel`. |
 | `open` | Model | `boolean` | `true` | Ob die Notice zu sehen ist. Mit `live` bleibt der Bereich auch bei `false` im DOM; nur die Notice darin erscheint und verschwindet. |
@@ -620,6 +631,7 @@ DbfNotice(
 
 - Material&nbsp;3 hat keine Komponente für Meldungen. `DbfNotice` baut auf `Surface` auf, mit den Farben aus den Tokens, etwa `DbfTokens.LightRoles.errorSurface` und `DbfTokens.DarkRoles.errorSurface`.
 - Die Leiste ist 4&#8239;dp breit (`DbfTokens.Sizes.borderAccent`) und steht am Anfang. `Start` folgt der Leserichtung.
+- Mit mehr Kontrast (`DbfTheme.hasMoreContrast`) bekommt die Notice rundherum einen 1&#8239;dp breiten Rahmen in der Farbe ihrer Leiste (`DbfTokens.Sizes.borderHairline`).
 - `liveRegion` lässt TalkBack Änderungen vorlesen: `Polite` für die meisten Notices, `Assertive` nur für dringende Fehler.
 - Mit `liveRegion` kommt eine Notice nach einer Aktion auch von selbst ins Bild. Es gelten dieselben Regeln wie im Abschnitt [Zur Notice scrollen](#zur-notice-scrollen). Die Komponente merkt sich, was jemand zuletzt benutzt hat: einen Button, eine Checkbox, einen Radio Button, einen Switch oder ein Dropdown mit einer [Einstellung](/komponenten/dropdown#einstellung). Sie scrollt zuerst dorthin und dann zur Notice.
 - Compose verschiebt die Seite dabei mit einer kurzen Bewegung, wie bei einem Element, das den Fokus bekommt. Hat jemand auf dem Gerät Animationen entfernt, steht die Seite sofort an ihrer neuen Stelle.
@@ -669,6 +681,7 @@ public struct DbfNotice<
 
 - Die Fläche ist immer deckend, nie Liquid Glass.
 - Die Leiste liegt mit `.overlay(alignment: .leading)` am Anfang. `Leading` folgt der Leserichtung.
+- Mit „Kontrast erhöhen“ (`colorSchemeContrast == .increased`) bekommt die Notice rundherum einen 1&#8239;pt breiten Rahmen in der Farbe ihrer Leiste (`DbfTokens.Sizes.borderHairline`).
 - Wort der Art und Titel bilden zusammen die Überschrift: `.accessibilityElement(children: .combine)` und `.accessibilityAddTraits(.isHeader)` um beide. Das Symbol bekommt `.accessibilityHidden(true)`.
 - Erscheint eine Notice nach einer Aktion, liest VoiceOver sie über `AccessibilityNotification.Announcement` vor, mit dem Wort der Art am Anfang: „Fehler: Der Antrag wurde nicht gesendet.“ Dringende Fehler bekommen dabei die hohe Priorität (`accessibilitySpeechAnnouncementPriority = .high`).
 - Erscheint eine Notice nach einer Aktion, scrollt die App wie im Web zuerst zum Button oder Feld und dann zur Notice, mit `ScrollViewReader`. Es gelten dieselben Regeln wie in den Abschnitten [Zur Notice scrollen](#zur-notice-scrollen) und [Der nächste Versuch](#der-nächste-versuch).
@@ -684,7 +697,7 @@ public struct DbfNotice<
 | `--dbf-color-role-text` | Art, Titel und Text |
 | `--dbf-color-role-calm-link`, `--dbf-color-role-calm-link-hover` | Links auf den Flächen aller fünf Arten, auch unter dem Mauszeiger |
 | `--dbf-border-accent` | Leiste, 4&#8239;px |
-| `--dbf-border-hairline` | Rahmen in den Kontrastmodi |
+| `--dbf-border-hairline` | Rahmen bei mehr Kontrast und in den Kontrastmodi |
 | `--dbf-text-size-small`, `--dbf-text-tracking-caps` | Wort der Art |
 | `--dbf-icon-scale-status`, `icon-status-error` bis `icon-status-important` | Größe und Form des Symbols, 1,5&#8209;mal so groß wie das Wort der Art |
 | `--dbf-text-measure-reading` | Lesebreite des Textes |
@@ -708,7 +721,8 @@ Mehr zu Tokens und Farbrollen auf der Seite [Design-Tokens](/digital/tokens) und
 - W3C (2023): WCAG&nbsp;2.2, Erfolgskriterium 1.4.1 [Use of Color](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html){lang=en}.
 - W3C (2023): WCAG&nbsp;2.2, Erfolgskriterium 2.2.1 [Timing Adjustable](https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable.html){lang=en}.
 - W3C (2023): WCAG&nbsp;2.2, Erfolgskriterium 3.3.3 [Error Suggestion](https://www.w3.org/WAI/WCAG22/Understanding/error-suggestion.html){lang=en}.
-- W3C (2023): [WAI-ARIA 1.2](https://www.w3.org/TR/wai-aria-1.2/), Rollen `alert` und `status`.
+- W3C (2023): [WAI-ARIA 1.2](https://www.w3.org/TR/wai-aria-1.2/), `aria-live` und die Rollen `alert` und `status`.
+- Roselli (2026): [Live Region Support](https://adrianroselli.com/2026/01/live-region-support.html){lang=en} – sieben Paare aus Screenreader und Browser im Test. Einen Fehler in `role="alert"` las eines davon nicht vor: Orca mit Firefox.
 - Mozilla (2026): [ARIA live regions](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Guides/Live_regions){lang=en}.
 - GOV.UK Design System (2026): [Notification banner](https://design-system.service.gov.uk/components/notification-banner/){lang=en} und [Error summary](https://design-system.service.gov.uk/components/error-summary/){lang=en}.
 - Flaherty (2024): [Indicators, Validations, and Notifications: Pick the Correct Communication Option](https://www.nngroup.com/articles/indicators-validations-notifications/){lang=en}. <span lang="en">Nielsen Norman Group</span> – ein Beispiel aus einem Test: Eine Fehlermeldung war nach fünf Sekunden wieder weg.

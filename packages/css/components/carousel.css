@@ -1,0 +1,321 @@
+/*
+ * Carousel (docs/komponenten/carousel.md, D-107): several pictures or Cards that people look at one after the other in
+ * one place. A list that scrolls to the side, with two buttons. It never moves by itself.
+ *
+ * - `.carousel`: a `<div role="group">` with a name that says what it shows. `data-item-label` holds the word for one of
+ *   its contents, such as „Bild“ or „Folie“. It is a container: its own width says where the arrows stand.
+ * - `.carousel-list`: the `<ul role="list" tabindex="0">`, which scrolls. It takes the focus itself, because Safari
+ *   makes nothing that scrolls a stop for the keyboard, and stops at each content; the arrow keys lead one on.
+ * - `.carousel-item`: a picture, in a `<figure>` with a caption where it needs one, or a Card (the `<li>` takes the
+ *   classes of both). All pictures have one format. The script reads it from their `width` and `height` and writes it
+ *   into `--dbf-carousel-format`: where such a picture would be too high for the window, the whole Carousel gets
+ *   narrower. For upright pictures the author writes it into the HTML too: then nothing moves when the script begins.
+ *   Cards stand side by side as they do in a list of Cards: two from 38 rem of the list on, three from 58 rem.
+ * - `.carousel-controls`: two round buttons with an arrow and between them `.carousel-dots`, one dot for each content,
+ *   which the script writes. The dots are no buttons: a finger would not hit them. From 30 rem on the arrows lie on the
+ *   pictures, in the middle of their height, and the dots stand below. In a narrower Carousel they would take more than
+ *   a quarter of a picture: there both stand at the ends of the row of dots.
+ * - `.carousel-arrows-beside`, on the `.carousel`: the arrows stand beside the pictures instead of on them, for pictures
+ *   with words or details at their edges. Beside Cards they always stand.
+ * - `.carousel-count`: the number („Bild 2 von 5“). The dots show it, so only screen readers read it here
+ *   (`.visually-hidden`); it is the reason of a gray button.
+ * - `.carousel-with-words`, on the `.carousel`: a variant. Below the pictures stand `.carousel-buttons` with „Voriges Bild“
+ *   and „Nächstes Bild“ and beside them the number. The next content shows at the edge of the list, cut off: a strong
+ *   sign that more follows. The gap between two pictures is a share of the width, so that a tenth of it is left for the
+ *   next one on a phone and at every text size.
+ *
+ * Buttons, dots and number stay where they are, whatever the list shows.
+ *
+ * The script of the page says with `data-has-script` that it runs. Without it the list scrolls all the same, by touch,
+ * by its bar and with the arrow keys, and the buttons are missing. On paper everything stands in two columns.
+ *
+ * With `data-enlarged` the script says that somebody has enlarged the page with two fingers, as people do who cannot
+ * read the small words of a slide on a phone. One finger then moves the enlarged view and no longer the list, which
+ * would spring back to the start of its picture and take away what they are reading.
+ *
+ * The list glides only where the script asks for it, after a click or an arrow key, and never by `scroll-behavior`:
+ * with that, Firefox lets it glide by itself too when the window changes its width, goes on after the script has
+ * brought the picture back, and stops between two pictures.
+ */
+@layer components {
+  .carousel {
+    /* The part of the list that shows whole contents. */
+    --dbf-carousel-part: 1;
+    /* As wide as a picture of the greatest height needs the list. Until the script knows the format, it takes that of a
+       slide: then no caption of a slide gets another line, and nothing below it moves, when the script begins. */
+    --dbf-carousel-widest: calc(
+      var(--dbf-layout-picture-height-share) * 100svh * var(--dbf-carousel-format, 16 / 9) / var(--dbf-carousel-part)
+    );
+    /* The room between an arrow and the list beside it, and both together. */
+    --dbf-carousel-beside: calc(var(--spacing) * 3);
+    --dbf-carousel-arrow: calc(var(--spacing) * 12 + var(--dbf-carousel-beside));
+    @apply @container grid min-w-0 gap-y-4;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    max-inline-size: var(--dbf-carousel-widest);
+
+    /* On paper the list alone is left, in two columns of its own. */
+    @media print {
+      @apply block max-w-none;
+    }
+  }
+
+  /* The arrows stand right beside the pictures, also where these are narrower than their column. */
+  .carousel-arrows-beside {
+    @apply justify-start max-w-none;
+    grid-template-columns: auto minmax(0, var(--dbf-carousel-widest)) auto;
+  }
+
+  .carousel-with-words {
+    --dbf-carousel-part: var(--dbf-layout-carousel-share);
+    @apply max-w-none;
+  }
+
+  .carousel:has(> .carousel-list > .card) {
+    --dbf-carousel-widest: none;
+    /* The list reaches out of its column for the shadows, and its focus ring lies around that. */
+    --dbf-carousel-beside: calc(var(--spacing) * 4);
+    @apply max-w-none;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .carousel-list {
+    /* Between two pictures, and between two Cards. */
+    --dbf-carousel-gap: calc(var(--dbf-layout-carousel-gap-share) * 100%);
+    @apply col-span-full row-start-1 flex box-content m-0 p-0 list-none overflow-x-auto overscroll-x-contain;
+    gap: var(--dbf-carousel-gap);
+    max-inline-size: var(--dbf-carousel-widest);
+    scroll-snap-type: inline mandatory;
+
+    /* Its edges cut off what is beside them. With a link in a caption the list therefore reaches out of its column as
+       far as the focus ring reaches out of that link. Without one it ends with the column, like the text around it. */
+    &:has(a) {
+      --dbf-carousel-room: var(--dbf-focus-halo);
+    }
+
+    /* A Card needs as much for its shadow, which grows under a pointer. */
+    &:has(> .card) {
+      --dbf-carousel-gap: var(--dbf-space-6);
+      --dbf-carousel-room: max(var(--dbf-focus-halo), var(--dbf-shadow-offset-hover));
+      --dbf-card-frame-more-contrast: var(--dbf-color-role-border);
+      container-type: inline-size;
+    }
+
+    &:has(a, > .card) {
+      margin: calc(-1 * var(--dbf-carousel-room));
+      padding: var(--dbf-carousel-room);
+      scroll-padding-inline: var(--dbf-carousel-room);
+    }
+
+    /* The buttons say what a bar would say, and it would stand between the pictures and them. Where the script has not
+       come after three seconds, the bar shows after all. */
+    @media (scripting: enabled) {
+      scrollbar-width: none;
+
+      .carousel:not([data-has-script]) > & {
+        animation: dbf-carousel-bar 0s var(--dbf-motion-duration-without-script) forwards;
+      }
+    }
+
+    @media print {
+      @apply grid grid-cols-2 gap-6 max-w-none overflow-visible;
+    }
+  }
+
+  .carousel[data-enlarged] > .carousel-list {
+    @apply overflow-x-hidden overscroll-auto;
+  }
+
+  @keyframes dbf-carousel-bar {
+    to {
+      scrollbar-width: auto;
+    }
+  }
+
+  .carousel-item {
+    --dbf-carousel-item: calc(
+      (var(--dbf-carousel-part) * 100% - (var(--dbf-carousel-in-view, 1) - 1) * var(--dbf-carousel-gap)) /
+        var(--dbf-carousel-in-view, 1)
+    );
+    @apply flex-none snap-start print:break-inside-avoid;
+    inline-size: var(--dbf-carousel-item);
+
+    @media print {
+      inline-size: auto;
+    }
+
+    /* A line around every picture, because a white one would have no edge on a white page. It lies over the edge of the
+       picture: beside it, the picture would have another format than its box, and a pale strip would show. A picture
+       with a format of its own shows whole, from the start of its box on, so that the list shows a piece of it, too. */
+    & img {
+      @apply block w-full bg-surface-calm object-contain outline-(length:--dbf-border-hairline) outline-solid outline-border;
+      object-position: calc(50% - 50% * var(--dbf-reading-direction)) 50%;
+      outline-offset: calc(-1 * var(--dbf-border-hairline));
+      max-block-size: calc(var(--dbf-layout-picture-height-share) * 100svh);
+
+      @media print {
+        max-block-size: none;
+      }
+    }
+
+    /* The words of two captions side by side keep apart. */
+    & figcaption {
+      @apply mt-2 pe-4 max-w-reading text-text-muted;
+    }
+  }
+
+  @variant @cards-two {
+    .carousel-item.card {
+      --dbf-carousel-in-view: 2;
+    }
+  }
+
+  @variant @cards-three {
+    .carousel-item.card {
+      --dbf-carousel-in-view: 3;
+    }
+  }
+
+  .carousel[data-has-script] .carousel-item img {
+    aspect-ratio: var(--dbf-carousel-format);
+  }
+
+  /* The buttons and the dots stand in the grid of the Carousel themselves: they and the list share its cells. */
+  .carousel-controls {
+    @apply contents print:hidden;
+
+    & > button {
+      --dbf-button-surface: var(--dbf-color-role-background);
+      --dbf-button-surface-disabled: var(--dbf-color-role-surface-disabled);
+      @apply z-1 col-start-1 row-start-2 self-start;
+    }
+
+    & > button:last-child {
+      @apply col-start-3;
+    }
+
+    /* A narrow tip looks smaller than other symbols. */
+    & .icon {
+      inline-size: calc(var(--dbf-icon-scale-status) * 1em);
+      block-size: calc(var(--dbf-icon-scale-status) * 1em);
+    }
+
+    /* The ring of a contrast theme is a single line, and a picture on both sides of it can have any color. So the arrow
+       brings the color of the page along, as wide as the ring and 2 px more. */
+    @media (forced-colors: active) {
+      & > button:focus-visible::before {
+        --dbf-carousel-halo: calc(var(--dbf-focus-gap) + var(--dbf-focus-outline) + 2px);
+        @apply absolute -z-1 rounded-full pointer-events-none border-(length:--dbf-carousel-halo) border-solid;
+        inset: calc(-1 * (var(--dbf-border-control) + var(--dbf-carousel-halo)));
+        border-color: Canvas;
+        content: '';
+      }
+    }
+  }
+
+  .carousel-dots {
+    @apply row-start-2 col-start-2 flex flex-wrap items-center justify-center gap-3 px-3 min-h-3;
+
+    /* Borders draw them, because backgrounds are missing in contrast themes. */
+    & > span {
+      @apply box-border size-3 rounded-full border-(length:--dbf-border-control) border-border-control;
+
+      /* One border that is higher than the dot and grows with the text as the dot does. Two would leave a hole in its
+         middle where browsers round them down to whole pixels of the screen. The path makes it round: with a radius
+         alone Firefox draws the corners square where the border ends. The border begins 1 px outside the dot, or its
+         own rounded edge would show. */
+      &[data-in-view] {
+        @apply relative border-0 border-action;
+        clip-path: circle();
+
+        &::before {
+          @apply absolute -inset-px border-0 border-inherit;
+          border-block-start-width: calc(var(--spacing) * 3 + 2px);
+          content: '';
+        }
+      }
+    }
+  }
+
+  /* With text of 200 % on a phone the arrows leave no room for a row of dots. */
+  @variant @max-tight {
+    .carousel-dots {
+      @apply col-span-full px-0;
+    }
+
+    .carousel-controls:has(> .carousel-dots) > button {
+      @apply row-start-3;
+    }
+  }
+
+  @variant @carousel-arrows {
+    .carousel-dots {
+      @apply col-span-full px-0;
+    }
+
+    /* In the middle of the pictures, also above captions. */
+    .carousel-controls > button {
+      --dbf-carousel-half: 50cqi;
+      @apply row-start-1 mx-3;
+      margin-block-start: calc(var(--dbf-carousel-half) / (var(--dbf-carousel-format, 16 / 9)) - var(--spacing) * 6);
+    }
+
+    .carousel:is(.carousel-arrows-beside, :has(> .carousel-list > .card)):not(.carousel-with-words) {
+      & > .carousel-list {
+        @apply col-start-2 col-end-3;
+      }
+
+      & > .carousel-controls > button {
+        --dbf-carousel-half: min(50cqi - var(--dbf-carousel-arrow), var(--dbf-carousel-widest) / 2);
+        @apply mx-0 first:me-(--dbf-carousel-beside) last:ms-(--dbf-carousel-beside);
+      }
+    }
+
+    /* Cards are as high as the longest of them. */
+    .carousel:has(> .carousel-list > .card) > .carousel-controls > button {
+      @apply self-center my-0;
+    }
+  }
+
+  /* Three Cards that all have room stand there like every list of Cards, and nothing leads on. */
+  @variant @cards-three {
+    .carousel:has(> .carousel-list > .card:nth-child(3):last-child) {
+      & > .carousel-list {
+        --dbf-carousel-part: 1;
+        @apply col-span-full;
+      }
+
+      & > :is(.carousel-controls, .carousel-count) {
+        @apply hidden;
+      }
+    }
+  }
+
+  .carousel-with-words > .carousel-controls {
+    @apply col-span-full row-start-2 flex flex-wrap items-center gap-x-4 gap-y-2 print:hidden;
+  }
+
+  .carousel-buttons {
+    @apply flex flex-wrap gap-2 min-w-0;
+
+    /* With less room beside their words both stand side by side on a phone, too. */
+    @variant @max-carousel-row {
+      & > .button-secondary {
+        @apply button-in-tight-row;
+      }
+    }
+  }
+
+  .carousel-count {
+    @apply m-0 tabular-nums;
+  }
+
+  /* They keep their room until the script runs, so that nothing below them moves. The number would be wrong as soon as
+     somebody scrolls: without the script nobody hears it either. */
+  .carousel:not([data-has-script]) > :is(.carousel-controls, .carousel-count) {
+    @apply invisible;
+
+    @media (scripting: none) {
+      @apply hidden;
+    }
+  }
+}

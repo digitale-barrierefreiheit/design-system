@@ -69,7 +69,8 @@
   /* A link leads to an area by its `id`, and the browser opens it. The margin keeps the title above it in the
      window, also one of three lines in an accordion: without it the area would begin at the top edge. */
   .disclosure-content {
-    @apply my-2 ps-4 max-w-reading scroll-mt-28 border-s-(length:--dbf-border-control) border-border-control;
+    /* Half as far from its line in a window narrower than 20 rem, where long words need the room. */
+    @apply my-2 ps-4 max-narrow:ps-2 max-w-reading scroll-mt-28 border-s-(length:--dbf-border-control) border-border-control;
 
     & > * {
       @apply my-0;

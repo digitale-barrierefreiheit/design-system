@@ -1,0 +1,185 @@
+/*
+ * Ribbon (docs/komponenten/ribbon.md, D-108): two to four tabs with a toolbar each, of which one shows. For programs in
+ * which people work for a long time with more commands than one toolbar holds, and never for the visitors of a website.
+ *
+ * - `.ribbon`: around everything, in one element with the content on which the commands act, like a toolbar.
+ * - `.toolbar-skip` (toolbar.css): the first link in it, which leads past all buttons to that content.
+ * - `.ribbon-tabs`: the names of the toolbars, a `<div role="tablist">` with a name of its own.
+ * - `.ribbon-tab`: each of them, a `<button role="tab">`, with its words once more in `data-words`.
+ * - `.toolbar`: one for each tab, with `role="tabpanel"` (toolbar.css). All but the open one are `inert`. All of them can
+ *   take `.toolbar-in-blocks`, but never `.toolbar-in-frame`: the open tab has the color of its toolbar and is open to
+ *   it, which a frame around the buttons alone would undo.
+ * - `.toolbar-group-label`: the name of a group, the `<legend>` of a `<fieldset class="toolbar-group">`, above its buttons.
+ *
+ * All toolbars lie in one cell, so the bar is as high as the highest of them and the text below it stays in its place
+ * when somebody opens another tab.
+ *
+ * The tabs look like index cards, as those of the Tabs do, at every width. Each is as wide as its name, and those that
+ * do not fit beside the others stand in a second row; none ever changes its place. The open one has the color of the
+ * bar, so that both are one thing where it stands right on the bar, and in an upper row its color still says to what it
+ * belongs. Its name, the names of the groups and the first buttons begin on one line.
+ *
+ * A script changes the tab; nothing here works without one. Paper leaves it out, like every button.
+ */
+@layer components {
+  .ribbon {
+    /* The room before the first button, which the names keep too, and the line around the bar (toolbar.css). */
+    --dbf-toolbar-room: calc(var(--spacing) * 3 + var(--dbf-border-control));
+    --dbf-toolbar-line: var(--dbf-border-hairline);
+    @apply relative grid mb-4 print:hidden;
+
+    &:last-child {
+      @apply mb-0;
+    }
+
+    /* Right above a field its lines are those of the field. */
+    &:has(+ .field-input) {
+      --dbf-toolbar-line: var(--dbf-border-control);
+      @apply mb-0;
+    }
+
+    & + .field-input {
+      @apply mt-0;
+    }
+  }
+
+  /* The lower lines of the last row lie under the upper line of the bar, which comes later. */
+  .ribbon-tabs {
+    @apply relative flex flex-wrap gap-1;
+    margin-block-end: calc(-1 * var(--dbf-toolbar-line));
+  }
+
+  .ribbon-tab {
+    --dbf-ribbon-line: var(--dbf-border-hairline);
+    --dbf-ribbon-bar: max(var(--dbf-border-accent), var(--spacing));
+    @apply relative text-start text-text cursor-pointer tab-name-room;
+    min-block-size: calc(var(--dbf-target-web) + var(--dbf-ribbon-bar));
+    @apply border-(length:--dbf-ribbon-line) border-border more-contrast:border-border-control;
+    /* The line of the open card is stronger above a field. It takes its room from the padding, so that no card moves. */
+    padding-block: calc(var(--dbf-ribbon-top, 0px) + var(--dbf-border-control) - var(--dbf-ribbon-line)) calc(var(--dbf-border-control) - var(--dbf-ribbon-line));
+    padding-inline: calc(var(--dbf-toolbar-room) - var(--dbf-ribbon-line));
+
+    /* The names beside it stand closer than the ring is wide, and the bar comes later: both would cover it. */
+    &:focus-visible {
+      @apply z-2;
+    }
+
+    /* A window that has to scroll to the tab with the focus shows the first buttons below it too, also a very low one, in
+       which the tab itself still needs its room. */
+    scroll-margin-block-end: min(calc(var(--spacing) * 40), 100svh - calc(var(--spacing) * 16));
+  }
+
+  .ribbon-tab[aria-selected='true'] {
+    --dbf-ribbon-line: var(--dbf-toolbar-line);
+    @apply font-semibold text-heading bg-surface-calm border-transparent more-contrast:border-border-control;
+
+    /* Its bar, over the whole upper edge, corners included: a border of the card itself would end in slanted corners. */
+    &::before {
+      @apply absolute border-ornament;
+      inset: calc(-1 * var(--dbf-ribbon-line)) calc(-1 * var(--dbf-ribbon-line)) auto;
+      border-block-start-width: var(--dbf-ribbon-bar);
+      content: '';
+    }
+  }
+
+  @media (hover: hover) {
+    .ribbon-tab:not([aria-selected='true']):hover {
+      @apply tab-card-pointer;
+    }
+  }
+
+  /* Where the bar has a line – with more contrast, in contrast themes and in a picture on paper –, the open card is open
+     to it: a piece in their color lies over that line, from one side of the card to the other. It ends before it begins,
+     and so shows nothing, while the card stands in an upper row, whose cards are closed all around. It reaches further
+     than the line is strong, because browsers round lines to whole pixels of the screen. */
+  @supports (inset-block-end: anchor(end)) {
+    .ribbon-tab[aria-selected='true'] {
+      anchor-name: --dbf-open-ribbon-tab;
+    }
+
+    .ribbon-tabs::after {
+      @apply absolute z-1 bg-surface-calm;
+      position-anchor: --dbf-open-ribbon-tab;
+      inset-block: calc(100% - var(--spacing)) calc(anchor(end) - var(--spacing));
+      inset-inline: calc(anchor(start) + var(--dbf-toolbar-line)) calc(anchor(end) + var(--dbf-toolbar-line));
+      content: '';
+    }
+
+    .ribbon-tabs:has(> .ribbon-tab:focus-visible)::after {
+      @apply ribbon-opening-in-ring;
+    }
+  }
+
+  /* Its groups have names above their buttons, so they begin on one line, and each row stays as high as it is where
+     another toolbar is higher. */
+  .ribbon > .toolbar {
+    @apply items-start content-start mb-0;
+    grid-area: 2 / 1;
+
+    &[inert] {
+      @apply invisible;
+    }
+  }
+
+  .toolbar-group-label,
+  .ribbon .segmented-button > .toolbar-group-label {
+    @apply mb-1 text-small font-normal text-text;
+  }
+
+  /* A block has room at its start for the line of its first button, and the name begins with that line. */
+  .toolbar-in-blocks > .toolbar-group > .toolbar-group-label {
+    margin-inline-start: calc(-1 * var(--dbf-border-control));
+  }
+
+  @variant max-narrow {
+    .ribbon {
+      @apply ribbon-narrow;
+    }
+  }
+
+  /* A closed card has the color that says there that a click does something, as in the Tabs and like every other title
+     that opens something. The open one has the surface of the bar, where a browser would choose that of buttons. */
+  @media (forced-colors: active) {
+    .ribbon-tab {
+      border-color: LinkText;
+      color: LinkText;
+    }
+
+    .ribbon-tab[aria-selected='true'] {
+      border-color: CanvasText;
+      background-color: Canvas;
+      color: CanvasText;
+
+      &::before {
+        border-color: CanvasText;
+      }
+    }
+  }
+}
+
+/* The open card with the focus lies above that piece, and its lower line would close it. So the piece comes above the
+   card, but ends with it, or it would lie over the ring. Contrast themes draw the ring 2 px further out, and there it
+   reaches 1 px further, because a trace of the line stays where the card ends between two pixels. */
+@utility ribbon-opening-in-ring {
+  @apply z-2;
+  inset-block-end: anchor(end);
+
+  @media (forced-colors: active) {
+    inset-block-end: calc(anchor(end) - 1px);
+  }
+}
+
+/* In a window narrower than 20 rem, also in a picture of one: as close as the toolbar there (toolbar.css). The bar of
+   the open card grows with the text, so its name needs room below it. */
+@utility ribbon-narrow {
+  --dbf-toolbar-room: calc(var(--dbf-target-gap-floor) + var(--dbf-border-control));
+
+  & > .ribbon-tabs {
+    gap: calc(var(--dbf-target-gap-floor) / 2);
+  }
+
+  & > .ribbon-tabs > .ribbon-tab {
+    --dbf-target-web: var(--dbf-target-web-floor);
+    --dbf-ribbon-top: var(--dbf-ribbon-bar);
+  }
+}

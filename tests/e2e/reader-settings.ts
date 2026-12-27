@@ -23,7 +23,9 @@ p { margin-bottom: 2em !important; }`
  */
 export async function setTextSize(page: Page, standard: number): Promise<void> {
   const cdp = await page.context().newCDPSession(page)
-  await cdp.send('Page.setFontSizes', { fontSizes: { standard, fixed: (standard * 13) / 16 } })
+  await cdp.send('Page.setFontSizes', {
+    fontSizes: { standard, fixed: Math.round((standard * 13) / 16) },
+  })
 }
 
 /**

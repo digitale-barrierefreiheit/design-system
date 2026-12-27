@@ -67,11 +67,18 @@ export const drawn = (page: Page): Promise<unknown> =>
     for (let frame = 0; frame < 2; frame++) await new Promise(requestAnimationFrame)
   })
 
-/** Holds the Enter key until the computer has repeated it several times. */
-export const holdEnter = async (page: Page): Promise<void> => {
-  for (let press = 0; press < 12; press++) await page.keyboard.down('Enter')
-  await page.keyboard.up('Enter')
+/** Holds a key, also with others such as „Alt+F10“, until the computer has repeated it several times. */
+export const hold = async (page: Page, keys: string): Promise<void> => {
+  const others = keys.split('+')
+  const key = others.pop()!
+  for (const other of others) await page.keyboard.down(other)
+  for (let press = 0; press < 12; press++) await page.keyboard.down(key)
+  await page.keyboard.up(key)
+  for (const other of others) await page.keyboard.up(other)
 }
+
+/** Holds the Enter key until the computer has repeated it several times. */
+export const holdEnter = (page: Page): Promise<void> => hold(page, 'Enter')
 
 /** Lays a button of the page over the middle of a part, below whatever is above the page, and counts its clicks. */
 async function layBehind(
@@ -322,7 +329,7 @@ export async function checkDialogFromPopover(page: Page): Promise<void> {
 export async function checkDialogError(page: Page): Promise<void> {
   await openAbove(page, sample('dialog', 1), ['dialog'])
   await page.addScriptTag({ content: script('dialog', 1) })
-  const line = page.locator('dialog [role="alert"]')
+  const line = page.locator('dialog [aria-live="assertive"]')
   const seen = await line.evaluateHandle((element) => {
     const words: string[] = []
     new MutationObserver(() => words.push(element.textContent!)).observe(element, {
@@ -346,14 +353,20 @@ export async function checkDialogError(page: Page): Promise<void> {
     })
   await fail()
   await expect(page.locator('#adresse')).toBeFocused()
-  await page.waitForTimeout(150)
+  await page.waitForTimeout(250)
   expect(await seen.jsonValue(), 'when the focus has moved').toEqual([])
-  for (const attempt of [1, 2]) {
+  for (let attempt = 0; attempt < 2; attempt++) {
     await fail()
-    await page.waitForTimeout(150)
-    expect((await seen.jsonValue()).filter(Boolean)).toHaveLength(attempt)
+    await page.waitForTimeout(250)
   }
-  await expect(line).toHaveText('Fehler: Gib die Adresse der Seite ein.')
+  // Empty in between: some screen readers say the same words again only if they have been gone.
+  const message = 'Fehler: Gib die Adresse der Seite ein.'
+  expect(await seen.jsonValue()).toEqual([message, '', message])
+  // Once the focus goes to a field, its description is heard, and nobody finds the old words in the line.
+  await page.locator('dialog .button').focus()
+  await fail()
+  await page.waitForTimeout(250)
+  expect(await seen.jsonValue()).toEqual([message, '', message, ''])
 
   const words = await page.evaluate(() => {
     const { openDialog } = window as unknown as { openDialog: (dialog: Element) => void }
@@ -362,7 +375,7 @@ export async function checkDialogError(page: Page): Promise<void> {
     let words = 'not opened'
     const show = dialog.showModal.bind(dialog)
     dialog.showModal = () => {
-      words = dialog.querySelector('[role="alert"]')!.textContent
+      words = dialog.querySelector('[aria-live]')!.textContent
       show()
     }
     openDialog(dialog)
@@ -441,7 +454,8 @@ export async function checkSessionDialog(page: Page): Promise<void> {
     await expect(ended, where).toHaveAccessibleDescription('Dein Entwurf ist gespeichert.')
     await expect(again, where).toBeFocused()
     // Where the dialog opens only now, a screen reader reads its new title anyway.
-    await expect(ended.locator('[role="alert"]'), where).toHaveText(
+    if (!isOpen) await page.waitForTimeout(250)
+    await expect(ended.locator('[aria-live="assertive"]'), where).toHaveText(
       isOpen ? 'Wir haben dich abgemeldet. Dein Entwurf ist gespeichert.' : '',
     )
     await again.press('Enter')
@@ -974,6 +988,10 @@ export async function checkPopoverScroll(page: Page): Promise<void> {
   const last = popover.getByRole('switch').last()
   const close = popover.locator('.popover-close')
   await page.addInitScript(`window.dbfLineAtEdge = ${lineAtEdge}`)
+  // Browsers may paint an open popover before they send `toggle`. Here that event never comes.
+  await page.addInitScript(() =>
+    window.addEventListener('toggle', (event) => event.stopImmediatePropagation(), true),
+  )
   for (const [width, height] of [
     [1280, 600],
     [375, 553],
@@ -1256,7 +1274,8 @@ const AWAY = { x: 600, y: 500 }
 /**
  * A tooltip names a control that shows only a symbol: a moment after a pointer has come to it, at once with the
  * keyboard. It stays while the pointer rests on it, leaves with the Escape key and comes back when somebody points again.
- * The next symbol shows its name without the wait, and what was moved last counts.
+ * The next symbol shows its name without the wait, and what was moved last counts. A pointer that happens to lie where a
+ * sign opens with the keyboard does not hold it: browsers tell the page about it although nobody has moved it.
  *
  * @param page - A page of any engine.
  */
@@ -1310,6 +1329,25 @@ export async function checkTooltip(page: Page): Promise<void> {
   await page.mouse.move(AWAY.x, AWAY.y)
   await page.waitForTimeout(450)
   await expect(sign, 'with the focus, after the pointer has gone').toHaveText('Drucken')
+
+  const { left, top, width, height } = await placeOf(sign)
+  const leave = () => print.evaluate((button: HTMLElement) => button.blur())
+  for (const isMoved of [false, true]) {
+    await leave()
+    await expect(sign, 'without the focus').toHaveCount(0)
+    await page.mouse.move(left + width / 2, top + height / 2)
+    await print.evaluate((button: HTMLElement) =>
+      button.focus({ focusVisible: true } as FocusOptions),
+    )
+    await expect(sign, 'above the pointer').toHaveText('Drucken')
+    await page.waitForTimeout(400)
+    if (isMoved) await page.mouse.move(left + width / 2 + 3, top + height / 2)
+    await leave()
+    await page.waitForTimeout(450)
+    const when = isMoved ? 'under a pointer that somebody moves' : 'under one that nobody moves'
+    await expect(sign, when).toHaveCount(isMoved ? 1 : 0)
+    await page.mouse.move(AWAY.x, AWAY.y)
+  }
 }
 
 /**

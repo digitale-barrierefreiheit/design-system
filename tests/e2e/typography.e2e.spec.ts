@@ -134,9 +134,12 @@ for (const { name, width, textSize } of [
           if (!above?.checkVisibility()) return []
           const [first] = lines(heading.nextElementSibling!)
           const words = lines(heading)
+          // The picture of a phone cuts its text off at its lower edge: what nobody sees does not count.
+          const end = above.getBoundingClientRect().bottom + 1
+          const seen = lines(above).filter(({ bottom }) => bottom <= end)
           return {
             name: heading.textContent,
-            above: words[0].top - Math.max(...lines(above).map(({ bottom }) => bottom)),
+            above: words[0].top - Math.max(...seen.map(({ bottom }) => bottom)),
             below: first.top - words.at(-1)!.bottom,
           }
         })

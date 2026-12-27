@@ -3,7 +3,7 @@
  * association (D-057, D-063, D-097). Whoever looks for a licence finds both, wherever they look: in the
  * file that GitHub shows, in the README, in the folder of the logo, in the package and in the manual.
  */
-import { readFileSync } from 'node:fs'
+import { readFileSync, readdirSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 
 /**
@@ -49,9 +49,35 @@ describe('what no licence covers', () => {
       'the symbol "Wichtig", and the lines that the CSS draws around a callout and beside a quotation',
     )
     expect(licence).toContain(
-      'only as part of the package and only in the two components that show it',
+      'only as part of the package and only in the four components that packages/css/LICENSE.md names',
     )
-    expect(read('packages/css/LICENSE.md')).toContain('in the two components that show it')
+    const css = read('packages/css/LICENSE.md')
+    expect(css).toContain(
+      'in four components: the emphasis band (`.band-emphasis`), the loading button (`.button[aria-busy]`), the loading sign (`.loading`) and the ring of a goal (`.goal-ring`)',
+    )
+    // Everybody may show a goal with the ring, but nobody a collection that looks like one of the association.
+    expect(css).toContain('If you collect money with such a goal, say whose collection it is.')
+    expect(read('docs/lizenzen.md')).toContain(
+      'Sammelst du mit so einem Ziel Geld, schreib dazu, wer es sammelt.',
+    )
+  })
+
+  it('every class of the package that shows the ring has its place in the licence', () => {
+    const styles = ['bricks/layout', 'components/button', 'components/progress']
+    const shown = readdirSync(new URL('../../packages/css/', import.meta.url), { recursive: true })
+      .map(String)
+      .filter((file) => file.endsWith('.css') && !file.startsWith('node_modules'))
+      .filter((file) => /@apply[^;]*\bmotif-ring-outer\b/.test(read(`packages/css/${file}`)))
+    expect(shown.sort()).toEqual(styles.map((name) => `${name}.css`))
+    // The class whose rule holds each of them, also inside a rule for a pseudo-element.
+    const progress = readFileSync(
+      new URL('../../packages/css/components/progress.css', import.meta.url),
+      'utf8',
+    )
+    const rings = [...progress.matchAll(/@apply[^;]*\bmotif-ring-outer\b/g)].map(({ index }) =>
+      [...progress.slice(0, index).matchAll(/^ {2}(\.[a-z-]+)/gm)].map(([, name]) => name).at(-1),
+    )
+    expect(rings).toEqual(['.loading', '.goal-ring'])
   })
 
   it('LICENSE says it before the text of the MIT License, which stays as others know it', () => {

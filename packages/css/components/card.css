@@ -87,11 +87,17 @@
 
   .card-title {
     @apply heading-4 leading-lead font-semibold tracking-normal text-heading text-balance;
+
+    /* The link is the whole title. As one box it has one focus ring: around a link that wraps, browsers
+       draw one around every line, and the ring of a line covers letters of the line above it. */
+    & > a {
+      @apply block w-fit;
+    }
   }
 
   /* Every card that stands apart casts the quiet shadow, also an emphasis card, whose roles turn
      `shadow` into `emphasis-shadow`: in dark mode an edge in the card's own hue. */
-  .card-list:not(.card-list-joined) > .card {
+  :is(.card-list:not(.card-list-joined), .carousel-list) > .card {
     box-shadow: var(--dbf-card-shadow-depth) var(--dbf-card-shadow-depth) 0 0 var(--dbf-color-role-shadow);
     @apply motion-safe:transition-[box-shadow] motion-safe:duration-(--dbf-motion-duration-quick) motion-safe:ease-standard;
 

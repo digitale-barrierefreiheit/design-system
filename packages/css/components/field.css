@@ -61,7 +61,7 @@
   /* A notice about the whole form, such as a lost connection, ends on one edge with the fields. The script
      that brings it into view leaves some room around it, and around the button that has sent the form. */
   .form > .notice,
-  .form > :is([role='alert'], [role='status']) > .notice {
+  .form > :is([role='alert'], [role='status'], [aria-live]) > .notice {
     @apply max-w-reading scroll-my-4;
   }
 
@@ -72,7 +72,7 @@
   /* The region that waits for it is empty and takes no room: it cancels the gap beside it. Out of the flow
      (`absolute`) it would take none either, but Chrome and Edge then lose the place of the page in the
      moment when it fills: button and notice left the window of a phone. */
-  .form > :is([role='alert'], [role='status']):empty {
+  .form > :is([role='alert'], [role='status'], [aria-live]):empty {
     @apply -mt-8;
   }
 
@@ -146,7 +146,7 @@
    * legend carries the part beside it.
    */
   .field:has(> .field-input[aria-invalid='true'])::before,
-  .field:has(> .field-dropdown > [aria-invalid='true'])::before,
+  .field:has(> :is(.field-dropdown, .rich-text-editor) > [aria-invalid='true'])::before,
   .field-group:has(> .field-error)::before,
   .field-group:has(> .field-error) > .field-legend::before {
     --dbf-field-bar-gap: var(--dbf-hanging-room);

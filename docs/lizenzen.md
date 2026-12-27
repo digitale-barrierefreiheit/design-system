@@ -52,7 +52,14 @@ Logo, Name und Motive zeigen, dass etwas vom Verein kommt. Wer für den Verein g
 
 Das Symbol „Wichtig“ ist nach der Sprechblase gezeichnet, aber ein Symbol wie die anderen. Es steht unter der <span lang="en">MIT-</span>Lizenz. Dasselbe gilt für die Linien, mit denen das CSS-Paket den Fuß der Sprechblase nachzeichnet: um einen [Callout](/komponenten/callout) und neben Zitaten.
 
-Das CSS-Paket zeigt den Ring aus dem Logo an zwei Stellen: im betonten Band (`.band-emphasis`) und im Button, während er lädt (`aria-busy`). Dieser Ring steht nicht unter der <span lang="en">MIT-</span>Lizenz. Du darfst ihn trotzdem als Teil des Pakets verwenden und weitergeben, auch wenn du nicht für den Verein gestaltest. Dabei muss seine Datei unverändert bleiben, und der Ring darf nur an diesen beiden Stellen erscheinen. Außerhalb des Pakets bleibt der Ring dem Verein vorbehalten wie alle Motive.
+Der Ring aus dem Logo im CSS-Paket steht nicht unter der <span lang="en">MIT-</span>Lizenz. Als Teil des Pakets darfst du ihn trotzdem weitergeben und an vier Stellen verwenden, auch wenn du nicht für den Verein gestaltest:
+
+- im betonten Band (`.band-emphasis`)
+- im Button, während er lädt (`aria-busy`)
+- im Ladezeichen (`.loading`)
+- neben einem [Ziel](/komponenten/progress#ziel-mit-ring), wo er sich füllt (`.goal-ring`)
+
+Dabei muss die Datei des Rings unverändert bleiben. Sammelst du mit so einem Ziel Geld, schreib dazu, wer es sammelt. Sonst sieht deine Aktion aus wie unsere. Außerhalb des Pakets bleibt der Ring dem Verein vorbehalten wie alle Motive.
 
 ## Im Namen des Vereins spricht nur der Verein {#im-namen-des-vereins}
 
@@ -78,7 +85,7 @@ Bist du nicht sicher, ob etwas wirklich vom Verein kommt? Dann schreib uns: [ver
 
 ## Was von anderen stammt
 
-Schriften und Symbole von anderen behalten ihre Lizenz. Dieses Handbuch, das CSS-Paket und das Symbol-Paket liefern sie mit. Darum nennen wir hier, von wem sie stammen, und verlinken ihre Lizenztexte. Diese Texte sind auf Englisch. Im Repository liegt jeder Lizenztext neben den Dateien, für die er gilt.
+Schriften und Symbole von anderen behalten ihre Lizenz. Dieses Handbuch, das CSS-Paket und das Symbol-Paket liefern sie mit. Darum nennen wir hier, von wem sie stammen, und verlinken ihre Lizenztexte. Diese Texte sind auf Englisch. Im Repository liegen sie neben den Dateien, für die sie gelten.
 
 Die <span lang="en">SIL Open Font License</span> ist eine Lizenz für Schriften. Du darfst die Schriften verwenden, verändern und mit ihrem Lizenztext weitergeben, aber nicht für sich allein verkaufen. Unter dieser Lizenz stehen:
 
@@ -87,6 +94,8 @@ Die <span lang="en">SIL Open Font License</span> ist eine Lizenz für Schriften.
 - Literata von <span lang="en">The Literata Project Authors</span>: [Lizenz von Literata](https://github.com/digitale-barrierefreiheit/design-system/blob/main/docs/.vitepress/theme/fonts/literata/OFL.txt)
 
 Auch die Symbole aus der Sammlung Tabler Icons stehen unter der <span lang="en">MIT-</span>Lizenz, mit dem Lizenzhinweis von Paweł&nbsp;Kuna: [Lizenz von Tabler Icons](https://github.com/digitale-barrierefreiheit/design-system/blob/main/packages/css/LICENSES/tabler-icons.txt).
+
+In diesem Handbuch stecken auch Programme von anderen. Gebaut ist es mit Vue, VitePress und Tailwind&nbsp;CSS, und im Beispiel für den [Rich Text Editor](/komponenten/rich-text-editor) arbeiten Tiptap und ProseMirror. Alle diese Programme stehen unter der <span lang="en">MIT-</span>Lizenz. Ihre Lizenztexte stehen in einer Datei: [Englische Lizenztexte der Programme in diesem Handbuch <span class="file-link-details">(TXT, 35&#8239;KB)</span>](/licenses.txt){.file-link}.
 
 Die Schrift Facit liefern wir nicht mit. Wir beziehen sie über Adobe Fonts und dürfen sie nicht weitergeben. Hast du keine Lizenz für Facit, darfst du auch im Druck Inter verwenden.
 

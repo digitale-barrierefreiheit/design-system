@@ -11,15 +11,17 @@ platforms: [web, vue, compose, swiftui]
 
 Status: Entwurf. Regeln und Schnittstellen können sich noch ändern. Die Beispiele sind noch Bilder, die man nicht bedienen kann.
 
-<figure class="example"><div class="example-stage" inert><div class="actions"><button class="button-quiet" type="button"><span class="icon icon-search" aria-hidden="true"></span><span class="visually-hidden">Suchen</span></button><span class="demo-tooltip"><button class="button-quiet demo-pointer" type="button"><span class="icon icon-print" aria-hidden="true"></span><span class="visually-hidden">Drucken</span></button><span class="demo-tooltip-sign" aria-hidden="true">Drucken</span><svg class="demo-cursor" viewBox="0 0 15 21" aria-hidden="true"><path d="M1.5 1.5v15.2l3.6-3.2 2.5 5.6 2.6-1.1-2.5-5.6h5z"/></svg></span><a class="button-quiet" href="/"><span class="icon icon-home" aria-hidden="true"></span><span class="visually-hidden">Startseite</span></a></div></div><figcaption class="example-caption">Der Zeiger ruht auf dem Drucker. Das Schild zeigt den Namen des Symbols: „Drucken“.</figcaption></figure>
+<figure class="example"><div class="example-stage" inert><div class="actions"><button class="button-quiet button-icon-only" type="button"><span class="icon icon-search" aria-hidden="true"></span><span class="visually-hidden">Suchen</span></button><span class="demo-tooltip"><button class="button-quiet button-icon-only demo-pointer" type="button"><span class="icon icon-print" aria-hidden="true"></span><span class="visually-hidden">Drucken</span></button><span class="demo-tooltip-sign" aria-hidden="true">Drucken</span><svg class="demo-cursor" viewBox="0 0 15 21" aria-hidden="true"><path d="M1.5 1.5v15.2l3.6-3.2 2.5 5.6 2.6-1.1-2.5-5.6h5z"/></svg></span><a class="button-quiet button-icon-only" href="/"><span class="icon icon-home" aria-hidden="true"></span><span class="visually-hidden">Startseite</span></a></div></div><figcaption class="example-caption">Der Zeiger ruht auf dem Drucker. Das Schild zeigt den Namen des Symbols: „Drucken“.</figcaption></figure>
 
-Am Bildschirm kannst du einen Tooltip ganz oben auf dieser Seite ausprobieren, mit der Maus oder mit der Tastatur. Dort zeigt der [Umschalter für den hellen und dunklen Modus](/marke/farben#schalter-fur-den-hellen-und-dunklen-modus) so die Namen seiner drei Symbole, nur ohne die kurze Wartezeit.
+Am Bildschirm kannst du einen Tooltip ganz oben auf dieser Seite ausprobieren, mit der Maus oder mit der Tastatur. Dort zeigt der [Umschalter für den hellen und dunklen Modus](/marke/farben#schalter-fur-den-hellen-und-dunklen-modus) so die Namen seiner drei Symbole, nur ohne die kurze Wartezeit. Mit dieser Wartezeit zeigt ein Tooltip auf der Seite [Carousel](/komponenten/carousel) die Namen der beiden Pfeile.
 
 ## Wann verwenden
 
 Jedes Bedienelement, das nur ein Symbol zeigt, bekommt einen Tooltip. Das sind wenige, denn fast alle Symbole brauchen ein Wort. Es sind:
 
 - Buttons und Links mit einem Symbol, das ohne Wort stehen darf, etwa „Suchen“, „Drucken“ oder „Startseite“ (siehe [Symbole ohne Wort](/marke/symbole#symbole-ohne-wort))
+- die Buttons einer Toolbar, die nur Symbole zeigt (siehe [Nur Symbole in einer Toolbar](/komponenten/toolbar#nur-symbole))
+- die beiden Pfeile in einem [Carousel](/komponenten/carousel)
 - die Segmente im Umschalter für den hellen und dunklen Modus
 
 ## Wann nicht verwenden
@@ -27,7 +29,7 @@ Jedes Bedienelement, das nur ein Symbol zeigt, bekommt einen Tooltip. Das sind w
 - Steht neben dem Symbol schon ein Wort, gibt es keinen Tooltip. Er würde nur wiederholen, was man bereits liest.
 - Eine Erklärung gehört nicht in einen Tooltip. Was alle wissen müssen, steht im Text. Was nur einige wissen wollen, steht in einer [Disclosure](/komponenten/disclosure) oder in einem [Popover](/komponenten/popover).
 - Ein abgekürztes oder abgeschnittenes Wort bekommt keinen Tooltip. Schreib es aus und gib ihm Platz.
-- Ist ein Button gerade nicht verfügbar, steht der Grund sichtbar unter ihm, nie in einem Tooltip (siehe [Buttons, die nicht verfügbar sind](/komponenten/button#nicht-verfugbar)).
+- Ist ein Button gerade nicht verfügbar, steht der Grund sichtbar unter ihm, nie in einem Tooltip (siehe [Buttons, die nicht verfügbar sind](/komponenten/button#nicht-verfugbar)). In einer Toolbar steht der Grund in einem Popover (siehe [Nicht verfügbar in einer Toolbar](/komponenten/toolbar#nicht-verfügbar)).
 - Was man nicht anklicken kann, bekommt keinen Tooltip, etwa ein Bild oder ein Wort im Text. Dort kommt der Fokus der Tastatur nie hin. Ohne Maus sieht den Tooltip dann niemand.
 
 Ein Tooltip macht ein unklares Symbol nicht verständlich. Er ist leicht zu übersehen. Auf Websites erscheint er auf Touchscreens gar nicht und beim Steuern mit den Augen meistens auch nicht (siehe [Quellen](#quellen)). Schreib deshalb im Zweifel das Wort neben das Symbol.
@@ -66,7 +68,7 @@ Das Schild wächst mit der Schrift. Ein langer Name bricht um, statt über das F
 | Fokus mit der Tastatur | Das Schild erscheint sofort. |
 | Nach der Escape-Taste | Das Schild ist weg. Es kommt erst wieder, wenn Zeiger oder Fokus neu auf ein Symbol treffen. |
 
-<figure class="example"><div class="example-stage" inert><div class="demo-columns"><div class="demo-column stack"><p class="example-side-title">Mit dem Zeiger</p><div class="actions"><button class="button-quiet" type="button"><span class="icon icon-search" aria-hidden="true"></span><span class="visually-hidden">Suchen</span></button><span class="demo-tooltip"><button class="button-quiet demo-pointer" type="button"><span class="icon icon-print" aria-hidden="true"></span><span class="visually-hidden">Drucken</span></button><span class="demo-tooltip-sign" aria-hidden="true">Drucken</span><svg class="demo-cursor" viewBox="0 0 15 21" aria-hidden="true"><path d="M1.5 1.5v15.2l3.6-3.2 2.5 5.6 2.6-1.1-2.5-5.6h5z"/></svg></span><a class="button-quiet" href="/"><span class="icon icon-home" aria-hidden="true"></span><span class="visually-hidden">Startseite</span></a></div></div><div class="demo-column stack"><p class="example-side-title">Mit dem Fokus</p><div class="actions"><button class="button-quiet" type="button"><span class="icon icon-search" aria-hidden="true"></span><span class="visually-hidden">Suchen</span></button><span class="demo-tooltip"><button class="button-quiet demo-focus" type="button"><span class="icon icon-print" aria-hidden="true"></span><span class="visually-hidden">Drucken</span></button><span class="demo-tooltip-sign" aria-hidden="true">Drucken</span></span><a class="button-quiet" href="/"><span class="icon icon-home" aria-hidden="true"></span><span class="visually-hidden">Startseite</span></a></div></div></div></div><figcaption class="example-caption">Das Schild steht in beiden Fällen an derselben Stelle. Den Fokusrahmen berührt es nicht.</figcaption></figure>
+<figure class="example"><div class="example-stage" inert><div class="demo-columns"><div class="demo-column stack"><p class="example-side-title">Mit dem Zeiger</p><div class="actions"><button class="button-quiet button-icon-only" type="button"><span class="icon icon-search" aria-hidden="true"></span><span class="visually-hidden">Suchen</span></button><span class="demo-tooltip"><button class="button-quiet button-icon-only demo-pointer" type="button"><span class="icon icon-print" aria-hidden="true"></span><span class="visually-hidden">Drucken</span></button><span class="demo-tooltip-sign" aria-hidden="true">Drucken</span><svg class="demo-cursor" viewBox="0 0 15 21" aria-hidden="true"><path d="M1.5 1.5v15.2l3.6-3.2 2.5 5.6 2.6-1.1-2.5-5.6h5z"/></svg></span><a class="button-quiet button-icon-only" href="/"><span class="icon icon-home" aria-hidden="true"></span><span class="visually-hidden">Startseite</span></a></div></div><div class="demo-column stack"><p class="example-side-title">Mit dem Fokus</p><div class="actions"><button class="button-quiet button-icon-only" type="button"><span class="icon icon-search" aria-hidden="true"></span><span class="visually-hidden">Suchen</span></button><span class="demo-tooltip"><button class="button-quiet button-icon-only demo-focus" type="button"><span class="icon icon-print" aria-hidden="true"></span><span class="visually-hidden">Drucken</span></button><span class="demo-tooltip-sign" aria-hidden="true">Drucken</span></span><a class="button-quiet button-icon-only" href="/"><span class="icon icon-home" aria-hidden="true"></span><span class="visually-hidden">Startseite</span></a></div></div></div></div><figcaption class="example-caption">Das Schild steht in beiden Fällen an derselben Stelle. Den Fokusrahmen berührt es nicht.</figcaption></figure>
 
 ### Dunkler Modus, Kontrastmodi und Druck
 
@@ -81,9 +83,12 @@ Auf Papier gibt es keinen Tooltip, denn dort zeigt niemand auf etwas.
 - Es ist immer nur ein Schild zu sehen. Liegen Zeiger und Fokus auf verschiedenen Symbolen, zählt, was zuletzt bewegt wurde.
 - Ist ein Schild offen und der Zeiger wandert zum nächsten Symbol, wechselt der Name ohne Wartezeit.
 - Das Schild bleibt stehen, solange der Zeiger auf dem Symbol oder auf dem Schild ruht. Auch der Weg dazwischen zählt dazu. Das hilft allen, die den Bildschirm stark vergrößern und den Zeiger zum Lesen bewegen.
+- Liegt der Zeiger zufällig dort, wo sich ein Schild mit der Tastatur öffnet, hält er das Schild nicht fest. Es verschwindet, sobald der Fokus weiterzieht. Der Zeiger zählt erst, wenn ihn jemand bewegt.
 - Das Schild verschwindet nie nach einer bestimmten Zeit.
 - Die Escape-Taste schließt nur das Schild. Ein [Dialog](/komponenten/dialog), in dem es steht, bleibt offen.
-- Ein Klick auf das Schild schließt es ebenfalls, denn es kann ein anderes Symbol verdecken.
+- Ein Klick auf das Schild schließt es ebenfalls, denn es kann ein anderes Symbol verdecken. Der Fokus bleibt dabei, wo er ist, etwa in einem Text.
+- Schreibt jemand in ein Feld, verschwindet das Schild. Unter den Symbolen eines Texteditors würde es sonst genau den Text verdecken, der gerade entsteht.
+- Öffnet sich ein Popover, verschwindet das Schild auch. Symbole außerhalb des Popovers zeigen ihre Namen erst wieder, wenn es geschlossen ist. Sonst läge ein Schild über dem Text im Popover.
 - Ändert sich der Name eines Symbols, ändert sich auch das Schild, etwa wenn aus „Abspielen“ nach einem Klick „Pause“ wird.
 - Ist unter dem Symbol kein Platz, erscheint das Schild darüber.
 - Klickt jemand mit der Maus auf das Symbol, zählt nur der Zeiger, nicht der Fokus. Sonst bliebe das Schild stehen, obwohl der Zeiger längst woanders ist.
@@ -124,7 +129,7 @@ WCAG&nbsp;2.2: 1.4.6 Kontrast (erhöht), 1.4.10 Umfluss, 1.4.11 Nicht-Text-Kontr
 
 ## So und nicht so
 
-<figure class="example"><div class="example-stage" inert><div class="demo-columns"><div class="demo-column stack"><p class="example-side-title">So</p><div class="actions"><button class="button-quiet" type="button"><span class="icon icon-search" aria-hidden="true"></span><span class="visually-hidden">Suchen</span></button><span class="demo-tooltip"><button class="button-quiet demo-pointer" type="button"><span class="icon icon-print" aria-hidden="true"></span><span class="visually-hidden">Drucken</span></button><span class="demo-tooltip-sign" aria-hidden="true">Drucken</span><svg class="demo-cursor" viewBox="0 0 15 21" aria-hidden="true"><path d="M1.5 1.5v15.2l3.6-3.2 2.5 5.6 2.6-1.1-2.5-5.6h5z"/></svg></span><a class="button-quiet" href="/"><span class="icon icon-home" aria-hidden="true"></span><span class="visually-hidden">Startseite</span></a></div></div><div class="demo-column stack"><p class="example-side-title">Nicht so</p><div class="actions"><span class="demo-tooltip"><button class="button-quiet demo-pointer" type="button"><span class="icon icon-print" aria-hidden="true"></span>Drucken</button><span class="demo-tooltip-sign" aria-hidden="true">Drucken</span><svg class="demo-cursor" viewBox="0 0 15 21" aria-hidden="true"><path d="M1.5 1.5v15.2l3.6-3.2 2.5 5.6 2.6-1.1-2.5-5.6h5z"/></svg></span></div></div></div></div><figcaption class="example-caption">Bei „Nicht so“ steht das Wort schon da. Der Tooltip wiederholt es nur.</figcaption></figure>
+<figure class="example"><div class="example-stage" inert><div class="demo-columns"><div class="demo-column stack"><p class="example-side-title">So</p><div class="actions"><button class="button-quiet button-icon-only" type="button"><span class="icon icon-search" aria-hidden="true"></span><span class="visually-hidden">Suchen</span></button><span class="demo-tooltip"><button class="button-quiet button-icon-only demo-pointer" type="button"><span class="icon icon-print" aria-hidden="true"></span><span class="visually-hidden">Drucken</span></button><span class="demo-tooltip-sign" aria-hidden="true">Drucken</span><svg class="demo-cursor" viewBox="0 0 15 21" aria-hidden="true"><path d="M1.5 1.5v15.2l3.6-3.2 2.5 5.6 2.6-1.1-2.5-5.6h5z"/></svg></span><a class="button-quiet button-icon-only" href="/"><span class="icon icon-home" aria-hidden="true"></span><span class="visually-hidden">Startseite</span></a></div></div><div class="demo-column stack"><p class="example-side-title">Nicht so</p><div class="actions"><span class="demo-tooltip"><button class="button-quiet demo-pointer" type="button"><span class="icon icon-print" aria-hidden="true"></span>Drucken</button><span class="demo-tooltip-sign" aria-hidden="true">Drucken</span><svg class="demo-cursor" viewBox="0 0 15 21" aria-hidden="true"><path d="M1.5 1.5v15.2l3.6-3.2 2.5 5.6 2.6-1.1-2.5-5.6h5z"/></svg></span></div></div></div></div><figcaption class="example-caption">Bei „Nicht so“ steht das Wort schon da. Der Tooltip wiederholt es nur.</figcaption></figure>
 
 | So | Nicht so |
 | --- | --- |
@@ -145,7 +150,7 @@ Die Klassen liegen im Paket `@digitale-barrierefreiheit/css`.
 In dein HTML schreibst du nur das Bedienelement:
 
 ```html
-<button class="button-quiet" type="button">
+<button class="button-quiet button-icon-only" type="button">
   <span class="icon icon-print" aria-hidden="true"></span>
   <span class="visually-hidden">Drucken</span>
 </button>
@@ -216,16 +221,21 @@ function showName(symbol) {
 }
 
 // Nach einer Taste zählt der Fokus zuerst, sonst der
-// Zeiger
+// Zeiger. Ist ein Popover oder ein Dialog offen, zählt nur,
+// was darin steht. Sonst läge das Schild über dem Text im
+// Popover.
 function updateName(delay = 0) {
   const symbols = [pointedSymbol, focusedSymbol]
   if (focusCounts) symbols.reverse()
-  const isModal = document.querySelector('dialog:modal')
+  const layer = [
+    '.popover:popover-open',
+    'dialog:modal',
+  ].find((open) => document.querySelector(open))
   const next = symbols.find(
     (symbol) =>
       symbol?.isConnected &&
       !closedSymbols.has(symbol) &&
-      (!isModal || symbol.closest('dialog:modal')),
+      (!layer || symbol.closest(layer)),
   )
   clearTimeout(nameTimer)
   if ((next ?? null) === namedSymbol) return
@@ -233,9 +243,12 @@ function updateName(delay = 0) {
 }
 
 // Kommt der Zeiger nur vorbei, erscheint kein Name. Auf
-// dem Schild selbst darf er ruhen.
-function followPointer({ target, pointerType }) {
+// dem Schild selbst darf er ruhen, wenn ihn jemand dorthin
+// bewegt hat. Öffnet sich das Schild über ihm, melden
+// Browser nur „pointerover“.
+function followPointer({ target, type, pointerType }) {
   const isOnSign = target === nameSign
+  if (isOnSign && type === 'pointerover') return
   let symbol = isOnSign ? namedSymbol : findSymbol(target)
   if (pointerType === 'touch') symbol = null
   if (symbol === pointedSymbol && !focusCounts) return
@@ -271,10 +284,36 @@ function closeName() {
 }
 
 // Das Schild kann ein anderes Bedienelement verdecken. Ein
-// Klick auf das Schild schließt es deshalb.
-document.addEventListener('pointerdown', ({ target }) => {
-  if (target === nameSign) closeName()
+// Klick auf das Schild schließt es deshalb. Der Fokus bleibt
+// dabei, wo er ist, etwa in einem Text.
+document.addEventListener('mousedown', (event) => {
+  if (event.target !== nameSign) return
+  event.preventDefault()
+  closeName()
 })
+
+// Es kann auch verdecken, was jemand gerade schreibt, oder
+// ein Popover, das sich öffnet
+document.addEventListener('beforeinput', closeName)
+document.addEventListener(
+  'beforetoggle',
+  ({ target, newState }) => {
+    const opens = newState === 'open' && target !== nameSign
+    if (opens) closeName()
+  },
+  true,
+)
+
+// Ist das Popover wieder zu, erscheint der Name des Symbols,
+// auf dem der Zeiger oder der Fokus inzwischen steht
+document.addEventListener(
+  'toggle',
+  ({ newState }) => {
+    if (newState === 'closed')
+      updateName(focusCounts ? 0 : 300)
+  },
+  true,
+)
 
 // Die Escape-Taste schließt nur das Schild, nicht den
 // Dialog, in dem es steht
@@ -299,6 +338,7 @@ Eine eigene Komponente gibt es nicht. Komponenten, die nur ein Symbol zeigen, br
 
 - der [`DbfIconButton`](/komponenten/button#dbficonbutton)
 - der `DbfToggleButton` und das `DbfSegment` mit `hide-label`
+- die [`DbfToolbar`](/komponenten/toolbar#dbftoolbar) mit `labels="symbols"`
 
 Für einen eigenen Link nur mit Symbol, etwa zur Startseite, rufst du in deiner App einmal die Funktion `useTooltips()` auf. Danach zeigt jedes Bedienelement nur mit Symbol seinen Namen:
 
@@ -312,7 +352,7 @@ useTooltips()
 
 ## Schnittstelle: Jetpack Compose
 
-Auch hier gibt es keine eigene Komponente. `DbfIconButton`, `DbfToggleButton` und die Segmente mit `hideLabel = true` bringen den Tooltip mit:
+Auch hier gibt es keine eigene Komponente. `DbfIconButton`, `DbfToggleButton` und die Segmente mit `hideLabel = true` bringen den Tooltip mit, ebenso eine `DbfToolbar` mit `DbfToolbarLabels.Symbols`:
 
 ```kotlin
 DbfIconButton(
@@ -334,7 +374,7 @@ Auf iPhone und iPad gibt es keinen Tooltip. Ein Symbol ohne Wort muss dort also 
 
 - Auf dem Mac und auf der <span lang="en">Apple Vision Pro</span> zeigt `.help(label)` den Namen als Schild des Systems.
 - `.help` macht den Namen auch zum Hinweis für VoiceOver. Ein leerer Hinweis dahinter soll verhindern, dass VoiceOver den Namen zweimal vorliest: `.accessibilityHint("")`. Auf einem Gerät ist das noch zu prüfen.
-- `DbfIconButton` und die Komponenten mit `isLabelHidden: true` bringen beides mit.
+- `DbfIconButton`, die Komponenten mit `isLabelHidden: true` und eine `DbfToolbar` mit `labels: .symbols` bringen beides mit.
 
 ## Verwendete Design-Tokens
 
@@ -352,6 +392,8 @@ Auf iPhone und iPad gibt es keinen Tooltip. Ein Symbol ohne Wort muss dort also 
 - [Callout](/komponenten/callout){lang=en} – eine Sprechblase, die auf eine neue Funktion hinweist
 - [Button](/komponenten/button) – auch Buttons nur mit Symbol
 - [Segmented Button](/komponenten/segmented-button){lang=en} – mit Segmenten, die nur Symbole zeigen
+- [Toolbar](/komponenten/toolbar) – ihre Buttons dürfen Symbole ohne Wort zeigen
+- [Carousel](/komponenten/carousel){lang=en} – mit zwei Pfeilen ohne Wort
 - [Alle Komponenten](/komponenten/) – Übersicht mit dem Status jeder Komponente
 
 ## Quellen

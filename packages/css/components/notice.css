@@ -19,6 +19,9 @@
  * and the symbol. Each type sets the color roles of
  * its surface (`roles-notice-*`), so that links, buttons and the focus indicator inside keep
  * their contrast. Notices never close or disappear by themselves.
+ *
+ * A surface stands out from the page by 1.3 : 1 at most. For people who have asked their device for more
+ * contrast a thin frame in the color of the bar shows where a notice ends (D-103).
  */
 @layer components {
   .notice {
@@ -104,6 +107,14 @@
 
     & .notice-label::before {
       @apply icon-status-important text-important;
+    }
+  }
+
+  /* The bar is part of the frame, so both have one color. Also on paper. */
+  .notice {
+    @variant more-contrast {
+      border-width: var(--dbf-border-hairline);
+      border-inline-start-width: var(--dbf-border-accent);
     }
   }
 

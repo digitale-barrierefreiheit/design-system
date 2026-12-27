@@ -659,7 +659,12 @@ test('a button that is not available and names no dialog opens none', async ({ p
 
 test('the region that waits for a notice takes no room in a dialog', async ({ page }) => {
   const heights = []
-  for (const region of ['', '<div role="alert"></div>', '<div role="status"></div>']) {
+  for (const region of [
+    '',
+    '<div aria-live="polite"></div>',
+    '<div role="status"></div>',
+    '<div role="alert"></div>',
+  ]) {
     await openAbove(page, sample('dialog').replace('</dialog>', `${region}</dialog>`), ['dialog'])
     await page.locator('[commandfor]').click()
     heights.push((await placeOf(page.locator('dialog'))).height)

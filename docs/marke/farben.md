@@ -133,7 +133,7 @@ Im Code heißen die Rollen `--dbf-color-role-…`, also zum Beispiel `--dbf-colo
 | Rolle | Hell | Dunkel | Druck |
 | --- | --- | --- | --- |
 | `background`<br>Grundfläche der Seite | Weiß | Neutral 950 | Weiß |
-| `surface-calm`<br>Ruhiges Band: Abschnitte, die sich leise absetzen. Auch [Tabs](/komponenten/tabs), die nicht gewählt sind, haben diese Fläche, ebenso das Schild eines [Tooltips](/komponenten/tooltip), immer mit dem dunklen Wert | Blau 75 | Neutral 900 | Weiß |
+| `surface-calm`<br>Ruhiges Band: Abschnitte, die sich leise absetzen. Auch [Tabs](/komponenten/tabs), die nicht gewählt sind, haben diese Fläche, ebenso die [Toolbar](/komponenten/toolbar) und der offene Tab eines [Ribbons](/komponenten/ribbon). Auch das Schild eines [Tooltips](/komponenten/tooltip) hat diese Fläche, aber immer mit dem dunklen Wert | Blau 75 | Neutral 900 | Weiß |
 | `surface-emphasis`<br>Betontes Band und [betonte Cards](/komponenten/card#betonte-karten): Flächen, die auffallen sollen | Blau 800 | Blau 900 | Weiß |
 | `surface-disabled`<br>Fläche von Bedienelementen, die nicht verfügbar sind: Text Fields, Text Areas, Dropdowns, leere Checkboxen, Radio Buttons, nicht gewählte Segmente, Hauptbuttons sowie ausgeschaltete Toggle Buttons und Switches (siehe [nicht verfügbares Text Field](/komponenten/text-field#nicht-verfügbar)) | Neutral 100 | Neutral 900 | Weiß |
 | `surface-code`<br>Fläche von Codebeispielen | Neutral 50 | Neutral 900 | Weiß |
@@ -149,22 +149,22 @@ Im Code heißen die Rollen `--dbf-color-role-…`, also zum Beispiel `--dbf-colo
 | `text`<br>Fließtext | Anthrazit | Hellgrau | Anthrazit |
 | `text-muted`<br>Nebentext wie Datum, Quelle, Bildunterschrift und Kommentare in Codebeispielen, Zwischentitel einer Navigation und der Winkel in Breadcrumbs | Neutral 700 | Neutral 300 | Neutral 700 |
 | `text-disabled`<br>Schrift und Symbol von Bedienelementen, die nicht verfügbar sind, auch der Punkt eines Radio Buttons. Üblicher Farbwert wie `text-muted`, [mit mehr Kontrast](#mehr-kontrast) unverändert | Neutral 700 | Neutral 300 | Neutral 700 |
-| `heading`<br>Überschriften, auch die Titel in einem [Accordion](/komponenten/accordion) und der aktuelle Eintrag einer [Navigation](/komponenten/navigation). Ebenso der Name des gewählten Tabs und die Zahl über dem Balken einer [Pagination](/komponenten/pagination) | Blau 800 | Neutral 50 | Anthrazit |
+| `heading`<br>Überschriften, auch die Titel in einem [Accordion](/komponenten/accordion) und der aktuelle Eintrag einer [Navigation](/komponenten/navigation). Ebenso der Name des gewählten Tabs, der Name des offenen Tabs in einem Ribbon, die Zahl über dem Balken einer [Pagination](/komponenten/pagination) und die große Zahl eines [Ziels](/komponenten/progress). Auch der leise Punkt eines [Badges](/komponenten/badge) hat diese Farbe | Blau 800 | Neutral 50 | Anthrazit |
 | `link`<br>Links im Text und in Linklisten, immer unterstrichen. Ohne Unterstreichung: der Titel einer [Disclosure](/komponenten/disclosure) und die Winkel hinter Titeln, die etwas aufklappen, außerdem die Zahlen einer Pagination | Blau 700 | Blau 300 | Anthrazit |
 | `link-hover`<br>Link unter dem Mauszeiger | Blau 800 | Weiß | Anthrazit |
 | `link-visited`<br>Besuchter Link im Text und in Linklisten | Blau 700 gedämpft | Blau 300 gedämpft | Anthrazit |
-| `border`<br>Trennlinien zur Gliederung und Rahmen schlichter Cards, dazu der feine Rahmen der Tabs, die nicht gewählt sind | Neutral 300 | Neutral 700 | Neutral 300 |
-| `border-disabled`<br>Rahmen von Bedienelementen, die nicht verfügbar sind. Mit mehr Kontrast wird er nicht so kräftig wie eine Trennlinie | Neutral 300 | Neutral 700 | Neutral 300 |
-| `border-control`<br>Rahmen und Linien, die man sehen muss (mindestens 3&#8239;:&#8239;1): an Eingabefeldern, Bedienelementen und umbrochenen Codezeilen sowie vor dem Bereich einer Disclosure. Dieselbe Farbe haben der Rahmen um den gewählten Tab mit seinem Abschnitt und der um ein Popover, ebenso der um Dialoge und Tooltips | Neutral 600 | Neutral 400 | Neutral 600 |
+| `border`<br>Trennlinien zur Gliederung und Rahmen schlichter Cards, dazu der feine Rahmen der Tabs, die nicht gewählt sind, und der geschlossenen Tabs eines Ribbons | Neutral 300 | Neutral 700 | Neutral 300 |
+| `border-disabled`<br>Rahmen von Bedienelementen, die nicht verfügbar sind, und leere Segmente eines Rings, der sich füllt. Mit mehr Kontrast werden sie nicht so kräftig wie eine Trennlinie | Neutral 300 | Neutral 700 | Neutral 300 |
+| `border-control`<br>Rahmen und Linien, die man sehen muss (mindestens 3&#8239;:&#8239;1): an Eingabefeldern, Bedienelementen und umbrochenen Codezeilen, um einen Balken und vor dem Bereich einer Disclosure. Dieselbe Farbe haben der Rahmen um den gewählten Tab mit seinem Abschnitt und der um ein Popover, ebenso der um Dialoge und Tooltips | Neutral 600 | Neutral 400 | Neutral 600 |
 | `action`<br>Fläche des Hauptbuttons, ausgewählte Checkboxen und Radio Buttons | Blau 700 | Blau 300 | Weiß |
 | `action-hover`<br>Hauptbutton, ausgewählte Checkboxen und Radio Buttons unter dem Mauszeiger | Blau 800 | Blau 200 | Weiß |
 | `on-action`<br>Schrift auf dem Hauptbutton, Häkchen einer ausgewählten Checkbox | Weiß | Neutral 950 | Anthrazit |
-| `selected`<br>Fläche eines eingeschalteten [Toggle Buttons](/komponenten/toggle-button#zustande) und des gewählten Segments eines [Segmented Buttons](/komponenten/segmented-button#zustande), im Blau der Buttons. Anders als die des Hauptbuttons bleibt sie auf Papier. Auch die Bahn eines eingeschalteten [Switches](/komponenten/switch) und die gewählte Möglichkeit in der offenen Liste eines Dropdowns haben diese Fläche. Dasselbe gilt für das Kästchen der aktuellen Seite in einer Pagination. | Blau 700 | Blau 300 | Blau 700 |
+| `selected`<br>Fläche eines eingeschalteten [Toggle Buttons](/komponenten/toggle-button#zustande) und des gewählten Segments eines [Segmented Buttons](/komponenten/segmented-button#zustande), im Blau der Buttons. Anders als die des Hauptbuttons bleibt sie auf Papier. Auch die Bahn eines eingeschalteten [Switches](/komponenten/switch) und die gewählte Möglichkeit in der offenen Liste eines Dropdowns haben diese Fläche. Dasselbe gilt für das Kästchen der aktuellen Seite in einer Pagination. In [Progress](/komponenten/progress) haben der Ring und die Füllung des Balkens diese Farbe. | Blau 700 | Blau 300 | Blau 700 |
 | `selected-hover`<br>Fläche eines eingeschalteten Toggle Buttons unter dem Mauszeiger, ebenso eines Switches und des Kästchens in einer Pagination | Blau 800 | Blau 200 | Blau 700 |
 | `on-selected`<br>Schrift, Symbol, Häkchen und der Knopf eines Switches auf der Fläche `selected` | Weiß | Neutral 950 | Weiß |
 | `selected-disabled`<br>Graue Fläche für eingeschaltete Toggle Buttons, gewählte Segmente und ausgewählte Checkboxen, die nicht verfügbar sind, ebenso für eingeschaltete Switches. Auf Papier haben Checkboxen keine Fläche. | Neutral 600 | Neutral 500 | Neutral 600 |
 | `on-selected-disabled`<br>Schrift, Symbol, Häkchen und der Knopf eines Switches auf der Fläche `selected-disabled` | Weiß | Neutral 950 | Weiß |
-| `accent`<br>Kleine Akzente | Gelb | Gelb | Gelb |
+| `accent`<br>Kleine Akzente, etwa der Punkt um die [Zahl in einem Badge](/komponenten/badge#zahl) | Gelb | Gelb | Gelb |
 | `on-accent`<br>Schrift auf gelbem Grund | Anthrazit | Neutral 950 | Anthrazit |
 | `marker`<br>Markierung hinter Text, immer an derselben Stelle | Gelb | Gelb 800 `#5a4600` | Unterstreichung statt Fläche |
 | `focus-inner`<br>Linie des Fokusrahmens | Neutral 950 | Neutral 950 | Neutral 950 |
@@ -234,11 +234,11 @@ Gelb ist die fröhliche Farbe unserer Marke. In der Forschung wird Gelb über vi
 
 - Gelb nimmt höchstens 10&#8239;% einer Fläche ein. So bleibt es ein Akzent. Ein Hauch von Gelb, wie auf der Fläche von „Wichtig“ im dunklen Modus, zählt nicht mit.
 - Setze Farben mit starkem Unterschied nicht in dichten Streifen oder vielen kleinen Flächen nebeneinander. Auch die Segmente des Rings werden nie zu einem blau-gelben, gelb-schwarzen oder blau-weißen Streifenmuster. Solche Muster können Unbehagen auslösen (Haigh und andere 2013; Penacchio und andere 2021). Menschen mit häufigen Kopfschmerzen sehen in Streifenmustern öfter Farben, Formen oder Bewegungen, die es nicht gibt. Bei Menschen mit lichtempfindlicher (fotosensitiver) Epilepsie können ähnliche Muster auffällige Hirnströme auslösen (Wilkins und andere 1984).
-- Gelb trägt auf hellem Grund nie Schrift und nie eine Bedeutung. Auf Weiß erreicht es nur 1,2&#8239;:&#8239;1. Für manche Menschen mit Blau-Gelb-Schwäche, die im Alter häufig wird, ist ein gelbes Element auf Weiß unsichtbar. In unseren [Zeichnungen](/marke/bilder) darf Gelb auch auf hellem Grund etwas bedeuten, wenn eine dunkle Linie es umgibt.
+- Gelb trägt auf hellem Grund nie Schrift und nie eine Bedeutung. Auf Weiß erreicht es nur 1,2&#8239;:&#8239;1. Für manche Menschen mit Blau-Gelb-Schwäche, die im Alter häufig wird, ist ein gelbes Element auf Weiß unsichtbar. Auch bei einem Badge ist nur der Punkt gelb. Die Zahl darin ist dunkel und sagt alles. In unseren [Zeichnungen](/marke/bilder) darf Gelb auch auf hellem Grund etwas bedeuten, wenn eine dunkle Linie es umgibt.
 - Gelb ist nie eine Warnfarbe. Warnungen bekommen ein eigenes Bernstein. So bleibt Gelb positiv.
 - Gelb wirkt am besten auf dunklem Grund: auf Marineblau 8,7&#8239;:&#8239;1, auf Anthrazit 10,6&#8239;:&#8239;1. Hier darf Gelb auch Schrift sein.
 
-Gute Orte für Gelb sind die drei Punkte, die Markierung hinter einem Wort, der Fokusrahmen, die wichtigste Sache in einer Zeichnung und kleine Details auf dunklen Flächen.
+Gute Orte für Gelb sind die drei Punkte, die Markierung hinter einem Wort, der Fokusrahmen, die wichtigste Sache in einer Zeichnung und kleine Details auf dunklen Flächen. Auch die Zahl in einem Badge steht auf Gelb.
 
 Hinter heller Schrift ist Gelb zu hell. Für die Markierung im dunklen Modus und auf dem betonten Band gibt es deshalb zwei dunkle Stufen im Farbton des Logo-Gelbs. Gelb 700 `#6e5600` erreicht mit weißer Schrift 7,0&#8239;:&#8239;1, Gelb 800 `#5a4600` mit Hellgrau 7,1&#8239;:&#8239;1. Beide wirken wie Gold und sind nur für die Markierung da.
 
@@ -442,16 +442,17 @@ Auch an anderen Stellen ändern sich Farben:
 - Auf dem ruhigen Band und in Notices rücken Links, Buttons, Rahmen und Trennlinien um ebenso viele Stufen weiter wie auf der Seite.
 - Im dunklen Modus wird die Fläche der Notices etwas dunkler: Sie enthält nur 10 statt 12&#8239;% von der Farbe ihrer Art, bei „Fehler“ zum Beispiel `#2b2526` statt `#2f2829`. So erreicht Fließtext auch in Notices mindestens 13&#8239;:&#8239;1.
 - Auf dem betonten Band und in betonten Cards bleiben Schrift und Links weiß. Trennlinien heben sich dort in beiden Modi mit 5,3&#8239;:&#8239;1 ab. Üblich sind im hellen Modus 2,9&#8239;:&#8239;1 und im dunklen 2,8&#8239;:&#8239;1. Buttons werden eine Stufe heller. Der Bogen des Rings auf dem Band wird im hellen Modus dunkler.
-- Streifen vor Dachzeilen, Linien neben Zitaten, Listenpunkte, Ziffern von Schritten und der Balken des aktuellen Eintrags einer Navigation rücken eine Stufe weiter. Auf dem betonten Band bleiben sie gelb. Eine Stufe weiter rücken auch die Balken in Tabs und in einer Pagination sowie die Linien eines Callouts.
+- Streifen vor Dachzeilen, Linien neben Zitaten, Listenpunkte, Ziffern von Schritten und der Balken des aktuellen Eintrags einer Navigation rücken eine Stufe weiter. Auf dem betonten Band bleiben sie gelb. Eine Stufe weiter rücken auch die Balken in Tabs, in einem Ribbon und in einer Pagination sowie die Linien eines Callouts.
 - Die fünf [Farben für Code](/marke/typografie#schrift-und-farben-fur-code) rücken ebenfalls eine Stufe weiter.
 
 An einigen Stellen ändert sich mehr als die Farbe:
 
-- Auf Websites zeigt ein [Switch](/komponenten/switch), der an ist, immer ein Häkchen, in Android-Apps ebenso. So ist „an“ noch deutlicher zu erkennen.
+- Ein [Switch](/komponenten/switch), der an ist, zeigt auf Websites und in Android-Apps immer ein Häkchen. Auch eingeschaltete Toggle Buttons und gewählte Segmente eines Segmented Buttons zeigen immer ein Häkchen, wenn sie kein Symbol haben (siehe [Toggle Button mit oder ohne Häkchen](/komponenten/toggle-button#mit-oder-ohne-hakchen)). So ist „an“ noch deutlicher zu erkennen.
+- [Notices](/komponenten/notice) bekommen rundherum einen dünnen Rahmen in der Farbe ihrer Leiste. Auch [Badges](/komponenten/badge), der Punkt um eine Zahl und jede [Toolbar](/komponenten/toolbar), auch in einem Ribbon, bekommen einen dünnen Rahmen. Direkt über einem Feld ist der Rahmen der Toolbar so kräftig wie der des Feldes.
 - Betonte Cards bekommen im dunklen Modus einen sichtbaren Rahmen, denn ihre Fläche hebt sich dort kaum von der Seite ab.
 - [Dialoge](/komponenten/dialog) und [Popover](/komponenten/popover) haben auch im dunklen Modus die Farbe der Seite. Ein kräftiger Rahmen zeigt in beiden Modi, wo sie enden.
 - Unter dem Mauszeiger wird der Rahmen doppelt so breit: bei einer [Card mit Link](/komponenten/card) und bei Checkboxen, Radio Buttons, ausgeschalteten Switches und Nebenbuttons. Eine neue Farbe allein sähe man dort kaum, denn mit mehr Kontrast ist der Rahmen schon ohne Mauszeiger kräftig.
-- Tabs, die nicht gewählt sind, haben statt des feinen einen kräftigen Rahmen. Unter dem Mauszeiger wird auch er doppelt so breit.
+- Tabs, die nicht gewählt sind, haben statt des feinen einen kräftigen Rahmen, ebenso die geschlossenen Tabs eines Ribbons. Unter dem Mauszeiger wird auch dieser Rahmen doppelt so breit. In einem Ribbon hat auch der offene Tab einen kräftigen Rahmen, der sich aber nicht ändert.
 - Ein eingeschalteter [Toggle Button](/komponenten/toggle-button) bekommt unter dem Mauszeiger innen am Rahmen eine zweite Linie.
 
 ### Was gleich bleibt
@@ -463,7 +464,7 @@ An einigen Stellen ändert sich mehr als die Farbe:
 - Die Markierung hinter Text. Eine dunklere Markierung würde sich im dunklen Modus noch weniger vom Hintergrund der Seite abheben. Die Schrift darauf hebt sich dort trotzdem besser ab als sonst, denn sie wird heller: 8,3 statt 7,1&#8239;:&#8239;1.
 - Leiste und Symbol der Notices „Achtung“, „Hinweis“, „Erledigt“ und „Wichtig“, im dunklen Modus auch „Fehler“. Auf ihrer eigenen Fläche erreichen sie schon mindestens 6,2&#8239;:&#8239;1, im dunklen Modus 7,4&#8239;:&#8239;1. Noch dunkler oder heller wären die Farben einander ähnlicher.
 - Der Fokusrahmen, das Logo und der Streifen unter Kennzahlen.
-- Alles auf Papier.
+- Alle Farben auf Papier.
 
 Die Farben und Kontrastwerte, die dieses Handbuch nennt, sind die üblichen, wenn nichts anderes dabeisteht. Wie du die Farben mit mehr Kontrast in CSS und in Apps verwendest, steht unter [Mehr Kontrast in Design-Tokens](/digital/tokens#mehr-kontrast).
 

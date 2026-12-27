@@ -4,9 +4,19 @@
  * tree with the CSS of the built manual, because reading the CSS is not enough: the website's
  * plain `content: ':'` looked right and was still announced.
  *
+ * The build sets both in Markdown. Raw HTML, such as an example, has to write them itself.
+ *
  * @module
  */
 import { expect, test } from '@playwright/test'
+import { ROUTES } from './routes'
+
+/** What stands as a character on the pages that speak of the characters themselves, and a version number. */
+const EXPLAINED: Record<string, string[]> = {
+  '/digital/bausteine': ['Nutzer:innen'],
+  '/komponenten/rich-text-editor': ['Nutzer:innen'],
+  '/marke/sprache': ['Nutzer:innen', 'jede:r', '1.100'],
+}
 
 test('the gender colon and the thousands separator are drawn but not announced', async ({ page }) => {
   await page.goto('/marke/sprache')
@@ -35,4 +45,26 @@ test('the gender colon and the thousands separator are drawn but not announced',
     .filter((node: { role?: { value?: string } }) => node.role?.value === 'link')
     .map((node: { name?: { value?: string } }) => node.name?.value ?? '')
   expect(names).toContain('Für Nutzerinnen 10670 Euro')
+})
+
+test('no text of a page holds one of them as a character', async ({ page }) => {
+  await page.goto('/')
+  const found: string[] = []
+  for (const route of ROUTES) {
+    const html = await (await page.request.get(route)).text()
+    const words = await page.evaluate((source) => {
+      const { body } = new DOMParser().parseFromString(source, 'text/html')
+      for (const code of body.querySelectorAll('pre, code, script, style, svg')) code.remove()
+      const texts = document.createTreeWalker(body, NodeFilter.SHOW_TEXT)
+      const all: string[] = []
+      while (texts.nextNode()) {
+        const text = texts.currentNode.textContent!
+        all.push(...(text.match(/(?<![\d.,])\d{1,3}(?:\.\d{3})+(?![\d.])/g) ?? []))
+        all.push(...(text.match(/\p{L}+:(?:innen|in|er|e|n|r)(?!\p{L})/gu) ?? []))
+      }
+      return all
+    }, html)
+    found.push(...words.filter((word) => !EXPLAINED[route]?.includes(word)).map((word) => `${route}: ${word}`))
+  }
+  expect(found).toEqual([])
 })

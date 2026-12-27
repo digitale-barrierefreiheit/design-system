@@ -133,8 +133,8 @@
      (switch.css). Until then it is empty and takes no room: it cancels one of the two gaps around it, and at
      the end of the list its only one. Between a hint and the next switch both stay, which are the 8 px
      more. */
-  .field-choices > .switch + [role='alert']:empty,
-  .field-choices > [role='alert']:empty:last-child {
+  .field-choices > .switch + :is([role='alert'], [aria-live]):empty,
+  .field-choices > :is([role='alert'], [aria-live]):empty:last-child {
     @apply -mt-2;
   }
 

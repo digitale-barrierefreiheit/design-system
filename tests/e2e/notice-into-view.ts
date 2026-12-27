@@ -27,7 +27,7 @@ const FORM = `
       <input class="field-input" id="email">
     </div>
     <div class="actions"><button type="submit" class="button">Antrag absenden</button></div>
-    <div role="alert"></div>
+    <div aria-live="assertive"></div>
   </form>
   <button type="button" class="button-quiet">Entwurf löschen</button>
   <div style="block-size: 90rem"></div>`
@@ -41,7 +41,7 @@ const SEND = `
     show()
   })
   function show() {
-    const region = document.querySelector('[role="alert"]')
+    const region = document.querySelector('[aria-live]')
     if (window.shrinks) document.querySelector('.goes').remove()
     region.innerHTML = '<div class="notice notice-error"><p class="notice-label">Fehler</p>' +
       '<p class="notice-title">Der Antrag wurde nicht gesendet.</p>' +
@@ -296,7 +296,7 @@ export async function checkNoticeIntoView(page: Page): Promise<void> {
 /** A notice with a button for the next attempt, whose title counts the attempts, as the page asks for it. */
 const RETRY = `
   <div style="block-size: 90rem"></div>
-  <div role="alert">
+  <div aria-live="assertive">
     <div class="notice notice-error">
       <p class="notice-label">Fehler</p>
       <p class="notice-title">Der Antrag wurde nicht gesendet.</p>
@@ -345,7 +345,7 @@ export async function checkRetriedNotice(page: Page): Promise<void> {
 
 /** Writes a notice whose button starts the next attempt, and after a successful one the notice that says so. */
 const SEND_AGAIN = `
-  const region = document.querySelector('[role="alert"]')
+  const region = document.querySelector('[aria-live]')
   const answered = () => new Promise((answer) => { window.answer = answer })
   const write = (type, word, title, more = '') => {
     region.innerHTML = '<div class="notice notice-' + type + '"><p class="notice-label">' + word +
@@ -496,7 +496,7 @@ export async function checkReturnedFocus(page: Page): Promise<void> {
 /** A question in a dialog, and the region for the notice below the button that opens it. */
 const QUESTION = `
   <div style="block-size: 90rem"></div>
-  ${samples('komponenten/dialog', 'html')[0].replace('<dialog', '<div role="status"></div>$&')}
+  ${samples('komponenten/dialog', 'html')[0].replace('<dialog', '<div aria-live="polite"></div>$&')}
   <div style="block-size: 90rem"></div>`
 
 /** What a page around the script does: it closes the dialog and then says that the action has worked. */
@@ -505,7 +505,7 @@ const ANSWER = `
     if (event.submitter.formMethod === 'dialog') return
     event.preventDefault()
     event.target.closest('dialog').close()
-    const region = document.querySelector('[role="status"]')
+    const region = document.querySelector('[aria-live="polite"]')
     region.innerHTML = '<div class="notice notice-success"><p class="notice-label">Erledigt</p>' +
       '<p class="notice-title">Der Entwurf ist gelöscht.</p></div>'
     scrollToNotice(region.firstElementChild)
@@ -578,6 +578,13 @@ const DELETE = `
     if (event.target.closest('a')) event.preventDefault()
   })`
 
+/** Opens the list of files, with the scripts of the page. `answersAfter` in the window holds the server's answer back. */
+export async function openFiles(page: Page): Promise<void> {
+  const [toView, inPlace] = samples('komponenten/notice', 'js')
+  expect(inPlace, 'the function of the page').toContain('replaceWithNotice')
+  await openWithStyles(page, `${FILES}<script>${toView}${inPlace}${DELETE}</script>`)
+}
+
 /**
  * Checks what happens when a button disappears together with the entry that it has deleted: a notice stands in the
  * place of the entry, nothing jumps, and the focus goes to its title, from which the Tab key leads to „Rückgängig
@@ -589,9 +596,7 @@ const DELETE = `
  * @param page - A page of the manual; the check opens pages of its own in it.
  */
 export async function checkDeletedEntry(page: Page): Promise<void> {
-  const [toView, inPlace] = samples('komponenten/notice', 'js')
-  expect(inPlace, 'the function of the page').toContain('replaceWithNotice')
-  await openWithStyles(page, `${FILES}<script>${toView}${inPlace}${DELETE}</script>`)
+  await openFiles(page)
   const entry = (number: number) => page.locator('li').nth(number - 1)
   const button = (number: number) => page.getByRole('button', { name: `Datei ${number} löschen` })
   const title = (number: number) =>
@@ -698,6 +703,17 @@ export async function checkDeletedEntry(page: Page): Promise<void> {
   await page.waitForTimeout(DOUBLE_CLICK)
   await undo.click()
   await expect(line, 'once the entry is back').toBeEmpty()
+
+  // Taken back at once, before the line has said that it is gone.
+  await open(15, 0.4)
+  await entry(3).getByRole('link').focus()
+  await page.evaluate(() => {
+    document.querySelector<HTMLElement>('li:nth-child(15) button')!.click()
+    document.querySelector<HTMLElement>('.notice button')!.click()
+  })
+  await expect(entry(15).getByRole('link')).toHaveCount(1)
+  await page.waitForTimeout(300)
+  await expect(line, 'nothing about an entry that is back').toBeEmpty()
 
   await open(15, 0.4)
   await withoutFocusByClick(page)

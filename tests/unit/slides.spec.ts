@@ -12,6 +12,8 @@
  *   the room on the page about talks is the one that scripts/slides/room-plan.mjs draws.
  * - The variant „Zeile für Zeile“: its measures are those of scripts/slides/lines.mjs, and with two to six parts every
  *   stripe and every name has its room, whichever part begins.
+ * - The talk that people can go through on the page of the Carousel has all 13 slides in their order, and all their words
+ *   as text.
  *
  * The sources of both calculations are in research/presentations.md, sections 3 and 4.
  *
@@ -20,7 +22,8 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { wcagContrast, wcagLuminance } from 'culori'
-import { layouts, MEASURES } from '../../scripts/slides/layouts.mjs'
+import { TALK } from '../../docs/.vitepress/theme/talk'
+import { finishedTalk, layouts, MEASURES } from '../../scripts/slides/layouts.mjs'
 import { lineLayouts, LINES, stripesOf } from '../../scripts/slides/lines.mjs'
 import { KEY, roomPlan } from '../../scripts/slides/room-plan.mjs'
 
@@ -595,5 +598,54 @@ describe('the plan of the room', () => {
   it('keeps the limits of a name and a caption', () => {
     expect(/aria-label="([^"]+)"/.exec(roomPlan())![1].length).toBeLessThanOrEqual(80)
     expect(/<figcaption[^>]*>([^<]+)</.exec(roomPlan())![1].length).toBeLessThanOrEqual(150)
+  })
+})
+
+describe('the talk that people can go through on the page of the Carousel', () => {
+  const slides = [...layouts('light'), ...finishedTalk()]
+  const slideOf = (name: string) => slides.find((slide) => slide.includes(` id="${name}"`))!
+  /** What a slide says, without its foot and the name of its part above the title, which has a slide of its own. */
+  const said = (slide: string) =>
+    slide
+      .replace(/<div class="footer">[\s\S]*?<\/div>/, ' ')
+      .replace(/>Teil \d: [^<]+</, '> <')
+      .replaceAll(/<svg[\s\S]*?<\/svg>|<[^>]*>/g, ' ')
+      .replaceAll(/\s+/g, ' ')
+  /** The words and numbers of a text, each once. */
+  const wordsOf = (text: string) => new Set(text.match(/[\p{L}\d]+(?:[.,:@-][\p{L}\d]+)*/gu))
+
+  it('has the 13 slides in the order of their numbers', () => {
+    expect(TALK).toHaveLength(13)
+    TALK.forEach(({ name }, index) => {
+      const number = /<div class="footer"><p[^>]*>(\d+) von (\d+)</.exec(slideOf(name))
+      // Only the first slide and the one with the logo show no number.
+      if (['talk-title', 'talk-closing'].includes(name)) expect(number, name).toBeNull()
+      else expect(number!.slice(1), name).toEqual([`${index + 1}`, '13'])
+    })
+  })
+
+  it('has every word of the slides as text', () => {
+    const text = wordsOf(TALK.map((slide) => `${slide.title} ${slide.text}`).join(' '))
+    for (const { name } of TALK)
+      expect(
+        [...wordsOf(said(slideOf(name)))].filter((word) => !text.has(word)),
+        `words of the slide „${name}“ that its text lacks`,
+      ).toEqual([])
+  })
+
+  it('is a finished talk without a field that somebody still has to fill', () => {
+    for (const { name, text } of TALK)
+      expect(`${said(slideOf(name))} ${text}`, name).not.toMatch(/Vorname|Anlass|Adresse|Platz für/)
+  })
+
+  it('names every slide by its title in at most 80 characters', () => {
+    for (const { alt, title } of TALK) {
+      expect(alt.length, alt).toBeLessThanOrEqual(80)
+      const words = wordsOf(alt)
+      expect(
+        [...wordsOf(title)].some((word) => words.has(word)),
+        alt,
+      ).toBe(true)
+    }
   })
 })

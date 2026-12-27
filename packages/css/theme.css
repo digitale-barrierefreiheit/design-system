@@ -148,6 +148,9 @@
   --container-segments-symbol-two: 21rem;
   --container-segments-symbol-three: 31.5rem;
   --container-segments-symbol-four: 42rem;
+  --container-segments-short-two: 11.75rem;
+  --container-segments-short-three: 17.5rem;
+  --container-segments-short-four: 23.25rem;
   --container-toggle-symbol: 15rem;
   --container-code-bar: 28rem;
   --container-table-columns: 36rem;
@@ -156,6 +159,9 @@
   --container-tabs-three: 27rem;
   --container-tabs-four: 36rem;
   --container-pagination-row: 38rem;
+  --container-carousel-arrows: 30rem;
+  --container-carousel-row: 24rem;
+  --container-shortcuts-symbol: 22rem;
   --container-accordion-icons: 18rem;
   --container-cards-two: 38rem;
   --container-band-ring: 48rem;

@@ -1,7 +1,7 @@
 /**
  * Tables: a table of records fits its column from tablets on and stacks on phones; only a matrix
- * scrolls, and then by at least one column (bricks/layout.css, Review 1b); no word of a cell comes
- * close to the next column; a table that does not scroll shows nothing of the lines that mark
+ * scrolls, and then by at least one column (bricks/layout.css, Review 1b); every word of a cell stays
+ * whole and clear of the next column; a table that does not scroll shows nothing of the lines that mark
  * hidden columns. The cell that names a record is its row header, also in a matrix, and so is a second
  * one where records share a name. Where rows stack, the name heads the record, with the names of the
  * columns quietly before their values. The columns of all tables begin on one grid (`columnGroup()` in
@@ -237,7 +237,8 @@ for (const { width, textSize } of [
 
 // In a table of fixed columns a name that is too long for its column runs into the next one, and
 // no other test notices: nothing overflows. The name of a symbol did (design-critic, 2026-12-22), and with the
-// text spacing of WCAG 1.4.12 a longer one still did (a11y-auditor, 2026-12-23).
+// text spacing of WCAG 1.4.12 a longer one still did (a11y-auditor, 2026-12-23). In a column narrower than its
+// word a label broke before its last letters, „Abgesa-gt“ without a hyphen, at every width (2026-12-27).
 for (const { width, media, spacing } of [
   { width: 1440, media: 'screen' },
   { width: 1024, media: 'screen' },
@@ -246,7 +247,7 @@ for (const { width, media, spacing } of [
   { width: 1440, media: 'screen', spacing: true },
   { width: 800, media: 'screen', spacing: true },
 ] as const)
-  test(`the words of a cell keep 8 px from the next column, at ${width} px ${media === 'print' ? 'on paper' : `on screens${spacing ? ' with text spacing' : ''}`}`, async ({
+  test(`the words of a cell stay whole, 8 px from the next column, at ${width} px ${media === 'print' ? 'on paper' : `on screens${spacing ? ' with text spacing' : ''}`}`, async ({
     page,
   }) => {
     await page.setViewportSize({ width, height: 900 })
@@ -267,6 +268,14 @@ for (const { width, media, spacing } of [
             range.selectNodeContents(node)
             const end = Math.max(...[...range.getClientRects()].filter((rect) => rect.width > 1).map((rect) => rect.right))
             if (start - end < 8) return [`„${node.textContent!.trim()}“ ${(start - end).toFixed(1)} px before the next column`]
+            // Long code may break between its parts (config.ts).
+            if (node.parentElement!.closest('code')) continue
+            for (const { 0: word, index } of node.textContent!.matchAll(/[^\s\u00ad/-]+/g)) {
+              range.setStart(node, index)
+              range.setEnd(node, index + word.length)
+              const lines = [...range.getClientRects()].filter((rect) => rect.width > 1).map((rect) => Math.round(rect.top))
+              if (new Set(lines).size > 1) return [`„${word}“ on two lines`]
+            }
           }
           return []
         }),

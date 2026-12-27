@@ -1,0 +1,421 @@
+/*
+ * Toolbar (docs/komponenten/toolbar.md, D-106): buttons combined in one bar, which all act on one content and stand
+ * right above it, such as „Überschrift“, „Fett“ and „Liste“ above the text of an editor. A `<div role="group">` with a
+ * name that says what the buttons do, such as „Text gestalten“, and never `role="toolbar"`: with that role NVDA
+ * leaves its reading mode, and the guide of the W3C asks for arrow keys. Every button is a stop of the Tab key.
+ *
+ * - `.toolbar`: the bar, as wide as its content, with which it shares one element: right above a field
+ *   (`.field-input`), whose frame it touches, and 1 rem above anything else.
+ * - `.toolbar-group`: the buttons that belong together: outlined buttons (`.button-secondary`) or toggle buttons.
+ *   Distance alone shows the groups, 1.5 rem between them and 0.5 rem inside; no lines between two groups, because
+ *   one that wraps onto the next row would divide nothing there.
+ * - `.toolbar-in-blocks`, also on the `.toolbar`: a variant (decided, D-106). The buttons of a group touch and share
+ *   their lines, so that each group is one square block, 1 rem from the next.
+ * - `.toolbar-in-frame`, also on the `.toolbar`: the other variant (decided, D-106), as in many text editors: one frame
+ *   around the whole bar, and none around its buttons. So distance and the strength of the words say there what frames
+ *   say elsewhere: groups stand 2.5 rem apart, and what is not available is paler than what is, not only grayer. A bar
+ *   has one of these looks for all its groups.
+ * - `.segmented-button` right in the bar: a group of its own, the last one. It takes what the row has left if its
+ *   segments fit there side by side, else a row of its own.
+ * - `.toolbar-skip`: in a Ribbon and in a Rich Text Editor the first link, which leads past all buttons to the text.
+ *   Only the focus shows it.
+ *
+ * What the buttons show is the choice of whoever writes the page, in every look: words, symbols and words, or symbols
+ * alone (`.icon` and behind it the name in `.visually-hidden`, an outlined button then also takes
+ * `.button-icon-only`), whose names a tooltip shows (tooltip.css). All buttons of a bar show the same; only what has no
+ * symbol that people know keeps its word among symbols, and so does „Löschen“.
+ *
+ * All buttons of a bar are equally high, 44 px, in blocks 48 px, so that each keeps its target of 44 px between the
+ * lines that it shares. They stand on the color of the page: in dark mode the calm surface has the color of what is
+ * not available. Where they do not fit side by side, they wrap: nothing hides behind „Mehr“, and nothing scrolls to the
+ * side. The bar scrolls away with the page, because with text of 200 % on a phone it can take more than half of the
+ * window; only a Rich Text Editor keeps it in view, where there is room (rich-text-editor.css). Paper leaves it out,
+ * like every button.
+ *
+ * What can do nothing for now stays in its place, turns gray and keeps the focus: a toggle button takes `aria-disabled`
+ * here, too, and a script keeps it from switching. It steps back by the surface of the bar, which shows through it.
+ * Whoever presses it reads why in a popover (`.popover-reason`, popover.css) that stands right behind the button in the
+ * HTML. A sentence in the bar would push down the text in which somebody is writing whenever a button turns gray, and a
+ * double click there would hit another word. A script also puts the reason into an empty line for screen readers at the
+ * end of the bar (`role="status"`), and so does the page with what „Rückgängig“ has changed.
+ */
+@layer components {
+  .toolbar {
+    @apply relative;
+    /* The surface of its buttons. It is the background of the page, so all their roles stay those of the page. */
+    --dbf-button-surface: var(--dbf-color-role-background);
+    --dbf-button-surface-disabled: transparent;
+    --dbf-toolbar-line: var(--dbf-border-hairline);
+    --dbf-toolbar-room: calc(var(--spacing) * 3 + var(--dbf-border-control));
+    @apply flex flex-wrap items-center gap-x-6 gap-y-4 mb-4 bg-surface-calm;
+    padding: calc(var(--dbf-toolbar-room) - var(--dbf-toolbar-line));
+    /* Seen where the surface alone hardly shows: with more contrast, and in contrast themes, which draw every
+       transparent border. A thin line: one as strong as the frames of the buttons would make the bar the
+       strongest thing on the page. */
+    @apply border-(length:--dbf-toolbar-line) border-transparent more-contrast:border-border-control;
+    @apply print:hidden;
+
+    &:last-child {
+      @apply mb-0;
+    }
+
+    /* Right above a field, whose frame closes both: two lines side by side would look like a mistake. There its line is as
+       strong as that frame and has its color, because both form one box. */
+    &:has(+ .field-input),
+    .ribbon:has(+ .field-input) > & {
+      --dbf-toolbar-line: var(--dbf-border-control);
+      @apply mb-0 border-b-0;
+      padding-block-end: var(--dbf-toolbar-room);
+    }
+
+    & + .field-input {
+      @apply mt-0;
+    }
+  }
+
+  /* The bar is painted over what follows it and would cover the upper side of the ring around the field. */
+  :is(.toolbar, .ribbon) + .field-input:focus-visible {
+    @apply relative z-1;
+  }
+
+  /* While somebody writes, a script keeps the focus and the marked words in the text. Chrome and Edge do nothing after a
+     click on the words of a label as long as text is marked, except where these words cannot be marked themselves. */
+  .toolbar .popover label {
+    @apply select-none;
+  }
+
+  /* The parts of a field keep their own width and a small gap, but bar and field form one box, which stands as far below
+     the hint as an input alone. */
+  .field > :is(.toolbar, .ribbon):has(+ .field-input) {
+    @apply self-stretch mt-1;
+    margin-block-end: calc(-1 * var(--spacing));
+  }
+
+  /* Its ring stays inside the bar, or it would cover the label above. At the end it covers what people reach last: the
+     first button, or the open tab of a Ribbon, comes next and stays in view. */
+  .toolbar-skip {
+    @apply sr-only print:hidden;
+
+    &:focus {
+      @apply skip-link-shown absolute z-3 min-h-(--dbf-target-web) py-2;
+      inset-block-start: var(--dbf-focus-halo);
+      inset-inline-end: var(--dbf-focus-halo);
+    }
+  }
+
+  .toolbar-group {
+    @apply flex flex-wrap items-center gap-2 min-w-0;
+  }
+
+  .toolbar-group > :is(.button-secondary, .toggle-button) {
+    --dbf-toggle-room: calc(var(--spacing) * 3.5);
+    @apply min-h-(--dbf-target-web);
+  }
+
+  .toolbar-group > .button-secondary {
+    @apply button-in-tight-row;
+  }
+
+  /* A symbol alone: as wide as it is high. Elsewhere such a button is a circle, but here it would look like a toggle
+     button, which is round at both ends. So it keeps the shape of an action, round at the end to which it points. */
+  .toolbar-group > .button-icon-only {
+    @apply px-0 rounded-s-none;
+    inline-size: var(--dbf-target-web);
+
+    /* The round end holds less than the square one: right in the middle, the symbol would seem pushed toward it. */
+    & > .icon {
+      translate: calc(-1 * var(--dbf-reading-direction, 1) * var(--dbf-border-hairline)) 0;
+    }
+
+    &.button-backward {
+      @apply rounded-e-none rounded-s-button-end;
+
+      & > .icon {
+        translate: calc(var(--dbf-reading-direction, 1) * var(--dbf-border-hairline)) 0;
+      }
+    }
+  }
+
+  /* A press on a gray button says why it is gray: the pointer promises help, not „forbidden“ as elsewhere. */
+  .toolbar-group > .button-secondary[aria-disabled='true'],
+  .toolbar-group > .toggle-button:has(> [aria-disabled='true']) > .toggle-button-control {
+    @apply cursor-help;
+  }
+
+  /* With the focus, the outline of a button is the ring. */
+  .toolbar-group > :is(.button-secondary, .toggle-button):has(+ .popover-reason:popover-open):not(:focus-visible) {
+    @apply button-of-open-reason;
+  }
+
+  /* In blocks: the buttons of a group touch and share their lines. A neighbor can lie over the line on each side, so
+     each is as much wider and higher than a target as both lines are strong: 44 px stay between them. Where a group
+     does not fit into the row, its buttons fill each of its rows, so that it stays one rectangle. What is available
+     lies above what is not, whose line is weaker, and what somebody uses above both, also a gray button whose reason
+     is open. A button that fills its row is wider than its words: they begin at its start, as in a segmented button that
+     stacks, so that those of all rows stand one below the other. */
+  .toolbar-in-blocks {
+    --dbf-toolbar-divider: inset calc(var(--dbf-reading-direction, 1) * var(--dbf-border-control)) 0 0 0;
+    @apply gap-4;
+
+    & > .toolbar-group {
+      @apply gap-0;
+      padding-block-end: var(--dbf-border-control);
+      padding-inline-start: var(--dbf-border-control);
+
+      & > :is(.button-secondary, .toggle-button) {
+        @apply grow rounded-none;
+        max-inline-size: calc(100% + var(--dbf-border-control));
+        margin-block-end: calc(-1 * var(--dbf-border-control));
+        margin-inline-start: calc(-1 * var(--dbf-border-control));
+        min-block-size: calc(var(--dbf-target-web) + 2 * var(--dbf-border-control));
+        min-inline-size: calc(var(--dbf-target-web) + 2 * var(--dbf-border-control));
+
+        &:not(:has(> .visually-hidden)) {
+          @apply justify-start text-start;
+        }
+
+        & > .icon {
+          translate: none;
+        }
+
+        &:not([aria-disabled='true'], :has(> [aria-disabled='true'])) {
+          @apply z-1;
+        }
+
+        &:has(+ .popover-reason:popover-open) {
+          @apply z-2;
+        }
+
+        &:is(:focus-visible, :has(:focus-visible)) {
+          @apply z-3;
+        }
+
+        @media (hover: hover) {
+          &:hover:not(:focus-visible, :has(:focus-visible)) {
+            @apply z-2;
+          }
+        }
+      }
+
+      /* Between two that are on, the line in the color of their frames hardly shows: one in the color of their words
+         runs beside it, in a narrow window around the whole second one, because it stands below the first there. A shadow
+         has no logical offsets, so the reading direction turns it. The first of them can have a reason behind it, which
+         hides until somebody asks for it. */
+      & > .toggle-button:has(> :checked) + .toggle-button:has(> :checked),
+      & > .toggle-button:has(> :checked) + .popover + .toggle-button:has(> :checked) {
+        box-shadow: var(--dbf-toolbar-divider) var(--dbf-color-role-on-selected);
+
+        @media (forced-colors: active) {
+          box-shadow: var(--dbf-toolbar-divider) HighlightText;
+        }
+      }
+    }
+  }
+
+  /* Everything in one frame, as in many text editors: the buttons have none of their own and therefore stand closer
+     together. What is on shows its fill, and a frame comes under a pointer. For people who have asked for more contrast,
+     and in contrast themes, every button keeps its frame and the usual distances. */
+  .toolbar-in-frame {
+    --dbf-button-surface: transparent;
+    --dbf-toolbar-line: var(--dbf-border-control);
+    @apply bg-background border-border-control;
+  }
+
+  @media not ((prefers-contrast: more) or (forced-colors: active)) {
+    .toolbar-in-frame {
+      --dbf-toolbar-room: calc(var(--spacing) + var(--dbf-border-control));
+      /* Twice as far between two groups as between the words of one: without frames nothing but distance divides them. */
+      @apply gap-x-10 gap-y-3;
+
+      /* Symbols stand closer together than words, so that three groups fit into a row on a phone. */
+      &:where(:has(> .toolbar-group > * > .visually-hidden)) {
+        @apply gap-x-6;
+      }
+
+      & > .toolbar-group {
+        @apply gap-1;
+
+        /* Words that wrap begin one below the other, as in a quiet button: no frame holds them together. */
+        & > :is(.button-secondary, .toggle-button) {
+          @apply text-start border-transparent;
+
+          & > .icon {
+            translate: none;
+          }
+        }
+
+        /* Its ring is wider than the room beside it: what stands behind or below it would cover a part. */
+        & > .button-secondary:focus-visible {
+          @apply z-1;
+        }
+      }
+
+      /* What has no such padding of its own stands as far from the frame of the bar: a segmented button, whose frame would
+         run right beside it otherwise, and the number of chosen rows of a Data Table, which begins on the line of the
+         words. */
+      & > .segmented-button {
+        margin: calc(var(--dbf-target-gap-floor) / 2) var(--dbf-target-gap-floor);
+      }
+
+      & > .data-table-chosen {
+        @apply content-center;
+        min-block-size: var(--dbf-target-web);
+        padding-inline: calc(var(--dbf-toolbar-word-room, var(--spacing) * 3.5) + var(--dbf-border-control));
+      }
+    }
+
+    /* Without a frame the words alone say what is available. Usually their gray is as strong as the blue of the others,
+       and only its hue would tell them apart: so the blue is a step stronger here and the gray a step paler, 2.1 : 1
+       apart, in dark mode 2.7 : 1. On paper roles have other values, and these two would be white. */
+    @media screen {
+      .toolbar-in-frame {
+        --dbf-color-role-link: var(--dbf-color-role-action-hover);
+        --dbf-color-role-text-disabled: var(--dbf-color-role-selected-disabled);
+      }
+    }
+
+    @media (hover: hover) {
+      .toolbar-in-frame > .toolbar-group > .button-secondary:not([aria-disabled='true']):hover {
+        @apply border-link-hover;
+      }
+
+      /* As strong as that of a button beside it: nothing has to outdo a frame at rest. */
+      .toolbar-in-frame > .toolbar-group > .toggle-button:hover::after {
+        border-width: var(--dbf-border-control);
+      }
+    }
+  }
+
+  /* As wide as its segments need side by side (`container.segments-*`), and then as the rest of the row. */
+  .toolbar > .segmented-button:not(:has(.segment > .visually-hidden)) {
+    @apply grow;
+    inline-size: auto;
+    flex-basis: theme(--container-segments-two);
+
+    &:where(:has(.segment:nth-of-type(3))) {
+      flex-basis: theme(--container-segments-three);
+    }
+
+    &:where(:has(.segment:nth-of-type(4))) {
+      flex-basis: theme(--container-segments-four);
+    }
+
+    /* With a symbol before its words a segment needs more, or all would stack in a row that has room for them. */
+    &:has(.segment > .icon) {
+      flex-basis: theme(--container-segments-symbol-two);
+
+      &:where(:has(.segment:nth-of-type(3))) {
+        flex-basis: theme(--container-segments-symbol-three);
+      }
+
+      &:where(:has(.segment:nth-of-type(4))) {
+        flex-basis: theme(--container-segments-symbol-four);
+      }
+    }
+
+    /* With short words it needs less, and stays in the row for longer. */
+    &.segmented-button-short-words:has(> .segment) {
+      flex-basis: theme(--container-segments-short-two);
+
+      &:where(:has(.segment:nth-of-type(3))) {
+        flex-basis: theme(--container-segments-short-three);
+      }
+
+      &:where(:has(.segment:nth-of-type(4))) {
+        flex-basis: theme(--container-segments-short-four);
+      }
+    }
+  }
+
+  @variant max-narrow {
+    .toolbar {
+      @apply toolbar-narrow;
+    }
+
+    :is(.toolbar, .ribbon) + .field-input {
+      @apply field-below-bar-narrow;
+    }
+  }
+}
+
+/* While a reason is open, also in a picture, a strong frame shows to which button it belongs: the popover has no tip
+   that points at it. */
+@utility button-of-open-reason {
+  outline: calc(2 * var(--dbf-border-control)) solid var(--dbf-color-role-text);
+  outline-offset: calc(-2 * var(--dbf-border-control));
+
+  @media (forced-colors: active) {
+    outline-color: Highlight;
+  }
+}
+
+/* The text of a field below a bar begins there on the line of the first button, as everywhere else. */
+@utility field-below-bar-narrow {
+  --dbf-field-padding-inline: var(--dbf-target-gap-floor);
+}
+
+/*
+ * In a window narrower than 20 rem, such as a phone at 200 % text, also in a picture of one. Gaps, padding and targets
+ * of 2.75 rem grow with the text there and would leave one button on each row: the bar of a text editor was as high as
+ * the window of a phone (850 px at 390 × 844 px). So the gaps keep their 8 px (`target.gap-floor`), three times that
+ * between two groups, buttons are as high as their words need, never less than 44 px (`target.web-floor`), and symbols
+ * beside words are missing. The room beside the words shrinks with the last piece of the window, from 11.5 rem on and
+ * down to a third at 10.75 rem. So a long word stays whole on a phone with 200 % text: „Nummerierung“ and
+ * „Herunterladen“ at 320 px, „Unterüberschrift“ at 360 px.
+ */
+@utility toolbar-narrow {
+  --dbf-toolbar-room: calc(var(--dbf-target-gap-floor) + var(--dbf-border-control));
+  --dbf-toolbar-divider: inset 0 0 0 var(--dbf-border-control);
+  --dbf-toolbar-word-room: clamp(
+    var(--spacing) * 0.5,
+    (100vw - var(--dbf-container-narrowest)) / 3 - var(--spacing) * 0.5,
+    var(--spacing) * 1.5
+  );
+  gap: calc(3 * var(--dbf-target-gap-floor));
+
+  &:not(.toolbar-in-blocks) > .toolbar-group {
+    gap: var(--dbf-target-gap-floor);
+  }
+
+  /* Most blocks take a row of their own there: they fill it, and those that share one fill it together. */
+  &.toolbar-in-blocks > .toolbar-group {
+    flex-grow: 1;
+  }
+
+  & > .toolbar-group > :is(.button-secondary, .toggle-button),
+  & > .segmented-button {
+    --dbf-target-web: var(--dbf-target-web-floor);
+  }
+
+  & > .toolbar-group > :is(.button-secondary, .toggle-button),
+  & > .segmented-button .segment {
+    @apply py-1;
+  }
+
+  /* Where a symbol is missing beside the words, no check mark takes its place: no room waits for one. */
+  & > .toolbar-group > .toggle-button {
+    --dbf-toggle-room: var(--dbf-toolbar-word-room);
+
+    &:not(:has(> .icon)) {
+      @apply more-contrast:toggle-narrow-with-check-mark;
+
+      &:not(.toggle-button-without-check-mark) {
+        @apply toggle-narrow-with-check-mark;
+      }
+    }
+  }
+
+  & > .toolbar-group > .button-secondary {
+    padding-inline: var(--dbf-toolbar-word-room);
+  }
+
+  /* A symbol alone keeps a button that is as wide as it is high. */
+  & > .toolbar-group > :has(> .visually-hidden) {
+    @apply px-1;
+    inline-size: auto;
+  }
+
+  & > .toolbar-group > :is(.button-secondary, .toggle-button):not(:has(> .visually-hidden)) > .icon {
+    display: none;
+  }
+}

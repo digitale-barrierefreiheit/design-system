@@ -42,6 +42,15 @@ const CONTROLS = `
   </ul>
   <div class="selection-list"><div class="field-choices">
     <label class="field-choice"><input class="field-checkbox" type="checkbox"> Deutsch</label>
+  </div></div>
+  <div class="ribbon"><div class="ribbon-tabs" role="tablist" aria-label="Zwei Tabs, wie Karten">
+    <button type="button" class="ribbon-tab" role="tab" aria-selected="true">Start</button>
+    <button type="button" class="ribbon-tab" role="tab" aria-selected="false">Einfügen</button>
+  </div></div>
+  <div class="ribbon"><div class="ribbon-tabs" role="tablist" aria-label="Drei Tabs, in der Leiste">
+    <button type="button" class="ribbon-tab" role="tab" aria-selected="true">Text</button>
+    <button type="button" class="ribbon-tab" role="tab" aria-selected="false">Medien</button>
+    <button type="button" class="ribbon-tab" role="tab" aria-selected="false">Ansicht</button>
   </div></div>`
 
 /** What people can tap in it. */
@@ -99,7 +108,7 @@ for (const mode of ['usual', 'more contrast', 'contrast theme'] as const)
     const page = await context.newPage()
     await openWithStyles(page, `<main id="hier" class="prose">${CONTROLS}</main>`)
     const targets = await page.locator(TARGETS).all()
-    expect(targets.length).toBe(18)
+    expect(targets.length).toBe(23)
     for (const target of targets) {
       // In a contrast theme the browser itself draws the frame of a native button, also after a tap.
       const isNative = await target.evaluate((element) => element.matches('button'))

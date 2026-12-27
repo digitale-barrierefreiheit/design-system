@@ -12,6 +12,8 @@
  *   surface is open. As long as it is, the button also keeps the look that it has under a pointer: the surface
  *   has no tip that points at it and may lie above other buttons, and shows in this way to which of them it
  *   belongs.
+ * - `.popover-reason`: added to `.popover`: the reason why a button of a toolbar is gray (toolbar.css), a single
+ *   sentence in a `<div>`, never in a `<p>`: a reader's own space between paragraphs would push it over its button.
  *
  * The surface casts the quiet, crisp shadow of a card (card.css). With a single sentence in it, it would look like a
  * text field with an answer otherwise.
@@ -42,6 +44,13 @@
  * Firefox 162 aligns to the wrong side and put them outside the window. The width also gives what measures its own
  * line, such as a segmented button, its room.
  *
+ * Only a reason is as wide as its words. With 200 px of empty room behind them it looked like a text field with an
+ * answer, covered buttons for nothing, and in a narrow window its words ended 100 px before the button that they
+ * explain. A place that keeps it in the window cannot be computed from a width that only the browser knows, so it tries
+ * two on each side of its button: from the start of the button on, else up to the edge of the window. Around its one
+ * sentence it keeps 12 px at every width where others have 16, so that it ends above the text of an editor and covers
+ * less of the bar.
+ *
  * Five fallbacks at most: Chrome and Edge try only the first five of a list (measured in December 2026).
  */
 @layer components {
@@ -68,6 +77,12 @@
       @apply grid gap-3;
     }
 
+    &.popover-reason {
+      @apply sm:p-3;
+      inline-size: max-content;
+      max-inline-size: var(--dbf-popover-width);
+    }
+
     &[popover] {
       margin: auto;
 
@@ -92,6 +107,14 @@
             var(--dbf-popover-end, 100%),
             var(--dbf-popover-room, (100% - anchor-size(block, calc(var(--spacing) * 20))) / 2) - 2 * var(--dbf-popover-gap)
           );
+        }
+
+        &.popover-reason {
+          position-try-fallbacks: --dbf-popover-below-to-edge, --dbf-popover-above-from-start, --dbf-popover-above-to-edge, --dbf-popover-in-window;
+
+          @media (height >= theme(--breakpoint-narrow)) {
+            position-try-fallbacks: --dbf-popover-below-to-edge, --dbf-popover-above-from-start, --dbf-popover-above-to-edge;
+          }
         }
       }
     }
@@ -147,7 +170,7 @@
   }
 
   @media screen {
-    background-color: color-mix(in oklab, var(--dbf-color-role-link) calc(var(--dbf-tint-hover) * 100%), transparent);
+    background-color: color-mix(in oklab, var(--dbf-color-role-link) calc(var(--dbf-tint-hover) * 100%), var(--dbf-button-surface, transparent));
     @apply text-link-hover;
 
     &.button-secondary {
@@ -184,6 +207,21 @@
   inset-block: auto calc(anchor(start) + var(--dbf-popover-gap));
   inset-inline: var(--dbf-popover-start) auto;
   margin: 0;
+}
+
+@position-try --dbf-popover-below-to-edge {
+  inset-inline: auto var(--dbf-window-margin);
+  margin-inline: 0;
+}
+
+@position-try --dbf-popover-above-from-start {
+  inset-block: auto calc(anchor(start) + var(--dbf-popover-gap));
+}
+
+@position-try --dbf-popover-above-to-edge {
+  inset-block: auto calc(anchor(start) + var(--dbf-popover-gap));
+  inset-inline: auto var(--dbf-window-margin);
+  margin-inline: 0;
 }
 
 @position-try --dbf-popover-in-window {

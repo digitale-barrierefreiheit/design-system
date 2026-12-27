@@ -197,8 +197,8 @@ The project `../office` (D-091) builds templates by a script from our tokens, th
 | Page numbers on every slide with content, as „x von y“ | moderate |
 | Everything on a slide is said aloud, with its number and title first; a short silence after every new slide | moderate |
 | Everybody speaks into a microphone, in a small room and with questions too; light falls on the face of whoever speaks or interprets | guidance |
-| At public events a person writes the captions; elsewhere those of the program are on, unless it misunderstands a voice | guidance; the exception moderate |
-| Interpreters are booked about three months ahead, before the invitation goes out, two where it takes longer than an hour; the invitation asks what people need | guidance |
+| Where a person writes along, the captions of the program stay off; everywhere else they are on. A person at every public event is our goal, not yet a promise (D-103) | guidance; that a person helps where a program misunderstands a voice: moderate |
+| Where interpreters can be had, they are booked about three months ahead, before the invitation goes out, two where it takes longer than an hour; the invitation asks what people need and promises only what is agreed | guidance; the last part ours (D-103) |
 | The slides go out before the talk, in a form that people can change | moderate |
 
 ## 9. Limits

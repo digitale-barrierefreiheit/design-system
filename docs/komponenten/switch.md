@@ -157,11 +157,11 @@ Lässt sich eine Einstellung nicht speichern, springt der Switch zurück, und ei
 - Die Notice steht direkt unter dem Switch, um den es geht, oder unter seinem Hilfetext. So bleibt der Switch an seinem Platz.
 - Liegt die Notice nicht ganz im Fenster, scrollt die Seite zu ihr. Sonst übersieht man die Notice leicht, wenn der Switch am unteren Rand des Fensters steht oder die Seite stark vergrößert ist. Das Scrollen übernimmt das [Skript der Notice](/komponenten/notice#zur-notice-scrollen).
 - Die Notice sagt, was gilt, was nicht geklappt hat und was man tun kann.
-- Für die Notice hat jeder Switch einen eigenen Bereich mit `role="alert"`. Dieser Bereich steht schon beim Laden leer auf der Seite. So lesen Screenreader die Notice vor, sobald das Skript sie hineinschreibt. Der Fokus bleibt auf dem Switch.
+- Für die Notice hat jeder Switch einen eigenen Bereich mit `aria-live="assertive"`. Dieser Bereich steht schon beim Laden leer auf der Seite. So lesen Screenreader die Notice vor, sobald das Skript sie hineinschreibt. Der Fokus bleibt auf dem Switch.
 - Solange die Seite speichert, bleibt der Switch bedienbar. Es gilt, was man zuletzt gewählt hat.
 - Beim nächsten Versuch verschwindet die Notice. Klappt es wieder nicht, erscheint sie neu, und Screenreader lesen sie noch einmal vor.
 
-Im Beispiel fehlt `role="alert"`, damit Screenreader es nicht schon beim Öffnen der Seite vorlesen.
+Im Beispiel fehlt `aria-live`, damit Screenreader die Notice nicht schon beim Öffnen der Seite vorlesen.
 
 ## Barrierefreiheit
 
@@ -231,7 +231,7 @@ Die Klassen liegen im Paket `@digitale-barrierefreiheit/css`.
 | `role="switch"` | Auf dem `<input>`: macht aus der Checkbox für Screenreader einen Schalter |
 | `checked` | Die Einstellung ist an. |
 | `disabled` | Nicht verfügbar. Immer mit einem Hilfetext, der sagt, warum. |
-| `role="alert"` | Der Bereich unter jedem Switch oder seinem Hilfetext, in den das Skript die Notice schreibt. Er ist leer und nimmt keinen Platz ein, bis das Speichern einmal nicht klappt. |
+| `aria-live="assertive"` | Der Bereich unter jedem Switch oder seinem Hilfetext, in den das Skript die Notice schreibt. Er ist leer und nimmt keinen Platz ein, bis das Speichern einmal nicht klappt. |
 | `.field-group`, `.field-legend`, `.field-hint`, `.field-choices`, `.field-choice-hint` | Die Gruppe, ihre Beschriftung und ihr Hilfetext, die Liste der Switches und der Hilfetext eines einzelnen (siehe [CSS-Klassen der Checkboxen](/komponenten/checkbox#schnittstelle-css-klassen)) |
 
 ```html
@@ -248,7 +248,7 @@ Die Klassen liegen im Paket `@digitale-barrierefreiheit/css`.
         checked>
       Untertitel
     </label>
-    <div role="alert"></div>
+    <div aria-live="assertive"></div>
     <label class="switch">
       <input
         class="switch-control"
@@ -260,7 +260,7 @@ Die Klassen liegen im Paket `@digitale-barrierefreiheit/css`.
     <p class="field-choice-hint" id="audiodeskription-hint">
       Eine Stimme beschreibt, was im Bild zu sehen ist.
     </p>
-    <div role="alert"></div>
+    <div aria-live="assertive"></div>
   </div>
 </fieldset>
 ```

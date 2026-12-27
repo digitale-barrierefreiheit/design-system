@@ -31,7 +31,7 @@
  *   descending, and a bar below its head, as below the current entry of a navigation. In a column of numbers
  *   (`.numeric`) the arrows stand before the words, whose end is in line with the numbers.
  * - `.data-table-actions`: what people can do with the rows that they have chosen, below the table: an empty
- *   region with `role="alert"`, which waits for the message that nothing is chosen, then the buttons and last
+ *   region with `aria-live="assertive"`, which waits for the message that nothing is chosen, then the buttons and last
  *   `.data-table-chosen`, into which a script writes how many rows are chosen: so no button moves when that number
  *   changes. The words that show stand in a `<span>`, because the line keeps the room of its longest words, those for
  *   one row or for all rows (`data-words-one` and `data-words-all`, from the script): the bar would get higher with
@@ -43,6 +43,10 @@
  *   below the rows is the default. The message stands below the buttons there, or they would move under the pointer.
  * - `.data-table-to-actions`: in that variant a link behind the table, back to the actions, past all rows. The link
  *   behind „Alle … auswählen“ is missing there, because the actions come before it.
+ * - A `.toolbar` (toolbar.css) inside `.data-table-actions`, in either place, holds the buttons and `.data-table-chosen`
+ *   where people know such a bar above a list, with symbols, too (decided, D-106). The area around it stays what it is:
+ *   it keeps the bar in view, and the message about a missing choice stands on the color of the page in it. No button
+ *   of a bar is filled, so its first one stays outlined with a choice, too.
  *
  * What stays in view while the rows scroll, in a window at least 40 rem high (`container.high`). Where only a part of
  * the page scrolls, such as its `<main>`, nothing does: the script of the page gives neither of its two signs there,
@@ -462,7 +466,7 @@
        for all rows lie behind it in the same cell of a grid, which is as wide and as high as the longest of them, also
        where they wrap: if the line got longer with the first choice, the bar would get higher, and a second tap on the
        same place would hit one of its buttons. */
-    & > .data-table-chosen {
+    & .data-table-chosen {
       @apply grid empty:hidden noscript:hidden;
       font-variant-numeric: tabular-nums;
 
@@ -489,9 +493,25 @@
       @apply me-2;
     }
 
+    /* As wide as the surface of a chosen row, whose color it has: so its buttons begin on the line of the checkboxes. In
+       one frame it has no surface, and its frame is as long as the lines of the table. */
+    & > .toolbar {
+      --dbf-data-table-overhang: var(--dbf-data-table-room);
+      flex-basis: calc(100% + 2 * var(--dbf-data-table-overhang));
+      margin-inline: calc(-1 * var(--dbf-data-table-overhang));
+
+      &:not(.toolbar-in-frame) {
+        padding-inline: calc(var(--dbf-data-table-room) - var(--dbf-toolbar-line));
+      }
+
+      &.toolbar-in-frame {
+        --dbf-data-table-overhang: 0px;
+      }
+    }
+
     /* The message stands on a line of its own above the buttons. Until then its region takes back the gap beside
        it. */
-    & > [role='alert'] {
+    & > :is([role='alert'], [aria-live]) {
       @apply basis-full empty:basis-0 empty:-me-4;
     }
 
@@ -519,13 +539,18 @@
         inset-block: auto 0;
       }
 
-      & > [role='alert'] {
+      & > :is([role='alert'], [aria-live]) {
         @apply order-1 empty:me-0 empty:-ms-4;
       }
 
       & :is(button, .field-error) {
         scroll-margin-block: calc(var(--spacing) * 2 + var(--dbf-data-table-back)) calc(var(--spacing) * 2);
       }
+    }
+
+    /* No wider than the table below it (see the rule for up to three columns above). */
+    & > form:not(:has(> .table-scroll > .data-table-records > thead > tr > :nth-child(4 of :not(.data-table-choice)))) > .data-table-actions > .toolbar {
+      max-width: calc(min(100%, var(--dbf-layout-data-table)) + 2 * var(--dbf-data-table-overhang));
     }
 
     .data-table-choose-all {
@@ -603,7 +628,8 @@
     .data-table-actions {
       @apply pt-3;
 
-      & > button ~ button ~ .data-table-chosen {
+      & > button ~ button ~ .data-table-chosen,
+      & > .toolbar > .toolbar-group ~ .data-table-chosen {
         @apply basis-full;
       }
     }

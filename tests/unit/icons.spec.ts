@@ -47,9 +47,11 @@ describe('symbols', () => {
     for (const { name, decision } of [...solid, ...marks]) {
       expect(log, `${name}: the decision that it names`).toContain(`### ${decision} `)
     }
+    // The dots of „Liste“ are larger than a line is wide, or the symbol reads as „Menü“ (D-106).
+    const withDots: Record<string, string[]> = { list: ['2', '3.25'] }
     for (const { name, svg } of icons) {
-      const line = solid.some((icon) => icon.name === name) ? undefined : '2'
-      expect(svg.match(/stroke-width="([^"]*)"/)?.[1], name).toBe(line)
+      const lines = solid.some((icon) => icon.name === name) ? [] : (withDots[name] ?? ['2'])
+      expect([...svg.matchAll(/stroke-width="([^"]*)"/g)].map(([, width]) => width), name).toEqual(lines)
     }
   })
 

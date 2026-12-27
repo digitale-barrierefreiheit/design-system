@@ -215,65 +215,70 @@ for (const [width, textSize] of [
  * the line together, the mark stays: an inline block for the symbol or the details of a file
  * would let it go there too (LESSONS.md, „An inline block lets go of its punctuation“).
  */
-test('a punctuation mark after a link with a symbol stays on the line of the link wherever it fits there, also at 200 % text', async ({
-  page,
-}) => {
-  await setTextSize(page, 32)
-  let checked = 0
-  for (const route of ROUTES) {
-    await page.goto(route)
-    for (const width of [320, 344, 360, 375, 390, 400, 418, 1280]) {
-      await page.setViewportSize({ width, height: 900 })
-      const marks = await page.evaluate(() => {
-        const found: { link: string; alone: boolean }[] = []
-        for (const link of document.querySelectorAll('main :is(p, li, td, th, figcaption) > a:is(.file-link, .link-external)')) {
-          const next = link.nextSibling
-          if (!(next instanceof Text) || !/^[.,;:!?)“]/.test(next.data)) continue
-          const range = document.createRange()
-          range.setStart(next, 0)
-          range.setEnd(next, 1)
-          const mark = range.getBoundingClientRect()
-          const lines = link.getClientRects()
-          const last = lines[lines.length - 1]
-          if (mark.top < last.bottom - 1) {
-            found.push({ link: `${(link.textContent ?? '').trim()}${next.data[0]}`, alone: false })
-            continue
-          }
-          // The unit that must fit the line: the details of a file, which break only in a window
-          // narrower than 20 rem (then their last row), or else the last word of the visible text
-          // after its last space (a no-break space joins), with the symbol and the mark.
-          let start: number
-          const details = link.querySelector('.file-link-details')
-          if (details) start = [...details.getClientRects()].at(-1)!.left
-          else {
-            let text: Text | undefined
-            const walker = document.createTreeWalker(link, NodeFilter.SHOW_TEXT)
-            for (let node = walker.nextNode(); node; node = walker.nextNode()) {
-              if (!node.parentElement?.closest('.visually-hidden') && (node.textContent ?? '').trim()) text = node as Text
+for (const widths of [
+  [320, 344, 360, 375],
+  [390, 400, 418, 1280],
+]) {
+  test(`a punctuation mark after a link with a symbol stays on the line of the link wherever it fits there, also at 200 % text, from ${widths[0]} to ${widths[3]} px`, async ({
+    page,
+  }) => {
+    await setTextSize(page, 32)
+    let checked = 0
+    for (const route of ROUTES) {
+      await page.goto(route)
+      for (const width of widths) {
+        await page.setViewportSize({ width, height: 900 })
+        const marks = await page.evaluate(() => {
+          const found: { link: string; alone: boolean }[] = []
+          for (const link of document.querySelectorAll('main :is(p, li, td, th, figcaption) > a:is(.file-link, .link-external)')) {
+            const next = link.nextSibling
+            if (!(next instanceof Text) || !/^[.,;:!?)“]/.test(next.data)) continue
+            const range = document.createRange()
+            range.setStart(next, 0)
+            range.setEnd(next, 1)
+            const mark = range.getBoundingClientRect()
+            const lines = link.getClientRects()
+            const last = lines[lines.length - 1]
+            if (mark.top < last.bottom - 1) {
+              found.push({ link: `${(link.textContent ?? '').trim()}${next.data[0]}`, alone: false })
+              continue
             }
-            if (!text) continue
-            const data = text.data.trimEnd()
-            const word = document.createRange()
-            word.setStart(text, data.lastIndexOf(' ') + 1)
-            word.setEnd(text, data.length)
-            start = word.getBoundingClientRect().left
+            // The unit that must fit the line: the details of a file, which break only in a window
+            // narrower than 20 rem (then their last row), or else the last word of the visible text
+            // after its last space (a no-break space joins), with the symbol and the mark.
+            let start: number
+            const details = link.querySelector('.file-link-details')
+            if (details) start = [...details.getClientRects()].at(-1)!.left
+            else {
+              let text: Text | undefined
+              const walker = document.createTreeWalker(link, NodeFilter.SHOW_TEXT)
+              for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+                if (!node.parentElement?.closest('.visually-hidden') && (node.textContent ?? '').trim()) text = node as Text
+              }
+              if (!text) continue
+              const data = text.data.trimEnd()
+              const word = document.createRange()
+              word.setStart(text, data.lastIndexOf(' ') + 1)
+              word.setEnd(text, data.length)
+              start = word.getBoundingClientRect().left
+            }
+            const column = link.parentElement!
+            const style = getComputedStyle(column)
+            const room = column.clientWidth - parseFloat(style.paddingInlineStart) - parseFloat(style.paddingInlineEnd)
+            found.push({
+              link: `${(link.textContent ?? '').trim()}${next.data[0]}`,
+              alone: last.right - start + mark.width <= room,
+            })
           }
-          const column = link.parentElement!
-          const style = getComputedStyle(column)
-          const room = column.clientWidth - parseFloat(style.paddingInlineStart) - parseFloat(style.paddingInlineEnd)
-          found.push({
-            link: `${(link.textContent ?? '').trim()}${next.data[0]}`,
-            alone: last.right - start + mark.width <= room,
-          })
-        }
-        return found
-      })
-      checked += marks.length
-      for (const { link, alone } of marks) expect(alone, `${route} at ${width} px: „${link}“`).toBe(false)
+          return found
+        })
+        checked += marks.length
+        for (const { link, alone } of marks) expect(alone, `${route} at ${width} px: „${link}“`).toBe(false)
+      }
     }
-  }
-  expect(checked).toBeGreaterThan(0)
-})
+    expect(checked).toBeGreaterThan(0)
+  })
+}
 
 /*
  * The symbol of a link to a file, to another website or into a protected area follows the last

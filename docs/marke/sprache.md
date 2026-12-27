@@ -38,11 +38,11 @@ Komponenten tragen ihre englischen Namen, etwa Card, Notice und Toggle Button. S
 
 In deutschen Sätzen stehen die Namen ohne Anführungszeichen. Ihr Artikel ist fest:
 
-- die: Card, Notice, Error Summary, Text Area, Disclosure, Navigation, Pagination, Data Table und Selection List
-- das: Text Field, Dropdown, Segment, Accordion und Popover
-- der: Radio Button, Toggle Button, Segmented Button, Switch, Dialog, Tooltip, Callout und Tree
+- die: Card, Notice, Error Summary, Text Area, Disclosure, Navigation, Pagination, Toolbar, Data Table und Selection List
+- das: Text Field, Dropdown, Segment, Accordion, Popover, Badge, Carousel und Ribbon
+- der: Radio Button, Toggle Button, Segmented Button, Switch, Dialog, Tooltip, Callout, Tree und Rich Text Editor
 
-Die Breadcrumbs stehen immer in der Mehrzahl, und die Einzahl von Tabs ist der Tab. Zusammensetzungen bekommen Bindestriche. Jede Seite sagt im ersten Satz auf Deutsch, was die Komponente ist.
+Die Breadcrumbs stehen immer in der Mehrzahl, und die Einzahl von Tabs ist der Tab. Progress steht ohne Artikel. Zusammensetzungen bekommen Bindestriche. Jede Seite sagt im ersten Satz auf Deutsch, was die Komponente ist.
 
 ### Leichte Sprache
 
@@ -86,7 +86,7 @@ Ein Text in Leichter Sprache ist erst fertig, wenn eine Prüfgruppe ihn gelesen 
 - Ein Büro für Leichte Sprache übersetzt unsere Texte und lässt sie von seiner Prüfgruppe prüfen. Die Prüfer:innen werden bezahlt. Wir beginnen mit der Startseite, der Mitgliedschaft und dem Kontakt.
 - Oben auf jeder Seite steht ein Link „Leichte Sprache“ mit dem [Zeichen des BMAS](/marke/symbole#zeichen-fur-barrierefreiheit). Der Entwurf der DIN SPEC empfiehlt, dass man Leichte Sprache im oberen Bereich einer Website findet.
 - Für alle Geschlechter schreiben wir neutral: „Menschen“, „Mitglieder“. Wo das nicht geht, nennen wir beide Formen: „Mitarbeiter und Mitarbeiterinnen“. Den Doppelpunkt nehmen wir in Leichter Sprache nicht: Dort kündigt er nur an, was folgt. Der Entwurf der DIN SPEC erlaubt Zeichen im Wort nur, wenn der Text sie erklärt.
-- Videos in Deutscher Gebärdensprache nehmen wir mit tauben Menschen auf, für die Gebärdensprache die erste Sprache ist. Computerfiguren, die gebärden (Avatare), nehmen wir nicht. Die Weltverbände der Gehörlosen und der Gebärdensprachdolmetscher:innen warnen davor, Avatare statt Menschen gebärden zu lassen (WFD und WASLI 2018). Das erste Video erklärt die Startseite, sobald Geld dafür da ist.
+- Videos in Deutscher Gebärdensprache nehmen wir mit tauben Menschen auf, für die Gebärdensprache die erste Sprache ist. Computerfiguren, die gebärden (Avatare), nehmen wir nicht. Die Weltverbände der Gehörlosen und der Gebärdensprachdolmetscher:innen warnen davor, Avatare statt Menschen gebärden zu lassen (WFD und WASLI 2018). Das erste Video soll die Startseite erklären.
 - Auf Dauer arbeiten wir mit Vereinen zusammen, in denen Menschen mit Einschränkungen für sich selbst sprechen. Diese Vereine prüfen auch Bilder und neue Symbole.
 
 Auch dieses Handbuch bekommt eine Seite in Leichter Sprache, sobald eine Prüfgruppe sie prüfen kann.

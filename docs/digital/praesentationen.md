@@ -70,6 +70,8 @@ Zehn Layouts genügen für die Vorträge des Vereins. Zwei Motive aus unserem Lo
 <li><a href="#schlussfolie"><img class="slide-picture" src="/slides/closing.png" alt="" width="720" height="405">Schlussfolie</a></li>
 </ul>
 
+Einen ganzen Vortrag mit 13&nbsp;Folien kannst du in einem Carousel durchblättern (siehe [Beispielvortrag im Carousel](/komponenten/carousel#buttons-mit-wortern)).
+
 Mit „Folien mit Inhalt“ meinen wir alle außer Titelfolie, neuem Teil, Zitat und Schlussfolie. Für die Layouts gelten vier Dinge:
 
 - Titel, Inhalt und Quelle beginnen auf Folien mit Inhalt möglichst an derselben Stelle. So muss beim Wechsel niemand suchen.
@@ -341,7 +343,7 @@ Alle Größen stehen in Punkt, wie in PowerPoint. Eine Folie ist dort 540&nbsp;P
 ### Zeilen und lange Wörter
 
 - Text mit mehreren Zeilen hat 150&#8239;% Zeilenabstand. Das stellst du unter „Start“ und „Zeilenabstand“ ein: „Mehrfach“ und 1,25. Denn PowerPoint geht von der Zeilenhöhe der Schrift aus.
-- PowerPoint trennt Wörter am Zeilenende nicht. Passt ein langes Wort nicht in die Zeile, nimm ein anderes Wort oder setz einen Bindestrich. Auf der Titelfolie mit dem Ring betrifft das in Schriftgröße 80 schon „Gleichberechtigung“, in 56 erst Wörter wie „Barrierefreiheits&shy;stärkungs&shy;gesetz“. In der Variante betrifft es in 56 schon [Wörter mit mehr als etwa 17&nbsp;Buchstaben](#titelfolie-mit-punkten-und-streifen).
+- PowerPoint trennt Wörter am Zeilenende nicht. Passt ein langes Wort nicht in die Zeile, nimm ein anderes Wort oder setz einen Bindestrich. Auf der Titelfolie mit dem Ring betrifft das in Schriftgröße 80 schon „Gleichberechtigung“, in 56 erst Wörter wie „Barriere&shy;freiheits&shy;stärkungs&shy;gesetz“. In der Variante betrifft es in 56 schon [Wörter mit mehr als etwa 17&nbsp;Buchstaben](#titelfolie-mit-punkten-und-streifen).
 - Steht in der letzten Zeile nur ein kurzes Wort, ersetz das Leerzeichen davor durch ein geschütztes Leerzeichen. An dieser Stelle bricht die Zeile dann nicht mehr um. Kopier das geschützte Leerzeichen aus Word. Dort schreibst du es unter Windows mit <kbd>Strg</kbd>, <kbd>Umschalt</kbd> und <kbd>Leertaste</kbd>, auf dem Mac mit <kbd>Wahltaste</kbd> und <kbd>Leertaste</kbd>.
 
 ### Wie weit man die Schrift lesen kann

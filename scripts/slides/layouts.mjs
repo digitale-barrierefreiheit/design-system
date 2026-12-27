@@ -260,13 +260,26 @@ const phone = (mode) => {
 
 // The slides ------------------------------------------------------------------------------------------------------
 
+/** Who speaks, where and when: on the title slide of a template everybody fills it in. */
+const PERSON = words(
+  `<b>Vorname Nachname</b><br><span style="color:var(--muted)">Anlass, Ort, Datum<br>Folien:</span> ${link('Adresse')}`,
+  { x: FROM.beside, y: AT.person, w: span(5), size: SIZE.label, line: LINE.label },
+)
+/** Where the slides are, on the closing slide of a template. */
+const SLIDES = words(`<span style="color:var(--muted)">Folien:</span> ${link('Adresse')}`, {
+  x: FROM.words,
+  y: MEASURES.closing.slides,
+  w: RIGHT - FROM.words,
+  size: SIZE.label,
+  line: LINE.source,
+})
+
 /**
- * All slides of the talk in one set of colors, with the longer variants of its title and of a quotation, and with the
- * rings for two, three and four parts.
+ * What the slides in one set of colors are made of: its colors and the kinds of slides that several share.
  *
  * @param mode - `light` or `dark`; the ids of the dark ones end with `-dark`.
  */
-export function layouts(mode) {
+function kinds(mode) {
   const { page, stage } = sets[mode]
   const id = (name) => (mode === 'dark' ? name + '-dark' : name)
   /** A ring that does not count, in the colors of the slide. */
@@ -274,7 +287,7 @@ export function layouts(mode) {
     ring({ ...place, fills: fills.map((name) => stage[name]), foot: stage[foot] })
 
   const openRing = ringOf(MEASURES.rings.title)
-  const title = (name, lines, subtitle, size) =>
+  const title = (name, lines, subtitle, size, person = PERSON) =>
     slide(
       id(name),
       stage,
@@ -282,7 +295,17 @@ export function layouts(mode) {
 ${words(NAME, { x: FROM.beside, y: AT.association, size: SIZE.label, line: LINE.label, bold: true, track: 0 })}
 ${grown(lines, { x: FROM.title, end: AT.talkEnd, size })}
 ${words(subtitle, { x: FROM.title, y: AT.subtitle, w: RIGHT - FROM.title, size: SIZE.body, line: LINE.single, color: 'muted' })}
-${words(`<b>Vorname Nachname</b><br><span style="color:var(--muted)">Anlass, Ort, Datum<br>Folien:</span> ${link('Adresse')}`, { x: FROM.beside, y: AT.person, w: span(5), size: SIZE.label, line: LINE.label })}`,
+${person}`,
+    )
+
+  const closing = (name, slides = SLIDES) =>
+    slide(
+      id(name),
+      stage,
+      `${logo('logo_dark', { x: MARGIN, ...MEASURES.logo })}
+${words('Teilhabe darf nicht<br>an einem Bildschirm<br>scheitern', { x: FROM.words, y: MEASURES.closing.statement, w: RIGHT - FROM.words, size: SIZE.large, line: LINE.statement, bold: true, tag: 'h1' })}
+${words(`<b>${NAME}</b><br>${link('digitale-barrierefreiheit.org')}<br>${link('verein@digitale-barrierefreiheit.org')}`, { x: FROM.words, y: MEASURES.closing.association, w: RIGHT - FROM.words, size: SIZE.body, line: LINE.source })}
+${slides}`,
     )
 
   const section = (name, now, of, n) =>
@@ -340,6 +363,18 @@ ${words(origin, { x: MARGIN, y: AT.source, size: SIZE.body, line: LINE.single, b
     )
     .join('')
 
+  return { page, id, title, closing, section, quotation, bar, row, side, fromBlueToYellow }
+}
+
+/**
+ * All slides of the talk in one set of colors, with the longer variants of its title and of a quotation, and with the
+ * rings for two, three and four parts.
+ *
+ * @param mode - `light` or `dark`; the ids of the dark ones end with `-dark`.
+ */
+export function layouts(mode) {
+  const { page, id, title, closing, section, quotation, bar, row, side, fromBlueToYellow } =
+    kinds(mode)
   return [
     title('title', ['Inklusion', 'beginnt online'], 'Wofür wir stehen', SIZE.huge),
     title(
@@ -424,14 +459,24 @@ ${area(color('blue.800'), { ...MEASURES.interpreter, y: 0, h: MEASURES.captions 
 ${words('Platz für das Bild der Person, die in Gebärdensprache dolmetscht', { x: MEASURES.interpreter.x + 32, y: 190, w: WIDTH - MEASURES.interpreter.x - 64, size: SIZE.label, line: 1.35, color: color('neutral.0') })}${footer(11)}`,
     ),
 
+    closing('closing'),
+  ]
+}
+
+/**
+ * Three slides as they look once somebody has given the talk: without the places that a template keeps free for a name,
+ * for addresses and for the person who interprets into sign language. The page of the Carousel shows them.
+ */
+export function finishedTalk() {
+  const { page, title, closing } = kinds('light')
+  return [
+    title('talk-title', ['Inklusion', 'beginnt online'], 'Wofür wir stehen', SIZE.huge, ''),
     slide(
-      id('closing'),
-      stage,
-      `${logo('logo_dark', { x: MARGIN, ...MEASURES.logo })}
-${words('Teilhabe darf nicht<br>an einem Bildschirm<br>scheitern', { x: FROM.words, y: MEASURES.closing.statement, w: RIGHT - FROM.words, size: SIZE.large, line: LINE.statement, bold: true, tag: 'h1' })}
-${words(`<b>${NAME}</b><br>${link('digitale-barrierefreiheit.org')}<br>${link('verein@digitale-barrierefreiheit.org')}`, { x: FROM.words, y: MEASURES.closing.association, w: RIGHT - FROM.words, size: SIZE.body, line: LINE.source })}
-${words(`<span style="color:var(--muted)">Folien:</span> ${link('Adresse')}`, { x: FROM.words, y: MEASURES.closing.slides, w: RIGHT - FROM.words, size: SIZE.label, line: LINE.source })}`,
+      'talk-rules',
+      page,
+      `${kicker(part(3))}${heading(`Vier Regeln helfen auf${SPACE}jeder${SPACE}Website`)}${terms(RULES)}${footer(11)}`,
     ),
+    closing('talk-closing', ''),
   ]
 }
 

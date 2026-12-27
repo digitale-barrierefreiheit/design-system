@@ -30,7 +30,7 @@ Diese Regeln gelten für jedes der fünf Motive.
 - Ein Motiv ist nie selbst ein Bedienelement und trägt nie allein eine Information. Was es zeigt, steht auch im Text.
 - Bewegung nur, wenn im System nicht „Bewegung reduzieren“ eingestellt ist (`prefers-reduced-motion`). Nichts blinkt, nichts bewegt sich länger als fünf Sekunden.
 - Gelb bleibt ein kleiner Akzent: höchstens 10&#8239;% einer Fläche.
-- Die Motive gehören zum Auftritt des Vereins. Alle Rechte an ihnen behält der Verein. Wer nicht für den Verein gestaltet, fragt den Verein vorher. Eine Ausnahme ist der Ring im betonten Band und im Ladezeichen des Buttons: Als Teil des CSS-Pakets dürfen ihn alle unverändert verwenden. Alle dürfen auch die Linien verwenden, mit denen das CSS-Paket den Fuß der Sprechblase nachzeichnet: um einen Callout und neben Zitaten. Mehr dazu steht auf der Seite Lizenzen unter [Logo, Name und Motive](/lizenzen#ausgenommen-logo-name-und-motive).
+- Die Motive gehören zum Auftritt des Vereins. Alle Rechte an ihnen behält der Verein. Wer nicht für den Verein gestaltet, fragt den Verein vorher. Eine Ausnahme ist der Ring im CSS-Paket: Wo das Paket ihn zeigt, dürfen ihn alle unverändert verwenden. Alle dürfen auch die Linien verwenden, mit denen das CSS-Paket den Fuß der Sprechblase nachzeichnet: um einen Callout und neben Zitaten. Mehr dazu steht auf der Seite Lizenzen unter [Logo, Name und Motive](/lizenzen#ausgenommen-logo-name-und-motive).
 
 Für den [Callout](/komponenten/callout) gelten drei Ausnahmen. Er besteht aus einem Umriss. Er bleibt in den Kontrastmodi sichtbar, und er zählt nicht als Blickfang. Denn seine Linien zeigen, was zusammengehört.
 
@@ -62,11 +62,12 @@ Für den [Callout](/komponenten/callout) gelten drei Ausnahmen. Er besteht aus e
 
 Der Ring ist das größte und bekannteste Motiv. Seine Aufgabe ist Rahmen und Hervorhebung: Er markiert eine Fläche als besonders, ohne sie zu füllen.
 
-Im System steckt er schon an vier Stellen:
+Im System steckt er schon an fünf Stellen:
 
 - Auf dem betonten Band (`.band-emphasis`) ragt oben rechts ein großer Bogen des äußeren Rings herein. Er ist nur wenig heller als das Band. Sichtbar wird er erst, wenn das Band mindestens 48&#8239;rem breit ist, bei normaler Schriftgröße also 768&#8239;px. Der Text im Band endet dann vor dem Bogen; der Bogen liegt nie hinter Schrift.
 - Auf der Startseite dieses Handbuchs steht auf breiten Bildschirmen ein blasser Ring neben der Überschrift, angeschnitten vom Rand des Fensters.
-- Ein Button, der gerade arbeitet (`.button[aria-busy="true"]`), zeigt den äußeren Ring als Ladezeichen. Er dreht sich höchstens fünf Sekunden lang und nur, wenn im System nicht „Bewegung reduzieren“ eingestellt ist. Mehr dazu beim [Button](/komponenten/button).
+- Als Ladezeichen dreht sich der äußere Ring in einem [Button, der gerade arbeitet](/komponenten/button#ladt), und neben einem Satz, [während Inhalte laden](/komponenten/progress#ladezeichen). Er dreht sich höchstens fünf Sekunden lang und nur, wenn im System nicht „Bewegung reduzieren“ eingestellt ist.
+- Steht auf einer Seite ein einzelnes [Ziel](/komponenten/progress#ziel-mit-ring) im Mittelpunkt, etwa für Spenden, kann der äußere Ring es zeigen: Seine Segmente füllen sich.
 - Auf [Folien](/digital/praesentationen#alle-layouts-auf-einen-blick) steht der äußere Ring normalerweise groß auf der Titelfolie, bei jedem neuen Teil und bei Zitaten. Schrift liegt auch dort nie auf seinen Segmenten.
 
 <figure class="example"><div class="example-stage"><div class="band band-emphasis"><div class="section page-content stack"><p class="kicker">Mitmachen</p><p class="lead">Werde Mitglied und hilf mit, digitale Barrieren abzubauen.</p></div></div></div><figcaption class="example-caption">Betontes Band. Ist es breit genug, ragt ein Bogen des Rings als Schmuck in die Ecke.<span class="example-in-contrast-theme"> Im Kontrastmodus entfallen Fläche und Bogen.</span><span class="example-on-paper"> Auf Papier wird das Band weiß, ohne Bogen.</span></figcaption></figure>
@@ -85,7 +86,7 @@ Im System steckt er schon an vier Stellen:
 
 Die verbundenen [betonten Cards](/komponenten/card#betonte-karten) borgen sich vom Ring nur sein Prinzip: Teile, getrennt durch schmale Fugen, bilden ein Ganzes. Den Ring selbst zeigen sie nicht, und sie zählen nicht als Motiv.
 
-Auf Folien zählt der Ring die Teile eines Vortrags (siehe [Neuer Teil](/digital/praesentationen#neuer-teil)). Später kann der Ring auch anderswo einen Fortschritt zeigen, etwa „3 von 5 Segmenten gefüllt“ bei einem Spendenziel. Die Zahl steht dann immer auch als Text daneben.
+Auf Folien zählt der Ring die Teile eines Vortrags (siehe [Neuer Teil](/digital/praesentationen#neuer-teil)). Bei einem Ziel kann er zeigen, wie viel schon erreicht ist. Die Zahl steht dort immer auch als Text daneben.
 
 Tu das nicht:
 
@@ -154,7 +155,7 @@ Wir verwenden die drei Punkte – immer mit Respekt vor den Menschen, für die d
 
 Passende Einsätze:
 
-- als Schrittanzeige, wenn ein Ablauf genau drei Schritte hat
+- als Schrittanzeige neben den Worten, wenn ein Ablauf genau drei Schritte hat (siehe [Schritte](/komponenten/progress#schritte))
 - als Abschluss eines Videos, wenn sich die drei Punkte zur Armbinde im Logo fügen
 - als ruhiges Zeichen am Rand von Titelseiten, Plakaten und Folien, die sich mit Sehen und Blindheit befassen
 

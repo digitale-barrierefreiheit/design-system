@@ -13,6 +13,7 @@
  * @module
  */
 import { expect, type Locator, type Page } from '@playwright/test'
+import { hold } from './above-page'
 import { tabKey } from './manual-navigation'
 import { openWithStyles, samples, untilReady } from './samples'
 
@@ -308,14 +309,12 @@ export async function checkTabsAddress(page: Page): Promise<void> {
     await expect(page.locator('#titel-mac')).toBeInViewport({ ratio: 1 })
   }
 
-  // Whoever holds an arrow key passes many sections. The address names the last one alone: the engine of Safari
-  // refuses more than 100 changes in ten seconds.
+  // A held arrow key counts once: up to 30 sections would flash past in a second otherwise, with their pictures.
   await tab(page, 'Mac').click()
-  for (let times = 0; times < 122; times++) await page.keyboard.down('ArrowRight')
-  expect(await seen(page), 'while a key is held').toEqual(only('Android'))
-  expect(await address(page), 'while a key is held').toBe('#iphone')
-  await page.keyboard.up('ArrowRight')
-  expect(await address(page), 'after that').toBe('#android')
+  await hold(page, 'ArrowRight')
+  await expect(tab(page, 'iPhone')).toBeFocused()
+  expect(await seen(page), 'after a held key').toEqual(only('iPhone'))
+  expect(await address(page), 'after a held key').toBe('#iphone')
 
   // The same in browsers that do not know `until-found`, such as Safari before version 26.2: they hide a closed
   // section altogether and lead nowhere.

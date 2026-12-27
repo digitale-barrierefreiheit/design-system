@@ -345,10 +345,17 @@
   .example-stage {
     /* Narrow screens: room for the example itself, so that long German words fit (D-017). A screen
        narrower than 20 rem, which happens only with enlarged text, such as a phone at 200 % text,
-       leaves the whole column to it. */
-    @apply p-4 sm:p-8 max-narrow:px-0;
+       leaves the whole column to it. Paper takes the room of a phone: with more of it two figures were higher than
+       a page with the margins of Firefox, which are wider than those of Chrome, and the rows of a Data Table
+       stacked there. */
+    @apply p-4 sm:p-8 max-narrow:px-0 print:p-4;
     /* Examples print with their surfaces, so that shapes such as buttons stay recognizable. */
     print-color-adjust: exact;
+  }
+
+  /* Cards stand 24 px apart, so on paper, too, they keep as far from the frame. */
+  .example-stage:has(.card-list) {
+    @apply print:p-6;
   }
 
   /* A form keeps at its start the room that the bar of an error needs (field.css, choice.css): on
@@ -357,14 +364,14 @@
      margin of the page, as on a page without a frame. The bar of the current entry in a navigation needs
      the same room (navigation.css). */
   .example-stage:has(:is(.field, .field-group, .navigation-list, .navigation-group-title)) {
-    @apply ps-6 sm:ps-8 max-narrow:ps-0;
+    @apply ps-6 sm:ps-8 max-narrow:ps-0 print:ps-7;
   }
 
   /* The picture of a list that scrolls shows no error, and its bar takes the room that its words would need on a
      phone of 320 px: it keeps no room for the bar of an error. Neither does a Data Table, whose message has none:
      the surface of a chosen row reaches as far to one side as to the other. */
   .example-stage:has(:is(.selection-list-scrolling, .data-table)) {
-    @apply ps-4 sm:ps-8 max-narrow:ps-0;
+    @apply ps-4 sm:ps-8 max-narrow:ps-0 print:ps-4;
   }
 
   /* The entries of a navigation in a row stand side by side from 40 rem on (navigation.css). In a window
@@ -1107,7 +1114,8 @@
   }
 
   /* The tables of all components share one grid too: the name, with room for the longest
-     („Segmented Button“) on one line, the status, the purpose. */
+     („Segmented Button“) on one line, the status, which stays whole also with a reader’s own text spacing, the
+     purpose. */
   @variant @table-columns {
     .component-table {
       @apply table-fixed;
@@ -1117,7 +1125,7 @@
       }
 
       & :is(th, td):nth-child(2) {
-        @apply w-22;
+        @apply w-26;
       }
     }
   }
@@ -1182,6 +1190,11 @@
   /* The title of a side of a comparison, which reaches back into the gap of a stage, stays clear of its picture. */
   .example-side-title + .slide-picture {
     @apply mt-6;
+  }
+
+  /* A text field brings its distance from a label along (field.css): as close as everything else below such a title. */
+  .example-side-title + .field-input {
+    @apply mt-0;
   }
 
   /* All layouts of slides at a glance, and all our drawings: small pictures side by side, two in a row on a phone
@@ -1333,7 +1346,7 @@
   .home-intro {
     @apply relative isolate;
     /* More room from a width of 40 rem on, in one value like that of `.section`. */
-    padding-block-start: clamp(var(--spacing) * 16, var(--spacing) * 24 + (100% - 40rem) * 999, var(--spacing) * 24);
+    padding-block-start: clamp(var(--spacing) * 22, var(--spacing) * 30 + (100% - 40rem) * 999, var(--spacing) * 30);
 
     /* The ring of the logo in the open space beside the headline, bleeding off the screen edge.
        It is the only ring of this view: the band below has none (.band-without-ring). Only from
@@ -1350,7 +1363,7 @@
     }
 
     & h1 {
-      @apply heading-display mt-6 mb-0 max-w-[18ch] leading-display;
+      @apply heading-display m-0 max-w-[18ch] leading-display;
     }
 
     & .lead {
@@ -1576,6 +1589,247 @@
 
   .example-stage :is(.pagination, .callout) {
     @apply print:grid;
+  }
+
+  /* A toolbar with a frame there, as for people with more contrast, because the surface that the page describes does
+     not print. */
+  .example-stage .toolbar {
+    @apply print:flex print:border-border-control;
+  }
+
+  .example-stage .ribbon {
+    @apply print:grid;
+  }
+
+  /* The pictures of a Rich Text Editor: the bar stays where it is, whatever people scroll, and on paper the title of
+     the keys shows, too. */
+  .example-stage[inert] .rich-text-editor > .toolbar {
+    @apply relative z-auto;
+    inset-block-start: auto;
+  }
+
+  .example-stage[inert] .rich-text-editor + .disclosure {
+    @apply print:block;
+  }
+
+  /* The focus in the text, inside its edges as in the real one, and the caret there: a line without any width, which
+     never wraps alone. */
+  .rich-text-editor-text.demo-focus {
+    --dbf-focus-frame: var(--dbf-border-control);
+    @apply focus-ring-inside;
+  }
+
+  .demo-caret::after {
+    @apply absolute h-lh border-s-(length:--dbf-border-control) border-current;
+    content: '';
+  }
+
+  /* A long text while people scroll: the frame of the example stands for the upper part of a high window. The bar
+     stands at its upper edge, as in the picture of a Data Table, and the text runs on below it and is cut at the lower
+     one. The piece of the text is as high at every width, so that some lines and a heading show on a phone too, where
+     the bar has more rows. */
+  .example-stage[inert] > .demo-scrolled .rich-text-editor {
+    @apply mt-0 overflow-clip;
+
+    /* On paper the bar draws no line over the text (rich-text-editor.css), because it never lies there on a real
+       page. */
+    & > .toolbar {
+      @apply z-2 print:border-b-(length:--dbf-toolbar-line) print:border-b-border-control;
+    }
+
+    & > .rich-text-editor-text {
+      @apply -mt-14 h-80 overflow-clip border-b-0;
+    }
+  }
+
+  /* On a phone as much room on both sides, so that the label stands on the line of its caption and two buttons share a
+     row, as on a page. Only a picture with an error keeps the room for its bar, and the row takes its room from the
+     other side. */
+  .example-stage:has(.rich-text-editor):not(:has(> .demo-window)) {
+    @apply max-sm:px-4 max-narrow:px-0;
+  }
+
+  .example-stage:has(.rich-text-editor-text[aria-invalid='true']) {
+    @apply max-sm:ps-6 max-sm:pe-2 max-narrow:px-0;
+  }
+
+  .example-stage .ribbon-tab[aria-selected='true'] {
+    @apply print:border-border-control;
+  }
+
+  /* The pictures of a Carousel show on paper, too, how it looks on screens: what is in view, and arrows, dots or words. */
+  .example-stage .carousel {
+    @apply print:grid;
+  }
+
+  .example-stage .carousel-list {
+    @media print {
+      @apply flex overflow-hidden;
+      gap: var(--dbf-carousel-gap);
+    }
+  }
+
+  .example-stage .carousel-item {
+    @media print {
+      inline-size: var(--dbf-carousel-item);
+
+      /* Clicks need it, not paper: Chrome counts it there on the Cards that are out of view, too, and would print the
+         whole page at two thirds of its size. */
+      &.card .card-title a::before {
+        content: none;
+      }
+    }
+  }
+
+  .example-stage .carousel-controls {
+    @apply print:contents;
+  }
+
+  .example-stage .carousel-with-words > .carousel-controls {
+    @apply print:flex;
+  }
+
+  /* On paper the blue of the buttons is white. */
+  .example-stage .carousel-dots > [data-in-view] {
+    @apply print:border-text;
+  }
+
+  /* No script reads the format of the pictures there. */
+  .example-stage[inert] .carousel {
+    --dbf-carousel-format: 16 / 9;
+  }
+
+  /* A picture of a page wider than the column of this manual, as wide as two Cards and the arrows beside them need it.
+     It shrinks as a whole to the width of its stage. In a window narrower than 20 rem nobody could read it. */
+  .example-stage:has(.demo-wide-page) {
+    container-type: inline-size;
+  }
+
+  .demo-wide-page {
+    --dbf-demo-width: calc(var(--spacing) * 188);
+    inline-size: var(--dbf-demo-width);
+    /* The quotient of two lengths, which not every browser can divide. */
+    zoom: tan(atan2(100cqi, var(--dbf-demo-width)));
+  }
+
+  .example:has(.demo-wide-page) {
+    @apply max-narrow:hidden;
+  }
+
+  /* The end of its list, which nobody can scroll to in a picture. */
+  .demo-carousel-at-end {
+    @apply justify-end;
+  }
+
+  /* The words of all slides below the example that people can use, in the order and with the numbers of the slides. */
+  .demo-slide-texts {
+    @apply list-decimal ps-8 space-y-4;
+    /* There the numbers stand before the first word and take no column of their own. */
+    @apply max-narrow:list-inside max-narrow:ps-0;
+  }
+
+  /* What people choose for an example, above it: it belongs to the manual and not to the example, so a line parts both. */
+  .demo-choices {
+    @apply grid gap-4 mb-6 pb-6 border-b-(length:--dbf-border-hairline) border-border;
+  }
+
+  /* What the buttons of a toolbar act on in its pictures: a message, a week, a page of a manual or the text of a field. */
+  .demo-toolbar-content {
+    @apply grid gap-2;
+  }
+
+  .demo-toolbar-heading {
+    @apply heading-3 font-bold leading-heading text-heading;
+  }
+
+  .demo-toolbar-subheading {
+    @apply mt-2 heading-4;
+  }
+
+  .demo-toolbar-details {
+    @apply text-text-muted;
+  }
+
+  /* A field as high as five lines, as on a page, so that it is clear which box holds the text. */
+  .demo-toolbar-field {
+    @apply grid content-start gap-2 min-h-40;
+  }
+
+  /* The label of that field, as far above the bar as above every field, and with a hint between both. */
+  .demo-toolbar-label {
+    @apply mb-2;
+  }
+
+  .demo-toolbar-label-above-hint {
+    @apply mb-1;
+  }
+
+  /* A picture of the popover that says why a button of a toolbar is gray, as far below it and as wide as the real one:
+     from the start of the button on, or up to the end of its column where its words have no room on one line there. It
+     stands behind the bar in the HTML, because browsers take its room from the nearest box that places it. */
+  .demo-toolbar-reason {
+    @apply relative;
+
+    & .toggle-button:has([aria-disabled='true']) {
+      @apply button-of-open-reason;
+      anchor-name: --dbf-demo-reason;
+    }
+
+    & > .popover {
+      @apply absolute z-2 m-0;
+      max-inline-size: 100%;
+      position-anchor: --dbf-demo-reason;
+      position-try-fallbacks: --dbf-demo-reason-to-edge;
+      inset-block-start: calc(anchor(end) + var(--spacing) * 2);
+      inset-inline-start: anchor(start);
+      max-block-size: none;
+    }
+  }
+
+  /* And a loading sign with its ring, which its caption describes. */
+  .example-stage .loading:not(:empty) {
+    @apply print:grid;
+
+    &::before {
+      print-color-adjust: exact;
+    }
+  }
+
+  /* One moment of a loading sign: the ring of its picture stands still. */
+  .loading.demo-still:not(:empty)::before {
+    animation: none;
+  }
+
+  /* The parts of a badge one behind the other, enlarged, each above the number that the list below the picture
+     gives it. What nobody sees on a page stands in a dashed frame. */
+  .badge-parts {
+    @apply flex flex-wrap items-start gap-x-4 gap-y-3;
+    counter-reset: badge-part;
+
+    & > div {
+      @apply grid grid-rows-[3rem_auto] place-items-center;
+      counter-increment: badge-part;
+
+      & > * {
+        @apply my-0;
+        zoom: 1.5;
+
+        /* With text of 200 % on a phone, „Nachrichten“ would be wider than the picture. */
+        @variant max-narrow {
+          zoom: 1.25;
+        }
+      }
+
+      &::after {
+        @apply text-small text-text-muted;
+        content: counter(badge-part);
+      }
+    }
+  }
+
+  .badge-part-unseen {
+    @apply box-border min-w-6.5 border border-dashed border-border-control px-1.5 text-center text-small text-text-muted;
+    line-height: calc(--spacing(6.5) - 2px);
   }
 
   /* On paper real Tabs are a text without the names of its sections, also those that people can try on the page. A
@@ -1834,6 +2088,19 @@
     @apply tab-card-in-ring;
   }
 
+  /* A tab of a Ribbon. */
+  .ribbon-tabs > .ribbon-tab.demo-pointer {
+    @apply tab-card-pointer;
+  }
+
+  .ribbon-tabs > .ribbon-tab.demo-focus {
+    @apply z-2;
+  }
+
+  .ribbon-tabs:has(> .ribbon-tab.demo-focus)::after {
+    @apply ribbon-opening-in-ring;
+  }
+
   /* The skip link, which a page shows only while it has the focus. */
   .skip-link.demo-focus {
     @apply skip-link-shown block w-fit;
@@ -1867,6 +2134,11 @@
     min-inline-size: var(--dbf-demo-column-least, fit-content);
   }
 
+  /* Variants of something as wide as its column stand one below the other at every width. */
+  .demo-columns-below > .demo-column.demo-column {
+    flex-basis: 100%;
+  }
+
   /* A title of several lines wraps in its column instead of pushing it onto a line of its own. No column is
      narrower than an accordion that shows its signs at the end of the rows (`container.accordion-icons`,
      18 rem): two of them fit in a window 1280 px wide only if they stand closer. */
@@ -1881,10 +2153,28 @@
     --dbf-demo-column-least: min(100%, calc(var(--spacing) * 60));
   }
 
+  /* Two Carousels stand one below the other, also before their pictures have come. On paper they are narrower than their
+     column, or they and the heading above them would fill a page of A4 to its edge. */
+  .demo-columns:has(> .demo-column > .demo-wide-page) > .demo-column {
+    --dbf-demo-column-least: 100%;
+
+    @media print {
+      --dbf-demo-column-least: min(100%, calc(var(--spacing) * 120));
+      max-inline-size: calc(var(--spacing) * 120);
+    }
+  }
+
   /* Two Selection Lists, side by side from the width of a phone on. A field with a size of its own, as below the
      second one, would hold its column wider than the window otherwise. */
   .demo-columns:has(.selection-list) {
     --dbf-demo-column-least: min(100%, calc(var(--spacing) * 72));
+    @apply gap-x-8;
+  }
+
+  /* Two texts of an editor stand side by side as soon as a line of them holds a few words: one below the other, nobody
+     saw both at once, and with the heading above them they were higher than a page of A4. */
+  .demo-columns:has(> .demo-column > .rich-text-editor-text) {
+    --dbf-demo-column-least: min(100%, calc(var(--spacing) * 60));
     @apply gap-x-8;
   }
 
@@ -1954,16 +2244,84 @@
     & .call-to-action:not(.call-to-action-icon-at-end) {
       @apply call-to-action-narrow;
     }
+
+    & .toolbar {
+      @apply toolbar-narrow;
+    }
+
+    & .ribbon {
+      @apply ribbon-narrow;
+    }
+
+    & :is(.toolbar, .ribbon) + .field-input {
+      @apply field-below-bar-narrow;
+    }
+  }
+
+  /* The window of a phone, 392 × 848 px, half as large as in reality: how much of it something takes, with text of the
+     usual size and, beside it, with text twice as large (`.demo-phone-doubled`). What stands in it is laid out as wide
+     as on the phone, with the side margin that a page has there (`page-margin`), and only then drawn smaller. Drawn
+     at its small size right away, its lines would break elsewhere: browsers round the widths of small letters, and
+     Inter draws large letters narrower (its axis `opsz`). `.demo-phone-low` is as high as the page in a browser whose
+     bars show, 704 px. */
+  .demo-phone {
+    @apply w-49 h-106 max-w-full overflow-clip outline-(length:--dbf-border-control) outline-solid outline-border-control;
+    /* The widths of small letters as they are, or some words would stand without a space between them. */
+    text-rendering: geometricPrecision;
+
+    & > * {
+      @apply pt-8 px-(--dbf-layout-gutter-narrow);
+      inline-size: 200%;
+      transform: scale(0.5);
+      transform-origin: 0 0;
+    }
+
+    & .actions {
+      @apply mt-6;
+    }
+  }
+
+  .demo-phone-low {
+    @apply h-88;
+  }
+
+  .demo-phone-doubled > * {
+    /* The share of the window, which is twice as wide as this picture of it. */
+    padding-inline: calc(var(--dbf-layout-gutter-share) * 200%);
+    --dbf-demo-hairline: calc(var(--dbf-border-hairline) / 2);
+    --dbf-demo-border: calc(var(--dbf-border-control) / 2);
+    --dbf-demo-gap-floor: calc(var(--dbf-target-gap-floor) / 2);
+    --dbf-demo-web-floor: calc(var(--dbf-target-web-floor) / 2);
+    @apply pt-4;
+    zoom: 2;
+    /* Browsers take the form of the letters from their size before the zoom. */
+    font-variation-settings: 'opsz' 32;
+
+    /* What does not grow with the text: lines, frames, the gaps between the buttons of a toolbar and their least height. */
+    & > * {
+      --dbf-border-hairline: var(--dbf-demo-hairline);
+      --dbf-border-control: var(--dbf-demo-border);
+      --dbf-target-gap-floor: var(--dbf-demo-gap-floor);
+      --dbf-target-web-floor: var(--dbf-demo-web-floor);
+    }
+
+    /* As in a window narrower than 13 rem (button.css). */
+    & :where(.button, .button-secondary) {
+      @apply narrow:px-3;
+    }
   }
 
   /* The same column with the edges of its window, where they are the reason for what a picture shows: a phone of
      392 px at 200 % text, half as large, with the side margin that a page has there. Its headings have the size that
      such a window gives them (`heading-1`, reference.css), and as below 13 rem the words of a call to action stand
-     closer to its ends (button.css). */
+     closer to its ends (button.css). Inter draws large letters narrower than small ones (its axis `opsz`): the words
+     take that form, or they would need more room here than on a phone. */
   .demo-phone-with-large-text {
     --dbf-demo-window: calc(var(--spacing) * 49);
-    @apply grow px-3 py-5 outline-(length:--dbf-border-control) outline-solid outline-border-control;
+    @apply grow py-5 outline-(length:--dbf-border-control) outline-solid outline-border-control;
     inline-size: var(--dbf-demo-window);
+    padding-inline: calc(var(--dbf-demo-window) / 16);
+    font-variation-settings: 'opsz' 32;
 
     & .example-page-title {
       font-size: max(var(--dbf-text-size-least-h1), var(--dbf-text-size-share-h1) * var(--dbf-demo-window));
@@ -1994,6 +2352,7 @@
   /* In a window narrower than 20 rem, as on a phone at 200 % text, a small window runs to both edges like a page
      there, and what stands in it has the room of the real thing. */
   .demo-column > .demo-window,
+  .demo-phone,
   .demo-phone-with-large-text {
     @variant max-narrow {
       @apply margin-beside-text -mx-(--dbf-margin-beside-text) w-auto max-w-none;
@@ -2002,6 +2361,38 @@
 
   .demo-phone-with-large-text {
     @apply max-narrow:px-(--dbf-margin-beside-text);
+  }
+
+  /* As wide as the window, not as the text in it: it measures its margin like the page. */
+  .demo-phone > * {
+    @apply max-narrow:page-margin max-narrow:px-(--dbf-page-margin);
+  }
+
+  /* There the phone with large text shows what the window of the reader would show, as large and as wide, and the other
+     one is missing. */
+  @variant max-narrow {
+    .demo-column:has(> .demo-phone:not(.demo-phone-doubled)) {
+      display: none;
+    }
+
+    .demo-phone {
+      block-size: auto;
+
+      & > * {
+        @apply pb-4;
+        inline-size: auto;
+        transform: none;
+        zoom: 1;
+      }
+    }
+
+    .demo-phone-doubled > * {
+      font-variation-settings: normal;
+      --dbf-demo-hairline: var(--dbf-border-hairline);
+      --dbf-demo-border: var(--dbf-border-control);
+      --dbf-demo-gap-floor: var(--dbf-target-gap-floor);
+      --dbf-demo-web-floor: var(--dbf-target-web-floor);
+    }
   }
 
   /* Beside it the same headings as they would be without that limit: their long words break there. */
@@ -2123,6 +2514,11 @@
   .example-stage :is(img[src*='/app-icon-'], img[src*='/avatar_']) {
     @apply border border-border;
   }
+}
+
+/* The picture of a reason at the end of its column (`.demo-toolbar-reason`). */
+@position-try --dbf-demo-reason-to-edge {
+  inset-inline: auto 0;
 }
 
 /*

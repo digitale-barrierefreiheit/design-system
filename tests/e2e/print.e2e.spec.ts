@@ -1,10 +1,11 @@
 /**
- * Print: on paper nothing scrolls, so nothing may be wider than the page. Code wraps, tables fit
- * the width of A4. Figures, swatches and table rows stay whole, headings stay with their text, and a sentence
- * that leads into a list stays with the list.
+ * Print: on paper nothing scrolls, so nothing may be wider than the page, and every page prints at its full size.
+ * Code wraps, tables fit the width of A4. Figures, swatches and table rows stay whole, headings stay with their text,
+ * and a sentence that leads into a list stays with the list.
  *
  * @module
  */
+import { inflateSync } from 'node:zlib'
 import { expect, test } from '@playwright/test'
 import { ROUTES } from './routes'
 import { untilReady, untilScriptsHaveRun } from './samples'
@@ -15,9 +16,9 @@ import { untilReady, untilScriptsHaveRun } from './samples'
  */
 const A4_WIDTHS = [718, 642]
 
-test('nothing is cut off on paper', async ({ page }) => {
-  await page.emulateMedia({ media: 'print' })
-  for (const width of A4_WIDTHS) {
+for (const width of A4_WIDTHS) {
+  test(`nothing is cut off on paper with ${width} px for the text`, async ({ page }) => {
+    await page.emulateMedia({ media: 'print' })
     await page.setViewportSize({ width, height: 1000 })
     for (const route of ROUTES) {
       await page.goto(route)
@@ -33,8 +34,10 @@ test('nothing is cut off on paper', async ({ page }) => {
         const hidden = [...document.querySelectorAll('main *')].filter(
           (element) => getComputedStyle(element).clipPath === 'inset(50%)',
         )
+        // An example of a Carousel shows the beginning of the next slide on paper, too. Elsewhere all of them print.
+        const carousels = [...document.querySelectorAll('.example-stage .carousel-list')]
         for (const element of document.querySelectorAll('main *')) {
-          if (hidden.some((box) => box.contains(element))) continue
+          if ([...hidden, ...carousels].some((box) => box.contains(element))) continue
           const box = element.getBoundingClientRect()
           if (box.width === 0) continue
           const clips = getComputedStyle(element).overflowX !== 'visible'
@@ -47,8 +50,44 @@ test('nothing is cut off on paper', async ({ page }) => {
       })
       expect(cut, `${route} at ${width} px: cut off on paper`).toEqual([])
     }
+  })
+}
+
+/**
+ * Reads at which size a PDF file of Chrome shows a page. The drawing of a sheet begins with the units of the paper, 300 to
+ * an inch, and goes on with those of the page, 96 to an inch at its full size.
+ *
+ * @param pdf - The file.
+ * @returns The share of the full size, or nothing where no drawing begins like that.
+ */
+function sizeOnPaper(pdf: Buffer): number | undefined {
+  for (const { 0: start, index } of pdf.toString('latin1').matchAll(/(?<!end)stream\r?\n/g)) {
+    const from = index + start.length
+    try {
+      const drawing = inflateSync(pdf.subarray(from, pdf.indexOf('endstream', from))).toString('latin1')
+      const size = /^\.2[34]\d* 0 0 -\.2[34]\d* 0 [\d.]+ cm\nq\n[^\n]+ re\nW\* n\nq\n([\d.]+) 0 0 /.exec(drawing)?.[1]
+      if (size) return Number(size) / (300 / 96)
+    } catch {
+      // A picture or a font, which is packed in another way.
+    }
   }
-})
+}
+
+// As soon as something reaches beyond the paper, browsers print the whole page smaller, also where a box cuts it off, so
+// that no picture shows why. The page of the Carousel came out at two thirds of its size (2026-12-27).
+for (const part of [0, 1, 2, 3])
+  test(`every page prints at its full size, part ${part + 1} of 4`, async ({ page }) => {
+    const sizes: Record<string, number | undefined> = {}
+    for (const route of ROUTES.filter((_, index) => index % 4 === part)) {
+      await page.goto(route)
+      await untilScriptsHaveRun(page)
+      await untilReady(page)
+      const margin = { top: '16mm', bottom: '16mm', left: '10mm', right: '10mm' }
+      sizes[route] = sizeOnPaper(await page.pdf({ format: 'A4', margin }))
+    }
+    expect(Object.keys(sizes).length).toBeGreaterThan(10)
+    expect(Object.entries(sizes).filter(([, size]) => size !== 1)).toEqual([])
+  })
 
 test('on paper, figures, swatches and table rows stay whole, and headings and sentences that lead into a list, a table or a code sample stay with what follows', async ({
   page,
@@ -131,26 +170,32 @@ test('every figure fits on one page of A4, or paper tears it from its caption', 
   // before it empty and tear it apart on the next one, as they did with the narrow example of the Tabs
   // (2026-12-23). A heading right above it stays with it and needs the same page: without it in the count, two
   // windows one below the other passed, whose caption stood on the next sheet (Dialog, 2026-12-24). A page of A4
-  // less the margins that browsers leave is 277 mm high, 1047 CSS px.
+  // is 277 mm high less the margins of Chrome (10 mm), 1047 CSS px, and 1026 px less those of Firefox (half an
+  // inch), where it is narrower, too.
   await page.emulateMedia({ media: 'print' })
-  await page.setViewportSize({ width: A4_WIDTHS[0], height: 1000 })
   const tooHigh: string[] = []
   let figures = 0
   for (const route of ROUTES) {
     await page.goto(route)
     await page.evaluate(() => document.fonts.ready)
-    const heights = await page.locator('main figure').evaluateAll((all) =>
-      all.map((figure) => {
-        let first = figure
-        while (/^H[2-6]$/.test(first.previousElementSibling?.tagName ?? '')) first = first.previousElementSibling!
-        return Math.round(figure.getBoundingClientRect().bottom - first.getBoundingClientRect().top)
-      }),
-    )
-    figures += heights.length
-    heights.forEach((height, index) => {
-      if (height > 1047) tooHigh.push(`${route}, figure ${index + 1}: ${height} px`)
-    })
+    for (const [width, most] of [
+      [A4_WIDTHS[0], 1047],
+      [698, 1026],
+    ]) {
+      await page.setViewportSize({ width, height: 1000 })
+      const heights = await page.locator('main figure').evaluateAll((all) =>
+        all.map((figure) => {
+          let first = figure
+          while (/^H[2-6]$/.test(first.previousElementSibling?.tagName ?? '')) first = first.previousElementSibling!
+          return Math.round(figure.getBoundingClientRect().bottom - first.getBoundingClientRect().top)
+        }),
+      )
+      figures += heights.length
+      heights.forEach((height, index) => {
+        if (height > most) tooHigh.push(`${route}, figure ${index + 1}, ${width} px: ${height} px`)
+      })
+    }
   }
-  expect(figures).toBeGreaterThan(100)
+  expect(figures).toBeGreaterThan(200)
   expect(tooHigh).toEqual([])
 })

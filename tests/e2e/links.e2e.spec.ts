@@ -1131,7 +1131,8 @@ async function standInForVisited(page: Page): Promise<number> {
 /**
  * Links in every context of a visited link (D-066): running text on the page, on the calm band, on
  * the emphasis band and in a notice, a link list and a tree take the role `link-visited` of their surface;
- * a call to action, the current entry of a tree and the title of a card keep their colors.
+ * a call to action, the current entry of a tree, the title of a card and a link in a text that somebody
+ * writes keep their colors.
  */
 const VISITED_CONTEXTS = `
   <p>Siehe <a data-washed href="/marke/farben">Farben</a>, dann weiter.</p>
@@ -1144,6 +1145,7 @@ const VISITED_CONTEXTS = `
     <li><a data-kept class="tree-entry" href="/marke/typografie" aria-current="true">Typografie</a></li>
   </ul>
   <p><a data-kept class="call-to-action" href="/marke/farben">Zu den Farben</a></p>
+  <div class="field-input rich-text-editor-text"><p>Siehe <a data-kept href="/marke/farben">Farben</a>.</p></div>
   <ul class="card-list" role="list">
     <li class="card card-raised"><h3 class="card-title"><a data-kept href="/marke/farben">Farben</a></h3><p>Text</p></li>
     <li class="card card-raised"><h3 class="card-title"><a href="/marke/typografie">Typografie</a></h3><p>Text</p></li>

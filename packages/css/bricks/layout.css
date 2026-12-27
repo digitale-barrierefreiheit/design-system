@@ -249,6 +249,12 @@
       @apply m-0;
     }
 
+    /* The region that waits for a notice is empty and takes no room: it takes back the gap beside it, as in a form
+       (field.css) and in a dialog (dialog.css). */
+    & > :is([role='alert'], [role='status'], [aria-live]):empty {
+      @apply -mt-6;
+    }
+
     /* Running text keeps a readable line length, also in a band across a wide screen. Lists with
        a class of their own are bricks and keep their width, as in .prose. */
     & > :is(p, blockquote),
@@ -311,4 +317,8 @@
   & .code-value {
     @apply inline-block;
   }
+
+  /* A badge stands behind the name of its column with the same gap as behind any other name: the space there, and
+     2 px (components/badge.css). */
+  --dbf-badge-hang: calc(var(--spacing) * 0.5);
 }

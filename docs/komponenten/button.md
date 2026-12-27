@@ -28,13 +28,14 @@ Die Unterscheidung betrifft die Bedienung. Screenreader sagen Buttons und Links 
 - Für eine Auswahl aus wenigen Möglichkeiten nimmst du [Radio Buttons](/komponenten/radio-button) oder [Checkboxen](/komponenten/checkbox).
 - Für etwas, das eingeschaltet bleibt, etwa die Untertitel eines Videos, nimmst du einen [Toggle Button](/komponenten/toggle-button).
 - Pro Ansicht gibt es nur einen Hauptbutton. Entscheide, was die wichtigste Aktion ist. Alle anderen werden Nebenbuttons.
+- Einen Button, der ein ganzes Formular leert, lässt du weg. Wer ihn mit „Absenden“ verwechselt, verliert alle Eingaben auf einmal (Nielsen 2000).
 
 ## Anatomie
 
 <figure class="example"><div class="example-stage"><p><a class="call-to-action" href="/komponenten/">Alle Komponenten ansehen</a></p></div><figcaption class="example-caption">Ein Aufruf mit Fläche, Beschriftung und Pfeil.</figcaption></figure>
 
 1. Fläche (<span lang="en">container</span>): trägt die Farbe der Aktion. Sie ist am Anfang gerade und am Ende abgerundet: auf einer Zeile als Halbkreis, auf mehreren Zeilen mit runden Ecken. Eine Form, die auf einer Seite rund ist, wirkt, als zeige sie dorthin. Darum liegt die Rundung am Ende, in Leserichtung (im Deutschen rechts) und passend zum Pfeil des Aufrufs. Die Form mit einer geraden und einer runden Seite stammt von den Streifen im Logo.
-2. Beschriftung (<span lang="en">label</span>): sagt, was passiert. Immer Text und immer sichtbar – außer bei Schließen, Suchen und Drucken, die als Symbol allein stehen dürfen (siehe [Name und Rolle](#name-und-rolle)).
+2. Beschriftung (<span lang="en">label</span>): sagt, was passiert. Immer Text und immer sichtbar. Nur wenige Buttons dürfen ein Symbol allein zeigen, etwa Schließen, Suchen und Drucken (siehe [Name und Rolle](#name-und-rolle)).
 3. Symbol (<span lang="en">icon</span>), optional: steht vor der Beschriftung und unterstützt sie. Hinter ihr stehen nur Symbole, die zeigen, wohin es geht (siehe [Mit Symbol](#mit-symbol)).
 4. Pfeil (<span lang="en">arrow</span>), nur beim Aufruf: Er rückt beim Darüberfahren mit dem Mauszeiger ein Stück nach vorn, wenn Bewegung erlaubt ist. Führt der Aufruf zu einer Datei, steht statt des Pfeils das Symbol „Herunterladen“. Führt er auf eine andere Website, steht dort das Symbol „Externer Link“, auch bei einer Datei. Führt er in einen geschützten Bereich, steht dort das Schloss, auf einer anderen Website nach „Externer Link“. „Herunterladen“ rückt beim Darüberfahren ein Stück nach unten, „Externer Link“ nach vorn und oben. Das Schloss bleibt stehen, und mit ihm „Externer Link“ davor.
 5. Angaben zur Datei (<span lang="en">file details</span>), nur beim Aufruf zu einer Datei: Format und Größe in Klammern hinter der Beschriftung, in Regular.
@@ -45,16 +46,16 @@ Die Unterscheidung betrifft die Bedienung. Screenreader sagen Buttons und Links 
 | --- | --- | --- |
 | Hauptbutton | `.button` | Die wichtigste Aktion einer Ansicht. Höchstens einer pro Ansicht. |
 | Nebenbutton | `.button-secondary` | Weitere Aktionen neben dem Hauptbutton, etwa „Abbrechen“ oder „Entwurf speichern“. |
-| Leiser Button | `.button-quiet` | Aktionen mit wenig Gewicht, etwa „Eingaben löschen“. Sieht aus wie ein Link, hat aber dieselbe Trefferfläche wie die anderen Buttons. |
+| Leiser Button | `.button-quiet` | Aktionen mit wenig Gewicht, etwa „Formular drucken“. Sieht aus wie ein Link, hat aber dieselbe Trefferfläche wie die anderen Buttons. |
 | Aufruf | `.call-to-action` | Ein Link, der zum nächsten Schritt führt. Höchstens einer pro Abschnitt. |
 
 Warum nur ein Hauptbutton? Ein Hauptbutton zieht den Blick auf sich. Stehen zwei davon nebeneinander, muss man erst überlegen, welcher gemeint ist. Eine klare Rangfolge hilft allen, besonders Menschen mit kognitiven Einschränkungen.
 
-<figure class="example"><div class="example-stage"><div class="stack"><div class="actions"><button type="button" class="button">Antrag absenden</button><button type="button" class="button-secondary">Entwurf speichern</button><button type="button" class="button-quiet">Eingaben löschen</button></div><p><a class="call-to-action" href="/komponenten/">Alle Komponenten ansehen</a></p></div></div><figcaption class="example-caption">Hauptbutton, Nebenbutton, leiser Button und Aufruf auf der normalen Seitenfläche.</figcaption></figure>
+<figure class="example"><div class="example-stage"><div class="stack"><div class="actions"><button type="button" class="button">Antrag absenden</button><button type="button" class="button-secondary">Entwurf speichern</button><button type="button" class="button-quiet">Formular drucken</button></div><p><a class="call-to-action" href="/komponenten/">Alle Komponenten ansehen</a></p></div></div><figcaption class="example-caption">Hauptbutton, Nebenbutton, leiser Button und Aufruf auf der normalen Seitenfläche.</figcaption></figure>
 
 Das betonte Band setzt die Farbrollen neu. Der Hauptbutton wird hellblau mit dunkler Schrift, der Nebenbutton und der leise Button werden weiß. Du musst dafür nichts tun.
 
-<figure class="example"><div class="example-stage"><div class="band band-emphasis"><div class="section page-content stack"><div class="actions"><button type="button" class="button">Antrag absenden</button><button type="button" class="button-secondary">Entwurf speichern</button><button type="button" class="button-quiet">Eingaben löschen</button></div><p><a class="call-to-action" href="/komponenten/">Alle Komponenten ansehen</a></p></div></div></div><figcaption class="example-caption">Alle Varianten auf dem betonten Band: Die Farben folgen den Rollen des Bandes.<span class="example-on-paper"> Auf Papier wird das Band weiß.</span><span class="example-in-contrast-theme"> Im Kontrastmodus entfällt seine Fläche.</span></figcaption></figure>
+<figure class="example"><div class="example-stage"><div class="band band-emphasis"><div class="section page-content stack"><div class="actions"><button type="button" class="button">Antrag absenden</button><button type="button" class="button-secondary">Entwurf speichern</button><button type="button" class="button-quiet">Formular drucken</button></div><p><a class="call-to-action" href="/komponenten/">Alle Komponenten ansehen</a></p></div></div></div><figcaption class="example-caption">Alle Varianten auf dem betonten Band: Die Farben folgen den Rollen des Bandes.<span class="example-on-paper"> Auf Papier wird das Band weiß.</span><span class="example-in-contrast-theme"> Im Kontrastmodus entfällt seine Fläche.</span></figcaption></figure>
 
 ### Richtung
 
@@ -65,6 +66,8 @@ Die Rundung zeigt, wohin eine Aktion führt. Für die meisten Aktionen ist das v
 | Vorwärts (Standard) | – | Am Ende abgerundet | Fast alle Aktionen: absenden, speichern, weiter |
 | Zurück | `.button-backward` | Am Anfang abgerundet; beim Aufruf zeigt der Pfeil zurück und steht vor dem Text | Schritte zurück, etwa „Zurück zu deinen Angaben“ |
 | Ohne Richtung | `.button-nondirectional` | An beiden Enden abgerundet | Aktionen ohne Richtung, etwa „Text kopieren“ oder „Neu laden“. Nicht der Standard. |
+
+Ein Button, der nur ein Symbol zeigt, ist kreisrund. Denn ein Kreuz, eine Lupe oder ein Drucker zeigt in keine Richtung. Gib solchen Buttons die Zusatzklasse `.button-icon-only`. Bei einem leisen Button sieht man den Kreis am Fokusrahmen. Auch die beiden Pfeile eines [Carousels](/komponenten/carousel) sind Kreise, denn dort zeigt schon das Symbol die Richtung. In einer Toolbar ist ein solcher Button nur an einem Ende rund, denn dort sind schon die Toggle Buttons Kreise (siehe [Nur Symbole in einer Toolbar](/komponenten/toolbar#nur-symbole)).
 
 Buttons, die unter sich etwas aufklappen, haben gerade Ecken wie der Bereich, der sich dort öffnet. Das gilt auch für den Button eines [Popovers](/komponenten/popover).
 
@@ -79,9 +82,9 @@ Ein Symbol steht neben der Beschriftung, nicht an ihrer Stelle. Es hilft, einen 
 | Symbol und Beschriftung | vor der Beschriftung | eine vertraute Aktion, etwa „Seite drucken“ mit dem Drucker |
 | Schritt vor oder zurück | „Weiter“ hinter der Beschriftung, „Zurück“ davor | Buttons, die in einem Formular mit mehreren Schritten vor- oder zurückführen. Rundung und Symbol zeigen in dieselbe Richtung. |
 | Aufruf mit Ziel | hinter der Beschriftung, an der Stelle des Pfeils | „Externer Link“, „Geschützter Bereich“ oder „Herunterladen“, je nach Ziel (siehe die Abschnitte darunter) |
-| Nur Symbol | allein, mit verstecktem Namen | nur Schließen, Suchen und Drucken, in Playern auch Abspielen und Pause (siehe [Name und Rolle](#name-und-rolle)) |
+| Nur Symbol | allein in einem Button, der meist rund ist, mit verstecktem Namen | nur Schließen, Suchen und Drucken, in Playern auch Abspielen und Pause, in einem Carousel die beiden Pfeile, in einer Toolbar die Symbole zum Bearbeiten von Texten (siehe [Name und Rolle](#name-und-rolle)) |
 
-<figure class="example"><div class="example-stage"><div class="actions"><button type="button" class="button-secondary"><span class="icon icon-print" aria-hidden="true"></span>Seite drucken</button><button type="button" class="button-quiet"><span class="icon icon-close" aria-hidden="true"></span><span class="visually-hidden">Schließen</span></button></div></div><figcaption class="example-caption">Ein Nebenbutton mit Symbol vor der Beschriftung und ein Button „Schließen“ nur mit Symbol.</figcaption></figure>
+<figure class="example"><div class="example-stage"><div class="actions"><button type="button" class="button-secondary"><span class="icon icon-print" aria-hidden="true"></span>Seite drucken</button><button type="button" class="button-quiet button-icon-only"><span class="icon icon-close" aria-hidden="true"></span><span class="visually-hidden">Schließen</span></button></div></div><figcaption class="example-caption">Ein Nebenbutton mit Symbol vor der Beschriftung und ein Button „Schließen“ nur mit Symbol.</figcaption></figure>
 
 <figure class="example"><div class="example-stage"><div class="actions"><button type="button" class="button-secondary button-backward"><span class="icon icon-back" aria-hidden="true"></span>Zurück zu deinen Angaben</button><button type="button" class="button">Weiter zur Übersicht<span class="icon icon-forward" aria-hidden="true"></span></button></div></div><figcaption class="example-caption">Zwei Schritte eines Formulars: zurück mit dem Symbol davor, weiter mit dem Symbol dahinter.</figcaption></figure>
 
@@ -132,7 +135,7 @@ In Fenstern ab 20&#8239;rem Breite sehen beide Formen gleich aus.
 
 ## Größen und Abstände
 
-Es gibt eine Größe. Ein Button ist mindestens 48&#8239;px (3&#8239;rem) hoch und 44&#8239;px breit. Die Beschriftung hat innen 24&#8239;px Abstand zu den Seiten. Der Aufruf lässt am Ende Platz für den Pfeil.
+Es gibt eine Größe. Nur in einer [Toolbar](/komponenten/toolbar) sind Buttons etwas kleiner, und in einem schmalen [Carousel](/komponenten/carousel) ist neben ihren Wörtern weniger Platz. Ein Button ist mindestens 48&#8239;px (3&#8239;rem) hoch und 44&#8239;px breit. Die Beschriftung hat innen 24&#8239;px Abstand zu den Seiten. Der Aufruf lässt am Ende Platz für den Pfeil.
 
 | Plattform | Mindestgröße der Trefferfläche |
 | --- | --- |
@@ -151,7 +154,7 @@ So bleibt bei doppelter Textgröße ab 360&#8239;px Bildschirmbreite auch ein Wo
 
 Bricht die Beschriftung eines leisen Buttons um, beginnen alle Zeilen am selben Rand, denn seine Fläche sieht man nicht. Bei den anderen Buttons stehen die Zeilen in der Mitte der Fläche.
 
-Stehen mehrere Buttons nebeneinander, halte mindestens 8&#8239;px Abstand. Auf schmalen Bildschirmen dürfen sie untereinander rutschen. Der Hauptbutton steht dann oben, denn er steht auch im Code zuerst. Nur in den Schritten eines Formulars steht „Zurück“ zuerst, im Code wie auf dem Bildschirm: Er zeigt nach hinten, und die Tabulatortaste und Screenreader folgen der Richtung. Auch in Studien erwarteten fast alle Menschen „Weiter“ rechts davon (siehe [Quellen](#quellen)). Tausch die Reihenfolge nie nur im Aussehen, denn dann springt der Fokus anders, als man liest.
+Stehen mehrere Buttons nebeneinander, halte mindestens 8&#8239;px Abstand. Auf schmalen Bildschirmen dürfen sie untereinander rutschen. Der Hauptbutton steht dann oben, denn er steht auch im Code zuerst. Eine Ausnahme sind zwei Buttons, die zurück- und weiterführen, zum Beispiel in den Schritten eines Formulars oder in einem [Carousel](/komponenten/carousel). Dort steht der Button zuerst, der zurückführt, im Code wie auf dem Bildschirm. Die Tabulatortaste und Screenreader folgen dann der Richtung. Auch in Studien erwarteten fast alle Menschen „Weiter“ rechts von „Zurück“ (siehe [Quellen](#quellen)). Tausch die Reihenfolge nie nur im Aussehen, denn dann springt der Fokus anders, als man liest.
 
 Der Button „Zurück“ schickt nie das Formular ab. Gib ihm `type="button"` oder nimm dafür einen Link. Sonst führt die Eingabetaste in einem Feld zurück, denn sie löst den ersten Button aus, der das Formular abschickt.
 
@@ -184,8 +187,9 @@ Ein Button, der gerade nicht funktioniert, sagt, warum. Ein grauer Button ohne E
 
 - Nimm lieber `aria-disabled="true"` als `disabled`. Der Button bleibt dann mit der Tastatur erreichbar, und Screenreader lesen ihn und seine Begründung vor. Mit `disabled` überspringt die Tastatur den Button, und die Begründung geht verloren.
 - Schreib die Begründung sichtbar zum Button und verknüpfe sie mit `aria-describedby`. In einer Zeile mit Buttons (`.actions`) steht sie unter der ganzen Zeile, in der Farbe von Hilfetexten.
+- In einer Toolbar ist die Begründung nicht ständig zu sehen. Sie steht in einem Popover, das sich öffnet, wenn jemand den grauen Button drückt (siehe [Nicht verfügbar in einer Toolbar](/komponenten/toolbar#nicht-verfügbar)). In einem Carousel ist die Zahl die Begründung, zum Beispiel „Bild 5 von 5“.
 - Mit `aria-disabled` muss das Skript die Aktion selbst verhindern. Das Attribut allein blockiert nichts.
-- Oft ist es besser, den Button aktiv zu lassen und beim Absenden zu erklären, was fehlt. Das ist bei Formularen der Normalfall. Nicht verfügbar ist ein Button nur, solange etwas fehlt, das die Person nicht selbst ändern kann, etwa die Verbindung zum Internet.
+- Oft ist es besser, den Button aktiv zu lassen und beim Absenden zu erklären, was fehlt. Das ist bei Formularen der Normalfall. Nicht verfügbar ist ein Button nur, solange etwas fehlt, worauf die Person keinen Einfluss hat, etwa die Verbindung zum Internet. In einer Toolbar und in einem [Carousel](/komponenten/carousel) werden auch Buttons grau, die gerade nichts bewirken können, etwa „Wiederholen“ oder bei der letzten Folie „Nächste Folie“.
 
 <figure class="example"><div class="example-stage"><div class="actions"><button type="button" class="button" aria-disabled="true" aria-describedby="button-grund-beispiel">Nachricht senden</button><p id="button-grund-beispiel">Gerade gibt es keine Verbindung zum Internet. Sobald sie wieder steht, kannst du die Nachricht senden.</p></div></div><figcaption class="example-caption">Nicht verfügbar mit sichtbarer Begründung, die mit dem Button verknüpft ist.</figcaption></figure>
 
@@ -195,9 +199,13 @@ Alle drei Arten von Buttons werden grau, wenn sie nicht verfügbar sind. Der Hau
 
 ### Lädt
 
-Dauert eine Aktion länger als etwa eine Sekunde, zeigt der Button, dass er arbeitet. Er bekommt `aria-busy="true"`, und vor der Beschriftung erscheint der Ring aus dem Logo. Der Ring dreht sich nur, wenn die Person keine reduzierte Bewegung eingestellt hat, und auch dann höchstens 5 Sekunden lang. Danach steht er still, auch wenn die Aktion noch läuft. Die Beschriftung bleibt stehen, damit der Button seine Breite behält und niemand den Faden verliert.
+Dauert eine Aktion länger als etwa eine Sekunde, zeigt der Button, dass er arbeitet. Er bekommt `aria-busy="true"`, und vor der Beschriftung erscheint der Ring aus dem Logo. Der Ring dreht sich nur, wenn die Person keine reduzierte Bewegung eingestellt hat, und auch dann höchstens 5 Sekunden lang. Danach steht er still, auch wenn die Aktion noch läuft. Die Beschriftung bleibt stehen, damit niemand den Faden verliert.
 
-Die eigentliche Information trägt der Statustext, nicht der Ring: Ein Statusbereich (`role="status"`) meldet, was gerade passiert („Der Antrag wird gesendet.“), und später das Ergebnis. Screenreader lesen ihn vor, weil er ein Live-Bereich ist. Das ist nötig, weil nicht alle Screenreader `aria-busy` ansagen. Während der Button lädt, löst ein erneuter Klick nichts aus.
+Die eigentliche Information trägt der Statustext, nicht der Ring: Ein Satz unter dem Button sagt, was gerade passiert, etwa „Der Antrag wird gesendet.“ Er steht in einem Statusbereich (`role="status"`), deshalb lesen Screenreader ihn vor. Das ist nötig, weil nicht alle Screenreader `aria-busy` ansagen. Während der Button lädt, löst ein erneuter Klick nichts aus.
+
+Läuft die Aktion nach fünf Sekunden noch, kommt im Statustext ein Satz dazu: „Das dauert länger als sonst.“ Sonst sähe der stille Ring aus wie ein Fehler.
+
+Das Ergebnis meldest du in einer Notice, die [nach der Aktion erscheint](/komponenten/notice#die-meldung-erscheint-nach-einer-aktion). Sie hat einen eigenen Bereich mit `aria-live`. Lädt ein Teil der Seite, ohne dass jemand einen Button gedrückt hat, nimmst du ein [Ladezeichen](/komponenten/progress#ladezeichen).
 
 <figure class="example"><div class="example-stage"><div class="stack"><p><button type="button" class="button" aria-busy="true">Antrag absenden</button></p><p role="status">Der Antrag wird gesendet.</p></div></div><figcaption class="example-caption">Ladezustand: Der Ring aus dem Logo dreht sich, ein Statusbereich meldet den Vorgang.</figcaption></figure>
 
@@ -235,7 +243,7 @@ Bewegung gibt es nur, wenn die Person sie zulässt. Das gilt für das kurze Absi
 
 Der zugängliche Name eines Buttons ist seine Beschriftung. Screenreader sagen den Namen und die Rolle an – je nach Programm „Schalter“, „Taste“ oder „Schaltfläche“. Ein Aufruf wird als „Link“ angesagt. Führt er auf eine andere Website, endet sein Name mit „(externer Link)“. Führt er zu einer Datei, nennt sein Name auch Format und Größe, etwa „(PDF,&nbsp;96&#8239;KB)“.
 
-Ein Button nur mit Symbol braucht einen Namen. Schreib ihn als Text mit der Klasse `.visually-hidden` in den Button: Screenreader lesen ihn vor, und Übersetzungsprogramme im Browser übersetzen ihn mit. Ein `aria-label` erfüllt die WCAG auch, wird aber nicht immer übersetzt. Das Symbol selbst bekommt `aria-hidden="true"`. Reine Symbolbuttons sind die Ausnahme: nur Schließen, Suchen und Drucken, in Playern auch Abspielen und Pause. Sie zeigen ihren Namen zusätzlich als [Tooltip](/komponenten/tooltip), also als kleines Schild am Symbol (siehe [Symbole ohne Wort](/marke/symbole#symbole-ohne-wort)). Der Link zur Startseite ist ein `<a>`, kein Button. Auch er darf nur das Symbol zeigen, ebenso die drei Segmente des [Umschalters für den hellen und dunklen Modus](/marke/farben#schalter-fur-den-hellen-und-dunklen-modus).
+Ein Button nur mit Symbol braucht einen Namen. Schreib ihn als Text mit der Klasse `.visually-hidden` in den Button: Screenreader lesen ihn vor, und Übersetzungsprogramme im Browser übersetzen ihn mit. Ein `aria-label` erfüllt die WCAG auch, wird aber nicht immer übersetzt. Das Symbol selbst bekommt `aria-hidden="true"`. Reine Symbolbuttons sind die Ausnahme: nur Schließen, Suchen und Drucken. In Playern kommen Abspielen und Pause dazu, in einem Carousel die beiden Pfeile und in einer Toolbar die [Symbole zum Bearbeiten](/marke/symbole#texte-bearbeiten). Alle diese Buttons zeigen ihren Namen zusätzlich als [Tooltip](/komponenten/tooltip), also als kleines Schild am Symbol (siehe [Symbole ohne Wort](/marke/symbole#symbole-ohne-wort)). Der Link zur Startseite ist ein `<a>`, kein Button. Auch er darf nur das Symbol zeigen, ebenso die drei Segmente des [Umschalters für den hellen und dunklen Modus](/marke/farben#schalter-fur-den-hellen-und-dunklen-modus).
 
 Steht die Beschriftung sichtbar da, schreibst du kein abweichendes `aria-label`. Wer per Sprache steuert, spricht die sichtbare Beschriftung aus. Ein anderer Name im Code würde das verhindern.
 
@@ -286,7 +294,7 @@ WCAG&nbsp;2.2: 1.4.6 Kontrast (erhöht), 1.4.11 Nicht-Text-Kontrast, 2.1.1 Tasta
 | Einfarbige Fläche in der Aktionsfarbe | Verläufe, Schatten oder Leuchteffekte am Button |
 | Rundung am Ende bei „Weiter“, am Anfang bei „Zurück“ (`.button-backward`) | Rundung am Anfang bei „Antrag absenden“ – der Button scheint zurückzuzeigen |
 | `.button-nondirectional` für Aktionen ohne Richtung, etwa „Text kopieren“ | An beiden Enden abgerundete Buttons als Standard für alle Aktionen |
-| Buttons mit Richtung neben [Toggle Buttons](/komponenten/toggle-button), etwa „Speichern“ | Ein Button ohne Richtung neben Toggle Buttons, an beiden Enden abgerundet wie sie |
+| Buttons mit Richtung neben [Toggle Buttons](/komponenten/toggle-button), etwa „Video herunterladen“ | Ein Button ohne Richtung neben Toggle Buttons, an beiden Enden abgerundet wie sie |
 | Symbolbutton mit verstecktem Namen „Schließen“ | Symbolbutton ohne Namen |
 
 ## Schnittstelle: CSS-Klassen
@@ -305,6 +313,7 @@ Die Klassen liegen im Paket `@digitale-barrierefreiheit/css`. Sie funktionieren 
 | `.call-to-action-icon-at-end` | Zusatz für Aufrufe: Das Symbol bleibt auch in Fenstern unter 20&#8239;rem Breite am Ende, statt dem letzten Wort zu folgen. |
 | `.button-backward` | Zusatz: am Anfang abgerundet, für Aktionen zurück; beim Aufruf zeigt der Pfeil zurück und steht vor dem Text |
 | `.button-nondirectional` | Zusatz für Buttons: an beiden Enden abgerundet, für Aktionen ohne Richtung (nicht der Standard). Nie beim Aufruf, denn er führt immer irgendwohin. |
+| `.button-icon-only` | Zusatz für Nebenbuttons, leise Buttons und den Link zur Startseite, wenn sie nur ein Symbol zeigen: macht sie kreisrund, in einer Toolbar an einem Ende rund. Den Namen schreibst du als versteckten Text hinein (siehe [Name und Rolle](#name-und-rolle)). |
 | `.actions` | Reihe aus Buttons und Aufrufen, bricht auf schmalen Bildschirmen um. Ein `<p>` darin sagt, warum etwas nicht verfügbar ist, und erscheint unter der ganzen Reihe. |
 | `aria-disabled="true"` | Nicht verfügbar (bevorzugt), mit `aria-describedby` auf die Begründung |
 | `disabled` | Nur wo `aria-disabled` nicht geht, etwa in einem `<fieldset disabled>`: Die Tabulatortaste überspringt den Button dann. Die Begründung steht trotzdem sichtbar dabei. |
@@ -323,8 +332,8 @@ Steht in der Beschriftung ein weiteres Element, etwa ein Wort mit `lang`, setzt 
   <button type="button" class="button-secondary">
     Entwurf speichern
   </button>
-  <button type="reset" class="button-quiet">
-    Eingaben löschen
+  <button type="button" class="button-quiet">
+    Formular drucken
   </button>
 </div>
 
@@ -403,7 +412,7 @@ Steht in der Beschriftung ein weiteres Element, etwa ein Wort mit `lang`, setzt 
 </button>
 
 <!-- Nur Symbol -->
-<button type="button" class="button-quiet">
+<button type="button" class="button-quiet button-icon-only">
   <span class="icon icon-close" aria-hidden="true"></span>
   <span class="visually-hidden">Schließen</span>
 </button>
@@ -439,6 +448,7 @@ const {
   type = 'button',
   loading = false,
   loadingLabel,
+  slowLabel = 'Das dauert länger als sonst.',
   disabledReason,
 } = defineProps<{
   variant?: 'primary' | 'secondary' | 'quiet'
@@ -446,6 +456,7 @@ const {
   type?: 'button' | 'submit' | 'reset'
   loading?: boolean
   loadingLabel?: string
+  slowLabel?: string
   disabledReason?: string
 }>()
 
@@ -467,7 +478,8 @@ defineSlots<{
 | `type` | Prop | `'button' \| 'submit' \| 'reset'` | `'button'` | Typ des nativen `<button>` |
 | `loading` | Prop | `boolean` | `false` | Setzt `aria-busy="true"`, zeigt den Ring und ignoriert weitere Klicks |
 | `loadingLabel` | Prop | `string` | – | Text für den Statusbereich, solange `loading` aktiv ist |
-| `disabledReason` | Prop | `string` | – | Macht den Button nicht verfügbar (`aria-disabled`) und zeigt die Begründung sichtbar an, verknüpft über `aria-describedby` mit einer ID aus `useId()` |
+| `slowLabel` | Prop | `string` | `'Das dauert länger als sonst.'` | Der Satz, der dort dazukommt, sobald der Ring stillsteht |
+| `disabledReason` | Prop | `string` | – | Macht den Button nicht verfügbar (`aria-disabled`) und zeigt die Begründung sichtbar an, verknüpft über `aria-describedby` mit einer ID aus `useId()`. In einer `DbfToolbar` steht die Begründung in einem Popover, das sich öffnet, wenn jemand den Button drückt. |
 | `click` | Event | `[event: MouseEvent]` | – | Wird nicht ausgelöst, solange `loading` oder `disabledReason` gesetzt ist |
 | `default` | Slot | – | – | Die Beschriftung. Die Komponente setzt sie selbst in ein `<span>`. |
 | `icon` | Slot | – | – | Optionales Symbol vor der Beschriftung, wird mit `aria-hidden` versehen |
@@ -532,7 +544,7 @@ const emit = defineEmits<{
 }>()
 ```
 
-`DbfIconButton` ist der Button, der nur ein Symbol zeigt. `icon` lässt nur die drei Symbole zu, die als Button ohne Wort stehen dürfen. `label` ist Pflicht: Die Komponente schreibt den Namen als versteckten Text (`.visually-hidden`) in den Button und zeigt ihn als [Tooltip](/komponenten/tooltip). Der Link zur Startseite ist ein `<a>` und gehört nicht zu dieser Komponente.
+`DbfIconButton` ist der runde Button, der nur ein Symbol zeigt (`.button-icon-only`). `icon` lässt nur die drei Symbole zu, die überall als Button ohne Wort stehen dürfen. `label` ist Pflicht: Die Komponente schreibt den Namen als versteckten Text (`.visually-hidden`) in den Button und zeigt ihn als [Tooltip](/komponenten/tooltip). Der Link zur Startseite ist ein `<a>` und gehört nicht zu dieser Komponente. In einer Toolbar nimmst du statt `DbfIconButton` einen [`DbfToolbarButton`](/komponenten/toolbar#dbftoolbarbutton). Die Pfeile eines Carousels bringt [`DbfCarousel`](/komponenten/carousel#dbfcarousel) selbst mit.
 
 ## Schnittstelle: Jetpack Compose
 
@@ -573,7 +585,7 @@ DbfButton(
 - Mit dem Fokus, etwa über eine Tastatur, zeigt der Button den Fokusrahmen wie im Web. Das ist eine Linie in `focusInner` von 3&#8239;dp (`DbfTokens.Sizes.focusOutline`) mit einem Saum in `focusOuter` bis 6&#8239;dp (`DbfTokens.Sizes.focusHalo`).
 - `loading = true` zeigt den Ring aus dem Logo und setzt `Modifier.semantics { stateDescription = "Wird geladen" }`. Klicks werden ignoriert. Der Ring dreht sich höchstens 5 Sekunden lang; ist „Animationen entfernen“ in den Bedienungshilfen aktiv, steht er von Anfang an still. Was passiert, meldet ein Statustext mit `liveRegion = LiveRegionMode.Polite`.
 - Unter dem Mauszeiger, etwa auf einem Tablet mit Maus, ändert sich der Button wie im Web, auch mit mehr Kontrast.
-- `disabledReason` macht den Button nicht verfügbar und zeigt die Begründung sichtbar unter ihm, wie `disabledReason` in Vue: mit 8&#8239;dp Abstand und in der Farbe von Hilfetexten (`textMuted`). In `DbfActions` steht sie unter der ganzen Zeile. Einen Parameter `enabled` gibt es bewusst nicht. Der Button bleibt fokussierbar, nimmt keine Klicks an und bekommt `Modifier.semantics { disabled() }` und die Farben `surfaceDisabled`, `borderDisabled` und `textDisabled`. TalkBack würde die Begründung erst beim Weiterwischen vorlesen. Deshalb nennt der Button sie auch in seiner Zustandsbeschreibung (`stateDescription`). Wie TalkBack beides ansagt, ist auf einem Gerät noch zu prüfen.
+- `disabledReason` macht den Button nicht verfügbar und zeigt die Begründung sichtbar unter ihm, wie `disabledReason` in Vue: mit 8&#8239;dp Abstand und in der Farbe von Hilfetexten (`textMuted`). In `DbfActions` steht sie unter der ganzen Zeile. Einen Parameter `enabled` gibt es bewusst nicht. Der Button bleibt fokussierbar, löst seine Aktion nicht aus und bekommt `Modifier.semantics { disabled() }` und die Farben `surfaceDisabled`, `borderDisabled` und `textDisabled`. TalkBack würde die Begründung erst beim Weiterwischen vorlesen. Deshalb nennt der Button sie auch in seiner Zustandsbeschreibung (`stateDescription`). Wie TalkBack beides ansagt, ist auf einem Gerät noch zu prüfen. In einer `DbfToolbar` steht die Begründung in einem Popover, und der Button bekommt kein `disabled()` (siehe [Schnittstelle der Toolbar in Jetpack Compose](/komponenten/toolbar#schnittstelle-jetpack-compose)).
 - Ein Symbol neben der Beschriftung steht in `content`: ein [`DbfIcon`](/digital/android#farben-schrift-und-symbole) vor dem `Text`, für den nächsten Schritt dahinter. Den Abstand von 8&#8239;dp setzt der Button. Das Symbol ist 1,25&#8209;mal so groß wie die Schrift, also in `sp` gemessen, und wächst mit ihr.
 - In einem schmalen Fenster mit großer Schrift stehen der Ring, das Symbol und die Beschriftung untereinander. So hat die Beschriftung die ganze Zeile, und Wörter bleiben eher ganz.
 
@@ -592,7 +604,8 @@ fun DbfIconButton(
 <figure class="example"><div class="example-stage"><picture><source srcset="/android/icon-button_dark.png" media="screen and (prefers-color-scheme: dark)"><img src="/android/icon-button_light.png" alt="Drei Symbole nebeneinander: Lupe, Drucker und Kreuz" width="360" height="88"></picture></div><figcaption class="example-caption"><code>DbfIconButton</code> für Suchen, Drucken und Schließen.</figcaption></figure>
 
 - `DbfIconButton` zeigt nur ein Symbol. Grundlage ist `IconButton` aus Material&nbsp;3 mit 48&#8239;dp Trefferfläche und dem Symbol des Systems aus Material Symbols Rounded.
-- `label` ist Pflicht. Er wird die `contentDescription` des Symbols und der Text eines `PlainTooltip` in einer `TooltipBox`, der bei langem Drücken und mit der Maus erscheint. Der Tooltip bleibt stehen, bis man woanders hintippt (siehe [Schnittstelle des Tooltips in Jetpack Compose](/komponenten/tooltip#schnittstelle-jetpack-compose)).
+- Der Button ist rund (`CircleShape`), auch sein Fokusrahmen.
+- `label` ist Pflicht. Der Name wird die `contentDescription` des Symbols und der Text eines `PlainTooltip` in einer `TooltipBox`, der bei langem Drücken und mit der Maus erscheint. Der Tooltip bleibt stehen, bis man woanders hintippt (siehe [Schnittstelle des Tooltips in Jetpack Compose](/komponenten/tooltip#schnittstelle-jetpack-compose)).
 
 ## Schnittstelle: SwiftUI
 
@@ -636,7 +649,7 @@ extension ButtonStyle where Self == DbfButtonStyle {
 - Die Schrift ist `Font.custom("Inter", size: DbfTokens.Sizes.textSizeBody, relativeTo: .body)` und wächst mit <span lang="en">Dynamic Type</span>, auch in den großen Stufen. Abstände wachsen mit `@ScaledMetric(relativeTo: .body)`.
 - Die Mindesthöhe ist 44&#8239;pt (`DbfTokens.Sizes.targetIos`). Bei großen Schriftstufen darf die Beschriftung umbrechen; stehen zwei Buttons nebeneinander, wechseln sie mit `ViewThatFits` untereinander.
 - Die Fläche ist immer deckend, nie Liquid Glass.
-- `disabledReason` macht den Button nicht verfügbar (`.disabled(true)`) und zeigt die Begründung sichtbar unter ihm, wie `disabledReason` in Vue. VoiceOver erreicht den Button weiter und sagt an, dass er gedimmt ist. Die Begründung bekommt er als `.accessibilityHint`. Ob VoiceOver sie dort vorliest, ist auf einem Gerät noch zu prüfen. Ein Systembutton mit `.buttonStyle(.dbfPrimary)` und `.disabled(true)` bekommt dieselben Farben, seine Begründung schreibst du selbst daneben.
+- `disabledReason` macht den Button nicht verfügbar (`.disabled(true)`) und zeigt die Begründung sichtbar unter ihm, wie `disabledReason` in Vue. VoiceOver erreicht den Button weiter und sagt an, dass er gedimmt ist. Die Begründung bekommt er als `.accessibilityHint`. Ob VoiceOver sie dort vorliest, ist auf einem Gerät noch zu prüfen. In einer `DbfToolbar` steht die Begründung in einem Popover, und der Button bekommt kein `.disabled(true)` (siehe [Schnittstelle der Toolbar in SwiftUI](/komponenten/toolbar#schnittstelle-swiftui)). Ein Systembutton mit `.buttonStyle(.dbfPrimary)` und `.disabled(true)` bekommt dieselben Farben, seine Begründung schreibst du selbst daneben.
 - `isLoading` zeigt den Ring aus dem Logo und setzt `.accessibilityValue("Wird geladen")`. Der Ring dreht sich höchstens 5 Sekunden lang; bei `accessibilityReduceMotion` steht er von Anfang an still. Was passiert, meldet ein Statustext, den VoiceOver mit `AccessibilityNotification.Announcement` vorliest.
 - Ist „Fetter Text“ aktiv (`legibilityWeight == .bold`), wird die Beschriftung eine Stufe kräftiger.
 - Ein Symbol neben der Beschriftung kommt als `Label` in den Button, etwa `Label("Seite drucken", systemImage: "printer")`. VoiceOver liest nur den Text. Für den nächsten Schritt steht das Symbol hinter dem Text (`chevron.forward`, das der Leserichtung folgt).
@@ -646,7 +659,8 @@ DbfIconButton(.close, label: "Schließen") { dismiss() }
 ```
 
 - `DbfIconButton` zeigt nur ein Symbol: ein `Button` mit `Label(label, systemImage:)` und `.labelStyle(.iconOnly)`, mit den SF Symbols `xmark`, `magnifyingglass` und `printer`.
-- VoiceOver liest `label` vor. `.help(label)` zeigt ihn als Tooltip, wenn ein Zeiger darüberfährt. Die Trefferfläche misst mindestens 44&#8239;×&#8239;44&#8239;pt.
+- Der Button ist rund (`Circle()`), auch sein Fokusrahmen.
+- VoiceOver liest `label` vor. `.help(label)` zeigt den Namen als Tooltip, wenn ein Zeiger darüberfährt. Die Trefferfläche misst mindestens 44&#8239;×&#8239;44&#8239;pt.
 
 ## Verwendete Design-Tokens
 
@@ -677,6 +691,8 @@ Mehr zu Tokens und Farbrollen auf der Seite [Design-Tokens](/digital/tokens).
 - [Link](/komponenten/link) – für Verweise im Text und in Linklisten
 - [Toggle Button](/komponenten/toggle-button){lang=en} – bleibt eingeschaltet, bis man ihn ausschaltet
 - [Segmented Button](/komponenten/segmented-button){lang=en} – lässt eine von wenigen Möglichkeiten wählen
+- [Toolbar](/komponenten/toolbar) – fasst Buttons zusammen, die auf denselben Inhalt wirken
+- [Progress](/komponenten/progress){lang=en} – zeigt, dass ein Teil der Seite lädt oder wie weit etwas ist
 - [Dialog](/komponenten/dialog) – öffnet sich oft über einen Button
 - [Popover](/komponenten/popover){lang=en} – öffnet sich direkt neben seinem Button
 - [Tooltip](/komponenten/tooltip) – zeigt den Namen eines Buttons, der nur ein Symbol hat
@@ -692,6 +708,7 @@ Mehr zu Tokens und Farbrollen auf der Seite [Design-Tokens](/digital/tokens).
 - W3C (2023): [WAI-ARIA 1.2](https://www.w3.org/TR/wai-aria-1.2/), `aria-disabled` und `aria-busy`.
 - Mozilla (2026): [forced-colors CSS media feature](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/forced-colors){lang=en} – Kontrastmodi von Windows.
 - Fitts (1954): [The information capacity of the human motor system in controlling the amplitude of movement](https://doi.org/10.1037/h0055392){lang=en}. <span lang="en">Journal of Experimental Psychology</span> 47(6), 381–391.
+- Nielsen (2000): [Reset and Cancel Buttons](https://www.nngroup.com/articles/reset-and-cancel-buttons/){lang=en}. <span lang="en">Nielsen Norman Group</span>.
 - Nielsen (2009): [First 2 Words: A Signal for the Scanning Eye](https://www.nngroup.com/articles/first-2-words-a-signal-for-scanning/){lang=en}. <span lang="en">Nielsen Norman Group</span>.
 - Romano Bergstrom und andere (2016): [Navigation Buttons in Web-Based Surveys](https://www.surveypractice.org/article/2826.pdf){lang=en}. <span lang="en">Survey Practice</span> 9(1) – 39 von 41 Menschen wollten „Weiter“ rechts von „Zurück“ haben. Schneller waren sie damit nicht.
 - Nichols und andere (2022): [Linear Navigation Guideline](https://web.archive.org/web/20240701055215/https://www.fcsm.gov/assets/files/docs/2022-conference-docs/H5.1_Nichols%20Feuer%20Katz%20Horwitz%20Olmsted-Hawala%20Holland.pdf){lang=en}. Folien eines Vortrags, <span lang="en">US Census Bureau</span> – 400 Menschen sahen zwei Buttons ohne Wörter. Über 97&#8239;% wählten den rechten, um weiterzukommen.

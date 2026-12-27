@@ -71,7 +71,7 @@ export async function checkSentNotice(page: Page): Promise<void> {
     const sender = send === 'Enter' ? email : button
     const focused = send === 'button without focus' ? page.locator('body') : sender
     await expect(focused, `focus, ${name}`).toBeFocused()
-    const notice = form.locator('> [role="status"] > .notice')
+    const notice = form.locator('> :is([aria-live="polite"], [role="status"]) > .notice')
     await expect(notice, name).toBeInViewport({ ratio: 0.99 })
     const { height, seen } = await notice.evaluate(
       (element, from) => {

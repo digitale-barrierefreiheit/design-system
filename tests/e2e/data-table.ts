@@ -31,6 +31,7 @@ import { shownAt } from './contrast'
 import { tabKey } from './manual-navigation'
 import { TEXT_SPACING } from './reader-settings'
 import { openWithStyles, pictures, samples, untilReady } from './samples'
+import type { Look } from './toolbar'
 
 const PAGE = 'komponenten/data-table'
 const [SORT, CHOOSE, EDGES] = samples(PAGE, 'js')
@@ -42,9 +43,13 @@ const printed = (part: string): string => {
   if (found.length !== 1) throw new Error(`${found.length} samples with ${part}`)
   return found[0]
 }
-/** A Data Table, the same with the actions above its rows, and the row with a notice in the place of deleted ones. */
+/**
+ * A Data Table, the same with the actions above its rows, its actions in a Toolbar, and the row with a notice in the
+ * place of deleted ones.
+ */
 export const PRINTED = printed('class="data-table"')
 export const PRINTED_AT_TOP = printed('data-table-actions-at-top')
+export const PRINTED_TOOLBAR = printed('class="toolbar"')
 export const DELETED = printed('notice-success')
 
 /** A record of the first picture: the name of a criterion, its level and its principle. */
@@ -94,6 +99,8 @@ interface TableOptions {
   hasActionsAtTop?: boolean
   /** Whether every other row has a tint instead of a line, a variant. */
   hasStripes?: boolean
+  /** The look of the Toolbar in which the actions stand; without it they stand alone, as in the first picture. */
+  toolbar?: Look
 }
 
 /**
@@ -109,6 +116,7 @@ export function dataTable({
   columns = [],
   hasActionsAtTop = false,
   hasStripes = false,
+  toolbar,
 }: TableOptions = {}): string {
   const buttons = MORE_ACTIONS.slice(0, actions - 1).map(
     (words) =>
@@ -142,7 +150,22 @@ export function dataTable({
       '<div class="data-table"',
       hasStripes ? '<div class="data-table data-table-with-stripes"' : '$&',
     )
-  return hasActionsAtTop ? withActionsAtTop(table) : table
+  const placed = hasActionsAtTop ? withActionsAtTop(table) : table
+  return toolbar ? withToolbar(placed, toolbar) : placed
+}
+
+/** The same table with its actions in a Toolbar, as the page prints it: the last one stands in a group of its own. */
+function withToolbar(table: string, look: Look): string {
+  const button = '<button(?:(?!</button>).)*</button>'
+  const actions = new RegExp(
+    `(<div class="data-table-actions"[^>]*><div aria-live="assertive"></div>)((?:${button})+)(${button})(<p class="data-table-chosen".*?</p>)`,
+  )
+  if (!actions.test(table)) throw new Error('A Toolbar needs at least two actions')
+  const looks = look === 'separate' ? 'toolbar' : `toolbar toolbar-${look}`
+  return table.replace(
+    actions,
+    `$1<div class="${looks}" role="group" aria-label="Aktionen für ausgewählte Kriterien"><div class="toolbar-group">$2</div><div class="toolbar-group">$3</div>$4</div>`,
+  )
 }
 
 /** The same table as the page prints it for actions above the rows. */
@@ -459,7 +482,7 @@ export const action = (page: Page): Locator =>
 export async function checkChoosing(page: Page): Promise<void> {
   await openDataTable(page)
   const all = page.getByRole('checkbox', { name: 'Alle 7 auswählen' })
-  const alert = page.locator('.data-table-actions [role="alert"]')
+  const alert = page.locator('.data-table-actions [aria-live="assertive"]')
   /** The bodies of the forms that were sent, instead of sending them. */
   const sent = () => page.evaluate(() => (window as unknown as { sent: string[] }).sent.splice(0))
   await page.evaluate(() => {
@@ -576,13 +599,16 @@ export async function checkClearedChoice(page: Page): Promise<void> {
  * row.
  *
  * @param page - A page.
- * @param hasActionsAtTop - Whether the actions stand above the rows.
+ * @param options - Whether the actions stand above the rows, and in which Toolbar.
  */
-export async function checkRoomOfNumber(page: Page, hasActionsAtTop = false): Promise<void> {
+export async function checkRoomOfNumber(
+  page: Page,
+  options: Pick<TableOptions, 'hasActionsAtTop' | 'toolbar'> = {},
+): Promise<void> {
   await page.setViewportSize({ width: 960, height: 900 })
   for (const styles of ['/* as usual */', TEXT_SPACING])
-    for (const actions of [1, 2, 3]) {
-      await openDataTable(page, { content: dataTable({ actions, hasActionsAtTop }) })
+    for (const actions of options.toolbar ? [3, 5] : [1, 2, 3]) {
+      await openDataTable(page, { content: dataTable({ actions, ...options }) })
       await page.addStyleTag({ content: styles })
       const moved = await page.evaluate(() => {
         const bar = document.querySelector('.data-table-actions')!
@@ -597,6 +623,8 @@ export async function checkRoomOfNumber(page: Page, hasActionsAtTop = false): Pr
           return boxes.join(', ')
         }
         const widths: number[] = []
+        // Safari takes 100 changes of the history in ten seconds at most, and nobody ticks that fast.
+        history.replaceState = () => {}
         for (let width = 320; width <= 900; width += 10) {
           document.querySelector('main')!.style.inlineSize = `${width}px`
           const before = read()
@@ -617,9 +645,10 @@ export async function checkRoomOfNumber(page: Page, hasActionsAtTop = false): Pr
 const edges = (page: Page): Promise<{ heads: number; bar: number }> =>
   page.evaluate(() => {
     const box = (selector: string) => document.querySelector(selector)!.getBoundingClientRect()
+    // Without the zero, a hair less than nothing would come back as -0, which is not 0 for a test.
     return {
-      heads: Math.round(box('thead').top),
-      bar: Math.round(innerHeight - box('.data-table-actions').bottom),
+      heads: Math.round(box('thead').top) + 0,
+      bar: Math.round(innerHeight - box('.data-table-actions').bottom) + 0,
     }
   })
 
@@ -664,7 +693,7 @@ export const roomAroundFocus = (page: Page): Promise<number> =>
   )
 
 /** A window with a long table, and what stays in view there. */
-interface LongTable extends Pick<TableOptions, 'actions' | 'columns'> {
+interface LongTable extends Pick<TableOptions, 'actions' | 'columns' | 'toolbar'> {
   /** What is special about it. */
   name: string
   width: number
@@ -712,6 +741,33 @@ export const LONG_TABLES: LongTable[] = [
   // The window of an iPhone 14, whose browser shows its bars: two buttons and the number just fit into a quarter.
   { name: 'two actions on a phone', width: 390, height: 664, actions: 2, staysBar: true },
   { name: 'three actions on a phone', width: 390, height: 844, actions: 3, staysBar: false },
+  {
+    name: 'three actions in a Toolbar',
+    width: 900,
+    height: 700,
+    actions: 3,
+    toolbar: 'separate',
+    heads: 6,
+    staysBar: true,
+  },
+  {
+    name: 'blocks and a bar of the page',
+    width: 900,
+    height: 700,
+    actions: 3,
+    toolbar: 'in-blocks',
+    hasOwnBar: true,
+    heads: 78,
+    staysBar: false,
+  },
+  {
+    name: 'one frame on a phone',
+    width: 390,
+    height: 844,
+    actions: 2,
+    toolbar: 'in-frame',
+    staysBar: true,
+  },
 ]
 
 /**
@@ -794,9 +850,9 @@ export const keptFree = (page: Page): Promise<string[]> =>
  * @param table - One of `LONG_TABLES`.
  */
 export async function checkTableInView(page: Page, table: LongTable): Promise<void> {
-  const { width, height, actions, columns, hasOwnBar, heads, staysBar } = table
+  const { width, height, actions, columns, toolbar, hasOwnBar, heads, staysBar } = table
   await page.setViewportSize({ width, height })
-  await openDataTable(page, { content: longTable({ actions, columns }), hasOwnBar })
+  await openDataTable(page, { content: longTable({ actions, columns, toolbar }), hasOwnBar })
   await expect(page.locator('.table-scroll')).toHaveAttribute('data-fits')
   /** Whether heads and bar stand where they should; without them, both have left the window. */
   const checkEdges = async (when: string) => {
@@ -1288,7 +1344,11 @@ export async function checkActionsInPictures(page: Page): Promise<void> {
     // The line that closes the table lies over that of its last row.
     for (const distance of below)
       expect(Math.abs(distance + 1), `${below} at ${height} px`).toBeLessThanOrEqual(1)
-    expect(above, `the picture of the variant at ${height} px`).toEqual([expect.closeTo(48, 0)])
+    // The variant, and the one whose actions stand in a Toolbar
+    expect(above, `the pictures with actions above the rows at ${height} px`).toEqual([
+      expect.closeTo(48, 0),
+      expect.closeTo(48, 0),
+    ])
   }
 }
 
@@ -1393,7 +1453,7 @@ export async function checkPrintedTable(page: Page): Promise<void> {
   await sortButton(page, 'Stufe').click()
   expect(await values(), 'the higher level first').toEqual(['2.4.13', '2.4.7'])
   // Letter by letter: line breaks of the HTML would be pauses in what screen readers say.
-  expect(await status(page).textContent()).toBe('Sortiert nach Stufe, absteigend')
+  await expect.poll(() => status(page).textContent()).toBe('Sortiert nach Stufe, absteigend')
 
   await page.getByRole('checkbox', { name: '2.4.13 Fokus-Aussehen', exact: true }).check()
   await expect(chosen).toHaveText('1 Kriterium ausgewählt')
@@ -1404,7 +1464,9 @@ export async function checkPrintedTable(page: Page): Promise<void> {
   await expect(action(page), 'the action is filled').toHaveClass('button')
   await all.click()
   await action(page).click()
-  await expect(page.getByRole('alert')).toHaveText('Fehler: Wähle mindestens ein Kriterium aus.')
+  await expect(page.locator('.data-table-actions [aria-live="assertive"]')).toHaveText(
+    'Fehler: Wähle mindestens ein Kriterium aus.',
+  )
 
   // Without a script the link behind „Alle 7 auswählen“ leads to an area that can take the focus.
   const id = await page.getByRole('link', { name: 'Zu den Aktionen' }).getAttribute('href')

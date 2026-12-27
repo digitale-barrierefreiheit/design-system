@@ -9,7 +9,8 @@
  * On, a button is filled in the blue of the buttons right inside its frame, without a ring – a fill
  * that stands out from the page by 3 : 1 and keeps its words at 7 : 1, also on paper – and keeps its
  * symbol (the association, 2026-12-19); one whose words stand without a symbol shows a check mark
- * before them, also on paper and when it is not available, unless its author left the mark out. The
+ * before them, also on paper and when it is not available, unless its author left the mark out – for people
+ * who have asked their device for more contrast even then (D-103), exactly like every other mark. The
  * check mark has the room of a symbol: its lines stand as far from the frame and from the words (the
  * association, 2026-12-22), and in a line as narrow as on a phone at 200 % text it keeps clear of the
  * round end and of the words. A button keeps its width when it switches, and beside a symbol or without
@@ -36,7 +37,8 @@
  * inside it. They touch in a row, rounded at the two outer ends only; where their words would not
  * fit, as on a phone at 200 % text, they stack, rounded above and below, with their words in one
  * column, and keep every word whole wherever it fits its segment – also with text spacing and words
- * as wide as „Mittwoch“, with and without symbols, which all leave below `container.narrowest`. The segments of symbols keep 44 px in a column
+ * as wide as „Mittwoch“, with and without symbols, which all leave below `container.narrowest`. Where the
+ * author says that all words are short, they stack later (short-segments.ts). The segments of symbols keep 44 px in a column
  * narrower than the segmented button, at 100 % and 200 % text, and never lie under the next item of a
  * toolbar. Toggle buttons with words leave their symbols out where their row is narrower than
  * `container.toggle-symbol`, with no check mark in their place, and take a line each below
@@ -60,6 +62,7 @@ import { computed, luminance, painted, ratio } from './contrast'
 import { setTextSize, TEXT_SPACING } from './reader-settings'
 import { ROUTES } from './routes'
 import { openWithStyles } from './samples'
+import { checkShortSegments } from './short-segments'
 
 declare global {
   interface Window {
@@ -75,13 +78,25 @@ const TOGGLE = '/komponenten/toggle-button'
 const SEGMENTED = '/komponenten/segmented-button'
 
 /** Pages with toggle buttons or segmented buttons that work. */
-const PAGES = [TOGGLE, SEGMENTED, '/komponenten/button', '/marke/symbole']
+const PAGES = [
+  TOGGLE,
+  SEGMENTED,
+  '/komponenten/button',
+  '/komponenten/toolbar',
+  '/komponenten/ribbon',
+  '/komponenten/rich-text-editor',
+  '/marke/symbole',
+]
+
+/** Those of them on which one is on from the start. In the examples of the bars all are off. */
+const WITH_ONE_ON = PAGES.filter((route) => !/toolbar|ribbon|editor/.test(route))
 
 /**
- * Pages that show them only in pictures, which nobody can use: in a popover, beside a callout, and the switch
+ * Pages that show them only in pictures, which nobody can use: as filters, in a popover, beside a callout, and the switch
  * in the header (color-scheme.e2e.spec.ts).
  */
 const PICTURES = [
+  '/komponenten/badge',
   '/komponenten/callout',
   '/komponenten/data-table',
   '/komponenten/popover',
@@ -93,6 +108,12 @@ const BUTTON = ':is(.toggle-button, .segment)'
 
 /** Toggle buttons and segments that work, not those of inert examples. */
 const LIVE = `main .example-stage:not([inert]) ${BUTTON}`
+
+/** Opens a page and waits until its buttons show: an editor hides them until its script has come. */
+async function openPage(page: Page, route: string): Promise<void> {
+  await page.goto(route)
+  await expect(page.locator(LIVE).first()).toBeVisible()
+}
 
 /** Segmented buttons that work. */
 const GROUPS = 'main .example-stage:not([inert]) .segmented-button'
@@ -308,7 +329,7 @@ for (const route of PAGES) {
     page,
   }) => {
     await page.setViewportSize({ width: 1280, height: 900 })
-    await page.goto(route)
+    await openPage(page, route)
     const misses = await page.locator(LIVE).evaluateAll((labels) =>
       labels.flatMap((label) => {
         const input = label.querySelector('input')!
@@ -347,7 +368,7 @@ for (const route of PAGES) {
       page,
     }) => {
       await page.setViewportSize({ width: 1280, height: 900 })
-      await page.goto(route)
+      await openPage(page, route)
       await setTextSize(page, textSize)
       const small = await page.locator(LIVE).evaluateAll((labels) =>
         labels
@@ -362,7 +383,7 @@ for (const route of PAGES) {
   test(`${route}: the buttons are checkboxes and radio buttons named by their labels, in groups named by their legends`, async ({
     page,
   }) => {
-    await page.goto(route)
+    await openPage(page, route)
     const cdp = await page.context().newCDPSession(page)
     const { nodes } = await cdp.send('Accessibility.getFullAXTree')
     type AXNode = { role?: { value?: string }; name?: { value?: string }; ignored?: boolean }
@@ -410,7 +431,9 @@ for (const route of PAGES) {
       expect(tree).toContain(`${role}: ${name}`)
     }
   })
+}
 
+for (const route of WITH_ONE_ON) {
   test(`${route}: on, a button is filled in the blue of the buttons right inside its frame, 3 : 1 against the page, its words 7 : 1, also on paper`, async ({
     browser,
   }) => {
@@ -418,7 +441,7 @@ for (const route of PAGES) {
       const colorScheme = mode === 'dark' ? 'dark' : 'light'
       const page = await browser.newPage({ colorScheme })
       if (mode === 'print') await page.emulateMedia({ media: 'print' })
-      await page.goto(route)
+      await openPage(page, route)
       // The blue of the buttons on screens; on paper, where buttons are white, the fill of the role.
       const [blue, onBlue, frame] = await computed(page, [
         mode === 'print' ? 'var(--dbf-color-role-selected)' : 'var(--dbf-color-role-action)',
@@ -447,14 +470,21 @@ for (const route of PAGES) {
       await page.close()
     }
   })
+}
 
+for (const route of PAGES) {
   test(`${route}: a button keeps its symbol when it is on, and one whose words stand without a symbol shows a check mark exactly while it is on, also on paper and when it is not available`, async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1280, height: 900 })
-    await page.goto(route)
-    for (const media of ['screen', 'print'] as const) {
-      await page.emulateMedia({ media })
+    await openPage(page, route)
+    for (const [media, contrast] of [
+      ['screen', 'no-preference'],
+      ['screen', 'more'],
+      ['print', 'no-preference'],
+      ['print', 'more'],
+    ] as const) {
+      await page.emulateMedia({ media, contrast })
       const shown = await marks(page)
       expect(shown.length).toBeGreaterThan(0)
       // The pages that specify the two components show both; others only use them.
@@ -471,7 +501,10 @@ for (const route of PAGES) {
       for (const { name, on, symbol, beside, shown: icon, unmarked, narrow, mark } of shown) {
         // No mark takes the place of a symbol (the association, 2026-12-19), nor where a narrow line
         // leaves the symbol out.
-        expect(mark, `${media}: ${name}`).toBe(on && !symbol && !beside && !unmarked)
+        const wanted = !unmarked || contrast === 'more'
+        expect(mark, `${media}, contrast ${contrast}: ${name}`).toBe(
+          on && !symbol && !beside && wanted,
+        )
         if (beside) expect(icon, `${media}: the symbol of ${name}`).toBe(!narrow)
       }
     }
@@ -481,38 +514,47 @@ for (const route of PAGES) {
     page,
   }) => {
     await page.setViewportSize({ width: 1280, height: 900 })
-    await page.goto(route)
+    await openPage(page, route)
     await installMeasures(page)
-    const changed = await page.locator(LIVE).evaluateAll((labels) =>
-      labels.flatMap((label) => {
-        const input = label.querySelector('input')!
-        if (input.matches(':disabled')) return []
-        // Beside a symbol, and where its author left the mark out, the words keep their place too.
-        const beside =
-          (label.querySelector(':scope > .icon') &&
-            !label.querySelector(':scope > .visually-hidden')) ||
-          label.matches('.toggle-button-without-check-mark, .segmented-button-without-check-mark *')
-        const width = label.getBoundingClientRect().width
-        const start = beside ? window.dbfWordStart(label) : 0
-        const was = input.checked
-        input.checked = !was
-        const widthAfter = label.getBoundingClientRect().width
-        const startAfter = beside ? window.dbfWordStart(label) : 0
-        input.checked = was
-        const name = label.textContent?.trim()
-        return [
-          ...(Math.abs(widthAfter - width) < 0.5
-            ? []
-            : [`${name}: ${width} → ${widthAfter} px wide`]),
-          ...(Math.abs(startAfter - start) < 0.5
-            ? []
-            : [`${name}: words from ${start} → ${startAfter} px`]),
-        ]
-      }),
-    )
-    expect(changed).toEqual([])
+    const changes = () =>
+      page.locator(LIVE).evaluateAll((labels) =>
+        labels.flatMap((label) => {
+          const input = label.querySelector('input')!
+          if (input.matches(':disabled')) return []
+          // Beside a symbol, and where no mark shows because its author left it out, the words keep their place too.
+          const beside =
+            (label.querySelector(':scope > .icon') &&
+              !label.querySelector(':scope > .visually-hidden')) ||
+            (!matchMedia('(prefers-contrast: more)').matches &&
+              label.matches(
+                '.toggle-button-without-check-mark, .segmented-button-without-check-mark *',
+              ))
+          const width = label.getBoundingClientRect().width
+          const start = beside ? window.dbfWordStart(label) : 0
+          const was = input.checked
+          input.checked = !was
+          const widthAfter = label.getBoundingClientRect().width
+          const startAfter = beside ? window.dbfWordStart(label) : 0
+          input.checked = was
+          const name = label.textContent?.trim()
+          return [
+            ...(Math.abs(widthAfter - width) < 0.5
+              ? []
+              : [`${name}: ${width} → ${widthAfter} px wide`]),
+            ...(Math.abs(startAfter - start) < 0.5
+              ? []
+              : [`${name}: words from ${start} → ${startAfter} px`]),
+          ]
+        }),
+      )
+    for (const contrast of ['no-preference', 'more'] as const) {
+      await page.emulateMedia({ contrast })
+      expect(await changes(), `contrast ${contrast}`).toEqual([])
+    }
   })
+}
 
+for (const route of WITH_ONE_ON) {
   test(`${route}: under a pointer, a button takes a frame in the text color, and one that is off never looks like one that is on`, async ({
     browser,
   }) => {
@@ -520,7 +562,7 @@ for (const route of PAGES) {
     let stated: [string, string][] = []
     for (const colorScheme of ['light', 'dark'] as const) {
       const page = await browser.newPage({ colorScheme, viewport: { width: 1280, height: 900 } })
-      await page.goto(route)
+      await openPage(page, route)
       const [text, selectedHover] = await computed(page, [
         'var(--dbf-color-role-text)',
         'var(--dbf-color-role-selected-hover)',
@@ -617,7 +659,7 @@ for (const route of PAGES) {
         forcedColors: 'active',
         viewport: { width: 1280, height: 900 },
       })
-      await page.goto(route)
+      await openPage(page, route)
       const [highlight, highlightText, canvasText] = await computed(page, [
         'Highlight',
         'HighlightText',
@@ -736,6 +778,81 @@ async function drawnRoom(
   }, picture.toString('base64'))
 }
 
+/**
+ * Toggle buttons and a segmented button in lines of three widths, each once as usual and once without the check mark.
+ * Their colors change at once here: a test that reads them after a change of the mode would read one in between.
+ */
+const WITH_AND_WITHOUT =
+  '<style>*, ::before { transition: none !important }</style>' +
+  [40, 14, 9]
+    .map((width) =>
+      ['', '-without-check-mark']
+        .map((kind) => {
+          const toggle = (word: string, state: string) =>
+            `<label class="toggle-button${kind && ` toggle-button${kind}`}"><input class="toggle-button-control" type="checkbox" ${state}>${word}</label>`
+          const segment = (word: string, state: string) =>
+            `<label class="segment"><input class="segment-control" type="radio" name="n${width}${kind}" ${state}>${word}</label>`
+          return `<form class="form" data-kind="${kind}" style="inline-size: ${width}rem">
+          <fieldset class="field-group"><legend>Schrift</legend><div class="actions">${toggle('Fett', 'checked')}${toggle('Kursiv', '')}${toggle('Unterstrichen', 'checked disabled')}</div></fieldset>
+          <fieldset class="field-group" role="radiogroup"><legend>Zeitraum</legend><div class="segmented-button${kind && ` segmented-button${kind}`}">${segment('Tag', 'checked')}${segment('Woche', '')}${segment('Monat', '')}</div></fieldset>
+        </form>`
+        })
+        .join(''),
+    )
+    .join('')
+
+for (const [mode, options] of [
+  ['light mode', { colorScheme: 'light' }],
+  ['dark mode', { colorScheme: 'dark' }],
+  ['a light contrast theme', { colorScheme: 'light', forcedColors: 'active' }],
+  ['a dark contrast theme', { colorScheme: 'dark', forcedColors: 'active' }],
+  ['print', { media: 'print' }],
+] as const) {
+  test(`with more contrast, a button whose author leaves the check mark out looks like every other one, at every width of its line, in ${mode}`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 900 })
+    await openWithStyles(page, WITH_AND_WITHOUT)
+    await installMeasures(page)
+    /** What a button looks like: its measures, where its words begin, and the mark before them. */
+    const looks = (kind: string) =>
+      page.locator(`form[data-kind="${kind}"] ${BUTTON}`).evaluateAll((labels) =>
+        labels.map((label) => {
+          const { width, height, left } = label.getBoundingClientRect()
+          const before = getComputedStyle(label, '::before')
+          const drawn = before.content !== 'none' && before.display !== 'none'
+          return {
+            name: label.textContent!.trim(),
+            on: label.querySelector('input')!.checked,
+            width: Math.round(width * 100) / 100,
+            height: Math.round(height * 100) / 100,
+            words: Math.round((window.dbfWordStart(label) - left) * 100) / 100,
+            align: getComputedStyle(label).textAlign,
+            mark: drawn && [
+              before.width,
+              before.borderTopWidth,
+              before.borderTopColor,
+              before.margin,
+              before.clipPath,
+            ],
+          }
+        }),
+      )
+    await page.emulateMedia({ ...options, contrast: 'no-preference' })
+    const usual = await looks('-without-check-mark')
+    expect(usual).toHaveLength(18)
+    for (const { name, mark } of usual) expect(mark, `${name}, without more contrast`).toBe(false)
+
+    await page.emulateMedia({ ...options, contrast: 'more' })
+    const marked = await looks('-without-check-mark')
+    for (const { name, on, mark } of marked) expect(Boolean(mark), name).toBe(on)
+    expect(marked).toEqual(await looks(''))
+    // In a row, the mark and the gap behind it take 24 px, on and off, as the pages say.
+    for (const index of [0, 1, 3, 4, 5])
+      expect(marked[index].width - usual[index].width, marked[index].name).toBeCloseTo(24, 1)
+  })
+}
+
 test('the check mark stands as far from the frame and from the words as a symbol', async ({
   browser,
 }) => {
@@ -831,7 +948,7 @@ for (const [width, textSize] of [
     await page.setViewportSize({ width, height: 900 })
     await setTextSize(page, textSize)
     for (const [route, columns] of Object.entries(expected)) {
-      await page.goto(route)
+      await openPage(page, route)
       const columnsOfAMeasure = page.locator('.demo-column:has(> .demo-column-measure)')
       const shown = await columnsOfAMeasure.evaluateAll((elements) => {
         const rem = parseFloat(getComputedStyle(document.documentElement).fontSize)
@@ -1042,7 +1159,7 @@ for (const mode of ['light', 'dark', 'print', 'forced'] as const) {
     const page = await context.newPage()
     if (mode === 'print') await page.emulateMedia({ media: 'print' })
     for (const route of [TOGGLE, SEGMENTED]) {
-      await page.goto(route)
+      await openPage(page, route)
       const [pageColor, off, offWords, offFrame, on, onWords] = await computed(
         page,
         mode === 'forced'
@@ -1214,6 +1331,9 @@ for (const forcedColors of ['none', 'active'] as const) {
     await page.mouse.move(0, 0)
     await page.waitForTimeout(600)
     const resting = await paints()
+    // Ten times slower, the delay outlasts a picture also on a busy computer.
+    await cdp.send('Animation.enable')
+    await cdp.send('Animation.setPlaybackRate', { playbackRate: 0.1 })
     // The keys show the focus ring: until the segments repaint, a key that comes soon undoes the
     // change.
     await page.keyboard.press('ArrowLeft')
@@ -1224,6 +1344,7 @@ for (const forcedColors of ['none', 'active'] as const) {
       expect(await paints(), `after key ${press + 2}`).toEqual(resting)
     }
     // The last key chose the first segment: it repaints once the keys rest.
+    await cdp.send('Animation.setPlaybackRate', { playbackRate: 1 })
     await page.waitForTimeout(600)
     expect(await parts.nth(0).locator('input').isChecked()).toBe(true)
     expect(await paints()).not.toEqual(resting)
@@ -1256,6 +1377,9 @@ test('two to four segments that are built alike: words, a symbol and words, or o
   }
   for (const [kind, count] of Object.entries(seen)) expect(count, kind).toBeGreaterThan(0)
 })
+
+test('segments with short words stand side by side on a phone', ({ page }) =>
+  checkShortSegments(page))
 
 test('the segments touch in a row, and only the two outer ends are rounded', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 })
@@ -1583,7 +1707,7 @@ for (const [width, textSize, forcedColors] of [
     let measured = 0
     let stacked = 0
     for (const route of PAGES) {
-      await page.goto(route)
+      await openPage(page, route)
       await setTextSize(page, textSize)
       // The switch in the header has segments too, the same on every page.
       const all = route === SEGMENTED ? `${HEADER}, ${LIVE}` : LIVE
@@ -1907,7 +2031,7 @@ for (const [mode, width, textSize, contrast] of [
         ':is(.segment:has(> input:checked:enabled) + *):not(:has(> .icon))',
       ],
     ] as const) {
-      await page.goto(route)
+      await openPage(page, route)
       await setTextSize(page, textSize)
       expect(await page.locator(`main ${BUTTON}.demo-pointer`).count(), route).toBe(
         route === TOGGLE ? 2 : 1,
@@ -1943,7 +2067,7 @@ test('on paper, both print in the examples of the manual and as the answer of a 
     [TOGGLE, '.toggle-button'],
     [SEGMENTED, '.segmented-button'],
   ]) {
-    await page.goto(route)
+    await openPage(page, route)
     for (const label of await page.locator(LIVE).all()) await expect(label).toBeVisible()
     const said = page.locator('main .example-stage').locator(reasons)
     expect(await said.count(), `${route}: examples with a reason`).toBeGreaterThan(1)
@@ -1995,7 +2119,7 @@ for (const [width, textSize] of [
     await page.setViewportSize({ width, height: 900 })
     let groups = 0
     for (const route of [TOGGLE, SEGMENTED]) {
-      await page.goto(route)
+      await openPage(page, route)
       await setTextSize(page, textSize)
       const found = await page
         .locator('main .example-stage:not([inert]) .field-group')

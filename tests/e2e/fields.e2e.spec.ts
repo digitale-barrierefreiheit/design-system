@@ -24,6 +24,7 @@
 import { expect, test, type Page } from '@playwright/test'
 import { setTextSize, TEXT_SPACING } from './reader-settings'
 import { ROUTES } from './routes'
+import { untilScriptsHaveRun } from './samples'
 
 /** Text as a screen reader gets it: whitespace collapsed, ends trimmed. */
 const normalize = (text: string | null | undefined) => (text ?? '').replace(/\s+/g, ' ').trim()
@@ -36,7 +37,7 @@ type AXNode = {
   properties?: AXProperty[]
 }
 
-/** Text fields, text areas and dropdowns, which share label, hint, error message and states. */
+/** Text fields, text areas, the text of an editor and dropdowns, which share label, hint, error message and states. */
 const FIELDS = 'main :is(.field-input, .field-dropdown-control)'
 
 /** The pages that specify them. */
@@ -51,7 +52,8 @@ const FIELD_ROUTES = ['/komponenten/text-field', '/komponenten/text-area', '/kom
 async function readFields(page: Page) {
   const shown = await page.locator(FIELDS).evaluateAll((inputs) =>
     inputs
-      .filter((input) => !input.closest('[inert]'))
+      // An editor hides the text area whose place it takes, and the fields of a closed dialog do not exist for anybody.
+      .filter((input) => !input.closest('[inert], [hidden], dialog:not([open])'))
       .map((input) => {
         const text = (element: Element | null) => (element?.textContent ?? '').replace(/\s+/g, ' ').trim()
         const field = input.closest('.field')
@@ -108,6 +110,7 @@ test('every field is named by its label, described by its hint and error message
   const fixed = { readonly: 0, disabled: 0 }
   for (const route of ROUTES) {
     await page.goto(route)
+    await untilScriptsHaveRun(page)
     // On a band or in a notice the color of errors does not reach 7 : 1, and a notice has a bar.
     expect(
       await page.locator('main :is(.band, .notice) :is(.form, .form-section, .field, .field-group)').count(),

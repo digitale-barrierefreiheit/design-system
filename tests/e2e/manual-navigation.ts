@@ -22,6 +22,20 @@ import { expect, type Browser, type Locator, type Page } from '@playwright/test'
 export const tabKey = (page: Page): string =>
   page.context().browser()?.browserType().name() === 'webkit' ? 'Alt+Tab' : 'Tab'
 
+/**
+ * Presses the Tab key and lets a timer of the browser pass, as every pause between two keys of a person does. The
+ * engine of Safari brings what has the focus into view with such a timer. On a busy computer a key without any pause
+ * can come before it; where that key leads into a long text, Safari then goes to the middle of this text (seen once in
+ * 840 tries, WebKit 27.2).
+ *
+ * @param page - A page of any engine whose clock runs.
+ * @param isBack - Whether to go back, with the shift key.
+ */
+export async function pressTab(page: Page, isBack = false): Promise<void> {
+  await page.keyboard.press(`${isBack ? 'Shift+' : ''}${tabKey(page)}`)
+  await page.evaluate(() => new Promise<void>((done) => setTimeout(() => done())))
+}
+
 /** Waits until the fonts are there and the page has been laid out with them. */
 async function settled(page: Page): Promise<void> {
   await page.evaluate(async () => {

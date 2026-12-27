@@ -15,7 +15,7 @@ Status: Entwurf. Regeln und Schnittstellen können sich noch ändern. Die Beispi
 
 ## Wann verwenden
 
-Ein Dialog unterbricht. Deshalb gibt es nur drei Anlässe für ihn:
+Ein Dialog unterbricht. Deshalb gibt es nur drei gute Anlässe für ihn:
 
 - Jemand will etwas tun, das sich nicht rückgängig machen lässt und ernste Folgen hat. Zwei Beispiele: einen Entwurf für immer löschen oder die Fassung eines anderen Menschen durch die eigene ersetzen.
 - Eine kleine Aufgabe gehört zu einer Stelle der Seite und hat höchstens drei Felder, etwa „Link einfügen“.
@@ -26,14 +26,30 @@ Ein Dialog unterbricht. Deshalb gibt es nur drei Anlässe für ihn:
 - Was sich rückgängig machen lässt, passiert sofort und ohne Rückfrage. Danach sagt eine [Notice](/komponenten/notice), was passiert ist, und bietet „Rückgängig machen“ an.
 - Hat eine Aktion ihre eigene Seite, etwa „Konto löschen“, warnt dort eine Notice mit „Achtung“ über dem Button. Ein Dialog fragt dann nicht noch einmal nach.
 - Verlässt jemand ein Formular, speicherst du die Eingaben als Entwurf, statt nachzufragen.
-- Von selbst öffnet sich kein Dialog, außer vor dem Ende einer Sitzung. In Tests schlossen die allermeisten Menschen solche Fenster sofort, ohne hinzusehen (siehe [Quellen](#quellen)). Und wer gerade tippt, würde Buchstaben verlieren.
-- Werbung, Umfragen und Newsletter stehen nie in einem Dialog.
+- Werbung, Umfragen und die Anmeldung zum Newsletter stehen besser auf der Seite selbst (siehe [Dialoge, die sich von selbst öffnen](#dialoge-die-sich-von-selbst-offnen)).
 - Was man nur wissen soll, steht auf der Seite selbst, etwa in einer Notice oder einer [Disclosure](/komponenten/disclosure).
 - Ein Bild zum Vergrößern bekommt einen Link zur Bilddatei oder zu einer eigenen Seite. Dort kann man beliebig vergrößern, und „Zurück“ führt wieder zum Text.
 - Was mehr als drei Felder, eine lange Erklärung oder mehrere Schritte braucht, bekommt eine eigene Seite.
 - Aus einem Dialog öffnet sich kein zweiter. Nur die Warnung vor dem Ende einer Sitzung darf über einem offenen Dialog erscheinen.
 
 Warum so selten? Auf Fragen, die oft kommen, achten viel weniger Menschen. In einem Versuch mit 2.567 Menschen kam derselbe Dialog immer wieder, und dann stand darin eine neue Anweisung. Diese Anweisung bemerkten nach vielen Wiederholungen weniger als ein Drittel so viele Menschen wie nach wenigen (siehe [Quellen](#quellen)). Eine Frage schützt also nur, wenn sie selten ist.
+
+### Dialoge, die sich von selbst öffnen
+
+Wir raten von Dialogen ab, die sich von selbst öffnen, etwa für einen Newsletter, eine Umfrage oder Werbung. Nur die Warnung vor dem Ende einer Sitzung muss sich von selbst öffnen. Gegen alle anderen Dialoge dieser Art spricht:
+
+- In Tests schlossen die allermeisten Menschen solche Fenster sofort, ohne hinzusehen (siehe [Quellen](#quellen)).
+- Wer gerade tippt, verliert Buchstaben. Wer mit einem Screenreader liest, verliert leicht die Stelle im Text.
+- Unterbrechungen muss man aufschieben oder abschalten können, außer in einem Notfall. Das verlangen die WCAG&nbsp;2.2 auf Stufe AAA (Erfolgskriterium 2.2.4).
+
+Besser steht die Einladung zum Newsletter oder zur Umfrage auf der Seite, zum Beispiel auf einem eigenen [Band](/digital/bausteine#band-band-band-calm-band-emphasis-band-without-ring) am Ende eines Textes. Dort unterbricht sie niemanden, und man findet sie wieder.
+
+Entscheidest du dich trotzdem für einen Dialog, stört er so am wenigsten:
+
+- Er öffnet sich nur einmal. Wer ihn geschlossen hat, sieht ihn nicht wieder.
+- Er öffnet sich nie, solange jemand tippt oder ein Formular ausfüllt.
+- Der Button zum Ablehnen heißt „Nein, danke“. Ein Satz wie „Nein danke, Inklusion ist mir egal“ beschämt Menschen.
+- Alles, was im Dialog steht, findet man auch auf einer Seite.
 
 ## Anatomie
 
@@ -63,7 +79,7 @@ Keiner der beiden Buttons ist rot. Wer hier ankommt, hat sich schon für die Akt
 
 Für die Felder gilt dasselbe wie in jedem Formular: Beschriftung, Hilfetext und Fehlermeldung stehen am Feld (siehe [Text Field](/komponenten/text-field)).
 
-Ist eine Eingabe falsch, bleibt der Dialog offen, und das erste Feld mit einem Fehler bekommt den Fokus. Oft liegt der Fokus dort schon, und dann sagen viele Screenreader nichts. Deshalb steht im Dialog eine leere, versteckte Zeile mit `role="alert"`, in die das Skript die Fehlermeldung schreibt.
+Ist eine Eingabe falsch, bleibt der Dialog offen, und das erste Feld mit einem Fehler bekommt den Fokus. Oft liegt der Fokus dort schon, und dann sagen viele Screenreader nichts. Deshalb steht im Dialog eine leere, unsichtbare Zeile mit `aria-live="assertive"`, in die das Skript die Fehlermeldung schreibt.
 
 Eine [Error Summary](/komponenten/error-summary) braucht der Dialog nicht. Denn bei höchstens drei Feldern findet man jeden Fehler schnell.
 
@@ -78,7 +94,7 @@ Eine Sitzung ist die Zeit, in der jemand angemeldet ist. Am besten läuft sie ga
 - Der Dialog nennt die Uhrzeit, zu der die Sitzung endet, und zählt nicht herunter. Ein Countdown drängt, und Screenreader lesen ihn womöglich immer wieder vor.
 - Es gibt nur einen Button. Auch die Escape-Taste verlängert die Sitzung, denn wer sie drückt, ist noch da.
 - Verlängern kann man beliebig oft. Die WCAG verlangen mindestens zehnmal (Erfolgskriterium 2.2.1).
-- Ist die Zeit um, bleibt der Dialog offen und sagt: „Wir haben dich abgemeldet. Dein Entwurf ist gespeichert.“ Das Skript schreibt beide Sätze auch in eine versteckte Zeile mit `role="alert"`, damit Screenreader sie vorlesen. Der Button heißt dann „Wieder anmelden“.
+- Ist die Zeit um, bleibt der Dialog offen und sagt: „Wir haben dich abgemeldet. Dein Entwurf ist gespeichert.“ Das Skript schreibt beide Sätze auch in eine unsichtbare Zeile mit `aria-live="assertive"`, damit Screenreader sie vorlesen. Der Button heißt dann „Wieder anmelden“.
 - War der Laptop lange zugeklappt, kann die Zeit schon um sein. Bevor die Seite die Sitzung verlängert, prüft sie deshalb die Uhrzeit.
 - Was jemand geschrieben hat, ist nach der nächsten Anmeldung wieder da. Es bleibt länger als 20&nbsp;Stunden gespeichert. Sonst müsste die Seite vorher sagen, nach welcher Zeit die Eingaben verloren gehen (Erfolgskriterium 2.2.6).
 
@@ -125,6 +141,7 @@ Das Kreuz ist ein [leiser Button](/komponenten/button#varianten) mit der Zusatzk
 
 - Es tut dasselbe wie „Abbrechen“. „Abbrechen“ fehlt trotzdem nie.
 - Sein versteckter Name ist „Schließen“, und ein [Tooltip](/komponenten/tooltip) zeigt ihn.
+- Sein Fokusrahmen ist kreisrund, wie bei jedem Button, der nur ein Symbol zeigt.
 - Beim Öffnen geht der Fokus nie zuerst auf das Kreuz.
 - In Fenstern unter 20&#8239;rem Breite beginnt der Titel unter dem Kreuz. So bleiben lange Wörter eher ganz.
 - Auf einer Website haben alle Dialoge ein Kreuz oder keiner. Nur die Warnung vor dem Ende einer Sitzung hat nie eines, denn dort wäre nicht klar, ob man sich damit abmeldet.
@@ -211,7 +228,7 @@ Wohin der Fokus zuerst geht, ist nicht immer gleich:
 - Der Titel ist eine Überschrift `<h2>` und gibt dem Dialog seinen Namen, mit `aria-labelledby`.
 - Der Text unter dem Titel ist die Beschreibung des Dialogs, mit `aria-describedby`. Das gilt auch für einen Satz vor dem ersten Feld, den man sonst überspringen würde.
 - Felder gehören nicht zur Beschreibung. Sonst würden Screenreader alles als einen einzigen langen Satz vorlesen.
-- Viele Screenreader am Computer lesen beim Öffnen zuerst den Titel vor, dann das Element mit dem Fokus. TalkBack und VoiceOver nannten in einem Test von 2023 nur das Element mit dem Fokus (siehe [Quellen](#quellen)). Wir haben das noch nicht geprüft.
+- Viele Screenreader am Computer lesen beim Öffnen zuerst den Titel vor, dann das Element mit dem Fokus. TalkBack und VoiceOver nannten in einem Test von 2023 nur das Element mit dem Fokus (siehe [Quellen](#quellen)). Wir haben im Dezember 2026 nur Orca&nbsp;48 unter Linux geprüft. In Chrome sagt er Titel, Beschreibung und das Element mit dem Fokus. In Firefox bleibt er still, außer die Seite hinter dem Dialog ist sehr kurz. Das liegt an diesem Screenreader, nicht an deiner Seite.
 - Das Wort „Dialog“ sagen nicht alle Screenreader. In einem Test von 2026 taten es JAWS, NVDA und VoiceOver auf dem Mac, TalkBack und VoiceOver auf dem iPad dagegen nicht (siehe [Quellen](#quellen)). Deshalb muss der Titel auch ohne dieses Wort verständlich sein.
 
 ### Zielgröße
@@ -241,8 +258,8 @@ WCAG&nbsp;2.2: 1.3.1 Info und Beziehungen, 1.3.2 Bedeutungstragende Reihenfolge,
 
 - Der Titel nennt, worum es geht: „Entwurf löschen?“ statt „Bist du sicher?“.
 - Der Text sagt, was danach anders ist, und wiederholt nicht den Titel.
-- Jeder Button sagt, was er tut, nie „Ja“, „Nein“ oder „OK“.
-- Der Button auf der Seite, der Titel und der Hauptbutton verwenden dieselben Wörter, hier „Entwurf löschen“. So merkt man sofort, dass man richtig ist.
+- Jeder Button sagt, was er tut, nie „Ja“, „Nein“ oder „OK“. Nur ein Angebot lehnt man mit „Nein, danke“ ab.
+- Der Button auf der Seite, der Titel und der Hauptbutton verwenden dieselben Wörter, hier „Entwurf löschen“. So merkt man sofort, dass man richtig ist. In einer Toolbar genügt ein Wort, etwa „Verlinken“ für „Link einfügen“.
 - Geht es im Titel selbst ums Abbrechen, heißt der Nebenbutton anders. „Abstimmung abbrechen?“ hat zum Beispiel die Buttons „Abstimmung abbrechen“ und „Abstimmung fortsetzen“. Stünde auf beiden Buttons „Abbrechen“, wüsste man nicht, welcher was tut.
 
 ## So und nicht so
@@ -325,7 +342,7 @@ Eine kleine Aufgabe, am Ende mit der leeren Zeile für die Fehlermeldung:
       <button class="button-secondary"
         formmethod="dialog">Abbrechen</button>
     </div>
-    <p class="visually-hidden" role="alert"></p>
+    <div class="visually-hidden" aria-live="assertive"></div>
   </form>
 </dialog>
 ```
@@ -346,7 +363,7 @@ Die Warnung vor dem Ende einer Sitzung, auch hier mit einer leeren Zeile:
   <form class="actions" method="dialog">
     <button class="button" autofocus>Angemeldet bleiben</button>
   </form>
-  <p class="visually-hidden" role="alert"></p>
+  <div class="visually-hidden" aria-live="assertive"></div>
 </dialog>
 ```
 
@@ -387,7 +404,7 @@ Das Skript ergänzt außerdem, was die Browser nicht von selbst tun:
 - In einem niedrigen Fenster und bei starker Vergrößerung sieht man zuerst den Titel, nicht nur die Buttons.
 - Ein Doppelklick wirkt wie ein einzelner Klick. Wer die Eingabetaste gedrückt hält, löst nur einmal etwas aus.
 - Lag der Fokus in einem Popover, geht er nach dem Dialog zum Button des Popovers.
-- Eine alte Fehlermeldung in der versteckten Zeile verschwindet, bevor sich der Dialog wieder öffnet. Sonst würden Screenreader sie noch einmal vorlesen.
+- Eine alte Fehlermeldung in der unsichtbaren Zeile verschwindet, bevor sich der Dialog wieder öffnet. Sonst würden Screenreader sie noch einmal vorlesen.
 
 ```js
 let dialogOpenedAt = -Infinity
@@ -403,7 +420,7 @@ function openDialog(dialog, opener) {
   // Eine alte Meldung würde ein Screenreader beim Öffnen noch
   // einmal vorlesen
   dialog
-    .querySelector('.visually-hidden[role="alert"]')
+    .querySelector('.visually-hidden[aria-live]')
     ?.replaceChildren()
   dialog.showModal()
   dialogOpenedAt = performance.now()
@@ -518,15 +535,18 @@ function focusDialogError(input, message) {
   const field = input.closest('.field, .field-group')
   field.scrollIntoView({ block: 'nearest' })
   input.scrollIntoView({ block: 'nearest' })
-  if (!hadFocus) return
   const dialog = input.closest('dialog')
   const line = dialog.querySelector(
-    '.visually-hidden[role="alert"]',
+    '.visually-hidden[aria-live]',
   )
+  // Eine alte Meldung würde man beim Weiterlesen noch finden
   line.textContent = ''
+  if (!hadFocus) return
+  // Kommt die Meldung gleichzeitig mit der am Feld, lesen
+  // manche Screenreader sie nicht vor
   setTimeout(() => {
     line.textContent = message
-  }, 100)
+  }, 150)
 }
 ```
 
@@ -537,7 +557,7 @@ const sessionDialog = document.querySelector('#sitzung')
 
 // Auch die Escape-Taste schließt den Dialog. Ist die Zeit
 // schon um, geht es zur Anmeldung.
-sessionDialog.addEventListener('close', () => {
+sessionDialog?.addEventListener('close', () => {
   if (Date.now() < sessionEnd) extendSession()
   else location.assign('/anmelden')
 })
@@ -555,9 +575,12 @@ function showSessionEnd() {
   write('.dialog-title', title)
   write('#sitzung-text', text)
   write('.button', 'Wieder anmelden')
-  if (sessionDialog.open)
-    write('[role="alert"]', `${title} ${text}`)
-  else openDialog(sessionDialog)
+  if (!sessionDialog.open) return openDialog(sessionDialog)
+  // Die unsichtbare Zeile kommt etwas später als der Rest,
+  // sonst lesen manche Screenreader sie nicht vor
+  setTimeout(() => {
+    write('.visually-hidden[aria-live]', `${title} ${text}`)
+  }, 150)
 }
 ```
 

@@ -19,7 +19,8 @@
  * emphasis cards as one block divided by lines; paper
  * shows no shadow and no state, joined emphasis cards as such a block too, and never breaks a card.
  * The demonstrations of the states in the manual look like a card really under a pointer and
- * really with the focus. No card runs out of its list, also on a phone at 200 % text.
+ * really with the focus. No card runs out of its list, also on a phone at 200 % text. The link in a
+ * title is one box, however many lines it has, so that its focus ring covers no letter of another line.
  *
  * @module
  */
@@ -475,6 +476,42 @@ test(`on paper, a card has no shadow and no state and does not break across page
     expect([parts[1], parts[2]], 'lines at the end and the bottom of an emphasis card').toEqual([joint, joint])
   }
 })
+
+for (const { width, textSize } of [
+  { width: 320, textSize: 16 },
+  { width: 390, textSize: 16 },
+  { width: 390, textSize: 32 },
+]) {
+  test(`at ${width} px and ${textSize * 6.25} % text, the link in the title of a card is one box around all its lines, as wide as its words at most`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 900 })
+    await page.goto('/komponenten/card')
+    if (textSize !== 16) await setTextSize(page, textSize)
+    const links = await page.locator('main .card-title a').evaluateAll((elements) =>
+      elements.map((link) => {
+        const words = document.createRange()
+        words.selectNodeContents(link)
+        // Every line of the words has a rectangle of its own; hidden words take one pixel.
+        const lines = new Set([...words.getClientRects()].filter((line) => line.width > 1).map((line) => Math.round(line.top)))
+        const title = link.parentElement!
+        return {
+          title: link.textContent,
+          boxes: link.getClientRects().length,
+          lines: lines.size,
+          isWhole: [...title.childNodes].every((node) => node === link || !node.textContent?.trim()),
+          room: title.getBoundingClientRect().width - link.getBoundingClientRect().width,
+        }
+      }),
+    )
+    expect(links.length).toBeGreaterThanOrEqual(6)
+    expect(links.filter((link) => link.boxes !== 1), 'links with a ring around every line').toEqual([])
+    expect(links.filter((link) => !link.isWhole), 'titles with words beside their link').toEqual([])
+    expect(links.filter((link) => link.lines > 1).length, 'titles of several lines').toBeGreaterThan(0)
+    // A short title keeps a ring around its words alone, not around the whole line.
+    expect(links.filter((link) => link.lines === 1 && link.room < 1), 'short titles whose ring is as wide as the card').toEqual([])
+  })
+}
 
 for (const { width, textSize } of [
   { width: 320, textSize: 16 },

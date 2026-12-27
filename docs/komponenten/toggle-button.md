@@ -16,7 +16,7 @@ Status: Entwurf. Regeln und Schnittstellen können sich noch ändern.
 ## Wann verwenden
 
 - Nimm einen Toggle Button für etwas, das du ein- und ausschaltest und das sofort gilt. Beispiele sind „Untertitel“ unter einem Video und „Fett“ in einem Texteditor. Der Toggle Button steht direkt neben dem, was er ändert.
-- Stehen mehrere nebeneinander, gilt jeder für sich. Untertitel und Audiodeskription können beide eingeschaltet sein.
+- Stehen mehrere nebeneinander, gilt jeder für sich. Untertitel und Audiodeskription können beide eingeschaltet sein. Selten schließen sich zwei aus, etwa „Liste“ und „Nummerierung“ in einem Texteditor. Dann schaltet der eine den anderen aus, und beide dürfen aus sein.
 - In einem Formular nimmst du Toggle Buttons für eine Frage mit wenigen kurzen Antworten, von denen mehrere zutreffen können, etwa Wochentage (siehe [In einem Formular](#in-einem-formular)).
 
 ## Wann nicht verwenden
@@ -48,15 +48,17 @@ Eingeschaltet bleibt das Symbol an seinem Platz. Die Fläche sagt, dass der Togg
 
 ### Mit oder ohne Häkchen
 
-Ohne Symbol zeigt ein eingeschalteter Toggle Button ein Häkchen vor seinen Wörtern. Es sagt ausdrücklich, was an ist. Du kannst es weglassen, wenn eine Leiste ruhiger wirken soll, etwa die Werkzeugleiste eines Texteditors. Dann zeigt nur die Fläche, was an ist, und die Wörter bleiben beim Schalten an ihrem Platz.
+Ohne Symbol zeigt ein eingeschalteter Toggle Button ein Häkchen vor seinen Wörtern. Es sagt ausdrücklich, was an ist. Du kannst es weglassen, wenn eine Reihe von Buttons ruhiger wirken soll, etwa die [Toolbar](/komponenten/toolbar) eines Texteditors. Dann zeigt nur die Fläche, was an ist, und die Wörter bleiben beim Schalten an ihrem Platz.
 
-<figure class="example"><div class="example-stage"><div class="actions"><DbfToggleButton :model-value="true" hide-check-mark>Fett</DbfToggleButton><DbfToggleButton hide-check-mark>Kursiv</DbfToggleButton></div></div><figcaption class="example-caption">Ohne Häkchen: „Fett“ ist eingeschaltet, „Kursiv“ aus. Nur die Fläche zeigt es.</figcaption></figure>
+<figure class="example"><div class="example-stage"><div class="actions"><DbfToggleButton :model-value="true" hide-check-mark>Fett</DbfToggleButton><DbfToggleButton hide-check-mark>Kursiv</DbfToggleButton></div></div><figcaption class="example-caption">„Fett“ ist eingeschaltet. Das Häkchen ist hier weggelassen.<span class="example-with-more-contrast"> Auf deinem Gerät ist mehr Kontrast eingestellt, deshalb siehst du es trotzdem.</span></figcaption></figure>
 
 Soll kein Häkchen erscheinen, gibst du jedem Toggle Button die Zusatzklasse `.toggle-button-without-check-mark`. Halte es auf einer Seite einheitlich: Entweder zeigen dort alle Toggle Buttons und Segmented Buttons ohne Symbol das Häkchen, oder keiner zeigt es.
 
+Manche Menschen brauchen mehr Kontrast und stellen das auf ihrem Gerät ein. Sie sehen das Häkchen immer, auch wenn du es weglässt. Dafür sorgt das CSS-Paket. Lässt du das Häkchen weg, ist jeder Toggle Button ohne Symbol für diese Menschen 24&#8239;px breiter als für alle anderen. Prüf deshalb, ob alle Buttons auch dann noch genug Platz haben.
+
 ### Nur Symbol
 
-Ohne Wort versteht man nur wenige Symbole, etwa „Schließen“ und „Suchen“ (siehe [Symbole ohne Wort](/marke/symbole#symbole-ohne-wort)). Ein Toggle Button nur mit Symbol ist deshalb eine Ausnahme. Brauchst du eine, frag vorher den Verein. Der Name des Toggle Buttons steht dann als versteckter Text im Label. Ein [Tooltip](/komponenten/tooltip) zeigt ihn, wenn der Zeiger auf dem Toggle Button ruht oder der Fokus dort liegt.
+Ohne Wort versteht man nur wenige Symbole, etwa „Schließen“ und „Suchen“ (siehe [Symbole ohne Wort](/marke/symbole#symbole-ohne-wort)). Ein Toggle Button nur mit Symbol ist deshalb eine Ausnahme. Erlaubt ist er mit den Symbolen zum Bearbeiten von Texten in einer Toolbar (siehe [Nur Symbole in einer Toolbar](/komponenten/toolbar#nur-symbole)). Brauchst du eine weitere Ausnahme, frag vorher den Verein. Der Name des Toggle Buttons steht dann als versteckter Text im Label. Ein [Tooltip](/komponenten/tooltip) zeigt ihn, wenn der Zeiger auf dem Toggle Button ruht oder der Fokus dort liegt.
 
 Bisher gibt es eine solche Ausnahme: den [Umschalter für den hellen und dunklen Modus](/marke/farben#schalter-fur-den-hellen-und-dunklen-modus), einen Segmented Button nur mit Symbolen.
 
@@ -77,23 +79,23 @@ In einem Formular kannst du mit Toggle Buttons nach kurzen Antworten fragen, von
 | --- | --- |
 | Höhe | mindestens 44&#8239;px (2,75&#8239;rem), sie wächst mit der Schrift |
 | Breite | so breit wie die Beschriftung und der Innenabstand, mindestens 44&#8239;px |
-| Innenabstand am Anfang und am Ende | je 16&#8239;px. Zeigt der Toggle Button ein Häkchen, wenn er an ist, sind es ausgeschaltet je 28&#8239;px. Der Platz des Häkchens verteilt sich dann auf beide Seiten. |
+| Innenabstand am Anfang und am Ende | je 16&#8239;px, in einer Toolbar 14&#8239;px. Zeigt der Toggle Button ein Häkchen, wenn er an ist, sind es ausgeschaltet je 12&#8239;px mehr. Der Platz des Häkchens verteilt sich dann auf beide Seiten. |
 | Innenabstand oben und unten | 8&#8239;px, damit umbrochene Wörter den Rahmen nicht berühren |
 | Symbol | 1,25&#8209;mal so groß wie die Schrift, 8&#8239;px vor der Beschriftung, wie bei Buttons |
 | Häkchen | wie in einer Checkbox: 12&#8239;px breit, 3&#8239;px dick, mit runden Enden. Es steht in der Mitte eines Platzes von 16&#8239;px Breite. Davor bleiben 16&#8239;px bis zum Rahmen, dahinter 8&#8239;px bis zur Beschriftung, wie bei einem Symbol. |
 | Rahmen | 2&#8239;px, unter dem Mauszeiger 4&#8239;px, nach innen |
 | Rundung | ein Halbkreis an beiden Enden, wie bei Buttons ohne Richtung |
 | Nur Symbol | 44&#8239;×&#8239;44&#8239;px |
-| Abstand zwischen zwei Toggle Buttons | 16&#8239;px, wie zwischen Buttons |
+| Abstand zwischen zwei Toggle Buttons | 16&#8239;px, wie zwischen Buttons, in einer Toolbar 8&#8239;px |
 | Abstand zwischen der Zeile der Toggle Buttons und dem Hilfetext darunter | 8&#8239;px |
 | Abstand unter Frage, Hilfetext und Fehlermeldung, in einem Formular | 8&#8239;px, wie bei den [Größen und Abständen des Text Fields](/komponenten/text-field#größen-und-abstände) |
 | Schrift | so groß wie der Fließtext, 18&#8239;px, in Semibold, wie bei Buttons |
 
-Ein Toggle Button ist mindestens 44&#8239;px hoch, ein Button 48&#8239;px. Denn Toggle Buttons stehen oft in Leisten mit anderen Bedienelementen, etwa unter einem Video. Sie lösen keine Aktion aus, die besonders auffallen soll.
+Ein Toggle Button ist mindestens 44&#8239;px hoch, ein Button 48&#8239;px. Denn Toggle Buttons stehen oft in einer Zeile mit anderen Bedienelementen, etwa unter einem Video. Sie lösen keine Aktion aus, die besonders auffallen soll.
 
 Ein Toggle Button bleibt gleich breit, wenn du ihn ein- oder ausschaltest. So verschiebt sich nichts neben ihm.
 
-Toggle Buttons mit Wörtern stehen in einer eigenen Zeile. Wird sie zu schmal, etwa bei 200&#8239;% Textgröße auf einem Smartphone, passen sie sich in zwei Stufen an:
+Toggle Buttons mit Wörtern stehen in einer Zeile (`.actions`), auch zusammen mit Buttons, oder in einer [Toolbar](/komponenten/toolbar). Wie sich die Toolbar in schmalen Fenstern ändert, steht unter [Größen und Abstände der Toolbar](/komponenten/toolbar#größen-und-abstände). Wird die Zeile (`.actions`) zu schmal, etwa bei 200&#8239;% Textgröße auf einem Smartphone, passen sich die Toggle Buttons in zwei Stufen an:
 
 - Ist die Zeile schmaler als 15&#8239;rem, lassen sie ihr Symbol weg, ob an oder aus. Das Wort allein genügt. Bei Toggle Buttons ohne Symbol rücken Häkchen und Wörter dort 0,5&#8239;rem näher an den Rahmen.
 - Ist die Zeile schmaler als 10&#8239;rem, steht jeder in einer eigenen Zeile, so breit wie sie. Häkchen und Wörter rücken noch näher an den Rand, wie bei [Cards](/komponenten/card), und das Häkchen wird ein Drittel kleiner.
@@ -112,7 +114,7 @@ Auf einem Smartphone mit 320&#8239;px Breite geschieht das nur bei vergrößerte
 | Zeiger darüber, eingeschaltet | Der Rahmen ändert sich wie oben. Die Fläche wird wie beim Hauptbutton eine Stufe dunkler, Blau 800, im dunklen Modus heller, Blau 200. Mit [mehr Kontrast](/marke/farben#mehr-kontrast) hebt sich der Rahmen von dieser Fläche kaum ab. Dann zeigt sich innen am Rahmen eine zweite Linie in der Farbe der Beschriftung. |
 | Fokus | Der Fokusrahmen um den ganzen Toggle Button, wie bei Buttons |
 | Fehler, in einem Formular | Leiste und Fehlermeldung an der Gruppe. Die Toggle Buttons bleiben, wie sie sind. |
-| Nicht verfügbar, aus | Blassgraue Fläche (Neutral 100, im dunklen Modus Neutral 900), blasser Rahmen, Beschriftung und Symbol in der Farbe für Nebentext. Unter dem Mauszeiger ändert sich nichts. |
+| Nicht verfügbar, aus | Blassgraue Fläche (Neutral 100, im dunklen Modus Neutral 900), in einer Toolbar deren Fläche. Blasser Rahmen, Beschriftung und Symbol in der Farbe für Nebentext. Unter dem Mauszeiger ändert sich nichts. |
 | Nicht verfügbar, eingeschaltet | Die Fläche bleibt gefüllt, aber in Grau: Neutral 600 mit Beschriftung, Symbol und Häkchen in Weiß, im dunklen Modus Neutral 500 mit Neutral 950. |
 | Schreibgeschützt | Gibt es nicht. Steht fest, ob etwas eingeschaltet ist, zeigst du es als Text. Sonst sähe es aus, als könnte man es umschalten. |
 
@@ -131,7 +133,7 @@ Menschen mit Einschränkungen haben die blaue Fläche noch nicht für uns getest
 
 <figure class="example"><div class="example-stage"><div class="stack"><div class="actions"><DbfToggleButton :model-value="true">Fett</DbfToggleButton><DbfToggleButton>Kursiv</DbfToggleButton></div><div class="actions"><button type="button" class="button">Speichern</button></div><div class="field-choices"><label class="field-choice"><input class="field-checkbox" type="checkbox" checked>Entwurf automatisch sichern</label></div></div></div><figcaption class="example-caption">„Fett“ eingeschaltet, „Kursiv“ aus, darunter zum Vergleich der Hauptbutton „Speichern“ und eine ausgewählte Checkbox.</figcaption></figure>
 
-Ein eingeschalteter Toggle Button hat damit die Farbe des Hauptbuttons. Vom Hauptbutton unterscheiden ihn der graue Rahmen, die geringere Höhe und das Häkchen, wenn er eines hat. Mit [mehr Kontrast](/marke/farben#mehr-kontrast) sieht man den Rahmen neben der Fläche kaum noch. Dann unterscheiden ihn nur noch die Höhe, die Rundung an beiden Enden und das Häkchen, wenn er eines hat.
+Ein eingeschalteter Toggle Button hat damit die Farbe des Hauptbuttons. Vom Hauptbutton unterscheiden ihn der graue Rahmen, die geringere Höhe und das Häkchen, wenn er eines hat. Mit [mehr Kontrast](/marke/farben#mehr-kontrast) sieht man den Rahmen neben der Fläche kaum noch. Dann unterscheiden ihn nur noch die Höhe und die Rundung an beiden Enden, ohne Symbol auch das Häkchen.
 
 Ein [Button ohne Richtung](/komponenten/button#richtung) ist an beiden Enden abgerundet wie ein Toggle Button. Als Hauptbutton sähe er fast aus wie ein eingeschalteter, als Nebenbutton wie ein ausgeschalteter. Darum steht neben Toggle Buttons kein Button ohne Richtung.
 
@@ -160,6 +162,8 @@ Auch ein eingeschalteter Toggle Button kann im Moment nicht verfügbar sein. Dan
 Haben mehrere Toggle Buttons denselben Grund, steht der Hilfetext einmal unter ihrer Zeile, und jeder nennt ihn in seinem `aria-describedby`. Lass den Hilfetext nie weg: Das Grau hebt sich nur wenig vom Blau eines verfügbaren Toggle Buttons ab, der an ist (siehe [Kontraste](#kontraste)).
 
 Die Tabulatortaste überspringt einen Toggle Button, der nicht verfügbar ist, und ein Klick schaltet ihn nicht um. Wer die Seite mit dem Screenreader liest, findet ihn dennoch: Der Screenreader sagt, dass er nicht verfügbar ist, und liest den Hilfetext vor. Der Browser schickt einen solchen Toggle Button nicht mit einem Formular ab, auch wenn er an ist. Das gilt auch für eine [Checkbox, die nicht verfügbar ist](/komponenten/checkbox#nicht-verfügbar).
+
+In einer Toolbar ist das anders. Dort bleibt der graue Toggle Button mit der Tastatur erreichbar, und ein Popover sagt, warum er nichts bewirkt (siehe [Nicht verfügbar in einer Toolbar](/komponenten/toolbar#nicht-verfügbar)).
 
 ### Dunkler Modus, Kontrastmodi und Druck
 
@@ -217,12 +221,12 @@ document.addEventListener('keydown', (event) => {
 - Das `<input>` liegt unsichtbar über dem ganzen Toggle Button. So finden es auch Menschen, die einen Touchscreen mit dem Finger und einem Screenreader erkunden, etwa mit VoiceOver oder TalkBack. Der Fokusrahmen umgibt den ganzen Toggle Button.
 - Ein Toggle Button nur mit Symbol trägt seinen Namen als versteckten Text im Label (`.visually-hidden`).
 - In einem Formular gelten die [Regeln der Checkboxen](/komponenten/checkbox#name-beschreibung-und-zustand): Die Gruppe ist ein `<fieldset>`, die Frage seine `<legend>`. Nach einem Fehler hat jeder Toggle Button `aria-invalid="true"` und nennt die Fehlermeldung in seinem `aria-describedby`.
-- Ein Toggle Button, der nicht verfügbar ist, hat das Attribut `disabled`, und sein Hilfetext ist über `aria-describedby` mit seinem `<input>` verbunden.
+- Ein Toggle Button, der nicht verfügbar ist, hat das Attribut `disabled`, in einer Toolbar `aria-disabled="true"`. Sein Hilfetext ist über `aria-describedby` mit seinem `<input>` verbunden.
 - Ob ein Toggle Button an ist, erkennst du auch, wenn du Farben nicht unterscheiden kannst (1.4.1, 1.4.11). Die blaue Fläche ist viel dunkler als die Seite, im dunklen Modus viel heller: Der Kontrast beträgt mindestens 7,7&#8239;:&#8239;1. Ab 3&#8239;:&#8239;1 zählt ein Unterschied der Helligkeit als eigenes Merkmal neben der Farbe (siehe [Quellen](#quellen)). Ohne Symbol steht vor den Wörtern außerdem ein Häkchen, wenn du es nicht weglässt.
 
 ### Zielgröße
 
-Jeder Toggle Button ist eine Trefferfläche von mindestens 44&#8239;×&#8239;44&#8239;px (Erfolgskriterium 2.5.5), mit 16&#8239;px Abstand zum nächsten.
+Jeder Toggle Button ist eine Trefferfläche von mindestens 44&#8239;×&#8239;44&#8239;px (Erfolgskriterium 2.5.5), mit 16&#8239;px Abstand zum nächsten, in einer Toolbar 8&#8239;px.
 
 ### Kontraste
 
@@ -247,7 +251,7 @@ Jeder Toggle Button ist eine Trefferfläche von mindestens 44&#8239;×&#8239;44&
 | Eingeschaltet: Fläche nicht verfügbar `neutral-600` neben Fläche verfügbar `blue-700` | hell | 1,5&#8239;:&#8239;1 | keine, der Hilfetext nennt den Unterschied |
 | Eingeschaltet: Fläche nicht verfügbar `neutral-500` neben Fläche verfügbar `blue-300` | dunkel | 2,0&#8239;:&#8239;1 | keine, der Hilfetext nennt den Unterschied |
 
-Die Werte beziehen sich auf den Hintergrund der Seite. Toggle Buttons stehen nur dort oder in einem [Dialog](/komponenten/dialog). Auf einem Band oder in einer [Notice](/komponenten/notice) stehen sie nie, denn dort setzen die Flächen ihre Farbrollen neu.
+Die Werte beziehen sich auf den Hintergrund der Seite. Toggle Buttons stehen nur dort, in einem [Dialog](/komponenten/dialog) oder in einer Toolbar. In der Toolbar haben ausgeschaltete Toggle Buttons die Farbe der Seite. Für Rahmen und gefüllte Flächen gelten dort eigene Werte (siehe [Kontraste der Toolbar](/komponenten/toolbar#kontraste)). Auf einem Band oder in einer [Notice](/komponenten/notice) stehen Toggle Buttons nie, denn dort setzen die Flächen ihre Farbrollen neu.
 
 ### Angestrebte Erfolgskriterien
 
@@ -270,7 +274,7 @@ WCAG&nbsp;2.2: 1.3.1 Info und Beziehungen, 1.4.1 Benutzung von Farbe, 1.4.6 Kont
 | Eingeschaltet als blaue Fläche im Rahmen, das Symbol an seinem Platz | Eingeschaltet als Strich unter dem Wort, der wie die Unterstreichung eines Links aussieht, oder mit einem Häkchen an der Stelle des Symbols |
 | Ein Toggle Button, der nicht verfügbar ist, mit einem Hilfetext, der sagt, warum | Ein grauer Toggle Button ohne Erklärung |
 | Auf einer Seite zeigen alle Toggle Buttons ohne Symbol das Häkchen oder keiner | Auf einer Seite zeigen manche das Häkchen, andere nicht |
-| Buttons mit Richtung neben Toggle Buttons, etwa „Speichern“ | Ein Button ohne Richtung neben Toggle Buttons, an beiden Enden abgerundet wie sie |
+| Buttons mit Richtung neben Toggle Buttons, etwa „Video herunterladen“ | Ein Button ohne Richtung neben Toggle Buttons, an beiden Enden abgerundet wie sie |
 | In einem Formular nur kurze Antworten, etwa „Montag“ | In einem Formular eine Einwilligung oder ein ganzer Satz als Toggle Button |
 
 ## Schnittstelle: CSS-Klassen
@@ -281,10 +285,10 @@ Die Klassen liegen im Paket `@digitale-barrierefreiheit/css`.
 | --- | --- |
 | `.toggle-button` | Der Toggle Button auf einem `<label>` um sein `<input>` und seine Beschriftung, mit oder ohne Symbol. Zeigt er nur ein Symbol, steht sein Name in `.visually-hidden`. Steht in der Beschriftung ein weiteres Element, etwa ein Wort mit `lang`, setzt du die ganze Beschriftung in ein `<span>`. Sonst rücken ihre Teile auseinander. |
 | `.toggle-button-control` | Das `<input type="checkbox">`. Es liegt unsichtbar über dem ganzen Toggle Button. |
-| `.toggle-button-without-check-mark` | Zusatz am `<label>`: Eingeschaltet zeigt der Toggle Button kein Häkchen, nur die Fläche. |
+| `.toggle-button-without-check-mark` | Zusatz am `<label>`: Eingeschaltet zeigt der Toggle Button kein Häkchen, nur die Fläche. Wer auf dem Gerät mehr Kontrast eingestellt hat, sieht das Häkchen trotzdem. |
 | `.actions` | Die Zeile der Toggle Buttons, wie bei Buttons. Sie misst ihre Breite, um zu entscheiden, wann Symbole wegfallen und wann jeder Toggle Button eine eigene Zeile bekommt. Deshalb steht sie selbst in einer eigenen Zeile, nie in einem Element, das so breit wird wie sein Inhalt. Ein Hilfetext in einem `<p>` erscheint unter allen Toggle Buttons der Zeile, auch wenn er im HTML zwischen zwei von ihnen steht. |
 | `.field-group` | In einem Formular: die Gruppe auf einem `<fieldset>`, mit Frage, Hilfetext und Fehlermeldung (siehe [CSS-Klassen der Checkboxen](/komponenten/checkbox#schnittstelle-css-klassen)). Die Zeile `.actions` steht darin an der Stelle von `.field-choices`. |
-| `disabled` | Am `<input>` eines Toggle Buttons, der gerade nicht verfügbar ist. Immer mit einem Hilfetext, der sagt, warum. |
+| `disabled` | Am `<input>` eines Toggle Buttons, der gerade nicht verfügbar ist, in einer Toolbar stattdessen `aria-disabled="true"`. Immer mit einem Hilfetext, der sagt, warum. |
 | `aria-describedby` | Am `<input>`: der Hilfetext eines Toggle Buttons, der nicht verfügbar ist. Er darf für mehrere Toggle Buttons gelten. In einem Formular nach einem Fehler die Fehlermeldung. |
 
 Damit auch die Eingabetaste schaltet, brauchst du außerdem das Skript aus dem Abschnitt [Eingabetaste](#eingabetaste).
@@ -455,8 +459,8 @@ defineSlots<{ default(): unknown }>()
 | `value` | Prop | `string` | – | Nur in einer `DbfCheckboxGroup`, dort Pflicht: sein Wert im Model der Gruppe. Dann hat er kein eigenes Model. |
 | `icon` | Prop | `string` | – | Der Name eines Symbols aus der Liste aller Symbole, etwa `captions` |
 | `hideLabel` | Prop | `boolean` | `false` | Nur Symbol: Die Beschriftung wird versteckter Text. Nur mit `icon` und nur als Ausnahme (siehe [Nur Symbol](#nur-symbol)). |
-| `hideCheckMark` | Prop | `boolean` | `false` | Nur ohne Symbol: Mit `true` zeigt er eingeschaltet kein Häkchen, nur die Fläche. |
-| `disabled` | Prop | `boolean` | `false` | Nicht verfügbar. Nur mit `hint` oder `hintId`. Fehlen beide, warnt die Komponente beim Entwickeln. |
+| `hideCheckMark` | Prop | `boolean` | `false` | Nur ohne Symbol: Mit `true` zeigt er eingeschaltet kein Häkchen, nur die Fläche. Wer auf dem Gerät mehr Kontrast eingestellt hat, sieht das Häkchen trotzdem. |
+| `disabled` | Prop | `boolean` | `false` | Nicht verfügbar. Nur mit `hint` oder `hintId`. Fehlen beide, warnt die Komponente beim Entwickeln. In einer `DbfToolbar` bleibt der Toggle Button mit der Tastatur erreichbar, und ein Popover zeigt den Hilfetext. |
 | `hint` | Prop | `string` | – | Der Hilfetext, warum der Toggle Button nicht verfügbar ist, verknüpft über `aria-describedby`. Er steht unter dem Toggle Button. Stehen mehrere Toggle Buttons in einer Zeile, steht er unter der ganzen Zeile. |
 | `hintId` | Prop | `string` | – | Statt `hint`: die `id` eines Hilfetexts, der schon auf der Seite steht. Er darf für mehrere Toggle Buttons gelten. |
 | `default` | Slot | – | – | Die Beschriftung. Enthält sie mehr als Text, setzt die Komponente sie in ein `<span>`. Reiner Text bekommt keins, weil Chrome ihn sonst doppelt an Screenreader weitergibt. |
@@ -511,13 +515,13 @@ DbfCheckboxGroup(
 - Grundlage ist `ToggleButton` aus Material&nbsp;3. Er ist auch dort eine Checkbox (`Role.Checkbox`), und TalkBack sagt ihn so an, wie im Web.
 - Material ändert die Form des Buttons, wenn er gedrückt oder eingeschaltet ist. Bei uns bleibt sie gleich: Alle drei Formen in `ToggleButtonShapes` sind die eines Buttons ohne Richtung.
 - Die Farben kommen aus den Rollen, über `ToggleButtonDefaults.colors()`, im hellen Modus aus `DbfTokens.LightRoles`, im dunklen aus `DbfTokens.DarkRoles`: ausgeschaltet `background` und `text`, eingeschaltet `selected` und `onSelected`. Der Rahmen ist `BorderStroke(DbfTokens.Sizes.borderControl, …)` in `borderControl`.
-- Ein Symbol steht vor der Beschriftung, eingeschaltet wie ausgeschaltet. Ohne Symbol zeichnet die Komponente das Häkchen dorthin, außer mit `hideCheckMark = true`. Es hat dieselben Maße wie im Web: `DbfTokens.Sizes.space4` zum Rahmen und `DbfTokens.Sizes.space2` zur Beschriftung. Ausgeschaltet verteilt sich dieser Platz auf beide Seiten, damit der Toggle Button gleich breit bleibt. In einem Fenster unter 264&#8239;dp Breite fehlt das Symbol, wie im Web in einer schmalen Zeile. Bei großer Schrift liegt die Grenze höher.
+- Ein Symbol steht vor der Beschriftung, eingeschaltet wie ausgeschaltet. Ohne Symbol zeichnet die Komponente das Häkchen dorthin, außer mit `hideCheckMark = true`. Mit mehr Kontrast (`DbfTheme.hasMoreContrast`) erscheint das Häkchen trotzdem. Es hat dieselben Maße wie im Web: `DbfTokens.Sizes.space4` zum Rahmen und `DbfTokens.Sizes.space2` zur Beschriftung. Ausgeschaltet verteilt sich dieser Platz auf beide Seiten, damit der Toggle Button gleich breit bleibt. In einem Fenster unter 264&#8239;dp Breite fehlt das Symbol, wie im Web in einer schmalen Zeile. Bei großer Schrift liegt die Grenze höher.
 - Mit `hideLabel = true` zeigt er nur sein Symbol. `label` wird dann die `contentDescription` des Symbols und der Text eines `PlainTooltip` in einer `TooltipBox`, der bei langem Drücken und mit der Maus erscheint, wie beim `DbfIconButton`.
 - Er ist mindestens 48&#8239;dp hoch (`DbfTokens.Sizes.targetAndroid`), nicht 40&#8239;dp wie bei Material.
 - Leertaste und Eingabetaste schalten von selbst um, beide erst beim Loslassen. Ein Skript wie im Web ist nicht nötig.
 - Unter dem Mauszeiger, etwa auf einem Tablet mit Maus, bekommt ein ausgeschalteter Toggle Button 8&#8239;% der Textfarbe (`DbfTokens.Tint.hover`, die Deckkraft der Zustandsebene von Material&nbsp;3), ein eingeschalteter die Fläche `selectedHover`. Der Rahmen nimmt `text` an und wird nach innen doppelt so breit, `2 * DbfTokens.Sizes.borderControl`, wie im Web. Mit mehr Kontrast bekommt ein eingeschalteter Toggle Button innen am Rahmen eine zweite Linie in `onSelected`, ebenfalls wie im Web.
 - Mit dem Fokus, etwa über eine Tastatur, zeigt er den Fokusrahmen wie im Web: eine Linie in `focusInner` von 3&#8239;dp (`DbfTokens.Sizes.focusOutline`) mit einem Saum in `focusOuter` bis 6&#8239;dp (`DbfTokens.Sizes.focusHalo`).
-- Mit `enabled = false` ist er nicht verfügbar. Ausgeschaltet hat er die Fläche `surfaceDisabled`, den Rahmen `borderDisabled` und die Beschriftung `textDisabled`. Eingeschaltet hat er die Fläche `selectedDisabled` und die Beschriftung `onSelectedDisabled`. Die halb durchsichtigen Farben von Material nehmen wir dafür nicht.
+- Mit `enabled = false` ist er nicht verfügbar. Ausgeschaltet hat er die Fläche `surfaceDisabled`, den Rahmen `borderDisabled` und die Beschriftung `textDisabled`. Eingeschaltet hat er die Fläche `selectedDisabled` und die Beschriftung `onSelectedDisabled`. Die halb durchsichtigen Farben von Material nehmen wir dafür nicht. In einer `DbfToolbar` lässt sich der Toggle Button weiter antippen. Ein Popover sagt dann, warum er nichts bewirkt (siehe [Schnittstelle der Toolbar in Jetpack Compose](/komponenten/toolbar#schnittstelle-jetpack-compose)).
 - Mehrere Toggle Buttons stellst du mit [`DbfActions`](/digital/android#buttons-nebeneinander-dbfactions) nebeneinander.
 - Warum er nicht verfügbar ist, sagt sein Hilfetext (`hint`). Er steht 8&#8239;dp unter dem Toggle Button, in `DbfActions` unter der ganzen Zeile (siehe [Buttons nebeneinander in Android-Apps](/digital/android#buttons-nebeneinander-dbfactions)). TalkBack würde ihn dort erst beim Weiterwischen vorlesen. Deshalb nennt die Komponente Zustand und Hilfetext auch in der Zustandsbeschreibung (`stateDescription`), etwa „ausgeschaltet, …“. Wie TalkBack das ansagt, ist auf einem Gerät noch zu prüfen. Fehlt `hint`, warnt die Komponente beim Entwickeln.
 - Haben mehrere Toggle Buttons in `DbfActions` denselben Grund, bekommt jeder denselben `hint`. Unter der Zeile steht er dann nur einmal.
@@ -562,7 +566,7 @@ public struct DbfToggleButton: View {
 ```
 
 - Grundlage ist ein `Toggle` mit einem eigenen `ToggleStyle`, der Form, Farben und Häkchen zeichnet: eingeschaltet die Fläche in `selected` direkt im Rahmen, Beschriftung, Symbol und Häkchen in `onSelected`. Die Farben kommen je nach `colorScheme` der Umgebung aus `DbfTokens.LightRoles` oder `DbfTokens.DarkRoles`.
-- Das Symbol bleibt stehen, wenn der Toggle Button eingeschaltet ist. Das Häkchen steht nur ohne Symbol vor der Beschriftung, mit `isCheckMarkHidden: true` gar nicht. Seine Maße sind die des Webs: `DbfTokens.Sizes.space4` zum Rahmen und `DbfTokens.Sizes.space2` zur Beschriftung, ausgeschaltet auf beide Seiten verteilt.
+- Das Symbol bleibt stehen, wenn der Toggle Button eingeschaltet ist. Das Häkchen steht nur ohne Symbol vor der Beschriftung. Mit `isCheckMarkHidden: true` steht es nur da, wenn jemand „Kontrast erhöhen“ eingeschaltet hat (`colorSchemeContrast == .increased`). Seine Maße sind die des Webs: `DbfTokens.Sizes.space4` zum Rahmen und `DbfTokens.Sizes.space2` zur Beschriftung, ausgeschaltet auf beide Seiten verteilt.
 - Mit `isLabelHidden: true` zeigt er nur sein Symbol: ein `Label` mit `.labelStyle(.iconOnly)`, wie beim `DbfIconButton`. VoiceOver liest die Beschriftung trotzdem vor, und `.help` zeigt sie als Tooltip, wenn ein Zeiger darüberfährt.
 - Damit VoiceOver ihn auch mit dem eigenen Stil als „Schalter“ mit seinem Zustand ansagt, bekommt er das Merkmal `.isToggle` (`.accessibilityAddTraits`, ab iOS&nbsp;17). Auf einem Gerät ist das noch zu prüfen. Im Web und mit TalkBack ist er dagegen eine Checkbox.
 - Er ist mindestens 44&#8239;pt hoch (`DbfTokens.Sizes.targetIos`). Die Schrift wächst mit <span lang="en">Dynamic Type</span>.
@@ -600,6 +604,7 @@ Mehr zu Tokens und Farbrollen auf der Seite [Design-Tokens](/digital/tokens).
 
 - [Segmented Button](/komponenten/segmented-button){lang=en} – lässt eine von wenigen Möglichkeiten wählen
 - [Button](/komponenten/button) – löst eine Aktion aus und bleibt nicht eingeschaltet
+- [Toolbar](/komponenten/toolbar) – fasst Buttons zusammen, die auf denselben Inhalt wirken
 - [Checkbox](/komponenten/checkbox) – für lange Antworten, Antworten mit Hilfetext und Einwilligungen
 - [Switch](/komponenten/switch){lang=en} – schaltet eine Einstellung ein und aus, mit einem Knopf, der hin- und hergleitet
 - [Tooltip](/komponenten/tooltip) – zeigt den Namen eines Symbols ohne Wort

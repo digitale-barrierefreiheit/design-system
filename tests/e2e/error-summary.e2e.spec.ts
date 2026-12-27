@@ -44,6 +44,8 @@ const PARTS = 'main .example-stage:not([inert]) > .error-summary'
 /** The form of the page that people can send, and its summary once they have. */
 const FORM = 'main form.form'
 const SENT = `${FORM} > .error-summary`
+/** The region of that form for the good news. */
+const REGION = '> :is([aria-live], [role="status"])'
 
 /**
  * Sends the form of the page, whose components have started.
@@ -288,7 +290,7 @@ test('people can send the form of the page: it names what is wrong, then only wh
   const form = page.locator(FORM)
   const summary = page.locator(SENT)
   const links = summary.getByRole('link')
-  const region = form.locator('> [role="status"]')
+  const region = form.locator(REGION)
   const email = form.getByLabel('E-Mail-Adresse')
   const wrongEmail = 'Gib deine E-Mail-Adresse mit @ ein, etwa name@example.org.'
   const missingAnswer = 'Wähle aus, ob du schon Mitglied bist.'
@@ -386,15 +388,23 @@ for (const { width, height, textSize } of [
 test('a notice about a whole form ends on one edge with its fields, and the empty region that waits for it takes no room', async ({
   page,
 }) => {
-  for (const { width, textSize } of [
-    { width: 1280, textSize: 16 },
-    { width: 320, textSize: 16 },
-    { width: 1280, textSize: 32 },
+  // The library gives the region a role until it follows the page of the Notice, and many websites do so, too.
+  for (const { width, textSize, region } of [
+    { width: 1280, textSize: 16, region: 'aria-live="polite"' },
+    { width: 1280, textSize: 16, region: 'aria-live="assertive"' },
+    { width: 1280, textSize: 16, region: 'role="alert"' },
+    { width: 320, textSize: 16, region: 'aria-live="polite"' },
+    { width: 1280, textSize: 32, region: 'role="status"' },
   ]) {
     await page.setViewportSize({ width, height: 900 })
     await setTextSize(page, textSize)
     await page.goto(SUMMARY)
     const form = page.locator(FORM)
+    await form.locator(REGION).evaluate((element, attribute) => {
+      for (const name of ['role', 'aria-live']) element.removeAttribute(name)
+      const [name, value] = attribute.replaceAll('"', '').split('=')
+      element.setAttribute(name, value)
+    }, region)
     const measure = () =>
       form.evaluate((element) => {
         const box = (selector: string) => element.querySelector(selector)?.getBoundingClientRect()
@@ -408,12 +418,12 @@ test('a notice about a whole form ends on one edge with its fields, and the empt
         }
       })
     const before = await measure()
-    const where = `at ${width} px, text ${textSize} px: `
+    const where = `${region}, at ${width} px, text ${textSize} px: `
     expect(Math.abs(before.end - before.button), where + JSON.stringify(before)).toBeLessThan(0.5)
     await form.getByLabel('E-Mail-Adresse').fill('anna@example.org')
     await form.getByRole('radio', { name: 'Ja' }).check()
     await send(page)
-    await expect(form.locator('> [role="status"] > .notice')).toBeVisible()
+    await expect(form.locator(`> [${region}] > .notice`)).toBeVisible()
     const after = await measure()
     const seen = where + JSON.stringify(after)
     expect(Math.abs(after.notice! - after.field), seen).toBeLessThan(0.5)
@@ -436,7 +446,7 @@ test('the page stays in place while the summary goes and the region for the last
       <div class="notice notice-error error-summary"><h2 class="notice-title">Nicht gesendet</h2></div>
       <div class="field"><label class="field-label" for="name">Name</label><input class="field-input" id="name"></div>
       <div class="actions"><button class="button button-primary" type="button">Absenden</button></div>
-      <div role="status"></div>
+      <div aria-live="polite"></div>
     </div>
     <p style="block-size: 40rem">Nach dem Formular</p>`,
   )
@@ -445,7 +455,7 @@ test('the page stays in place while the summary goes and the region for the last
   const { y: before } = (await button.boundingBox())!
   await page.evaluate(async () => {
     document.querySelector('.error-summary')!.remove()
-    document.querySelector('[role="status"]')!.innerHTML =
+    document.querySelector('[aria-live]')!.innerHTML =
       '<div class="notice notice-success"><p class="notice-title">Gesendet</p></div>'
     // The browser corrects the place as it draws the next frame.
     for (let frame = 0; frame < 2; frame++) await new Promise(requestAnimationFrame)

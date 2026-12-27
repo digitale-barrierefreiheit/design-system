@@ -22,7 +22,7 @@ Dein Projekt bindet Tailwind CSS selbst ein, und zwar genau einmal. In die zentr
 
 Danach stehen Schriften, Farben, Abstände, Fokusrahmen und alle Bausteine bereit. Heller und dunkler Modus, Farben mit mehr Kontrast, Druck und Kontrastmodi von Windows sind schon eingebaut. Für einen Umschalter zwischen hellem und dunklem Modus liest das Paket das Attribut `data-dbf-color-scheme` am Element `html`. Worauf du beim Umschalter selbst achten musst, steht unter [Umschalter für den hellen und dunklen Modus](/marke/farben#schalter-fur-den-hellen-und-dunklen-modus).
 
-Das Paket steht unter der <span lang="en">MIT-</span>Lizenz, einer kurzen, weit verbreiteten Lizenz für Software. Du darfst es auch für eigene Projekte verwenden. Eine Ausnahme ist der Ring aus dem Logo im betonten Band und im Ladezeichen des Buttons: Er steht nicht unter dieser Lizenz. Du darfst ihn trotzdem als Teil des Pakets verwenden und weitergeben, aber nur unverändert und nur dort, wo das Paket ihn zeigt. Dein Projekt darf nicht so wirken, als käme es vom Verein. Mehr dazu steht im Abschnitt [Im Namen des Vereins spricht nur der Verein](/lizenzen#im-namen-des-vereins). Was sonst gilt, etwa für die Schriften, steht unter [Lizenzen](/lizenzen).
+Das Paket steht unter der <span lang="en">MIT-</span>Lizenz, einer kurzen, weit verbreiteten Lizenz für Software. Du darfst es auch für eigene Projekte verwenden. Eine Ausnahme ist der Ring aus dem Logo: Er steht nicht unter dieser Lizenz. Wo das Paket ihn zeigt, darfst du ihn trotzdem verwenden und weitergeben, aber nur unverändert und nur als Teil des Pakets. Dein Projekt darf nicht so wirken, als käme es vom Verein. Mehr dazu steht im Abschnitt [Im Namen des Vereins spricht nur der Verein](/lizenzen#im-namen-des-vereins). Was sonst gilt, etwa für die Schriften, steht unter [Lizenzen](/lizenzen).
 
 ### Im Markup nur sprechende Klassen
 
@@ -231,12 +231,12 @@ Eine kurze Zeile über einer Überschrift, die das Thema oder die Rubrik nennt. 
 
 Der erste Absatz einer Seite oder eines Abschnitts, größer gesetzt. Er sagt in ein bis zwei Sätzen, worum es geht. Wer nur den Vorspann liest, soll entscheiden können, ob sich das Weiterlesen lohnt.
 
-<figure class="example"><div class="example-stage"><p class="lead">Seit dem 28.&nbsp;Juni 2025 gilt das Barrierefreiheits&shy;stärkungs&shy;gesetz. Wir erklären, welche Angebote es betrifft und was jetzt zu tun ist.</p></div><figcaption class="example-caption">Ein Vorspann, auf Lesebreite begrenzt.</figcaption></figure>
+<figure class="example"><div class="example-stage"><p class="lead">Seit dem 28.&nbsp;Juni 2025 gilt das Barriere&shy;freiheits&shy;stärkungs&shy;gesetz. Wir erklären, welche Angebote es betrifft und was jetzt zu tun ist.</p></div><figcaption class="example-caption">Ein Vorspann, auf Lesebreite begrenzt.</figcaption></figure>
 
 ```html
 <p class="lead">
   Seit dem 28.&nbsp;Juni 2025 gilt das
-  Barrierefreiheits&shy;stärkungs&shy;gesetz. …
+  Barriere&shy;freiheits&shy;stärkungs&shy;gesetz. …
 </p>
 ```
 
@@ -415,7 +415,7 @@ Ein Link im Text braucht keine Klasse. Ein Link auf eine Datei bekommt `.file-li
 Text mit `.visually-hidden` sieht man am Bildschirm nicht, Screenreader lesen ihn vor. So bekommt ein Button, der nur ein Symbol zeigt, seinen Namen, und ein Link auf eine andere Website den Zusatz „(externer Link)“. Versteckter Text ergänzt, was man sieht. Er sagt nie etwas anderes.
 
 ```html
-<button type="button" class="button-quiet">
+<button type="button" class="button-quiet button-icon-only">
   <span class="icon icon-close" aria-hidden="true"></span>
   <span class="visually-hidden">Schließen</span>
 </button>
@@ -595,5 +595,5 @@ So setzen sich die Bausteine zu einer kurzen Seite zusammen: Einstieg mit Dachze
 - Krebs (2026): [Scoring Show HN submissions for AI design patterns](https://www.adriankrebs.ch/blog/design-slop/){lang=en} – gleiche Kacheln mit Symbolen und Zahlenbanner als typische Muster.
 - Statistisches Bundesamt (2026): [7,8 Millionen schwerbehinderte Menschen leben in Deutschland](https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/07/PD26_246_227.html). Pressemitteilung Nr.&nbsp;246 vom 13.&nbsp;Juli 2026.
 - Grotlüschen und andere (2019): [LEO 2018 – Leben mit geringer Literalität, Pressebroschüre <span class="file-link-details">(PDF, 2,6&#8239;MB)</span>](https://leo.blogs.uni-hamburg.de/wp-content/uploads/2022/09/LEO2018-Presseheft.pdf){.file-link}. Universität Hamburg.
-- Bundesministerium der Justiz: Barrierefreiheits&shy;stärkungs&shy;gesetz, [BFSG §&#8239;1](https://www.gesetze-im-internet.de/bfsg/__1.html), Absatz&nbsp;3.
+- Bundesministerium der Justiz: Barriere&shy;freiheits&shy;stärkungs&shy;gesetz, [BFSG §&#8239;1](https://www.gesetze-im-internet.de/bfsg/__1.html), Absatz&nbsp;3.
 - Roselli (2018): [Tables, CSS Display Properties, and ARIA](https://adrianroselli.com/2018/02/tables-css-display-properties-and-aria.html){lang=en}.

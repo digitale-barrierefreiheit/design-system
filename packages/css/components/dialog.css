@@ -11,7 +11,7 @@
  *   would hide that „Abbrechen“ follows.
  * - `.dialog-title`: its heading (`<h2>`), in the size of a heading of level 3.
  * - Further content: paragraphs or a form with one to three fields, then `.actions`: the action first, „Abbrechen“
- *   after it. An empty region for a notice (`role="alert"`) follows the buttons, as in a form.
+ *   after it. An empty region for a notice (`aria-live="assertive"`) follows the buttons, as in a form.
  *
  * Two variants, each for all dialogs of a website or for none:
  *
@@ -100,7 +100,7 @@
 
     /* The region that waits for a notice takes no room: it cancels the gap beside it, as in a form (field.css). In a
        grid it could not: there a negative margin moves the region and leaves the dialog as high as before. */
-    & > :is([role='alert'], [role='status']):empty {
+    & > :is([role='alert'], [role='status'], [aria-live]):empty {
       margin-block-start: calc(-1 * var(--dbf-dialog-gap));
     }
 
@@ -145,9 +145,9 @@
   }
 
   /* In the corner: the dialog clips what lies outside. The button has the size of the title, so that both know the
-     same line, and its symbol that of the text. */
+     same line, and its symbol that of the text. A circle, like every button that shows only a symbol (button.css). */
   .dialog-close {
-    @apply absolute min-h-0 min-w-0 p-0 heading-3 leading-heading;
+    @apply absolute min-h-0 min-w-0 p-0 heading-3 leading-heading rounded-button-end;
     inset-block-start: var(--dbf-dialog-close-block);
     inset-inline-end: var(--dbf-dialog-close-inline);
     inline-size: var(--dbf-dialog-close);

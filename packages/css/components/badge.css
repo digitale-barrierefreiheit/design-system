@@ -1,0 +1,204 @@
+/*
+ * Badge (docs/komponenten/badge.md, D-105): a word or a number right behind a name that says what is special about
+ * it at the moment.
+ *
+ * - `.badge`: one word, such as „Ausgebucht“, on a pale label with round ends, a little more than half as high as a
+ *   button, so that nobody takes it for one. The word is not bolder than the name before it.
+ * - `.badge-emphasis`, together with `.badge`: for what changes the plans of people, such as „Abgesagt“. A bar stands at
+ *   the start of the label, as at that of a notice, and the word is semibold. The start is straight, or the bar would
+ *   bend with it like a bracket.
+ * - Other forms of an emphasized word, each in the place of `.badge-emphasis` and one for a whole website:
+ *   `.badge-emphasis-in-frame` with a strong frame in the color of the text, `.badge-emphasis-filled` with a light word
+ *   on a dark label, and in the colors of the notices `.badge-error`, `.badge-warning`, `.badge-info`,
+ *   `.badge-success` and `.badge-important`.
+ * - `.badge-square`, together with any of them: square corners, also for a whole website.
+ * - `.badge-count`: how many of something are new or still wait, such as messages that nobody has read. The number
+ *   stands in a yellow dot; hidden words in it say what it counts: `3<span class="visually-hidden"> neue</span>`.
+ *   With `.badge-count-quiet` the dot is navy, in dark mode white.
+ * - `.badge-separator`: the comma between a name and its badge, `<span class="badge-separator">, </span>`, without any
+ *   other space around it. It is transparent: it makes the gap, it parts both for screen readers and in a copied text,
+ *   and a line may end behind it, so that a badge on a line of its own begins at the edge. The underline of a link
+ *   ends before it, because a browser draws that together with the text above it.
+ *
+ * In the cell of a table a badge stands alone. There the label hangs out of the column by the room before its word, so
+ * that the word stands below those of the other rows; where the rows stack, it follows the name of its column
+ * (`records-stacked` in bricks/layout.css sets `--dbf-badge-hang`).
+ *
+ * A badge is never a control and has no states. The tint is a share of the color of the text, so it works on every
+ * surface; a label in the colors of a notice brings the color of its word along. When everything is read or done while
+ * somebody is on the page, a script empties the dot: nobody sees or hears it or its comma then, and their room stays
+ * until the next page, so that no entry behind them moves.
+ */
+@layer components {
+  /* As wide as a comma and a space in the size of a badge; in a large heading as wide as at half of its size, or the
+     badge would stick to the last letter there. */
+  .badge-separator {
+    @apply tracking-normal opacity-0;
+    font-size: max(var(--dbf-text-size-small), 0.5em);
+  }
+
+  /* A name stays together, and only its badge goes to the next line. Balanced lines, and a last line that is never
+     short, would tear off the last word of the name instead: „Kochkurs für“ above „alle, Ausgebucht“. */
+  :is(h1, h2, h3, h4, p, li, td, th):has(.badge, .badge-count) {
+    text-wrap: wrap;
+  }
+
+  .badge,
+  .badge-count {
+    --dbf-badge-frame: var(--dbf-border-hairline);
+    @apply inline-block box-border max-w-full align-baseline text-small tracking-normal normal-case;
+    @apply border-(length:--dbf-badge-frame) border-solid border-transparent more-contrast:border-border;
+    /* All are equally high, frame included, and a line with a badge is as high as every other one. At its upper edge the
+       margin takes back only what small text needs, or a label on two lines would lie on the underline of the link that
+       it belongs to. In a heading, whose lines stand closer together, it even needs 1 px more. */
+    line-height: calc(--spacing(6.5) - 2 * var(--dbf-badge-frame));
+    @apply -mt-0.25 -mb-1;
+    overflow-wrap: anywhere;
+    print-color-adjust: exact;
+
+    :is(h1, h2, h3, h4) & {
+      @apply mt-0.25;
+    }
+  }
+
+  .badge {
+    /* From the edge of the label to its word, at the end and at the start. */
+    --dbf-badge-room: --spacing(2.5);
+    --dbf-badge-lead: var(--dbf-badge-room);
+    @apply relative font-normal text-text;
+    padding-inline: calc(var(--dbf-badge-lead) - var(--dbf-badge-frame)) calc(var(--dbf-badge-room) - var(--dbf-badge-frame));
+    /* Half as high as a label of one line, which gets round ends: with more, the curve would cut into the words of a
+       label that takes two lines. */
+    border-radius: --spacing(3.25);
+    background-color: color-mix(in oklab, var(--dbf-color-role-text) calc(var(--dbf-tint-badge) * 100%), transparent);
+  }
+
+  .badge-square {
+    --dbf-badge-room: --spacing(2);
+    border-radius: 0;
+  }
+
+  td:not(:first-child) > .badge:first-child {
+    --dbf-badge-start: var(--dbf-badge-hang, calc(-1 * var(--dbf-badge-lead)));
+    margin-inline-start: var(--dbf-badge-start);
+    /* What hangs out of the column does not take room from its word. */
+    max-inline-size: calc(100% - var(--dbf-badge-start));
+  }
+
+  /* A column of a table is at least as wide as this word. With `anywhere` it would get narrower than that, and
+     „Abgesagt“ would break before its last letters. */
+  :is(td, th) :is(.badge, .badge-count) {
+    overflow-wrap: break-word;
+  }
+
+  /* One figure makes a circle; more figures make it wider. */
+  .badge-count {
+    @apply min-w-6.5 rounded-dot bg-accent font-semibold text-center text-on-accent;
+    padding-inline: calc(--spacing(1.75) - var(--dbf-badge-frame));
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  .badge-count-quiet {
+    @apply bg-heading text-background;
+  }
+
+  .badge-count:empty,
+  .badge-separator:has(+ .badge-count:empty) {
+    @apply invisible;
+  }
+
+  /* On paper, where a printer may leave out surfaces, and in contrast themes, which draw none, a frame shows where the
+     badge ends. On paper it is as quiet as that of a field, so that an emphasized word still stands out. The forms of
+     an emphasized word stand after this rule, because they keep a color of their own there and with more contrast. */
+  @media print {
+    .badge,
+    .badge-count {
+      @apply border-border-control;
+    }
+
+    /* Chromium leaves transparent text out of a PDF file, and with it the comma for screen readers. */
+    .badge-separator {
+      opacity: 0.01;
+    }
+  }
+
+  .badge-emphasis {
+    --dbf-badge-lead: --spacing(2.5);
+    /* None at rest: browsers round it to whole pixels of the screen by itself, and at 125 or 175 % the bar would be a
+       pixel higher or lower than its label. */
+    --dbf-badge-frame: 0px;
+    @apply rounded-s-none font-semibold;
+
+    /* A line of its own over the frame: as a side of the frame it would end in slanted corners. */
+    &::before {
+      @apply absolute border-s-(length:--dbf-border-accent) border-solid border-text;
+      inset-block: calc(-1 * var(--dbf-badge-frame));
+      inset-inline-start: calc(-1 * var(--dbf-badge-frame));
+      content: '';
+    }
+
+    @variant more-contrast {
+      --dbf-badge-frame: var(--dbf-border-hairline);
+    }
+
+    @media print {
+      --dbf-badge-frame: var(--dbf-border-hairline);
+    }
+
+    @media (forced-colors: active) {
+      --dbf-badge-frame: var(--dbf-border-hairline);
+    }
+  }
+
+  .badge-emphasis-in-frame {
+    --dbf-badge-frame: var(--dbf-border-control);
+    @apply border-text font-semibold;
+  }
+
+  .badge-emphasis-filled {
+    @apply border-text bg-text font-semibold text-background;
+  }
+
+  .badge-error {
+    @apply border-error bg-error-surface;
+  }
+
+  .badge-warning {
+    @apply border-warning bg-warning-surface;
+  }
+
+  .badge-info {
+    @apply border-info bg-info-surface;
+  }
+
+  .badge-success {
+    @apply border-success bg-success-surface;
+  }
+
+  /* Its color is the faintest of the five, beside a surface that is nearly white, and nothing is meant to be seen more. */
+  .badge-important {
+    --dbf-badge-frame: var(--dbf-border-control);
+    @apply border-important bg-important-surface;
+  }
+
+  /* These surfaces are those of the page, also on the emphasis band, whose own words are white in light mode. */
+  :is(.badge-error, .badge-warning, .badge-info, .badge-success, .badge-important) {
+    @apply font-semibold;
+    color: var(--dbf-page-text);
+  }
+
+  /* In the color of plain text also inside a link: in the color of links a word in a frame would look like a button.
+     Without a surface an emphasized word needs a strong frame, unless it has its bar. */
+  @media (forced-colors: active) {
+    .badge,
+    .badge-count,
+    .badge-emphasis::before {
+      color: CanvasText;
+      border-color: CanvasText;
+    }
+
+    :is(.badge-emphasis-filled, .badge-error, .badge-warning, .badge-info, .badge-success, .badge-important) {
+      --dbf-badge-frame: var(--dbf-border-control);
+    }
+  }
+}

@@ -51,10 +51,11 @@
  * otherwise keep the colors of the brand, and beside a highlighted control (D-067).
  *
  * The outline always draws the line that shows the focus: on light pages the dark one, in dark mode the yellow
- * one, beside which the dark one looks like a gap. Around a link of two lines, such as the title of a card, an
- * outline stays whole, and nothing covers it: Chrome and Safari draw it in one piece, Firefox around each line,
- * where in dark mode it crosses the tips of letters such as g and p. A shadow stays open where a line ends, and a
- * neighbor that comes later in the HTML can cover it. Both ways look the same around everything else.
+ * one, beside which the dark one looks like a gap. Around a heading that is a link and has two lines, an outline
+ * stays whole, and nothing covers it: Chrome and Safari draw it in one piece, Firefox around each line, where in
+ * dark mode it crosses the tips of letters such as g and p. A shadow stays open where a line ends, crosses such
+ * tips in every browser, and a neighbor that comes later in the HTML can cover it. A link that is a whole title is
+ * therefore one box, as in a card (`.card-title`). Both ways look the same around everything else.
  */
 @utility focus-ring {
   outline: var(--dbf-focus-outline) solid var(--dbf-color-role-focus-inner);
@@ -294,7 +295,7 @@
   }
 }
 
-/* The ring of the logo as a shape in the current color, for the emphasis band and the loading button. It
+/* The ring of the logo as a shape in the current color, for the emphasis band, what is loading and a goal. It
    is the only motif in this package: the association keeps all rights to the others (LICENSE.md, D-063). */
 @utility motif-ring-outer {
   background-color: currentColor;
@@ -477,6 +478,9 @@
 @utility above-page {
   @apply roles-raised bg-background text-text text-body leading-body font-normal text-start rounded-control;
   @apply border-(length:--dbf-border-control) border-solid border-border-control;
+  /* Nor does anything of a toolbar around it in the HTML reach its buttons (toolbar.css). */
+  --dbf-button-surface: initial;
+  --dbf-button-surface-disabled: initial;
 
   &:is(dialog, [popover]) {
     @apply roles-page;

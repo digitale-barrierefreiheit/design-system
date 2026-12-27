@@ -168,6 +168,7 @@ Auf Papier fehlen Navigationen und Sprunglink. Nur die Beispiele dieser Seite we
 - Manche Websites tauschen beim Klick auf einen Link nur den Inhalt aus, statt die ganze Seite neu zu laden. Auch dort ist das Menü nach dem Klick wieder geschlossen. Der Fokus steht auf der Überschrift der neuen Seite. So lesen Screenreader die Überschrift vor, und die Tabulatortaste geht von dort weiter. Auch der Titel im Tab des Browsers wechselt (Erfolgskriterium 2.4.2).
 - „Zurück“ führt auf einer solchen Website an die Stelle, an der man war. War das Menü offen, ist es wieder offen, und der Fokus steht auf dem Link, dem man gefolgt ist.
 - Führt ein Eintrag zu einem Abschnitt derselben Seite, bleibt das Menü offen. Sonst würde der Abschnitt beim Schließen nach oben rutschen.
+- Wartet in einem Bereich etwas, zum Beispiel eine ungelesene Nachricht, steht hinter seinem Namen eine Zahl (siehe [Zahl in einem Badge](/komponenten/badge#zahl)).
 - „Auf dieser Seite“ markiert den Abschnitt, dessen Überschrift zuletzt im oberen Drittel des Fensters angekommen ist. Am Ende der Seite ist immer der letzte Abschnitt markiert.
 - Der Kopf scrollt mit der Seite weg. Bliebe er stehen, würde er auf einem stark vergrößerten Bildschirm viel verdecken, auch Links mit dem Fokus. Eine Spalte neben dem Text darf stehen bleiben. Ist sie höher als das Fenster, muss sie selbst scrollen. Sonst sieht man ihre letzten Einträge nicht, auch nicht den mit dem Fokus.
 - Eine Linie am oberen oder unteren Rand dieser Spalte zeigt, dass dort noch Einträge folgen. Der aktuelle Eintrag ist zu sehen, wenn die Seite lädt. Auch der Eintrag mit dem Fokus ist immer ganz zu sehen.
@@ -540,6 +541,8 @@ data class DbfDestination<T>(
     val value: T,
     val label: String,
     val icon: ImageVector,
+    val count: Int = 0,
+    val countLabel: String? = null,
 )
 
 @Composable
@@ -548,6 +551,7 @@ fun <T> DbfNavigation(
     onNavigate: (T) -> Unit,
     destinations: List<DbfDestination<T>>,
     modifier: Modifier = Modifier,
+    quietCounts: Boolean = false,
     content: @Composable () -> Unit,
 )
 ```
@@ -577,6 +581,26 @@ DbfNavigation(
 - TalkBack erfährt von Material, welcher Bereich ausgewählt ist. Wie es das ansagt, ist auf einem Gerät noch zu prüfen.
 - Die Seiten eines Bereichs zeigt die App als Liste mit Zeilen von mindestens 48&#8239;dp Höhe (`DbfTokens.Sizes.targetAndroid`), nicht als zweite Leiste.
 
+Wartet in einem Bereich etwas, zeigt `count` an seinem Symbol, wie viel es ist (siehe [Zahl in einem Badge](/komponenten/badge#zahl)):
+
+```kotlin
+DbfDestination(
+    value = Area.Messages,
+    label = "Nachrichten",
+    icon = DbfIcons.Mail,
+    count = unread,
+    countLabel = pluralStringResource(
+        R.plurals.new_messages, unread, unread,
+    ),
+)
+```
+
+- Am Symbol steht bei `0` nichts und ab 100 „99+“.
+- Der Punkt ist gelb, mit `quietCounts = true` dunkelblau und im dunklen Modus weiß.
+- `countLabel` nennt TalkBack die genaue Zahl in Worten: „3 neue“. Die Worte gehören zum Namen des Eintrags, also „Nachrichten, 3 neue“. Was am Symbol steht, gibt Material nicht an TalkBack weiter.
+- Ist `count` größer als `0` und `countLabel` fehlt, warnt die Komponente beim Entwickeln.
+- Wie TalkBack den Eintrag vorliest, ist auf einem Gerät noch zu prüfen.
+
 ## Schnittstelle: SwiftUI
 
 ```swift
@@ -584,7 +608,9 @@ public struct DbfDestination<Value: Hashable> {
     public init(
         _ value: Value,
         _ label: LocalizedStringKey,
-        icon: DbfIcon
+        icon: DbfIcon,
+        count: Int = 0,
+        countLabel: LocalizedStringKey? = nil
     )
 }
 
@@ -594,6 +620,7 @@ public struct DbfNavigation<
     public init(
         selection: Binding<Value>,
         destinations: [DbfDestination<Value>],
+        areCountsQuiet: Bool = false,
         @ViewBuilder content:
             @escaping (Value) -> Content
     )
@@ -622,6 +649,24 @@ DbfNavigation(
 - VoiceOver erfährt von `TabView`, welcher Tab ausgewählt ist. Wie es das ansagt, ist auf einem Gerät noch zu prüfen.
 - Die Seiten eines Bereichs zeigt die App in einem `NavigationStack` als `List`.
 
+Wartet in einem Bereich etwas, zeigt `count` an seinem Symbol, wie viel es ist (siehe [Zahl in einem Badge](/komponenten/badge#zahl)):
+
+```swift
+.init(
+    .messages,
+    "Nachrichten",
+    icon: .mail,
+    count: model.unread,
+    countLabel: "\(model.unread) neue"
+)
+```
+
+- Am Symbol steht bei `0` nichts und ab 100 „99+“.
+- Der Punkt ist gelb, mit `areCountsQuiet: true` dunkelblau und im dunklen Modus weiß.
+- `countLabel` nennt VoiceOver die genaue Zahl in Worten: „3 neue“. Die Komponente hängt sie mit `accessibilityLabel(_:isEnabled:)` an den Namen des Tabs, also „Nachrichten, 3 neue“.
+- Ist `count` größer als `0` und `countLabel` fehlt, warnt die Komponente beim Entwickeln.
+- Wie VoiceOver den Tab vorliest und ob iOS unsere Farben annimmt, ist auf einem Gerät noch zu prüfen.
+
 ## Verwendete Design-Tokens
 
 | Token | Verwendung |
@@ -647,6 +692,7 @@ DbfNavigation(
 - [Tabs](/komponenten/tabs) – wechseln zwischen Abschnitten an derselben Stelle
 - [Pagination](/komponenten/pagination){lang=en} – führt Seite für Seite durch eine lange Liste
 - [Tree](/komponenten/tree){lang=en} – für Links auf mehreren Ebenen, etwa Dateien in Ordnern
+- [Badge](/komponenten/badge){lang=en} – zeigt hinter dem Namen eines Bereichs, wie viel dort wartet
 - [Alle Komponenten](/komponenten/) – Übersicht mit dem Status jeder Komponente
 
 ## Quellen

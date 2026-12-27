@@ -89,6 +89,7 @@ import {
   checkTopWithoutScript,
   TOP_TABLES,
 } from './data-table-top'
+import { checkActionsInToolbar, checkPrintedToolbar } from './data-table-toolbar'
 import { setTextSize, TEXT_SPACING } from './reader-settings'
 import { pictures, samples } from './samples'
 
@@ -185,7 +186,23 @@ test('the message of actions above the rows stands below the buttons and moves n
   page,
 }) => checkTopMessage(page))
 
-test('no choice makes actions above the rows higher', ({ page }) => checkRoomOfNumber(page, true))
+test('no choice makes actions above the rows higher', ({ page }) =>
+  checkRoomOfNumber(page, { hasActionsAtTop: true }))
+
+for (const [hasActionsAtTop, toolbar] of [
+  [false, 'separate'],
+  [true, 'in-blocks'],
+] as const)
+  test(`no choice makes a Toolbar with actions higher, ${hasActionsAtTop ? 'above' : 'below'} the rows`, ({
+    page,
+  }) => checkRoomOfNumber(page, { hasActionsAtTop, toolbar }))
+
+test('a Toolbar with actions stays in view, shows its message outside of itself and fills no button', ({
+  page,
+}) => checkActionsInToolbar(page))
+
+test('the Toolbar that the page prints works in the table that it prints', ({ page }) =>
+  checkPrintedToolbar(page))
 
 test('nobody misses a row below the actions who pages with the keyboard', ({ page }) =>
   checkTopPaging(page))
@@ -1278,7 +1295,7 @@ test('the pictures of the page say what they show', async ({ page }) => {
   // All pictures but that of the heads of one column.
   await expect(tables).toHaveCount(pictures('komponenten/data-table').length - 1)
   for (const table of await tables.all()) {
-    const { count, all, chosen, action, rows, checked, heads, sorted, dropdown, mark } =
+    const { count, all, chosen, action, bar, rows, checked, heads, sorted, dropdown, mark } =
       await table.evaluate((element) => {
         const text = (selector: string) =>
           element.querySelector(selector)?.textContent?.replace(/\s+/g, ' ').trim()
@@ -1291,7 +1308,10 @@ test('the pictures of the page say what they show', async ({ page }) => {
           count: text('.data-table-count p'),
           all: text('.data-table-choose-all'),
           chosen: text('.data-table-chosen'),
-          action: element.querySelector('.data-table-actions button')?.className,
+          action: element.querySelector('.data-table-actions > button')?.className,
+          bar: [...element.querySelectorAll('.data-table-actions > .toolbar button')].map(
+            (button) => button.className,
+          ),
           rows: rows.length,
           checked: rows.filter((row) => row.querySelector(':checked')).length,
           heads: element.querySelectorAll('[aria-sort]').length,
@@ -1316,11 +1336,14 @@ test('the pictures of the page say what they show', async ({ page }) => {
     // The picture of a table that scrolls shows neither the number nor the dropdown.
     if (count) expect(count).toMatch(new RegExp(`^${rows} `))
     if (all) expect(all).toBe(`Alle ${rows} auswählen`)
+    const [one, many] = count?.includes('Datei') ? ['Datei', 'Dateien'] : ['Kriterium', 'Kriterien']
     if (chosen)
       expect(chosen).toBe(
-        checked ? `${checked} Kriteri${checked > 1 ? 'en' : 'um'} ausgewählt` : 'Nichts ausgewählt',
+        checked ? `${checked} ${checked > 1 ? many : one} ausgewählt` : 'Nichts ausgewählt',
       )
     if (action) expect(action, count).toBe(checked ? 'button' : 'button-secondary')
+    // In a Toolbar no button is filled, also once something is chosen.
+    if (bar.length) expect(new Set(bar), count).toEqual(new Set(['button-secondary']))
     if (mark)
       expect(mark, count).toEqual({ isOn: checked > 0, isDash: checked > 0 && checked < rows })
     expect(heads, `${count}: one sorted column`).toBe(1)

@@ -84,7 +84,7 @@
       },
       "border-disabled": {
         "$value": "{color.neutral.300}",
-        "$description": "Frame of a control that is not available (D-071): the gray of `border`. A role of its own, because with more contrast separators take the gray that the frames of controls have otherwise, and a control that is not available would look available (D-088)."
+        "$description": "Frame of a control that is not available (D-071), and the segments of a ring that are not filled yet (D-104): the gray of `border`. A role of its own, because with more contrast separators take the gray that the frames of controls have otherwise, and a control that is not available would look available (D-088)."
       },
       "emphasis-border": {
         "$value": "{color.blue-muted.500}",

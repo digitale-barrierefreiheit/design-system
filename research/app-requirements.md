@@ -9,7 +9,7 @@ The association has an app for Android and iOS with news, contact details and se
 | 1 | Rows of a list | „Nachrichten“, „Verein“ | The rows of the systems |
 | 2 | Frame of an app | Every screen | The pattern of the example apps |
 | 3 | Refreshing content | „Nachrichten“ | The gesture and the indicator of the systems, and a way without a gesture |
-| 4 | An animated loading indicator | „Nachrichten“, every part of a screen that waits | The indicators of the systems |
+| 4 | An animated loading indicator | „Nachrichten“, every part of a screen that waits | Met: the loading sign of D-104, page „Progress“ |
 | 5 | Colors with more contrast that an app can also switch on itself | Every screen | Met: the colors of D-088 |
 | 6 | Long words in headings | Titles of news and screens | Automatic hyphenation, set by the app |
 | 7 | Settings for light and dark mode and for the text size | „Einstellungen“, first start | The radio buttons of the libraries. That the text size adds to that of the device is decided (D-089) |
@@ -114,7 +114,7 @@ Many people who use the app see little or nothing, or have difficulty with their
 - On iOS the list shows the system's own indicator as long as the refresh lasts (`refreshable`), and other parts of a view can start the same refresh (`RefreshAction`). On Android the app can draw its own (`PullToRefreshBox`, parameter `indicator`).
 - Apple asks apps to refresh by themselves as well: "Don't make people responsible for initiating every update."
 
-**To settle.** Whether the system's indicator may stand there on iOS, or whether it has to be the one of No. 4.
+**Settled in part** (D-104). While somebody pulls, both systems show their own indicator. Beside the gesture there is always a button „Aktualisieren“. Where it stands belongs to the frame of an app (No. 2).
 
 ## 4 An animated loading indicator
 
@@ -132,6 +132,8 @@ Many people who use the app see little or nothing, or have difficulty with their
 
 - Ours stops every movement after five seconds. WCAG 2.2.2 asks for a way to pause, stop or hide what moves longer than that beside other content. A loading animation "can be considered essential if interaction cannot occur during that phase for all users and if not indicating progress could confuse users or cause them to think that content was frozen or broken" (note 4). In this app people can reach the other areas while a screen waits.
 - Apple advises against stopping: "Keep progress indicators moving so people know something is continuing to happen. People tend to associate a stationary indicator with a stalled process or a frozen app."
+
+**Met** by the page „Progress“ (D-104). The ring of the logo turns for five seconds and then stands still, and in the same moment the sentence beside it says „Das dauert länger als sonst.“ So nothing moves for long beside a text, and nobody takes the ring for a page that hangs. After 15 seconds without an answer a Notice with „Erneut versuchen“ takes its place. The sentence is announced once at the start, once when it grows and once at the end. It stands on the page, on the calm band and in a dialog, at 3 : 1 at least in every mode, but not on the emphasis band or in an emphasis card, where its blue would hardly show.
 
 ## 5 Colors with more contrast
 

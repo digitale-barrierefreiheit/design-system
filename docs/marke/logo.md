@@ -160,7 +160,7 @@ Das Logo funktioniert nur, wenn es überall gleich aussieht. Jede Änderung mach
 - Drehe oder spiegle es nicht. Die Sprechblase steht auf ihrem Fuß unten links.
 - Füge keine Effekte hinzu: keine Schatten, kein Leuchten, keine Kontur, keinen Verlauf, keine Unschärfe. Für große Auftritte gibt es fertige Fassungen mit Effekten (siehe [Mit Effekten](#mit-effekten)).
 - Zeichne es nicht nach und setze den Namen nicht in einer anderen Schrift neu.
-- Schneide es nicht an. Ring, Fuß, Mensch und Streifen bleiben vollständig.
+- Schneide es nicht an. Ring, Fuß, Mensch und Streifen bleiben vollständig. Nur beim Scrollen oder Blättern darf ein Rand das Logo für kurze Zeit verdecken, zum Beispiel in einem [Carousel](/komponenten/carousel).
 - Stelle es nicht in einen Rahmen, Kreis oder Kasten, den es nicht braucht.
 - Baue keine Teile um und füge nichts hinzu.
 

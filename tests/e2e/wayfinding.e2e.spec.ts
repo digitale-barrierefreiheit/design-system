@@ -882,11 +882,11 @@ for (const [width, direction] of [
   })
 }
 
-test('the sides of a comparison that share a line are equally wide on every page, wherever each has room in its part', async ({
-  page,
-}) => {
-  let compared = 0
-  for (const width of [1440, 1280, 768]) {
+for (const width of [1440, 1280, 768])
+  test(`the sides of a comparison that share a line are equally wide on every page, wherever each has room in its part, at ${width} px`, async ({
+    page,
+  }) => {
+    let compared = 0
     await page.setViewportSize({ width, height: 900 })
     for (const route of ROUTES) {
       await page.goto(route)
@@ -909,13 +909,12 @@ test('the sides of a comparison that share a line are equally wide on every page
           }),
         )
       for (const sides of figures.filter(({ length }) => length > 1)) {
-        expect(Math.max(...sides) - Math.min(...sides), `${route} at ${width} px`).toBeLessThan(1)
+        expect(Math.max(...sides) - Math.min(...sides), route).toBeLessThan(1)
         compared++
       }
     }
-  }
-  expect(compared).toBeGreaterThan(15)
-})
+    expect(compared).toBeGreaterThan(5)
+  })
 
 test('the title of a side stands much closer to what it names than to the side above, on every page on a phone', async ({
   page,

@@ -11,6 +11,9 @@
  * nothing. Escape hides the sign until pointer or focus move on (1.4.13). After a key, the segment
  * with the focus shows its name, also while a pointer rests on another one, until the pointer moves.
  *
+ * While an example on the page runs the script of the Tooltip, that one shows these names, or people would see each of
+ * them twice (run-page-scripts.ts).
+ *
  * The HTML cannot know the stored choice, so the switch stays invisible until it works. Without
  * JavaScript, on paper and in contrast themes, which decide by themselves, it is missing
  * (manual.css).
@@ -19,6 +22,7 @@ import { DbfSegment, DbfSegmentedButton } from '@digitale-barrierefreiheit/vue'
 import { onMounted, onUnmounted, ref } from 'vue'
 import type { ColorScheme } from '../color-scheme'
 import { useColorSchemeChoice } from '../color-scheme-choice'
+import { hasTooltip } from '../run-page-scripts'
 
 /** The options, in the order of the association's sketch: from light to dark, the device between. */
 const options: { value: ColorScheme; label: string; icon: string }[] = [
@@ -86,7 +90,9 @@ onUnmounted(() => document.removeEventListener('keydown', hideNameOnEscape))
       <DbfSegment :value="option.value" :icon="option.icon" hide-label @pointerenter="quiet = false">
         {{ option.label }}
       </DbfSegment>
-      <span class="color-scheme-sign" aria-hidden="true">{{ option.label }}</span>
+      <span v-if="!hasTooltip" class="color-scheme-sign" aria-hidden="true">
+        {{ option.label }}
+      </span>
     </template>
   </DbfSegmentedButton>
 </template>

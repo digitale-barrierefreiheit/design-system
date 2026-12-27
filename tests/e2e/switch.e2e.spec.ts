@@ -467,7 +467,7 @@ for (const [kind, className] of [
         const example = read()
         const follows = notice.previousElementSibling === first
         const region = document.createElement('div')
-        region.setAttribute('role', 'alert')
+        region.setAttribute('aria-live', 'assertive')
         notice.replaceWith(region)
         const empty = first.getBoundingClientRect().top
         region.append(notice)
@@ -511,7 +511,7 @@ for (const [kind, className] of [
       '<label class="switch"><input class="switch-control" type="checkbox" role="switch">Untertitel</label>'
     // So short that it takes one line in both kinds of lists.
     const hint = '<p class="field-choice-hint">Eine Stimme beschreibt das Bild.</p>'
-    const region = '<div role="alert"></div>'
+    const region = '<div aria-live="assertive"></div>'
     for (const parts of [
       [label, region, label, region],
       [label, hint, region, label, hint, region],
@@ -537,11 +537,11 @@ test('every switch of the sample brings an empty region for its notice, below it
     return [...sample.querySelectorAll('.switch')].map((element) => {
       const next = element.nextElementSibling
       const place = next?.matches('.field-choice-hint') ? next.nextElementSibling : next
-      return { role: place?.getAttribute('role'), empty: place?.matches(':empty') }
+      return { live: place?.getAttribute('aria-live'), empty: place?.matches(':empty') }
     })
   }, samples('komponenten/switch', 'html')[0])
   expect(regions.length).toBeGreaterThan(1)
-  for (const place of regions) expect(place).toEqual({ role: 'alert', empty: true })
+  for (const place of regions) expect(place).toEqual({ live: 'assertive', empty: true })
 })
 
 test('below a switch at the lower edge of the window, the notice comes into view with the script that the page names', ({

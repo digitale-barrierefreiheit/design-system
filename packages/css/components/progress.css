@@ -1,0 +1,196 @@
+/*
+ * Progress (docs/komponenten/progress.md, D-104) tells people that something is going on, or how far it is.
+ *
+ * - `.loading`: the loading sign, for what takes longer than a second while nobody knows how long. A status region
+ *   (`<div class="loading" role="status">`), empty and without any room of its own until a script writes a sentence
+ *   into it that says what is loading. The ring before it comes from here. It turns for five seconds and then stands
+ *   still; in the same moment the script changes the sentence, so that nobody takes the ring for a page that hangs.
+ *   At the end the region says so with `.visually-hidden`. The words stand in the region itself, in no element of
+ *   their own: Firefox reports a new element without its words, and Orca 48 stayed silent then. A notice about an
+ *   error stands in a region of its own.
+ * - `.progress`: a bar, where the share is known. `.progress-label` says what is going on, the native
+ *   `<progress class="progress-bar">` shows how far it is, and `.progress-value` says it in words, as its
+ *   `aria-valuetext` does for screen readers: of 12 out of 20 Chrome passes on „12“ and Firefox „60%“. A
+ *   `.button-quiet` „Abbrechen“ may follow.
+ * - `.goal`: how much of a goal people have reached together, such as donations: `.goal-value`, a large number, a
+ *   `.progress-bar` below it and `.goal-label`, which says of how much and what for. As a variant,
+ *   `.goal-with-ring`, the ring of the logo stands beside number and words instead of the bar: `.goal-ring`, of whose
+ *   nine segments `data-filled` are filled, from its upper end against the clock, as on slides (D-091). Bar and ring
+ *   are hidden from screen readers, because number and words say everything.
+ *
+ * All of them stand on the background of the page, on the calm band or in a dialog, never on the emphasis surface:
+ * its roles leave `selected` as it is, and on its navy that blue would hardly be seen (1.4 : 1).
+ *
+ * The bar is built like a toggle button that is on: a frame that shows the whole way, and the fill right inside
+ * it. It begins flat and ends round, like the buttons that lead on.
+ */
+@layer components {
+  /* Empty the region takes no room, also not the gap beside it, like every region that waits for something
+     (layout.css, field.css, dialog.css). */
+  .loading:not(:empty, .visually-hidden) {
+    @apply grid items-center gap-x-4 gap-y-2 m-0 max-w-reading print:hidden;
+    grid-template-columns: auto minmax(0, 1fr);
+
+    /* The sign of a button that is working (button.css), larger. Contrast themes show the sentence alone. */
+    &::before {
+      @apply size-10 motif-ring-outer text-selected motion-safe:animate-spin;
+      animation-iteration-count: 5;
+      content: '';
+    }
+
+    /* Beside the ring a word of ten letters would break there: the ring stands above the sentence. */
+    @variant max-narrow {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .progress {
+    @apply grid gap-2 m-0 max-w-setting;
+
+    & > * {
+      @apply m-0;
+    }
+
+    /* The words of „Abbrechen“ begin where the bar begins; in contrast themes its frame does. */
+    & > .button-quiet {
+      @apply justify-self-start -ms-[calc(var(--dbf-button-quiet-room)+var(--dbf-border-control))] forced:ms-0;
+    }
+  }
+
+  .progress-label {
+    @apply font-semibold leading-heading text-text;
+    overflow-wrap: anywhere;
+  }
+
+  /* The figures of a value that changes keep their width, so that the words after them stay where they are. */
+  .progress-value {
+    @apply text-text;
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  .progress-bar {
+    @apply appearance-none block box-border w-full h-4 m-0 p-0 overflow-hidden rounded-e-stripe;
+    @apply border-(length:--dbf-border-hairline) border-solid border-border-control bg-transparent text-selected;
+    /* The fill says how far it is, on paper too. */
+    print-color-adjust: exact;
+
+    /* Browsers without a value draw a movement that never ends, or a full bar (Firefox). Where nobody knows how
+       long it takes, the loading sign stands instead. */
+    &::-webkit-progress-bar {
+      @apply bg-transparent;
+    }
+
+    &::-webkit-progress-value {
+      @apply rounded-e-stripe;
+      background-color: currentColor;
+    }
+
+    &::-moz-progress-bar {
+      @apply rounded-e-stripe;
+      background-color: currentColor;
+    }
+
+    &:indeterminate::-moz-progress-bar {
+      inline-size: 0;
+    }
+
+    @variant more-contrast {
+      border-width: var(--dbf-border-control);
+    }
+
+    /* The fill is a background, which contrast themes would take away. */
+    @variant forced {
+      forced-color-adjust: none;
+      border-color: CanvasText;
+      color: Highlight;
+    }
+  }
+
+  /* As far from number and words as every bar is from its own. Only a word that is wider than the whole goal breaks. */
+  .goal {
+    @apply grid gap-2 m-0 max-w-setting;
+    grid-template-columns: minmax(0, 1fr);
+    overflow-wrap: break-word;
+
+    & > * {
+      @apply m-0;
+    }
+  }
+
+  /* The words stand beside the ring where the longest of them has room there, and below it otherwise. */
+  .goal-with-ring {
+    @apply flex flex-wrap items-center gap-x-6 gap-y-4 max-w-reading;
+
+    & > :not(.goal-ring) {
+      flex: 1 1 min-content;
+      min-inline-size: 0;
+    }
+  }
+
+  /* The ring is about as high as the number and the first line below it, and shrinks with the number in a narrow
+     window: a ring of one size for all of them outranked the number on a phone.
+     The filled segments lie behind the angle, the others before it (`ring.filled` in the tokens). With more contrast
+     the empty ones are darker, and the blue of the filled ones would differ from them by 2.9 : 1 only: they take the
+     color of the text then. */
+  .goal-ring {
+    --dbf-goal-from: calc(var(--dbf-ring-filled-0) * 1deg);
+    --dbf-goal-fill: var(--dbf-color-role-selected);
+    @apply figure-size shrink-0 motif-ring-outer;
+    inline-size: calc(var(--dbf-layout-goal-ring-share) * 1em);
+    block-size: calc(var(--dbf-layout-goal-ring-share) * 1em);
+    background: conic-gradient(var(--dbf-color-role-border-disabled) 0 var(--dbf-goal-from), var(--dbf-goal-fill) 0);
+    print-color-adjust: exact;
+
+    @variant more-contrast {
+      --dbf-goal-fill: var(--dbf-color-role-text);
+    }
+
+    &[data-filled='1'] {
+      --dbf-goal-from: calc(var(--dbf-ring-filled-1) * 1deg);
+    }
+
+    &[data-filled='2'] {
+      --dbf-goal-from: calc(var(--dbf-ring-filled-2) * 1deg);
+    }
+
+    &[data-filled='3'] {
+      --dbf-goal-from: calc(var(--dbf-ring-filled-3) * 1deg);
+    }
+
+    &[data-filled='4'] {
+      --dbf-goal-from: calc(var(--dbf-ring-filled-4) * 1deg);
+    }
+
+    &[data-filled='5'] {
+      --dbf-goal-from: calc(var(--dbf-ring-filled-5) * 1deg);
+    }
+
+    &[data-filled='6'] {
+      --dbf-goal-from: calc(var(--dbf-ring-filled-6) * 1deg);
+    }
+
+    &[data-filled='7'] {
+      --dbf-goal-from: calc(var(--dbf-ring-filled-7) * 1deg);
+    }
+
+    &[data-filled='8'] {
+      --dbf-goal-from: calc(var(--dbf-ring-filled-8) * 1deg);
+    }
+
+    &[data-filled='9'] {
+      --dbf-goal-from: calc(var(--dbf-ring-filled-9) * 1deg);
+    }
+  }
+
+  .goal-value {
+    @apply m-0 figure-size text-heading font-bold leading-none tracking-display;
+  }
+
+  .goal-label {
+    @apply m-0 text-text;
+
+    .goal-with-ring & {
+      @apply mt-2;
+    }
+  }
+}

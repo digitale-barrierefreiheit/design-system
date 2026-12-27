@@ -25,12 +25,13 @@ Im Ordner `tokens/primitive/` stehen die Grundwerte, nach Art getrennt:
 
 | Datei | Inhalt |
 | --- | --- |
-| `color.tokens.json` | Markenfarben, Farbskalen für Blau (50 bis 950) und Neutral (0 bis 950), zehn dunkle, leicht getönte Grautöne für Notices im dunklen Modus (fünf davon für mehr Kontrast), gedämpftes Blau für besuchte Links, Gelb 700 und 800 für die Markierung, Statusfarben, vier Farbtöne für Codebeispiele, Diagrammfarben, die Deckkraft der Tönung unter dem Mauszeiger |
+| `color.tokens.json` | Markenfarben, Farbskalen für Blau (50 bis 950) und Neutral (0 bis 950), zehn dunkle, leicht getönte Grautöne für Notices im dunklen Modus (fünf davon für mehr Kontrast), gedämpftes Blau für besuchte Links, Gelb 700 und 800 für die Markierung, Statusfarben, vier Farbtöne für Codebeispiele, Diagrammfarben, die Deckkraft von Tönungen, etwa unter dem Mauszeiger |
 | `typography.tokens.json` | Schriftfamilien, Schriftstärken, Schriftgrößen, Zeilenabstände |
 | `space.tokens.json` | Abstände auf einem 4-px-Raster, Seitenränder, Breiten, bei denen Komponenten ihr Layout ändern, die Größe von Checkbox, Radio Button und Switch, Mindestgrößen für Bedienelemente |
 | `shape.tokens.json` | Ecken, Linienstärken, Fokusrahmen, Unterstreichung von Links, Schatten von Cards und Popovern |
 | `motion.tokens.json` | Dauer und Kurven von Bewegungen |
 | `icon.tokens.json` | Größe der [Symbole](/marke/symbole) im Verhältnis zur Schrift daneben |
+| `ring.tokens.json` | Winkel, ab denen die Segmente des Rings aus dem Logo voll sind (siehe [Ziel mit Ring](/komponenten/progress#ziel-mit-ring)) |
 
 Ein Grundwert sieht so aus:
 

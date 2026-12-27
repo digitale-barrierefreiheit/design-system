@@ -12,7 +12,7 @@ outline: [2, 3]
 
 Die Namen der Komponenten sind englisch, wie in vielen anderen Design-Systemen, in unseren CSS-Klassen und in den Apps. So heißt eine Komponente überall gleich, und du findest sie leichter. Was sie ist, erklärt jede Seite im ersten Satz auf Deutsch.
 
-Der [Status](#status) sagt dir, wie verlässlich die Seite einer Komponente ist. Für Komponenten mit dem Status „geplant“ gibt es noch keine.
+Der [Status](#status) sagt dir, wie verlässlich die Seite einer Komponente ist.
 
 ### Anzeigekomponenten
 
@@ -21,10 +21,12 @@ Der [Status](#status) sagt dir, wie verlässlich die Seite einer Komponente ist.
 | [Card](/komponenten/card){lang=en} | Entwurf | Eine Fläche mit Titel und kurzem Text, wie eine Karteikarte. Steht mit weiteren Cards in einer Liste von zwei bis sechs. Zeigt einen Inhalt direkt auf der Seite oder führt mit ihrer ganzen Fläche zu einer anderen Seite. |
 | [Notice](/komponenten/notice){lang=en} | Entwurf | Meldet einen Fehler, eine Warnung, einen Hinweis, einen Erfolg oder etwas Wichtiges – immer mit Farbe, Symbol und Wort. |
 | [Error Summary](/komponenten/error-summary){lang=en} | Entwurf | Nennt oben im Formular alle Fehler und verlinkt auf ihre Felder. |
+| [Progress](/komponenten/progress){lang=en} | Entwurf | Zeigt, dass etwas noch läuft oder wie weit es ist, etwa beim Hochladen einer Datei. |
+| [Badge](/komponenten/badge){lang=en} | Entwurf | Ein kleines Etikett hinter einem Namen, mit einem Wort oder einer Zahl, etwa „Ausgebucht“ hinter einem Termin. |
 | [Disclosure](/komponenten/disclosure){lang=en} | Entwurf | Zeigt Zusatzinformationen auf Wunsch, in einem Bereich zum Ausklappen. |
 | [Accordion](/komponenten/accordion){lang=en} | Entwurf | Mehrere Bereiche zum Ausklappen, untereinander. Nur einer ist offen (Standard), auf Wunsch auch mehrere. |
 | [Tabs](/komponenten/tabs) | Entwurf | Lassen dich zwischen Abschnitten einer Seite wechseln, wie zwischen den Blättern eines Registers. |
-| <span lang="en">Carousel</span> | geplant | Zeigt mehrere Inhalte nacheinander an derselben Stelle. |
+| [Carousel](/komponenten/carousel){lang=en} | Entwurf | Zeigt mehrere Inhalte nacheinander an derselben Stelle. |
 | [Dialog](/komponenten/dialog) | Entwurf | Öffnet sich im Vordergrund und stellt eine Frage, etwa ob du etwas wirklich löschen willst. |
 | [Tooltip](/komponenten/tooltip) | Entwurf | Zeigt den Namen eines Symbols ohne Wort als kleines Schild, wenn der Mauszeiger auf dem Symbol ruht oder der Fokus dort liegt. |
 | [Callout](/komponenten/callout){lang=en} | Entwurf | Zeigt mit einer Sprechblase auf eine Stelle der Seite und erklärt sie, etwa eine neue Funktion. |
@@ -41,7 +43,7 @@ Der [Status](#status) sagt dir, wie verlässlich die Seite einer Komponente ist.
 | [Breadcrumbs](/komponenten/breadcrumbs){lang=en} | Entwurf | Zeigen den Weg von der Startseite bis zur aktuellen Seite. |
 | [Pagination](/komponenten/pagination){lang=en} | Entwurf | Lässt dich Seite für Seite durch eine lange Liste blättern, etwa durch Suchergebnisse. |
 | [Button](/komponenten/button) | Entwurf | Löst eine Aktion aus; als Aufruf führt er zu einer anderen Seite. |
-| Toolbar | geplant | Mehrere Buttons kombiniert in einer gemeinsamen Leiste. |
+| [Toolbar](/komponenten/toolbar) | Entwurf | Mehrere Buttons kombiniert in einer gemeinsamen Leiste. |
 
 {.component-table}
 
@@ -67,8 +69,8 @@ Diese Komponenten verbinden, was die anderen einzeln tun: Sie zeigen Inhalte, ne
 
 | Komponente | Status | Zweck |
 | --- | --- | --- |
-| <span lang="en">Ribbon</span> | geplant | Leiste mit Tabs, Toolbars und weiteren Bedienelementen, wie in Textprogrammen. |
-| <span lang="en">Rich Text Editor</span> | geplant | Eingabefeld für Text, den du formatieren kannst (kurz <span lang="en">RTE</span>). |
+| [Ribbon](/komponenten/ribbon){lang=en} | Entwurf | Leiste mit Tabs, Toolbars und weiteren Bedienelementen, wie in Textprogrammen. |
+| [Rich Text Editor](/komponenten/rich-text-editor){lang=en} | Entwurf | Eingabefeld für Text, den du formatieren kannst (kurz <span lang="en">RTE</span>). |
 | [Data Table](/komponenten/data-table){lang=en} | Entwurf | Zeigt viele gleich aufgebaute Einträge in Zeilen und Spalten. Du kannst sie sortieren, filtern und auswählen. |
 | [Tree](/komponenten/tree){lang=en} | Entwurf | Zeigt verschachtelte Einträge zum Auf- und Zuklappen, etwa Ordner und Dateien. |
 
@@ -80,7 +82,7 @@ Diese Seiten sind Spezifikationen. Sie legen fest, wie eine Komponente aussieht,
 
 Für das Web gibt es eine Ausnahme: Die CSS-Klassen der Komponenten sind Teil des Design-Systems. Du kannst sie sofort verwenden, wie die [Bausteine für Seiten](/digital/bausteine).
 
-Viele Beispiele auf diesen Seiten kannst du ausprobieren. Manche brauchen dafür ein Skript, etwa eine [Text Area](/komponenten/text-area) mit Zähler oder ein [Text Field](/komponenten/text-field), das erst verfügbar wird, wenn jemand eine Checkbox auswählt. Diese Beispiele sind echte Komponenten aus unserer Bibliothek für Vue. Alle anderen sind HTML mit unseren CSS-Klassen.
+Viele Beispiele auf diesen Seiten kannst du ausprobieren. Manche brauchen dafür ein Skript, etwa eine [Text Area](/komponenten/text-area) mit Zähler oder ein [Text Field](/komponenten/text-field), das erst verfügbar wird, wenn jemand eine Checkbox auswählt. Fast alle Beispiele mit Skript sind echte Komponenten aus unserer Bibliothek für Vue. Die Beispiele ohne Skript sind HTML mit unseren CSS-Klassen.
 
 Die Codebeispiele zu Vue, Jetpack Compose und SwiftUI zeigen nur, wie eine Komponente aufgerufen wird und welche Parameter sie hat. Sie sind ein Vertrag zwischen Gestaltung und Entwicklung, keine fertige Umsetzung.
 

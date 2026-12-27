@@ -3,14 +3,14 @@
  * in light and in dark mode. The dark line keeps the yellow one apart from a light blue button, whose edge it would
  * blur otherwise. In dark mode the yellow line is the one that stands out from the page, so the outline draws it
  * there, as it draws the dark one in light mode: a shadow stays open where a link wraps, and an outline runs around
- * all lines of it.
+ * all lines of it. The title of a card is one box, so that one ring holds all of its lines and covers no letter.
  *
  * Computed colors say nothing about what covers a ring or leaves a gap in it, so the tests look at the picture.
  *
  * @module
  */
 import { expect, test, type Locator, type Page } from '@playwright/test'
-import { shownAt } from './contrast'
+import { farthestApart, shownAt } from './contrast'
 import { openWithStyles } from './samples'
 
 /** Neutral 950 and the yellow of the logo, the two lines of the ring. */
@@ -96,7 +96,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
     }
   })
 
-  test(`in ${colorScheme} mode the line of the ring that stands out runs around both lines of a title that wraps`, async ({
+  test(`in ${colorScheme} mode one ring runs around all lines of a card title that wraps, and nothing of it lies on the words`, async ({
     page,
   }) => {
     await page.emulateMedia({ colorScheme })
@@ -107,6 +107,39 @@ for (const colorScheme of ['light', 'dark'] as const) {
     )
     await settle(page)
     const link = page.locator('.card-title a').first()
+    const words = await link.screenshot()
+    const rows = await link.evaluate((element) => {
+      const range = document.createRange()
+      range.selectNodeContents(element)
+      return [...range.getClientRects()].map(({ top, bottom }) => (top + bottom) / 2)
+    })
+    expect(rows.length, 'lines of the title').toBeGreaterThan(1)
+    const box = await ringBox(link)
+    const along = (distance: number) => [
+      ...around(box, distance),
+      ...rows.flatMap((y) => [
+        { x: box.left - distance, y },
+        { x: box.right + distance, y },
+      ]),
+    ]
+    const dark = along(LINES.dark)
+    const shown = await shownAt(page, [...dark, ...along(LINES.yellow)])
+    expect(new Set(shown.slice(0, dark.length)), 'right at the title').toEqual(new Set([DARK_LINE]))
+    expect(new Set(shown.slice(dark.length)), 'around that').toEqual(new Set([YELLOW_LINE]))
+    expect(await farthestApart(page, words, await link.screenshot()), 'the words').toBe(0)
+  })
+
+  test(`in ${colorScheme} mode the line of the ring that stands out runs around both lines of a heading that is a link and wraps`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ colorScheme })
+    await page.setViewportSize({ width: 390, height: 700 })
+    await openWithStyles(
+      page,
+      `<main class="prose" style="padding: 1.25rem"><h2><a href="/marke/typografie">Schriften für Papier und für Bildschirme</a></h2><p>Text</p></main>`,
+    )
+    await settle(page)
+    const link = page.locator('h2 a')
     const rows = await link.evaluate((element: HTMLElement) => {
       element.focus({ focusVisible: true } as FocusOptions)
       return [...element.getClientRects()].map(({ left, right, top, bottom }) => ({
@@ -115,7 +148,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
         middle: (top + bottom) / 2,
       }))
     })
-    expect(rows.length, 'lines of the title').toBeGreaterThan(1)
+    expect(rows.length, 'lines of the heading').toBeGreaterThan(1)
     const line = colorScheme === 'light' ? 'dark' : 'yellow'
     const ends = rows.flatMap(({ left, right, middle }) => [
       { x: left - LINES[line], y: middle },

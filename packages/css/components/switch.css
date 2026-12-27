@@ -25,7 +25,7 @@
  * without it, only the place of the knob would say „on“ there.
  *
  * Where a setting could not be saved, the switch goes back, and a notice says so in the
- * `<div role="alert">` right below it, so that the switch stays under their pointer. The script brings the
+ * `<div aria-live="assertive">` right below it, so that the switch stays under their pointer. The script brings the
  * notice into view, or nobody would see it below a switch at the edge of the window. Every switch has such
  * a region of its own, empty from the start (choice.css).
  */
@@ -61,11 +61,11 @@
 
     /* An empty region for a notice takes no row, and so no gap (choice.css has a margin for that, which a
        grid does not take back). After a hint the next switch keeps its distance across the region. */
-    & > [role='alert']:empty {
+    & > :is([role='alert'], [aria-live]):empty {
       @apply absolute m-0;
     }
 
-    & > .field-choice-hint + [role='alert']:empty + .switch {
+    & > .field-choice-hint + :is([role='alert'], [aria-live]):empty + .switch {
       @apply mt-2;
     }
 

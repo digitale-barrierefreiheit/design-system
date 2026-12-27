@@ -1,6 +1,8 @@
 /**
  * Draws the pictures of slides for the page docs/digital/praesentationen.md into docs/public/slides/, twice as wide as
  * the page shows them, and names every word that stands outside the margins, on a motif, or where captions may lie.
+ * The page docs/komponenten/carousel.md shows the whole talk, all 13 slides in their order, three of them as they look
+ * once somebody has given it.
  *
  * Run it again after a change of a color, a motif, a measure or a word in layouts.mjs:
  *
@@ -15,15 +17,17 @@ import { mkdirSync } from 'node:fs'
 import { chromium } from '@playwright/test'
 import { grid } from './grid.mjs'
 import { draw, REPOSITORY } from './kit.mjs'
-import { layouts, STYLES } from './layouts.mjs'
+import { finishedTalk, layouts, STYLES } from './layouts.mjs'
 import { lineLayouts } from './lines.mjs'
 
 const FOLDER = REPOSITORY + 'docs/public/slides/'
-/** The slides that the page shows. The other ones are drawn too, so that the check sees them. */
+/** The slides that the pages show. The other ones are drawn too, so that the check sees them. */
 const SHOWN = [
   'title',
   'title-long',
   'section',
+  'section-1-of-3',
+  'section-3-of-3',
   'text',
   'picture',
   'chart',
@@ -40,6 +44,9 @@ const SHOWN = [
   'lines-section-3-of-6',
   'lines-quotation',
   'lines-quotation-long',
+  'talk-title',
+  'talk-rules',
+  'talk-closing',
   'grid',
 ]
 const pictures = Object.fromEntries(SHOWN.map((id) => [id, `${FOLDER}${id}.png`]))
@@ -49,7 +56,7 @@ for (const id of ['chart', 'lines-title', 'lines-section'])
 mkdirSync(FOLDER, { recursive: true })
 const browser = await chromium.launch()
 const slides = ['light', 'dark'].flatMap((mode) => [...layouts(mode), ...lineLayouts(mode)])
-const wrong = await draw(browser, [...slides, grid], STYLES, pictures)
+const wrong = await draw(browser, [...slides, ...finishedTalk(), grid], STYLES, pictures)
 await browser.close()
 
 try {

@@ -1,6 +1,6 @@
 /**
  * Text size 200 % (WCAG 1.4.4): with the browser's text size doubled, no text runs out of the
- * screen and the page never scrolls sideways – on wide screens, where the side navigations stand
+ * screen, no box cuts it off, such as the stage of an example, and the page never scrolls sideways – on wide screens, where the side navigations stand
  * beside the content, at 640 px, which is as many rem wide as the narrowest screen of the reflow
  * rule (320 CSS px, WCAG 1.4.10), and at 320 px, a phone with the text size doubled as well, which
  * is more than the rule asks. In a window that narrow, the stripe of a kicker stands above its words,
@@ -27,7 +27,7 @@ import { ROUTES } from './routes'
 import { openWithStyles } from './samples'
 
 for (const width of [2560, 1280, 640, 320]) {
-  test(`at 200 % text size and ${width} px, no text runs out of the screen`, async ({ page }) => {
+  test(`at 200 % text size and ${width} px, no text runs out of the screen or of its box`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 })
     await setTextSize(page, 32)
 
@@ -44,9 +44,9 @@ for (const width of [2560, 1280, 640, 320]) {
         for (const disclosure of document.querySelectorAll('details')) disclosure.open = true
         const screen = document.documentElement.clientWidth
 
-        /** Whether the text lies in a code block or a table region that scrolls on purpose. */
+        /** Whether the text lies in a code block, a table region or a Carousel that scrolls on purpose. */
         const scrolls = (element: Element) => {
-          const region = element.closest('pre, .table-scroll')
+          const region = element.closest('pre, .table-scroll, .carousel-list')
           return region !== null && region.scrollWidth > region.clientWidth
         }
         /** Whether the element is hidden visually but read by screen readers, such as the hidden
@@ -58,6 +58,21 @@ for (const width of [2560, 1280, 640, 320]) {
           return false
         }
 
+        /** From where to where the boxes around an element show it: some cut off what is wider, such as the stage
+            of an example. */
+        const shownParts = new Map<Element | null, [number, number]>([[null, [0, screen]]])
+        const shownPart = (element: Element | null): [number, number] => {
+          const known = shownParts.get(element)
+          if (known) return known
+          let [start, end] = shownPart(element!.parentElement)
+          if (/hidden|clip/.test(getComputedStyle(element!).overflowX)) {
+            const { left, right } = element!.getBoundingClientRect()
+            ;[start, end] = [Math.max(start, left), Math.min(end, right)]
+          }
+          shownParts.set(element, [start, end])
+          return [start, end]
+        }
+
         const found: string[] = []
         if (document.documentElement.scrollWidth > screen) {
           found.push(`the page scrolls sideways (${document.documentElement.scrollWidth} px)`)
@@ -66,10 +81,11 @@ for (const width of [2560, 1280, 640, 320]) {
         for (let node = walker.nextNode(); node; node = walker.nextNode()) {
           const element = node.parentElement
           if (!element || !node.textContent?.trim() || hidden(element) || scrolls(element)) continue
+          const [start, end] = shownPart(element)
           const range = document.createRange()
           range.selectNodeContents(node)
           for (const box of range.getClientRects()) {
-            if (box.width > 0 && (box.right > screen + 0.5 || box.left < -0.5)) {
+            if (box.width > 0 && (box.right > end + 0.5 || box.left < start - 0.5)) {
               found.push(
                 `${element.tagName.toLowerCase()} „${node.textContent.trim().slice(0, 40)}“`,
               )
@@ -140,7 +156,7 @@ test('in a window narrower than 20 rem, the words of a kicker have the whole lin
    that compare the usual colors with those with more contrast, and every picture that stands for a window itself,
    such as a page behind a dialog or a small phone, whose title stands beside it in the column. A stage with a
    surface of its own keeps its room, because a logo on it needs its clear space: a quarter of the width of
-   its mark (page „Logo“). */
+   its mark (page „Logo“). The picture of a wide page, which nobody could read in such a window, does not show. */
 test('in a window narrower than 20 rem, an example is as wide as its column, a band as the window, and a logo keeps its clear space on its surface', async ({
   page,
 }) => {
@@ -151,7 +167,7 @@ test('in a window narrower than 20 rem, an example is as wide as its column, a b
   let bands = 0
   for (const route of ROUTES) {
     await page.goto(route)
-    const windows = ':is(.demo-window, .demo-phone-with-large-text)'
+    const windows = ':is(.demo-window, .demo-phone-with-large-text, .demo-phone-doubled)'
     const ends = await page.locator(`main .example-stage > :is(.band, .contrast-panel), main ${windows}`).evaluateAll((elements) =>
       elements.map((band) => {
         // The browser rounds a length to a 64th of a pixel, which nobody sees.
@@ -161,7 +177,9 @@ test('in a window narrower than 20 rem, an example is as wide as its column, a b
     )
     expect(ends, `bands of ${route}`).toEqual(ends.map(() => [0, 320]))
     bands += ends.length
-    const lost = await page.locator('main .example > .example-stage').evaluateAll(
+    const shown = 'main .example:not(:has(.demo-wide-page)) > .example-stage'
+    await expect(page.locator('main .example:has(.demo-wide-page)').filter({ visible: true }), route).toHaveCount(0)
+    const lost = await page.locator(shown).evaluateAll(
       (elements, own) =>
         elements
           .filter((stage) => !stage.matches(`${own}, :has(> .band, > .contrast-panel, > .demo-window)`))
@@ -262,7 +280,7 @@ const margins = (
           if (!element.matches('a[href], button, input, select, textarea, summary, [tabindex="0"]')) return false
           // What stands in a table that scrolls comes into view inside it, and the skip link has no place until
           // it takes the focus.
-          const table = element.parentElement!.closest('.table-scroll')
+          const table = element.parentElement!.closest('.table-scroll, .carousel-list')
           if (element.matches('.skip-link') || (table && table.scrollWidth > table.clientWidth + 1)) return false
           const box = element.getBoundingClientRect()
           return box.left - RING < -0.1 || box.right + RING > screen + 0.1

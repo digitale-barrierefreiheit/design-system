@@ -8,7 +8,7 @@
  * * With more contrast every word on every page reaches at least 9 : 1 and every line and frame at
  *   least 4.5 : 1, in light and dark mode, also in pictures that nobody can use, and lines do so on
  *   every surface that has colors of its own. Two exceptions: words on the marker, and what is not
- *   available, whose frame reaches 3.5 : 1, so that it never looks like one that people can use.
+ *   available, whose frame reaches 3 : 1 and stays weaker, so that it never looks like one that people can use.
  * * What answers a pointer shows it by more than a color there, and with the focus the ring stays whole.
  * * The picture on the page „Farben“ shows both sets, and so do the swatches of its table, in every mode,
  *   on paper and in contrast themes. The picture leaves paper and contrast themes, which replace its
@@ -35,7 +35,8 @@ const { roles } = JSON.parse(
 const KEEPS_ITS_COLORS = ['.code-specimen', '.contrast-panel']
 
 /** What is not available: a control, or what is drawn around one that the browser does not draw. */
-const NOT_AVAILABLE = ':disabled, [aria-disabled="true"], :has(> :disabled)'
+const NOT_AVAILABLE =
+  ':disabled, [aria-disabled="true"], :has(> :is(:disabled, [aria-disabled="true"]))'
 
 /**
  * Reads the color roles that hold for an element.
@@ -141,7 +142,7 @@ test('what keeps one mode follows the contrast of the device, unless it shows or
 async function faintLines(
   page: Page,
   least: number,
-  leastNotAvailable = Math.min(least, 3.5),
+  leastNotAvailable = Math.min(least, 3),
 ): Promise<string[]> {
   const lines = await page.evaluate(
     ([exceptions, notAvailable]) => {

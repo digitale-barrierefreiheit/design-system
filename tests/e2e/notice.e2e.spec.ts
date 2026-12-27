@@ -7,11 +7,13 @@
  * succeeds, the focus goes back to where people were before, and the next notice comes into view with it. When an
  * entry disappears together with the button that has deleted it, the focus goes to the heading above the notice.
  *
- * And the picture of all five kinds in dark mode shows their surfaces to people who read in light mode (D-095).
+ * And the picture of all five kinds in dark mode shows their surfaces to people who read in light mode (D-095),
+ * and people who have asked their device for more contrast see a frame around every notice (D-103).
  *
  * @module
  */
 import { expect, test } from '@playwright/test'
+import { luminance, painted, ratio } from './contrast'
 import {
   checkAnsweredDialog,
   checkDeletedEntry,
@@ -65,3 +67,44 @@ test('the page shows the notices of dark mode in light mode too, but not on pape
   await page.emulateMedia({ media: 'print', forcedColors: 'none' })
   await expect(picture).toBeHidden()
 })
+
+for (const [mode, options] of [
+  ['light mode', { colorScheme: 'light' }],
+  ['dark mode', { colorScheme: 'dark' }],
+  ['print', { media: 'print' }],
+] as const) {
+  test(`with more contrast, a thin frame in the color of its bar shows where every notice ends, in ${mode}`, async ({
+    page,
+  }) => {
+    /** The lines around every notice that shows: their widths from the top on, and their colors. */
+    const lines = () =>
+      page.locator('main .notice:visible').evaluateAll((notices) =>
+        notices.map((notice) => {
+          const style = getComputedStyle(notice)
+          const sides = ['top', 'right', 'bottom', 'left']
+          return {
+            widths: sides.map((side) => style.getPropertyValue(`border-${side}-width`)),
+            colors: sides.map((side) => style.getPropertyValue(`border-${side}-color`)),
+            surface: style.backgroundColor,
+          }
+        }),
+      )
+    await page.emulateMedia({ ...options, contrast: 'no-preference' })
+    await page.goto('/komponenten/notice')
+    const usual = await lines()
+    expect(usual.length, 'notices of every kind').toBeGreaterThan(5)
+    for (const { widths } of usual)
+      expect(widths, 'only the bar').toEqual(['0px', '0px', '0px', '4px'])
+
+    await page.emulateMedia({ ...options, contrast: 'more' })
+    const framed = await lines()
+    expect(framed).toHaveLength(usual.length)
+    for (const { widths, colors, surface } of framed) {
+      expect(widths, 'the bar and a thin line').toEqual(['1px', '1px', '1px', '4px'])
+      expect(new Set(colors).size, 'one color').toBe(1)
+      const line = luminance(await painted(page, [colors[0]]))
+      const inside = luminance(await painted(page, [surface]))
+      expect(ratio(line, inside), 'against its surface').toBeGreaterThanOrEqual(4.5)
+    }
+  })
+}

@@ -13,12 +13,14 @@ test('the ring of the emphasis band never lies behind text', async ({ page }) =>
   // A wide enough band was once taken as proof of room beside the text; headings, leads and
   // calls to action crossed the ring all the same (Review 1b).
   let rings = 0
-  for (const width of [1024, 1366, 1440, 1920]) {
-    await page.setViewportSize({ width, height: 900 })
-    for (const route of ROUTES) {
-      await page.goto(route)
-      await page.evaluate(() => document.fonts.ready)
-      const result = await page.locator('.band-emphasis').evaluateAll((bands) => {
+  for (const route of ROUTES) {
+    await page.goto(route)
+    await page.evaluate(() => document.fonts.ready)
+    const emphasized = page.locator('.band-emphasis')
+    if ((await emphasized.count()) === 0) continue
+    for (const width of [1024, 1366, 1440, 1920]) {
+      await page.setViewportSize({ width, height: 900 })
+      const result = await emphasized.evaluateAll((bands) => {
         const crossed: string[] = []
         let shown = 0
         for (const band of bands) {

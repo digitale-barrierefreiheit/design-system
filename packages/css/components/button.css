@@ -23,6 +23,13 @@
  *   leads somewhere. A button that stays on until it is switched off is a toggle button, and one of
  *   several of which one is on a segment of a segmented button (toggle-button.css, D-074): a
  *   `<label>` drawn like a button without a direction, around a checkbox or a radio button.
+ * - `.button-icon-only` (with `.button-secondary` or `.button-quiet`, on a button or on the link to the start
+ *   page): shows only a symbol, with its name in `.visually-hidden`. A circle, because a cross or a printer points
+ *   nowhere (D-103). CSS cannot tell it from a button with a symbol and words, so the author names it.
+ * - `--dbf-button-surface`: what lies under an outlined button, a toggle button or a segment, for a surface that
+ *   wants more than its own color there, such as a toolbar (toolbar.css, D-106). Without it they are transparent.
+ *   `--dbf-button-surface-disabled` is the same for one that is not available. Without it an outlined button stays
+ *   transparent, and a toggle button takes the gray of a disabled field.
  * - `.actions`: a row of buttons and calls to action that wraps on narrow screens. A paragraph in it says why
  *   one of them, or all, are not available: it stands below the row.
  * - States: `:hover`, `:active`, `:focus-visible`, `:disabled` / `[aria-disabled="true"]`,
@@ -85,13 +92,14 @@
   }
 
   .button-secondary {
-    @apply bg-transparent text-link border-border-control;
+    @apply text-link border-border-control;
+    background-color: var(--dbf-button-surface, transparent);
 
     @media (hover: hover) {
       &:hover {
         @apply text-link-hover border-link-hover;
         /* A tint of the color of its words (`tint.hover`), as toggle buttons take under a pointer. */
-        background-color: color-mix(in oklab, var(--dbf-color-role-link) calc(var(--dbf-tint-hover) * 100%), transparent);
+        background-color: color-mix(in oklab, var(--dbf-color-role-link) calc(var(--dbf-tint-hover) * 100%), var(--dbf-button-surface, transparent));
       }
     }
 
@@ -107,7 +115,8 @@
 
     &:disabled,
     &[aria-disabled='true'] {
-      @apply bg-transparent text-text-disabled border-border-disabled;
+      @apply text-text-disabled border-border-disabled;
+      background-color: var(--dbf-button-surface-disabled, transparent);
     }
   }
 
@@ -348,6 +357,12 @@
     @apply rounded-button-end;
   }
 
+  /* As wide as it is high: the padding of a button would leave it 2.5 px wider, which looks like a mistake. */
+  .button-icon-only {
+    @apply shrink-0 px-0 rounded-button-end;
+    inline-size: calc(var(--spacing) * 12);
+  }
+
   .actions {
     @apply flex flex-wrap items-center gap-4;
   }
@@ -389,6 +404,14 @@
       text-decoration-color: GrayText;
     }
   }
+}
+
+/*
+ * The words of an outlined button stand closer to its ends where several buttons share a narrow row: in a toolbar, and
+ * below a Carousel on a phone.
+ */
+@utility button-in-tight-row {
+  @apply px-3.5;
 }
 
 /*

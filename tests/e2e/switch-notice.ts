@@ -32,7 +32,7 @@ export async function checkNotice(page: Page): Promise<void> {
         // The example shows the notice alone; on a page a script writes it into an empty region.
         const notice = list.querySelector('.notice')!
         const region = document.createElement('div')
-        region.setAttribute('role', 'alert')
+        region.setAttribute('aria-live', 'assertive')
         notice.replaceWith(region)
         const control = list.querySelector<HTMLElement>('.switch-control')!
         control.focus({ preventScroll: true })

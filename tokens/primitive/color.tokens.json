@@ -136,9 +136,22 @@
         }
       }
     },
+    "badge": {
+      "$value": 0.1,
+      "$description": "The quiet label of a Badge mixes this share of the color of the text into its surface (D-105): enough to be seen on the page, on both bands and in cards, and pale enough for words at 7:1. In a Rich Text Editor it marks words in another language, which nobody sees otherwise (D-109)."
+    },
     "hover": {
       "$value": 0.08,
       "$description": "Under a pointer, the secondary button, toggle buttons and segments that are off mix this share of the color of their words into their surface, and so do the empty track of a switch and a possibility in the open list of a dropdown (D-081, proposed) – the opacity of the state layer for hover in Material 3."
+    },
+    "selection": {
+      "$value": 0.2,
+      "$description": "In a Rich Text Editor, words that are marked while the focus is on a button of its bar take this share of the color of the text (D-109): as clear as the gray in which programs show what is marked in a window without the focus, with words at 7:1 on it.",
+      "$extensions": {
+        "org.digitale-barrierefreiheit": {
+          "platforms": ["web"]
+        }
+      }
     },
     "stripe": {
       "$value": 0.05,

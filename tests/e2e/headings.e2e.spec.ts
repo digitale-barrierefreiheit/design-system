@@ -252,9 +252,13 @@ const brokenWords = (element: Element): string[] => {
   return cut
 }
 
-test('the name of the association stays whole in the kicker of the start page, with large text and with 200 % zoom on a phone', async ({
+test('the name of the association stays whole in a kicker, with large text and with 200 % zoom on a phone', async ({
   page,
 }) => {
+  await openWithStyles(
+    page,
+    '<div class="page-content"><p class="kicker">Mitglied bei Digitale Barrierefreiheit e.V.</p></div>',
+  )
   for (const [textSize, width] of [
     [32, 360],
     [32, 390],
@@ -263,9 +267,7 @@ test('the name of the association stays whole in the kicker of the start page, w
   ]) {
     await setTextSize(page, textSize)
     await page.setViewportSize({ width, height: 800 })
-    await page.goto('/')
-    await page.evaluate(() => document.fonts.ready)
-    const kicker = page.locator('.kicker').first()
+    const kicker = page.locator('.kicker')
     await expect(kicker).toContainText('Digitale Barrierefreiheit')
     expect(await kicker.evaluate(brokenWords), `${width} px, ${textSize * 6.25} % text`).toEqual([])
   }

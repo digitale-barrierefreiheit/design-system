@@ -29,7 +29,7 @@ Status: Entwurf. Regeln und Schnittstellen können sich noch ändern.
 
 <figure class="example"><div class="example-stage"><DbfSegmentedButton model-value="woche" legend="Zeitraum"><DbfSegment value="tag">Tag</DbfSegment><DbfSegment value="woche">Woche</DbfSegment><DbfSegment value="monat">Monat</DbfSegment></DbfSegmentedButton></div><figcaption class="example-caption">Drei Segmente mit der Gruppenbeschriftung „Zeitraum“. „Woche“ ist gewählt und zeigt ein Häkchen.</figcaption></figure>
 
-1. Gruppenbeschriftung (<span lang="en">legend</span>): nennt, was man wählt, etwa „Termine zeigen als“. Sie steht in Semibold über den Segmenten. Ist aus dem Zusammenhang klar, worum es geht, steht sie nur als versteckter Text da, den Screenreader vorlesen.
+1. Gruppenbeschriftung (<span lang="en">legend</span>): nennt, was man wählt, etwa „Termine zeigen als“. Sie steht in Semibold über den Segmenten. Ist aus dem Zusammenhang klar, worum es geht, steht sie nur als versteckter Text da, den Screenreader vorlesen. In einem [Ribbon](/komponenten/ribbon) sieht man sie immer, in normaler Schrift wie die Namen der anderen Gruppen.
 2. Segment (<span lang="en">segment</span>): eine Möglichkeit. Es hat einen Rahmen von 2&#8239;px. Gewählt bekommt es eine Fläche im Blau der Buttons, direkt im Rahmen.
 3. Trennlinie (<span lang="en">divider</span>): der Rahmen zwischen zwei Segmenten, ebenfalls 2&#8239;px breit. Die Segmente stoßen aneinander, und nur die beiden äußeren Enden des Segmented Buttons sind abgerundet.
 4. Beschriftung (<span lang="en">label</span>): nennt die Möglichkeit. Sie steht in Semibold, wie bei Buttons.
@@ -54,9 +54,11 @@ Alle Segmente eines Segmented Buttons sind gleich gebaut: Entweder haben alle ei
 
 Ohne Symbol zeigt das gewählte Segment ein Häkchen vor seinem Wort. Es sagt ausdrücklich, was gewählt ist. Du kannst es weglassen, wenn eine Leiste ruhiger wirken soll. Dann zeigt nur die Fläche, was gewählt ist, und die Wörter bleiben beim Wählen an ihrem Platz.
 
-<figure class="example"><div class="example-stage"><DbfSegmentedButton model-value="liste" legend="Termine zeigen als" hide-check-mark><DbfSegment value="liste">Liste</DbfSegment><DbfSegment value="kalender">Kalender</DbfSegment></DbfSegmentedButton></div><figcaption class="example-caption">Ohne Häkchen: Nur die Fläche zeigt, dass „Liste“ gewählt ist.</figcaption></figure>
+<figure class="example"><div class="example-stage"><DbfSegmentedButton model-value="liste" legend="Termine zeigen als" hide-check-mark><DbfSegment value="liste">Liste</DbfSegment><DbfSegment value="kalender">Kalender</DbfSegment></DbfSegmentedButton></div><figcaption class="example-caption">„Liste“ ist gewählt. Das Häkchen ist hier weggelassen.<span class="example-with-more-contrast"> Auf deinem Gerät ist mehr Kontrast eingestellt, deshalb siehst du es trotzdem.</span></figcaption></figure>
 
 Soll kein Häkchen erscheinen, gibst du dem Segmented Button die Zusatzklasse `.segmented-button-without-check-mark`. Halte es auf einer Seite einheitlich: Entweder zeigen dort alle Toggle Buttons und Segmented Buttons ohne Symbol das Häkchen, oder keiner zeigt es (siehe [Toggle Buttons mit oder ohne Häkchen](/komponenten/toggle-button#mit-oder-ohne-hakchen)).
+
+Wer auf dem Gerät mehr Kontrast eingestellt hat, sieht das Häkchen immer, auch wenn du es weglässt. Lässt du das Häkchen weg, ist jedes Segment ohne Symbol auf diesen Geräten 24&#8239;px breiter als auf anderen.
 
 ### Gleich breite Segmente
 
@@ -106,7 +108,7 @@ Ein Segment bleibt gleich breit, ob es gewählt ist oder nicht. So verschiebt si
 
 ### Wenig Platz
 
-Ein Segmented Button mit Wörtern steht in einer eigenen Zeile, wie ein Feld eines Formulars. Wird die Zeile zu schmal, etwa bei 200&#8239;% Textgröße auf einem Smartphone, stehen die Segmente untereinander, jedes so breit wie die Zeile. Abgerundet sind dann das obere Ende des ersten und das untere Ende des letzten Segments. Ohne diese Regel würden die Segmente schmaler, bis ihre Wörter zwischen den Buchstaben umbrechen.
+Ein Segmented Button mit Wörtern steht in einer eigenen Zeile, wie ein Feld eines Formulars. Nur in einer [Toolbar](/komponenten/toolbar) steht er neben anderen Buttons, solange dort genug Platz ist. Wird die Zeile zu schmal, etwa bei 200&#8239;% Textgröße auf einem Smartphone, stehen die Segmente untereinander, jedes so breit wie die Zeile. Abgerundet sind dann das obere Ende des ersten und das untere Ende des letzten Segments. Ohne diese Regel würden die Segmente schmaler, bis ihre Wörter zwischen den Buchstaben umbrechen.
 
 Die Segmente rücken untereinander, wenn der Segmented Button schmaler ist als 10&#8239;rem je Segment, mit Symbolen 10,5&#8239;rem. Das reicht für ein Wort wie „Kalender“ oder „Mittwoch“, auch wenn jemand die Abstände zwischen Buchstaben und Wörtern vergrößert hat (Erfolgskriterium 1.4.12). Bei zwei Segmenten ohne Symbol sind das 20&#8239;rem, also 320&#8239;px bei normaler Textgröße und 640&#8239;px bei 200&#8239;%.
 
@@ -117,6 +119,14 @@ Ist der Segmented Button schmaler als 10&#8239;rem, rücken Häkchen und Wörter
 <figure class="example"><div class="example-stage"><div class="demo-columns"><div class="demo-column demo-column-segments-three"><p class="demo-column-measure">Unter 30&#8239;rem</p><DbfSegmentedButton model-value="woche" legend="Zeitraum"><DbfSegment value="tag">Tag</DbfSegment><DbfSegment value="woche">Woche</DbfSegment><DbfSegment value="monat">Monat</DbfSegment></DbfSegmentedButton></div><div class="demo-column demo-column-segments-symbol-two"><p class="demo-column-measure">Unter 21&#8239;rem</p><DbfSegmentedButton model-value="datum" legend="Termine sortieren nach"><DbfSegment value="datum" icon="date">Datum</DbfSegment><DbfSegment value="ort" icon="location">Ort</DbfSegment></DbfSegmentedButton></div><div class="demo-column demo-column-narrowest"><p class="demo-column-measure">Unter 10&#8239;rem</p><DbfSegmentedButton model-value="datum" legend="Sortieren nach"><DbfSegment value="datum" icon="date">Datum</DbfSegment><DbfSegment value="ort" icon="location">Ort</DbfSegment></DbfSegmentedButton></div></div></div><figcaption class="example-caption">Untereinander: drei Segmente unter 30&#8239;rem, zwei mit Symbol unter 21&#8239;rem. Unter 10&#8239;rem fehlen die Symbole.</figcaption></figure>
 
 Ein Segmented Button nur mit Symbolen bleibt in einer Zeile. Seine Segmente werden schmaler, wenn der Platz knapp wird, bleiben aber mindestens 44&#8239;px breit, auch bei vergrößerter Schrift. Ist die Spalte schmaler als alle Segmente zusammen mit je 44&#8239;px, ragt er über sie hinaus. So bleibt jede Trefferfläche groß genug (Erfolgskriterium 2.5.5).
+
+### Kurze Wörter
+
+Wörter wie „Tag“, „Woche“ und „Monat“ passen auch auf den meisten Smartphones nebeneinander. Steht in jedem Segment nur ein Wort mit höchstens fünf Buchstaben und kein Symbol, gibst du dem Segmented Button deshalb die Zusatzklasse `.segmented-button-short-words`. Seine Segmente rücken dann erst untereinander, wenn er schmaler ist als 11,75&#8239;rem bei zwei Segmenten, 17,5&#8239;rem bei drei und 23,25&#8239;rem bei vier.
+
+<figure class="example"><div class="example-stage" inert><div class="demo-columns"><div class="demo-column demo-column-phone stack"><p class="example-side-title">Ohne die Zusatzklasse</p><fieldset class="segmented-button" role="radiogroup"><legend>Zeitraum</legend><label class="segment"><input class="segment-control" type="radio" name="zeitraum-ohne">Tag</label><label class="segment"><input class="segment-control" type="radio" name="zeitraum-ohne" checked>Woche</label><label class="segment"><input class="segment-control" type="radio" name="zeitraum-ohne">Monat</label></fieldset></div><div class="demo-column demo-column-phone stack"><p class="example-side-title">Mit der Zusatzklasse</p><fieldset class="segmented-button segmented-button-short-words" role="radiogroup"><legend>Zeitraum</legend><label class="segment"><input class="segment-control" type="radio" name="zeitraum-kurz">Tag</label><label class="segment"><input class="segment-control" type="radio" name="zeitraum-kurz" checked>Woche</label><label class="segment"><input class="segment-control" type="radio" name="zeitraum-kurz">Monat</label></fieldset></div></div></div><figcaption class="example-caption">Dieselben drei Segmente ohne und mit der Zusatzklasse. Ist die Zeile schmaler als 17,5&#8239;rem, stehen sie in beiden Fällen untereinander.</figcaption></figure>
+
+Mit der Zusatzklasse rückt das Häkchen näher an den Rahmen und an das Wort. So braucht ein Segment mit Häkchen nicht mehr Platz als eines ohne.
 
 ## Zustände
 
@@ -145,7 +155,7 @@ Den Fokus bekommt das unsichtbare `<input>`. Es liegt über dem ganzen Segment, 
 
 ### Nicht verfügbar
 
-Ist eine Möglichkeit nur im Moment nicht zu haben, darf ihr Segment stehen bleiben. Es ist dann nicht verfügbar (`disabled`), und ein Hilfetext unter dem Segmented Button sagt, warum. Eine Möglichkeit, die es gar nicht gibt, lässt du weg.
+Ist eine Möglichkeit nur im Moment nicht zu haben, darf ihr Segment stehen bleiben. Es ist dann nicht verfügbar (`disabled`), und ein Hilfetext unter dem Segmented Button sagt, warum. Eine Möglichkeit, die es gar nicht gibt, lässt du weg. In einer Toolbar sind immer alle Segmente verfügbar (siehe [Nicht verfügbar in einer Toolbar](/komponenten/toolbar#nicht-verfügbar)).
 
 <figure class="example"><div class="example-stage"><div class="stack"><DbfSegmentedButton model-value="woche" legend="Zeitraum"><DbfSegment value="tag">Tag</DbfSegment><DbfSegment value="woche">Woche</DbfSegment><DbfSegment value="monat" disabled hint="Die Termine des ganzen Monats werden noch geladen.">Monat</DbfSegment></DbfSegmentedButton></div></div><figcaption class="example-caption">„Monat“ ist nicht verfügbar. Der Hilfetext darunter sagt, warum, und ist mit dem Segment verknüpft.</figcaption></figure>
 
@@ -232,7 +242,7 @@ Die Segmente stoßen aneinander, ohne die 8&#8239;px Abstand aus [Prinzip 5 „L
 | Gewählt: Fläche nicht verfügbar `neutral-600` neben Fläche verfügbar `blue-700` | hell | 1,5&#8239;:&#8239;1 | keine, der Hilfetext nennt den Unterschied |
 | Gewählt: Fläche nicht verfügbar `neutral-500` neben Fläche verfügbar `blue-300` | dunkel | 2,0&#8239;:&#8239;1 | keine, der Hilfetext nennt den Unterschied |
 
-Die Werte beziehen sich auf den Hintergrund der Seite. Segmented Buttons stehen nur dort, in einem [Popover](/komponenten/popover) oder in einem [Dialog](/komponenten/dialog). Auf einem Band oder in einer [Notice](/komponenten/notice) stehen sie nie, denn dort setzen die Flächen ihre Farbrollen neu.
+Die Werte beziehen sich auf den Hintergrund der Seite. Segmented Buttons stehen nur dort, in einem [Popover](/komponenten/popover), in einem [Dialog](/komponenten/dialog) oder in einer Toolbar. In der Toolbar haben Segmente, die nicht gewählt sind, die Farbe der Seite. Für Rahmen und gefüllte Flächen gelten dort eigene Werte (siehe [Kontraste der Toolbar](/komponenten/toolbar#kontraste)). Auf einem Band oder in einer [Notice](/komponenten/notice) stehen Segmented Buttons nie, denn dort setzen die Flächen ihre Farbrollen neu.
 
 ### Angestrebte Erfolgskriterien
 
@@ -263,10 +273,11 @@ Die Klassen liegen im Paket `@digitale-barrierefreiheit/css`.
 
 | Klasse oder Attribut | Wirkung |
 | --- | --- |
-| `.segmented-button` | Der Segmented Button auf einem `<fieldset>`, mit der Gruppenbeschriftung in der `<legend>`, in einem Formular auf einem `<div>`. Mit Wörtern steht er in einer eigenen Zeile, nicht neben anderen Elementen: Er misst die Breite seiner Zeile, um zu entscheiden, ob seine Segmente untereinanderrücken. |
+| `.segmented-button` | Der Segmented Button auf einem `<fieldset>`, mit der Gruppenbeschriftung in der `<legend>`, in einem Formular auf einem `<div>`. Mit Wörtern steht er in einer eigenen Zeile oder als letzte Gruppe in einer Toolbar, sonst nicht neben anderen Elementen: Er misst die Breite seiner Zeile, um zu entscheiden, ob seine Segmente untereinanderrücken. |
 | `.segment` | Ein Segment auf einem `<label>` um sein `<input>` und seine Beschriftung, mit oder ohne Symbol. Zeigt es nur ein Symbol, steht sein Name in `.visually-hidden`. Steht in der Beschriftung ein weiteres Element, etwa ein Wort mit `lang`, setzt du die ganze Beschriftung in ein `<span>`. Sonst rücken ihre Teile auseinander. |
 | `.segment-control` | Das `<input type="radio">`. Es liegt unsichtbar über dem ganzen Segment. |
-| `.segmented-button-without-check-mark` | Zusatz: Das gewählte Segment zeigt kein Häkchen, nur die Fläche. |
+| `.segmented-button-without-check-mark` | Zusatz: Das gewählte Segment zeigt kein Häkchen, nur die Fläche. Wer auf dem Gerät mehr Kontrast eingestellt hat, sieht das Häkchen trotzdem. |
+| `.segmented-button-short-words` | Zusatz, wenn in jedem Segment nur ein Wort mit höchstens fünf Buchstaben und kein Symbol steht: Zwei oder drei Segmente bleiben auch auf den meisten Smartphones nebeneinander. Nicht zusammen mit gleich breiten Segmenten. |
 | `.segmented-button-equal` | Ein Element um die Segmente, innerhalb des Segmented Buttons: Alle sind so breit wie das breiteste. |
 | `role="radiogroup"` | Am `<fieldset>` |
 | `.visually-hidden` | An der `<legend>`, wenn die Gruppenbeschriftung aus dem Zusammenhang klar ist |
@@ -410,6 +421,7 @@ const {
   name,
   hideCheckMark = false,
   equalWidth = false,
+  shortWords = false,
   disabled = false,
   hint,
 } = defineProps<{
@@ -418,6 +430,7 @@ const {
   name?: string
   hideCheckMark?: boolean
   equalWidth?: boolean
+  shortWords?: boolean
   disabled?: boolean
   hint?: string
 }>()
@@ -452,8 +465,9 @@ defineSlots<{ default(): unknown }>()
 | `legend` | Prop des Segmented Buttons | `string` | – | Die Gruppenbeschriftung. Pflicht, außer in einer `DbfRadioGroup`: Dort stellt die Gruppe die Frage. |
 | `hideLegend` | Prop des Segmented Buttons | `boolean` | `false` | Die Gruppenbeschriftung steht nur als versteckter Text da. |
 | `name` | Prop des Segmented Buttons | `string` | – | Der gemeinsame `name` der Radio Buttons. Ohne ihn nimmt der Segmented Button den seiner Gruppe oder einen aus `useId()`. |
-| `hideCheckMark` | Prop des Segmented Buttons | `boolean` | `false` | Nur ohne Symbole: Mit `true` zeigt das gewählte Segment kein Häkchen, nur die Fläche. |
+| `hideCheckMark` | Prop des Segmented Buttons | `boolean` | `false` | Nur ohne Symbole: Mit `true` zeigt das gewählte Segment kein Häkchen, nur die Fläche. Wer auf dem Gerät mehr Kontrast eingestellt hat, sieht das Häkchen trotzdem. |
 | `equalWidth` | Prop des Segmented Buttons | `boolean` | `false` | Mit `true` sind alle Segmente so breit wie das breiteste, sonst jedes so breit wie sein Wort. |
+| `shortWords` | Prop des Segmented Buttons | `boolean` | `false` | Mit `true` bleiben zwei oder drei Segmente auch auf den meisten Smartphones nebeneinander. Nur, wenn in jedem Segment ein einziges Wort mit höchstens fünf Buchstaben und kein Symbol steht (siehe [Kurze Wörter](#kurze-wörter)) |
 | `disabled` | Prop des Segmented Buttons | `boolean` | `false` | Die ganze Wahl ist im Moment nicht möglich. Nur mit `hint`, der sagt, warum. |
 | `hint` | Prop des Segmented Buttons | `string` | – | Der Hilfetext, warum die Wahl nicht möglich ist |
 | `value` | Prop des Segments | `string` | – | Pflicht. Sein Wert im Model |
@@ -538,7 +552,7 @@ DbfRadioGroup(
 - Jedes Segment ist ein Radio Button: `Modifier.selectable(selected = selected, onClick = onClick, role = Role.RadioButton)`. Der Segmented Button fasst sie mit `Modifier.selectableGroup()` zusammen. So nennt TalkBack auch die Nummer des Segments in der Gruppe, wie bei Radio Buttons.
 - Leertaste und Eingabetaste wählen von selbst, beide erst beim Loslassen.
 - Die Farben kommen aus den Rollen, im hellen Modus aus `DbfTokens.LightRoles`, im dunklen aus `DbfTokens.DarkRoles`: gewählt `selected` mit `onSelected`, sonst `background` mit `text`, Rahmen und Trennlinien in `borderControl`, 2&#8239;dp breit (`DbfTokens.Sizes.borderControl`).
-- Symbol und Häkchen haben dieselben Maße wie im Web: `DbfTokens.Sizes.space4` zum Rahmen und `DbfTokens.Sizes.space2` zur Beschriftung. Ohne Häkchen verteilt sich dieser Platz auf beide Seiten, damit ein Segment gleich breit bleibt. Mit `hideCheckMark = true` zeigt kein Segment ein Häkchen.
+- Symbol und Häkchen haben dieselben Maße wie im Web: `DbfTokens.Sizes.space4` zum Rahmen und `DbfTokens.Sizes.space2` zur Beschriftung. Ohne Häkchen verteilt sich dieser Platz auf beide Seiten, damit ein Segment gleich breit bleibt. Mit `hideCheckMark = true` zeigt kein Segment ein Häkchen, außer mit mehr Kontrast (`DbfTheme.hasMoreContrast`).
 - Ein eigenes `Layout` misst die Breite des Segmented Buttons und die seiner Wörter. Reicht die Breite bei großer Schrift nicht, stehen die Segmente untereinander, wie im Web. Mit `equalWidth = true` sind alle so breit wie das breiteste.
 - Jedes Segment ist mindestens 48&#8239;dp hoch (`DbfTokens.Sizes.targetAndroid`).
 - Unter dem Mauszeiger, etwa auf einem Tablet mit Maus, bekommt ein Segment, das nicht gewählt ist, 8&#8239;% der Textfarbe (`DbfTokens.Tint.hover`) und einen Rahmen in `text`, nach innen doppelt so breit.
@@ -606,6 +620,7 @@ public struct DbfSegmentedButton<Value: Hashable>: View {
 - Ein Segment mit `isDisabled: true` ist nicht verfügbar, der ganze Segmented Button mit `.disabled(true)`, in den Farben wie beim Toggle Button, das gewählte Segment mit grauer Fläche. Warum, sagt der Hilfetext (`hint`). Er steht unter dem Segmented Button, für mehrere Segmente mit demselben Grund nur einmal, und VoiceOver bekommt ihn beim Segment als `.accessibilityHint`.
 - Beim Entwickeln warnt die Komponente in denselben Fällen wie in Vue.
 - In einem Formular zeichnet eine `DbfRadioGroup` mit `style: .segmentedButton()` ihre Möglichkeiten als Segmente. Am Anfang ist dort keine gewählt (`nil`). Häkchen und Breite legst du auch dort fest, etwa mit `.segmentedButton(isEqualWidth: true)`.
+- Hat jemand „Kontrast erhöhen“ eingeschaltet (`colorSchemeContrast == .increased`), zeigt ein gewähltes Segment ohne Symbol sein Häkchen auch mit `isCheckMarkHidden: true`.
 
 ## Verwendete Design-Tokens
 
@@ -626,6 +641,7 @@ public struct DbfSegmentedButton<Value: Hashable>: View {
 | `--dbf-icon-scale-default` | Größe des Symbols |
 | `--dbf-container-segments-two`, `--dbf-container-segments-three`, `--dbf-container-segments-four` | Breite, unter der zwei, drei oder vier Segmente untereinanderrücken: 20&#8239;rem, 30&#8239;rem und 40&#8239;rem |
 | `--dbf-container-segments-symbol-two`, `--dbf-container-segments-symbol-three`, `--dbf-container-segments-symbol-four` | Dieselben Breiten für Segmente mit Symbol und Wort: 21&#8239;rem, 31,5&#8239;rem und 42&#8239;rem |
+| `--dbf-container-segments-short-two`, `--dbf-container-segments-short-three`, `--dbf-container-segments-short-four` | Dieselben Breiten für kurze Wörter: 11,75&#8239;rem, 17,5&#8239;rem und 23,25&#8239;rem |
 | `--dbf-container-narrowest` | Breite, unter der Symbole wegfallen und Wörter und Häkchen näher an den Rand rücken: 10&#8239;rem |
 | `--dbf-motion-duration-moderate` | Wartezeit, bevor ein Segment, auf das die Pfeiltasten den Fokus bewegt haben, seine Farben wechselt |
 | `--dbf-motion-duration-quick`, `--dbf-motion-easing-standard` (über `ease-standard`) | Dauer und Kurve der Farbwechsel |
@@ -639,6 +655,7 @@ Mehr zu Tokens und Farbrollen auf der Seite [Design-Tokens](/digital/tokens).
 - [Toggle Button](/komponenten/toggle-button){lang=en} – schaltet etwas ein und aus
 - [Radio Button](/komponenten/radio-button){lang=en} – für fünf oder sechs Möglichkeiten, lange Antworten und Antworten mit Hilfetext
 - [Button](/komponenten/button) – löst eine Aktion aus und bleibt nicht eingeschaltet
+- [Toolbar](/komponenten/toolbar) – fasst Buttons zusammen, die auf denselben Inhalt wirken
 - [Tabs](/komponenten/tabs) – wechseln zwischen Abschnitten einer Seite
 - [Tooltip](/komponenten/tooltip) – zeigt den Namen eines Symbols ohne Wort
 - [Alle Komponenten](/komponenten/) – Übersicht mit dem Status jeder Komponente

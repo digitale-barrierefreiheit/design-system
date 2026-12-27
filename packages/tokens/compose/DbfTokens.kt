@@ -407,6 +407,7 @@ object DbfTokens {
         val layoutSpeechFoot = 22.dp
         val containerNarrowest = 160.sp
         val containerNarrow = 320.sp
+        val containerCarouselArrows = 480.sp
         val containerCardsTwo = 608.sp
         val containerCardsThree = 928.sp
         val containerCardsFour = 1152.sp
@@ -441,6 +442,20 @@ object DbfTokens {
 
     /** Tints: the share of a color that a control mixes into its surface, as an alpha. */
     object Tint {
+        const val badge = 0.1f
         const val hover = 0.08f
+    }
+
+    /** Layout: the part of a width or of a height that something takes, such as a picture in a Carousel. */
+    object Layout {
+        const val carouselShare = 0.88f
+        const val carouselGapShare = 0.02f
+        const val pictureHeightShare = 0.7f
+        const val goalRingShare = 1.6f
+    }
+
+    /** The ring of a goal: the angle, clockwise from the top, from which a sweep up to 360 degrees fills none to nine segments. */
+    object Ring {
+        val filledFrom = listOf(360f, 331f, 307f, 269f, 233.5f, 209f, 181f, 152.5f, 128f, 90f)
     }
 }
