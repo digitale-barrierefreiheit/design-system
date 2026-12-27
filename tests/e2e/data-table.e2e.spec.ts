@@ -80,6 +80,7 @@ import {
   checkBesideActions,
   checkPrintedTop,
   checkTopDeleted,
+  checkTopFirstPress,
   checkTopInView,
   checkTopLink,
   checkTopMessage,
@@ -185,6 +186,9 @@ for (const table of TOP_TABLES)
 test('the message of actions above the rows stands below the buttons and moves none of them', ({
   page,
 }) => checkTopMessage(page))
+
+test('the first press on actions above the rows moves no button', ({ browser, baseURL }) =>
+  checkTopFirstPress(browser, baseURL))
 
 test('no choice makes actions above the rows higher', ({ page }) =>
   checkRoomOfNumber(page, { hasActionsAtTop: true }))

@@ -14,7 +14,8 @@ export type FoldingNavigation = readonly [box: HTMLDetailsElement, beside: strin
 /**
  * Opens or closes a navigation that folds. Beside the content it is always open, and `data-has-room` says
  * that this script has opened it, not a person: once the room is gone, the CSS package hides its entries at
- * once, before the script comes to close it, so that the text below keeps its place.
+ * once, before the script comes to close it, so that the text below keeps its place. Where it scrolls on its
+ * own there, Firefox would stop at it with the Tab key, although it has no name and nothing to press.
  *
  * @param box - The navigation.
  * @param beside - The width from which on it stands beside the content.
@@ -24,6 +25,8 @@ export function setOpen(box: HTMLDetailsElement, beside: string, open: boolean):
   const hasRoom = window.matchMedia(beside).matches
   box.open = hasRoom || open
   box.toggleAttribute('data-has-room', hasRoom)
+  if (hasRoom) box.tabIndex = -1
+  else box.removeAttribute('tabindex')
 }
 
 /** What a page was like when people left it by a link. */

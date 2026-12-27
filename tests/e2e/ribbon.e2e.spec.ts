@@ -34,6 +34,7 @@ import {
   checkRibbonPlaces,
   checkRibbonReturn,
   checkRibbonScript,
+  checkRibbonWhileGliding,
   checkRibbonWriting,
   EDITOR,
   PHONES,
@@ -64,6 +65,9 @@ test('the keys open a tab at once, and three ways lead between the bar and its t
 
 test('whoever comes back from the bar finds their place in a long text', ({ page }) =>
   checkRibbonLongText(page))
+
+test('whoever comes back at once finds it while the page still glides', ({ page }) =>
+  checkRibbonWhileGliding(page))
 
 test('whoever comes back finds it also where the text or the window has changed', ({ page }) =>
   checkRibbonReturn(page))

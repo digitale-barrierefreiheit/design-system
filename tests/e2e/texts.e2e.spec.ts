@@ -137,7 +137,10 @@ test('names carry no markup', async ({ page }) => {
   // as `{#anchor}`, tags, entities or soft hyphens in a name are read aloud or keep voice control
   // from matching it (Review 1b). The names are read where assistive technology reads them.
   const client = await page.context().newCDPSession(page)
-  const roles = ['region', 'link', 'button', 'heading', 'table', 'columnheader', 'figure', 'image', 'navigation']
+  const roles = [
+    ...['region', 'link', 'button', 'heading', 'table', 'columnheader', 'figure', 'image', 'navigation'],
+    'DisclosureTriangle',
+  ]
   // What people name to voice control also goes without the word joiner, which keeps „E-Mail“ whole
   // in running text: it can neither be seen nor said.
   const spoken = ['link', 'button', 'checkbox', 'radio', 'textbox']

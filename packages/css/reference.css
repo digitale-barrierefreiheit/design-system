@@ -448,6 +448,10 @@
  *   (`scroll-padding`): Firefox scrolls only until its words are in view and cuts off the rest.
  * - A script may also shorten the box to whole entries (`--dbf-list-height`), so that both lines lie between
  *   two of them. That of the manual does both (docs/.vitepress/theme/Layout.vue).
+ * - Contrast themes drop every gradient, and with it both lines. So the box draws them itself there, in the
+ *   colors of the system, and leaves everything inside it to the theme. They begin after the
+ *   bars before the entries, whose room those themes fill with the color of the page (navigation.css): it would cut
+ *   a gap into them.
  */
 @utility navigation-beside {
   --dbf-scroll-edge: linear-gradient(var(--dbf-color-role-border-control), var(--dbf-color-role-border-control));
@@ -467,6 +471,17 @@
 
   & > .navigation-menu {
     @apply navigation-menu-open;
+  }
+
+  @media (forced-colors: active) {
+    --dbf-scroll-edge: linear-gradient(CanvasText, CanvasText);
+    --dbf-scroll-cover: linear-gradient(Canvas, Canvas);
+    --dbf-scroll-line: calc(100% - var(--spacing) * 14) var(--dbf-border-control);
+    forced-color-adjust: none;
+
+    & > * {
+      forced-color-adjust: auto;
+    }
   }
 }
 

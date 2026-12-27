@@ -654,6 +654,54 @@ export async function checkTurn(page: Page): Promise<void> {
   }
 }
 
+/**
+ * A list comes to rest in the very moment in which it gets another width, as under a finger that turns the phone. A
+ * browser has moved it by then, and the script does not know yet that it has another width.
+ */
+export async function checkRestWhileTurning(page: Page): Promise<void> {
+  await page.setViewportSize({ width: 1600, height: 900 })
+  for (const { what, html, from, to, at, then, inView } of [
+    { what: 'pictures', html: withSlides(5), from: 700, to: 350, at: 4, then: 4, inView: 1 },
+    { what: 'Cards', html: withCards(5), from: 350, to: 1500, at: 5, then: 3, inView: 3 },
+  ]) {
+    await openCarousel(page, html, { widest: from })
+    const carousel = page.locator('.carousel')
+    await listOf(carousel).focus()
+    await page.keyboard.press('End')
+    await untilAt(carousel, 5, 5)
+    if (at === 4) {
+      await buttonsOf(carousel).back.click()
+      await untilAt(carousel, 4, 5)
+    }
+    const numbers = await listOf(carousel).evaluate(async (list, width) => {
+      const found: string[] = []
+      const count = list.closest('.carousel')!.querySelector('.carousel-count')!
+      new MutationObserver(() => found.push(count.textContent.trim())).observe(count, {
+        childList: true,
+        characterData: true,
+        subtree: true,
+      })
+      // What the script does once the list has rested for 200 ms happens here right after the new width.
+      const later = window.setTimeout
+      const rests: (() => void)[] = []
+      window.setTimeout = ((answer: () => void, time: number) => {
+        if (time === 200) rests.push(answer)
+        return later(answer, time)
+      }) as typeof window.setTimeout
+      list.dispatchEvent(new Event('scroll'))
+      window.setTimeout = later
+      const room = list.closest('.carousel')!.parentElement!
+      room.style.maxInlineSize = `${width}px`
+      for (const rest of rests) rest()
+      await new Promise((resolve) => setTimeout(resolve, 600))
+      return rests.length ? found : ['the script has not waited for the list']
+    }, to)
+    await untilAt(carousel, then, 5, inView)
+    const last = numberAt('Termin', then, 5, inView)
+    expect(numbers, `${what}: no number of another content`).toEqual(at === then ? [] : [last])
+  }
+}
+
 /** How far the edges of the list are from a link in it, beyond the room that its focus ring takes. */
 const roomForRing = (link: Locator) =>
   link.evaluate((element) => {

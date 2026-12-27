@@ -93,7 +93,7 @@ Auch dieses Handbuch bekommt eine Seite in Leichter Sprache, sobald eine Prüfgr
 
 </div>
 
-## Über Einschränkungen sprechen
+## Über Ein&shy;schränkungen sprechen
 
 Wörter prägen Bilder. Viele übliche Wendungen stellen Behinderung als Leid oder als Schicksal dar. Wir folgen den Empfehlungen von Leidmedien, einem Projekt von Journalist:innen mit Behinderung. Über allen Regeln steht: Wir verwenden die Bezeichnung, die eine Person oder Gruppe für sich selbst wählt.
 
@@ -303,7 +303,7 @@ Liegt eine Datei auf einer anderen Website, zeigt ihr Link das Symbol „Externe
 - Netzwerk Leichte Sprache (2022): [Information zur Verwendung von Worttrennzeichen <span class="file-link-details">(PDF, 174&#8239;KB)</span>](https://netzwerk-leichte-sprache.de/fileadmin/content/documents/regeln/Information-zur-Worttrennung_Alltagssprache.pdf){.file-link}.
 - Bundesministerium für Arbeit und Soziales (2025): [Ratgeber Leichte Sprache, Heft 1: Regeln <span class="file-link-details">(PDF, 2,8&#8239;MB)</span>](https://www.bmas.de/SharedDocs/Downloads/DE/Publikationen/a752l-1-ratgeber-zu-den-regeln-von-leichter-sprache.pdf?__blob=publicationFile&v=3){.file-link}.
 - Bundesministerium für Arbeit und Soziales (2025): [Ratgeber Leichte Sprache, Heft 2: Arbeit mit Leichter Sprache <span class="file-link-details">(PDF, 3,2&#8239;MB)</span>](https://www.bmas.de/SharedDocs/Downloads/DE/Publikationen/a752l-2-ratgeber-zur-arbeit-mit-leichter-sprache.pdf?__blob=publicationFile&v=3){.file-link}.
-- Bundesministerium der Justiz: [Barrierefreie-Informationstechnik-Verordnung (BITV 2.0)](https://www.gesetze-im-internet.de/bitv_2_0/), §&#8239;4 und Anlage&nbsp;2.
+- Bundesministerium der Justiz: [Barrierefreie-Informations&shy;technik-Verordnung (BITV 2.0)](https://www.gesetze-im-internet.de/bitv_2_0/), §&#8239;4 und Anlage&nbsp;2.
 - <span lang="en">World Federation of the Deaf</span> (WFD) und <span lang="en">World Association of Sign Language Interpreters</span> (WASLI) (2018): [<span lang="en">Statement on Use of Signing Avatars</span> <span class="file-link-details">(PDF, 236&#8239;KB)</span>](https://wfdeaf.org/wp-content/uploads/WFD-and-WASLI-Statement-on-Avatar-FINAL-14032018-Updated-14042018.pdf){.file-link}.
 - Leidmedien (Sozialhelden): [Begriffe A–Z](https://leidmedien.de/begriffe/).
 - Kenny und andere (2016): [Which terms should be used to describe autism? Perspectives from the UK autism community](https://doi.org/10.1177/1362361315588200){lang=en}. <span lang="en">Autism</span> 20(4), 442–462.

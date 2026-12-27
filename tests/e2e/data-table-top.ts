@@ -6,17 +6,17 @@
  * right below them. Neither covers what has the focus, and whoever pages with the keyboard misses no row, but for
  * Safari's engine. In a low window nothing stays. Where the actions, together with a bar of the page, would take more
  * than a quarter of the window, only the heads stay. On a phone a line divides the actions from the rows, because the
- * heads are missing there. The message of an action without a choice
- * stands below the buttons, in view together with the pressed one, and moves none of them. Whoever sorts further down
- * gets the beginning of the table into view, below actions and heads, and a notice in the place of deleted rows comes
- * out from behind both. A link behind the table, out of sight until the Tab key reaches it, leads past all rows back to
- * the actions. No piece of a row shows beside the actions, above or below, while a wide table scrolls to the side. The
- * HTML that the page prints works with these scripts, and without JavaScript nothing stays in view. Chromium runs these
- * checks in data-table.e2e.spec.ts, the engines of Firefox and Safari in engines.e2e.spec.ts.
+ * heads are missing there. The message of an action without a choice stands below the buttons, in view together with the
+ * pressed one, and moves none of them, also with the first press on a page. Whoever sorts further down gets the beginning
+ * of the table into view, below actions and heads, and a notice in the place of deleted rows comes out from behind both.
+ * A link behind the table, out of sight until the Tab key reaches it, leads past all rows back to the actions. No piece
+ * of a row shows beside the actions, above or below, while a wide table scrolls to the side. The HTML that the page
+ * prints works with these scripts, and without JavaScript nothing stays in view. Chromium runs these checks in
+ * data-table.e2e.spec.ts, the engines of Firefox and Safari in engines.e2e.spec.ts.
  *
  * @module
  */
-import { expect, type Page } from '@playwright/test'
+import { type Browser, expect, type Page } from '@playwright/test'
 import {
   action,
   checkHiddenRows,
@@ -280,6 +280,41 @@ export async function checkTopMessage(page: Page): Promise<void> {
     await page.locator('.data-table-choice input').nth(20).check()
     await expect(message, `${where}: after a choice`).toBeHidden()
   }
+}
+
+/**
+ * Checks the first press on a page that no pointer has reached yet, while the actions stand further down in the window:
+ * no button moves, because the message pushes the rows down. Safari would hold a row in its place and push the buttons
+ * up, also while a script forbids that, unless something has scrolled right before (`setChoiceError()` on the page).
+ *
+ * @param browser - The browser.
+ * @param baseURL - The address of the manual.
+ */
+export async function checkTopFirstPress(browser: Browser, baseURL?: string): Promise<void> {
+  const moved: string[] = []
+  for (const [width, height] of [
+    [900, 700],
+    [390, 844],
+    [844, 390],
+  ]) {
+    const page = await browser.newPage({ baseURL, viewport: { width, height } })
+    const content = longTable({ actions: 2, hasActionsAtTop: true })
+    await openDataTable(page, { content, above: height })
+    const pressed = action(page)
+    await pressed.evaluate((button) =>
+      scrollBy({ top: button.getBoundingClientRect().top - 60, behavior: 'instant' }),
+    )
+    await standing(page)
+    const before = (await pressed.boundingBox())!
+    await page.mouse.click(before.x + before.width / 2, before.y + before.height / 2)
+    const message = page.locator('.data-table-actions .field-error')
+    await expect(message, `${width} × ${height} px`).toBeInViewport({ ratio: 0.98 })
+    await standing(page)
+    const by = Math.round((await pressed.boundingBox())!.y - before.y)
+    if (by) moved.push(`${width} × ${height} px: ${by} px`)
+    await page.close()
+  }
+  expect(moved, 'buttons that move with the first press on a page').toEqual([])
 }
 
 /**

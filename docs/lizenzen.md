@@ -19,7 +19,7 @@ Die <span lang="en">MIT-</span>Lizenz ist eine kurze, weit verbreitete Lizenz f�
 - die Codebeispiele in diesem Handbuch und der Code, mit dem es gebaut ist
 - die Skripte und Tests, mit denen wir das Design-System bauen und prüfen
 
-Du darfst diese Teile verwenden, verändern und weitergeben, auch in Produkten, die Geld kosten. Liefere dabei den [Lizenzhinweis](https://github.com/digitale-barrierefreiheit/design-system/blob/main/LICENSE) mit, die Datei `LICENSE`. Sie liegt in unserem Repository, der öffentlichen Ablage für die Dateien des Design-Systems auf GitHub: [github.com/digitale-barrierefreiheit/design-system](https://github.com/digitale-barrierefreiheit/design-system).
+Du darfst diese Teile verwenden, verändern und weitergeben, auch in Produkten, die Geld kosten. Liefere dabei den [Lizenzhinweis](https://github.com/digitale-barrierefreiheit/design-system/blob/main/LICENSE) mit, die Datei `LICENSE`. Sie liegt in unserem Repository, der öffentlichen Ablage für die Dateien des Design-Systems auf GitHub: [github.com/<wbr>digitale-barrierefreiheit/<wbr>design-system](https://github.com/digitale-barrierefreiheit/design-system).
 
 ## Texte und Bilder: <span lang="en">CC&nbsp;BY</span>&nbsp;4.0 {#texte-und-bilder}
 

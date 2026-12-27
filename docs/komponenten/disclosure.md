@@ -89,7 +89,7 @@ Auf Papier kann niemand klicken. Deshalb druckt der Browser auch einen geschloss
 | Taste | Wirkung |
 | --- | --- |
 | Tabulatortaste | Fokus auf den Titel, danach auf den nächsten Link oder das nächste Bedienelement. Die Taste überspringt, was in einem geschlossenen Bereich steht. |
-| Eingabetaste oder Leertaste | Öffnet den Bereich oder schließt ihn. Der Fokus bleibt auf dem Titel. |
+| Eingabetaste oder Leertaste | Öffnet den Bereich oder schließt ihn. Der Fokus bleibt auf dem Titel. Hält jemand die Eingabetaste gedrückt, zählt nur der erste Druck (siehe [Gedrückte Eingabetaste](#gedruckte-eingabetaste)). |
 
 - Ein Klick oder Fingertipp auf den Titel öffnet den Bereich und schließt ihn wieder. Von selbst schließt er sich nie. Nur in einem Accordion schließt er sich normalerweise, sobald man dort einen anderen Bereich öffnet. Die Escape-Taste und ein Klick an eine andere Stelle ändern nichts.
 - Der Bereich ist sofort da, ohne Bewegung. Was darunter steht, rückt nach unten, und nichts wird verdeckt.
@@ -130,7 +130,7 @@ Der Titel ist eine Trefferfläche von mindestens 44&#8239;px Höhe (Erfolgskrite
 
 ### Angestrebte Erfolgskriterien
 
-WCAG&nbsp;2.2: 1.3.1 Info und Beziehungen, 1.4.1 Benutzung von Farbe, 1.4.6 Kontrast (erhöht), 1.4.10 Umfluss, 1.4.11 Nicht-Text-Kontrast, 1.4.12 Textabstand, 2.1.1 Tastatur, 2.4.6 Überschriften und Beschriftungen, 2.4.7 Fokus sichtbar, 2.4.13 Fokus-Aussehen, 2.5.3 Beschriftung im Namen, 2.5.5 Zielgröße (erweitert), 2.5.8 Zielgröße (Minimum), 3.2.2 Bei Eingabe, 4.1.2 Name, Rolle, Wert.
+WCAG&nbsp;2.2: 1.3.1 Info und Beziehungen, 1.4.1 Benutzung von Farbe, 1.4.6 Kontrast (erhöht), 1.4.10 Umfluss, 1.4.11 Nicht-Text-Kontrast, 1.4.12 Textabstand, 2.1.1 Tastatur, 2.3.1 Grenzwert von dreimaligem Blitzen oder weniger, 2.4.6 Überschriften und Beschriftungen, 2.4.7 Fokus sichtbar, 2.4.13 Fokus-Aussehen, 2.5.3 Beschriftung im Namen, 2.5.5 Zielgröße (erweitert), 2.5.8 Zielgröße (Minimum), 3.2.2 Bei Eingabe, 4.1.2 Name, Rolle, Wert.
 
 ## Inhaltliche Richtlinien
 
@@ -179,6 +179,22 @@ Die Klassen liegen im Paket `@digitale-barrierefreiheit/css`.
 - Gib dem Titel kein eigenes `display`. Mit `inline-block` sagte VoiceOver auf dem iPhone nicht zuverlässig, ob der Bereich offen ist, zuletzt gemeldet für iOS&nbsp;17.1.
 - Ein `role="button"` gehört nicht auf den Titel. Safari auf dem Mac verschwieg damit im Jahr 2022, ob der Bereich offen ist.
 
+### Gedrückte Eingabetaste
+
+Eine Disclosure öffnet sich ohne Skript. Ein kurzes Skript gehört trotzdem auf die Seite: Hält jemand die Eingabetaste gedrückt, öffnet und schließt der Browser den Bereich bis zu 30-mal in der Sekunde. Ist der Bereich hoch, flackert dabei ein großer Teil des Fensters. Bei manchen Menschen kann das einen epileptischen Anfall auslösen (Erfolgskriterium 2.3.1). Mit dem Skript zählt nur der erste Druck:
+
+```js
+// Wer die Eingabetaste gedrückt hält, öffnet oder schließt nur
+// einmal. Sonst flackert die Seite.
+document.addEventListener('keydown', (event) => {
+  const title = event.target.closest?.('summary')
+  if (event.key === 'Enter' && event.repeat && title)
+    event.preventDefault()
+})
+```
+
+Das Skript gilt für alles, was sich mit einem Titel öffnet und schließt, auch in einem [Accordion](/komponenten/accordion), einem [Tree](/komponenten/tree) und einer [Navigation](/komponenten/navigation).
+
 ## Schnittstelle: Vue und Nuxt
 
 Die Abschnitte zu Vue, Jetpack Compose und SwiftUI beschreiben nur die Schnittstelle. Die Umsetzung entsteht in der Komponentenbibliothek.
@@ -216,7 +232,7 @@ defineSlots<{
 | `default` | Slot | – | – | Was der Titel öffnet |
 | `title` | Slot | – | – | Der Titel, wenn er mehr als Text enthält, etwa ein Wort in einer anderen Sprache. Er ersetzt den Prop `title`. |
 
-Die Komponente rendert ein `<details>`. Sie funktioniert deshalb schon, bevor die Skripte der Seite geladen sind. Öffnet oder schließt der Browser den Bereich selbst, folgt das Model. Er öffnet ihn etwa bei einer Suche mit Strg+F und schließt ihn, wenn sich im selben Accordion ein anderer öffnet. Wechselt die Website ihre Seiten ohne Neuladen, öffnet der Browser bei einem Link nichts. Dann öffnet die Komponente den Bereich, dessen `id` in der Adresse steht.
+Die Komponente rendert ein `<details>`. Sie funktioniert deshalb schon, bevor die Skripte der Seite geladen sind. Öffnet oder schließt der Browser den Bereich selbst, folgt das Model. Er öffnet ihn etwa bei einer Suche mit Strg+F und schließt ihn, wenn sich im selben Accordion ein anderer öffnet. Wechselt die Website ihre Seiten ohne Neuladen, öffnet der Browser bei einem Link nichts. Dann öffnet die Komponente den Bereich, dessen `id` in der Adresse steht. Hält jemand die Eingabetaste gedrückt, zählt nur der erste Druck.
 
 ## Schnittstelle: Jetpack Compose
 

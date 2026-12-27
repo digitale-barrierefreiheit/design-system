@@ -113,7 +113,7 @@ Auf Papier kann niemand klicken. Deshalb druckt der Browser alle Zweige mit, auc
 | Taste | Wirkung |
 | --- | --- |
 | Tabulatortaste | Fokus auf den nächsten Titel oder Eintrag. Die Taste überspringt, was in einem geschlossenen Zweig liegt. |
-| Eingabetaste oder Leertaste auf einem Titel | Öffnet den Zweig oder schließt ihn. Der Fokus bleibt auf dem Titel. |
+| Eingabetaste oder Leertaste auf einem Titel | Öffnet den Zweig oder schließt ihn. Der Fokus bleibt auf dem Titel. Hält jemand die Eingabetaste gedrückt, zählt nur der erste Druck (siehe [Gedrückte Eingabetaste](/komponenten/disclosure#gedruckte-eingabetaste)). |
 | Eingabetaste auf einem Eintrag | Folgt dem Link. |
 
 - Ein Titel öffnet nur seinen Zweig, er ist nie zugleich ein Link. Hat ein Ordner eine eigene Seite, ist sie der erste Eintrag in seinem Zweig.
@@ -166,7 +166,7 @@ Die Linie ist blass, denn sie ist nur eine zusätzliche Hilfe: Was zu einem Tite
 
 ### Angestrebte Erfolgskriterien
 
-WCAG&nbsp;2.2: 1.3.1 Info und Beziehungen, 1.3.2 Bedeutungstragende Reihenfolge, 1.4.1 Benutzung von Farbe, 1.4.6 Kontrast (erhöht), 1.4.10 Umfluss, 1.4.11 Nicht-Text-Kontrast, 1.4.12 Textabstand, 2.1.1 Tastatur, 2.4.3 Fokus-Reihenfolge, 2.4.6 Überschriften und Beschriftungen, 2.4.7 Fokus sichtbar, 2.4.9 Linkzweck (reiner Link), 2.4.13 Fokus-Aussehen, 2.5.5 Zielgröße (erweitert), 2.5.8 Zielgröße (Minimum), 4.1.2 Name, Rolle, Wert.
+WCAG&nbsp;2.2: 1.3.1 Info und Beziehungen, 1.3.2 Bedeutungstragende Reihenfolge, 1.4.1 Benutzung von Farbe, 1.4.6 Kontrast (erhöht), 1.4.10 Umfluss, 1.4.11 Nicht-Text-Kontrast, 1.4.12 Textabstand, 2.1.1 Tastatur, 2.3.1 Grenzwert von dreimaligem Blitzen oder weniger, 2.4.3 Fokus-Reihenfolge, 2.4.6 Überschriften und Beschriftungen, 2.4.7 Fokus sichtbar, 2.4.9 Linkzweck (reiner Link), 2.4.13 Fokus-Aussehen, 2.5.5 Zielgröße (erweitert), 2.5.8 Zielgröße (Minimum), 4.1.2 Name, Rolle, Wert.
 
 ## Inhaltliche Richtlinien
 
@@ -308,7 +308,7 @@ defineSlots<{ default(): unknown }>()
 | `signInRequired` | Prop des Eintrags | `boolean` | `false` | Macht den Eintrag zum Link in einen geschützten Bereich, wie bei `DbfLink`. |
 | `default` | Slot aller Teile | – | – | Beim Tree und beim Zweig die Zweige und Einträge, beim Eintrag der Text |
 
-Die Komponenten setzen `aria-current="true"` auch auf die Titel der Zweige, in denen der aktuelle Eintrag liegt. Der Server liefert den Tree schon mit dem offenen Zweig aus. Der Tree funktioniert deshalb schon, bevor die Skripte geladen sind. Öffnet der Browser einen Zweig selbst, etwa bei einer Suche mit Strg+F, folgt das Model.
+Die Komponenten setzen `aria-current="true"` auch auf die Titel der Zweige, in denen der aktuelle Eintrag liegt. Der Server liefert den Tree schon mit dem offenen Zweig aus. Der Tree funktioniert deshalb schon, bevor die Skripte geladen sind. Öffnet der Browser einen Zweig selbst, etwa bei einer Suche mit Strg+F, folgt das Model. Hält jemand die Eingabetaste auf einem Titel gedrückt, zählt nur der erste Druck.
 
 Beim Entwickeln warnt die Komponente vor einer vierten Ebene.
 

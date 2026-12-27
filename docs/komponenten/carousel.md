@@ -495,11 +495,13 @@ function startCarousel(carousel) {
     setAvailable(forward, end < items.length)
   }
 
-  // Ruht die Liste, zählt wieder, was vorn steht.
+  // Ruht die Liste, zählt wieder, was vorn steht, aber nicht
+  // in dem Moment, in dem sie eine andere Breite bekommt.
   const settleAfter = (time) => {
     clearTimeout(rest)
     rest = setTimeout(() => {
       isGliding = false
+      if (list.clientWidth !== width) return
       now = nearest()
       show()
     }, time)

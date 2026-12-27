@@ -75,7 +75,7 @@ Was versteckt ist, wird seltener benutzt. Eine Untersuchung mit 179 Menschen hat
 
 Die Seiten eines Bereichs stehen untereinander. Hier steht der Balken vor den Wörtern, im Rand neben der Spalte. So beginnen alle Wörter auf einer Linie.
 
-Zwischentitel ordnen eine lange Liste. Mehr als zwei Ebenen hat eine Spalte nicht. Links zu noch tieferen Seiten stehen auf der Seite, zu der sie gehören.
+Zwischentitel ordnen eine lange Liste und zählen nicht als Ebene. Mehr als zwei Ebenen hat eine Spalte nicht. Links zu noch tieferen Seiten stehen auf der Seite, zu der sie gehören.
 
 Hat die Seite auch eine Navigation im Kopf, bekommt die Spalte kleine Schrift. So sieht man, welche Navigation durch die ganze Website führt.
 
@@ -86,9 +86,10 @@ Jede Navigation ist eine gegliederte Liste. Untermenüs, die sich beim Darüberf
 <figure class="example"><div class="example-stage"><div class="demo-columns"><div class="demo-column"><nav class="navigation" aria-label="Beispiel: Kapitel in Gruppen, aktuelle Gruppe offen"><details class="navigation-group"><summary class="navigation-group-title">Marke</summary><ul class="navigation-list"><li><a href="/marke/logo">Logo</a></li><li><a href="/marke/farben">Farben</a></li><li><a href="/marke/typografie">Typografie</a></li></ul></details><details class="navigation-group" open><summary class="navigation-group-title" aria-current="true">Komponenten</summary><ul class="navigation-list"><li><a href="/komponenten/">Alle Komponenten</a></li><li><a href="/komponenten/link">Link</a></li><li><a href="/komponenten/navigation" aria-current="page">Navigation</a></li></ul></details><details class="navigation-group"><summary class="navigation-group-title">Digital</summary><ul class="navigation-list"><li><a href="/digital/bausteine">Bausteine</a></li><li><a href="/digital/tokens">Design-Tokens</a></li></ul></details></nav></div><div class="demo-column"><nav class="navigation" aria-label="Beispiel: Kapitel in Gruppen, aktuelle Gruppe geschlossen"><details class="navigation-group"><summary class="navigation-group-title">Marke</summary><ul class="navigation-list"><li><a href="/marke/logo">Logo</a></li><li><a href="/marke/farben">Farben</a></li><li><a href="/marke/typografie">Typografie</a></li></ul></details><details class="navigation-group"><summary class="navigation-group-title" aria-current="true">Komponenten</summary><ul class="navigation-list"><li><a href="/komponenten/">Alle Komponenten</a></li><li><a href="/komponenten/link">Link</a></li><li><a href="/komponenten/navigation" aria-current="page">Navigation</a></li></ul></details><details class="navigation-group"><summary class="navigation-group-title">Digital</summary><ul class="navigation-list"><li><a href="/digital/bausteine">Bausteine</a></li><li><a href="/digital/tokens">Design-Tokens</a></li></ul></details></nav></div></div></div><figcaption class="example-caption">Zweimal dieselbe Navigation. Ist die Gruppe mit der aktuellen Seite geschlossen, trägt ihr Titel den Balken.</figcaption></figure>
 
 - Ein Titel öffnet entweder seine Gruppe, oder er ist ein Link, nie beides. Denn Menschen tippen mal auf die Wörter, mal auf den Winkel und erwarten beide Male dasselbe. In einer Untersuchung trafen 29&#8239;% der Fingertipps die Wörter, obwohl daneben ein Winkel stand.
-- Gibt es zu einer Gruppe eine eigene Seite, ist diese der erste Eintrag der Gruppe. Dort trägt sie einen eigenen Namen, etwa „Alle Komponenten“. Stünde in jeder Gruppe „Übersicht“, hätten Links zu verschiedenen Seiten denselben Namen.
+- Gibt es zu einer Gruppe eine eigene Seite, ist diese der erste Eintrag der Gruppe. Dort trägt sie einen eigenen Namen, im Beispiel „Alle Komponenten“. Stünde in jeder Gruppe „Übersicht“, hätten Links zu verschiedenen Seiten denselben Namen.
+- Eine Seite, die zu keiner der Gruppen gehört, steht als einzelner Link in derselben Spalte, zum Beispiel die Startseite.
 - Die Gruppe mit der aktuellen Seite ist offen, wenn die Seite lädt. Schließt man diese Gruppe, trägt ihr Titel den Balken.
-- Mehrere Gruppen dürfen gleichzeitig offen sein. Anders als in einem Accordion schließt sich keine von selbst. So bleibt die Gruppe mit der aktuellen Seite offen, auch wenn man eine andere öffnet.
+- Mehrere Gruppen dürfen gleichzeitig offen sein. Anders als in einem Accordion schließt sich keine, wenn man eine andere öffnet. So bleibt die Gruppe mit der aktuellen Seite offen.
 - Der Winkel steht direkt hinter dem letzten Wort, nie am Ende der Zeile.
 - Der Titel einer Gruppe steht in Semibold, wie jeder Titel, der etwas aufklappt. So unterscheidet er sich von den Einträgen darunter.
 - Gruppen stehen nur in einer Spalte, nie in einer Zeile. In einer Zeile müssten sie sich über die Seite legen, und das wäre ein Ausklappmenü.
@@ -120,7 +121,8 @@ Der Sprunglink ist der erste Link jeder Seite. Er führt an Kopf und Navigation 
 | Schrift | 18&#8239;px, kleine Schrift 16&#8239;px |
 | Balken | 4&#8239;px stark. In einer Zeile wächst er mit der Schrift, wie die Unterstreichung eines Links. Dort liegt er 14&#8239;px unter der Linie, auf der die Buchstaben stehen. Auf beiden Seiten ragt er 12&#8239;px über die Wörter hinaus, in Fenstern unter 20&#8239;rem Breite 4&#8239;px. |
 | Platz im Rand vor einer Spalte | mindestens 20&#8239;px, in Fenstern unter 20&#8239;rem Breite so viel wie am Rand der Seite. Der Balken ragt 12&#8239;px weit hinein, der Fokusrahmen 18&#8239;px. |
-| Titel einer Gruppe | so hoch und so breit wie ein Eintrag. Nach einer offenen Gruppe bleiben 16&#8239;px frei. |
+| Zwischentitel | 32&#8239;px Abstand zur Liste darüber, 8&#8239;px zur eigenen Liste. Der Zwischentitel steht in Großbuchstaben, nur in Fenstern unter 20&#8239;rem Breite nicht. Hat die Navigation auch Gruppen, trennt ihn dort eine feine Linie von der Liste darüber. |
+| Titel einer Gruppe | so hoch und so breit wie ein Eintrag. Nach einer offenen Gruppe bleiben 8&#8239;px frei. |
 | „Menü“ | 48&#8239;px hoch, mit geraden Ecken und einem Rahmen von 2&#8239;px |
 | Breite, ab der die Einträge eines Menüs und die Links im Fuß nebeneinanderstehen | 40&#8239;rem, also 640&#8239;px bei normaler Schrift |
 
@@ -159,19 +161,22 @@ Auf Papier fehlen Navigationen und Sprunglink. Nur die Beispiele dieser Seite we
 | Taste | Wirkung |
 | --- | --- |
 | Tabulatortaste | Fokus auf den nächsten Eintrag. Die Taste überspringt, was in einem geschlossenen Menü oder einer geschlossenen Gruppe steht. Safari auf dem Mac braucht für die Einträge eine [Einstellung für die Tabulatortaste](/komponenten/#web-tabulatortaste-in-safari-auf-dem-mac). |
-| Eingabetaste | Auf einem Eintrag folgt sie dem Link. Auf „Menü“ oder dem Titel einer Gruppe öffnet oder schließt sie das Menü oder die Gruppe. |
+| Eingabetaste | Auf einem Eintrag folgt sie dem Link. Auf „Menü“ oder dem Titel einer Gruppe öffnet oder schließt sie das Menü oder die Gruppe. Hält jemand die Eingabetaste dort gedrückt, zählt nur der erste Druck (siehe [Gedrückte Eingabetaste](/komponenten/disclosure#gedruckte-eingabetaste)). |
 | Leertaste | Auf „Menü“ oder dem Titel einer Gruppe öffnet oder schließt sie das Menü oder die Gruppe. |
 
 - Die Einträge haben auf jeder Seite dieselben Namen und dieselbe Reihenfolge, und die Navigation steht immer an derselben Stelle (Erfolgskriterium 3.2.3).
 - Ein offenes Menü bleibt offen, bis man es mit „Menü“ schließt oder eine andere Seite öffnet. Ein Klick daneben und die Escape-Taste ändern nichts, denn das Menü verdeckt nichts.
 - Nach dem Öffnen bleibt der Fokus auf „Menü“. Die Tabulatortaste führt dann zum ersten Eintrag.
 - Manche Websites tauschen beim Klick auf einen Link nur den Inhalt aus, statt die ganze Seite neu zu laden. Auch dort ist das Menü nach dem Klick wieder geschlossen. Der Fokus steht auf der Überschrift der neuen Seite. So lesen Screenreader die Überschrift vor, und die Tabulatortaste geht von dort weiter. Auch der Titel im Tab des Browsers wechselt (Erfolgskriterium 2.4.2).
-- „Zurück“ führt auf einer solchen Website an die Stelle, an der man war. War das Menü offen, ist es wieder offen, und der Fokus steht auf dem Link, dem man gefolgt ist.
+- Auf einer solchen Website ist nur die Gruppe mit der neuen Seite offen, wenn man das Menü wieder öffnet. Sonst würde das Menü mit jeder Seite länger. In einer Spalte neben dem Text bleiben offene Gruppen dagegen offen. Sonst würde der Link wegrutschen, den man gerade angeklickt hat.
+- Ein Doppelklick auf einen Link in der Spalte neben dem Text zählt auf einer solchen Website nur einmal. Sonst träfe der zweite Klick einen anderen Link, denn die neue Seite beginnt oben, und dort steht die Spalte tiefer, nämlich unter dem Kopf.
+- „Zurück“ führt auf einer solchen Website an die Stelle, an der man war. War das Menü offen, ist es wieder offen, und der Fokus steht auf dem Link, dem man gefolgt ist. Auch die Gruppen sind offen oder geschlossen wie vorher.
 - Führt ein Eintrag zu einem Abschnitt derselben Seite, bleibt das Menü offen. Sonst würde der Abschnitt beim Schließen nach oben rutschen.
+- Öffnet oder schließt man „Menü“ oder eine Gruppe, bleibt der Titel an seinem Platz, auch ganz am Ende der Spalte oder der Seite. Sonst träfe ein zweiter Klick auf dieselbe Stelle etwas anderes, zum Beispiel einen Link.
 - Wartet in einem Bereich etwas, zum Beispiel eine ungelesene Nachricht, steht hinter seinem Namen eine Zahl (siehe [Zahl in einem Badge](/komponenten/badge#zahl)).
 - „Auf dieser Seite“ markiert den Abschnitt, dessen Überschrift zuletzt im oberen Drittel des Fensters angekommen ist. Am Ende der Seite ist immer der letzte Abschnitt markiert.
 - Der Kopf scrollt mit der Seite weg. Bliebe er stehen, würde er auf einem stark vergrößerten Bildschirm viel verdecken, auch Links mit dem Fokus. Eine Spalte neben dem Text darf stehen bleiben. Ist sie höher als das Fenster, muss sie selbst scrollen. Sonst sieht man ihre letzten Einträge nicht, auch nicht den mit dem Fokus.
-- Eine Linie am oberen oder unteren Rand dieser Spalte zeigt, dass dort noch Einträge folgen. Der aktuelle Eintrag ist zu sehen, wenn die Seite lädt. Auch der Eintrag mit dem Fokus ist immer ganz zu sehen.
+- Eine Linie am oberen oder unteren Rand dieser Spalte zeigt, dass dort noch Einträge folgen. Der aktuelle Eintrag ist zu sehen, wenn die Seite lädt, möglichst mit seiner ganzen Gruppe. Auch der Eintrag mit dem Fokus ist immer ganz zu sehen.
 - Wird der Platz knapp, etwa weil jemand die Seite vergrößert oder ein Tablet dreht, verschwinden die Einträge wieder unter „Menü“. Der Text unter der Navigation verrutscht dabei nicht. Steht der Fokus gerade in der Navigation, bleibt sie offen. Sonst ginge er verloren.
 
 Wo die Spalte neben dem Text steht und ab welcher Fensterbreite, beschreiben wir später in einem Kapitel über Layouts.
@@ -219,7 +224,7 @@ In einer Spalte stoßen die Einträge aneinander, ohne die 8&#8239;px Abstand au
 
 ### Angestrebte Erfolgskriterien
 
-WCAG&nbsp;2.2: 1.3.1 Info und Beziehungen, 1.4.1 Benutzung von Farbe, 1.4.6 Kontrast (erhöht), 1.4.10 Umfluss, 1.4.11 Nicht-Text-Kontrast, 1.4.12 Textabstand, 2.1.1 Tastatur, 2.4.1 Blöcke umgehen, 2.4.2 Seite mit Titel versehen, 2.4.3 Fokus-Reihenfolge, 2.4.5 Verschiedene Methoden, 2.4.7 Fokus sichtbar, 2.4.8 Position, 2.4.9 Linkzweck (reiner Link), 2.4.12 Fokus nicht verdeckt (erweitert), 2.4.13 Fokus-Aussehen, 2.5.3 Beschriftung im Namen, 2.5.5 Zielgröße (erweitert), 2.5.8 Zielgröße (Minimum), 3.2.3 Konsistente Navigation, 3.2.4 Konsistente Erkennung, 4.1.2 Name, Rolle, Wert.
+WCAG&nbsp;2.2: 1.3.1 Info und Beziehungen, 1.4.1 Benutzung von Farbe, 1.4.6 Kontrast (erhöht), 1.4.10 Umfluss, 1.4.11 Nicht-Text-Kontrast, 1.4.12 Textabstand, 2.1.1 Tastatur, 2.3.1 Grenzwert von dreimaligem Blitzen oder weniger, 2.4.1 Blöcke umgehen, 2.4.2 Seite mit Titel versehen, 2.4.3 Fokus-Reihenfolge, 2.4.5 Verschiedene Methoden, 2.4.7 Fokus sichtbar, 2.4.8 Position, 2.4.9 Linkzweck (reiner Link), 2.4.12 Fokus nicht verdeckt (erweitert), 2.4.13 Fokus-Aussehen, 2.5.3 Beschriftung im Namen, 2.5.5 Zielgröße (erweitert), 2.5.8 Zielgröße (Minimum), 3.2.3 Konsistente Navigation, 3.2.4 Konsistente Erkennung, 4.1.2 Name, Rolle, Wert.
 
 ## Inhaltliche Richtlinien
 
@@ -253,7 +258,7 @@ Die Klassen liegen im Paket `@digitale-barrierefreiheit/css`.
 | `.navigation-title` | Auf einem Absatz über einer Liste: der Zwischentitel. Die Liste verweist mit `aria-labelledby` auf ihn. |
 | `.navigation-menu`, `.navigation-menu-title` | Auf `<details>` und `<summary>`: das Menü und sein Titel. In einer Zeile ist es ab 40&#8239;rem immer offen und hat keinen Titel. |
 | `data-has-room` | Auf dem `<details>` des Menüs, zusammen mit `open`: Ein Skript hat es geöffnet, weil der Platz für alle Einträge reicht. Reicht er nicht mehr, verbirgt das CSS die Einträge sofort. |
-| `.navigation-group`, `.navigation-group-title` | Auf `<details>` und `<summary>`: eine Gruppe zum Aufklappen und ihr Titel |
+| `.navigation-group`, `.navigation-group-title` | Auf `<details>` und `<summary>`: eine Gruppe zum Aufklappen und ihr Titel. Stehen neben den Gruppen auch einzelne Links, kommt alles in eine gemeinsame `.navigation-list`, jede Gruppe in ein eigenes `<li>`. |
 | `aria-current` | Auf dem Link: `page`, `true` oder `location`. Es zeichnet auch den Balken. Auf dem Titel einer Gruppe: `true`, wenn die aktuelle Seite darin liegt |
 | `.skip-link` | Auf dem ersten Link der Seite: der Sprunglink |
 
@@ -327,6 +332,25 @@ Eine Spalte mit Gruppen:
 </nav>
 ```
 
+Stehen neben den Gruppen auch einzelne Links, kommt im `<nav>` alles in eine gemeinsame Liste. Screenreader zählen dann Links und Gruppen zusammen. Im HTML sieht das so aus:
+
+```html
+<nav class="navigation" aria-label="Kapitel">
+  <ul class="navigation-list">
+    <li><a href="/">Startseite</a></li>
+    <li>
+      <details class="navigation-group">
+        <summary class="navigation-group-title">Marke</summary>
+        <ul class="navigation-list">
+          <li><a href="/marke/logo">Logo</a></li>
+          <li><a href="/marke/farben">Farben</a></li>
+        </ul>
+      </details>
+    </li>
+  </ul>
+</nav>
+```
+
 - Ein `<nav>` mit `.navigation-row` misst seine eigene Breite. Steht es in einer Flex-Zeile, etwa neben dem Logo, gibst du ihm dort den Rest der Zeile (siehe [Navigation neben dem Logo](#navigation-neben-dem-logo)).
 - Ein Menü in einer Spalte lässt sich in jeder Breite auf- und zuklappen. Soll es neben dem Text immer offen sein, nimmst du in deinem CSS `@apply navigation-menu-open`.
 - Soll eine Spalte neben dem Text stehen bleiben, nimmst du in deinem CSS `@apply navigation-beside` (siehe [Spalte, die stehen bleibt](#spalte-die-stehen-bleibt)).
@@ -370,12 +394,22 @@ Eine Spalte, die beim Scrollen neben dem Text stehen bleibt, bekommt in deinem C
 - Neben den Einträgen ist Platz für den Balken und den Fokusrahmen. Eine Spalte, die selbst scrollt, schneidet sonst beide ab.
 - Eine Linie am oberen oder unteren Rand zeigt, dass dort noch Einträge folgen.
 
-Passen nicht immer alle Einträge ins Fenster, etwa auf einem kleinen Bildschirm, brauchst du außerdem ein Skript. Es hat zwei Aufgaben:
+Passen nicht immer alle Einträge ins Fenster, etwa auf einem kleinen Bildschirm, brauchst du außerdem ein Skript. Es hat vier Aufgaben, bei einer Spalte mit Gruppen fünf:
 
-- Es zeigt den aktuellen Eintrag, wenn die Seite lädt. Oben auf der Seite beginnt die Spalte erst unter dem Kopf. Deshalb reicht sie unten über das Fenster hinaus, und ihre letzten Einträge lassen sich nicht ins Fenster scrollen. Das Skript misst, um wie viel die Spalte am Anfang der Seite tiefer steht als später beim Scrollen. Diesen Wert schreibt es in `--dbf-list-room`. So viel Platz bekommt die Spalte an ihrem Ende. Danach scrollt das Skript die Spalte zum aktuellen Eintrag. Die Seite bewegt sich dabei nicht.
-- Es sorgt dafür, dass der Eintrag mit dem Fokus ganz zu sehen ist. Firefox schneidet einen solchen Eintrag am Rand der Spalte sonst manchmal ab. Erreicht jemand mit der Tastatur einen Eintrag (`:focus-visible`), ruft das Skript für diesen Eintrag `scrollIntoView({ block: 'nearest' })` auf. Bei einem Klick scrollt das Skript die Spalte nicht. Sonst rutscht der Eintrag unter dem Mauszeiger weg, und der Klick geht verloren.
+- Es schafft am Ende der Spalte mehr Platz. Oben auf der Seite beginnt die Spalte erst unter dem Kopf. Deshalb reicht sie unten über das Fenster hinaus, und ihre letzten Einträge lassen sich nicht ins Fenster scrollen. Das Skript misst, um wie viel die Spalte am Anfang der Seite tiefer steht als später beim Scrollen. Diesen Wert schreibt es in `--dbf-list-room`.
+- Es scrollt die Spalte, wenn die Seite lädt, bis möglichst die ganze Gruppe mit dem aktuellen Eintrag zu sehen ist. Gehört der Eintrag zu keiner Gruppe, gilt das für seine ganze Liste. Dafür probiert es drei Stellen nacheinander: den Anfang der Spalte, den Zwischentitel der Liste und den Titel der Gruppe. Es nimmt die erste, bei der die ganze Gruppe ins Fenster passt. Ist die Gruppe dafür zu hoch, scrollt es weiter bis zum aktuellen Eintrag. Liegt der Mauszeiger auf der Spalte, scrollt das Skript sie nicht, solange der aktuelle Eintrag zu sehen ist. Die Seite selbst bewegt sich dabei nicht.
+- Es sorgt dafür, dass der Eintrag mit dem Fokus ganz zu sehen ist. Firefox schneidet einen solchen Eintrag am Rand der Spalte sonst manchmal ab. Erreicht jemand mit der Tastatur einen Eintrag (`:focus-visible`), ruft das Skript für diesen Eintrag `scrollIntoView({ block: 'nearest' })` auf. Bei einem Klick auf einen Link scrollt das Skript die Spalte nicht. Sonst rutscht der Eintrag unter dem Mauszeiger weg, und der Klick geht verloren.
+- Es gibt der Spalte `tabindex="-1"`, solange sie neben dem Text steht. Sonst hält die Tabulatortaste in Firefox auch an der Spalte selbst, weil die Spalte scrollt.
+- Es hält den angeklickten Titel einer Gruppe an seinem Platz.
 
-Steht um das `<nav>` noch ein Element, das so hoch ist wie der Text, gibst du diesem Element `overflow-anchor: none`. Sonst kann ein Link zu einem Abschnitt an der falschen Stelle enden.
+Zwei Dinge würden diesen Titel sonst bewegen:
+
+- Schließt jemand eine Gruppe am Ende der Spalte, wird der Inhalt der Spalte kürzer. Dann scrollt der Browser die Spalte ein Stück zurück, und alles rutscht nach unten. Deshalb merkt sich das Skript beim Klick, wie weit die Spalte gescrollt ist. Reicht der Inhalt danach nicht mehr so weit, erhöht es `--dbf-list-room` um die fehlende Höhe und scrollt die Spalte wieder an dieselbe Stelle. Beim nächsten Klick auf einen Titel setzt es `--dbf-list-room` zuerst auf den Wert aus der ersten Aufgabe zurück.
+- Am Ende der Seite schiebt der Fuß die Spalte nach oben, und zwar umso weiter, je höher sie ist. Öffnet oder schließt jemand dort eine Gruppe, würde der Titel wegrutschen. Deshalb lässt das Skript die Spalte nur so hoch werden, wie zwischen ihrer Oberkante und dem Fuß Platz ist. Wird sie niedriger, gleicht das Skript den Unterschied mit `margin-block-end` aus. Sobald jemand die Seite scrollt, nimmt es beides zurück.
+
+Dass sich die Höhe einer Gruppe geändert hat, meldet ein `ResizeObserver` auf jeder `.navigation-group`. Er tut das, bevor der Browser zeichnet. So sieht niemand, dass sich etwas bewegt.
+
+Manchmal steht um das `<nav>` noch ein Element, das so hoch ist wie der Text. Diesem Element gibst du `overflow-anchor: none`, solange die Spalte neben dem Text steht. Sonst kann ein Link zu einem Abschnitt an der falschen Stelle enden. In einem schmaleren Fenster lässt du die Angabe weg. Sonst klappt das Menü beim Öffnen nach oben aus dem Fenster hinaus, wenn der Kopf der Seite nicht mehr zu sehen ist.
 
 ### Skript für Websites ohne Vue
 
@@ -513,10 +547,10 @@ defineSlots<{ default?(): unknown }>()
 | `to` | Prop des Links und des Sprunglinks | `string` | – | Pflicht. Das Ziel: ein Pfad, eine Adresse oder ein Abschnitt, etwa `#inhalt` |
 | `current` | Prop des Links | `'page' \| 'area' \| 'section' \| 'none'` | – | Setzt `aria-current` auf `page`, `true` oder `location`; mit `none` fehlt es. Ohne Angabe erkennt die Komponente den aktuellen Eintrag selbst. |
 | `signInRequired` | Prop des Links | `boolean` | `false` | Macht den Eintrag zum Link in einen geschützten Bereich, wie bei [`DbfLink`](/komponenten/link#schnittstelle-vue-und-nuxt). |
-| `default` | Slot aller Teile | – | – | Die Listen, Gruppen oder Links. Beim Link und beim Sprunglink der Text. Ist er beim Sprunglink leer, steht dort „Zum Inhalt springen“. Als letzter Eintrag einer Liste darf auch ein `<li>` mit einem [`DbfCallToAction`](/komponenten/button#schnittstelle-vue-und-nuxt) stehen. |
+| `default` | Slot aller Teile | – | – | Die Listen, Gruppen oder Links. Beim Link und beim Sprunglink der Text. Ist er beim Sprunglink leer, steht dort „Zum Inhalt springen“. Als letzter Eintrag einer Liste darf auch ein `<li>` mit einem [`DbfCallToAction`](/komponenten/button#schnittstelle-vue-und-nuxt) stehen. Stehen in einer Liste Links und Gruppen, setzt du jede Gruppe in ein eigenes `<li>`. |
 | `children` | Slot des Links | – | – | Links eine Ebene tiefer, in einer eigenen Liste |
 
-`DbfNavigation` rendert ein `<nav>`, `DbfNavigationLink` ein `<li>` mit einem [`DbfLink`](/komponenten/link#schnittstelle-vue-und-nuxt). Der Server liefert die Navigation schon mit dem markierten Eintrag und der offenen Gruppe aus. So funktioniert sie, bevor die Skripte geladen sind.
+`DbfNavigation` rendert ein `<nav>`, `DbfNavigationLink` ein `<li>` mit einem [`DbfLink`](/komponenten/link#schnittstelle-vue-und-nuxt). Der Server liefert die Navigation schon mit dem markierten Eintrag und der offenen Gruppe aus. So funktioniert sie, bevor die Skripte geladen sind. Öffnet oder schließt jemand bis dahin eine Gruppe, bleibt sie auch danach so.
 
 Die Skripte sind Teil der Komponentenbibliothek. Sie tun Folgendes:
 
@@ -524,9 +558,11 @@ Die Skripte sind Teil der Komponentenbibliothek. Sie tun Folgendes:
 - Führen die Links zu Abschnitten der Seite, markieren die Skripte den Link zu dem Abschnitt, den man gerade liest.
 - Sie setzen `aria-current="true"` auch auf den Titel der Gruppe mit der aktuellen Seite.
 - Nach einem Seitenwechsel ohne Neuladen schließen sie das Menü und setzen den Fokus auf die `<h1>` der neuen Seite. Führt der Link zu einem Abschnitt der neuen Seite, steht der Fokus auf dessen Überschrift.
-- Nach „Zurück“ öffnen sie das Menü wieder, wenn es offen war, und setzen den Fokus auf den Link, dem man gefolgt ist. Ist dieser Link nicht im Fenster, bekommt die erste Überschrift im Fenster den Fokus. Ist auch keine Überschrift zu sehen, bekommt ihn der erste andere Text. Die Seite scrollt dabei nicht. Eine Spalte, die selbst scrollt, steht wieder da, wo man sie verlassen hat.
-- In einer Spalte, die neben dem Text stehen bleibt, sorgen sie dafür, dass der aktuelle Eintrag und der mit dem Fokus ganz zu sehen sind. Wie das geht, steht unter [Spalte, die stehen bleibt](#spalte-die-stehen-bleibt).
+- Im Menü öffnen sie nach einem Seitenwechsel ohne Neuladen die Gruppe mit der neuen Seite und schließen alle anderen. In einer Spalte neben dem Text bleiben offene Gruppen offen. Dort zählt ein Doppelklick auf einen Link nur einmal.
+- Nach „Zurück“ öffnen sie Menü und Gruppen wieder, soweit diese offen waren, und setzen den Fokus auf den Link, dem man gefolgt ist. Ist dieser Link nicht im Fenster, bekommt die erste Überschrift im Fenster den Fokus. Ist auch keine Überschrift zu sehen, bekommt ihn der erste andere Text. Die Seite scrollt dabei nicht. Eine Spalte, die selbst scrollt, steht wieder da, wo man sie verlassen hat.
+- In einer Spalte, die neben dem Text stehen bleibt, sorgen sie dafür, dass der aktuelle Eintrag und der mit dem Fokus ganz zu sehen sind. Den angeklickten Titel einer Gruppe halten sie an seinem Platz. Wie beides geht, steht unter [Spalte, die stehen bleibt](#spalte-die-stehen-bleibt).
 - Sie setzen `open` und `data-has-room`, solange eine breite Zeile die Einträge ohne „Menü“ zeigt. Wird die Zeile schmal, behalten sie den Fokus. Beides macht das Skript für [Websites ohne Vue](#skript-fur-websites-ohne-vue) ebenso.
+- Hält jemand die Eingabetaste auf „Menü“ oder dem Titel einer Gruppe gedrückt, zählt nur der erste Druck.
 
 Beim Entwickeln warnt die Komponente in drei Fällen:
 

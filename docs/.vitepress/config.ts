@@ -1206,11 +1206,21 @@ export default defineConfig({
 
       // Optical separators (D-030): authors write "Nutzer:innen" and "10.670"; the manual sets the
       // gender colon and the thousands separator as CSS-drawn characters that screen readers skip.
-      // Runs before text_join, so an escaped "\:" stays a literal colon; code is never touched.
+      // Runs before text_join, so an escaped "\:" stays a literal colon; code is never touched. A soft
+      // hyphen (`&shy;`) in a heading or a link becomes one that the CSS draws, or it would stay in their
+      // names (D-111); in running text it stays the character.
       md.core.ruler.before('text_join', 'optical-separators', (state) => {
-        for (const block of state.tokens) {
+        for (const [index, block] of state.tokens.entries()) {
           if (block.type !== 'inline' || !block.children) continue
+          let names = state.tokens[index - 1]?.type === 'heading_open' ? 1 : 0
           block.children = block.children.flatMap((token) => {
+            if (token.type === 'link_open') names++
+            else if (token.type === 'link_close') names--
+            if (names && token.type === 'text_special' && token.content === '\u00ad') {
+              const joint = new state.Token('html_inline', '', 0)
+              joint.content = '<span class="word-joint"></span>'
+              return [joint]
+            }
             if (token.type !== 'text') return [token]
             return splitSeparators(token.content).map(({ html, content }) => {
               const piece = new state.Token(html ? 'html_inline' : 'text', '', 0)

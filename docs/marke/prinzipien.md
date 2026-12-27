@@ -238,7 +238,7 @@ Zu den beliebigen Merkmalen gehören zum Beispiel Farbverläufe auf Buttons, Leu
 - W3C (2023): WCAG&nbsp;2.2, Erfolgskriterium 2.3.1 [Three Flashes or Below Threshold](https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html){lang=en}.
 - Leidmedien (Sozialhelden): [Begriffe A–Z](https://leidmedien.de/begriffe/).
 - Europäische Union (2024): [Verordnung (EU) 2024/1689 (KI-Verordnung)](https://eur-lex.europa.eu/eli/reg/2024/1689/oj/deu), Artikel 50 Absatz 4 und 5.
-- Europäische Kommission (2026): [Leitlinien zu den Transparenzpflichten nach Artikel 50 der KI-Verordnung](https://publications.europa.eu/resource/celex/52026XC06005), C/2026/6005.
+- Europäische Kommission (2026): [Leitlinien zu den Transparenz&shy;pflichten nach Artikel 50 der KI-Verordnung](https://publications.europa.eu/resource/celex/52026XC06005), C/2026/6005.
 - Mack und andere (2024): [„They only care to show us the wheelchair“: disability representation in text-to-image AI models](https://doi.org/10.1145/3613904.3642166){lang=en}. <span lang="en">Proceedings of the CHI Conference on Human Factors in Computing Systems</span>, 1–23.
 - Toolbox Barrierefreie Digitalisierung: [Bilder generieren mit KI](https://toolbox-barrierefrei.de/tools/bilder-generieren-mit-ki).
 - Charlton (1998): [Nothing About Us Without Us](https://www.ucpress.edu/books/nothing-about-us-without-us/paper){lang=en}.

@@ -413,6 +413,15 @@ function findInView(paragraph) {
   return place.map(Math.round).join()
 }
 
+// Wie weit alles gescrollt ist, worin das Ribbon steht
+function readRibbonScroll(ribbon) {
+  const scrolled = []
+  let part = ribbon
+  while ((part = part.parentElement))
+    scrolled.push([part, part.scrollLeft, part.scrollTop])
+  return scrolled
+}
+
 // Merkt sich eine Stelle im Text: ein Element, das den Fokus
 // hatte oder bekommen soll, den Absatz mitten im Fenster und
 // wie weit die Seite gescrollt ist.
@@ -426,15 +435,11 @@ function noteRibbonPlace(element) {
   )
   const isInText = middle !== text && text.contains(middle)
   const paragraph = isInText ? middle : null
-  const scrolled = []
-  let part = ribbon
-  while ((part = part.parentElement))
-    scrolled.push([part, part.scrollLeft, part.scrollTop])
   ribbonPlace = {
     element,
     paragraph,
     inView: paragraph && findInView(paragraph),
-    scrolled,
+    scrolled: readRibbonScroll(ribbon),
     current: text.querySelector('[aria-current]'),
   }
 }
@@ -453,29 +458,36 @@ document.addEventListener(
 // Führt an diese Stelle zurück oder, wenn noch niemand im
 // Text war, an dessen Anfang.
 function goToRibbonText() {
-  const { text } = findRibbon()
-  const place = ribbonPlace ?? { element: text, scrolled: [] }
+  const { ribbon, text } = findRibbon()
   // Hat ein Button inzwischen zu einer anderen Stelle
   // geführt, trägt sie das Attribut `aria-current`.
   const current = text.querySelector('[aria-current]')
-  const isElsewhere = current && current !== place.current
-  const element = isElsewhere ? current : place.element
+  const isElsewhere =
+    current && current !== ribbonPlace?.current
+  const place = isElsewhere ? undefined : ribbonPlace
+  const element = place?.element ?? current ?? text
+  const scrolled = place?.scrolled ?? readRibbonScroll(ribbon)
+  const scrollBack = () => {
+    for (const [part, left, top] of scrolled)
+      part.scrollTo({ left, top, behavior: 'instant' })
+  }
   element.focus({ preventScroll: true })
   // Ist dieses Element weg, bekommt der Text den Fokus.
   if (document.activeElement !== element)
     text.focus({ preventScroll: true })
-  if (!isElsewhere) {
-    for (const [part, left, top] of place.scrolled)
-      part.scrollTo({ left, top, behavior: 'instant' })
-    // Meistens steht dann alles wieder, wo es war.
-    const { paragraph, inView } = place
-    if (paragraph && findInView(paragraph) === inView) return
-  }
-  // Hat inzwischen jemand die Seite vergrößert oder ist der
-  // Text länger geworden, steht die Stelle nicht mehr im
-  // Fenster. Viele Texteditoren setzen die Schreibmarke erst
-  // nach einem Moment an ihren Platz.
+  scrollBack()
   setTimeout(() => {
+    if (!text.contains(document.activeElement)) return
+    // Scrollt die Seite gerade noch sanft, steht sie in
+    // Chrome und Edge erst beim zweiten Mal genau dort.
+    scrollBack()
+    // Meistens steht dann alles wieder, wo es war.
+    const { paragraph, inView } = place ?? {}
+    if (paragraph && findInView(paragraph) === inView) return
+    // Hat inzwischen jemand die Seite vergrößert oder ist
+    // der Text länger geworden, steht die Stelle nicht mehr
+    // im Fenster. Viele Texteditoren setzen die Schreibmarke
+    // erst nach einem Moment an ihren Platz.
     findRibbonPlace()?.scrollIntoView({
       block: 'nearest',
       inline: 'nearest',

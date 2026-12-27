@@ -14,7 +14,7 @@ Die Namen der Komponenten sind englisch, wie in vielen anderen Design-Systemen, 
 
 Der [Status](#status) sagt dir, wie verlässlich die Seite einer Komponente ist.
 
-### Anzeigekomponenten
+### Anzeige&shy;komponenten
 
 | Komponente | Status | Zweck |
 | --- | --- | --- |
@@ -34,7 +34,7 @@ Der [Status](#status) sagt dir, wie verlässlich die Seite einer Komponente ist.
 
 {.component-table}
 
-### Aktionskomponenten
+### Aktions&shy;komponenten
 
 | Komponente | Status | Zweck |
 | --- | --- | --- |
@@ -47,7 +47,7 @@ Der [Status](#status) sagt dir, wie verlässlich die Seite einer Komponente ist.
 
 {.component-table}
 
-### Eingabekomponenten
+### Eingabe&shy;komponenten
 
 | Komponente | Status | Zweck |
 | --- | --- | --- |
@@ -63,7 +63,7 @@ Der [Status](#status) sagt dir, wie verlässlich die Seite einer Komponente ist.
 
 {.component-table}
 
-### Zusammengesetzte Komponenten
+### Zusammen&shy;gesetzte Komponenten
 
 Diese Komponenten verbinden, was die anderen einzeln tun: Sie zeigen Inhalte, nehmen Eingaben auf und lösen Aktionen aus. Eine Tabelle, die du nur liest, gehört nicht dazu. Für sie gibt es einen Baustein: [Breite Tabellen](/digital/bausteine#breite-tabellen-table-scroll).
 
@@ -126,7 +126,7 @@ Schrift skaliert mit Dynamic Type, auch in den besonders großen Stufen. Jedes B
 
 <p><strong>Noch nicht geprüft.</strong> Wie sich die Einstellung „Getönt“ ab iOS&nbsp;26.1 und spätere iOS-Versionen auswirken, ist noch nicht geprüft.</p>
 
-## Aufbau jeder Komponentenseite
+## Aufbau jeder Komponenten&shy;seite
 
 Jede Komponentenseite hat denselben Aufbau. So findest du dich schnell zurecht, und nichts wird vergessen. Die ersten Abschnitte gelten für alle Plattformen, danach folgen die Schnittstellen je Technik.
 

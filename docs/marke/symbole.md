@@ -423,7 +423,7 @@ Unsere eigenen Symbole stehen unter der <span lang="en">MIT-</span>Lizenz, wie d
 - Harley (2014): [Icon Usability](https://www.nngroup.com/articles/icon-usability/){lang=en}. <span lang="en">Nielsen Norman Group</span>.
 - W3C (2021): [Making Content Usable for People with Cognitive and Learning Disabilities](https://www.w3.org/TR/coga-usable/){lang=en}.
 - W3C (2023): [WCAG 2.2](https://www.w3.org/TR/WCAG22/), Erfolgskriterien 1.1.1, 1.4.11, 1.4.13, 2.5.3, 2.5.5 und 3.2.4.
-- Bundesministerium der Justiz: [Barrierefreie-Informationstechnik-Verordnung (BITV 2.0), Anlage 2](https://www.gesetze-im-internet.de/bitv_2_0/anlage_2.html).
+- Bundesministerium der Justiz: [Barrierefreie-Informations&shy;technik-Verordnung (BITV 2.0), Anlage 2](https://www.gesetze-im-internet.de/bitv_2_0/anlage_2.html).
 - Roselli (2019, aktualisiert 2025): [aria-label Does Not Translate](https://adrianroselli.com/2019/11/aria-label-does-not-translate.html){lang=en}.
 - Gernsbacher und andere (2018): [Do puzzle pieces and autism puzzle piece logos evoke negative associations?](https://doi.org/10.1177/1362361317727125){lang=en} <span lang="en">Autism</span> 22(2), 118–125.
 - <span lang="en">Canadian Association of the Deaf</span> (2015): [Universal Symbols of Access](https://web.archive.org/web/2024/https://cad.ca/issues-positions/universal-symbols-of-access/){lang=en}, archivierte Fassung.

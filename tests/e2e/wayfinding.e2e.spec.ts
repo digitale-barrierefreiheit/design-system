@@ -456,13 +456,13 @@ test('the words of a column stand in line with the text around them, and those o
   const entry = await wordBox(group.locator('a').first(), 'first')
   expect(title.left).toBeCloseTo(text.left, 0)
   expect(entry.left - title.left).toBeCloseTo(16, 0)
-  // The measures of the page: the bar begins 12 px before the words, and 16 px follow an open group.
+  // The measures of the page: the bar begins 12 px before the words, and 8 px follow an open group.
   const [column] = await boxes(page, '.navigation-group[open] summary')
   expect(title.left - column.x).toBeCloseTo(12, 0)
   await page.locator('summary').first().click()
   const last = (await boxes(page, '.navigation-group:first-child a')).at(-1)!
   const next = (await boxes(page, '.navigation-group:last-child summary'))[0]
-  expect(next.y - last.y - last.height).toBeCloseTo(16, 0)
+  expect(next.y - last.y - last.height).toBeCloseTo(8, 0)
 })
 
 test('a closed group carries the bar of the current page inside it, an open one leaves it to the entry, and several stay open', async ({
@@ -668,6 +668,30 @@ test('on a phone with 200 % text, no word of a title or of an entry breaks betwe
     const words = '.navigation summary, .navigation a, .navigation-title, .disclosure-title'
     expect(await page.locator(words).count(), route).toBeGreaterThan(20)
     expect(await brokenWords(page, words), `${route} at ${width} px`).toEqual([])
+  }
+})
+
+test('a line above a title says where its list begins only in a narrow window with groups', async ({
+  page,
+}) => {
+  const list = (title: string, entry: string): string =>
+    `<p class="navigation-title">${title}</p><ul class="navigation-list"><li>${entry}</li></ul>`
+  const entry = '<a href="#below">Farben</a>'
+  const group =
+    '<details class="navigation-group"><summary class="navigation-group-title">Logo</summary></details>'
+  for (const [width, second, expected] of [
+    [300, group, ['0px', '1px']],
+    [300, entry, ['0px', '0px']],
+    [640, group, ['0px', '0px']],
+  ] as const) {
+    await page.setViewportSize({ width, height: 600 })
+    const lists = list('Marke', entry) + list('Digital', second)
+    await openWithStyles(page, room(`<nav class="navigation">${lists}</nav>`, 'auto'))
+    const lines = await page
+      .locator('.navigation-title')
+      .evaluateAll((titles) => titles.map((title) => getComputedStyle(title).borderBlockStartWidth))
+    const label = `${width} px wide, ${second === group ? 'with' : 'without'} groups`
+    expect(lines, label).toEqual(expected)
   }
 })
 

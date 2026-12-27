@@ -1,13 +1,15 @@
 /**
- * What the scripts of the manual do with its two navigations, the chapter navigation and „Auf dieser Seite“,
- * and what every engine does in a way of its own (docs/komponenten/navigation.md, D-084): after „Zurück“ the
- * page is as people left it, with the focus in the window even where the link that they had followed is not
- * known any more, also after a link of an example that the router leaves to the browser; a navigation that holds the focus stays open when the window gets narrow, one that folds
- * leaves the text in its place, the Tab key shows every entry of a list that scrolls on its own whole, with
- * its bar and its focus ring, and the lines at its edges leave no trace where no entries follow; and a section to
- * which a link from another website leads stays at the top of the window while the scripts of the page start, but a
- * reload keeps the place that somebody has reached below it. Chromium runs these checks in navigation.e2e.spec.ts, the
- * engines of Firefox and Safari in engines.e2e.spec.ts.
+ * What the scripts of the manual do with its two navigations, the chapter navigation and „Auf dieser Seite“, and what
+ * every engine does in a way of its own (docs/komponenten/navigation.md, D-084): after „Zurück“ the page is as people left
+ * it, with the focus in the window even where the link that they had followed is not known any more, also after a link of
+ * an example that the router leaves to the browser. A navigation that holds the focus stays open when the window gets
+ * narrow, one that folds leaves the text in its place. The Tab key shows every entry of a list that scrolls on its own
+ * whole, with its bar and its focus ring, and never stops at the list itself, and the lines at its edges leave no trace
+ * where no entries follow. A title that opens or closes a menu above the text keeps its place, also without JavaScript,
+ * and what people have opened before the scripts arrive stays open. A double click counts once. A section to which a link
+ * from another website leads stays at the top of the window while the scripts of the page start, but a reload keeps the
+ * place that somebody has reached below it. Chromium runs these checks in navigation.e2e.spec.ts, the engines of Firefox
+ * and Safari in engines.e2e.spec.ts.
  *
  * @module
  */
@@ -464,8 +466,9 @@ export async function checkPlaceWhenTurned(page: Page): Promise<void> {
 
 /**
  * Walks with the Tab key through both navigations beside the content, forwards and backwards, in a window so
- * low that both lists scroll on their own: each entry shows whole there, with its bar and its focus ring. The
- * list clips what lies outside its padding, also at its sides (`navigation-beside` in the CSS package).
+ * low that both lists scroll on their own: each entry shows whole there, with its bar and its focus ring, and no key
+ * stops at the list itself. The list clips what lies outside its padding, also at its sides (`navigation-beside` in the
+ * CSS package).
  *
  * @param page - A page.
  */
@@ -487,6 +490,12 @@ export async function checkWholeEntries(page: Page): Promise<void> {
       ['backwards', `Shift+${key}`, count - 1],
     ] as const) {
       await entries.nth(first).focus()
+      if (way === 'forwards') {
+        // Firefox makes every box that scrolls a stop, without a name.
+        await page.keyboard.press(`Shift+${key}`)
+        await expect(page.locator(`${column} > details`), `${column}: a stop`).not.toBeFocused()
+        await entries.nth(first).focus()
+      }
       for (let step = 0; step < count; step++) {
         const entry = await page.evaluate(async (column) => {
           for (let frame = 0; frame < 2; frame++) await new Promise(requestAnimationFrame)
@@ -554,6 +563,298 @@ export async function checkCutOffEntries(page: Page): Promise<void> {
         await page.mouse.up()
         await expect.poll(() => page.evaluate(() => location.href), label).toBe(href)
       }
+}
+
+/** What people see after they have opened or closed the area of a title. */
+interface Pressed {
+  /** How far the title has moved, in px. */
+  moved: number
+  /** How often the area has changed its height. */
+  changes: number
+  /** Whether the area is open now. */
+  open: boolean
+}
+
+/**
+ * Opens or closes the area of a title and measures how far it moves in the frames after that.
+ *
+ * @param title - The title of a menu.
+ * @param by - A click, or the Enter key.
+ */
+async function press(title: Locator, by: 'click' | 'Enter'): Promise<Pressed> {
+  const page = title.page()
+  if (by === 'Enter')
+    await title.evaluate((title: HTMLElement) => title.focus({ preventScroll: true }))
+  const box = (await title.boundingBox())!
+  // Watches before the press comes. An observer sees the layout of each frame right before the browser paints it, as
+  // people see it. In between a script would measure a layout that nobody sees.
+  const watcher = await title.evaluateHandle(async (title) => {
+    const start = title.getBoundingClientRect().top
+    const seen = { moved: 0, changes: -1 }
+    const look = (): void => {
+      seen.moved = Math.max(seen.moved, Math.abs(title.getBoundingClientRect().top - start))
+    }
+    let isReady = (): void => {}
+    const ready = new Promise<void>((done) => (isReady = done))
+    const observer = new ResizeObserver(() => {
+      look()
+      // An observer reports once as it begins.
+      seen.changes++
+      isReady()
+    })
+    observer.observe(title.parentElement!)
+    await ready
+    return { seen, look, observer }
+  })
+  if (by === 'Enter') await page.keyboard.press('Enter')
+  else await page.mouse.click(box.x + 40, box.y + box.height / 2)
+  return title.evaluate(async (title, { seen, look, observer }) => {
+    for (let frame = 0; frame < 8; frame++) {
+      await new Promise((done) => requestAnimationFrame(() => setTimeout(done)))
+      // Once the area has changed its height, nothing is left to do for the script of the page.
+      if (seen.changes > 0) look()
+    }
+    observer.disconnect()
+    return { ...seen, open: (title.parentElement as HTMLDetailsElement).open }
+  }, watcher)
+}
+
+/**
+ * Presses a title and checks that it opens or closes its area, once, and stays where it is.
+ *
+ * @param title - The title of a menu.
+ * @param label - What the message of the test says about it.
+ * @param by - A click, or the Enter key.
+ */
+async function expectInPlace(title: Locator, label: string, by: 'click' | 'Enter'): Promise<void> {
+  const before = await title.evaluate((title) => (title.parentElement as HTMLDetailsElement).open)
+  const { moved, changes, open } = await press(title, by)
+  expect(open, label).toBe(!before)
+  expect(changes, `${label}: heights of its area`).toBe(1)
+  expect(moved, `${label}: how far it has moved`).toBeLessThan(1)
+}
+
+/**
+ * Finds the titles that stand above the text in a narrow window: those of „Kapitel“ and of „Auf dieser Seite“.
+ *
+ * @param page - A page in a narrow window.
+ * @returns Both titles, the lower one first.
+ */
+const titlesAboveText = (page: Page): Locator[] =>
+  [1, 0].map((index) => page.locator('.navigation-menu-title').nth(index))
+
+/**
+ * Scrolls the page until a title stands at a place of the window.
+ *
+ * @param title - The title.
+ * @param place - How far below the upper edge of the window, in px.
+ */
+const scrollTo = (title: Locator, place: number): Promise<void> =>
+  title.evaluate((title, place) => {
+    const top = title.getBoundingClientRect().top + scrollY - place
+    window.scrollTo({ top, behavior: 'instant' })
+  }, place)
+
+/**
+ * Opens and closes „Kapitel“ and „Auf dieser Seite“ in windows so narrow that they stand above the text, with the logo in
+ * view and out of it: a title stays where it is. Browsers would hold the text below it otherwise, so that the list
+ * opened above the window, and its title was gone, with the focus of whoever had pressed the Enter key.
+ *
+ * @param page - A page.
+ */
+export async function checkTitlesAboveText(page: Page): Promise<void> {
+  for (const [width, height] of [
+    [390, 844],
+    [640, 512],
+    // „Kapitel“ stands beside the text here, „Auf dieser Seite“ above it.
+    [1100, 800],
+  ]) {
+    await page.setViewportSize({ width, height })
+    await page.goto('/komponenten/notice')
+    await settled(page)
+    for (const title of titlesAboveText(page)) {
+      if (!(await title.isVisible())) continue
+      const name = (await title.textContent())!.trim()
+      for (const [place, by, times] of [
+        [2, 'click'],
+        [2, 'Enter'],
+        [height / 2, 'click'],
+      ] as const)
+        for (const state of ['opened', 'closed']) {
+          await scrollTo(title, place)
+          await settled(page)
+          const label = `${width} px wide, „${name}“ at ${place} px, ${state} by ${by}`
+          await expectInPlace(title, label, by)
+        }
+    }
+  }
+  // Safari goes on holding what it has chosen before, also while a page forbids that. It chooses when something changes,
+  // such as a title under a pointer that arrives: so a list that a script had opened, as after „Zurück“, moved its title
+  // with the first click on a page, each time. Every try needs a page that no pointer has reached yet.
+  const browser = page.context().browser()!
+  const viewport = { width: 390, height: 844 }
+  const moved: string[] = []
+  for (const index of [0, 1, 0, 1]) {
+    const fresh = await browser.newPage({ baseURL: new URL(page.url()).origin, viewport })
+    await fresh.goto('/komponenten/notice')
+    await settled(fresh)
+    const title = titlesAboveText(fresh)[index]
+    await title.evaluate((title) => ((title.parentElement as HTMLDetailsElement).open = true))
+    await scrollTo(title, 2)
+    await settled(fresh)
+    const before = (await title.boundingBox())!
+    await fresh.mouse.click(before.x + 40, before.y + before.height / 2)
+    await fresh.waitForTimeout(80)
+    expect(await title.evaluate((title) => title.parentElement!.hasAttribute('open'))).toBe(false)
+    const by = Math.round((await title.boundingBox())!.y - before.y)
+    if (by) moved.push(`title ${index}: ${by} px`)
+    await fresh.close()
+  }
+  expect(moved, 'titles that close a list with the first click on a page').toEqual([])
+}
+
+/**
+ * Does the same without JavaScript, where the browser alone holds the title (`overflow-anchor` in manual.css).
+ *
+ * @param browser - The browser.
+ * @param baseURL - The address of the manual.
+ */
+export async function checkTitlesWithoutScript(browser: Browser, baseURL?: string): Promise<void> {
+  const viewport = { width: 390, height: 844 }
+  const page = await browser.newPage({ baseURL, viewport, javaScriptEnabled: false })
+  await page.goto('/komponenten/notice')
+  const isOpen = (title: Locator): Promise<boolean> =>
+    title.evaluate((title) => title.parentElement!.hasAttribute('open'))
+  for (const title of titlesAboveText(page))
+    for (const place of [2, 2, 400, 400]) {
+      await scrollTo(title, place)
+      await page.waitForTimeout(100)
+      const [before, wasOpen] = [(await title.boundingBox())!, await isOpen(title)]
+      await page.mouse.click(before.x + 40, before.y + before.height / 2)
+      await page.waitForTimeout(100)
+      const label = `„${(await title.textContent())!.trim()}“ at ${place} px`
+      expect(await isOpen(title), label).toBe(!wasOpen)
+      expect(Math.abs((await title.boundingBox())!.y - before.y), label).toBeLessThan(1)
+    }
+  await page.close()
+}
+
+/**
+ * Uses both menus of a phone before the scripts of the page have arrived: what people have opened stays open once they
+ * run, and the focus stays where it is.
+ *
+ * @param page - A page.
+ */
+export async function checkMenuBeforeScripts(page: Page): Promise<void> {
+  await page.setViewportSize({ width: 390, height: 900 })
+  for (const used of ['Kapitel', 'Auf dieser Seite']) {
+    let release = (): void => {}
+    const released = new Promise<void>((done) => (release = done))
+    await page.route(/\/assets\/.*\.js$/, async (route) => {
+      await released
+      await route.continue()
+    })
+    await page.goto('/komponenten/notice', { waitUntil: 'commit' })
+    await page.locator('.manual-footer').waitFor()
+    const menu = (name: string): Locator =>
+      page.locator(`nav[aria-label="${name}"] > .navigation-menu`)
+    await menu(used).locator('.navigation-menu-title').click()
+    const link = menu(used).getByRole('link').nth(3)
+    await link.focus()
+    release()
+    await expect(page.locator('.manual-header .color-scheme')).toHaveClass(/is-ready/)
+    await settled(page)
+    for (const name of ['Kapitel', 'Auf dieser Seite']) {
+      const label = `„${name}“, after somebody has opened „${used}“`
+      if (name === used) await expect(menu(name), label).toHaveAttribute('open')
+      else await expect(menu(name), label).not.toHaveAttribute('open')
+    }
+    await expect(link, `an entry of „${used}“`).toBeFocused()
+    await page.unroute(/\/assets\/.*\.js$/)
+  }
+}
+
+/**
+ * Clicks a link of the chapter navigation twice, at the top of a page and while people read. A new page begins at its top,
+ * where the column stands lower: the second click of a double click counted for another link there. The list itself stays
+ * where it is while the link is in view, or the second click would miss it at the top of a page, too.
+ *
+ * @param page - A page.
+ */
+export async function checkDoubleClick(page: Page): Promise<void> {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  const list = page.locator('.chapter-navigation .navigation-menu')
+  const heading = page.locator('main h1')
+  /** Names a link of the list that shows whole, counted from the last one. */
+  const linkInView = (index: number): Promise<string> =>
+    list.evaluate((list, index) => {
+      const bottom = Math.min(list.getBoundingClientRect().bottom, innerHeight)
+      const links = [...list.querySelectorAll('a')]
+      return links.filter((link) => link.getBoundingClientRect().bottom < bottom).at(index)!
+        .textContent!
+    }, index)
+  /**
+   * Clicks twice at one place, the second time a moment after the page has changed, or at once without a moment.
+   *
+   * @returns Whether the second click came within the half second in which the list answers none. The page itself takes the
+   *   time and waits: on a busy computer a test would come too late.
+   */
+  const clickTwice = async (x: number, y: number, pause: number): Promise<boolean> => {
+    const times = await page.evaluateHandle(() => {
+      const times = { changed: Infinity, clicked: 0 }
+      const heading = () => document.querySelector('main h1')?.textContent
+      const before = heading()
+      new MutationObserver(() => {
+        if (heading() !== before) times.changed = Math.min(times.changed, performance.now())
+      }).observe(document.body, { childList: true, characterData: true, subtree: true })
+      window.addEventListener('click', () => (times.clicked = performance.now()), true)
+      return times
+    })
+    await page.mouse.click(x, y)
+    if (pause)
+      await page.waitForFunction(([{ changed }, pause]) => performance.now() - changed >= pause, [
+        times,
+        pause,
+      ] as const)
+    await page.mouse.click(x, y)
+    return times.evaluate(({ changed, clicked }) => clicked - changed < 450)
+  }
+  for (const scrolled of [0, 900])
+    for (const pause of [0, 120, 300]) {
+      const label = `scrolled by ${scrolled} px, ${pause} ms`
+      let isInTime = false
+      for (let turn = 0; turn < 10 && !isInTime; turn++) {
+        await page.goto('/komponenten/notice')
+        await settled(page)
+        await page.evaluate((top) => window.scrollTo({ top, behavior: 'instant' }), scrolled)
+        await settled(page)
+        // At the top of a page the last one, for whose page the list used to move on. While people read, one in the middle:
+        // on the new page the list goes on below that place, so another link stands there.
+        const name = await linkInView(scrolled ? -8 : -1)
+        const link = list.getByRole('link', { name, exact: true })
+        const place = await list.evaluate((list) => list.scrollTop)
+        const { x, y, height } = (await link.boundingBox())!
+        isInTime = await clickTwice(x + 40, y + height / 2, pause)
+        if (!isInTime) continue
+        await page.waitForTimeout(600)
+        await expect(heading, label).toHaveText(name)
+        if (!scrolled) expect(await list.evaluate((list) => list.scrollTop), label).toBe(place)
+      }
+      expect(isInTime, `${label}, a second click in time`).toBe(true)
+    }
+  // Later a click counts again.
+  await list.getByRole('link', { name: 'Card' }).click()
+  await expect(heading).toHaveText('Card')
+  // A list that somebody has scrolled stays there, also in the middle of an entry.
+  const place = (): Promise<number> => list.evaluate((list) => list.scrollTop)
+  const before = await place()
+  await page.mouse.wheel(0, 70)
+  await expect.poll(place).toBe(before + 70)
+  await page.waitForTimeout(600)
+  await list.getByRole('link', { name: 'Tabs', exact: true }).click()
+  await expect(heading).toHaveText('Tabs')
+  await settled(page)
+  expect(await place(), 'a list that somebody has scrolled').toBe(before + 70)
 }
 
 /**

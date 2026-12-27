@@ -259,7 +259,7 @@ for (const engine of [chromium, firefox, webkit]) {
     test('the manual shows its chapters beside the content', async () => {
       await page.goto('/marke/farben')
       const chapters = page.getByRole('navigation', { name: 'Kapitel', exact: true })
-      await expect(chapters.locator('summary')).toBeVisible()
+      await expect(chapters.locator('.navigation-menu-title')).toBeVisible()
       await expect(chapters.getByRole('link', { name: 'Farben', exact: true })).toBeVisible()
     })
   })

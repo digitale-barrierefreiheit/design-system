@@ -40,6 +40,16 @@ Written on 2026-12-23 by the agent that builds the design system; all of it is p
   - What somebody has chosen counts until they have gone back up past the Tabs, not for ever.
   - `tests/e2e/tabs.ts` holds all these cases for the script that the page prints.
 
+Since 2026-12-27 (D-111, D-112; the pages of the Navigation and of the Disclosure say all of it):
+
+- **A held Enter key counts once** on every title that unfolds something: `DbfDisclosure`, `DbfAccordion`, `DbfTree`, the menu of `DbfNavigation` and `DbfNavigationGroup`. Browsers open and close a `<summary>` with every repetition of the key, and up to 2.2 times the area flashes that WCAG allows (2.3.1). The space bar needs nothing.
+- **`DbfNavigation` in a column beside the text:** it starts where people see the whole group of the current page, holds the title of a group under the pointer that clicks it, also near the end of a page, where the footer pushes the column up, and lets a double click on a link count once after a page change without a reload. Its box takes `tabindex="-1"` while it stands beside the text, because Firefox stops at every box that scrolls.
+- **What people open before the scripts arrive stays so.** A trial with groups in the list of the manual set them back, because Vue writes a bound `open` anew when it takes over the page of the server. Nothing to do in the library: `UnfoldingArea` guards against that already.
+- **`DbfNavigation` in a menu:** after such a change only the group of the new page is open. Beside the text open groups stay open. „Zurück“ shows the groups as people had left them; the notes about a page that somebody has left hold only the menu so far.
+- **A script that switches `overflow-anchor` off for one change scrolls by one pixel and back before.** The engine of Safari asks for that property only while it chooses what to hold, and goes on holding what it has chosen before until something scrolls (D-111, item 5; `research/data-components.md`). This holds for a menu above the text and, since D-099, for the message of a Data Table: `setChoiceError()` on its page has the two new lines. Without them the first press on an action above the rows pushes the buttons up by the height of the message, in Safari alone. A test finds that only on a page that no pointer has reached yet (`checkTopFirstPress()` in `tests/e2e/data-table-top.ts`).
+- **Links and groups in one list:** each `DbfNavigationGroup` stands in an `<li>` of its own then.
+- **`.word-joint`** in the name of a link, a button or a heading. A component that takes its name as a text could accept a soft hyphen in it and render this element in its place.
+
 ## 1 `DbfNotice` cannot know that an action came before it
 
 **Found.** After an action of the reader the page scrolls, first to the button or field, then to the notice. For a notice that appears by itself it does not (proposed, D-081). The component cannot tell the two apart, so it scrolls only inside a `DbfSwitch`. Everywhere else the app has to write the calls itself, as the form on the page of the Error Summary does. Where somebody forgets them, people on a phone do not see that something has failed.

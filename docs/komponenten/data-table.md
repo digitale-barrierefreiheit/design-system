@@ -475,8 +475,13 @@ addEventListener('hashchange', keepChosenRows)
 // Browser gleichen das durch Scrollen aus, Safari aber erst
 // beim nächsten Klick: Dann verrutschen die Zeilen unter dem
 // Finger. Deshalb schaltet das Skript den Ausgleich ab, bis
-// der Browser die Seite neu angeordnet hat.
+// der Browser die Seite neu angeordnet hat. Safari achtet
+// darauf nur, wenn kurz davor etwas gescrollt hat: Ein Pixel
+// hin und zurück genügt, und niemand sieht es.
 function setChoiceError(dataTable, ...messages) {
+  const { scrollY } = window
+  for (const top of [scrollY - 1, scrollY])
+    scrollTo({ top, behavior: 'instant' })
   const { style } = document.documentElement
   const region = dataTable.querySelector(
     '.data-table-actions [aria-live]',

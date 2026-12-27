@@ -1449,18 +1449,25 @@ function connectTextLinks(editor, bar) {
     form.querySelector('.button').textContent = action
     remove.hidden = !href
   }
+  // Wer eine neue Adresse einfügt, ersetzt damit die alte. Zu
+  // sehen ist ihr Anfang.
+  const markAddress = () => {
+    const { length } = adresse.value
+    adresse.setSelectionRange(0, length, 'backward')
+    adresse.scrollLeft = 0
+  }
   document.addEventListener(
     'click',
     ({ target }) => {
       if (!button.contains(target)) return
       prepare()
-      // Wer eine neue Adresse einfügt, ersetzt damit die
-      // alte. Zu sehen ist ihr Anfang.
-      setTimeout(() => {
-        const { length } = adresse.value
-        adresse.setSelectionRange(0, length, 'backward')
-        adresse.scrollLeft = 0
-      })
+      // Gleich nach dem Öffnen: Vorher vergisst es Safari, und
+      // später hat vielleicht schon jemand geschrieben.
+      adresse.addEventListener(
+        'focus',
+        () => queueMicrotask(markAddress),
+        { once: true },
+      )
     },
     true,
   )

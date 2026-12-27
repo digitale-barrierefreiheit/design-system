@@ -33,6 +33,7 @@ import {
   checkQuickClicks,
   checkRoomForControls,
   checkSaidPicture,
+  checkRestWhileTurning,
   checkTurn,
   listOf,
   openCarousel,
@@ -82,6 +83,9 @@ test('screen readers hear number and picture or title after a click', ({ page })
   checkSaidPicture(page))
 
 test('the content in front stays when somebody turns a phone', ({ page }) => checkTurn(page))
+
+test('a list that comes to rest while the phone turns keeps its content', ({ page }) =>
+  checkRestWhileTurning(page))
 
 test('pictures keep their format in every window, and beside words the next one shows', ({
   page,

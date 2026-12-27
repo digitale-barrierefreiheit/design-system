@@ -212,7 +212,7 @@ Wohin der Fokus zuerst geht, ist nicht immer gleich:
 - Ein Klick neben den Dialog schließt ihn nicht. So bleibt der Dialog offen, auch wenn jemandem die Hand zittert oder die Maus abrutscht.
 - Auf Android schließt in Chrome auch die Zurück-Geste den Dialog. Auf anderen Geräten führt „Zurück“ im Browser zur vorigen Seite.
 - Was jemand eingegeben hat, bleibt beim Schließen erhalten. Öffnet man den Dialog wieder, steht es noch da.
-- Nach dem Schließen ist der Fokus wieder auf dem Button, der den Dialog geöffnet hat. Gibt es diesen Button nicht mehr, etwa nach dem Löschen eines Eintrags in einer Liste, steht an seiner Stelle eine Notice. Dann geht der Fokus auf ihren Titel, wie beim [Rückgängigmachen](/komponenten/notice#rückgängig-machen).
+- Nach dem Schließen ist der Fokus wieder auf dem Button, der den Dialog geöffnet hat. Gibt es diesen Button nicht mehr, etwa nach dem Löschen eines Eintrags in einer Liste, steht an seiner Stelle eine Notice. Dann geht der Fokus auf ihren Titel, wie beim [Rückgängig&shy;machen](/komponenten/notice#rückgängig-machen).
 - Erscheint nach dem Schließen eine Notice auf der Seite, steht sie unter dem Button, der den Dialog geöffnet hat. Die Seite scrollt dann zu beiden (siehe [Zur Notice scrollen](/komponenten/notice#zur-notice-scrollen)).
 - Öffnet sich ein Dialog, schließt sich ein offenes Popover. Nach dem Dialog ist der Fokus dann auf dem Button des Popovers.
 - Die Seite hinter dem Dialog kann man nicht anklicken. Scrollen lässt sie sich in manchen Browsern trotzdem, etwa in Firefox.

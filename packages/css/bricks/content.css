@@ -32,6 +32,8 @@
  * - `.gender-colon`, `.thousands-separator`: optical separators drawn by CSS and hidden from
  *   assistive technology (the association's convention from its website, D-030), e.g.
  *   `Nutzer<span class="gender-colon"></span>innen` and `10<span class="thousands-separator"></span>670`.
+ * - `.word-joint`: where a long word may break in the name of a link, a button or a heading, between two of
+ *   its parts, e.g. `Anzeige<span class="word-joint"></span>komponenten`.
  */
 @layer components {
   /* The stripe stands in the padding before the words, not beside them in a flex box: that would
@@ -452,5 +454,13 @@
   .thousands-separator::before {
     content: '.';
     content: '.' / '';
+  }
+
+  /* A soft hyphen that CSS draws: it shows only where the word breaks. As a character of the text it would stay
+     in the name of a link or a button, where a braille display can show it and voice control may not recognize
+     the word (D-111). Browsers that cannot hide it do without it. */
+  .word-joint::before {
+    content: none;
+    content: '\00AD' / '';
   }
 }

@@ -123,7 +123,7 @@ Auf Papier sind alle Bereiche offen, und die Symbole fehlen. Welche Browser das 
 | Taste | Wirkung |
 | --- | --- |
 | Tabulatortaste | Fokus auf den nächsten Titel. Ist ein Bereich offen, kommen vorher seine Links und Bedienelemente. |
-| Eingabetaste oder Leertaste | Öffnet den Bereich oder schließt ihn. Der Fokus bleibt auf dem Titel. |
+| Eingabetaste oder Leertaste | Öffnet den Bereich oder schließt ihn. Der Fokus bleibt auf dem Titel. Hält jemand die Eingabetaste gedrückt, zählt nur der erste Druck (siehe [Gedrückte Eingabetaste](/komponenten/disclosure#gedruckte-eingabetaste)). |
 
 - Öffnet sich ein Bereich, schließt sich normalerweise der bisher offene (siehe [Ein offener Bereich oder mehrere](#ein-offener-bereich-oder-mehrere)).
 - Die Pfeiltasten springen nicht von Titel zu Titel. Mit ihnen scrollt man die Seite, und das soll auch in einem Accordion so bleiben.
@@ -169,7 +169,7 @@ Die Symbole haben auf den Bändern dieselben Kontraste wie bei einer Disclosure 
 
 ### Angestrebte Erfolgskriterien
 
-WCAG&nbsp;2.2: 1.3.1 Info und Beziehungen, 1.4.1 Benutzung von Farbe, 1.4.6 Kontrast (erhöht), 1.4.10 Umfluss, 1.4.11 Nicht-Text-Kontrast, 1.4.12 Textabstand, 2.1.1 Tastatur, 2.4.6 Überschriften und Beschriftungen, 2.4.7 Fokus sichtbar, 2.4.10 Abschnittsüberschriften, 2.4.13 Fokus-Aussehen, 2.5.3 Beschriftung im Namen, 2.5.5 Zielgröße (erweitert), 2.5.8 Zielgröße (Minimum), 3.2.2 Bei Eingabe, 4.1.2 Name, Rolle, Wert.
+WCAG&nbsp;2.2: 1.3.1 Info und Beziehungen, 1.4.1 Benutzung von Farbe, 1.4.6 Kontrast (erhöht), 1.4.10 Umfluss, 1.4.11 Nicht-Text-Kontrast, 1.4.12 Textabstand, 2.1.1 Tastatur, 2.3.1 Grenzwert von dreimaligem Blitzen oder weniger, 2.4.6 Überschriften und Beschriftungen, 2.4.7 Fokus sichtbar, 2.4.10 Abschnittsüberschriften, 2.4.13 Fokus-Aussehen, 2.5.3 Beschriftung im Namen, 2.5.5 Zielgröße (erweitert), 2.5.8 Zielgröße (Minimum), 3.2.2 Bei Eingabe, 4.1.2 Name, Rolle, Wert.
 
 ## Inhaltliche Richtlinien
 

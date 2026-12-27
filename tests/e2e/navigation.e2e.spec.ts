@@ -22,7 +22,7 @@
  * @module
  */
 import { expect, test, type Page } from '@playwright/test'
-import { checkCutOffEntries, checkEdgeLines, checkLastEntry, checkPlaceAfterReload, checkPlaceInSections, checkPlaceWhenTurned, checkReturn, checkReturnToExample, checkReturnWithoutLink, checkSectionAtStart, checkTwoQuickReturns, checkWholeEntries, checkWidthChange } from './manual-navigation'
+import { checkCutOffEntries, checkDoubleClick, checkEdgeLines, checkLastEntry, checkMenuBeforeScripts, checkPlaceAfterReload, checkPlaceInSections, checkPlaceWhenTurned, checkReturn, checkReturnToExample, checkReturnWithoutLink, checkSectionAtStart, checkTitlesAboveText, checkTitlesWithoutScript, checkTwoQuickReturns, checkWholeEntries, checkWidthChange } from './manual-navigation'
 import { setTextSize } from './reader-settings'
 import { ROUTES } from './routes'
 import { TEXTS } from '../../docs/.vitepress/theme/page-return'
@@ -150,24 +150,33 @@ test('the chapter navigation shows a line at an edge only while entries follow t
   // Scrolled so far that the navigation sticks: all of it is in the window.
   await page.evaluate(() => window.scrollTo({ top: 600, behavior: 'instant' }))
   await settled(page)
-  const line = 'var(--dbf-color-role-border-control)'
   const scrollTo = (position: 'start' | 'end') =>
     page.locator(CHAPTERS).evaluate((box, position) => {
       box.scrollTop = position === 'start' ? 0 : box.scrollHeight
     }, position)
   expect(await page.locator(CHAPTERS).evaluate((box) => box.scrollHeight > box.clientHeight + 40)).toBe(true)
 
-  // Where people have scrolled to, an edge may cut an entry, whose words then cover a part of the line.
-  await scrollTo('start')
-  const start = await edgeShares(page, CHAPTERS, line)
-  expect(start.top, 'line at the top before any entry is hidden').toBeLessThan(0.2)
-  expect(start.bottom, 'line at the bottom while entries follow').toBeGreaterThan(0.6)
+  // Contrast themes drop the gradients that draw both lines, unless the box asks for its own colors.
+  for (const [theme, line] of [
+    ['none', 'var(--dbf-color-role-border-control)'],
+    ['active', 'CanvasText'],
+  ] as const) {
+    await page.emulateMedia({ forcedColors: theme })
+    const label = (words: string): string => `${words}, forced colors: ${theme}`
+    // Chromium also lays a plate in the color of the page behind words there.
+    const least = theme === 'none' ? 0.6 : 0.4
+    // Where people have scrolled to, an edge may cut an entry, whose words then cover a part of the line.
+    await scrollTo('start')
+    const start = await edgeShares(page, CHAPTERS, line)
+    expect(start.top, label('line at the top before any entry is hidden')).toBeLessThan(0.2)
+    expect(start.bottom, label('line at the bottom while entries follow')).toBeGreaterThan(least)
 
-  // At the end only the room after the last entry follows, for the top of the page.
-  await scrollTo('end')
-  const end = await edgeShares(page, CHAPTERS, line)
-  expect(end.top, 'line at the top while entries lie above').toBeGreaterThan(0.6)
-  expect(end.bottom, 'line at the bottom after the last entry').toBeLessThan(0.2)
+    // At the end only the room after the last entry follows, for the top of the page.
+    await scrollTo('end')
+    const end = await edgeShares(page, CHAPTERS, line)
+    expect(end.top, label('line at the top while entries lie above')).toBeGreaterThan(least)
+    expect(end.bottom, label('line at the bottom after the last entry')).toBeLessThan(0.2)
+  }
 })
 
 test('„Auf dieser Seite“ shows a line at an edge only while entries follow there', async ({ page }) => {
@@ -313,14 +322,15 @@ test('the chapter navigation fits itself to fonts that arrive late and to a wind
   }
 })
 
-test('the chapter navigation starts at its first entry where the current page has room, whenever the fonts arrive', async ({
+test('the chapter navigation starts where people see the whole chapter of the current page, whenever the fonts arrive', async ({
   browser,
 }) => {
+  const starts = new Set<string>()
   for (const [width, height] of [
     [1440, 900],
     [1280, 720],
   ]) {
-    for (const route of ['/marke/farben', '/komponenten/', '/komponenten/card', '/komponenten/toggle-button']) {
+    for (const route of ['/marke/farben', '/digital/latex', '/komponenten/card', '/komponenten/toggle-button', '/komponenten/tree']) {
       const places = []
       for (const late of [0, 300]) {
         const page = await browser.newPage({ viewport: { width, height } })
@@ -330,22 +340,44 @@ test('the chapter navigation starts at its first entry where the current page ha
         await settled(page)
         places.push(
           await page.locator(CHAPTERS).evaluate((box) => {
+            const { top, bottom } = box.getBoundingClientRect()
             const link = box.querySelector('[aria-current="page"]')!
-            const { bottom, height } = link.getBoundingClientRect()
-            // Without scrolling, the link and one more line fit into the window.
-            const fits = bottom + box.scrollTop + height <= window.innerHeight
-            return { fits, scrolled: Math.round(box.scrollTop) }
+            const chapter = link.closest('.navigation-list')!
+            const title = chapter.previousElementSibling!
+            const seen = (one: Element): boolean => {
+              const place = one.getBoundingClientRect()
+              return place.top >= top - 1 && place.bottom <= Math.min(bottom, window.innerHeight) + 1
+            }
+            const start = title.getBoundingClientRect().top
+            // With the room for the focus ring at both edges, 8 px each.
+            const fits = (bottom: number): boolean => bottom - start + 16 <= window.innerHeight - top
+            const { bottom: linkBottom, height } = link.getBoundingClientRect()
+            return {
+              start: !box.scrollTop ? 'list' : Math.abs(start - top - 8) < 2 ? 'chapter' : 'entry',
+              isWhole: [title, ...chapter.querySelectorAll('a')].every(seen),
+              hasRoom: fits(chapter.getBoundingClientRect().bottom),
+              // One more line shows that the list goes on.
+              linkHasRoom: fits(linkBottom + height),
+              isLinkInView: seen(link),
+            }
           }),
         )
         await page.close()
       }
       const name = `${route} at ${width} × ${height} px`
       expect(places[1], `${name}: late fonts as early ones`).toEqual(places[0])
-      if (places[0].fits) expect(places[0].scrolled, name).toBe(0)
-      else expect(places[0].scrolled, name).toBeGreaterThan(0)
+      const [{ start, isWhole, hasRoom, linkHasRoom, isLinkInView }] = places
+      starts.add(start)
+      expect(isLinkInView, `${name}: the link`).toBe(true)
+      expect(isWhole, `${name}: the whole chapter, where the window is high enough`).toBe(hasRoom)
+      if (!isWhole) expect(start, `${name}: its title first, where the link shows then`).toBe(linkHasRoom ? 'chapter' : 'entry')
     }
   }
+  expect([...starts].sort(), 'places at which the list starts').toEqual(['chapter', 'entry', 'list'])
 })
+
+test('a double click on a link of the chapter navigation leads to its page, and the list stays under the pointer', ({ page }) =>
+  checkDoubleClick(page))
 
 test('fonts that arrive late do not move the chapter navigation while people use it', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 700 })
@@ -372,7 +404,7 @@ test('without JavaScript, both navigations show their links, on narrow screens a
     ]) {
       const navigation = page.getByRole('navigation', { name, exact: true })
       const link = navigation.getByRole('link', { name: entry })
-      const title = navigation.locator('summary')
+      const title = navigation.locator('.navigation-menu-title')
       if (width === 1440) {
         await expect(title).toBeHidden()
       } else {
@@ -426,8 +458,8 @@ test('beside the content, CSS alone opens both navigations, and the script that 
       }),
     )
   for (const navigation of navigations) {
-    await expect(navigation.locator('details')).not.toHaveAttribute('open')
-    await expect(navigation.locator('summary')).toBeHidden()
+    await expect(navigation.locator('.navigation-menu')).not.toHaveAttribute('open')
+    await expect(navigation.locator('.navigation-menu-title')).toBeHidden()
     await expect(navigation.getByRole('link').first()).toBeVisible()
     expect(await navigation.getByRole('link').count()).toBeGreaterThan(5)
   }
@@ -435,8 +467,8 @@ test('beside the content, CSS alone opens both navigations, and the script that 
   release()
   // Programs that check a page, such as axe, take the entries of a `<details>` without `open` for hidden.
   for (const navigation of navigations) {
-    await expect(navigation.locator('details')).toHaveAttribute('open')
-    await expect(navigation.locator('summary')).toBeHidden()
+    await expect(navigation.locator('.navigation-menu')).toHaveAttribute('open')
+    await expect(navigation.locator('.navigation-menu-title')).toBeHidden()
   }
   expect(await places()).toEqual(before)
   // The Tab key reaches the entries, and none of the hidden titles.
@@ -455,7 +487,7 @@ for (const width of [1440, 390]) {
     const outline = page.getByRole('navigation', { name: 'Auf dieser Seite', exact: true })
     if (width === 390) {
       await outline.locator('summary').click()
-      await chapters.locator('summary').click()
+      await chapters.locator('.navigation-menu-title').click()
     }
     await chapters.getByRole('link', { name: 'Farben' }).focus()
     await page.keyboard.press('Enter')
@@ -562,6 +594,26 @@ test('the Tab key shows every entry of a navigation that scrolls on its own whol
 test('a click on an entry that the edge of the window cuts off reaches its link', ({ page }) => checkCutOffEntries(page))
 
 test('the last entry of the chapters is in view on its own page', ({ page }) => checkLastEntry(page))
+
+test('the chapter „Komponenten“ lists what the overview shows, in its order and with the languages of the names', async ({ page }) => {
+  await page.goto('/komponenten/')
+  const [menu, overview] = await page.evaluate(() =>
+    ['.chapter-navigation a[href*="/komponenten/"]', 'main .component-table tbody tr > :first-child a'].map((links) =>
+      [...document.querySelectorAll(links)].map((link) =>
+        [link.textContent!.trim(), link.getAttribute('href'), link.getAttribute('lang')].join(' '),
+      ),
+    ),
+  )
+  expect(menu.shift()).toMatch(/^Alle Komponenten /)
+  expect(menu).toEqual(overview)
+  expect(menu.length).toBeGreaterThan(30)
+})
+
+test('on narrow screens a title that opens or closes its list stays in its place, wherever the page is scrolled to', ({ page }) => checkTitlesAboveText(page))
+
+test('without JavaScript, too, a title above the text stays in its place', ({ browser, baseURL }) => checkTitlesWithoutScript(browser, baseURL))
+
+test('a menu that people open before the scripts of the page arrive stays open, with the focus in it', ({ page }) => checkMenuBeforeScripts(page))
 
 test('a page opened by its address leaves the focus where the browser puts it', async ({ page }) => {
   await page.goto('/komponenten/button')

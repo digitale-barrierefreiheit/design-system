@@ -125,7 +125,7 @@ PowerPoint kann beim Vortrag Untertitel zeigen. Ein Programm im Internet schreib
 - Was im unteren Achtel einer Folie steht, sagst du deshalb auch. In unseren Layouts stehen dort nur die Foliennummer und der Name des Vereins. Nur ein großes Bild reicht bis nach unten.
 - In einem Videogespräch nimmst du statt der Untertitel von PowerPoint die von Teams (siehe [Im Videogespräch](#im-videogesprach)).
 
-## Dolmetschen in Gebärdensprache
+## Dolmetschen in Gebärden&shy;sprache
 
 - Im Raum steht oder sitzt die Person, die dolmetscht, vorn zwischen dir und der Folie (siehe [Raum und Technik](#raum-und-technik)).
 - Liegt ihr Bild auf der Folie, etwa in einer Aufzeichnung, nimm das Layout [Platz für Gebärdensprache](/digital/praesentationen#platz-fur-gebardensprache).
@@ -154,7 +154,7 @@ PowerPoint kann beim Vortrag Untertitel zeigen. Ein Programm im Internet schreib
 
 - W3C (2022): [Making Events Accessible](https://www.w3.org/WAI/teach-advocate/accessible-presentations/){lang=en} – Mikrofon an der Kleidung, Höranlage, Licht auf dem Gesicht, Fachwörter, Fragen wiederholen, Pausen zu festen Zeiten, Folien vorher verschicken.
 - Bundesfachstelle Barrierefreiheit: [Checkliste barrierefreie Veranstaltungen <span class="file-link-details">(PDF, 1,4&#8239;MB)</span>](https://www.dbu.de/app/uploads/dbu-media-faqs-checkliste-barrierefreie-veranstaltung-bundesfachstelle-barrierefreiheit-1.pdf){.file-link} – Weg ohne Stufen, Toilette, Pult, Bedarf abfragen, Dolmetschen buchen, Technik.
-- Universität Göttingen (2020): [Handreichung zur Organisation des Gebärdendolmetschens <span class="file-link-details">(PDF, 618&#8239;KB)</span>](https://glad.uni-goettingen.de/de/handreichung+der+universit%c3%a4t+zur+organisation+des+geb%c3%a4rdendolmetschens+%28pdf%29/645960.html){.file-link} – drei Monate Vorlauf, Platz der Person im Raum.
+- Universität Göttingen (2020): [Handreichung zur Organisation des Gebärden&shy;dolmetschens <span class="file-link-details">(PDF, 618&#8239;KB)</span>](https://glad.uni-goettingen.de/de/handreichung+der+universit%c3%a4t+zur+organisation+des+geb%c3%a4rdendolmetschens+%28pdf%29/645960.html){.file-link} – drei Monate Vorlauf, Platz der Person im Raum.
 - Zentrum für Kultur und visuelle Kommunikation der Gehörlosen Berlin/Brandenburg (2023): [Gehörlosigkeit und Gebärdensprache <span class="file-link-details">(PDF, 468&#8239;KB)</span>](https://efre.brandenburg.de/sixcms/media.php/9/Handreichung_Geb%C3%A4rdensprache_2023.pdf){.file-link} – zwei Personen, wenn es länger als eine Stunde dauert; warum Schrift das Dolmetschen nicht ersetzt.
 - Peng und andere (2021): [Say It All: Feedback for Improving Non-Visual Presentation Accessibility](https://doi.org/10.1145/3411764.3445572){lang=en}. CHI 2021 – wie wenig von den Folien beschrieben wird.
 - Mack und andere (2024): [„It's like Goldilocks:“ Bespoke Slides for Fluctuating Audience Access Needs](https://doi.org/10.1145/3663548.3675640){lang=en}. ASSETS 2024 – 17 Menschen mit verschiedenen Einschränkungen: welche Folie gerade dran ist und was ihnen sonst hilft.

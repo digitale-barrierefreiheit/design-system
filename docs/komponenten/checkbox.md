@@ -611,7 +611,7 @@ Mehr zu Tokens und Farbrollen auf der Seite [Design-Tokens](/digital/tokens).
 - W3C (2026): [H71: Providing a description for groups of form controls using fieldset and legend elements](https://www.w3.org/WAI/WCAG22/Techniques/html/H71){lang=en}. Technik zu den WCAG.
 - W3C (2023): [Accessible Rich Internet Applications (WAI-ARIA) 1.2](https://www.w3.org/TR/wai-aria-1.2/#checkbox){lang=en}. Die Rolle `checkbox`.
 - Europäische Union (2016): [Verordnung (EU) 2016/679, Datenschutz-Grundverordnung](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32016R0679). Artikel&nbsp;7 Absatz&nbsp;4, Erwägungsgründe 32 und 43.
-- Digitale Barrierefreiheit e.V. (2026): [Datenschutzerklärung](https://digitale-barrierefreiheit.org/privacy-policy). Abschnitt „Mitgliedschaft“.
+- Digitale Barrierefreiheit e.V. (2026): [Datenschutz&shy;erklärung](https://digitale-barrierefreiheit.org/privacy-policy). Abschnitt „Mitgliedschaft“.
 - Google (2026): [Checkbox](https://developer.android.com/develop/ui/compose/components/checkbox){lang=en}. Jetpack Compose.
 - Apple (2024): [Toggles](https://developer.apple.com/design/human-interface-guidelines/toggles){lang=en}. <span lang="en">Human Interface Guidelines</span>.
 - Apple (2026): [Toggle](https://developer.apple.com/documentation/swiftui/toggle){lang=en}. SwiftUI.

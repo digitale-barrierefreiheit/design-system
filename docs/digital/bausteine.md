@@ -440,6 +440,21 @@ Steht so ein Zeichen in der Beschriftung eines Bedienelements, setzt du die ganz
 </button>
 ```
 
+### Trennstelle in langen Wörtern: `.word-joint` {#trennstelle-word-joint}
+
+Auf einem Smartphone mit doppelter Textgröße ist manches lange Wort breiter als der Bildschirm. Ohne Trennstelle bricht es zwischen zwei beliebigen Buchstaben um. Im Fließtext hilft ein weiches Trennzeichen (`&shy;`). In Links, Buttons und Überschriften setzt du stattdessen ein leeres `<span class="word-joint">` zwischen zwei Teile des Worts. Warum das so ist und was du vorher versuchst, steht unter [Silbentrennung am Bildschirm](/marke/typografie#silbentrennung-am-bildschirm).
+
+```html
+<h2>
+  Aufbau jeder
+  Komponenten<span class="word-joint"></span>seite
+</h2>
+```
+
+Das CSS zeichnet den Trennstrich nur, wenn das Wort an der Trennstelle umbricht. Im Namen des Elements steht der Trennstrich nie. Screenreader lesen diesen Namen vor, und die Sprachsteuerung muss ihn wiedererkennen. Steht das Wort in einem Button oder einem anderen Bedienelement, setzt du die ganze Beschriftung in ein weiteres `<span>`. Sonst rücken die beiden Teile auseinander, und Screenreader lesen zwei Wörter vor.
+
+In Links mitten im Text setzt du die Trennstelle sparsam, nur in Wörter, die auf einem Smartphone sonst nicht in eine Zeile passen. Denn der Browser trennt an einer Trennstelle auch in einem breiten Fenster, statt das ganze Wort in die nächste Zeile zu setzen.
+
 ### Breite Tabellen: `.table-scroll`, `.record-note`, `.record-link` {#breite-tabellen-table-scroll}
 
 Eine Tabelle, die breiter ist als der Bildschirm, darf die Seite nicht seitlich verschieben. Leg sie in `.table-scroll`: Dann scrollt nur die Tabelle, und eine Linie am Rand zeigt, dass dort noch Spalten folgen. Damit auch Tastaturnutzer:innen sie scrollen können, bekommt der Bereich `tabindex="0"`, die Rolle `region` und einen eindeutigen Namen. Passt die Tabelle ganz in den Bereich, entfernt das Skript am Ende dieses Abschnitts alle drei Angaben wieder. Sonst hielte die Tabulatortaste dort an, obwohl es nichts zu scrollen gibt.

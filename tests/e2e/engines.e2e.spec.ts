@@ -19,7 +19,7 @@
  * brings back what somebody has chosen; and Progress, whose bar each engine draws from parts of its own and whose
  * ring stops after five seconds; and a sentence for screen readers, which has to come a moment after the change,
  * because one engine reports all new words of one moment in an order of its own; and a Badge, whose underline, gap
- * and line each engine places on its own; and a Toolbar, whose groups and segments wrap by the width that each
+ * and line each engine places on its own; and the hyphen that CSS draws in a long word; and a Toolbar, whose groups and segments wrap by the width that each
  * engine gives their words and whose blocks share lines, which some engines round to whole pixels; and a Ribbon, whose names wrap by that width, too, and are open to their toolbar only
  * in the last row, and from which people come back to their place in a long text, which some engines lose; and a Rich
  * Text Editor, where each engine marks, writes, pastes and scrolls to the caret in ways of its own. On
@@ -121,6 +121,7 @@ import {
   checkBesideActions,
   checkPrintedTop,
   checkTopDeleted,
+  checkTopFirstPress,
   checkTopInView,
   checkTopLink,
   checkTopMessage,
@@ -134,6 +135,7 @@ import { checkActionsInToolbar, checkPrintedToolbar } from './data-table-toolbar
 import {
   checkCutOffEntries,
   checkEdgeLines,
+  checkMenuBeforeScripts,
   checkPlaceAfterReload,
   checkPlaceInSections,
   checkPlaceWhenTurned,
@@ -142,6 +144,8 @@ import {
   checkReturnToExample,
   checkReturnWithoutLink,
   checkSectionAtStart,
+  checkTitlesAboveText,
+  checkTitlesWithoutScript,
   checkTwoQuickReturns,
   checkWholeEntries,
   checkWidthChange,
@@ -164,6 +168,7 @@ import {
   checkRibbonPlaces,
   checkRibbonReturn,
   checkRibbonScript,
+  checkRibbonWhileGliding,
   checkRibbonWriting,
 } from './ribbon'
 import {
@@ -181,6 +186,7 @@ import {
   checkEditorHeldByKeys,
   checkEditorKinds,
   checkEditorLinks,
+  checkEditorHaste,
   checkEditorOldAddress,
   checkEditorLists,
   checkEditorNames,
@@ -276,6 +282,7 @@ import {
   checkQuickClicks,
   checkRoomForControls,
   checkSaidPicture,
+  checkRestWhileTurning,
   checkTurn,
 } from './carousel'
 import {
@@ -331,6 +338,7 @@ import {
   checkClosedAreaOnPaper,
   checkFocusInFoldingRow,
   checkFoldingRow,
+  checkHeldEnter,
   checkLinkIntoArea,
   checkPlaceBelowFoldingRow,
   checkSigns,
@@ -338,6 +346,7 @@ import {
   checkTitleStays,
   checkTitleStaysInBoxes,
 } from './unfolding'
+import { checkWordJoint } from './word-joint'
 
 for (const engine of [firefox, webkit]) {
   test.describe(engine.name(), () => {
@@ -561,6 +570,9 @@ for (const engine of [firefox, webkit]) {
     test('a row of a navigation that folds leaves the text below it in its place', () =>
       checkPlaceBelowFoldingRow(page))
 
+    test('a held Enter key opens or closes a title once, by the script that the page prints and in the manual', () =>
+      checkHeldEnter(page))
+
     test('a link that leads into a closed area opens it and shows its title', () =>
       checkLinkIntoArea(page))
 
@@ -626,6 +638,18 @@ for (const engine of [firefox, webkit]) {
 
     test('a click on an entry that the edge of the window cuts off reaches its link', () =>
       checkCutOffEntries(page))
+
+    test('on narrow screens a title that opens or closes its list stays in its place, wherever the page is scrolled to', () =>
+      checkTitlesAboveText(page))
+
+    test('without JavaScript, too, a title above the text stays in its place', ({ baseURL }) =>
+      checkTitlesWithoutScript(browser, baseURL))
+
+    test('a menu that people open before the scripts of the page arrive stays open, with the focus in it', () =>
+      checkMenuBeforeScripts(page))
+
+    test('a long word in a name breaks at its joint, with a hyphen that shows only there', () =>
+      checkWordJoint(page))
 
     test('the last entry of the chapters is in view on its own page', () => checkLastEntry(page))
 
@@ -850,6 +874,9 @@ for (const engine of [firefox, webkit]) {
         checkTopInView(page, table))
     test('the message of actions above the rows of a Data Table moves no button', () =>
       checkTopMessage(page))
+    test('the first press on actions above the rows of a Data Table moves no button', ({
+      baseURL,
+    }) => checkTopFirstPress(browser, baseURL))
     test('a Toolbar with the actions of a Data Table shows its message outside of itself and fills no button', () =>
       checkActionsInToolbar(page))
     test('the Toolbar of a Data Table works as the page prints it', () => checkPrintedToolbar(page))
@@ -989,6 +1016,8 @@ for (const engine of [firefox, webkit]) {
       checkRibbonScript(page))
     test('whoever comes back from the bar of a Ribbon finds their place in a long text', () =>
       checkRibbonLongText(page))
+    test('whoever comes back to that text at once finds it while the page still glides', () =>
+      checkRibbonWhileGliding(page))
     test('whoever comes back to that text finds it also where the text or the window has changed', () =>
       checkRibbonReturn(page))
     test('the keys of a Ribbon leave a dialog and all other combinations alone', () =>
@@ -1026,6 +1055,7 @@ for (const engine of [firefox, webkit]) {
     test('the dialog of an editor makes, changes and removes a link', () => checkEditorLinks(page))
     test('a new address of a link takes the place of the old one in an editor', () =>
       checkEditorOldAddress(page))
+    test('what somebody writes the moment the dialog opens stays', () => checkEditorHaste(page))
     test('an address that somebody types into the dialog of an editor is completed', () =>
       checkEditorAddresses(page))
     test('two editors share one dialog', () => checkTwoEditors(page))
@@ -1074,6 +1104,9 @@ for (const engine of [firefox, webkit]) {
     test('screen readers hear number and picture or title after a click', () =>
       checkSaidPicture(page))
     test('the content in front stays when somebody turns a phone', () => checkTurn(page))
+
+    test('a list that comes to rest while the phone turns keeps its content', () =>
+      checkRestWhileTurning(page))
     test('the pictures of a Carousel keep their format, and beside words the next one shows', () =>
       checkFormats(page))
     test('the Tab key brings a link of a caption or a Card into view', () =>

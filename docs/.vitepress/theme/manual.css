@@ -194,10 +194,24 @@
   /* While the text above changes its height, as when Inter arrives, a browser keeps what people read
      in its place: it holds on to the first element in the window. Beside the content that would be
      the column of a navigation, which does not move with the text, and in Chrome a link to a section
-     led up to 430 px too far. Neither navigation is that element. */
+     led up to 430 px too far. Neither navigation is that element, also not above the content, or the text
+     would lose its place while the window gets narrower. So a title that somebody clicks there keeps its
+     place by a script (`holdTitle()` in Layout.vue), and without one the browser holds it. */
   .chapter-navigation,
   .page-outline {
     overflow-anchor: none;
+  }
+
+  @media (scripting: none) and (width < 64rem) {
+    .chapter-navigation {
+      overflow-anchor: auto;
+    }
+  }
+
+  @media (scripting: none) and (width < 80rem) {
+    .page-outline {
+      overflow-anchor: auto;
+    }
   }
 
   /* Beside the content both end clearly above the line of the footer. */

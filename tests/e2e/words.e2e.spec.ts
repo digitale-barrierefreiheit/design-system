@@ -5,6 +5,8 @@
  * at 320 px, and at 640 px with 200 % text, which is as many rem wide. A spaced en dash never
  * starts a line, the name of a custom property never breaks between its leading hyphens, and a
  * punctuation mark after a link with a symbol stays on the line of the link wherever it fits there.
+ * On a phone with 200 % text, where many German words are wider than the screen, headings and links of
+ * the manual and the entries of its navigations break at a joint that CSS draws (`.word-joint`).
  * No button, label or kicker sets a word and an element inside it apart, such as the drawn colon of
  * „Nutzer:innen“.
  *
@@ -13,6 +15,7 @@
 import { expect, test, type Page } from '@playwright/test'
 import { setTextSize } from './reader-settings'
 import { ROUTES } from './routes'
+import { checkWordJoint } from './word-joint'
 
 test('no box sets the parts of its words apart', async ({ page }) => {
   // Buttons, checkboxes and segments lay out what they hold as flex boxes. Words beside an element
@@ -83,23 +86,25 @@ test('an element inside a word leaves no gap: in a kicker as it is, in a control
   }
 })
 
+/** Labels, headings, links in running text and lists, lead paragraphs and captions. */
+const WORDS =
+  'main :is(.button, .button-secondary, .button-quiet, .call-to-action, h1, h2, h3, h4, p > a, li > a, .lead, figcaption)'
+
 /**
  * Lists the words that break in the middle on the page.
  *
  * @param page - A page of the manual.
+ * @param selector - The elements whose words count.
  * @returns The broken words.
  */
-function brokenWords(page: Page): Promise<string[]> {
-  return page.evaluate(() => {
+function brokenWords(page: Page, selector = WORDS): Promise<string[]> {
+  return page.evaluate((selector) => {
     const found: string[] = []
-    // Labels, headings, links in running text and lists, lead paragraphs and captions.
-    const selector =
-      'main :is(.button, .button-secondary, .button-quiet, .call-to-action, h1, h2, h3, h4, p > a, li > a, .lead, figcaption)'
     for (const element of document.querySelectorAll(selector)) {
       const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT)
       for (let node = walker.nextNode(); node; node = walker.nextNode()) {
         const text = node.textContent ?? ''
-        // Parts between spaces, hyphens and soft hyphens: each must stay on one line. Neighbouring
+        // Parts between spaces, hyphens, dashes, slashes and soft hyphens: each must stay on one line. Neighbouring
         // letters are compared, because a part after a soft hyphen also reports the hyphen that
         // the browser draws at the end of the line before.
         const boxes = (index: number) => {
@@ -108,7 +113,7 @@ function brokenWords(page: Page): Promise<string[]> {
           range.setEnd(node!, index + 1)
           return [...range.getClientRects()].filter((rect) => rect.width > 0)
         }
-        const part = /[^\s\u00ad-]+/g
+        const part = /[^\s\u00ad/–-]+/g
         for (let match = part.exec(text); match; match = part.exec(text)) {
           for (let index = match.index + 1; index < match.index + match[0].length; index++) {
             const before = boxes(index - 1).at(-1)
@@ -122,7 +127,7 @@ function brokenWords(page: Page): Promise<string[]> {
       }
     }
     return found
-  })
+  }, selector)
 }
 
 for (const [width, textSize] of [
@@ -144,6 +149,38 @@ for (const [width, textSize] of [
     expect(failures, 'words broken in the middle').toEqual([])
   })
 }
+
+test('on phones with 200 % text, the words of headings, links and navigations break at a joint only', async ({
+  page,
+}) => {
+  // Not in the examples, which show the HTML that stands below them, and not in the address of a mail. The title of a
+  // page gets smaller on such a phone and has no joint (D-092): from 390 px on each of its words is whole.
+  const others =
+    ':is(h2, h3, h4, a:not([href^="mailto:"]), .navigation-title, .navigation-group-title, .navigation-menu-title)'
+  // Nobody may split a name of code or the number of a standard.
+  const isWhole = (word: string) => /\p{Ll}\p{Lu}|\p{Lu}{2}\p{Ll}|\d/u.test(word)
+  await setTextSize(page, 32)
+  const failures: string[] = []
+  for (const route of ROUTES) {
+    await page.goto(route)
+    await page.evaluate(async () => {
+      for (const closed of document.querySelectorAll<HTMLDetailsElement>('nav details')) closed.open = true
+      await document.fonts.ready
+    })
+    for (const [width, names] of [
+      [360, others],
+      [390, `:is(h1, ${others})`],
+    ] as const) {
+      await page.setViewportSize({ width, height: 844 })
+      const words = await brokenWords(page, `${names}:not(.example-stage *)`)
+      failures.push(...words.filter((word) => !isWhole(word)).map((word) => `${route} at ${width} px: ${word}`))
+    }
+  }
+  expect(failures, 'write &shy; between two parts of the word').toEqual([])
+})
+
+test('a long word in a name breaks at its joint, with a hyphen that shows only there', ({ page }) =>
+  checkWordJoint(page))
 
 test('neither a spaced en dash nor the points for words left out start a line', async ({ page }) => {
   // The build joins both to the word before them with a no-break space, in Markdown and in raw HTML

@@ -1602,6 +1602,37 @@ export async function checkEditorOldAddress(page: Page): Promise<void> {
   expect(await sentText(page)).toBe('<p>Ein <a href="https://www.w3.org/">Bild</a> sagt etwas.</p>')
 }
 
+/**
+ * Whoever writes at the very moment in which the dialog opens loses nothing, as programs do that write for people, or
+ * the browser of a slow device, where letters and scripts wait for each other: the script marks an old address, and
+ * never what stands there since.
+ *
+ * @param page - A page.
+ */
+export async function checkEditorHaste(page: Page): Promise<void> {
+  const address = page.getByRole('dialog').getByLabel(ADDRESS)
+  for (const [link, text] of [
+    ['a new link', '<p>Ein Bild sagt etwas.</p>'],
+    ['an old one', '<p>Ein <a href="https://old.example/">Bild</a> sagt etwas.</p>'],
+  ]) {
+    await openEditor(page, { text })
+    await clickInto(page, 'Bild')
+    for (const when of ['the first time', 'the second time']) {
+      await page.evaluate(async () => {
+        document.querySelector<HTMLElement>('.toolbar [data-command="link"]')!.click()
+        // Before any other task, also before a timer: a letter cannot come sooner.
+        await null
+        document.execCommand('insertText', false, 'https://new.exam')
+      })
+      await settled(page)
+      await page.keyboard.insertText('ple/')
+      await expect(address, `${link}, ${when}`).toHaveValue('https://new.example/')
+      await address.fill('')
+      await leaveLinkDialog(page)
+    }
+  }
+}
+
 /** What the script makes out of an address that somebody types, or `''` where it is none. */
 export const ADDRESSES: [typed: string, href: string][] = [
   ['https://w3.org/', 'https://w3.org/'],

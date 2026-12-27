@@ -6,7 +6,7 @@
  * narrow place, where the entry with the focus stays in view and the text below in its place; a link that
  * leads into a closed area, whose title then shows too, also where another area above closes; the title that
  * people click in an accordion, which stays in its place, also in a dialog or a column, while the page around
- * it does not move; and paper, which shows every area. Chromium runs
+ * it does not move; a held Enter key, which counts once; and paper, which shows every area. Chromium runs
  * these checks in disclosure.e2e.spec.ts and wayfinding.e2e.spec.ts, the engines of Firefox and Safari in
  * engines.e2e.spec.ts.
  *
@@ -14,7 +14,7 @@
  */
 import { expect, type Locator, type Page } from '@playwright/test'
 import { paintedSign, wordBox } from './painted-sign'
-import { openWithStyles, samples } from './samples'
+import { openWithStyles, samples, untilReady, untilScriptsHaveRun } from './samples'
 
 /**
  * Writes a disclosure with one paragraph.
@@ -496,6 +496,73 @@ export async function checkTitleStaysInBoxes(page: Page): Promise<void> {
       expect(after.hidden, `${name}: it moves no further`).toBe(before.hidden)
     }
   }
+}
+
+/**
+ * Holds the Enter key on every kind of title that opens and closes something. Browsers do so with every repetition of the
+ * key, up to 30 times a second, and much of the window flashes (2.3.1, D-112). With the script that the page of the
+ * Disclosure prints, the first press alone counts, and so it does everywhere in the manual, which runs this script itself.
+ *
+ * @param page - A page.
+ */
+export async function checkHeldEnter(page: Page): Promise<void> {
+  /** Holds a key on a title and counts how often that opens or closes. */
+  const changes = async (title: Locator, key = 'Enter'): Promise<number> => {
+    await title.focus()
+    const watcher = await title.evaluateHandle((title) => {
+      const seen = { count: 0 }
+      new MutationObserver((records) => (seen.count += records.length)).observe(
+        title.parentElement!,
+        { attributeFilter: ['open'] },
+      )
+      return seen
+    })
+    for (let press = 0; press < 30; press++) {
+      await page.keyboard.down(key)
+      await page.waitForTimeout(15)
+    }
+    await page.keyboard.up(key)
+    await page.waitForTimeout(100)
+    return watcher.evaluate(({ count }) => count)
+  }
+  await page.setViewportSize({ width: 390, height: 844 })
+  const [script] = samples('komponenten/disclosure', 'js')
+  const titles = ['disclosure', 'accordion', 'tree', 'navigation']
+    .flatMap((name) => samples(`komponenten/${name}`, 'html'))
+    .join('\n')
+  await openWithStyles(page, titles)
+  expect(
+    await changes(page.locator('summary').first()),
+    'without the script, so that this check would find a fault',
+  ).toBeGreaterThan(20)
+  expect(
+    await changes(page.locator('summary').first(), 'Space'),
+    'the space bar, which browsers answer when it is let go',
+  ).toBe(1)
+  await openWithStyles(page, `${titles}<script>${script}</script>`)
+  const kinds = new Set<string>()
+  for (const title of await page.locator('summary').all()) {
+    // Those of a closed branch or menu show only once somebody has opened that.
+    if (!(await title.isVisible())) continue
+    const name = (await title.getAttribute('class'))!
+    expect(await changes(title), `${name}: „${(await title.textContent())!.trim()}“`).toBe(1)
+    kinds.add(name)
+  }
+  expect([...kinds].sort()).toEqual([
+    'disclosure-title',
+    'navigation-group-title',
+    'navigation-menu-title',
+    'tree-title',
+  ])
+  await page.goto('/komponenten/disclosure')
+  await untilReady(page)
+  await untilScriptsHaveRun(page)
+  for (const title of [
+    '.chapter-navigation .navigation-menu-title',
+    '.page-outline .navigation-menu-title',
+    'main .example-stage:not([inert]) .disclosure-title',
+  ])
+    expect(await changes(page.locator(title).first()), `the manual: ${title}`).toBe(1)
 }
 
 /**

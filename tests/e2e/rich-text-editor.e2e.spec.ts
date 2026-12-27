@@ -34,6 +34,7 @@ import {
   checkEditorHeldByKeys,
   checkEditorKinds,
   checkEditorLinks,
+  checkEditorHaste,
   checkEditorOldAddress,
   checkEditorLists,
   checkEditorNames,
@@ -126,6 +127,8 @@ test('the dialog makes, changes and removes a link and says what is missing', ({
 
 test('a new address of a link takes the place of the old one', ({ page }) =>
   checkEditorOldAddress(page))
+
+test('what somebody writes the moment the dialog opens stays', ({ page }) => checkEditorHaste(page))
 
 test('an address that somebody types is completed, and only real ones count', ({ page }) =>
   checkEditorAddresses(page))

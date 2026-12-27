@@ -847,6 +847,72 @@ const scrolledTo = (page: Page) => () =>
   page.evaluate(() => [Math.round(scrollX), Math.round(scrollY)])
 
 /**
+ * Keys in quick succession on a page that scrolls smoothly. As long as it glides, Chrome and Edge add a part of its way to
+ * every jump of a script: whoever went to the bar and came straight back stood up to 190 px away from their line. The way
+ * back leads to the very place all the same – to the beginning of the text, to the place that people had left and to one
+ * to which a button has led –, and whoever goes to the bar again at once stays there.
+ *
+ * @param page - The page.
+ */
+export async function checkRibbonWhileGliding(page: Page): Promise<void> {
+  const setting = '<style>html { scroll-behavior: smooth }</style>'
+  const size = { width: 320, height: 256 }
+  const open = async () => partsOf(await openBetweenLinks(page, 'long reading', size, setting))
+  const scrolled = () => page.evaluate(() => Math.round(scrollY))
+  /** Goes to the text for the first time, the last key a moment after the others, and says where the page rests then. */
+  const beginAfter = async (pause: number) => {
+    const { text } = await open()
+    await page.getByRole('link', { name: 'Davor' }).focus()
+    await pressTab(page)
+    await pressTab(page)
+    await page.waitForTimeout(pause)
+    await page.keyboard.press('Escape')
+    await expect(text, `${pause} ms, at first`).toBeFocused()
+    await page.waitForTimeout(400)
+    return scrolled()
+  }
+  const beginning = await beginAfter(800)
+  expect(beginning).toBeGreaterThan(100)
+  for (const pause of [0, 20, 40])
+    expect(await beginAfter(pause), `${pause} ms, the beginning of the text`).toBe(beginning)
+
+  const { tabs, text } = await open()
+  for (const pause of [0, 60, 150]) {
+    await readThirtieth(text)
+    await page.waitForTimeout(100)
+    const before = await scrolled()
+    await page.keyboard.press('Alt+F10')
+    await page.waitForTimeout(pause)
+    await page.keyboard.press('Escape')
+    await expect(text, `${pause} ms, back`).toBeFocused()
+    await page.waitForTimeout(400)
+    expect(await scrolled(), `${pause} ms, the place that people had left`).toBe(before)
+  }
+
+  await page.keyboard.press('Alt+F10')
+  await page.waitForTimeout(150)
+  await text.evaluate((node) => {
+    const paragraph = node.children[29]
+    paragraph.setAttribute('tabindex', '-1')
+    paragraph.setAttribute('aria-current', 'true')
+  })
+  await page.keyboard.press('Escape')
+  await page.waitForTimeout(400)
+  expect(await isInView(text), 'the place to which a button has led').toBe(true)
+
+  await page.keyboard.press('Alt+F10')
+  await expect(tabs.first()).toBeFocused()
+  await page.waitForTimeout(800)
+  const above = await scrolled()
+  await page.keyboard.press('Escape')
+  await page.keyboard.press('Alt+F10')
+  await page.waitForTimeout(900)
+  await expect(tabs.first(), 'to the bar again at once').toBeFocused()
+  await expect(tabs.first(), 'to the bar again at once').toBeInViewport({ ratio: 1 })
+  expect(await scrolled(), 'to the bar again at once').toBeLessThan(above + 60)
+}
+
+/**
  * The way back into a long text where something is in the way of it. Whoever only reads never has the focus in the text,
  * and comes back to what they were reading. What had the focus can be hidden or written anew; then the text itself takes
  * it, in the same place. The window can have become narrower or the text longer meanwhile; then the place comes into view.

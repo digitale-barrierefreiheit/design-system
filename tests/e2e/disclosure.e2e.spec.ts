@@ -3,8 +3,8 @@
  * assistive technology gets for a title: that it opens something and whether it is open, with its words
  * alone as its name, and in an accordion the heading inside it. Every title that unfolds something, also in
  * a navigation, is laid out as a block, or VoiceOver on an iPhone says nothing about its state. A click,
- * Enter and the space bar open and close it, and nothing else does; what stands below moves down and stays
- * uncovered. The sign is painted right behind the last word, on its line, at every width and text size, and
+ * Enter and the space bar open and close it, a held Enter key once, and nothing else does; what stands below moves
+ * down and stays uncovered. The sign is painted right behind the last word, on its line, at every width and text size, and
  * points up while the area is open. The measures and contrasts that the pages state, on the page, on both
  * bands and in a notice. The pictures of a title under a pointer and with the focus like the real ones.
  * Contrast themes in the system colors, where a frame shows the pointer and leaves the focus its ring, and
@@ -24,6 +24,7 @@ import { setTextSize, TEXT_SPACING } from './reader-settings'
 import { ROUTES } from './routes'
 import { openWithStyles, samples } from './samples'
 import {
+  checkHeldEnter,
   checkLinkIntoArea,
   checkSigns,
   checkSignsAtEnd,
@@ -159,6 +160,10 @@ for (const textSize of [16, 32]) {
     })
   })
 }
+
+test('a held Enter key opens or closes a title once, by the script that the page prints and in the manual', ({
+  page,
+}) => checkHeldEnter(page))
 
 test('a link that leads into a closed area opens it and shows its title', ({ page }) =>
   checkLinkIntoArea(page))

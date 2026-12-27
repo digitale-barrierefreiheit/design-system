@@ -9,6 +9,7 @@
  */
 import { computed, nextTick, onBeforeMount, onMounted, onUnmounted, ref, watch } from 'vue'
 import { Content, useData, useRoute, useRouter, withBase } from 'vitepress'
+import countHeldKeyOnce from 'page-scripts:disclosure'
 import ColorSchemeSwitch from './components/ColorSchemeSwitch.vue'
 import { clearStatus, copyAsPlainCode, copyCode } from './code-copy'
 import { focusText, rememberPage, restorePage, setOpen, type FoldingNavigation } from './page-return'
@@ -131,10 +132,17 @@ function foldingNavigations(): FoldingNavigation[] {
   return all.filter((entry): entry is [HTMLDetailsElement, string] => !!entry[0])
 }
 
+/** What a navigation holds: names of chapters, and links. */
+const ENTRIES = '.navigation-title, .navigation-list a'
+
 /**
- * Keeps the link of the current page in view where the chapter navigation stands beside the
- * content (from 64 rem on) and is taller than the window, so that it scrolls on its own. Moves
- * only the navigation, never the page or the focus, and without animation.
+ * Shows where the current page belongs, where the chapter navigation stands beside the content (from
+ * 64 rem on) and is taller than the window, so that it scrolls on its own. It starts at its first entry
+ * if the whole chapter of the page is in view then, else at the title of that chapter. Where the chapter is
+ * higher than the window, the list goes on until the link stands in view with one more line. A list under
+ * the pointer stays where people have scrolled it while the link is in view, or the link would slip away
+ * that somebody has just clicked. Moves only the navigation, never the page or the focus, and without
+ * animation.
  *
  * At the top of a page the navigation begins below the header and reaches below the window by as
  * much as it begins lower than where it sticks, so that its last links could not scroll into the
@@ -147,6 +155,7 @@ function revealCurrentPage(): void {
   const box = navigation.value
   const column = box?.parentElement
   if (!box || !column || !window.matchMedia(CHAPTERS_BESIDE).matches) return
+  const place = box.scrollTop
   box.style.removeProperty('--dbf-list-height')
   const start = column.getBoundingClientRect().top + window.scrollY + parseFloat(getComputedStyle(column).paddingTop)
   const overhang = Math.max(0, start - parseFloat(getComputedStyle(box).top))
@@ -154,13 +163,34 @@ function revealCurrentPage(): void {
   const link = box.querySelector('[aria-current="page"]')
   if (link) {
     const shown = Math.min(box.clientHeight, window.innerHeight - start)
-    const item = link.getBoundingClientRect()
-    const itemStart = item.top - box.getBoundingClientRect().top + box.scrollTop
+    const placeOf = placesIn(box)
+    const current = placeOf(link)
+    const isInView = current.start > place - 1 && current.end < place + shown + 1
+    if (isInView && box.matches(':hover')) return showFrom(box, place)
+    const chapter = link.closest('.navigation-list')!
+    const title = placeOf(chapter.previousElementSibling!).start
+    const { end } = placeOf(chapter)
     // One more line of room, so that the next entry shows that the list goes on.
-    if (itemStart + 2 * item.height > box.scrollTop + shown) box.scrollTop = itemStart + 2 * item.height - shown
-    else if (itemStart - item.height < box.scrollTop) box.scrollTop = Math.max(0, itemStart - item.height)
+    const least = current.end + link.getBoundingClientRect().height - shown
+    box.scrollTop = [0, title].find((start) => end - start <= shown) ?? Math.max(title, least)
   }
   fitToEntries(box)
+}
+
+/**
+ * Tells where something stands in the list of a navigation that scrolls on its own, however far it is scrolled.
+ *
+ * @param box - The navigation.
+ * @returns Reads where an entry or a list of the navigation begins and ends, in px from the start of all, with the room
+ * for the focus ring of an entry at the edge of the box, which its padding holds.
+ */
+function placesIn(box: HTMLElement): (element: Element) => { start: number; end: number } {
+  const origin = box.getBoundingClientRect().top - box.scrollTop
+  const padding = parseFloat(getComputedStyle(box).paddingTop)
+  return (element) => {
+    const { top, bottom } = element.getBoundingClientRect()
+    return { start: top - origin - padding, end: bottom - origin + padding }
+  }
 }
 
 /**
@@ -174,34 +204,64 @@ function revealCurrentPage(): void {
  */
 function fitToEntries(box: HTMLElement): void {
   box.style.removeProperty('--dbf-list-height')
+  // Half a pixel of tolerance: browsers round the place of a list that has scrolled.
+  const next = [...box.querySelectorAll(ENTRIES)].map(placesIn(box)).find(({ start }) => start >= box.scrollTop - 0.5)
+  showFrom(box, box.scrollTop > 0 && next ? next.start : box.scrollTop)
+}
+
+/**
+ * Shows the list of a navigation from a place on, in a box that ends after the last entry that is whole, or as high as
+ * the window allows where the list ends before that.
+ *
+ * @param box - The navigation.
+ * @param from - How far the list is scrolled, in px.
+ */
+function showFrom(box: HTMLElement, from: number): void {
+  box.style.removeProperty('--dbf-list-height')
   const end = box.scrollHeight
   if (end <= box.clientHeight + 1) return
-  const origin = box.getBoundingClientRect().top - box.scrollTop
-  // The padding of the box holds the focus ring of an entry at its edge.
-  const padding = parseFloat(getComputedStyle(box).paddingTop)
-  const entries = [...box.querySelectorAll('.navigation-title, .navigation-list a')].map((entry) => {
-    const { top, bottom } = entry.getBoundingClientRect()
-    return { start: top - origin - padding, end: bottom - origin + padding }
-  })
-  // Half a pixel of tolerance: browsers round the place of a list that has scrolled.
-  const next = entries.find(({ start }) => start >= box.scrollTop - 0.5)
-  const from = box.scrollTop > 0 && next ? next.start : box.scrollTop
-  const last = entries.filter((entry) => entry.end <= from + box.clientHeight + 0.5).at(-1)
-  const to = from + box.clientHeight >= end - 1 || !last ? end : last.end
+  const most = from + box.clientHeight
+  const ends = [...box.querySelectorAll(ENTRIES)].map(placesIn(box)).map((entry) => entry.end)
+  const last = Math.max(...ends.filter((one) => one <= most + 0.5))
+  const to = most >= end - 1 || last <= from ? end : last
   box.style.setProperty('--dbf-list-height', `${to - from}px`)
   box.scrollTop = from
 }
 
 /**
  * Fits the navigations beside the content again, at most once per frame: when the window changes its
- * height, and when a list does, such as one with an entry that wraps until Inter arrives.
+ * height, and when a list does, such as one with an entry that wraps until Inter arrives. The list of the
+ * chapters keeps its place while the pointer rests on it.
  */
 let fitFrame = 0
 function fitNavigationsLater(): void {
   cancelAnimationFrame(fitFrame)
   fitFrame = requestAnimationFrame(() => {
-    for (const [box, width] of foldingNavigations())
-      if (window.matchMedia(width).matches) fitToEntries(box)
+    for (const [box, width] of foldingNavigations()) {
+      if (!window.matchMedia(width).matches) continue
+      if (box === navigation.value && box.matches(':hover')) showFrom(box, box.scrollTop)
+      else fitToEntries(box)
+    }
+  })
+}
+
+/**
+ * Keeps the title of a menu in its place that somebody clicks, by a key too, while its list opens or closes above the
+ * content. A browser would hold the text below instead, because neither navigation may hold the place of the page
+ * (manual.css): once the logo was out of view, the list opened above the window, and people saw nothing of it. So the
+ * browser holds nothing until the change is painted. Safari goes on holding what it has chosen before, whatever
+ * `overflow-anchor` says, until something scrolls (read in the source of WebKit, measured in 27.2): one pixel and back is
+ * enough, and nobody sees it.
+ */
+let holdFrame = 0
+function holdTitle(): void {
+  const { style } = document.documentElement
+  const { scrollY } = window
+  for (const top of [scrollY - 1, scrollY]) window.scrollTo({ top, behavior: 'instant' })
+  style.overflowAnchor = 'none'
+  cancelAnimationFrame(holdFrame)
+  holdFrame = requestAnimationFrame(() => {
+    holdFrame = requestAnimationFrame(() => (style.overflowAnchor = ''))
   })
 }
 
@@ -383,12 +443,19 @@ function rememberExample(event: MouseEvent): void {
   history.replaceState({ ...history.state, scrollPosition: window.scrollY }, '')
 }
 
+/** When the page has changed last, as `performance.now()` tells it. */
+let changedAt = -Infinity
+
 /** Remembers each page that people leave by a link, and restores it when they come back. */
 function watchHistory(): void {
   // Before the router, which listens to the same event and begins to change the page at once.
   window.addEventListener('popstate', noticeReturn, { capture: true })
   window.addEventListener('click', rememberExample)
   router.onBeforeRouteChange = (address) => {
+    // One press counts once in the column beside the text. A new page begins at its top, where the column stands lower
+    // than beside a text that somebody was reading: the second click of a double click would follow another link.
+    const isInColumn = window.matchMedia(CHAPTERS_BESIDE).matches && navigation.value?.matches(':hover')
+    if (isInColumn && performance.now() - changedAt < 500) return false
     isReturning = false
     rememberPage(address, foldingNavigations())
   }
@@ -465,6 +532,9 @@ onMounted(() => {
   }
   // A selection of code copies as the code it shows, in every browser.
   document.addEventListener('copy', copyAsPlainCode)
+  // A held Enter key opens or closes a title once, or the window would flash (2.3.1): the script that the page of the
+  // Disclosure prints, for the menus of the manual and all of its examples.
+  countHeldKeyOnce()
   wideScreen = window.matchMedia(OUTLINE_BESIDE)
   tellWhatIsOpen(false)
   watchHistory()
@@ -493,6 +563,7 @@ watch(
   () => route.path,
   () =>
     nextTick(() => {
+      changedAt = performance.now()
       clearStatus()
       beginPage()
       findCurrentSection()
@@ -557,7 +628,7 @@ function isCurrent(link: string): boolean {
   <div class="manual-body" :class="{ 'is-home': isHome }">
     <nav class="navigation chapter-navigation" aria-label="Kapitel">
       <details ref="navigation" class="navigation-menu">
-        <summary class="navigation-menu-title">Kapitel</summary>
+        <summary class="navigation-menu-title" @click="holdTitle">Kapitel</summary>
         <template v-for="chapter in chapters" :key="chapter.text">
           <p :id="chapterId(chapter.text)" class="navigation-title">{{ chapter.text }}</p>
           <ul class="navigation-list" :aria-labelledby="chapterId(chapter.text)">
@@ -576,7 +647,7 @@ function isCurrent(link: string): boolean {
 
     <nav v-if="showOutline" class="navigation navigation-secondary page-outline" aria-label="Auf dieser Seite">
       <details ref="outlineDisclosure" class="navigation-menu">
-        <summary class="navigation-menu-title">Auf dieser Seite</summary>
+        <summary class="navigation-menu-title" @click="holdTitle">Auf dieser Seite</summary>
         <p class="navigation-title page-outline-title" aria-hidden="true">Auf dieser Seite</p>
         <ul class="navigation-list">
           <li v-for="heading in outline" :key="heading.link">

@@ -26,7 +26,8 @@
  *   repeats it in the HTML, with `open` and `data-has-room`.
  * - `.navigation-group` with `.navigation-group-title`: a `<details>` for a group of pages in a column,
  *   which people open and close. While it is closed, its title marks the current page inside; for screen
- *   readers `aria-current="true"` on the title says the same.
+ *   readers `aria-current="true"` on the title says the same. Groups stand directly in the `<nav>`, or, where
+ *   single links stand beside them, each in an `<li>` of one list with these links.
  * - `.skip-link`: the first link of the page. It shows as soon as the Tab key reaches it and leads past
  *   header and navigation to the content.
  *
@@ -69,6 +70,13 @@
 
     & + .navigation-title {
       @apply mt-8;
+    }
+  }
+
+  /* Without capitals such a title looks quieter than those of groups, so a line says where its list begins. */
+  .navigation:has(.navigation-group) .navigation-list + .navigation-title {
+    @variant max-narrow {
+      @apply mt-4 pt-4 border-t border-border;
     }
   }
 
@@ -126,6 +134,12 @@
 
     &::after {
       @apply disclosure-sign;
+
+      /* On a phone 320 px wide with text of 200 % the sign has room behind a long word only without its margin. The
+         empty edge of the symbol still keeps both apart. */
+      @variant max-narrow {
+        @apply ms-0;
+      }
     }
   }
 
@@ -135,9 +149,10 @@
     }
   }
 
-  /* An open group ends before the next title. */
-  .navigation-group[open]:not(:last-child) {
-    @apply mb-4;
+  /* An open group ends before the next title, also in a list, by less than a chapter does. */
+  .navigation-group[open]:not(:last-child),
+  li:not(:last-child) > .navigation-group[open] {
+    @apply mb-2;
   }
 
   .navigation-group[open] > .navigation-group-title::after,
