@@ -99,4 +99,6 @@ In diesem Handbuch stecken auch Programme von anderen. Gebaut ist es mit Vue, Vi
 
 Die Schrift Facit liefern wir nicht mit. Wir beziehen sie über Adobe Fonts und dürfen sie nicht weitergeben. Hast du keine Lizenz für Facit, darfst du auch im Druck Inter verwenden.
 
+Die Bilder auf der Seite [Intranet mit SharePoint](/praxis/intranet) zeigen die Oberfläche von SharePoint und unser Logo. Die Oberfläche gehört Microsoft, das Logo gehört uns. Deshalb stehen diese Bilder nicht unter <span lang="en">CC&nbsp;BY</span>&nbsp;4.0. Willst du sie verwenden, frag uns vorher und halte dich an die [Regeln von Microsoft für Bilder seiner Programme (englisch)](https://www.microsoft.com/en-us/legal/intellectualproperty/permissions/default). Microsoft erlaubt Bilder seiner Programme auf Websites, wenn sie das ganze Fenster zeigen und unverändert bleiben.
+
 Auch Zitate aus anderen Quellen behalten ihre Rechte.

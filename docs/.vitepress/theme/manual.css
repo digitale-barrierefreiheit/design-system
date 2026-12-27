@@ -1197,6 +1197,31 @@
     @apply mt-0;
   }
 
+  /* A picture of a page with numbers that the list below it explains (praxis/). The numbers stand beside the picture at
+     the height of what they mean (`--at`), so that the picture stays as it is and nothing in it is covered. */
+  .numbered-picture {
+    @apply relative mx-5 sm:mx-8 print:w-2/3 print:mx-auto;
+  }
+
+  .picture-number {
+    @apply absolute end-full me-2 sm:me-3 -translate-y-1/2 text-lead max-narrow:text-body font-bold leading-none text-heading;
+    inset-block-start: var(--at);
+  }
+
+  .picture-number-end {
+    @apply end-auto start-full me-0 ms-2 sm:ms-3;
+  }
+
+  /* The numbers of that list look like the ones beside the picture, so that people find each of them again. The
+     selector outweighs that of the lists in running text, whose numbers are lighter (`.prose`). */
+  .prose .example:has(.numbered-picture) + ol:not([class]) > li:not([class]) {
+    @apply print:break-inside-avoid;
+
+    &::marker {
+      @apply font-bold text-heading;
+    }
+  }
+
   /* All layouts of slides at a glance, and all our drawings: small pictures side by side, two in a row on a phone
      320 px wide and four or five where the column is wide, each with its name below. Picture and name are one link,
      which keeps the focus ring 4 px off both, as in every list of links: the picture stays as wide as its place in
@@ -1341,6 +1366,12 @@
     & code {
       @apply font-semibold;
     }
+  }
+
+  /* A sentence after an index of links, as on the first page, belongs to all of it, not to its last entry: it stands
+     further from that than two entries from each other. */
+  .entry-list + p {
+    @apply mt-8;
   }
 
   .home-intro {
@@ -2198,6 +2229,18 @@
      „Menü“. */
   .demo-column-phone {
     @apply w-70;
+  }
+
+  /* Whole windows of phones side by side, such as three pages of a case study (praxis/): in equal parts, at most as
+     wide as the text column of a phone and never so narrow that nobody recognizes anything in them. So three of them
+     stand in one row on a tablet and on paper. */
+  .demo-columns-of-phones:has(> .demo-column > .slide-picture) {
+    --dbf-demo-column-least: min(100%, calc(var(--spacing) * 44));
+    @apply gap-x-6;
+
+    & > .demo-column {
+      @apply max-w-70;
+    }
   }
 
   /* Below `container.segments-three` (30 rem): three segments with words stack. */

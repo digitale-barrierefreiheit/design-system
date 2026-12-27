@@ -74,6 +74,7 @@ title: Über dieses Design-System
       <dd>Bedienelemente für Web, Android und iOS: wie sie aussehen, sich verhalten und heißen.</dd>
     </div>
   </dl>
+  <p>Manche Programme geben vieles vor. Wie Seiten darin trotzdem nach uns aussehen, zeigt ein Beispiel aus der Praxis: unser <a href="/praxis/intranet">Intranet mit SharePoint</a>.</p>
 </section>
 
 <section class="section page-content">

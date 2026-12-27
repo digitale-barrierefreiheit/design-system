@@ -18,6 +18,8 @@ It does not cover:
   documents of the repository. They are under CC BY 4.0:
   https://creativecommons.org/licenses/by/4.0/
 - Typefaces and symbols of others. They keep their licences.
+- The pictures in the folder docs/public/members-area/. They show SharePoint,
+  whose surface belongs to Microsoft, and are not under CC BY 4.0 either.
 
 The section "Licence" of README.md says what belongs to each of these parts.
 

@@ -179,6 +179,10 @@ const sidebar = [
       { text: 'Tree', link: '/komponenten/tree', lang: 'en' },
     ],
   },
+  {
+    text: 'Praxisbeispiele',
+    items: [{ text: 'Intranet mit SharePoint', link: '/praxis/intranet' }],
+  },
 ]
 
 /** Optical separators of German text, drawn by CSS (D-030), and the markup that replaces them. */

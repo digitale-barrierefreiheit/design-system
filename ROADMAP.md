@@ -234,6 +234,9 @@ Part 2 – the others that the association lists ◐ (the association, 2026-12-2
   - ☑ The template with samples and manuals in German and English, published as version 0.1.0 on 2026-12-24, with the look „Line by line“ as version 0.2.0 on 2026-12-25, and the page about it (`docs/digital/latex.md`)
   - ☐ Tested by people who use screen readers, and a CMYK file checked by a print shop
   - ☐ Its title pages, chapter openings and grid after the print layouts of Milestone 3
+- ◐ Case studies at the end of the manual, which show how the design system is applied in reality (D-110)
+  - ☑ The intranet in SharePoint (`docs/praxis/intranet.md`): start page, news item and guide in a wide window and on a phone, what comes from the design system, nine rules that do not hold in SharePoint with what we do about each, accessibility, and eight steps for other programs
+  - ☐ The intranet tried by members with screen readers and on real phones; then the page says what they found
 - Digital media: social media, video (titles, lower thirds, subtitles, sign language), GIFs and banners, newsletter and email signature, SaaS customization, eBooks, app-store presence
 
 ## M3 – Print and documents ☐ → Review 3
