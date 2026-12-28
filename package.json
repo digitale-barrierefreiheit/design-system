@@ -22,8 +22,8 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
-    "@playwright/test": "^1.66.0",
-    "@tabler/icons": "^3.59.0",
+    "@playwright/test": "^1.66.1",
+    "@tabler/icons": "^3.60.0",
     "@tailwindcss/vite": "^4.3.5",
     "@tiptap/core": "^3.35.3",
     "@tiptap/extension-bold": "^3.35.3",
@@ -43,6 +43,6 @@
     "typescript": "^6.0.3",
     "vitepress": "^2.0.0-alpha.21",
     "vitest": "^5.1.2",
-    "vue": "^3.5.47"
+    "vue": "^3.5.48"
   }
 }
