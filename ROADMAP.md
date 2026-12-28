@@ -230,6 +230,18 @@ Part 2 – the others that the association lists ◐ (the association, 2026-12-2
   - ☐ The templates in both looks tried in PowerPoint on Windows and on a Mac by the association, as the association has promised on 2026-12-24 (the steps: `trial/Ausprobieren.md` in that project), and first of all in the browser, where everybody can open the files (proposed, D-091); then with screen readers, on a projector and by people who give talks; then the page shows pictures of them, and their sizes and places become tokens
   - ☐ Our own font in the templates, once it has worked on Windows and on a Mac (decided on 2026-12-24; D-091, item 29)
   - ☐ The templates in Microsoft 365 in three ways – a library „Vorlagen“, the menu „Neu“ and inside PowerPoint – as decided on 2026-12-24, after the trial, each step after an approval of its own (the ways and the steps: `docs/microsoft-365.md` in that project). The first two work with every plan that has SharePoint; the third needs Office 365 E3 or E5 in the browser and comes last (proposed, D-091)
+- ◐ Sound (D-119; the association's wish of 2026-12-28)
+  - ☑ The sound logo, a version of it with room for the spoken name, a jingle, five sounds of apps, and 24 pieces of music for four occasions in six styles, composed and measured in the project for marketing (`../marketing/sound`)
+  - ☑ The page about them (`docs/marke/klang.md`) with a player for each, the files in `sounds/`, and tests that keep list, files and page in step
+  - ☑ Reviewed by all four critic agents; since then every sound of an app has a rhythm of its own, and what the page says about a sound is measured
+  - ☑ Decided by the association on 2026-12-28: what the manual shows, that no licence covers the sounds, which style fits what, what stands beside a sound, and three sentences of our principles (D-119, items 4 to 10)
+  - ☑ Two computer voices of Azure AI Speech that say our name, announcements and texts of the website, with the rules for them in `packages/voice/` and the page „Gesprochene Texte“ (D-120; the association's wish of 2026-12-28)
+  - ☑ Reviewed by all four critic agents; since then somebody who has to write something down has time to fetch a pen, whoever joins an event late learns who is speaking, and people who speak with a computer are not left out
+  - ☑ The yes of the association to both pages, given for the case that one of its people has listened to all twelve recordings before (2026-12-28; D-120, item 13)
+  - ☑ Decided by the association on 2026-12-28: which two voices, how they sound, which speaks where and where a person speaks, what the announcements say, what the manual offers, and what a text reader can do (D-120, items 4 to 13)
+  - ☐ The text reader of the website, built on `packages/voice/`
+  - ☐ People who hear with a hearing aid or a cochlear implant, or who are sensitive to noise, listen to the sounds and the voices; then `checkedBy` in `sounds/sounds.json` says so, and the sentence on both pages goes
+  - ☐ The files for telephone queues tried in a real telephone system
 - ◐ A LaTeX template for documents and talks, in a project of its own, `../tex` (D-096)
   - ☑ The template with samples and manuals in German and English, published as version 0.1.0 on 2026-12-24, with the look „Line by line“ as version 0.2.0 on 2026-12-25, and the page about it (`docs/digital/latex.md`)
   - ☐ Tested by people who use screen readers, and a CMYK file checked by a print shop

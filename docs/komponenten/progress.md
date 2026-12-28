@@ -112,7 +112,7 @@ Der Ring gehört zu unserem Auftritt, aber er zeigt den Stand ungenauer als ein 
 - Dann beginnt der Text mit „Ziel erreicht“. Denn auch ein voller Ring hat oben eine Lücke. Ohne diese Worte könnte es so aussehen, als fehle noch etwas.
 - Auch der Ring erscheint erst, wenn das Ziel nah ist.
 - Auf einer Seite hat höchstens ein Ziel einen Ring, denn zwei Ringe lenken voneinander ab. Mehrere Ziele zeigst du mit Balken.
-- Auch wer nicht für den Verein gestaltet, darf diesen Ring zeigen (siehe [Logo, Name und Motive](/lizenzen#ausgenommen-logo-name-und-motive)). Dann muss man sehen, wer das Geld sammelt. Sonst hält jemand die Sammlung für unsere.
+- Auch wer nicht für den Verein gestaltet, darf diesen Ring zeigen (siehe [Logo, Name, Motive und Klänge](/lizenzen#ausgenommen-logo-name-und-motive)). Dann muss man sehen, wer das Geld sammelt. Sonst hält jemand die Sammlung für unsere.
 
 ### Wo Progress stehen darf
 

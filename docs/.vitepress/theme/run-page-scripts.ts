@@ -5,19 +5,13 @@
  *
  * @module
  */
-import { onBeforeUnmount, onMounted, ref, shallowRef, type ShallowRef } from 'vue'
+import { onBeforeUnmount, onMounted, shallowRef, type ShallowRef } from 'vue'
 
 /** The functions that the scripts of these pages declare, by their names. */
 export type PageFunctions = Record<string, (...values: any[]) => unknown>
 
 /** A module that runs scripts of pages. */
 type PageScripts = { default: () => PageFunctions }
-
-/**
- * Whether the script of the Tooltip runs. It names every symbol without a word on the page, also those in the header,
- * whose switch keeps its own signs back meanwhile (components/ColorSchemeSwitch.vue).
- */
-export const hasTooltip = ref(false)
 
 /**
  * Runs scripts and ends everything that they listen to with a signal. They register their listeners while they run, as
@@ -50,17 +44,14 @@ export function usePageScripts(
   const end = new AbortController()
   onMounted(async () => {
     const { default: run } = await load()
-    if (end.signal.aborted) return
-    functions.value = listenUntil(end.signal, run)
-    // Browsers that cannot place a tooltip show none (tooltip.css).
-    hasTooltip.value = 'showName' in functions.value && CSS.supports('position-area', 'block-end')
+    if (!end.signal.aborted) functions.value = listenUntil(end.signal, run)
   })
   onBeforeUnmount(() => {
     end.abort()
-    hasTooltip.value = false
     // Also one that is still to come after its moment under the pointer.
     functions.value?.closeName?.()
-    document.querySelector('body > .tooltip')?.remove()
+    // The library has a sign too, which comes back by itself as soon as it names something.
+    for (const sign of document.querySelectorAll('body > .tooltip')) sign.remove()
   })
   return functions
 }

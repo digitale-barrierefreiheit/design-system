@@ -346,7 +346,7 @@ import {
   checkTitleStays,
   checkTitleStaysInBoxes,
 } from './unfolding'
-import { checkWordJoint } from './word-joint'
+import { checkWordJoint, checkWordJointInSentence } from './word-joint'
 
 for (const engine of [firefox, webkit]) {
   test.describe(engine.name(), () => {
@@ -650,6 +650,9 @@ for (const engine of [firefox, webkit]) {
 
     test('a long word in a name breaks at its joint, with a hyphen that shows only there', () =>
       checkWordJoint(page))
+
+    test('a long word among others in a heading never breaks at its joint without a hyphen', () =>
+      checkWordJointInSentence(page))
 
     test('the last entry of the chapters is in view on its own page', () => checkLastEntry(page))
 

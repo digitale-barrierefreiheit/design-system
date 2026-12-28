@@ -20,7 +20,7 @@ title: Über dieses Design-System
       </div>
       <div>
         <dt>Vertraut bedienen, unverwechselbar aussehen</dt>
-        <dd>Navigation, Formulare und Buttons funktionieren so, wie Menschen es gewohnt sind. Wiedererkennbar machen uns die Motive aus unserem Logo, unsere Bilder und unsere Sprache.</dd>
+        <dd>Navigation, Formulare und Buttons funktionieren so, wie Menschen es gewohnt sind. Wiedererkennbar machen uns die Motive aus unserem Logo, unsere Bilder, unsere Sprache und unser Klang.</dd>
       </div>
       <div>
         <dt>Echte Menschen, echte Inhalte</dt>
@@ -60,6 +60,14 @@ title: Über dieses Design-System
     <div>
       <dt><a href="/marke/bilder">Bilder</a></dt>
       <dd>Zeichnungen zum Herunterladen für viele Themen – und wie du sie einsetzt und beschreibst.</dd>
+    </div>
+    <div>
+      <dt><a href="/marke/klang">Klang</a></dt>
+      <dd>Unser Logo zum Hören, Signale für Apps und Musik – und worauf du achtest, damit sie niemanden stören.</dd>
+    </div>
+    <div>
+      <dt><a href="/marke/gesprochene-texte">Gesprochene Texte</a></dt>
+      <dd>Unsere zwei Computer&shy;stimmen – und wie du Texte schreibst, die man beim ersten Hören versteht.</dd>
     </div>
     <div>
       <dt><a href="/marke/sprache">Sprache und Ton</a></dt>

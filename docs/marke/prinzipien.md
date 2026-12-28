@@ -52,7 +52,7 @@ Die Prinzipien stützen sich auf Forschung zu Wahrnehmung, Bedienbarkeit und Ver
 
 ### 1. Vertraut bedienen, unverwechselbar aussehen
 
-Menschen mögen Seiten, die einfach aufgebaut sind und so funktionieren, wie sie es kennen. Neues gefällt nur, solange es vertraut bleibt. Deshalb bleiben Navigation, Formulare und Buttons konventionell. Unsere Eigenart zeigt sich in Motiven, Bildern, Typografie und Sprache.
+Menschen mögen Seiten, die einfach aufgebaut sind und so funktionieren, wie sie es kennen. Neues gefällt nur, solange es vertraut bleibt. Deshalb bleiben Navigation, Formulare und Buttons konventionell. Unsere Eigenart zeigt sich in Motiven, Bildern, Typografie, Sprache und Klang.
 
 Eine Hauptnavigation hat keine Untermenüs, die sich beim Darüberfahren mit der Maus oder als Ausklappmenü öffnen. Solche Menüs sind schwer zu bedienen, wenn die Hand zittert, und wer mit starker Bildschirmvergrößerung arbeitet, bemerkt sie oft gar nicht. Navigationen sind immer gegliederte Listen (`<nav>` mit `<ul>`). Unterseiten erreichst du über die Seite des Bereichs oder über einen Titel, der eine Liste per Klick oder Tastatur aufklappt. Mehr dazu steht bei der [Navigation](/komponenten/navigation).
 
@@ -135,7 +135,7 @@ Prüfe: Haben alle Menschen auf Fotos eingewilligt? Steht bei jedem KI-Bild „K
 
 Tricks wie künstliche Knappheit oder vorab gesetzte Häkchen wirken kaum und kosten Vertrauen. Manche sind rechtlich unzulässig. Wir überzeugen mit echten Zahlen und echter Wirkung.
 
-Prüfe: Gibt es keine vorab angekreuzte Einwilligung, keinen Countdown und keine beschämende Ablehnen-Formulierung? Hat jede Zahl eine Quelle und ein Datum?
+Prüfe: Gibt es keine vorab angekreuzte Einwilligung, keinen Countdown, der zur Eile drängt, und keine beschämende Ablehnen-Formulierung? Hat jede Zahl eine Quelle und ein Datum?
 
 ### 12. Transparenz ist Inhalt
 
@@ -145,7 +145,7 @@ Prüfe: Erreichst du Satzung, Verantwortliche und Mittelverwendung mit höchsten
 
 ## Woran man unsere Gestaltung erkennt
 
-Wiedererkennung entsteht durch wenige eigene Elemente, die über Jahre gleich eingesetzt werden. Eine Sammlung beliebiger Effekte erzeugt sie nicht. Unsere Elemente stammen aus dem Logo. Wie du sie genau einsetzt, steht auf der Seite [Motive aus dem Logo](/marke/motive).
+Wiedererkennung entsteht durch wenige eigene Elemente, die über Jahre gleich eingesetzt werden. Eine Sammlung beliebiger Effekte erzeugt sie nicht. Unsere Elemente stammen aus dem Logo. Wie du sie genau einsetzt, steht auf der Seite [Motive aus dem Logo](/marke/motive). Zu hören ist unser [Klangzeichen](/marke/klang): fünf Töne im Rhythmus unseres Namens.
 
 <dl class="entry-list">
   <div>

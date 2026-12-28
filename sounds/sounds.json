@@ -1,0 +1,411 @@
+{
+  "$comment": "The sounds of the design system (D-119): our sound logo, the jingle, the sounds of an app and the music, all made of the same five notes, and what our computer voices say (D-120; the groups that begin with „voice“). `title`, `heard` and `for` are German, because the pages docs/marke/klang.md and docs/marke/gesprochene-texte.md show them. `heard` says in at most 150 characters what sounds, in the order in which it sounds: for people who do not hear it and for those who choose. `for` says of a sound of an app when it sounds, and its `heard` begins with its rhythm. `seconds` is how long the files last. `picture` draws a sound as dots and stripes: for each note its height in half tones, when it begins and how long it lasts, both in the same unit; `home` marks the note on „frei“. `formats` names the files: mp3 to listen, wav in full quality, telephone a wav with 8,000 values a second, 16 bit and one side, as 3CX and other telephone systems want it. `made` says when and how the sounds were made, `spoken` who speaks in them. `checkedBy` names who hears with a hearing aid or a cochlear implant, or is sensitive to noise, and has tried them, or is null. The scores and the program that plays them lie in the project for marketing, ../marketing/sound, whose script manual.mjs makes the files.",
+  "made": "2026-12-28, composed by an AI agent, played with recordings of real instruments and calculated tones by ../marketing/sound",
+  "spoken": "2026-12-28, by the computer voices de-DE-SeraphinaMultilingualNeural and de-DE-FlorianMultilingualNeural of Azure AI Speech with the settings in packages/voice",
+  "checkedBy": null,
+  "sounds": [
+    {
+      "name": "sound-logo",
+      "group": "logo",
+      "title": "Klangzeichen",
+      "heard": "Zwei kurze Töne, dann drei lange: hoch, einen Schritt tiefer und wieder hoch. Es spielen Klavier, Geigen und ein tiefer Bass.",
+      "seconds": 3,
+      "formats": ["mp3", "wav"]
+    },
+    {
+      "name": "sound-logo-with-room",
+      "group": "logo-with-room",
+      "title": "Klangzeichen mit Platz für unseren Namen",
+      "heard": "Der letzte Akkord wird schnell leiser. Ab Sekunde 2 ist Platz für eine Stimme, die unseren Namen sagt.",
+      "seconds": 4.2,
+      "formats": ["mp3", "wav"]
+    },
+    {
+      "name": "jingle",
+      "group": "jingle",
+      "title": "Jingle",
+      "heard": "Klavier und Harfe beginnen mit unserer Melodie. Dann kommen Geigen, Horn und Glockenspiel dazu.",
+      "seconds": 9.7,
+      "formats": ["mp3", "wav"],
+      "picture": [
+        [65, 0, 1],
+        [67, 1, 1],
+        [74, 2, 3],
+        [72, 5, 2],
+        [74, 7, 3],
+        [65, 8, 1],
+        [67, 9, 1],
+        [74, 10, 3],
+        [72, 13, 2],
+        [77, 15, 3],
+        [79, 18, 3],
+        [77, 21, 2],
+        [74, 23, 3],
+        [72, 26, 5],
+        [65, 32, 1],
+        [67, 33, 1],
+        [74, 34, 3],
+        [72, 37, 2],
+        [74, 39, 7, "home"]
+      ]
+    },
+    {
+      "name": "app-message",
+      "group": "app",
+      "title": "Nachricht",
+      "heard": "Kurz, lang: zwei Töne aufwärts.",
+      "for": "Eine Nachricht ist da, zum Beispiel in einem Chat.",
+      "seconds": 1.1,
+      "formats": ["mp3", "wav"],
+      "picture": [
+        [77, 0, 1],
+        [79, 1, 3]
+      ]
+    },
+    {
+      "name": "app-done",
+      "group": "app",
+      "title": "Erledigt",
+      "heard": "Lang, lang: erst ein Ton, dann zwei höhere zugleich.",
+      "for": "Etwas hat geklappt, zum Beispiel ist ein Formular abgeschickt.",
+      "seconds": 1.1,
+      "formats": ["mp3", "wav"],
+      "picture": [
+        [72, 0, 3],
+        [74, 3, 3],
+        [77, 3, 3]
+      ]
+    },
+    {
+      "name": "app-please-look-again",
+      "group": "app",
+      "title": "Bitte noch einmal ansehen",
+      "heard": "Kurz, lang, kurz, lang: zweimal dieselben zwei Töne abwärts.",
+      "for": "Etwas fehlt oder stimmt nicht, zum Beispiel ist ein Feld leer.",
+      "seconds": 1.1,
+      "formats": ["mp3", "wav"],
+      "picture": [
+        [74, 0, 1],
+        [72, 1, 3],
+        [74, 4, 1],
+        [72, 5, 3]
+      ]
+    },
+    {
+      "name": "app-somebody-joins",
+      "group": "app",
+      "title": "Jemand kommt dazu",
+      "heard": "Kurz, kurz, lang: die ersten drei Töne des Klangzeichens, aufwärts.",
+      "for": "Jemand kommt zu einem Gespräch oder zu einer Videokonferenz dazu.",
+      "seconds": 1.1,
+      "formats": ["mp3", "wav"],
+      "picture": [
+        [65, 0, 1],
+        [67, 1, 1],
+        [74, 2, 3]
+      ]
+    },
+    {
+      "name": "app-somebody-leaves",
+      "group": "app",
+      "title": "Jemand geht",
+      "heard": "Lang, kurz, kurz: die ersten drei Töne des Klangzeichens rückwärts, also abwärts.",
+      "for": "Jemand verlässt ein Gespräch oder eine Videokonferenz.",
+      "seconds": 1.1,
+      "formats": ["mp3", "wav"],
+      "picture": [
+        [74, 0, 3],
+        [67, 3, 1],
+        [65, 4, 1]
+      ]
+    },
+    {
+      "name": "telephone-original",
+      "group": "telephone",
+      "title": "Original",
+      "heard": "Klavier und Vibrafon spielen unsere Melodie, eine Harfe zupft dazu. In der zweiten Hälfte wird es ruhiger.",
+      "seconds": 44.8,
+      "formats": ["mp3", "telephone"]
+    },
+    {
+      "name": "telephone-classical",
+      "group": "telephone",
+      "title": "Klassik",
+      "heard": "Geigen spielen unsere Melodie, eine Oboe antwortet. In der Mitte wird es ernster, mit Flöte, Fagott und einer einzelnen Geige.",
+      "seconds": 48,
+      "formats": ["mp3", "telephone"]
+    },
+    {
+      "name": "telephone-jazz",
+      "group": "telephone",
+      "title": "Jazz",
+      "heard": "Das Vibrafon spielt unsere Melodie, die Trompete antwortet. In der Mitte übernimmt ein Saxofon. Danach tauschen Vibrafon und Trompete die Rollen.",
+      "seconds": 48,
+      "formats": ["mp3", "telephone"]
+    },
+    {
+      "name": "telephone-pop",
+      "group": "telephone",
+      "title": "Pop",
+      "heard": "Kurz angeschlagene Gitarren, Bass und Schlagzeug. Das Vibrafon spielt unsere Melodie. In der Mitte wird es voller, mit Klavier.",
+      "seconds": 48,
+      "formats": ["mp3", "telephone"]
+    },
+    {
+      "name": "telephone-techno",
+      "group": "telephone",
+      "title": "Techno",
+      "heard": "Eine tiefe Trommel schlägt gleichmäßig, Klänge mit Echo spielen den Rhythmus unseres Namens. Unsere Melodie klingt hell, dunkel und wieder hell.",
+      "seconds": 48,
+      "formats": ["mp3", "telephone"]
+    },
+    {
+      "name": "telephone-dance",
+      "group": "telephone",
+      "title": "Dance",
+      "heard": "Eine tiefe Trommel schlägt gleichmäßig, das Klavier spielt den Rhythmus unseres Namens. In der Mitte kommen lange elektronische Töne.",
+      "seconds": 48,
+      "formats": ["mp3", "telephone"]
+    },
+    {
+      "name": "video-original",
+      "group": "video",
+      "title": "Original",
+      "heard": "Lange Akkorde von Streichern und Klavier, dazu eine leise Harfe. Ab und zu klingt ein Vibrafon von weit her.",
+      "seconds": 59.4,
+      "formats": ["mp3"]
+    },
+    {
+      "name": "video-classical",
+      "group": "video",
+      "title": "Klassik",
+      "heard": "Streicher und Harfe beginnen, nach acht Sekunden kommen gezupfte Bässe dazu. In der Mitte klingt das Stück ernster.",
+      "seconds": 60.9,
+      "formats": ["mp3"]
+    },
+    {
+      "name": "video-jazz",
+      "group": "video",
+      "title": "Jazz",
+      "heard": "Kontrabass und Klavier beginnen, dann kommen ein leises Schlagzeug und eine Gitarre dazu. Zwischendurch spielt das Klavier wenige Töne.",
+      "seconds": 60.9,
+      "formats": ["mp3"]
+    },
+    {
+      "name": "video-pop",
+      "group": "video",
+      "title": "Pop",
+      "heard": "Eine kurz angeschlagene Gitarre und lange, weiche Töne. Nach acht Sekunden kommen Bass, Klavier und ein leises Schlagzeug dazu.",
+      "seconds": 60.7,
+      "formats": ["mp3"]
+    },
+    {
+      "name": "video-techno",
+      "group": "video",
+      "title": "Techno",
+      "heard": "Lange, dunkle Töne, dazu leise und schnelle. Nach acht Sekunden kommt eine tiefe Trommel dazu.",
+      "seconds": 60.9,
+      "formats": ["mp3"]
+    },
+    {
+      "name": "video-dance",
+      "group": "video",
+      "title": "Dance",
+      "heard": "Lange, weiche Töne und leise, gezupfte Töne. Nach acht Sekunden kommen Trommel, Bass und Klavier dazu.",
+      "seconds": 60.7,
+      "formats": ["mp3"]
+    },
+    {
+      "name": "event-original",
+      "group": "event",
+      "title": "Original",
+      "heard": "Vibrafon und Klavier spielen unsere Melodie, danach spielt eine Oboe. Nach 45 Sekunden wird es sehr ruhig, am Ende spielen auch Geigen mit.",
+      "seconds": 89.6,
+      "formats": ["mp3"]
+    },
+    {
+      "name": "event-classical",
+      "group": "event",
+      "title": "Klassik",
+      "heard": "Erst spielen Geigen und Oboe, dann das ganze Orchester. Nach 64 Sekunden spielen 16 Sekunden lang nur Streicher, Harfe und Oboe, ganz leise.",
+      "seconds": 96,
+      "formats": ["mp3"]
+    },
+    {
+      "name": "event-jazz",
+      "group": "event",
+      "title": "Jazz",
+      "heard": "Vibrafon, Trompete und Saxofon spielen nacheinander. Nach 64 Sekunden bleiben 16 Sekunden lang nur Bass, leise Akkorde und wenige Töne.",
+      "seconds": 96,
+      "formats": ["mp3"]
+    },
+    {
+      "name": "event-pop",
+      "group": "event",
+      "title": "Pop",
+      "heard": "Gitarren, Klavier und Schlagzeug, erst leicht, dann kräftig. Nach 64 Sekunden wird es 16 Sekunden lang ruhig, mit E-Piano und Bass.",
+      "seconds": 96,
+      "formats": ["mp3"]
+    },
+    {
+      "name": "event-techno",
+      "group": "event",
+      "title": "Techno",
+      "heard": "Das Stück beginnt dunkel und wird langsam heller. Nach 64 Sekunden setzen Trommel und Bass für 16 Sekunden aus.",
+      "seconds": 96,
+      "formats": ["mp3"]
+    },
+    {
+      "name": "event-dance",
+      "group": "event",
+      "title": "Dance",
+      "heard": "Erst klingt unsere Melodie gezupft, dann kommen lange elektronische Töne. Nach 64 Sekunden setzt die Trommel für 16 Sekunden aus.",
+      "seconds": 96,
+      "formats": ["mp3"]
+    },
+    {
+      "name": "countdown-original",
+      "group": "countdown",
+      "title": "Original",
+      "heard": "Eine Harfe zupft gleichmäßig. Unsere Melodie kommt zweimal leise: erst vom Vibrafon, dann vom Klavier.",
+      "seconds": 63.2,
+      "formats": ["mp3"]
+    },
+    {
+      "name": "countdown-classical",
+      "group": "countdown",
+      "title": "Klassik",
+      "heard": "Eine kurze Tonfolge kehrt immer wieder. Jedes Mal kommen Instrumente dazu, bis das ganze Orchester spielt.",
+      "seconds": 64.8,
+      "formats": ["mp3"]
+    },
+    {
+      "name": "countdown-jazz",
+      "group": "countdown",
+      "title": "Jazz",
+      "heard": "Kontrabass und ein leises Klavier beginnen. Nach und nach kommen Schlagzeug, Vibrafon, Gitarre und Trompete dazu.",
+      "seconds": 64.8,
+      "formats": ["mp3"]
+    },
+    {
+      "name": "countdown-pop",
+      "group": "countdown",
+      "title": "Pop",
+      "heard": "Eine kurz angeschlagene Gitarre beginnt. Nach und nach kommen Schlagzeug, Bass und Klavier dazu, ab der Hälfte klatschen Hände mit.",
+      "seconds": 64.6,
+      "formats": ["mp3"]
+    },
+    {
+      "name": "countdown-techno",
+      "group": "countdown",
+      "title": "Techno",
+      "heard": "Leise, schnelle Töne beginnen. Nach acht Sekunden kommt eine tiefe Trommel dazu, nach 16 Sekunden der Bass. Der Klang wird immer heller.",
+      "seconds": 64.8,
+      "formats": ["mp3"]
+    },
+    {
+      "name": "countdown-dance",
+      "group": "countdown",
+      "title": "Dance",
+      "heard": "Das Stück beginnt dunkel und weich und wird immer heller. Nach 16 Sekunden setzen Trommel und Klavier ein, am Ende gibt es einen Trommelwirbel.",
+      "seconds": 64.6,
+      "formats": ["mp3"]
+    },
+    {
+      "name": "voice-seraphina",
+      "group": "voice",
+      "title": "Seraphina",
+      "heard": "Eine Frauenstimme für Telefon, Veranstaltungen und Videos.",
+      "seconds": 10.4,
+      "formats": ["mp3"]
+    },
+    {
+      "name": "voice-florian",
+      "group": "voice",
+      "title": "Florian",
+      "heard": "Eine Männerstimme für Veranstaltungen und Videos.",
+      "seconds": 10.3,
+      "formats": ["mp3"]
+    },
+    {
+      "name": "name-seraphina",
+      "group": "voice-name",
+      "title": "Klangzeichen mit Seraphina",
+      "heard": "Das Klangzeichen, dann unser Name: für Videos und Ansagen.",
+      "seconds": 4.3,
+      "formats": ["mp3", "wav"]
+    },
+    {
+      "name": "name-florian",
+      "group": "voice-name",
+      "title": "Klangzeichen mit Florian",
+      "heard": "Dasselbe mit der Männerstimme.",
+      "seconds": 4.3,
+      "formats": ["mp3", "wav"]
+    },
+    {
+      "name": "jingle-name-seraphina",
+      "group": "voice-name",
+      "title": "Jingle mit Seraphina",
+      "heard": "Der ganze Jingle, dann unser Name: für den Beginn einer Veranstaltung oder den Vorspann einer Videoreihe.",
+      "seconds": 9.9,
+      "formats": ["mp3", "wav"]
+    },
+    {
+      "name": "jingle-name-florian",
+      "group": "voice-name",
+      "title": "Jingle mit Florian",
+      "heard": "Dasselbe mit der Männerstimme.",
+      "seconds": 9.9,
+      "formats": ["mp3", "wav"]
+    },
+    {
+      "name": "telephone-call",
+      "group": "voice-telephone",
+      "title": "Ein Anruf",
+      "heard": "Seraphina begrüßt dich, dann spielt Musik. Zwischendurch sagt sie, wie viele Personen vor dir warten. Am Ende verbindet sie dich.",
+      "seconds": 78.2,
+      "formats": ["mp3"]
+    },
+    {
+      "name": "event-begins",
+      "group": "voice-event",
+      "title": "Zehn Minuten vorher",
+      "heard": "Florian begrüßt dich und sagt, wann es losgeht. Dann beginnt ruhige Musik.",
+      "seconds": 29.3,
+      "formats": ["mp3"]
+    },
+    {
+      "name": "video-seraphina",
+      "group": "voice-video",
+      "title": "Seraphina",
+      "heard": "Leise Musik beginnt, dann spricht Seraphina. Am Ende kommt unsere Melodie allein.",
+      "seconds": 33.3,
+      "formats": ["mp3"]
+    },
+    {
+      "name": "video-florian",
+      "group": "voice-video",
+      "title": "Florian",
+      "heard": "Derselbe Text und dieselbe Musik mit der Männerstimme.",
+      "seconds": 34,
+      "formats": ["mp3"]
+    },
+    {
+      "name": "reading-seraphina",
+      "group": "voice-reading",
+      "title": "Seraphina",
+      "heard": "Vor jedem Punkt der Liste macht sie eine Pause. Adresse und Telefonnummer liest sie langsamer.",
+      "seconds": 36.7,
+      "formats": ["mp3"]
+    },
+    {
+      "name": "reading-florian",
+      "group": "voice-reading",
+      "title": "Florian",
+      "heard": "Er liest genauso langsam und macht dieselben Pausen wie Seraphina.",
+      "seconds": 37.2,
+      "formats": ["mp3"]
+    }
+  ]
+}

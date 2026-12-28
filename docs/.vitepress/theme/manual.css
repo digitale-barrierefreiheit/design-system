@@ -68,77 +68,11 @@
     @apply ms-auto;
   }
 
-  /*
-   * The names of the segments are hidden text in their labels, which names each radio button. While
-   * a pointer rests on a segment, or the keyboard focus is on it, its name also shows as a small sign
-   * below it, the tooltip of the symbols without a word (docs/marke/symbole.md). The sign is a
-   * sibling of the label, hidden from screen readers, so that a click on it chooses nothing and
-   * screen readers read the name once. It stands below the start of the first segment, the middle of
-   * the second and the end of the third, so that it stays inside the page at the end of the header.
-   * Like a tooltip it stands 8 px below its segment, which leaves 2 px to the focus ring (D-094). It
-   * stays while the pointer moves onto it, across a bridge as high as the gap, and Escape hides it
-   * until pointer or focus move on (1.4.13). After a key, the segment with the focus shows its name,
-   * also while a pointer rests on another one, until the pointer moves (`is-keys`): the focus stays
-   * the strongest state. On touchscreens, which keep a pointer on what was tapped, a pointer shows no
-   * sign. The sign has the dark roles in both modes, a dark calm surface with a frame in the color of
-   * controls: in light mode it stands out against the page, and in dark mode no bright area dazzles
-   * readers who chose the dark mode. It is the forerunner of the tooltip component (batch 2b), which
-   * will take it over.
-   */
-  .color-scheme-sign {
-    @apply hidden;
-  }
-
-  @media screen {
-    .color-scheme:is(.is-keys, :not(:hover)):not(.is-quiet) > .segment:has(> :focus-visible) + .color-scheme-sign,
-    .color-scheme > .segment.is-shown + .color-scheme-sign {
-      @apply block;
-    }
-
-    @media (hover: hover) {
-      .color-scheme:not(.is-keys, .is-quiet) > .segment:hover + .color-scheme-sign,
-      .color-scheme:not(.is-keys, .is-quiet) > .color-scheme-sign:hover {
-        @apply block;
-      }
-    }
-
-    .color-scheme-sign {
-      @apply roles-dark window-margin absolute z-20 px-2 py-1 bg-surface-calm text-text font-normal whitespace-normal;
-      @apply border-(length:--dbf-border-hairline) border-border-control;
-      inset-block-start: calc(100% + var(--dbf-focus-halo) + var(--dbf-focus-gap));
-      inline-size: max-content;
-      /* Inside the window, and inside an example, whose stage is a container: there 100cqi is the
-         width of the stage (below), elsewhere that of the window. */
-      max-inline-size: min(var(--dbf-text-measure-label), calc(100vw - 2 * var(--dbf-window-margin)), 100cqi);
-
-      &::before {
-        position: absolute;
-        inset-inline: 0;
-        inset-block-end: 100%;
-        block-size: calc(var(--dbf-focus-halo) + var(--dbf-focus-gap) + var(--dbf-border-hairline));
-        content: '';
-      }
-    }
-
-    .segment:first-of-type + .color-scheme-sign {
-      inset-inline-start: 0;
-    }
-
-    .segment:nth-of-type(2) + .color-scheme-sign {
-      inset-inline-start: 50%;
-      translate: calc(-50% * var(--dbf-reading-direction, 1)) 0;
-    }
-
-    .segment:last-of-type + .color-scheme-sign {
-      inset-inline-end: 0;
-    }
-  }
-
-  /* The picture of the switch on the page „Farben“ keeps room below it for the sign with a name, so
-     that the sign stays inside the frame of the example. */
+  /* The picture of the switch on the page „Farben“ keeps room below it for its tooltip, so that the
+     sign stays inside the frame of the example. */
   .example-stage:has(> .color-scheme) {
-    /* A container, so that the sign with a name, which a long name at 200 % text makes wider than
-       the stage of a phone, wraps inside the frame of the example instead of standing out of it. */
+    /* A container, so that the sign, which a long name at 200 % text makes wider than the stage of a
+       phone, wraps inside the frame of the example instead of standing out of it. */
     container-type: inline-size;
 
     @media screen and (forced-colors: none) and (scripting: enabled) {
@@ -153,6 +87,11 @@
     .example-stage > .color-scheme {
       @apply mb-4;
     }
+  }
+
+  /* The tooltip of the segment in the middle, which is the middle of the whole switch. */
+  .color-scheme > .demo-tooltip-sign {
+    max-inline-size: 100cqi;
   }
 
   /* Where the switch is missing, a sentence in the place of its picture says so. */
@@ -321,7 +260,11 @@
     @apply my-6 border-s-2 border-dashed border-border-control;
     /* More room from a column of 35 rem on, as in a window of 40 rem: one value, like the margins of a page
        (`page-margin`), so that whoever reads in it keeps the place. */
-    padding-inline-start: clamp(var(--spacing) * 4, var(--spacing) * 6 + (100% - 35rem) * 999, var(--spacing) * 6);
+    padding-inline-start: clamp(
+      var(--spacing) * 4,
+      var(--spacing) * 6 + (100% - 35rem) * 999,
+      var(--spacing) * 6
+    );
 
     /* Its text flows like the running text around it, whose spacing reaches direct children only. */
     & > :is(p, ul, ol) {
@@ -511,7 +454,10 @@
       @apply my-0;
 
       @variant narrow {
-        --dbf-dialog-margin: min(var(--dbf-layout-gutter-narrow), var(--dbf-layout-gutter-share) * 100vi);
+        --dbf-dialog-margin: min(
+          var(--dbf-layout-gutter-narrow),
+          var(--dbf-layout-gutter-share) * 100vi
+        );
         --dbf-dialog-room: var(--dbf-layout-card-narrow);
       }
     }
@@ -560,7 +506,11 @@
     &::after {
       --dbf-demo-backdrop: var(--dbf-color-role-backdrop);
       @apply absolute inset-0;
-      background-color: color-mix(in srgb, var(--dbf-demo-backdrop) calc(var(--dbf-tint-backdrop) * 100%), transparent);
+      background-color: color-mix(
+        in srgb,
+        var(--dbf-demo-backdrop) calc(var(--dbf-tint-backdrop) * 100%),
+        transparent
+      );
       content: '';
     }
 
@@ -585,7 +535,10 @@
   }
 
   .actions:has(> .demo-tooltip) {
-    margin-block-end: calc(1lh + var(--dbf-focus-halo) + var(--dbf-focus-gap) + var(--spacing) * 2 + 2 * var(--dbf-border-hairline));
+    margin-block-end: calc(
+      1lh + var(--dbf-focus-halo) + var(--dbf-focus-gap) + var(--spacing) * 2 + 2 *
+        var(--dbf-border-hairline)
+    );
   }
 
   /* The pointer that rests on a control in a picture. Its tip lies beside the middle of the symbol, which stays
@@ -980,7 +933,10 @@
   /* Its line spans the example, its text keeps the reading measure. */
   .example-caption {
     @apply m-0 px-4 py-2 border-t border-border text-small text-text-muted text-pretty;
-    padding-inline-end: max(calc(var(--spacing) * 4), 100% - var(--dbf-text-measure-reading) - var(--spacing) * 4);
+    padding-inline-end: max(
+      calc(var(--spacing) * 4),
+      100% - var(--dbf-text-measure-reading) - var(--spacing) * 4
+    );
 
     /* On one edge with the example above. */
     @variant max-narrow {
@@ -1036,7 +992,8 @@
 
   /* The title of a section below such a heading, one step smaller again: in the size of an `<h4>`, and on phones,
      where the heading has that size, in the size of the text. A component writes its headings itself. */
-  .example-stage :is(.example-panel-title, .example-subsection-title + .tabs > .tab-panel > :is(h3, h4)) {
+  .example-stage
+    :is(.example-panel-title, .example-subsection-title + .tabs > .tab-panel > :is(h3, h4)) {
     @apply heading-4 font-semibold max-sm:text-body;
   }
 
@@ -1330,6 +1287,356 @@
     @apply m-0 print:inline;
   }
 
+  /*
+   * Our tune as dots and stripes (marke/klang.md): a short note is a dot, a long one a stripe, round where it begins,
+   * as in our logo. The higher it lies, the higher it sounds. Below the notes stand the syllables of our name. A
+   * syllable never gets narrower than its letters, so on a phone the columns differ a little in width. An iPhone can
+   * enlarge the letters alone, and no query notices that: notes that have no room then go on in a second line, as on a
+   * sheet of music, and dots and stripes grow with their letters.
+   */
+  .melody {
+    /* Only in the narrowest windows the notes come closer to the frame than the caption does: with letters set
+       further apart, nine syllables would not fit there otherwise. */
+    @media (width < 21.5rem) {
+      @apply -mx-3 max-narrow:mx-0;
+    }
+  }
+
+  .melody-notes {
+    @apply flex flex-wrap gap-x-0.5 gap-y-6 sm:gap-x-2;
+    --melody-thick: --spacing(6);
+    --melody-rise: --spacing(2.5);
+
+    @variant sm {
+      --melody-thick: --spacing(9);
+      --melody-rise: --spacing(3.5);
+    }
+  }
+
+  /* A note and the syllables that it lasts for stay together. All columns of all parts are equally wide. On a phone each
+     is as wide as its letters and takes the same share of the room that is left, so that no two syllables touch. */
+  .melody-part {
+    @apply grid content-end gap-x-0.5 sm:gap-x-2;
+    flex: var(--columns) 0 auto;
+    grid-template-columns: repeat(var(--columns), auto);
+    grid-template-rows: minmax(calc(9 * var(--melody-rise) + var(--melody-thick)), auto) auto;
+
+    @variant sm {
+      flex-basis: calc((var(--columns) - 1) * --spacing(2));
+      grid-template-columns: repeat(var(--columns), minmax(max-content, 1fr));
+    }
+  }
+
+  .melody-note,
+  .melody-beat,
+  .melody-syllable,
+  .melody-room {
+    grid-column: calc(var(--at) - var(--from) + 1);
+  }
+
+  .melody-note {
+    @apply flex items-center self-end ps-2 sm:ps-3 bg-ornament text-background text-lead font-bold leading-[0.9] rounded-s-full;
+    /* The numbers in the notes are large enough for 5.1 : 1. Where the device asks for more contrast they reach 9 : 1. */
+    @apply contrast-more:bg-ornament-text;
+    grid-row: 1;
+    grid-column-end: span calc(var(--long) + var(--room, 0));
+    min-block-size: var(--melody-thick);
+    margin-block-end: calc(var(--step) * var(--melody-rise));
+    print-color-adjust: exact;
+  }
+
+  .melody-note-short {
+    @apply justify-center justify-self-start p-0 rounded-full aspect-square tabular-nums;
+    min-inline-size: var(--melody-thick);
+
+    /* Two narrow spaces grow with the letter between them, so that it never leaves its dot. All digits are equally
+       wide, so a 1 gets as large a dot as a 9. */
+    &::before,
+    &::after {
+      content: '\2006';
+    }
+  }
+
+  .melody-note-long {
+    @apply justify-start justify-self-stretch ps-2 sm:ps-3 rounded-e-none aspect-auto;
+
+    &::before,
+    &::after {
+      content: none;
+    }
+  }
+
+  /* Yellow has hardly any contrast to white, so a dark line surrounds it there, as in our drawings. */
+  .melody-note-home {
+    @apply bg-accent text-on-accent border-2 border-on-accent dark:border-accent;
+  }
+
+  /* At the end, room for the last note to sound on. */
+  .melody-room {
+    @apply min-w-5;
+    grid-row: 1;
+    grid-column-end: span 2;
+  }
+
+  /* A quiet line leads from a stressed syllable up to the middle of its note, where the round end touches it. On a phone
+     it ends above the syllable. */
+  .melody-beat {
+    @apply w-px bg-border;
+    grid-row: 1;
+    margin-block-start: calc((9 - var(--step)) * var(--melody-rise) + var(--melody-thick) / 2);
+    print-color-adjust: exact;
+
+    @variant sm {
+      grid-row: 1 / span 2;
+    }
+  }
+
+  .melody-syllable {
+    @apply pt-2 sm:pt-3 sm:ps-2 text-small sm:text-body;
+    grid-row: 2;
+  }
+
+  .melody-syllable-stressed {
+    @apply font-bold text-heading;
+  }
+
+  /* Where there is room, a hyphen leads to the next syllable of the same word, as in a song book. */
+  .melody-syllable-open::after {
+    @apply max-sm:hidden;
+    content: '-';
+  }
+
+  /* In a window narrower than 20 rem, as on a phone at 200 % text, time runs from top to bottom: one line for each
+     syllable, and a higher note stands further to the side. */
+  @variant max-narrow {
+    .melody-notes {
+      @apply grid gap-x-3 gap-y-1;
+      grid-template-columns: auto minmax(0, 1fr);
+      grid-auto-rows: minmax(--spacing(6), auto);
+      --melody-rise: --spacing(1.5);
+    }
+
+    .melody-part {
+      @apply contents;
+    }
+
+    .melody-note {
+      @apply items-start justify-center self-stretch justify-self-start p-0 pt-1 rounded-none rounded-t-full;
+      grid-row: var(--at) / span var(--long);
+      grid-column: 2;
+      min-inline-size: var(--melody-thick);
+      margin-block-end: 0;
+      margin-inline-start: calc(var(--step) * var(--melody-rise));
+    }
+
+    .melody-note-short {
+      @apply items-center self-start p-0 rounded-full;
+    }
+
+    .melody-note-long {
+      @apply rounded-b-none;
+      min-block-size: calc(var(--melody-thick) * 2);
+    }
+
+    .melody-beat,
+    .melody-room {
+      @apply hidden;
+    }
+
+    .melody-syllable {
+      @apply p-0;
+      grid-row: var(--at);
+      grid-column: 1;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .melody-note {
+      forced-color-adjust: none;
+      background: CanvasText;
+      color: Canvas;
+    }
+
+    .melody-note-home {
+      background: Highlight;
+      color: HighlightText;
+      border-color: CanvasText;
+    }
+
+    .melody-beat {
+      background: CanvasText;
+    }
+  }
+
+  /* The same dots and stripes without letters, beside a sound. They grow with the text. */
+  .sound-picture svg {
+    @apply block h-auto max-w-full;
+    inline-size: calc(var(--units) * 0.875rem);
+  }
+
+  /* A long sound fills its figure. On a phone its last notes stand in a row of their own, as large as the others. */
+  .sound-picture-wide {
+    @apply flex max-sm:flex-col max-sm:gap-4;
+
+    & svg {
+      @apply min-w-0;
+      flex: var(--units) 1 0;
+
+      @variant max-sm {
+        flex: none;
+        inline-size: calc(var(--part) * 100%);
+      }
+    }
+  }
+
+  .sound-picture-note {
+    @apply fill-ornament;
+  }
+
+  .sound-picture-home {
+    @apply fill-accent stroke-on-accent stroke-2 dark:stroke-none;
+    vector-effect: non-scaling-stroke;
+  }
+
+  @media (forced-colors: active) {
+    .sound-picture-note {
+      fill: CanvasText;
+    }
+
+    .sound-picture-home {
+      fill: Highlight;
+      stroke: CanvasText;
+    }
+  }
+
+  /*
+   * How a text sounds (marke/gesprochene-texte.md): in each stripe the voice speaks, and the room below it is the pause
+   * after it, true to scale, 3.5 rem for a second. Dots and stripes stand for an item of a list as in our logo, but they
+   * are no motif here: they tell something, so they stay in contrast themes and on paper. Words stand on the stripes,
+   * which is why they take the darker blue of our logo in light mode: 7.7 : 1 instead of 5.1.
+   */
+  .spoken-text {
+    @apply m-0 p-0 list-none max-w-120 text-small;
+
+    & > li {
+      @apply m-0 p-0;
+    }
+  }
+
+  .spoken-stripe {
+    @apply flex items-center h-7 px-3.5 bg-ornament-text text-background leading-none whitespace-nowrap rounded-s-full;
+    inline-size: var(--wide);
+    min-inline-size: max-content;
+    print-color-adjust: exact;
+  }
+
+  .spoken-stripe-title {
+    @apply font-bold;
+  }
+
+  /* The dot takes its room from the stripe, so that both together begin at the edge. */
+  .spoken-stripe-item {
+    @apply ms-7 relative;
+
+    &::before {
+      @apply absolute -start-7 size-4.5 rounded-full bg-ornament-text;
+      content: '';
+      print-color-adjust: exact;
+    }
+  }
+
+  .spoken-pause {
+    @apply flex items-center ps-3.5 leading-none tabular-nums;
+    min-block-size: calc(var(--seconds) * 3.5rem);
+  }
+
+  @media (forced-colors: active) {
+    .spoken-stripe,
+    .spoken-stripe-item::before {
+      forced-color-adjust: none;
+      background: CanvasText;
+      color: Canvas;
+    }
+  }
+
+  .sound-player {
+    @apply block w-full;
+  }
+
+  /* In a figure the player belongs to the picture above it. Paper has no use for it. */
+  .example-stage > .sound-player {
+    @apply mt-6 print:hidden;
+  }
+
+  /*
+   * Sounds to listen to and to take along (D-119), one below the other like the titles of a record: what is heard at
+   * the start, player and files at the end, so that all players stand in one column and can be compared quickly. In a
+   * narrow column the player stands below the words.
+   */
+  .sound-list {
+    @apply mb-8 mx-0 p-0 list-none max-w-none;
+  }
+
+  /* A single sound is no list. On paper the sentence that leads into it stays with it all the same. */
+  p:has(+ .sound-list) {
+    @apply print:break-after-avoid;
+  }
+
+  /* In a figure the list belongs to the text above it, and the edge of the figure ends it. */
+  .example-stage > .sound-list {
+    @apply mt-6 mb-0;
+
+    & > .sound:last-child {
+      @apply pb-0 border-b-0;
+    }
+  }
+
+  .sound {
+    @apply grid grid-cols-1 sm:grid-cols-2 print:grid-cols-1 gap-x-8 gap-y-3 items-start;
+    @apply m-0 py-5 print:py-3 border-t border-border last:border-b scroll-mt-4 print:break-inside-avoid;
+  }
+
+  .sound-words {
+    @apply flow-root;
+
+    & > * {
+      @apply m-0 not-first:mt-1;
+    }
+
+    /* The picture of a short sound stands beside its words, always in a column of the same width, so that rising and
+       falling, short and long are compared at a glance. */
+    & > .sound-picture {
+      @apply float-end w-28 ms-4 not-first:mt-2 max-narrow:float-none max-narrow:w-auto max-narrow:my-3 max-narrow:ms-0;
+    }
+  }
+
+  .sound-title {
+    @apply text-lead font-semibold max-sm:text-body;
+
+    /* The gap belongs to the name, so that what stands behind it begins at the edge where it takes a line of its own. */
+    & > :first-child {
+      @apply me-1;
+    }
+  }
+
+  /* What a piece is for and how long it lasts, behind its name. */
+  .sound-about {
+    @apply text-small font-normal text-text-muted;
+  }
+
+  .sound-files {
+    @apply space-y-2 print:hidden;
+  }
+
+  /* Below a figure with the player, words and files of its sound go on like the text around them. */
+  .sound-list-below-player {
+    @apply mb-5 max-w-reading;
+
+    & .sound {
+      @apply grid-cols-1 p-0 border-0;
+    }
+  }
+
   .swatches {
     @apply grid gap-4 sm:grid-cols-2 xl:grid-cols-3 m-0 p-0 list-none max-w-none;
   }
@@ -1391,7 +1698,11 @@
   .home-intro {
     @apply relative isolate;
     /* More room from a width of 40 rem on, in one value like that of `.section`. */
-    padding-block-start: clamp(var(--spacing) * 22, var(--spacing) * 30 + (100% - 40rem) * 999, var(--spacing) * 30);
+    padding-block-start: clamp(
+      var(--spacing) * 22,
+      var(--spacing) * 30 + (100% - 40rem) * 999,
+      var(--spacing) * 30
+    );
 
     /* The ring of the logo in the open space beside the headline, bleeding off the screen edge.
        It is the only ring of this view: the band below has none (.band-without-ring). Only from
@@ -1926,7 +2237,9 @@
      color of text on selection inside it. In an inert stage, on screens and on paper, like the focus
      demo; a chosen segment and a button that is not available never take it, as on real ones
      (tests/e2e/toggle-button.e2e.spec.ts compares both). */
-  .demo-pointer:is(.toggle-button, .segment):not(:has(> :disabled, > .segment-control:checked))::after {
+  .demo-pointer:is(.toggle-button, .segment):not(
+      :has(> :disabled, > .segment-control:checked)
+    )::after {
     content: '';
     @apply absolute pointer-events-none;
     inset: calc(-1 * var(--dbf-border-control));
@@ -1936,7 +2249,11 @@
 
   @media (forced-colors: none) {
     .demo-pointer:is(.toggle-button, .segment):not(:has(> :checked, > :disabled)) {
-      background-color: color-mix(in oklab, var(--dbf-color-role-text) calc(var(--dbf-tint-hover) * 100%), transparent);
+      background-color: color-mix(
+        in oklab,
+        var(--dbf-color-role-text) calc(var(--dbf-tint-hover) * 100%),
+        transparent
+      );
     }
 
     .demo-pointer.toggle-button:has(> :checked):not(:has(> :disabled)) {
@@ -1952,7 +2269,9 @@
   }
 
   @media (forced-colors: active) {
-    .demo-pointer:is(.toggle-button, .segment):not(:has(> :disabled, > .segment-control:checked))::after {
+    .demo-pointer:is(.toggle-button, .segment):not(
+        :has(> :disabled, > .segment-control:checked)
+      )::after {
       border-color: Highlight;
     }
 
@@ -1965,11 +2284,13 @@
     /* After a segment that is on, a line in the color of text on selection runs inside its fill
        along the divider: at its end or, where the two segments stack, at its bottom. */
     .segment:has(> :checked:enabled):has(+ .segment.demo-pointer > :enabled) {
-      box-shadow: inset calc(-1 * var(--dbf-reading-direction, 1) * var(--dbf-border-control)) 0 0 0 HighlightText;
+      box-shadow: inset calc(-1 * var(--dbf-reading-direction, 1) * var(--dbf-border-control)) 0 0 0
+        HighlightText;
     }
 
     @variant @max-segments-two {
-      .segmented-button:not(:has(.segment > .visually-hidden)) .segment:has(> :checked:enabled):has(+ .segment.demo-pointer > :enabled) {
+      .segmented-button:not(:has(.segment > .visually-hidden))
+        .segment:has(> :checked:enabled):has(+ .segment.demo-pointer > :enabled) {
         box-shadow: inset 0 calc(-1 * var(--dbf-border-control)) 0 0 HighlightText;
       }
     }
@@ -2174,7 +2495,8 @@
      inside one of them: right behind the words of the one side, the switches of the other would seem to
      belong to them. And what is as wide as its column looks equally wide in each: a difference would read as
      one of the thing shown. Columns with a measure keep their width, which is true to scale. */
-  .demo-columns:not(:has(.demo-column-measure, .demo-column-window, .demo-column-phone)) > .demo-column {
+  .demo-columns:not(:has(.demo-column-measure, .demo-column-window, .demo-column-phone))
+    > .demo-column {
     flex: 1 1 0;
     min-inline-size: var(--dbf-demo-column-least, fit-content);
   }
@@ -2235,7 +2557,10 @@
   .demo-columns:has(> .demo-column:nth-child(4)) {
     --dbf-demo-column-least: min(
       100%,
-      max(calc(var(--spacing) * 40), min(50% - var(--spacing) * 6, (var(--spacing) * 196 - 100%) * 999))
+      max(
+        calc(var(--spacing) * 40),
+        min(50% - var(--spacing) * 6, (var(--spacing) * 196 - 100%) * 999)
+      )
     );
   }
 
@@ -2381,11 +2706,17 @@
     font-variation-settings: 'opsz' 32;
 
     & .example-page-title {
-      font-size: max(var(--dbf-text-size-least-h1), var(--dbf-text-size-share-h1) * var(--dbf-demo-window));
+      font-size: max(
+        var(--dbf-text-size-least-h1),
+        var(--dbf-text-size-share-h1) * var(--dbf-demo-window)
+      );
     }
 
     & .example-section-title {
-      font-size: max(var(--dbf-text-size-least-h2), var(--dbf-text-size-share-h2) * var(--dbf-demo-window));
+      font-size: max(
+        var(--dbf-text-size-least-h2),
+        var(--dbf-text-size-share-h2) * var(--dbf-demo-window)
+      );
     }
 
     & .call-to-action:not(.call-to-action-icon-at-end) {

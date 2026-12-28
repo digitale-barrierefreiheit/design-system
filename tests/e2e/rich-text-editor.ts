@@ -2266,7 +2266,7 @@ export async function checkEditorChoice(page: Page): Promise<void> {
 
   // A symbol of the bar and one in the header: each has one sign with its name, and none stays on another page.
   await choose(segments.symbols)
-  const signs = page.locator('.tooltip, .color-scheme-sign').filter({ visible: true })
+  const signs = page.locator('.tooltip').filter({ visible: true })
   await stage.locator('.toolbar label').filter({ hasText: 'Fett' }).hover()
   await expect(signs).toHaveText(['Fett'])
   const header = page.locator('.manual-header .segment').filter({ hasText: 'Dunkel' })

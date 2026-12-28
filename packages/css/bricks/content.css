@@ -463,4 +463,10 @@
     content: none;
     content: '\00AD' / '';
   }
+
+  /* Where Chromium balances the lines of a heading, it breaks them at a joint although the word fits, and it draws no
+     hyphen there. */
+  :is(h1, h2, h3, h4, h5, h6):has(.word-joint) {
+    @apply text-pretty;
+  }
 }

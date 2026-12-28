@@ -127,6 +127,8 @@ const sidebar = [
       { text: 'Motive aus dem Logo', link: '/marke/motive' },
       { text: 'Symbole', link: '/marke/symbole' },
       { text: 'Bilder', link: '/marke/bilder' },
+      { text: 'Klang', link: '/marke/klang' },
+      { text: 'Gesprochene Texte', link: '/marke/gesprochene-texte' },
       { text: 'Sprache und Ton', link: '/marke/sprache' },
     ],
   },
@@ -741,7 +743,9 @@ function columnGroup(rows: TableToken[][], versions: boolean): string {
   const longest = rows[0].map((_, column) =>
     Math.max(0, ...parts.flatMap((row) => row[column].flat().map(({ width, space }) => width - space))),
   )
-  const costs = divisions(count).map((division) => {
+  // Two versions are equally wide, also where a third column says why the second one is better.
+  const possible = divisions(count).filter(([first, second]) => !versions || first === second)
+  const costs = possible.map((division) => {
     const widthsIn = (text: number) => division.map((width) => (width * text) / GRID_LINES)
     const begins = division.slice(0, -1).map((_, column) => division.slice(0, column + 1).reduce((sum, width) => sum + width))
     let cost = linesOfTable(parts, longest, widthsIn(100)) + linesOfTable(parts, longest, widthsIn(75))

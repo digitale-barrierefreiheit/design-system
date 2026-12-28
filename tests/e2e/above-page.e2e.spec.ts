@@ -693,17 +693,6 @@ test('a tooltip has the same colors on every surface', async ({ page }) => {
   }
 })
 
-test('the signs in the header of the manual stand as far from their button as a tooltip', async ({
-  page,
-}) => {
-  await page.goto('/')
-  const control = page.locator('.color-scheme')
-  await control.locator('.segment').first().hover()
-  const sign = page.locator('.color-scheme-sign').first()
-  await expect(sign).toBeVisible()
-  expect(Math.round((await placeOf(sign)).top - (await placeOf(control)).bottom)).toBe(8)
-})
-
 /**
  * What a screenshot shows of the lines of a callout: for each CSS pixel along a line whether it has the color of the
  * line. Pictures alone show a gap between two lines, or a foot on the wrong side.

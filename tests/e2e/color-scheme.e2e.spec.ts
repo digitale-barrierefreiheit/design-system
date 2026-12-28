@@ -10,10 +10,10 @@
  *
  * Each segment is a target of 44 × 44 px, and the segments touch; only the two outer ends are
  * rounded. The checked one is filled in the blue of the buttons, and one under a pointer stays far
- * from it (D-074). The name of a segment shows as a sign below it under a pointer and with the
- * keyboard focus, clear of the focus ring and inside the window; a click on the sign chooses nothing;
- * Escape hides it until pointer or focus move on (1.4.13); after a key, the focus keeps its name while
- * a pointer rests on another segment. The header gains no row as the window widens, and a name that
+ * from it (D-074). The name of a segment shows as a tooltip below it under a pointer and with the
+ * keyboard focus, clear of the focus ring and inside the window; a click on it chooses nothing; one
+ * press on Escape hides it until pointer or focus move on (1.4.13); after a key, the focus keeps its
+ * name while a pointer rests on another segment. The header gains no row as the window widens, and a name that
  * shows moves nothing in it. The page „Farben“ shows a picture of the switch with a name, which
  * nobody can use; where the switch is missing, a sentence stands in its place.
  *
@@ -233,8 +233,12 @@ interface Box {
   bottom: number
 }
 
+/** The one tooltip of the page, while it shows a name. */
+const TOOLTIP = 'body > .tooltip:popover-open'
+
 /**
- * Reads where the sign with the name of a segment stands, or that it is hidden.
+ * Reads where the sign with the name of a segment stands, or that it is hidden. In the header it is a tooltip, which
+ * comes 0.3 seconds after a pointer has come to rest (D-094).
  *
  * @param page - The page.
  * @param index - The segment: 0 for „Hell“, 1 for „Wie dein Gerät“, 2 for „Dunkel“.
@@ -242,8 +246,12 @@ interface Box {
  * @returns The box of the sign, or `undefined` while it is hidden.
  */
 async function sign(page: Page, index: number, scope = HEADER): Promise<Box | undefined> {
-  const box = await page.locator(`${scope} > .color-scheme-sign`).nth(index).boundingBox()
-  if (!box) return undefined
+  if (scope === HEADER) await page.waitForTimeout(450)
+  const signs = page.locator(scope === HEADER ? TOOLTIP : `${scope} > .demo-tooltip-sign`)
+  expect(await signs.count(), 'names at once').toBeLessThanOrEqual(1)
+  const named = signs.filter({ hasText: NAMES[index] })
+  if ((await named.count()) === 0) return undefined
+  const box = (await named.boundingBox())!
   return { left: box.x, right: box.x + box.width, top: box.y, bottom: box.y + box.height }
 }
 
@@ -260,11 +268,12 @@ test('the switch is a group of three radio buttons „Hell“, „Wie dein Gerä
   }
   // A setting always has a value: nothing is missing until readers choose.
   await expect(group).not.toHaveAttribute('aria-required')
-  // The signs repeat the names for the eyes only.
-  const signs = page.locator(`${HEADER} > .color-scheme-sign`)
-  await expect(signs).toHaveText(NAMES)
-  for (const hidden of await signs.all())
-    await expect(hidden).toHaveAttribute('aria-hidden', 'true')
+  // The tooltip repeats a name for the eyes only.
+  for (const [index, name] of NAMES.entries()) {
+    await segments(page).nth(index).hover()
+    await expect(page.locator(TOOLTIP)).toHaveText([name])
+    await expect(page.locator(TOOLTIP)).toHaveAttribute('aria-hidden', 'true')
+  }
 })
 
 test('the checked segment is filled in the blue of the buttons, and one under a pointer never looks like it', async ({
@@ -835,7 +844,8 @@ test('the picture on the page „Farben“ shows the name of „Wie dein Gerät�
   expect(
     Math.abs(pictured.top - (drawn.y + drawn.height) - (real.top - (segment.y + segment.height))),
   ).toBeLessThan(0.5)
-  expect(Math.abs(pictured.left - drawn.x - (real.left - segment.x))).toBeLessThan(0.5)
+  // The picture centers it on the switch, whose first two segments are 2 px wider than the last one.
+  expect(Math.abs(pictured.left - drawn.x - (real.left - segment.x))).toBeLessThan(1.5)
   // Its radio buttons never join the group in the header: it checks „Wie dein Gerät“ whatever the
   // page shows.
   await group.getByRole('radio', { name: 'Dunkel' }).check()

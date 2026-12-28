@@ -15,7 +15,7 @@
 import { expect, test, type Page } from '@playwright/test'
 import { setTextSize } from './reader-settings'
 import { ROUTES } from './routes'
-import { checkWordJoint } from './word-joint'
+import { checkWordJoint, checkWordJointInSentence } from './word-joint'
 
 test('no box sets the parts of its words apart', async ({ page }) => {
   // Buttons, checkboxes and segments lay out what they hold as flex boxes. Words beside an element
@@ -181,6 +181,9 @@ test('on phones with 200 % text, the words of headings, links and navigations br
 
 test('a long word in a name breaks at its joint, with a hyphen that shows only there', ({ page }) =>
   checkWordJoint(page))
+
+test('a long word among others in a heading never breaks at its joint without a hyphen', ({ page }) =>
+  checkWordJointInSentence(page))
 
 test('neither a spaced en dash nor the points for words left out start a line', async ({ page }) => {
   // The build joins both to the word before them with a no-break space, in Markdown and in raw HTML

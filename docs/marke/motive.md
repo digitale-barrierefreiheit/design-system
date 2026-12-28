@@ -30,7 +30,7 @@ Diese Regeln gelten für jedes der fünf Motive.
 - Ein Motiv ist nie selbst ein Bedienelement und trägt nie allein eine Information. Was es zeigt, steht auch im Text.
 - Bewegung nur, wenn im System nicht „Bewegung reduzieren“ eingestellt ist (`prefers-reduced-motion`). Nichts blinkt, nichts bewegt sich länger als fünf Sekunden.
 - Gelb bleibt ein kleiner Akzent: höchstens 10&#8239;% einer Fläche.
-- Die Motive gehören zum Auftritt des Vereins. Alle Rechte an ihnen behält der Verein. Wer nicht für den Verein gestaltet, fragt den Verein vorher. Eine Ausnahme ist der Ring im CSS-Paket: Wo das Paket ihn zeigt, dürfen ihn alle unverändert verwenden. Alle dürfen auch die Linien verwenden, mit denen das CSS-Paket den Fuß der Sprechblase nachzeichnet: um einen Callout und neben Zitaten. Mehr dazu steht auf der Seite Lizenzen unter [Logo, Name und Motive](/lizenzen#ausgenommen-logo-name-und-motive).
+- Die Motive gehören zum Auftritt des Vereins. Alle Rechte an ihnen behält der Verein. Wer nicht für den Verein gestaltet, fragt den Verein vorher. Eine Ausnahme ist der Ring im CSS-Paket: Wo das Paket ihn zeigt, dürfen ihn alle unverändert verwenden. Alle dürfen auch die Linien verwenden, mit denen das CSS-Paket den Fuß der Sprechblase nachzeichnet: um einen Callout und neben Zitaten. Mehr dazu steht auf der Seite Lizenzen unter [Logo, Name, Motive und Klänge](/lizenzen#ausgenommen-logo-name-und-motive).
 
 Für den [Callout](/komponenten/callout) gelten drei Ausnahmen. Er besteht aus einem Umriss. Er bleibt in den Kontrastmodi sichtbar, und er zählt nicht als Blickfang. Denn seine Linien zeigen, was zusammengehört.
 
@@ -199,6 +199,8 @@ Die Streifen stecken im System an drei Stellen:
 Auf Folien steht ein kurzer Streifen über dem Titel und ein langer unter einer Kennzahl. Beide beginnen am Rand der Folie und sind nur am rechten Ende rund. In der [Variante „Zeile für Zeile“](/digital/praesentationen#variante-zeile-fur-zeile) stehen Punkte und Streifen groß auf der Titelfolie. Bei jedem neuen Teil zeigen Streifen, wie weit der Vortrag ist.
 
 In unseren [Zeichnungen](/marke/bilder) stehen einfache Streifen für Text, den niemand lesen muss. Sie sind kein Motiv.
+
+Auf der Seite [Klang](/marke/klang) zeigen Punkte und Streifen, wie eine Melodie verläuft, und auf der Seite [Gesprochene Texte](/marke/gesprochene-texte), wo die Stimme Pausen macht. Auch dort sind sie kein Motiv: Sie tragen eine Information. Deshalb bleiben sie in Kontrastmodi sichtbar.
 
 <figure class="example"><div class="example-stage"><div class="stack"><p class="kicker">Unser Logo sagt</p><p class="lead">Wir geben <span class="key-phrase">digitaler Inklusion eine Stimme</span>.</p></div></div><figcaption class="example-caption">Dachzeile mit Streifen und eine Markierung als Betonung der Marke (<code>.key-phrase</code>).</figcaption></figure>
 

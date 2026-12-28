@@ -15,6 +15,7 @@ import { ROUTES } from './routes'
 const EXPLAINED: Record<string, string[]> = {
   '/digital/bausteine': ['Nutzer:innen'],
   '/komponenten/rich-text-editor': ['Nutzer:innen'],
+  '/marke/gesprochene-texte': ['Leser:innen', 'Jede:r'],
   '/marke/sprache': ['Nutzer:innen', 'jede:r', '1.100'],
 }
 

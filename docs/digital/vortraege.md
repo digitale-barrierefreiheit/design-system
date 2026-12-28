@@ -136,6 +136,7 @@ PowerPoint kann beim Vortrag Untertitel zeigen. Ein Programm im Internet schreib
 
 - Zeig Folien in Microsoft Teams mit PowerPoint Live, statt deinen Bildschirm zu teilen. Wähl dafür beim Teilen die PowerPoint-Datei aus. Ein geteilter Bildschirm ist für Screenreader nur ein Bild.
 - Lass alle selbst blättern. Dann kann jede Person Folien noch einmal lesen, sie vergrößern und mit mehr Kontrast ansehen. Bei den anderen ändert sich dadurch nichts. In PowerPoint Live ist das von Anfang an möglich, solange du es nicht ausschaltest.
+- Läuft vor dem Beginn Musik, nimm unsere [Musik vor einer Online-Veranstaltung](/marke/klang#musik-vor-einer-online-veranstaltung). Dort steht auch, worauf du dabei achtest.
 - Lass beim Sprechen deine Kamera an, wenn es für dich geht, und sorg für Licht auf deinem Gesicht. Viele Menschen lesen auch am Bildschirm von den Lippen.
 - Die Untertitel von Teams schaltet jede Person für sich ein, unter „Weitere Optionen“ und „Untertitel“. Wer einlädt, stellt Deutsch als gesprochene Sprache ein.
 - Schreib schon in die Einladung, dass es in Teams den Modus für Gebärdensprache gibt. Wer ihn braucht, schaltet ihn selbst in den Einstellungen unter „Barrierefreiheit“ ein. Wer gebärdet oder dolmetscht, wählt dort die eigene Rolle, und alle im Gespräch sehen diese Rolle. Dann bleibt das Bild dieser Person auch neben den Folien in Sicht.

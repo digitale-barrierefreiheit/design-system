@@ -66,3 +66,40 @@ export async function checkWordJoint(page: Page): Promise<void> {
   // Without either, the word breaks between any two letters.
   expect(await apart(''), 'without a place to break').toBeGreaterThan(100)
 }
+
+/** A heading of the manual in which other words stand beside the long one. */
+const SENTENCE = { path: '/marke/sprache', id: '#uber-einschrankungen-sprechen' }
+
+/**
+ * Compares a heading of several words in the windows of phones with the same heading whose joint is a soft hyphen as a
+ * character. Chromium broke balanced lines at the joint, without a hyphen: „Über Ein“ stood alone in the first line.
+ *
+ * @param page - A page.
+ */
+export async function checkWordJointInSentence(page: Page): Promise<void> {
+  await page.goto(SENTENCE.path)
+  await page.evaluate(() => document.fonts.ready)
+  const heading = page.locator(SENTENCE.id)
+  const html = await heading.innerHTML()
+  /** Takes a picture of the heading, as it is or with a character in the place of its joint. */
+  const picture = async (character?: string): Promise<Buffer> => {
+    await heading.evaluate(
+      (node, { html, character }) => {
+        node.innerHTML = html
+        if (character === undefined) return
+        node.querySelector('.word-joint')!.replaceWith(character)
+        node.normalize()
+      },
+      { html, character },
+    )
+    return heading.screenshot()
+  }
+  let broken = 0
+  for (const width of [480, 440, 412, 390, 375, 360, 340, 320]) {
+    await page.setViewportSize({ width, height: 800 })
+    const lines = await picture()
+    expect(await farthestApart(page, lines, await picture('\u00ad')), `${width} px wide`).toBe(0)
+    if ((await farthestApart(page, lines, await picture(''))) > 0) broken++
+  }
+  expect(broken, 'windows in which the word breaks at its joint').toBeGreaterThan(0)
+}

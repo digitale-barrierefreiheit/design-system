@@ -96,7 +96,7 @@ test('what keeps one mode follows the contrast of the device, unless it shows or
     ['/marke/logo', 'main .example-stage-dark-mode', 'dark', 'dark-more-contrast'],
     ['/marke/logo', 'main .example-stage-light-mode', 'light', 'light-more-contrast'],
     ['/komponenten/notice', 'main .example-stage-dark-mode', 'dark', 'dark-more-contrast'],
-    ['/marke/logo', '.color-scheme-sign', 'dark', 'dark-more-contrast'],
+    ['/komponenten/tooltip', 'main .demo-tooltip-sign', 'dark', 'dark-more-contrast'],
     ['/marke/typografie', 'main .code-specimen-light', 'light', 'light'],
     ['/marke/typografie', 'main .code-specimen-dark', 'dark', 'dark'],
     ['/marke/farben', 'main .contrast-panel-light .contrast-panel-standard', 'light', 'light'],

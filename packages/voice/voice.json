@@ -1,0 +1,34 @@
+{
+  "about": "How the computer voices speak that say our announcements and texts. Whatever is spoken reads this file: the recordings here and, later, the text reader of the website. Times in milliseconds. The pauses are those that people hear; `adds` is what a voice puts to every pause by itself, so spoken.mjs asks for that much less.",
+  "voices": {
+    "woman": { "azure": "de-DE-SeraphinaMultilingualNeural", "rate": "+3%", "adds": 270 },
+    "man": { "azure": "de-DE-FlorianMultilingualNeural", "rate": "-14%", "adds": 270 }
+  },
+  "syllablesPerSecond": 4.7,
+  "slower": 0.85,
+  "pauses": {
+    "sentence": 550,
+    "beforeAction": 500,
+    "inAddress": 300,
+    "item": 750,
+    "paragraph": 950,
+    "beforeHeading": 1500,
+    "afterHeading": 900,
+    "beforeDictation": 3000
+  },
+  "words": [
+    { "write": "Abs.", "say": "Absatz", "before": "number" },
+    { "write": "S.", "say": "Seite", "before": "number" },
+    { "write": "§§", "say": "Paragrafen" },
+    { "write": "§", "say": "Paragraf" },
+    { "write": "px", "say": "Pixel" },
+    { "write": "Strg", "say": "Steuerung" },
+    { "write": "EN 301 549", "say": "E N 301, 549" },
+    { "write": "WAI-ARIA", "say": "Wai Aria" },
+    { "write": "JAWS", "ipa": "ʤɔːs" },
+    { "write": "Braille", "ipa": "bʀai" },
+    { "write": "Brailleschrift", "ipa": "ˈbʀai.ʃʀɪft" },
+    { "write": "Braillezeile", "ipa": "ˈbʀai.tsai.lə" },
+    { "write": "Braillezeilen", "ipa": "ˈbʀai.tsai.lən" }
+  ]
+}

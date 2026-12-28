@@ -428,7 +428,7 @@ Oft hört man den Rat, in dunklen Räumen immer dunkle Folien zu zeigen. Einen B
 - Unter Windows schreibt PowerPoint bei Fotos oft selbst einen Alternativtext. Lies ihn und ersetz ihn durch deinen eigenen. Denn das Programm weiß nicht, warum du das Bild zeigst.
 - Bei einem Diagramm nennt der Alternativtext die Aussage und die Nummer der Folie mit allen Werten (siehe [Diagramm](#diagramm)).
 - Ein KI-Bild bekommt auch auf einer Folie eine Bildunterschrift. Was für KI-Bilder noch gilt, steht im [Prinzip 10 „Echte Menschen zuerst“](/marke/prinzipien#_10-echte-menschen-zuerst). Bei unseren Zeichnungen genügt auf einer Folie nach der Schlussfolie der Hinweis, dass ein KI-Programm sie gemacht hat. Den Wortlaut findest du auf der Seite Bilder unter [Bei Zeichnungen](/marke/bilder#bei-zeichnungen).
-- Ein Video hat Untertitel, und jemand beschreibt, was nur zu sehen ist. Es blitzt nicht und beginnt erst, wenn du es startest.
+- Ein Video hat Untertitel, und jemand beschreibt, was nur zu sehen ist. Es blitzt nicht und beginnt erst, wenn du es startest. Brauchst du für ein eigenes Video Musik, nimm unsere [Musik für Videos](/marke/klang#musik-fur-videos).
 - Auf Folien gibt es keine Animationen und keine Übergänge. Bewegung zieht den Blick vom Inhalt weg.
 - Geht es um Sehen oder Blindheit, können die [drei Punkte der Armbinde](/marke/motive#drei-punkte-der-armbinde) als ruhiges Zeichen am Rand einer Folie stehen. Ein Layout dafür gibt es noch nicht.
 
