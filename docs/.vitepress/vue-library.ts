@@ -6,7 +6,7 @@
  *
  * @module
  */
-import { existsSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import type { UserConfig } from 'vite'
 
@@ -20,8 +20,19 @@ const FOLDER = fileURLToPath(new URL('../../../incl-vue/', import.meta.url))
 const ENTRY = `${FOLDER}src/index.ts`
 
 /**
- * Lets Vite find the library. Vue comes from this repository alone: with a second copy, from the
- * dependencies of the library, its groups would not find what they share with their controls.
+ * Names the packages that the library needs while it runs, such as those of its Rich Text Editor.
+ *
+ * @returns The names, from the `package.json` of the library.
+ */
+function readPackagesOfLibrary(): string[] {
+  const { dependencies = {} } = JSON.parse(readFileSync(`${FOLDER}package.json`, 'utf8'))
+  return Object.keys(dependencies)
+}
+
+/**
+ * Lets Vite find the library. Vue and all packages that the library needs come from this repository
+ * alone, so they stand in its `package.json` as well: online nobody installs those of the library,
+ * and with a second copy of Vue its groups would not find what they share with their controls.
  *
  * @returns The part of Vite's configuration that belongs to the library.
  * @throws If the folder beside this repository is missing, with the command that gets it.
@@ -33,7 +44,7 @@ export function vueLibrary(): UserConfig {
         `git clone https://github.com/digitale-barrierefreiheit/incl-vue.git ${FOLDER}`,
     )
   return {
-    resolve: { alias: { [NAME]: ENTRY }, dedupe: ['vue'] },
+    resolve: { alias: { [NAME]: ENTRY }, dedupe: ['vue', ...readPackagesOfLibrary()] },
     server: { fs: { allow: [FOLDER] } },
   }
 }
