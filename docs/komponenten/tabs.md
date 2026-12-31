@@ -634,13 +634,21 @@ DbfTabs(
 }
 ```
 
+<figure class="example"><div class="example-stage"><picture><source srcset="/android/tabs_dark.png" media="screen and (prefers-color-scheme: dark)"><img src="/android/tabs_light.png" alt="Zwei Tabs, Mac und Android. „Mac“ ist gewählt, darunter steht seine Anleitung" width="360" height="334"></picture></div><figcaption class="example-caption">Das Beispiel in einer Android-App. Der Balken liegt unter dem gewählten Namen.</figcaption></figure>
+
 - Grundlage ist `SecondaryTabRow` aus Material&nbsp;3 mit einem `Tab` für jeden Abschnitt. Für Tabs innerhalb einer Seite empfiehlt Google diese Form (siehe [Quellen](#quellen)).
-- Der Balken liegt an der Unterkante des gewählten Tabs, wie Menschen es von Android kennen. Er ist 4&#8239;dp stark (`DbfTokens.Sizes.borderAccent`) und hat die Farbe `ornament`. Eine Linie in `borderControl` trennt die Tabs vom Abschnitt.
+- Der Balken liegt an der Unterkante des gewählten Tabs, wie Menschen es von Android kennen. Er ist 4&#8239;dp stark (`DbfTokens.Sizes.borderAccent`) und hat die Farbe `ornament`. Er gleitet nicht zum nächsten Tab, sondern ist sofort dort. Eine Linie in `borderControl` trennt die Tabs vom Abschnitt.
 - Der gewählte Name steht in Semibold in der Farbe `heading`, die anderen stehen in `text`.
-- Haben die Namen bei großer Schrift nebeneinander keinen Platz, stehen alle Abschnitte untereinander, jeder unter seiner Überschrift. Die Namen fehlen dann.
-- `title` ist auch für TalkBack eine Überschrift, gesetzt mit `Modifier.semantics { heading() }`.
+- Alle Tabs einer Reihe sind gleich breit und stoßen aneinander, wie in Material. Neben jedem Namen bleiben auf beiden Seiten mindestens 16&#8239;dp (`DbfTokens.Sizes.space4`). So haben „Mac“, „iPhone“ und „Android“ auf den meisten Smartphones nebeneinander Platz.
+- Haben die Namen bei großer Schrift nebeneinander keinen Platz, stehen alle Abschnitte untereinander, jeder unter seiner Überschrift. Die Namen fehlen dann. Zwischen zwei Wörtern darf ein Name umbrechen, mitten im Wort nicht.
+- `title` ist auch für TalkBack eine Überschrift, gesetzt mit `Modifier.semantics { heading() }`. Sie ist so groß wie eine Überschrift mit `level = 3` (siehe [`DbfHeading`](/digital/android#uberschrift-dbfheading)). Die Überschrift über den Tabs bekommt dann `level = 2`.
+- Die Überschrift steht 24&#8239;dp unter der Linie und der Inhalt 16&#8239;dp unter der Überschrift. Stehen die Abschnitte untereinander, liegen 32&#8239;dp dazwischen.
 - TalkBack erfährt von Material, welcher Tab ausgewählt ist. Wie es das ansagt und wo es `label` vorliest, ist auf einem Gerät noch zu prüfen.
 - Jeder Tab ist mindestens 48&#8239;dp hoch (`DbfTokens.Sizes.targetAndroid`).
+- Mit einer Tastatur führen die Tabulatortaste und die Pfeiltasten von Tab zu Tab, wie überall in Android. Erst die Leertaste oder die Eingabetaste wählt.
+- Der Fokusrahmen liegt innen im Tab und endet über dem Balken. Denn Material schneidet ab, was über die Reihe hinausragt.
+- Dreht jemand das Smartphone, baut Android den Bildschirm neu auf. Haben die Namen danach nebeneinander Platz, ist der Abschnitt zu sehen, den man zuletzt gewählt hat.
+- Passt `selected` zu keinem Abschnitt, ist der erste gewählt. Beim Entwickeln warnt die Komponente davor, außerdem in denselben Fällen wie in Vue.
 
 ## In iOS-Apps
 
