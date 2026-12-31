@@ -464,9 +464,12 @@
     content: '\00AD' / '';
   }
 
-  /* Where Chromium balances the lines of a heading, it breaks them at a joint although the word fits, and it draws no
-     hyphen there. */
-  :is(h1, h2, h3, h4, h5, h6):has(.word-joint) {
-    @apply text-pretty;
+  /* Where Chromium evens out the lines of a text (`pretty`, `balance`), it breaks the word at its joint without the
+     hyphen, because the joint is an element of its own: at 13 of 45 widths of a paragraph (D-111). The block around
+     it wraps plainly, whatever rule of a component evens out its lines. */
+  :is(h1, h2, h3, h4, h5, h6, p, li, dt, dd, th, td, figcaption, legend, label, summary, button, .call-to-action):has(
+      .word-joint
+    ) {
+    text-wrap: wrap !important;
   }
 }

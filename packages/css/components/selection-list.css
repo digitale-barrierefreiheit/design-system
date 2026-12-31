@@ -205,10 +205,12 @@
     .selection-list-scrolling > .field-choices > .field-choice {
       @apply shrink-0;
 
-      & > :focus-visible {
-        scroll-margin-block: calc(
-          (var(--dbf-selection-cut) + var(--dbf-selection-rows) - var(--dbf-target-web)) / 2
-        );
+      & > * {
+        @variant focus-seen {
+          scroll-margin-block: calc(
+            (var(--dbf-selection-cut) + var(--dbf-selection-rows) - var(--dbf-target-web)) / 2
+          );
+        }
       }
     }
 

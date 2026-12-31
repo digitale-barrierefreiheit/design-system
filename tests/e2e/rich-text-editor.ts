@@ -999,7 +999,11 @@ export async function checkEditorError(page: Page): Promise<void> {
     script: `<script>${await bundled(...PAGES, 'error-summary')}</script>`,
   })
   const text = textOf(page)
-  await expect(page.locator('.error-summary')).toBeFocused()
+  const summary = page.locator('.error-summary')
+  await summary.evaluate((element) => {
+    ;(window as any).showErrorSummary(element)
+  })
+  await expect(summary).toBeFocused()
   await expect(text).toHaveAttribute('aria-invalid', 'true')
   await expect(text).toHaveAccessibleDescription(
     'Gib jedem Abschnitt eine Überschrift. Fehler: Schreib den Text des Beitrags.',

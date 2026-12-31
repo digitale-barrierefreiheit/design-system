@@ -192,8 +192,12 @@
        least a target and that divider wide, so that it keeps a whole target of 44 CSS px while the
        next one covers its end – for people who move the focus with keys and then point, as with a
        magnifier (2.5.5). */
-    &:not(:first-of-type):has(> :focus-visible) > .segment-control {
-      inset-inline-start: calc(-1 * var(--dbf-border-control));
+    &:not(:first-of-type) {
+      @variant focus-seen-inside {
+        & > .segment-control {
+          inset-inline-start: calc(-1 * var(--dbf-border-control));
+        }
+      }
     }
 
     &:not(:last-of-type) {
@@ -215,7 +219,7 @@
     }
 
     /* The segment with the focus lies above its neighbors, so that they cover none of its ring. */
-    &:has(> :focus-visible) {
+    @variant focus-seen-inside {
       @apply z-10;
     }
   }
@@ -225,8 +229,12 @@
      (2.3.1): while the keys move the focus, a segment waits before it repaints, so that segments that
      a key only passes never repaint their surfaces; only the small check mark comes and goes at once.
      A click repaints at once, because it shows no focus ring. */
-  .segmented-button:has(:focus-visible) .segment {
-    transition-delay: var(--dbf-motion-duration-moderate);
+  .segmented-button {
+    @variant focus-seen-inside {
+      & .segment {
+        transition-delay: var(--dbf-motion-duration-moderate);
+      }
+    }
   }
 
   /* A segmented button of symbols is as wide as its segments, which shrink only where the column is
@@ -643,8 +651,12 @@
   /* With the keyboard focus, the input covers the divider above too, as in a row, and every segment
      but the last is at least a target and that divider high, so that it keeps a whole target of
      44 CSS px. */
-  &:not(:first-of-type):has(> :focus-visible) > .segment-control {
-    inset-block-start: calc(-1 * var(--dbf-border-control));
+  &:not(:first-of-type) {
+    @variant focus-seen-inside {
+      & > .segment-control {
+        inset-block-start: calc(-1 * var(--dbf-border-control));
+      }
+    }
   }
 
   &:not(:last-of-type) {

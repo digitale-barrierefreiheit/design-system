@@ -22,6 +22,7 @@
 import { expect, test, type Locator, type Page } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 import { luminance, painted, ratio } from './contrast'
+import { checkChoiceOnLeaving } from './leaving'
 import { setTextSize, TEXT_SPACING } from './reader-settings'
 
 /** The switch in the header. */
@@ -783,6 +784,9 @@ test('clicks change the colors at most every half second', async ({ page }) => {
   expect(changes[1] - changes[0]).toBeGreaterThanOrEqual(450)
   await expect(page.locator('html')).toHaveAttribute('data-dbf-color-scheme', 'light')
 })
+
+test('a choice holds on the next page, however soon somebody goes there', ({ page }) =>
+  checkChoiceOnLeaving(page))
 
 test('a choice made in another tab follows', async ({ context }) => {
   const first = await context.newPage()

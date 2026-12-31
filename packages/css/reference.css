@@ -45,6 +45,37 @@
 @custom-variant in-running-text (&:where(:where(p, li, dd, td, th, figcaption, blockquote) *):not(:where(.link-list a, nav a, .tree-entry, .card-title a, .tab, .call-to-action, .button, .button-secondary, .button-quiet)));
 
 /*
+ * Where people see the focus: `focus-seen` for an element that has it, `focus-seen-inside` for what holds that element.
+ * Everywhere this is `:focus-visible`, but in Safari it does not match a radio button that an arrow key has reached, and
+ * the ring vanished there (2.4.7). In Safari no click and no tap gives a radio button the focus, so whoever sees one with
+ * the focus uses keys, and `:focus` says the same. The name of its system font tells the browsers with this engine on
+ * devices of Apple from all others: engines of the same family elsewhere give radio buttons the focus by a click.
+ */
+@custom-variant focus-seen {
+  &:focus-visible {
+    @slot;
+  }
+
+  @supports (font: -apple-system-body) {
+    &:where([type='radio']):focus {
+      @slot;
+    }
+  }
+}
+
+@custom-variant focus-seen-inside {
+  &:has(:focus-visible) {
+    @slot;
+  }
+
+  @supports (font: -apple-system-body) {
+    &:has(:where([type='radio']):focus) {
+      @slot;
+    }
+  }
+}
+
+/*
  * Focus indicator (WCAG 2.4.13, D-021): a dark line right at the element and a yellow one around it, an
  * outline and a shadow. Contrast themes draw no shadow; the outline takes the system's highlight color there,
  * with a gap, also on elements that keep their own colors (forced-color-adjust: none), where it would

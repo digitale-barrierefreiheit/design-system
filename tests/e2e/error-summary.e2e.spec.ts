@@ -499,6 +499,12 @@ test('the scripts that the page shows move the focus to the summary and lead its
   await page.evaluate(() => scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }))
   await expect(summary).not.toBeInViewport()
   await page.addScriptTag({ content: focus })
+  // The script alone does nothing, because on a page from a server the browser has moved the focus already.
+  await expect(summary).not.toBeFocused()
+  await expect(summary).not.toBeInViewport()
+  await summary.evaluate((element) => {
+    ;(window as any).showErrorSummary(element)
+  })
   await expect(summary).toBeFocused()
   await expect(summary).toBeInViewport({ ratio: 1 })
   expect(

@@ -6,7 +6,7 @@
  * of the arrow keys only when they have been released and have rested for a moment: an option
  * passed on the way never shows, and a dark page does not flash white on the way from „Wie dein
  * Gerät“ to „Dunkel“. A click shows its choice at once. Between two changes of the colors the page
- * waits at least half a second, so that it cannot flash (2.3.1).
+ * waits at least half a second, so that it cannot flash (2.3.1). Whoever leaves the page before that keeps the choice.
  *
  * @module
  */
@@ -138,6 +138,15 @@ export function useColorSchemeChoice(): ColorSchemeChoice {
     releaseArrowKey()
   }
 
+  /** Shows and stores what still waits for the end of a pause or of a rest, because the page goes away. */
+  function leavePage(): void {
+    clearTimeout(pause)
+    clearTimeout(rest)
+    pause = rest = undefined
+    heldArrowKeys.clear()
+    show()
+  }
+
   watch(choice, show)
 
   // A new page brings new pictures with their own media queries.
@@ -153,12 +162,14 @@ export function useColorSchemeChoice(): ColorSchemeChoice {
     choice.value = shown
     ready.value = true
     window.addEventListener('storage', follow)
+    window.addEventListener('pagehide', leavePage)
     contrastTheme = window.matchMedia('(forced-colors: active)')
     contrastTheme.addEventListener('change', adjustPictures)
   })
 
   onUnmounted(() => {
     window.removeEventListener('storage', follow)
+    window.removeEventListener('pagehide', leavePage)
     contrastTheme?.removeEventListener('change', adjustPictures)
     clearTimeout(pause)
     clearTimeout(rest)

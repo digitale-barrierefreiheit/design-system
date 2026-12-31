@@ -56,6 +56,8 @@ Brauchst du doch eine Regel nur für den dunklen Modus, nimmst du die Variante `
 
 Auch wenn jemand auf dem Gerät [mehr Kontrast](/marke/farben#mehr-kontrast) eingestellt hat, reichen die Farbrollen fast immer: Sie bekommen dann von selbst andere Farben. Soll sich noch mehr ändern als die Farbe, etwa die Breite einer Linie, nimmst du die Variante `more-contrast:`. Sie wirkt auch auf Papier. Eine Regel nur für den Bildschirm schreibst du deshalb in `@media screen`.
 
+Den Fokusrahmen zeichnet das Paket von selbst. Soll sich mit dem Fokus noch etwas anderes ändern, nimmst du die Variante `focus-seen:`. Steht das Element mit dem Fokus innerhalb deiner Klasse, nimmst du `focus-seen-inside:`. `:focus-visible` allein reicht nicht: In Safari gilt es nicht für einen Radio Button, den jemand mit einer Pfeiltaste erreicht.
+
 Zeichnest du einen Streifen der Marke als Hintergrund, wie den Streifen vor einer Dachzeile, ergänzt du `ornament-fill`. Denn Browser drucken Hintergründe in der Grundeinstellung nicht, und im Kontrastmodus verschwinden sie. Mit `ornament-fill` erscheint der Streifen auch auf Papier, und im Kontrastmodus nimmt er die Farbe der Schrift daneben an.
 
 ### In Vue-Komponenten mit `@reference`

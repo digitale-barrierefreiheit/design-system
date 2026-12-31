@@ -98,15 +98,17 @@ Prüft der Server das Formular und schickt die Seite mit den Fehlern neu, bekomm
 
 Im `<form>` steht dafür in `action` immer eine Adresse ohne `#`. Fehlt `action`, nimmt der Browser die Adresse der Seite. Nach „Zum Inhalt springen“ endet diese Adresse mit `#` und einem Ziel, ohne JavaScript auch nach einem Link der Error Summary. Dann springt der Fokus zu diesem Ziel statt auf die Error Summary.
 
-Prüft ein Skript das Formular im Browser, fügt es die Error Summary ein und führt den Fokus zu ihr:
+Prüft ein Skript das Formular im Browser, fügt es die Error Summary ein. Danach ruft es diese Funktion auf, die den Fokus zu ihr führt:
 
 ```js
-const summary = document.querySelector('.error-summary')
-summary?.focus({ preventScroll: true })
-summary?.scrollIntoView()
+function showErrorSummary(summary) {
+  summary.focus({ preventScroll: true })
+  summary.scrollIntoView()
+}
 ```
 
-Die letzte Zeile ist nötig: In Safari&nbsp;27 bleibt die Seite sonst beim Button zum Absenden stehen. Die Error Summary hat dann den Fokus, ist aber nicht zu sehen.
+- In dieser Funktion ist `scrollIntoView()` nötig: In Safari&nbsp;27 bleibt die Seite sonst beim Button zum Absenden stehen. Die Error Summary hat dann den Fokus, ist aber nicht zu sehen.
+- Hat der Server die Error Summary geschickt, genügt `autofocus`. Ruf die Funktion dann nicht auf. Sonst scrollt Safari die Seite manchmal so weit, dass die Error Summary nicht mehr zu sehen ist.
 
 ### Zum Feld springen
 

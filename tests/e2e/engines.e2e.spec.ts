@@ -133,6 +133,13 @@ import {
 } from './data-table-top'
 import { checkActionsInToolbar, checkPrintedToolbar } from './data-table-toolbar'
 import {
+  checkNameAfterArrowKey,
+  checkRingAfterArrowKey,
+  GROUPS,
+  withRulesForSafari,
+} from './focus-on-radio'
+import { checkChoiceOnLeaving } from './leaving'
+import {
   checkCutOffEntries,
   checkEdgeLines,
   checkMenuBeforeScripts,
@@ -221,7 +228,7 @@ import {
   checkTurningRing,
 } from './progress'
 import { checkSaidLater, PLACES } from './said-later'
-import { openWithStyles, samples } from './samples'
+import { openWithStyles, samples, untilReady } from './samples'
 import {
   checkClearedList,
   checkListAfterReturn,
@@ -375,7 +382,8 @@ for (const engine of [firefox, webkit]) {
       const [focus] = samples('komponenten/error-summary', 'js')
       await openWithStyles(page, sample.replace(/\sautofocus/, ''))
       // People send a form at its end; the summary comes at its beginning, far above the window.
-      await page.evaluate((script) => {
+      await page.addScriptTag({ content: focus })
+      await page.evaluate(() => {
         const summary = document.querySelector('.error-summary')!
         const form = summary.parentElement!
         summary.remove()
@@ -385,13 +393,39 @@ for (const engine of [firefox, webkit]) {
         )
         form.lastElementChild!.addEventListener('click', () => {
           form.prepend(summary)
-          new Function(script)()
+          ;(window as any).showErrorSummary(summary)
         })
-      }, focus)
+      })
       await page.getByRole('button', { name: 'Anmelden' }).click()
       const summary = page.locator('.error-summary')
       await expect(summary).toBeFocused()
       await expect(summary).toBeInViewport({ ratio: 1 })
+    })
+
+    test('the scripts of the page leave an Error Summary alone that the server has returned', async () => {
+      const [sample] = samples('komponenten/error-summary', 'html')
+      const scripts = samples('komponenten/error-summary', 'js').join('\n')
+      const summary = page.locator('.error-summary')
+      for (const [width, height] of [
+        [392, 848],
+        [1280, 800],
+        [848, 392],
+      ]) {
+        await page.setViewportSize({ width, height })
+        await openWithStyles(
+          page,
+          `<header style="block-size: 72px">Beispiel</header><main class="page-content"><h1>Newsletter</h1>
+            ${sample}<p style="block-size: 1500px"></p></main><script type="module">${scripts}</script>`,
+        )
+        for (const pause of [0, 700]) {
+          await page.waitForTimeout(pause)
+          await expect(summary).toBeFocused()
+          expect(await page.evaluate(() => Math.round(scrollY)), `at ${width} × ${height} px`).toBe(
+            0,
+          )
+          await expect(summary).toBeInViewport({ ratio: 1 })
+        }
+      }
     })
 
     test('`autofocus` moves the focus to an Error Summary that the server returns, and into view', async () => {
@@ -812,6 +846,18 @@ for (const engine of [firefox, webkit]) {
       checkPopoverScroll(page))
     test('a popover stands at its button and inside the window at every place', () =>
       checkPopoverPlaces(page))
+    for (const [name, path, group, width] of GROUPS)
+      test(`${name}: the focus ring after an arrow key is the one after the Tab key`, async () => {
+        await withRulesForSafari(page)
+        await page.setViewportSize({ width, height: 800 })
+        await page.goto(path)
+        await untilReady(page)
+        await checkRingAfterArrowKey(page, group)
+      })
+
+    test('the name of a symbol shows after an arrow key, too', () => checkNameAfterArrowKey(page))
+    test('a choice of light or dark mode holds on the next page, however soon somebody goes there', () =>
+      checkChoiceOnLeaving(page))
     test('a tooltip names a symbol for the pointer and for the keyboard', () => checkTooltip(page))
     test('a tooltip follows its control and gives way to a click and to the Escape key', () =>
       checkTooltipChanges(page))

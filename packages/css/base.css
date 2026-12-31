@@ -148,8 +148,10 @@
   @media screen {
     /* Browsers scroll to the box of an element that takes the focus, not to the ring around it: the
        margin keeps the ring inside the window, too. */
-    :focus-visible {
-      @apply focus-ring scroll-m-2;
+    * {
+      @variant focus-seen {
+        @apply focus-ring scroll-m-2;
+      }
     }
 
     /* A link in running text shows the ring at the size of text, which leaves the punctuation

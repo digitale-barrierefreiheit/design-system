@@ -266,8 +266,18 @@ document.documentElement.addEventListener(
   followPointer,
 )
 
+// Mit Pfeiltasten kommt der Fokus zum nächsten Radio Button.
+// In Safari gilt `:focus-visible` dort nicht. Deshalb merkt
+// sich das Skript, ob zuletzt eine Taste kam oder ein Klick.
+let usesKeys = false
+const noteKeyOrClick = ({ type }) => {
+  usesKeys = type === 'keydown'
+}
+for (const type of ['keydown', 'pointerdown'])
+  document.addEventListener(type, noteKeyOrClick, true)
+
 document.addEventListener('focusin', ({ target }) => {
-  const byKey = target.matches(':focus-visible')
+  const byKey = usesKeys || target.matches(':focus-visible')
   focusedSymbol = byKey ? findSymbol(target) : null
   focusCounts = focusedSymbol !== null
   closedSymbols.delete(focusedSymbol)

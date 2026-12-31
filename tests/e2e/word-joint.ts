@@ -11,6 +11,15 @@ import { farthestApart } from './contrast'
 const HEADING = '#anzeigekomponenten'
 const PARTS = ['Anzeige', 'komponenten']
 
+/** Blocks around such a word, each of which evens out its lines by a rule of its own. */
+const LONG_WORD = 'Barriere<span class="word-joint"></span>freiheit'
+const BLOCKS = [
+  `<p>Mehr dazu steht unter ${LONG_WORD} und auf anderen Seiten.</p>`,
+  `<ul><li>Mehr dazu steht unter ${LONG_WORD} und auf anderen Seiten.</li></ul>`,
+  `<h2>Was digitale ${LONG_WORD} für alle bedeutet</h2>`,
+  `<h3 class="card-title">Was digitale ${LONG_WORD} für alle bedeutet</h3>`,
+]
+
 /**
  * Compares a heading whose long word has a joint with the same heading without one, and with a soft hyphen as a
  * character. Where the word fits, nothing shows and nothing moves. Where it does not, it breaks at the joint, with a
@@ -65,6 +74,57 @@ export async function checkWordJoint(page: Page): Promise<void> {
   expect(await apart('\u00ad'), 'where the word does not fit').toBe(0)
   // Without either, the word breaks between any two letters.
   expect(await apart(''), 'without a place to break').toBeGreaterThan(100)
+
+  await heading.evaluate((node: HTMLElement) => node.style.removeProperty('inline-size'))
+  await checkHyphenAtEveryWidth(page)
+}
+
+/**
+ * Chromium breaks a word at its joint without the hyphen where it evens out the lines of the block around it, at a
+ * width of about one in four. The engine of Safari does not tell how wide the hyphen is, so nothing is checked there.
+ */
+async function checkHyphenAtEveryWidth(page: Page): Promise<void> {
+  const found = await page.evaluate(async (blocks) => {
+    if (navigator.vendor.startsWith('Apple')) return []
+    const host = document.createElement('div')
+    document.querySelector('main')!.append(host)
+    const results: { block: string; broken: number; withoutHyphen: number[] }[] = []
+    for (const block of blocks) {
+      host.innerHTML = block
+      await document.fonts.ready
+      const joint = host.querySelector('.word-joint')!
+      const part = document.createElement('span')
+      part.style.cssText = 'position: absolute; white-space: nowrap'
+      part.textContent = 'Barriere-'
+      joint.parentElement!.append(part)
+      const least = part.getBoundingClientRect().width
+      part.remove()
+      const letter = (node: ChildNode, index: number): DOMRect => {
+        const range = document.createRange()
+        range.setStart(node, index)
+        range.setEnd(node, index + 1)
+        return range.getBoundingClientRect()
+      }
+      const result = { block, broken: 0, withoutHyphen: [] as number[] }
+      for (let width = Math.ceil(least) + 40; width < 760; width += 4) {
+        host.style.inlineSize = `${width}px`
+        const before = letter(
+          joint.previousSibling!,
+          joint.previousSibling!.textContent!.length - 1,
+        )
+        if (Math.abs(letter(joint.nextSibling!, 0).top - before.top) < 5) continue
+        result.broken++
+        if (joint.getBoundingClientRect().width < 1) result.withoutHyphen.push(width)
+      }
+      results.push(result)
+    }
+    host.remove()
+    return results
+  }, BLOCKS)
+  for (const { block, broken, withoutHyphen } of found) {
+    expect(broken, `widths at which the word breaks at its joint: ${block}`).toBeGreaterThan(5)
+    expect(withoutHyphen, `widths at which its hyphen is missing: ${block}`).toEqual([])
+  }
 }
 
 /** A heading of the manual in which other words stand beside the long one. */
