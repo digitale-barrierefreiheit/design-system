@@ -1,0 +1,219 @@
+/*
+ * Header (docs/komponenten/header.md, D-113): the top of every page of a website. A pale strip holds what some people
+ * look for before anything else – Leichte Sprache, Gebärdensprache, the search, the area for members, light or dark mode and
+ * more contrast –, the row below it the logo, the areas of the website and at most one call to action.
+ *
+ * - `.header`: the `<header>` of the page. It scrolls away with the page: one that stays would cover much of an enlarged
+ *   window, also what has the focus.
+ * - `.header-content`: the one element in it. Its width decides how everything below looks, so that a header in a narrow
+ *   column folds as on a phone. Not the `<header>` itself, which stands beside `<main>`: Safari loses the place of whoever
+ *   reads in an element beside a container.
+ * - `.header-strip`: the strip, with a `.navigation.navigation-row.navigation-secondary` and at its end `.appearance`.
+ * - `.header-bar`: the row with `.header-logo`, the link to the start page, and `.header-areas`, a `.navigation`. With more
+ *   than four entries these stand under „Menü“ (`.navigation-menu`) until the header is 64 rem wide
+ *   (`container.header`): „Menü“ then stands beside the logo, and what it opens below both. Up to four stay in view.
+ * - `.header-also-in-menu`: on what the strip shows only from that width on, because it stands at the end of the menu
+ *   below it (`.header-menu-end`). Each of the two is there at one width only, for everybody, also for screen readers.
+ *
+ * A small app in the browser takes it, too (docs/layouts/app-im-browser.md, D-115): then the strip begins with the
+ * `.app-tenant`, the organisation in which somebody works, and ends with the account (`.app-account`) and how the page
+ * looks, and the `.app-name` stands in the place of the logo.
+ *
+ * On paper only the logo remains, in an app the names of the app and of the organisation.
+ */
+@layer components {
+  .header {
+    @apply border-b border-border;
+  }
+
+  /* It has a name, because the rows of navigation in it are containers, too. */
+  .header-content {
+    container: header / inline-size;
+  }
+
+  /* Contrast themes drop the surface: there the transparent line shows and tells the strip from the logo. */
+  .header-strip {
+    @apply roles-calm page-width-inside flex flex-wrap items-center justify-between gap-x-4 py-1.5 bg-surface-calm;
+    @apply text-small border-b border-transparent print:hidden;
+
+    /* Its links stand side by side at every width, unlike those of a footer. Closer together than elsewhere, or
+       „Leichte Sprache“ and „Gebärdensprache“ would take two lines on a phone of 320 px. Where they would have less than
+       14 rem beside the controls, as on a phone without „Menü“, these take a line of their own. */
+    & > .navigation {
+      @apply grow basis-56;
+
+      & > .navigation-list {
+        @apply navigation-entries-in-row;
+        --dbf-navigation-room: calc(var(--spacing) * 2);
+        margin-inline-end: calc(-1 * var(--dbf-navigation-room));
+      }
+    }
+
+    /* As high as the links beside it: the strip keeps its height on a page where nothing else stands in it. */
+    & > .appearance {
+      @apply appearance-in-row shrink-0 my-0.5;
+    }
+
+    & > .appearance:only-child {
+      @apply ms-auto;
+    }
+
+    /* The organisation at the start, the account at the end. Where both do not fit side by side, as on a phone without
+       „Menü“, the account stands in a line of its own. */
+    &:has(> .app-tenant) {
+      @apply gap-x-8 print:flex;
+
+      & > .app-tenant {
+        @apply me-auto min-h-12;
+      }
+
+      & > .navigation {
+        @apply grow-0 basis-auto;
+      }
+    }
+  }
+
+  .header-bar {
+    @apply page-width grid grid-cols-1 items-start py-4;
+  }
+
+  /* As high as „Menü“ beside it, and never wider than the room that this leaves: 8.25 rem hold the word with its sign and
+     its frame, also with the text spacing of WCAG 1.4.12, and the gap. 4 px on both sides, which hang out of the line of
+     the words, keep logo and letters clear of the focus ring. */
+  .header-logo,
+  .header-bar > .app-name {
+    @apply col-start-1 row-start-1 justify-self-start z-1 flex items-center min-h-12 -mx-1 px-1;
+    max-inline-size: calc(100% - var(--spacing) * 31);
+  }
+
+  /* 8 px more, so that a name of ten letters stands on one line in a window of 320 px, too. */
+  .header-bar > .app-name {
+    max-inline-size: calc(100% - var(--spacing) * 29);
+  }
+
+  /* The ring of the logo begins behind the edge of its file: moved out, it stands on the line of all words. */
+  .header-logo img {
+    @apply block w-42 h-auto max-w-full print:w-50;
+    translate: calc(-100% * var(--dbf-layout-logo-inset) * var(--dbf-reading-direction, 1)) 0;
+  }
+
+  .header-areas {
+    @apply col-start-1 row-start-1;
+
+    & > .navigation-menu > .navigation-menu-title {
+      @apply ms-auto;
+    }
+
+    & > .navigation-menu[open] > .navigation-menu-title {
+      @apply mb-4;
+    }
+
+    & > .navigation-list {
+      @apply navigation-entries-in-row;
+    }
+
+    /* Without „Menü“ the areas stand below the logo. */
+    &:has(> .navigation-list) {
+      @apply row-start-2 mt-2;
+    }
+  }
+
+  .header-menu-end {
+    @apply mt-4 pt-4 border-t border-border grid gap-6 justify-items-start;
+
+    & > .navigation-list {
+      @apply w-full;
+    }
+  }
+
+  /* Narrower than 20 rem, as on a phone with enlarged text, the logo has no room beside „Menü“, and what grows with the
+     text would leave the page hardly a third of the window: there targets and gaps keep their least measures. */
+  @variant @max-narrow/header {
+    .header-strip {
+      padding-block: var(--dbf-target-gap-floor);
+      row-gap: var(--dbf-target-gap-floor);
+
+      & > .appearance {
+        @apply my-0;
+      }
+
+      & > .navigation > .navigation-list {
+        row-gap: var(--dbf-target-gap-floor);
+
+        & a:not(.call-to-action) {
+          padding-block: max(0px, (var(--dbf-target-web-floor) - 1lh) / 2 - var(--dbf-navigation-bar));
+        }
+      }
+    }
+
+    .header-bar {
+      @apply py-2;
+    }
+
+    .header-logo,
+    .header-bar > .app-name {
+      min-block-size: var(--dbf-target-web-floor);
+      max-inline-size: calc(100% + var(--spacing) * 2);
+    }
+
+    .header-areas {
+      @apply row-start-2 mt-3;
+
+      & > .navigation-menu > .navigation-menu-title {
+        @apply ms-0;
+      }
+    }
+  }
+
+  /* A strip that would be empty then, on a website without Leichte Sprache and Gebärdensprache, goes too: it holds
+     neither a link nor anything beside its links that is not in the menu. */
+  @variant @max-header/header {
+    .header-also-in-menu,
+    .header-strip:not(
+        :has(> :not(.navigation, .header-also-in-menu), li:not(.header-also-in-menu, .header-also-in-menu *))
+      ) {
+      display: none;
+    }
+  }
+
+  @variant @header/header {
+    .header-bar {
+      @apply flex items-center gap-x-10 py-5;
+    }
+
+    .header-logo,
+    .header-bar > .app-name {
+      @apply shrink-0;
+      max-inline-size: none;
+    }
+
+    .header-logo img {
+      @apply w-50;
+    }
+
+    .header-areas {
+      @apply grow basis-96 mt-0;
+
+      & > .navigation-menu {
+        @apply navigation-menu-open;
+
+        & > .navigation-list {
+          @apply navigation-entries-in-row;
+        }
+      }
+
+      & > .navigation-list {
+        @apply mt-0;
+      }
+
+      /* The call to action stands at the end of the row, below the switch. */
+      & li:has(> .call-to-action) {
+        @apply ms-auto;
+      }
+    }
+
+    .header-menu-end {
+      display: none;
+    }
+  }
+}

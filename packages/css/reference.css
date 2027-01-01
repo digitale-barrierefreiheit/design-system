@@ -32,17 +32,44 @@
   }
 }
 @custom-variant forced (@media (forced-colors: active));
-/* For people who have asked their device for more contrast (D-088): only for what goes beyond colors, because the
-   color roles follow by themselves, on screens. Unlike them the variant also holds on paper and in contrast
-   themes: a rule for screens alone stands in `@media screen` (card.css). */
-@custom-variant more-contrast (@media (prefers-contrast: more));
+/*
+ * For people who have asked for more contrast (D-088), their device or this page alone: a button of the page sets
+ * data-dbf-contrast="more" on the root element, which only adds to the setting of the device. Only for what goes beyond
+ * colors, because the color roles follow by themselves, on screens. Unlike them the variant also holds on paper and in
+ * contrast themes: a rule for screens alone stands in `@media screen` (card.css). Never ask for `prefers-contrast`
+ * itself, or a rule misses the button. Like `dark` the variant adds a selector on the root: it stands on an element, never
+ * in a rule for ::before or ::after (tests/unit/selectors.spec.ts). `standard-contrast` is for everybody else.
+ */
+@custom-variant more-contrast {
+  @media (prefers-contrast: more) {
+    @slot;
+  }
+
+  &:where(:root[data-dbf-contrast='more'], :root[data-dbf-contrast='more'] *) {
+    @slot;
+  }
+}
+@custom-variant standard-contrast {
+  @media not (prefers-contrast: more) {
+    &:where(:root:not([data-dbf-contrast='more']), :root:not([data-dbf-contrast='more']) *) {
+      @slot;
+    }
+  }
+}
+/* The name that Tailwind itself has for it: whoever writes that one does not miss the button either. */
+@custom-variant contrast-more {
+  @variant more-contrast {
+    @slot;
+  }
+}
 
 /*
  * A link in running text (D-073, D-077): in a paragraph, a list item, a description, a table cell, a
  * caption or a quotation. A link that stands alone – in a link list, a navigation, a tree, the title of a
- * card, the names of Tabs – and a call to action or a button are not running text. Adds no specificity.
+ * card or of an entry of a Collection, the names of Tabs – and a call to action or a button are not running text. Adds no
+ * specificity.
  */
-@custom-variant in-running-text (&:where(:where(p, li, dd, td, th, figcaption, blockquote) *):not(:where(.link-list a, nav a, .tree-entry, .card-title a, .tab, .call-to-action, .button, .button-secondary, .button-quiet)));
+@custom-variant in-running-text (&:where(:where(p, li, dd, td, th, figcaption, blockquote) *):not(:where(.link-list a, nav a, .tree-entry, .card-title a, .collection-title a, .tab, .call-to-action, .button, .button-secondary, .button-quiet)));
 
 /*
  * Where people see the focus: `focus-seen` for an element that has it, `focus-seen-inside` for what holds that element.
@@ -534,7 +561,7 @@
 
   /* With more contrast the surface is that of the page, on which every word has the contrast that people ask for,
      errors too. The frame is strong enough then to show where it ends. */
-  @media (prefers-contrast: more) {
+  @variant more-contrast {
     --dbf-color-role-background: var(--dbf-page-background);
   }
 }
@@ -596,6 +623,18 @@
   /* The shadow of an emphasis card that stands apart: in dark mode a lighter edge of the navy layer
      in its own hue, Blue 800, where a gray edge would look like a plate out of register (D-072). */
   --dbf-color-role-shadow: var(--dbf-color-role-emphasis-shadow);
+
+  /* Of a picture in two versions (color-scheme-switch.css), such as the logo, the one for dark surfaces shows here in both
+     modes. Paper and contrast themes drop the surface: there the picture follows the page again. */
+  @media screen and (forced-colors: none) {
+    & .in-light-mode.in-light-mode {
+      display: none;
+    }
+
+    & .in-dark-mode.in-dark-mode {
+      display: block;
+    }
+  }
 }
 
 /*
@@ -682,12 +721,16 @@
  * width. Whoever enlarges the page further still gets every heading at least twice as large as usual at a zoom of up to
  * 500 % (1.4.4); where the zoom of a browser ends at 300 %, the two largest fall short of that (D-092). The title of a
  * start page grows most in a wide window: with 12 % it would reach only 1.8 times its size, so it takes 15 %.
+ *
+ * Whoever has a further limit for that title, as the opening of a landing page has for the height of the window, writes it
+ * into `--dbf-heading-limit` at the heading itself (D-114).
  */
 @utility heading-display {
   @apply tracking-display;
   font-size: min(
     clamp(var(--dbf-text-size-min-display), 1.6rem + 4.6vw, var(--dbf-text-size-display)),
-    max(var(--dbf-text-size-least-display), var(--dbf-text-size-share-display) * 100vw)
+    max(var(--dbf-text-size-least-display), var(--dbf-text-size-share-display) * 100vw),
+    var(--dbf-heading-limit, 100vw)
   );
 }
 
@@ -757,7 +800,7 @@
   );
   --dbf-page-margin: clamp(
     max(var(--dbf-page-margin-least), min(var(--dbf-layout-gutter-narrow), var(--dbf-layout-gutter-share) * 100%)),
-    var(--dbf-layout-gutter) + (100% - 40rem) * 999,
+    var(--dbf-layout-gutter) + (100% - theme(--breakpoint-sm)) * 999,
     var(--dbf-layout-gutter)
   );
 }
@@ -814,4 +857,11 @@
   margin-inline: auto;
   max-width: var(--container-page);
   padding-inline: var(--dbf-page-margin);
+}
+
+/* The same for what lies on a surface of its own across the whole window, such as the strip of a header: the surface
+   reaches the edges, and the words stand on the lines of the page. */
+@utility page-width-inside {
+  @apply page-margin;
+  padding-inline: max(var(--dbf-page-margin), (100% - var(--container-page)) / 2 + var(--dbf-page-margin));
 }

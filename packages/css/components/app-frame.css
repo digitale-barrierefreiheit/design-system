@@ -1,0 +1,727 @@
+/*
+ * App frame (docs/layouts/app-im-browser.md, D-115): what stands around the content of an app in the browser – the name of
+ * the app, the organisation in which somebody works, the areas, the account and how the page looks (`.appearance`): light
+ * or dark mode and more contrast.
+ *
+ * - `.app-frame`: around everything. In a window of 64 rem and more the bar stands above, and the areas stand in a column
+ *   beside the content. In a narrower one the areas stand under „Menü“, which pushes the page down.
+ * - `.app-header`: the `<header>` with `.app-bar` and `.app-areas`. The areas stand in it once, whatever the look.
+ * - `.app-bar`: the `.app-name` with our signet, the `.app-tenant`, and in a wide window at its end the account and how
+ *   the page looks. Alone in the header, as before somebody has signed in, it is one row at every width.
+ * - `.app-tenant`: the organisation, or whatever else people work in and could mix up, such as a client or a project: its
+ *   name, before it what it is (`.app-tenant-label`), after it the link that changes it. As the first thing in
+ *   `.app-areas` instead it stands at the top of the column. In a narrow window it has the second line in either case.
+ * - `.app-account`: a `.navigation-list` with the name of the person, which leads to the page about the account, and the
+ *   button „Abmelden“.
+ * - `.app-areas`: a `.navigation` with a `.navigation-menu`. The column stays in view in a window at least 40 rem high
+ *   and scrolls by itself if it is higher than that. A page that belongs to no organisation has no areas: there the menu
+ *   holds nothing but its end, and a wide window shows the bar alone. Every area has a symbol, and behind it its
+ *   `.app-area-name`, which holds the number of what waits there, too.
+ * - `.app-column-button`: stands above the areas in a wide window, hides their names and shows them again. So whoever
+ *   knows the symbols has more room for the content. In it `.app-column-to-symbols` and `.app-column-to-names` say what it
+ *   does next. Its script writes on the root element how the column is, `data-dbf-app-column="names"` or `"symbols"`, before
+ *   anything is painted; without it there is no button. A column that holds more than a plain list of areas has none.
+ * - `.app-menu-end`: both once more at the end of the menu, for a narrow window. Each of the two places shows at one width
+ *   only, for everybody, also for screen readers.
+ * - `.app-content`: the `<main>`, which begins with `.app-head`, the title of the page and its one action.
+ * - `.app-footer`: the `<footer>` with one row of links.
+ *
+ * A small app, with up to five areas, takes the `.header` of a website in the place of `.app-header`: with the
+ * `.app-tenant` in its strip and the `.app-name` in its row.
+ *
+ * Four looks (decided): a white bar and a pale column are the default. `.app-frame-emphasis` gives the bar the surface of
+ * the emphasis band, `.app-frame-plain-column` leaves the column on the color of the page, with a line beside it, and
+ * `.app-frame-in-one-column` puts everything into the column.
+ *
+ * On paper the names of the app and of the organisation remain above the content, and below it that of the association:
+ * the signet of the logo never stands without it.
+ */
+@layer components {
+  /*
+   * Two boxes of its own hold up the frame, both beside the text, because what holds the text itself has to keep its
+   * measures, or browsers lose the place of whoever reads when the window changes.
+   *
+   * - The last one lies behind everything and is at least as high as the window, so that the footer stands at its lower
+   *   edge on a short page, too. In a wide window it draws the surface of the column.
+   * - The first one lies where the header is. Browsers keep the first thing that shows in the window in its place while
+   *   something above it changes. Never the header itself, which reaches over the whole page in a wide window; but while it
+   *   shows, this box does, too, and so „Menü“ opens downwards and the text below makes room.
+   */
+  .app-frame {
+    @media screen {
+      @apply grid;
+      grid-template: auto auto 1fr auto / minmax(0, 1fr);
+
+      &::before {
+        grid-area: 1 / 1;
+        content: '';
+      }
+
+      &::after {
+        @apply -order-1;
+        grid-area: 1 / 1 / -1 / 2;
+        min-block-size: 100svh;
+        content: '';
+      }
+    }
+
+    & > :is(.app-header, .header) {
+      grid-area: 1 / 1;
+    }
+
+    & > .breadcrumbs {
+      grid-area: 2 / 1;
+    }
+
+    & > .app-content {
+      grid-area: 3 / 1;
+    }
+
+    & > .app-footer {
+      grid-area: 4 / 1;
+    }
+  }
+
+  .app-header {
+    @apply page-margin grid grid-cols-1 gap-y-2 py-3 border-b border-border;
+    padding-inline: var(--dbf-page-margin);
+    overflow-anchor: none;
+  }
+
+  /* „Menü“ and the link that changes the organisation stand one above the other, 8 px apart. */
+  .app-bar {
+    @apply grid grid-cols-1 gap-y-2;
+
+    & > .appearance {
+      @apply appearance-in-row;
+    }
+
+    /* In a narrow window both stand at the end of the menu. */
+    &:not(:only-child) > :is(.navigation, .appearance) {
+      @apply max-lg:hidden;
+    }
+
+    &:only-child {
+      @apply flex flex-wrap items-center gap-x-2 sm:gap-x-6 gap-y-4;
+
+      & > .app-name {
+        @apply me-auto;
+      }
+    }
+
+    /* In a wide window one row. Where it has too little room, the name of the organisation wraps first, then the account;
+       the name of the app keeps its words whole. */
+    @variant lg {
+      @media screen {
+        @apply items-center gap-x-6;
+        grid-template-columns: auto minmax(min-content, 1fr) auto auto;
+
+        & > .app-name {
+          overflow-wrap: break-word;
+        }
+
+        & > .app-tenant {
+          grid-column: 2;
+        }
+
+        & > .navigation {
+          grid-column: 3;
+        }
+
+        & > .appearance {
+          grid-column: 4;
+        }
+      }
+    }
+  }
+
+  /* A long word breaks rather than run into „Menü“. 4 px on both sides, which hang out of the line of the words, keep
+     signet and letters clear of the focus ring. */
+  .app-name {
+    @apply heading-4 z-1 flex items-center gap-2 sm:gap-3 justify-self-start min-h-12 -mx-1 px-1 font-bold text-heading no-underline;
+    font-size: min(
+      var(--dbf-text-size-lead),
+      max(var(--dbf-text-size-least-h4), var(--dbf-text-size-share-app-name) * 100vw)
+    );
+    overflow-wrap: anywhere;
+
+    & img {
+      @apply block shrink-0 size-10;
+    }
+  }
+
+  .app-tenant {
+    @apply z-1 flex flex-wrap items-center gap-x-3 m-0 max-w-none;
+
+    & > strong {
+      @apply font-semibold text-heading;
+    }
+
+    /* A target of 44 px on the line of the name. */
+    & > a {
+      @apply -mx-1 px-1 text-small text-link link-underline print:hidden;
+      padding-block: calc((var(--dbf-target-web) - 1lh) / 2);
+    }
+  }
+
+  .app-tenant-label {
+    @apply sr-only;
+  }
+
+  .app-account {
+    @apply navigation-entries-in-row text-small;
+
+    & a:not(.call-to-action) {
+      @apply text-link link-underline;
+    }
+
+    & form {
+      @apply m-0;
+    }
+
+    /* An action, not a link, but of the same weight as the name beside it, and on its line. */
+    & .button-quiet {
+      --dbf-button-quiet-room: calc(var(--dbf-navigation-room) - var(--dbf-border-control));
+      @apply text-small leading-body font-normal;
+    }
+  }
+
+  .app-areas {
+    /* On paper the organisation stays, where it stands here, and the areas go. */
+    @apply grid grid-cols-1 gap-y-2 print:block;
+
+    & > .navigation-menu {
+      @apply print:hidden;
+    }
+
+    /* In a wide window only areas make a column of it (see below). */
+    @media screen {
+      @apply lg:hidden;
+    }
+  }
+
+  /* The symbol beside the first line of the name. A window narrower than 20 rem needs its room for the words. */
+  .app-areas a:has(> .app-area-name) {
+    @apply flex items-start gap-3;
+
+    & > .icon {
+      @apply size-6 max-narrow:hidden;
+      margin-block: calc((1lh - --spacing(6)) / 2);
+    }
+  }
+
+  .app-area-name {
+    @apply min-w-0;
+  }
+
+  /* One of its two parts shows, and the button itself only in a wide window (see below). */
+  .app-column-button {
+    @apply relative w-full p-0 bg-transparent text-text text-small font-normal text-start;
+  }
+
+  .app-column-button,
+  .app-column-to-names {
+    @apply hidden;
+  }
+
+  .app-menu-end {
+    @apply mt-4 pt-4 border-t border-border grid gap-4 justify-items-start;
+  }
+
+  /*
+   * „Menü“ beside the name, below both the organisation, and what „Menü“ opens in the third row. Every part shares these
+   * rows and the two columns: so the menu stands in the HTML after the organisation, in the order in which people read, and
+   * the name has all the room that „Menü“ leaves. Browsers that cannot place the content of a `<details>` set „Menü“ below
+   * the organisation, and so does a window narrower than 20 rem, where it has no room beside the name.
+   */
+  @variant narrow {
+    @variant max-lg {
+      @media screen {
+        @supports selector(::details-content) {
+          .app-header:has(> .app-areas) {
+            @apply gap-x-2;
+            grid-template: repeat(3, auto) / minmax(0, 1fr) auto;
+
+            & > .app-bar {
+              grid-area: 1 / 1 / 3 / -1;
+              grid-template: subgrid / subgrid;
+            }
+
+            & .app-name {
+              grid-area: 1 / 1;
+            }
+
+            & .app-tenant {
+              grid-area: 2 / 1 / 3 / -1;
+            }
+
+            /* The second row is empty then. */
+            &:not(:has(.app-tenant)),
+            &:not(:has(.app-tenant)) > * {
+              @apply gap-y-0;
+            }
+          }
+
+          .app-areas,
+          .app-areas > .navigation-menu {
+            display: grid;
+            grid-area: 1 / 1 / 4 / -1;
+            grid-template: subgrid / subgrid;
+          }
+
+          .app-areas > .navigation-menu {
+            & > .navigation-menu-title {
+              grid-area: 1 / 2;
+              @apply self-start mb-0;
+            }
+
+            &::details-content {
+              grid-area: 3 / 1 / 4 / -1;
+            }
+
+            &[open]::details-content {
+              padding-block: calc(var(--spacing) * 3) var(--spacing);
+            }
+          }
+        }
+      }
+    }
+  }
+
+  /* With very large text on a phone the bar would take more than half of the window: there targets, gaps and signet keep
+     their least measures, as in the header of a website. */
+  @variant max-narrow {
+    @media screen {
+      .app-header {
+        padding-block: var(--dbf-target-gap-floor);
+        row-gap: var(--dbf-target-gap-floor);
+      }
+
+      .app-bar,
+      .app-areas {
+        row-gap: var(--dbf-target-gap-floor);
+      }
+
+      .app-name {
+        column-gap: var(--dbf-target-gap-floor);
+        min-block-size: var(--dbf-target-web-floor);
+
+        & img {
+          inline-size: var(--dbf-target-web-floor);
+          block-size: var(--dbf-target-web-floor);
+        }
+      }
+
+      .app-tenant > a {
+        padding-block: max(0px, (var(--dbf-target-web-floor) - 1lh) / 2);
+      }
+    }
+  }
+
+  .app-content {
+    @apply page-margin grid grid-cols-1 content-start gap-y-8 pt-10 pb-16;
+    padding-inline: var(--dbf-page-margin);
+    max-inline-size: calc(var(--dbf-layout-app-content) + 2 * var(--dbf-layout-gutter));
+
+    & > * {
+      margin-block: 0;
+    }
+
+    /* A sentence that stands alone keeps the reading measure, as in running text. */
+    & > p {
+      @apply max-w-reading;
+    }
+
+    /* A notice about the whole page is as wide as its lines and no wider. */
+    & > .notice {
+      max-inline-size: calc(var(--container-reading) + var(--spacing) * 16);
+    }
+
+    /* Closer to what follows than to what comes before. */
+    & > :is(h2, h3) {
+      margin-block: calc(var(--spacing) * 4) calc(var(--spacing) * -4);
+    }
+
+    /* Up to three columns: no wider than a Data Table with as many, or the values would stand far from the names that they
+       belong to. The facts above such a table are as wide. */
+    & > .table-scroll:not(:has(thead > tr > :nth-child(4))) {
+      max-width: calc(min(100%, var(--dbf-layout-data-table)) + 2 * var(--dbf-table-scroll-room));
+    }
+
+    & > .description-list-in-columns {
+      max-inline-size: var(--dbf-layout-data-table);
+    }
+  }
+
+  .app-frame > .breadcrumbs {
+    @apply page-margin pt-4;
+    padding-inline: var(--dbf-page-margin);
+
+    & + .app-content {
+      @apply pt-4 print:pt-10;
+    }
+  }
+
+  /* A small app: everything stands on the lines of the header. */
+  .app-frame > .header ~ :is(.breadcrumbs, .app-content, .app-footer) {
+    @apply page-width-inside;
+    max-inline-size: none;
+  }
+
+  /* A tool, not the page of a website: its headings are a step smaller. Without weight, so that a component keeps those
+     that it has. */
+  :where(.app-content) h2 {
+    @apply heading-3;
+  }
+
+  :where(.app-content) h3 {
+    @apply heading-4;
+  }
+
+  .app-head {
+    @apply flex flex-wrap items-center gap-x-8 gap-y-4;
+
+    & > * {
+      @apply m-0;
+    }
+
+    /* No wider than the window: a word that is longer breaks. */
+    & > h1 {
+      @apply heading-2 min-w-0;
+    }
+  }
+
+  /* How many there are, right above a list. */
+  .app-count {
+    @apply text-small text-text-muted;
+
+    .app-content > & {
+      margin-block-end: calc(var(--spacing) * -4);
+    }
+  }
+
+  .app-footer {
+    @apply page-margin flex flex-wrap items-center gap-x-10 gap-y-2 py-4 border-t border-border;
+    padding-inline: var(--dbf-page-margin);
+
+    & > .navigation {
+      @apply grow basis-80;
+    }
+
+    /* Whose app this is: beside its name stands the signet of the logo alone. */
+    & > p {
+      @apply m-0 text-small text-text-muted;
+    }
+
+    /* Four short links stand side by side at every width. */
+    & .navigation-list {
+      @apply navigation-entries-in-row;
+    }
+  }
+
+  /* The dark blue bar: in a narrow window with what „Menü“ opens, in a wide one without the column. */
+  .app-frame-emphasis {
+    & > .app-header:not(:has(> .app-areas :where(.navigation-menu > :not(summary, .app-menu-end)))) {
+      @apply app-bar-emphasis;
+    }
+
+    @variant max-lg {
+      & > .app-header {
+        @apply app-bar-emphasis;
+      }
+    }
+
+    @variant lg {
+      & > .app-header:has(> .app-areas :where(.navigation-menu > :not(summary, .app-menu-end))) > .app-bar {
+        @apply app-bar-emphasis;
+      }
+    }
+  }
+
+  @variant lg {
+    @media screen {
+      /* A page with areas. The margin of its content stays the same at every width, or whoever reads would lose the place
+         when the column comes or goes: what stands between column and margin is a column of this grid. */
+      .app-frame:has(> .app-header > .app-areas :where(.navigation-menu > :not(summary, .app-menu-end))) {
+        --dbf-app-beside: calc(var(--spacing) * 5);
+        --dbf-app-column: var(--dbf-layout-app-column);
+        grid-template-columns: var(--dbf-app-column) var(--dbf-app-beside) minmax(0, 1fr);
+
+        /* The surface of the column, as high as the page. Contrast themes drop it: there the transparent line shows. */
+        &::after {
+          @apply bg-surface-calm border-e border-transparent;
+        }
+
+        /* It holds the bar above and the column at the side, and lies behind the content. */
+        & > .app-header {
+          @apply p-0 border-0 gap-0;
+          display: grid;
+          grid-area: 1 / 1 / -1 / -1;
+          grid-template: subgrid / subgrid;
+        }
+
+        /* The signet stands above the symbols of the areas, with its middle above theirs. */
+        & > .app-header > .app-bar {
+          @apply py-3 ps-4 bg-background border-b border-border;
+          grid-area: 1 / 1 / 2 / -1;
+          padding-inline-end: var(--dbf-layout-gutter);
+
+          & > .app-tenant {
+            @apply min-w-0 ps-6 border-s border-border;
+          }
+        }
+
+        & > .app-header > .app-areas {
+          @apply app-column-in-view roles-calm block py-8 ps-6;
+          grid-area: 2 / 1 / -1 / 2;
+          padding-inline-end: calc(--spacing(3) - var(--dbf-border-hairline));
+          /* Beside the line at the end of the column, which its own surface would cover. */
+          margin-inline-end: var(--dbf-border-hairline);
+
+          & > .navigation-menu {
+            @apply navigation-menu-open;
+          }
+
+          &:has(> .app-column-button) {
+            @apply py-4;
+          }
+        }
+
+        & .app-areas a:has(> .app-area-name) {
+          padding-block: calc((--spacing(12) - 1lh) / 2);
+        }
+
+        /* As wide and as high as an area, with its symbol above theirs, and a line between both. */
+        :root[data-dbf-app-column] & .app-column-button {
+          @apply block mb-3 cursor-pointer;
+          margin-inline-start: calc(-1 * var(--spacing) * 3);
+          inline-size: calc(100% + var(--spacing) * 3);
+
+          &::after {
+            @apply absolute inset-x-3 -bottom-1.5 border-b border-border;
+            content: '';
+          }
+        }
+
+        & .app-column-to-symbols,
+        :root[data-dbf-app-column='symbols'] & .app-column-to-names {
+          @apply flex items-center gap-3 min-h-12 px-3;
+
+          & > .icon {
+            @apply size-6;
+          }
+        }
+
+        @media (hover: hover) {
+          & .app-column-button:hover {
+            @apply app-area-pointer;
+          }
+        }
+
+        /* Somebody has hidden the names: everything else stays where it is, and no symbol moves. */
+        :root[data-dbf-app-column='symbols'] &:has(> .app-header > .app-areas > .app-column-button) {
+          --dbf-app-column: var(--dbf-layout-app-column-symbols);
+
+          /* Only a thin scrollbar has room beside targets of 48 px. */
+          & > .app-header > .app-areas {
+            @apply pe-0;
+            scrollbar-width: thin;
+          }
+
+          & .app-areas :is(.app-column-button, a:has(> .app-area-name)) {
+            @apply relative w-12;
+
+            /* In contrast themes the next one would lie over a piece of the ring. */
+            &:focus-visible {
+              @apply z-1;
+            }
+          }
+
+          /* Wider than a symbol, or the line would look like a minus sign. */
+          & .app-column-button::after {
+            @apply inset-x-0;
+          }
+
+          & .app-column-to-symbols {
+            @apply hidden;
+          }
+
+          & .app-area-name {
+            @apply sr-only;
+          }
+
+          /* In the place of the number a dot says that something waits. It touches the symbol and covers nothing of it. */
+          & .app-areas a:has(.badge-count:not(:empty))::after {
+            @apply absolute top-1.5 start-8 size-3 rounded-dot bg-accent;
+            outline: calc(1.5 * var(--dbf-border-hairline)) solid var(--dbf-color-role-text);
+            content: '';
+          }
+
+          & .app-areas a:has(.badge-count-quiet:not(:empty))::after {
+            @apply bg-heading;
+          }
+
+          @media (forced-colors: active) {
+            & .app-areas a:has(.badge-count:not(:empty))::after {
+              forced-color-adjust: none;
+              background-color: CanvasText;
+              outline-color: Canvas;
+            }
+          }
+
+          @media (hover: hover) {
+            & .app-areas a:has(> .app-area-name):hover {
+              @apply app-area-pointer;
+            }
+          }
+        }
+
+        /* At the top of the column: what it is, its name and the link one below the other. */
+        & .app-areas > .app-tenant,
+        &.app-frame-in-one-column .app-tenant {
+          @apply block;
+
+          & > * {
+            @apply block w-fit;
+          }
+
+          & > .app-tenant-label {
+            @apply not-sr-only text-small text-text-muted;
+          }
+        }
+
+        & .app-areas > .app-tenant {
+          @apply pb-3 mb-4 border-b border-border;
+        }
+
+        & .app-menu-end {
+          @apply hidden;
+        }
+
+        & > .breadcrumbs {
+          grid-area: 2 / 3;
+        }
+
+        & > .app-content {
+          grid-area: 3 / 3;
+        }
+
+        & > .app-footer {
+          grid-area: 4 / 2 / 5 / -1;
+          padding-inline-start: calc(var(--dbf-page-margin) + var(--dbf-app-beside));
+        }
+
+        &.app-frame-emphasis > .app-header > .app-bar {
+          @apply border-transparent;
+        }
+
+        &.app-frame-plain-column {
+          &::after {
+            @apply bg-transparent border-border;
+          }
+
+          & > .app-header > .app-areas {
+            --dbf-color-role-background: var(--dbf-page-background);
+            --dbf-color-role-link: var(--dbf-page-link);
+            --dbf-color-role-link-hover: var(--dbf-page-link-hover);
+            --dbf-color-role-link-visited: var(--dbf-page-link-visited);
+            --dbf-color-role-text-muted: var(--dbf-page-text-muted);
+          }
+        }
+
+        /* Name, organisation, areas, account and how the page looks one below the other, the last two at the lower edge of
+           the window. */
+        &.app-frame-in-one-column {
+          & > .app-header {
+            @apply app-column-in-view roles-calm flex flex-col py-6 ps-6;
+            grid-area: 1 / 1 / -1 / 2;
+            padding-inline-end: calc(--spacing(3) - var(--dbf-border-hairline));
+            margin-inline-end: var(--dbf-border-hairline);
+            min-block-size: 100svh;
+          }
+
+          & > .app-header > .app-bar {
+            @apply block mb-4 pb-3 px-0 pt-0 bg-transparent;
+
+            & > :is(.navigation, .appearance) {
+              @apply hidden;
+            }
+
+            & > .app-name {
+              @apply -ms-3;
+            }
+
+            & > .app-tenant {
+              @apply mt-3 ps-0 border-s-0;
+            }
+          }
+
+          & > .app-header > .app-areas {
+            @apply static grow flex flex-col overflow-visible m-0 p-0;
+            background: none;
+            max-block-size: none;
+
+            & > .navigation-menu,
+            & > .navigation-menu::details-content {
+              @apply grow flex flex-col;
+            }
+          }
+
+          & .app-menu-end {
+            @apply grid mt-auto border-0;
+
+            & legend {
+              @apply sr-only;
+            }
+
+            /* The button stands beside the switch with its symbol alone, as in the bar of the other looks. Below it, it
+               would lie under the edge of a low window, where nobody looks for it: only the column itself scrolls there. */
+            & > .appearance {
+              @apply appearance-in-row;
+            }
+
+            & .contrast-switch {
+              @apply p-0;
+              inline-size: var(--dbf-target-web);
+
+              & > :not(.toggle-button-control, .icon) {
+                @apply sr-only;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+/* What answers a click in the column without words of its own to underline: the button, and a symbol alone. */
+@utility app-area-pointer {
+  background-color: color-mix(in oklab, var(--dbf-color-role-text) calc(var(--dbf-tint-hover) * 100%), transparent);
+
+  @media (forced-colors: active) {
+    &:not(:focus-visible) {
+      outline: var(--dbf-border-control) solid Highlight;
+      outline-offset: calc(-1 * var(--dbf-border-control));
+    }
+  }
+}
+
+/* The bar of an app on the surface of the emphasis band, with the roles that the switch for light and dark mode and the
+   button for more contrast need there. Contrast themes drop the surface: there the transparent line shows. */
+@utility app-bar-emphasis {
+  @apply roles-emphasis bg-surface-emphasis text-text border-transparent;
+  --dbf-color-role-selected: var(--dbf-color-role-action);
+  --dbf-color-role-selected-hover: var(--dbf-color-role-action-hover);
+  --dbf-color-role-on-selected: var(--dbf-color-role-on-action);
+}
+
+/* The column of an app stays in view while the page scrolls, and scrolls by itself where it is higher than the window. In
+   a window lower than 40 rem, as at a high zoom, it scrolls away with the page: one value instead of a media query, which
+   would follow the height that changes as the browser of a tablet hides its bars. */
+@utility app-column-in-view {
+  @apply navigation-beside m-0;
+  --dbf-app-low: max(0px, (theme(--container-high) - 100svh) * 999);
+  inset-block-start: calc(-1 * var(--dbf-app-low));
+  max-block-size: max(100dvh, var(--dbf-app-low));
+}

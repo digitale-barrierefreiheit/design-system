@@ -1120,17 +1120,19 @@ export async function checkRibbonKeysElsewhere(page: Page): Promise<void> {
 export async function checkRibbonInLowWindow(page: Page): Promise<void> {
   const root = await openBetweenLinks(page, 'long reading', { width: 320, height: 256 })
   const { tabs, open } = partsOf(root)
+  // The engine of Safari scrolls a moment after the key.
   const firstInView = async (where: string) => {
-    const [tab, button] = [tabs.locator('visible=true'), open.locator('button, label').first()]
-    const boxes = await Promise.all([
-      page.locator('.ribbon-tab:focus').boundingBox(),
-      button.boundingBox(),
-    ])
-    await expect(tab).toHaveCount(3)
-    for (const box of boxes) {
-      expect(box!.y, where).toBeGreaterThan(-1)
-      expect(box!.y + box!.height, where).toBeLessThan(257)
-    }
+    await expect(tabs.locator('visible=true')).toHaveCount(3)
+    await expect(async () => {
+      const boxes = await Promise.all([
+        page.locator('.ribbon-tab:focus').boundingBox(),
+        open.locator('button, label').first().boundingBox(),
+      ])
+      for (const box of boxes) {
+        expect(box!.y, where).toBeGreaterThan(-1)
+        expect(box!.y + box!.height, where).toBeLessThan(257)
+      }
+    }).toPass({ timeout: 2000 })
   }
   const fromTop = () => page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }))
   const fromBelow = () =>

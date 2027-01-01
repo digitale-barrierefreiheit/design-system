@@ -86,7 +86,7 @@ Eine Notice bleibt stehen, bis ihr Anlass vorbei ist. Eine Notice der Art „Feh
 ### Dunkler Modus, Kontrastmodi und Druck
 
 - Im dunklen Modus ist die Fläche dunkelgrau und leicht in der Farbe der Leiste getönt. Leiste und Symbol nehmen die hellen Statusfarben, etwa Rot 300, bei „Wichtig“ das Gelb des Logos.
-- Hat jemand auf dem Gerät mehr Kontrast eingestellt, bekommt die Notice rundherum einen dünnen Rahmen in der Farbe ihrer Leiste. Denn die blasse Fläche der Notice hebt sich kaum von der Seite ab. Der Rahmen zeigt, wo die Notice endet (siehe [Farben mit mehr Kontrast](/marke/farben#mehr-kontrast)).
+- Hat jemand mehr Kontrast eingestellt, bekommt die Notice rundherum einen dünnen Rahmen in der Farbe ihrer Leiste. Denn die blasse Fläche der Notice hebt sich kaum von der Seite ab. Der Rahmen zeigt, wo die Notice endet (siehe [Farben mit mehr Kontrast](/marke/farben#mehr-kontrast)).
 - In den Kontrastmodi von Windows entfällt die Fläche. Ein Rahmen in der Systemfarbe hält die Notice zusammen, Leiste und Symbol erscheinen in der Systemtextfarbe. Das Wort sagt weiterhin, um welche Art es geht.
 - Im Druck bleiben Fläche, Leiste und Symbol erhalten, denn sie tragen Bedeutung. Eine Notice wird nie über zwei Seiten getrennt.
 

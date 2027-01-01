@@ -182,7 +182,7 @@ Unter dem Zeiger ändern sich nur die Buttons und Felder im Dialog. Den Fokus ka
 
 Im hellen Modus hebt sich die weiße Fläche deutlich von der abgedunkelten Seite ab. Im dunklen Modus hat die Fläche die Farbe Neutral 900. Sie ist etwas heller als die Seite, und ein grauer Rahmen zeigt, wo sie endet.
 
-Hat jemand auf dem Gerät mehr Kontrast eingestellt, hat die Fläche die Farbe der Seite. Dafür bekommt der Dialog in beiden Modi einen kräftigen Rahmen (siehe [Farben mit mehr Kontrast](/marke/farben#mehr-kontrast)).
+Hat jemand mehr Kontrast eingestellt, hat die Fläche die Farbe der Seite. Dafür bekommt der Dialog in beiden Modi einen kräftigen Rahmen (siehe [Farben mit mehr Kontrast](/marke/farben#mehr-kontrast)).
 
 In den Kontrastmodi von Windows zeigt allein der Rahmen, wo der Dialog endet. Die Seite dahinter tritt auch dort zurück, in den Farben des Kontrastmodus.
 

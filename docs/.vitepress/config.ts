@@ -12,8 +12,10 @@ import tailwindcss from '@tailwindcss/vite'
 import { CODE_THEME, recolor } from './code-colors.ts'
 import { pageScripts } from './page-scripts.ts'
 import { writeRedirects } from './redirects.ts'
+import { isSample, serveSamples, withPictures, writeSamples } from './samples.ts'
 import { vueLibrary } from './vue-library.ts'
 import { adaptMediaQuery, showStoredColorSchemeEarly } from './theme/color-scheme.ts'
+import { showStoredContrastEarly } from './theme/contrast-choice.ts'
 
 /**
  * Path under which the manual is served: "/" on its own domain, "/design-system/" on the project
@@ -148,6 +150,8 @@ const sidebar = [
     items: [
       { text: 'Alle Komponenten', link: '/komponenten/' },
       { text: 'Card', link: '/komponenten/card', lang: 'en' },
+      { text: 'Collection', link: '/komponenten/collection', lang: 'en' },
+      { text: 'Description List', link: '/komponenten/description-list', lang: 'en' },
       { text: 'Notice', link: '/komponenten/notice', lang: 'en' },
       { text: 'Error Summary', link: '/komponenten/error-summary', lang: 'en' },
       { text: 'Progress', link: '/komponenten/progress', lang: 'en' },
@@ -175,10 +179,27 @@ const sidebar = [
       { text: 'Radio Button', link: '/komponenten/radio-button', lang: 'en' },
       { text: 'Dropdown', link: '/komponenten/dropdown' },
       { text: 'Selection List', link: '/komponenten/selection-list', lang: 'en' },
+      { text: 'Header', link: '/komponenten/header', lang: 'en' },
+      { text: 'Footer', link: '/komponenten/footer', lang: 'en' },
       { text: 'Ribbon', link: '/komponenten/ribbon', lang: 'en' },
       { text: 'Rich Text Editor', link: '/komponenten/rich-text-editor', lang: 'en' },
       { text: 'Data Table', link: '/komponenten/data-table', lang: 'en' },
       { text: 'Tree', link: '/komponenten/tree', lang: 'en' },
+    ],
+  },
+  {
+    text: 'Layouts',
+    items: [
+      { text: 'Alle Layouts', link: '/layouts/' },
+      { text: 'Rahmen einer Website', link: '/layouts/website' },
+      { text: 'Landingpages', link: '/layouts/landingpage' },
+      { text: 'Beiträge', link: '/layouts/beitraege' },
+      { text: 'Termine', link: '/layouts/termine' },
+      { text: 'Projekte', link: '/layouts/projekte' },
+      { text: 'Newsletter', link: '/layouts/newsletter' },
+      { text: 'Formular in Schritten', link: '/layouts/formular-in-schritten' },
+      { text: 'App im Browser', link: '/layouts/app-im-browser' },
+      { text: 'App auf dem Smartphone', link: '/layouts/app-auf-dem-smartphone' },
     ],
   },
   {
@@ -897,13 +918,19 @@ export default defineConfig({
     'Das Design-System von Digitale Barrierefreiheit e.V.: Marke, Gestaltung, Komponenten, Druck und digitale Medien.',
   base,
   cleanUrls: true,
+  // The sample pages are written after this check; scripts/check-links.mjs follows every link of the finished build.
+  ignoreDeadLinks: [isSample],
   lastUpdated: false,
   appearance: false,
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: `${base}brand/logo/favicon.svg` }],
-    // The reader's choice of light or dark mode, shown before anything is drawn (D-064). Both
+    // The reader's choice of light or dark mode and of more contrast, shown before anything is drawn (D-064, D-088). These
     // functions stand alone, so that their text runs in the page.
-    ['script', {}, `(${showStoredColorSchemeEarly.toString()})(${adaptMediaQuery.toString()})`],
+    [
+      'script',
+      {},
+      `(${showStoredContrastEarly.toString()})();(${showStoredColorSchemeEarly.toString()})(${adaptMediaQuery.toString()})`,
+    ],
   ],
   markdown: {
     anchor: { permalink: undefined },
@@ -1074,6 +1101,7 @@ export default defineConfig({
       // text of raw HTML, which many examples use. Code is never touched.
       md.core.ruler.before('text_join', 'keep-together', (state) => {
         for (const block of state.tokens) {
+          if (block.type === 'html_block') block.content = withPictures(block.content, state.env)
           if (isScript(block)) continue
           if (block.type === 'html_block') block.content = keepTogetherInHtml(block.content)
           if (block.type !== 'inline' || !block.children) continue
@@ -1128,6 +1156,14 @@ export default defineConfig({
               break
             }
           }
+        }
+      })
+
+      // The sample pages (samples.ts) are pages of their own, which the router of VitePress does not know: with a
+      // target it leaves the click to the browser. Raw HTML sets the target itself.
+      md.core.ruler.push('links-to-samples', (state) => {
+        for (const link of state.tokens.flatMap(({ children }) => children ?? [])) {
+          if (link.type === 'link_open' && isSample(link.attrGet('href') ?? '')) link.attrSet('target', '_self')
         }
       })
 
@@ -1244,13 +1280,15 @@ export default defineConfig({
     outline: 2,
   },
   vite: {
-    plugins: [tailwindcss(), pageScripts()],
+    plugins: [tailwindcss(), pageScripts(), serveSamples(base)],
     build: { license: { fileName: LICENCES } },
     ...vueLibrary(),
   },
-  buildEnd({ outDir }) {
+  async buildEnd({ outDir }) {
     // Published addresses that have changed keep leading to their pages.
     writeRedirects(outDir, base)
     addLicenceOfStyles(outDir)
+    // The whole pages to which the chapter about layouts leads.
+    await writeSamples(outDir, base)
   },
 })

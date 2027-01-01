@@ -1,0 +1,30 @@
+<div class="page-head">
+  <form class="form" action="/barriere-melden/formular/pruefen" method="post" novalidate>
+    <div class="field">
+      <h1>
+        <label class="field-label" for="email">Wohin sollen wir antworten?
+          <span class="field-optional">(freiwillig)</span></label>
+      </h1>
+      <p class="field-hint" id="email-hint">
+        Wenn du eine Antwort möchtest, gib deine E-Mail-Adresse an. Wir nutzen sie nur, um dir zu antworten. Deine
+        Meldung lesen wir auch ohne Adresse.
+      </p>
+      <input
+        class="field-input"
+        id="email"
+        name="email"
+        inputmode="email"
+        autocomplete="email"
+        autocapitalize="none"
+        autocorrect="off"
+        spellcheck="false"
+        aria-invalid="false"
+        aria-describedby="email-hint">
+    </div>
+    <div class="actions">
+      <a class="button-secondary button-backward" href="/barriere-melden/formular/barriere"><span class="icon icon-back" aria-hidden="true"></span>Zurück</a>
+      <button class="button">Weiter<span class="icon icon-forward" aria-hidden="true"></span></button>
+    </div>
+  </form>
+  <!-- form-help -->
+</div>

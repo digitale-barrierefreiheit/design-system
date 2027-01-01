@@ -1,0 +1,21 @@
+/*
+ * Style sheet of the sample pages (../samples.ts): the CSS package as every website of the association takes it, and the
+ * one line that says that a page is a sample.
+ */
+@import 'tailwindcss' source(none);
+@import '../../../packages/css/index.css';
+
+@layer components {
+  .sample-note {
+    @apply text-small text-text-muted border-b border-border print:hidden;
+
+    & > p {
+      @apply page-width m-0 py-2;
+    }
+
+    /* An app with a column takes the whole width of the window. */
+    &:has(+ .app-frame > .app-header) > p {
+      max-inline-size: none;
+    }
+  }
+}

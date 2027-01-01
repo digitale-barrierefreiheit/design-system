@@ -38,9 +38,10 @@
   }
 
   /* A name stays together, and only its badge goes to the next line. Balanced lines, and a last line that is never
-     short, would tear off the last word of the name instead: „Kochkurs für“ above „alle, Ausgebucht“. */
+     short, would tear off the last word of the name instead: „Kochkurs für“ above „alle, Ausgebucht“. That holds
+     whatever rule of a component evens out its lines, such as that of the large entry of a Collection. */
   :is(h1, h2, h3, h4, p, li, td, th):has(.badge, .badge-count) {
-    text-wrap: wrap;
+    text-wrap: wrap !important;
   }
 
   .badge,

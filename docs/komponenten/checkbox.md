@@ -107,7 +107,7 @@ Eine Checkbox kann für eine ganze Liste stehen, etwa „Alle 7 auswählen“ ü
 
 - Ein Klick auf eine Checkbox mit Strich wählt auch den Rest der Liste aus. Der nächste Klick wählt alles wieder ab.
 - In einer Frage gibt es den Strich nicht. Dort steht jede Checkbox nur für sich selbst.
-- Auch in Apps gibt es ihn nicht, denn dort gibt es keine Data Table.
+- Auch in Apps für Android und iOS gibt es den Strich nicht, denn dort gibt es keine Data Table.
 - Den Zustand setzt ein Skript mit der Eigenschaft `indeterminate`. Ein HTML-Attribut gibt es dafür nicht. Screenreader erfahren vom Browser, dass nur ein Teil ausgewählt ist.
 
 ### Fokus
@@ -234,7 +234,7 @@ Die Klassen liegen im Paket `@digitale-barrierefreiheit/css`. Gruppenbeschriftun
 | Klasse oder Attribut | Wirkung |
 | --- | --- |
 | `.field-group` | Die Gruppe auf einem `<fieldset>`. In einem `.form` hält sie 48&#8239;px Abstand zu den Feldern davor und danach. |
-| `.field-legend` | Die Gruppenbeschriftung auf der `<legend>` |
+| `.field-legend` | Die Gruppenbeschriftung auf der `<legend>`. Auf einer Seite, die nur eine Frage stellt, enthält sie die `<h1>` (siehe [Eine Frage mit Antworten zur Auswahl](/layouts/formular-in-schritten#html-auswahl)). |
 | `.field-optional` | „(freiwillig)“ in der Gruppenbeschriftung, in Regular |
 | `.field-hint`, `.field-error` | Hilfetext und Fehlermeldung, wie beim Text Field. Mit einer Fehlermeldung bekommt die Gruppe die Leiste. |
 | `.field-choices` | Die Möglichkeiten untereinander |
@@ -391,11 +391,13 @@ const {
   hint,
   error,
   optional = false,
+  asPageTitle = false,
 } = defineProps<{
   legend: string
   hint?: string
   error?: string
   optional?: boolean
+  asPageTitle?: boolean
 }>()
 
 const values = defineModel<string[]>()
@@ -422,6 +424,7 @@ defineSlots<{ default(): unknown }>()
 | `hint` | Prop der Gruppe | `string` | – | Der Hilfetext der Gruppe |
 | `error` | Prop der Gruppe | `string` | – | Die Fehlermeldung ohne das Wort „Fehler:“, das die Komponente davorsetzt. Ist sie gesetzt, bekommt die Gruppe die Leiste und jede Checkbox `aria-invalid="true"`, sonst `aria-invalid="false"`. |
 | `optional` | Prop der Gruppe | `boolean` | `false` | Setzt „(freiwillig)“ in die Gruppenbeschriftung. Ohne `optional` bekommt eine einzelne Checkbox `aria-required="true"`. |
+| `asPageTitle` | Prop der Gruppe | `boolean` | `false` | Setzt die Gruppenbeschriftung in eine `<h1>`. Nur auf einer Seite, die allein diese Frage stellt (siehe [Eine Seite mit einer Frage](/layouts/formular-in-schritten#eine-frage)). |
 | `v-model` | Model der Gruppe | `string[]` | – | Die Werte der ausgewählten Checkboxen |
 | `value` | Prop der Checkbox | `string` | – | Ihr Wert im Model der Gruppe |
 | `hint` | Prop der Checkbox | `string` | – | Der Hilfetext zur Möglichkeit. Er steht in einem Statusbereich: Ändert er sich, lesen Screenreader ihn vor. |

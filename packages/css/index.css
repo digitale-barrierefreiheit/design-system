@@ -2,8 +2,8 @@
  * MIT License: https://github.com/digitale-barrierefreiheit/design-system/blob/main/LICENSE
  * Not covered: the logo, the word mark, the name and the motifs taken from the logo, which keep
  * all rights reserved. The ring in ./motifs/ may be used and passed on unchanged as part of this
- * package, in the four components that LICENSE.md names (D-063, D-104). The lines that the CSS itself draws
- * after the speech bubble, beside a quotation and around a callout, are covered. */
+ * package, in the five places that LICENSE.md names (D-063, D-104, D-114). The lines that the CSS itself
+ * draws after the speech bubble, beside a quotation and around a callout, are covered. */
 
 /*
  * Design system of Digitale Barrierefreiheit e.V. for Tailwind CSS v4.
@@ -21,6 +21,7 @@
 @import './base.css';
 @import './bricks/layout.css';
 @import './bricks/content.css';
+@import './bricks/page.css';
 @import './components/button.css';
 @import './components/notice.css';
 @import './components/progress.css';
@@ -36,10 +37,16 @@
 @import './components/switch.css';
 @import './components/error-summary.css';
 @import './components/toggle-button.css';
+@import './components/color-scheme-switch.css';
+@import './components/header.css';
+@import './components/footer.css';
+@import './components/app-frame.css';
 @import './components/toolbar.css';
 @import './components/ribbon.css';
 @import './components/rich-text-editor.css';
 @import './components/card.css';
+@import './components/collection.css';
+@import './components/description-list.css';
 @import './components/carousel.css';
 @import './components/dialog.css';
 @import './components/popover.css';

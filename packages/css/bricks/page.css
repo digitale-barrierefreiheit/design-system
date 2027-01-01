@@ -1,0 +1,441 @@
+/*
+ * Page bricks: the parts of whole pages. The chapter about layouts shows how they work together (docs/layouts/, D-113 and
+ * D-114).
+ *
+ * - `.page-head`: the beginning of every page but a landing page: its title and the lead. What follows in a `.section`
+ *   needs no room above itself. Below breadcrumbs a phone leaves a `.kicker` out: the way there says the same.
+ * - `.page-parts`: several parts of a page on the same ground, one below the other, with the room of a section between
+ *   them, often a `.split` each.
+ * - `.page-list`: a long list and its Pagination, whose line closes the list.
+ * - `.page-note`: a quiet sentence at the end of a page, such as the one about drawings that a program has made.
+ * - `.form-help`: who helps, the last thing on every page of a form in steps (D-118): a sentence and a
+ *   `.link-list` with a telephone number and an address for mail, each a target on a line of its own. In a sentence both
+ *   broke in their middle on many phones.
+ * - `.opening`: the beginning of a landing page and of a page about a project. In `.opening-content` stand
+ *   `.opening-text`, with the name of the page in a `.kicker`, the title, the lead and the one action, and beside it
+ *   `.opening-picture`, a `<figure>` that reaches up to the edge of the window. Its picture fills the figure and is cut
+ *   where that has another format. A drawing whose middle has to stay whole takes `.opening-picture-on-ground` and names
+ *   the color of its ground (`style="--dbf-picture-ground: var(--dbf-color-blue-500)"`), which fills what is left.
+ *   The words alone say how high an opening is: beside them a drawing as wide as half a large window would be higher than
+ *   the window. In a low one, as on a laptop, they move closer together, so that the action is in view.
+ *   Two variants need no picture:
+ *   - `.opening-with-ring`: the ring of the logo on the surface of the emphasis band, cut off by the edge of the window as
+ *     on the title slide of a talk. It ends before the words and vanishes where they need the room. The opening is always
+ *     high enough for it, or a wide or low window would show two segments that nobody takes for a ring. On paper and in
+ *     contrast themes, where the ring is missing, the words begin at the margin.
+ *   - `.opening-with-words`: the title over the whole width, with its most important words in a `.key-phrase`.
+ * - `.opening-with-facts`: the title of an opening one step smaller, because a Description List stands below its lead.
+ * - `.post-content`: what follows the title of a post: `.post-facts`, a Description List, and `.post-text`. The facts come
+ *   first in the HTML. In a wide window they stand beside the text, in a narrow one in one quiet row above it.
+ * - `.event-facts`: what people decide by, right below the title of an event, on the calm band: `.event-date` with the day
+ *   as a large number, date, time and the way to register, and a Description List.
+ * - `.newsletter-about`: what somebody gets who orders the newsletter, beside the form, with a picture of the last issue
+ *   (`.newsletter-issue`).
+ */
+@layer components {
+  .page-head {
+    @apply page-width grid gap-6 pt-(--dbf-page-head-start,calc(var(--spacing)*14)) pb-10;
+    @apply lg:pt-(--dbf-page-head-start,calc(var(--spacing)*20)) lg:pb-14;
+
+    & > * {
+      @apply m-0;
+    }
+
+    & > h1 {
+      @apply max-w-title text-balance;
+    }
+
+    /* A sentence that stands alone, such as the last one of a page with a question, keeps the reading measure. */
+    & > p {
+      @apply max-w-reading;
+    }
+
+    /* A form, or the list of all answers before somebody sends it (docs/layouts/formular-in-schritten.md): its parts keep
+       the distances of a form, as in an app, and the title of the list is as large as those of the questions. */
+    &:has(> :is(.form, .description-list)) {
+      @apply gap-y-8;
+    }
+
+    &:has(> .description-list) > h1 {
+      @apply heading-2;
+    }
+
+    /* Where the questions stood in groups, each group has a list of its own below its title, as far apart as in an app. */
+    &:has(> .description-list) > h2 {
+      @apply heading-3;
+      margin-block: calc(var(--spacing) * 4) calc(var(--spacing) * -4);
+    }
+
+    /* The one action of a page stands a little apart from the text that leads to it. */
+    & > p:has(> .call-to-action) {
+      @apply mt-2;
+    }
+
+    /* News about the whole page, such as an event that is cancelled: as wide as a line of its text and the room around it. */
+    & > .notice {
+      max-inline-size: calc(var(--container-reading) + var(--spacing) * 16);
+    }
+
+    & + .section {
+      padding-block-start: 0;
+
+      /* The first chapter stands as far below the lead as from the next one. */
+      & > .prose:first-child > h2:first-child,
+      &.prose > h2:first-child {
+        @apply mt-6;
+      }
+
+      /* The same where a heading stands above its content instead of beside it. */
+      & > .split:first-child > h2:first-child,
+      &.split > h2:first-child {
+        @apply max-md:mt-6 print:mt-6;
+      }
+    }
+  }
+
+  /* Below breadcrumbs the title begins closer to them than to a header. */
+  .header + .breadcrumbs {
+    @apply pt-6;
+  }
+
+  .breadcrumbs + main {
+    --dbf-page-head-start: calc(var(--spacing) * 10);
+
+    & :is(.page-head, .opening-text) > .kicker {
+      @media screen {
+        @apply max-sm:hidden;
+      }
+    }
+  }
+
+  .page-parts {
+    @apply grid grid-cols-1 gap-y-14 sm:gap-y-24 print:gap-y-12;
+  }
+
+  .page-list {
+    @apply grid grid-cols-1 gap-y-12;
+
+    /* Its line is as wide as the list, its links stay together: across a wide page „Nächste Seite“ would stand far from
+       the words of the list. */
+    & > .pagination {
+      max-inline-size: none;
+      padding-inline-end: max(0px, 100% - var(--container-reading));
+    }
+
+    /* The last line of a Collection. */
+    & > .collection + .pagination {
+      @apply -mt-12;
+    }
+  }
+
+  .page-note {
+    @apply m-0 pb-10 text-small text-text-muted max-w-reading;
+
+    .split > & {
+      @apply md:col-start-2 print:col-start-1;
+    }
+
+    /* A section has room at its end, a band ends with its surface. */
+    .band + .page-content > & {
+      @apply pt-10;
+    }
+  }
+
+  /* At the same distance from the content on every page, whatever holds the parts of that page together: 48 px. */
+  .form-help {
+    @apply grid grid-cols-1 gap-y-2 mt-12 max-w-reading;
+
+    .page-head > & {
+      @apply mt-6;
+    }
+
+    .page-head:has(> :is(.form, .description-list)) > &,
+    .app-content > & {
+      @apply mt-4;
+    }
+
+    /* On a phone with very large text the address needs the room of the bullets, as in an Error Summary. The list carries
+       `role="list"`, because Safari takes a list without bullets for running text. Its padding is one value for every
+       width, as in `bullet-indent`, or the browser gives up the place of whoever turns the phone: a window of 20 rem
+       leaves 17.5 between the margins of the page. */
+    & > .link-list {
+      @apply max-narrow:list-none;
+      padding-inline-start: clamp(
+        0px,
+        var(--spacing) * 6 + (100% + 2 * var(--dbf-layout-gutter-narrow) - var(--dbf-container-narrow)) * 999,
+        var(--spacing) * 6
+      );
+    }
+  }
+
+  /* On a website the footer, the largest dark surface of a page, stays in its place from one question to the next. In an
+     app it stands at the end of the window anyway. */
+  main:has(.form-help):not(.app-content) {
+    @media screen {
+      min-block-size: var(--dbf-layout-question-page);
+    }
+  }
+
+  .opening {
+    @apply print:break-inside-avoid;
+  }
+
+  /*
+   * One grid for all openings. The margins of the page are columns of it, so that a picture can reach over one of them,
+   * and a window that changes its width moves nothing but these columns.
+   */
+  .opening-content {
+    @apply relative page-margin grid;
+    --dbf-opening-edge: max(var(--dbf-page-margin), (100% - var(--container-page)) / 2 + var(--dbf-page-margin));
+    /* By how much the window is higher than that of a laptop, 6.25 rem at most: with it the distances grow. */
+    --dbf-opening-spare: clamp(0px, 100svh - var(--dbf-layout-opening-low), calc(var(--spacing) * 25));
+    grid-template-columns: var(--dbf-opening-edge) minmax(0, 1fr) var(--dbf-opening-edge);
+
+    & > * {
+      grid-column: 2;
+    }
+
+    @variant lg {
+      grid-template-columns:
+        var(--dbf-opening-edge) minmax(0, 1fr) calc(var(--spacing) * 16) minmax(0, 1fr)
+        var(--dbf-opening-edge);
+    }
+  }
+
+  .opening-text {
+    @apply grid grid-cols-1 content-center gap-6 py-14 print:py-6;
+
+    & > * {
+      @apply m-0 max-w-reading;
+    }
+
+    & > h1 {
+      @apply heading-display max-w-title text-balance;
+      --dbf-heading-limit: max(
+        var(--dbf-text-size-min-display),
+        var(--dbf-text-size-share-of-height-display) * 100svh
+      );
+    }
+
+    /* From 32 to 80 px above and below the words, from 16 to 24 px between them. */
+    @variant lg {
+      @media screen {
+        padding-block: calc(var(--spacing) * 8 + var(--dbf-opening-spare) * 0.48);
+        row-gap: calc(var(--spacing) * 4 + var(--dbf-opening-spare) * 0.08);
+      }
+    }
+  }
+
+  .opening-with-facts > .opening-content > .opening-text > h1 {
+    @apply heading-1;
+  }
+
+  .opening-picture {
+    @apply grid place-items-center m-0 mb-14 lg:mb-0 print:mb-6;
+    background: var(--dbf-picture-ground, none);
+    /* The ground belongs to the picture. */
+    forced-color-adjust: none;
+    print-color-adjust: exact;
+
+    & > img {
+      @apply block w-full h-auto aspect-5/4 print:aspect-video object-cover;
+    }
+
+    @variant lg {
+      @apply relative min-h-120;
+      grid-column: 4 / -1;
+
+      & > img {
+        @apply absolute inset-0 m-auto size-full aspect-auto;
+      }
+
+      &.opening-picture-on-ground > img {
+        @apply h-auto max-h-full;
+        aspect-ratio: var(--dbf-layout-opening-picture-ratio);
+      }
+    }
+  }
+
+  .opening-with-ring {
+    @apply roles-emphasis overflow-hidden bg-surface-emphasis text-text;
+    /* Contrast themes drop the surface: there the transparent lines show and tell the opening from what follows. */
+    @apply border-b border-transparent;
+
+    @media screen and (width >= theme(--breakpoint-lg)) and (forced-colors: none) {
+      & > .opening-content {
+        @apply isolate;
+        /* From 32 to 40 rem. */
+        --dbf-opening-ring: calc(var(--spacing) * 128 + var(--dbf-opening-spare) * 1.28);
+        min-block-size: calc(var(--dbf-opening-ring) + var(--spacing) * 12);
+        grid-template-columns:
+          var(--dbf-opening-edge) minmax(0, 2fr) calc(var(--spacing) * 16) minmax(0, 3fr)
+          var(--dbf-opening-edge);
+
+        & > .opening-text {
+          grid-column: 4;
+        }
+
+        /* The ring ends where the first column ends, or before that in a wide window: at least a tenth of it lies beyond the
+           edge. Its foot, the voice of the logo, is lighter, and its last segment has the yellow of the free chair. The
+           angles lie in the gaps between the segments (`ring.filled` in the tokens). */
+        &::before {
+          @apply absolute -z-1 pointer-events-none motif-ring-outer;
+          grid-column: 1 / 3;
+          grid-row: 1 / -1;
+          inset-block-start: 50%;
+          inset-inline-end: max(0px, 100% - var(--dbf-opening-ring) * 0.9);
+          inline-size: min(130%, var(--dbf-opening-ring));
+          aspect-ratio: 1;
+          translate: 0 -50%;
+          background: conic-gradient(
+            var(--dbf-color-role-ornament) 0 calc(var(--dbf-ring-filled-8) * 1deg),
+            var(--dbf-color-brand-blue) 0 calc(var(--dbf-ring-filled-5) * 1deg),
+            var(--dbf-color-blue-400) 0 calc(var(--dbf-ring-filled-3) * 1deg),
+            var(--dbf-color-brand-blue) 0
+          );
+          content: '';
+        }
+      }
+    }
+  }
+
+  /* The title over the whole width, everything else on the line of every second column. */
+  .opening-with-words > .opening-content {
+    @variant md {
+      grid-template-columns:
+        var(--dbf-opening-edge) minmax(0, 2fr) calc(var(--spacing) * 16) minmax(0, 3fr)
+        var(--dbf-opening-edge);
+
+      & > .opening-text {
+        @apply grid-cols-subgrid gap-x-0;
+        grid-column: 2 / -2;
+
+        & > * {
+          grid-column: 3;
+        }
+
+        & > :is(.kicker, h1) {
+          grid-column: 1 / -1;
+        }
+      }
+    }
+
+    /* The kicker stays as close to the title as elsewhere, everything else has more room: from 24 to 40 px. */
+    @variant lg {
+      & > .opening-text {
+        row-gap: calc(var(--spacing) * 6 + var(--dbf-opening-spare) * 0.16);
+
+        & > .kicker {
+          margin-block-end: calc(var(--spacing) * -2 - var(--dbf-opening-spare) * 0.08);
+        }
+      }
+    }
+  }
+
+  .post-content {
+    @apply page-width grid grid-cols-1 gap-8 md:grid-cols-[3fr_2fr] md:gap-x-16 items-start print:grid-cols-1;
+    /* The room of a `.section`, in one value like there, or whoever reads would lose the place at 40 rem. */
+    padding-block-end: clamp(
+      var(--dbf-layout-section-narrow),
+      var(--dbf-layout-section) + (100% - theme(--breakpoint-sm)) * 999,
+      var(--dbf-layout-section)
+    );
+    @apply print:pb-6;
+  }
+
+  .post-text {
+    & > img {
+      @apply block w-full h-auto;
+    }
+
+    & > .prose {
+      @apply mt-10;
+    }
+  }
+
+  .post-content > .post-facts {
+    @apply md:col-start-2 print:col-start-1;
+
+    /* Beside each other these facts are clear without their names, which screen readers still read. */
+    @variant max-md {
+      @apply flex flex-wrap gap-x-5 gap-y-1 -mt-6 text-small text-text-muted;
+
+      & dt {
+        @apply sr-only;
+      }
+    }
+  }
+
+  @variant md {
+    .post-text {
+      @apply col-start-1 row-start-1 print:row-start-auto;
+    }
+  }
+
+  .event-facts {
+    @apply page-width grid grid-cols-1 items-start gap-x-16 gap-y-8 py-10 md:grid-cols-[2fr_3fr];
+    @apply print:grid-cols-1 print:py-4;
+  }
+
+  .event-date {
+    @apply grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-6 gap-y-5;
+
+    & > * {
+      @apply m-0;
+    }
+
+    & strong {
+      @apply font-semibold text-heading;
+    }
+
+    /* On paper, where the call to action is missing, its line takes no room. */
+    & > p:has(> .call-to-action) {
+      @apply max-md:col-span-full md:col-start-2 print:hidden;
+    }
+  }
+
+  /* The day of an event, as on a calendar. */
+  .calendar-number {
+    @apply figure-size font-bold leading-none tracking-display text-heading whitespace-nowrap;
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  /* Its room above in a narrow window is a gap of the grid: with a margin that changes with the window, browsers lose
+     the place of what somebody reads. */
+  .split:has(> .newsletter-about) {
+    @apply max-md:gap-y-14 print:gap-y-14;
+  }
+
+  .newsletter-about {
+    @apply grid grid-cols-1 items-start gap-x-16 gap-y-10 lg:grid-cols-2;
+
+    & h2 {
+      @apply heading-3 mt-0 mb-5;
+    }
+  }
+
+  /* As wide as on a large phone at most, and its upper edge at the height of the capitals beside it. */
+  .newsletter-issue {
+    @apply mt-1.5 mx-0 mb-0;
+
+    & > img {
+      @apply block w-full h-auto max-w-setting border border-border;
+    }
+
+    & > figcaption {
+      @apply mt-3;
+    }
+  }
+
+  /* Every second column begins on one line, also the halves in it. Between 48 and 64 rem these halves would be narrower
+     than „Bildungseinrichtungen“: there one stands below the other. */
+  .split > :is(.key-figures, .entry-list) {
+    @apply md:max-lg:grid-cols-1 lg:gap-x-16;
+  }
+
+  /* Its first line at the height of the capitals of the heading beside it, as in a Collection. The same where one stands
+     below the other: a margin that changes with the window would take the place from whoever reads. */
+  .split > .entry-list {
+    @apply mt-1.5;
+  }
+}

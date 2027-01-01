@@ -76,8 +76,10 @@
     }
 
     @media screen and (prefers-contrast: no-preference) and (forced-colors: none) {
-      border-color: var(--dbf-color-role-background);
-      @apply dark:border-border-control;
+      @variant standard-contrast {
+        border-color: var(--dbf-color-role-background);
+        @apply dark:border-border-control;
+      }
     }
 
     /* A `<dialog>` that is closed stays hidden: the layout holds for an open one and for a picture of it. */

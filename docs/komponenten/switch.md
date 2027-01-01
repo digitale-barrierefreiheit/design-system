@@ -56,11 +56,11 @@ Du kannst ein Häkchen dazunehmen. Es sagt ausdrücklich, dass die Einstellung a
 
 Das Häkchen hilft auch Menschen, die mit starker Bildschirmvergrößerung arbeiten. Sie sehen oft nur einen Switch und keinen zweiten zum Vergleichen. Wer Farben nicht unterscheiden kann, erkennt einen eingeschalteten Switch auch ohne Häkchen: an der gefüllten Bahn und am Ort des Knopfs.
 
-<figure class="example"><div class="example-stage"><div class="demo-columns"><DbfSwitchGroup class="demo-column" legend="Standard"><DbfSwitch :model-value="true">Untertitel</DbfSwitch><DbfSwitch :model-value="false">Audiodeskription</DbfSwitch></DbfSwitchGroup><DbfSwitchGroup class="demo-column" legend="Mit Häkchen"><DbfSwitch :model-value="true" show-check-mark>Untertitel</DbfSwitch><DbfSwitch :model-value="false" show-check-mark>Audiodeskription</DbfSwitch></DbfSwitchGroup></div></div><figcaption class="example-caption">Das Häkchen erscheint nur, wenn ein Switch an ist.<span class="example-with-more-contrast"> Auf deinem Gerät ist mehr Kontrast eingestellt, deshalb erscheint es in beiden Gruppen.</span></figcaption></figure>
+<figure class="example"><div class="example-stage"><div class="demo-columns"><DbfSwitchGroup class="demo-column" legend="Standard"><DbfSwitch :model-value="true">Untertitel</DbfSwitch><DbfSwitch :model-value="false">Audiodeskription</DbfSwitch></DbfSwitchGroup><DbfSwitchGroup class="demo-column" legend="Mit Häkchen"><DbfSwitch :model-value="true" show-check-mark>Untertitel</DbfSwitch><DbfSwitch :model-value="false" show-check-mark>Audiodeskription</DbfSwitch></DbfSwitchGroup></div></div><figcaption class="example-caption">Das Häkchen erscheint nur, wenn ein Switch an ist.<span class="example-with-more-contrast"> Du hast mehr Kontrast eingestellt, deshalb erscheint es in beiden Gruppen.</span></figcaption></figure>
 
 Soll das Häkchen erscheinen, gibst du jedem Switch die Zusatzklasse `.switch-with-check-mark`. Auf einer Seite zeigen entweder alle eingeschalteten Switches ein Häkchen oder keiner.
 
-Manche Menschen haben auf ihrem Gerät mehr Kontrast eingestellt, weil ihnen deutlichere Zeichen helfen. Auf Websites zeigt ihnen deshalb jeder eingeschaltete Switch ein Häkchen, auch wenn du es weglässt. Dafür sorgt das CSS-Paket, du musst nichts tun. Auf Android erfährt eine Website aber nur von der höchsten der drei Kontraststufen und von der Einstellung für Text mit hohem Kontrast.
+Manche Menschen haben mehr Kontrast eingestellt, weil ihnen deutlichere Zeichen helfen. Auf Websites zeigt ihnen deshalb jeder eingeschaltete Switch ein Häkchen, auch wenn du es weglässt. Dafür sorgt das CSS-Paket, du musst nichts tun. Auf Android erfährt eine Website aber nur von der höchsten der drei Kontraststufen und von der Einstellung für Text mit hohem Kontrast.
 
 In Android-Apps steht das Häkchen im Knopf des Switches. Hat jemand auf dem Gerät oder in der App [mehr Kontrast](/marke/farben#mehr-kontrast) eingestellt, erscheint es auch dort von selbst. In iOS gibt es kein Häkchen. Wer dort ein weiteres Zeichen für „an“ und „aus“ braucht, schaltet es in den Einstellungen des Geräts ein (siehe [Schnittstelle des Switches in SwiftUI](#schnittstelle-swiftui)).
 
@@ -226,7 +226,7 @@ Die Klassen liegen im Paket `@digitale-barrierefreiheit/css`.
 | --- | --- |
 | `.switch` | Der ganze Switch: ein `<label>` um Bahn und Beschriftung |
 | `.switch-control` | Die Bahn mit ihrem Knopf, auf dem `<input type="checkbox">` |
-| `.switch-with-check-mark` | Zusatz an `.switch`: Eingeschaltet zeigt der Switch ein Häkchen. Wer auf dem Gerät mehr Kontrast eingestellt hat, sieht es auch ohne diese Klasse. |
+| `.switch-with-check-mark` | Zusatz an `.switch`: Eingeschaltet zeigt der Switch ein Häkchen. Wer mehr Kontrast eingestellt hat, sieht es auch ohne diese Klasse. |
 | `.switches-at-end` | Zusatz an `.field-choices`: Die Switches stehen am Ende der Zeile, dicht hinter der längsten Beschriftung. |
 | `role="switch"` | Auf dem `<input>`: macht aus der Checkbox für Screenreader einen Schalter |
 | `checked` | Die Einstellung ist an. |
@@ -338,7 +338,7 @@ defineSlots<{
 | `switchesAtEnd` | Prop der Gruppe | `boolean` | `false` | Mit `true` stehen die Switches am Ende der Zeile, die Beschriftungen am Anfang. |
 | `v-model` | Model des Switches | `boolean` | – | Pflicht. Ob die Einstellung an ist |
 | `hint` | Prop des Switches | `string` | – | Der Hilfetext unter der Beschriftung |
-| `showCheckMark` | Prop des Switches | `boolean` | `false` | Mit `true` zeigt der Switch eingeschaltet ein Häkchen. Wer auf dem Gerät mehr Kontrast eingestellt hat, sieht es auch mit `false`. Haben in einer Gruppe nur manche Switches `showCheckMark`, warnt die Gruppe beim Entwickeln. |
+| `showCheckMark` | Prop des Switches | `boolean` | `false` | Mit `true` zeigt der Switch eingeschaltet ein Häkchen. Wer mehr Kontrast eingestellt hat, sieht es auch mit `false`. Haben in einer Gruppe nur manche Switches `showCheckMark`, warnt die Gruppe beim Entwickeln. |
 | `disabled` | Prop des Switches | `boolean` | `false` | Nicht verfügbar. Nur mit `hint`, der sagt, warum; fehlt er, warnt die Komponente beim Entwickeln. Die Gruppe nennt den Hilfetext dann auch in ihrem `aria-describedby`. |
 | `default` | Slot des Switches | – | – | Die Beschriftung. Enthält sie mehr als Text, setzt die Komponente sie in ein `<span>`. Reiner Text bekommt keins, weil Chrome ihn sonst doppelt an Screenreader weitergibt. |
 | `notice` | Slot des Switches | – | – | Platz für eine [`DbfNotice`](/komponenten/notice#schnittstelle-vue-und-nuxt) unter dem Switch. Mit `live="assertive"` lesen Screenreader sie vor. |

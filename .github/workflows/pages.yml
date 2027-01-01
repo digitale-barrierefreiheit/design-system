@@ -4,9 +4,12 @@
 #
 # The examples of the manual are components of the library InCL Vue (D-083), which is checked out
 # beside this repository, as on the computers of the association: always its newest published state.
-# The tests take it, and the build takes the same commit, so that nothing is published that no test
-# has seen. After a change of the library alone, run this workflow by hand, or the manual keeps the
-# state of its last run.
+# The first job names its newest commit. All tests take that one, and so does the build, so that
+# nothing is published that no test has seen. After a change of the library alone, run this workflow
+# by hand, or the manual keeps the state of its last run.
+#
+# The browser tests run in three parts at the same time, because one after the other they take more
+# than half an hour. All three have to pass.
 name: Manual
 
 on:
@@ -19,11 +22,31 @@ permissions:
   contents: read
 
 jobs:
-  test:
-    name: Test
+  library:
+    name: Newest commit of the library
     runs-on: ubuntu-latest
     outputs:
-      library: ${{ steps.library.outputs.commit }}
+      commit: ${{ steps.newest.outputs.commit }}
+    steps:
+      - id: newest
+        run: |
+          commit=$(git ls-remote https://github.com/digitale-barrierefreiheit/incl-vue refs/heads/main | cut -f1)
+          if [ -z "$commit" ]; then
+            echo "GitHub names no commit of the library. Run the workflow again." >&2
+            exit 1
+          fi
+          echo "The library as of $commit."
+          echo "commit=$commit" >> "$GITHUB_OUTPUT"
+
+  test:
+    name: Test (${{ matrix.part }} of 3)
+    needs: library
+    runs-on: ubuntu-latest
+    strategy:
+      # A part that fails does not stop the others, so one run names everything that is wrong.
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3]
     defaults:
       run:
         working-directory: design-system
@@ -33,11 +56,10 @@ jobs:
         with:
           path: design-system
       - name: Check out the library of Vue components
-        id: library
         uses: actions/checkout@v7
         with:
           repository: digitale-barrierefreiheit/incl-vue
-          ref: main
+          ref: ${{ needs.library.outputs.commit }}
           path: incl-vue
       - uses: actions/setup-node@v7
         with:
@@ -46,18 +68,22 @@ jobs:
           cache-dependency-path: design-system/package-lock.json
       - run: npm ci
       - name: Unit tests (contrast of every color role, symbols up to date, swatches)
+        if: matrix.part == 1
         run: npx vitest run
       - name: Build at the root path
         run: npm run docs:build
       - name: Links of the build
+        if: matrix.part == 1
         run: node scripts/check-links.mjs
       - run: npx playwright install --with-deps chromium
+      # The tests in the engines of Firefox and Safari need these browsers and are left out here:
+      # they run on the computers of the association before a push.
       - name: Browser tests (axe-core, contrast, reflow, print, links)
-        run: npx playwright test
+        run: npx playwright test --shard=${{ matrix.part }}/3 '^(?!.*/engines\.e2e)'
 
   build:
     name: Build for GitHub Pages
-    needs: test
+    needs: [library, test]
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:
@@ -77,7 +103,7 @@ jobs:
         uses: actions/checkout@v7
         with:
           repository: digitale-barrierefreiheit/incl-vue
-          ref: ${{ needs.test.outputs.library }}
+          ref: ${{ needs.library.outputs.commit }}
           path: incl-vue
       - uses: actions/setup-node@v7
         with:

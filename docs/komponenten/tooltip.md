@@ -13,7 +13,7 @@ Status: Entwurf. Regeln und Schnittstellen können sich noch ändern. Die Beispi
 
 <figure class="example"><div class="example-stage" inert><div class="actions"><button class="button-quiet button-icon-only" type="button"><span class="icon icon-search" aria-hidden="true"></span><span class="visually-hidden">Suchen</span></button><span class="demo-tooltip"><button class="button-quiet button-icon-only demo-pointer" type="button"><span class="icon icon-print" aria-hidden="true"></span><span class="visually-hidden">Drucken</span></button><span class="demo-tooltip-sign" aria-hidden="true">Drucken</span><svg class="demo-cursor" viewBox="0 0 15 21" aria-hidden="true"><path d="M1.5 1.5v15.2l3.6-3.2 2.5 5.6 2.6-1.1-2.5-5.6h5z"/></svg></span><a class="button-quiet button-icon-only" href="/"><span class="icon icon-home" aria-hidden="true"></span><span class="visually-hidden">Startseite</span></a></div></div><figcaption class="example-caption">Der Zeiger ruht auf dem Drucker. Das Schild zeigt den Namen des Symbols: „Drucken“.</figcaption></figure>
 
-Am Bildschirm kannst du einen Tooltip ganz oben auf dieser Seite ausprobieren, mit der Maus oder mit der Tastatur. Dort zeigt der [Umschalter für den hellen und dunklen Modus](/marke/farben#schalter-fur-den-hellen-und-dunklen-modus) so die Namen seiner drei Symbole, nur ohne die kurze Wartezeit. Mit dieser Wartezeit zeigt ein Tooltip auf der Seite [Carousel](/komponenten/carousel) die Namen der beiden Pfeile.
+Am Bildschirm kannst du einen Tooltip ganz oben auf dieser Seite ausprobieren, mit der Maus oder mit der Tastatur. Dort zeigen der [Umschalter für den hellen und dunklen Modus](/marke/farben#schalter-fur-den-hellen-und-dunklen-modus) und der Button für mehr Kontrast so die Namen ihrer Symbole. Auch die beiden Pfeile auf der Seite [Carousel](/komponenten/carousel) haben einen Tooltip.
 
 ## Wann verwenden
 
@@ -22,7 +22,8 @@ Jedes Bedienelement, das nur ein Symbol zeigt, bekommt einen Tooltip. Das sind w
 - Buttons und Links mit einem Symbol, das ohne Wort stehen darf, etwa „Suchen“, „Drucken“ oder „Startseite“ (siehe [Symbole ohne Wort](/marke/symbole#symbole-ohne-wort))
 - die Buttons einer Toolbar, die nur Symbole zeigt (siehe [Nur Symbole in einer Toolbar](/komponenten/toolbar#nur-symbole))
 - die beiden Pfeile in einem [Carousel](/komponenten/carousel)
-- die Segmente im Umschalter für den hellen und dunklen Modus
+- die Bereiche in der Spalte einer App im Browser und der Button „Namen zeigen“ darüber, solange jemand [die Namen ausgeblendet hat](/layouts/app-im-browser#nur-symbole)
+- im Kopf einer Website oder einer App im Browser die Segmente des Umschalters für den hellen und dunklen Modus und der [Button „Mehr Kontrast“](/komponenten/header#mehr-kontrast)
 
 ## Wann nicht verwenden
 
@@ -37,7 +38,7 @@ Ein Tooltip macht ein unklares Symbol nicht verständlich. Er ist leicht zu übe
 ## Anatomie
 
 1. Bedienelement (<span lang="en">control</span>): der Button, der Link oder das Segment mit dem Symbol
-2. Schild (<span lang="en">sign</span>): eine dunkle Fläche mit einem feinen Rahmen, unter dem Bedienelement
+2. Schild (<span lang="en">sign</span>): eine dunkle Fläche mit einem feinen Rahmen, unter dem Bedienelement, in der Spalte einer App im Browser daneben
 3. Name (<span lang="en">label</span>): dasselbe Wort, das auch Screenreader vorlesen
 
 Eine Spitze hat das Schild nicht. Es steht so nah am Symbol, dass man sieht, wozu es gehört.
@@ -90,7 +91,7 @@ Auf Papier gibt es keinen Tooltip, denn dort zeigt niemand auf etwas.
 - Schreibt jemand in ein Feld, verschwindet das Schild. Unter den Symbolen eines Texteditors würde es sonst genau den Text verdecken, der gerade entsteht.
 - Öffnet sich ein Popover, verschwindet das Schild auch. Symbole außerhalb des Popovers zeigen ihre Namen erst wieder, wenn es geschlossen ist. Sonst läge ein Schild über dem Text im Popover.
 - Ändert sich der Name eines Symbols, ändert sich auch das Schild, etwa wenn aus „Abspielen“ nach einem Klick „Pause“ wird.
-- Ist unter dem Symbol kein Platz, erscheint das Schild darüber.
+- Ist unter dem Symbol kein Platz, erscheint das Schild darüber. In der Spalte einer App im Browser steht es daneben, denn darunter würde es das nächste Symbol verdecken.
 - Klickt jemand mit der Maus auf das Symbol, zählt nur der Zeiger, nicht der Fokus. Sonst bliebe das Schild stehen, obwohl der Zeiger längst woanders ist.
 - Auf Touchscreens erscheint auf Websites kein Tooltip. In Android-Apps erscheint er, wenn man den Finger lange auf dem Symbol hält.
 - Browser, die das Schild nicht am Symbol platzieren können, zeigen keines: Safari vor Version&nbsp;26 und Firefox vor Version&nbsp;147. Der Name für Screenreader bleibt.
@@ -144,6 +145,7 @@ Die Klassen liegen im Paket `@digitale-barrierefreiheit/css`.
 | Klasse oder Attribut | Wirkung |
 | --- | --- |
 | `.tooltip` | Auf dem Schild: die dunkle Fläche unter dem Bedienelement. Das Skript legt das Schild an. |
+| `.tooltip-beside` | Auf dem Schild, zusätzlich: Es steht neben dem Bedienelement statt darunter. Das Skript setzt die Klasse in der Spalte einer App. |
 | `popover="manual"` | Auf dem Schild: Es liegt über allem anderen, auch über einem offenen Dialog. |
 | `.icon` und `.visually-hidden` | Im Bedienelement: das Symbol und direkt dahinter sein Name. Daran erkennt das Skript, welches Bedienelement einen Tooltip bekommt. |
 
@@ -177,35 +179,48 @@ let focusCounts = false
 const closedSymbols = new Set()
 let nameTimer = 0
 
-// Findet ein Element, das nur ein Symbol zeigt: Hinter
-// dem Symbol steht sein Name als versteckter Text, und
-// sonst steht dort nichts.
+// Findet den Namen eines Elements, das nur ein Symbol zeigt:
+// Er steht versteckt hinter dem Symbol, und sonst steht dort
+// nichts. Versteckter Text ist 1 px breit, mit der Klasse
+// „visually-hidden“ immer, in der Spalte einer App nur,
+// solange jemand die Namen ausgeblendet hat.
+function findName(control) {
+  const behind = control?.querySelectorAll('.icon + *') ?? []
+  const hidden = [...behind].find(
+    ({ offsetWidth }) => offsetWidth === 1,
+  )
+  const lettersOf = ({ innerText }) =>
+    innerText.replace(/\s/g, '')
+  return hidden && lettersOf(hidden) === lettersOf(control)
+    ? hidden.textContent.trim()
+    : ''
+}
+
 function findSymbol(element) {
   const control = element?.closest?.('a, button, label')
-  const hidden = control?.querySelector(
-    '.icon + .visually-hidden',
-  )
-  const name = hidden?.textContent.trim()
-  const hasOnlyName = control?.textContent.trim() === name
-  return name && hasOnlyName ? control : null
+  return findName(control) ? control : null
 }
 
 // Ändert sich die Seite, während das Schild offen ist, kann
 // das Symbol weg sein oder anders heißen
 const nameObserver = new MutationObserver(() => {
-  const symbol = findSymbol(namedSymbol)
-  if (!symbol?.getClientRects().length) return showName(null)
-  const name = symbol.textContent.trim()
-  if (nameSign.textContent !== name)
+  const name = findName(namedSymbol)
+  if (!name) showName(null)
+  else if (nameSign.textContent !== name)
     nameSign.textContent = name
 })
 
 function showName(symbol) {
   nameObserver.disconnect()
   if (namedSymbol) nameSign.hidePopover()
-  namedSymbol = symbol
-  if (!symbol) return
-  nameSign.textContent = symbol.textContent.trim()
+  const name = findName(symbol)
+  namedSymbol = name ? symbol : null
+  if (!name) return
+  nameSign.textContent = name
+  // In einer Spalte verdeckt das Schild so nicht das nächste
+  // Symbol
+  const isInColumn = symbol.closest('.app-areas') !== null
+  nameSign.classList.toggle('tooltip-beside', isInColumn)
   // Ist ein Dialog offen, erreicht der Zeiger nur, was in
   // ihm steht
   const layer = symbol.closest('dialog, [popover]')
@@ -233,7 +248,7 @@ function updateName(delay = 0) {
   ].find((open) => document.querySelector(open))
   const next = symbols.find(
     (symbol) =>
-      symbol?.isConnected &&
+      findName(symbol) &&
       !closedSymbols.has(symbol) &&
       (!layer || symbol.closest(layer)),
   )
@@ -244,8 +259,10 @@ function updateName(delay = 0) {
 
 // Kommt der Zeiger nur vorbei, erscheint kein Name. Auf
 // dem Schild selbst darf er ruhen, wenn ihn jemand dorthin
-// bewegt hat. Öffnet sich das Schild über ihm, melden
-// Browser nur „pointerover“.
+// bewegt hat. Öffnet sich das Schild über ihm oder rückt
+// die Seite unter ihm weiter, melden Browser nur
+// „pointerover“: Dann zählt nach einer Taste weiter der
+// Fokus.
 function followPointer({ target, type, pointerType }) {
   const isOnSign = target === nameSign
   if (isOnSign && type === 'pointerover') return
@@ -255,7 +272,8 @@ function followPointer({ target, type, pointerType }) {
   if (symbol !== pointedSymbol && !isOnSign)
     closedSymbols.delete(symbol)
   pointedSymbol = symbol
-  focusCounts = false
+  if (type === 'pointermove') focusCounts = false
+  if (focusCounts) return
   updateName(namedSymbol && symbol ? 0 : 300)
 }
 
@@ -276,16 +294,27 @@ const noteKeyOrClick = ({ type }) => {
 for (const type of ['keydown', 'pointerdown'])
   document.addEventListener(type, noteKeyOrClick, true)
 
+function followFocus(symbol) {
+  focusedSymbol = symbol
+  focusCounts = symbol !== null
+  closedSymbols.delete(symbol)
+  updateName()
+}
+
 document.addEventListener('focusin', ({ target }) => {
   const byKey = usesKeys || target.matches(':focus-visible')
-  focusedSymbol = byKey ? findSymbol(target) : null
-  focusCounts = focusedSymbol !== null
-  closedSymbols.delete(focusedSymbol)
-  updateName()
+  followFocus(byKey ? findSymbol(target) : null)
 })
 document.addEventListener('focusout', () => {
   focusedSymbol = null
   updateName()
+})
+
+// Hat jemand die Namen mit einer Taste ausgeblendet, zeigt
+// das Symbol mit dem Fokus seinen Namen gleich im Schild
+document.addEventListener('click', () => {
+  if (usesKeys && !findName(focusedSymbol))
+    followFocus(findSymbol(document.activeElement))
 })
 
 function closeName() {

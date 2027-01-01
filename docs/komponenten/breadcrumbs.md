@@ -21,10 +21,11 @@ Status: Entwurf. Regeln und Schnittstellen können sich noch ändern.
 ## Wann nicht verwenden
 
 - Auf der Startseite stehen keine Breadcrumbs.
+- Auch eine [Landingpage](/layouts/landingpage) hat keine Breadcrumbs. Sonst wäre ihr Aufruf in manchen Fenstern erst zu sehen, wenn man scrollt.
 - Hat die Website nur eine oder zwei Ebenen, genügt die [Navigation](/komponenten/navigation).
 - Breadcrumbs ersetzen die Navigation nicht. Sie führen nur nach oben, nicht zu den Seiten daneben.
-- Für Seiten, die man der Reihe nach ausfüllt, etwa ein langes Formular, sind Breadcrumbs nicht gedacht.
-- In Apps gibt es keine Breadcrumbs. Dort führt der Button „Zurück“ eine Ebene höher.
+- Für Seiten, die man der Reihe nach ausfüllt, etwa ein [Formular in Schritten](/layouts/formular-in-schritten), sind Breadcrumbs nicht gedacht.
+- In Apps für Android und iOS gibt es keine Breadcrumbs. Dort führt der Button „Zurück“ eine Ebene höher.
 
 ## Anatomie
 
@@ -57,6 +58,8 @@ Manche Websites zeigen den Weg auf dem Smartphone nur zum Teil, und dafür gibt 
 | Abstand zwischen zwei Zeilen | 8&#8239;px zwischen den Trefferflächen |
 
 Alles wächst mit der Schrift. Passt bei stark vergrößerter Schrift nur noch wenig in eine Zeile, bekommt jede Stufe ihre eigene. Ab der zweiten beginnt jede Stufe mit dem Symbol. Zwischen Symbol und Wörtern bleiben dann nur 0,5 statt 0,75&#8239;rem frei. So haben die Wörter mehr Platz.
+
+Trefferflächen und Abstände wachsen in so einem Fenster nicht mit, sonst würde der Weg den Titel der Seite aus dem Fenster schieben. Eine Trefferfläche ist so hoch wie ihre Wörter, aber mindestens 44&#8239;px. Zwischen zwei Stufen bleiben 8&#8239;px.
 
 ## Zustände
 

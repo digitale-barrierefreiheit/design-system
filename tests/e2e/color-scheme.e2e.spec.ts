@@ -17,11 +17,15 @@
  * shows moves nothing in it. The page „Farben“ shows a picture of the switch with a name, which
  * nobody can use; where the switch is missing, a sentence stands in its place.
  *
+ * Beside it stands the button for more contrast (D-088), a circle as high as the switch: contrast-button.ts looks at what
+ * it does and where it stands, in the same way as on a website.
+ *
  * @module
  */
 import { expect, test, type Locator, type Page } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 import { luminance, painted, ratio } from './contrast'
+import { checkAppearance, checkContrastInManual } from './contrast-button'
 import { checkChoiceOnLeaving } from './leaving'
 import { setTextSize, TEXT_SPACING } from './reader-settings'
 
@@ -74,25 +78,32 @@ async function backgrounds(page: Page): Promise<{ light: string; dark: string }>
   return { light, dark }
 }
 
+/** A page with pictures in two versions, of which the browser chooses one by a media query. */
+const WITH_PICTURES = { path: '/komponenten/button', name: 'Button' }
+
 /**
- * Finds the image that a picture shows, once it is loaded.
+ * Finds the logo in the header, of whose two versions CSS shows one.
  *
- * @param image - The image of a `<picture>`.
- * @returns The address of the image the browser chose.
+ * @param page - A page of the manual.
+ * @returns The address of the one version that shows.
  */
-async function chosenImage(image: Locator): Promise<string> {
-  await expect(image).toHaveJSProperty('complete', true)
-  return image.evaluate((element: HTMLImageElement) => element.currentSrc)
+async function shownLogo(page: Page): Promise<string> {
+  const shown = page.locator('.manual-logo img').filter({ visible: true })
+  await expect(shown).toHaveCount(1)
+  return (await shown.getAttribute('src'))!
 }
 
 /**
- * Finds the image that the first example of the logo page shows.
+ * Finds the image that the first `<picture>` of a page shows, once it is loaded.
  *
- * @param page - The logo page.
+ * @param page - A page with pictures.
  * @returns The address of the image the browser chose.
  */
-async function firstLogoExample(page: Page): Promise<string> {
-  return chosenImage(page.locator('.example-stage picture img').first())
+async function firstPicture(page: Page): Promise<string> {
+  const image = page.locator('.example picture img').first()
+  await image.scrollIntoViewIfNeeded()
+  await expect(image).toHaveJSProperty('complete', true)
+  return image.evaluate((element: HTMLImageElement) => element.currentSrc)
 }
 
 /**
@@ -144,7 +155,7 @@ async function recordedChoices(page: Page): Promise<string[]> {
 }
 
 /**
- * Counts the rows of the header: logo, name and switch share a row when their boxes overlap
+ * Counts the rows of the header: logo, name and the controls – switch and button – share a row when their boxes overlap
  * vertically.
  *
  * @param page - A page of the manual.
@@ -153,7 +164,7 @@ async function recordedChoices(page: Page): Promise<string[]> {
 async function headerRows(page: Page): Promise<number> {
   return page.evaluate(() => {
     const rows: { top: number; bottom: number }[] = []
-    for (const selector of ['.manual-logo', '.manual-name', '.manual-header .color-scheme']) {
+    for (const selector of ['.manual-logo', '.manual-name', '.manual-header .appearance']) {
       const box = document.querySelector(selector)!.getBoundingClientRect()
       const row = rows.find((candidate) => box.top < candidate.bottom && box.bottom > candidate.top)
       if (row) {
@@ -332,6 +343,9 @@ test('the checked segment is filled in the blue of the buttons, and one under a 
 })
 
 for (const [width, textSize] of [
+  // Phones of 320 and 390 px at 200 % zoom.
+  [160, 16],
+  [195, 16],
   [320, 16],
   [320, 32],
   [1280, 16],
@@ -369,9 +383,11 @@ for (const [width, textSize] of [
         }
       }),
     )
+    // A target grows with the text, but where the four of switch and button have no room for that, all get smaller alike.
+    const least = width === 320 ? 43.9 : 44 * (textSize / 16) - 0.5
     for (const segment of boxes) {
-      expect(segment.width).toBeGreaterThanOrEqual(44)
-      expect(segment.height).toBeGreaterThanOrEqual(44 * (textSize / 16) - 0.5)
+      expect(segment.width).toBeGreaterThanOrEqual(least)
+      expect(segment.height).toBeGreaterThanOrEqual(least)
       expect(segment.covered).toBe(true)
     }
     // Neighbors touch, without a gap and without covering each other.
@@ -385,8 +401,16 @@ for (const [width, textSize] of [
     ])
     expect(boxes[0].left).toBeGreaterThanOrEqual(0)
     expect(boxes[2].right).toBeLessThanOrEqual(width)
+    await expect(page.locator('.manual-header .contrast-switch')).toBeVisible()
+    await checkAppearance(page, `the manual at ${width} px, text of ${textSize} px`)
   })
 }
+
+test('the button for more contrast does what the setting of a device does, on every page of the manual', async ({
+  page,
+}) => {
+  await checkContrastInManual(page)
+})
 
 test('a pointer shows the name of a segment below it, clear of the focus ring, also on the sign, until Escape', async ({
   page,
@@ -496,12 +520,12 @@ test('the header gains no row as the window widens, from 320 to 1440 px', async 
     expect(rows, `${width} px`).toBeLessThanOrEqual(previous)
     previous = rows
   }
-  // The three arrangements: three rows, narrower than any phone, then name and switch below the
+  // The three arrangements: three rows, narrower than any phone, then name and controls below the
   // logo, already at 320 px, then one row.
   for (const [width, rows] of [
     [300, 3],
     [320, 2],
-    [560, 1],
+    [572, 1],
   ]) {
     await page.setViewportSize({ width, height: 800 })
     expect(await headerRows(page), `${width} px`).toBe(rows)
@@ -572,6 +596,33 @@ for (const colorScheme of ['light', 'dark'] as const) {
   })
 }
 
+test('the ring of the logo begins on the line of all words, and the focus ring keeps clear of it', async ({
+  page,
+}) => {
+  await page.goto('/komponenten/header')
+  for (const width of [1440, 1280, 800, 392, 320]) {
+    await page.setViewportSize({ width, height: 800 })
+    const { ring, link, line } = await page.evaluate(() => {
+      const left = (element: Element) => element.getBoundingClientRect().left
+      const logo = [...document.querySelectorAll('.manual-logo img')].find(
+        (image) => image.getClientRects().length,
+      )!
+      // The title of the page begins on the same line where no column stands beside it.
+      const beside = document.querySelector('.chapter-navigation li a')!
+      const words = beside.checkVisibility() ? beside : document.querySelector('h1')!
+      const { paddingInlineStart, borderInlineStartWidth } = getComputedStyle(words)
+      return {
+        // The file of the logo leaves a fortieth of its width free.
+        ring: left(logo) + logo.getBoundingClientRect().width / 40,
+        link: left(document.querySelector('.manual-logo')!),
+        line: left(words) + parseFloat(paddingInlineStart) + parseFloat(borderInlineStartWidth),
+      }
+    })
+    expect(ring, `the line of the words at ${width} px`).toBeCloseTo(line, 0)
+    expect(ring - link, `room before the ring at ${width} px`).toBeCloseTo(4, 0)
+  }
+})
+
 test('„Dunkel“ overrides a light device, is kept without a cookie and leaves paper light', async ({
   page,
   context,
@@ -622,7 +673,7 @@ test('„Hell“ overrides a dark device, and the browser does not darken the pa
 test('the stored choice is shown before the scripts of the manual run; the switch waits for them', async ({
   page,
 }) => {
-  await page.goto('/marke/logo')
+  await page.goto(WITH_PICTURES.path)
   const mode = await backgrounds(page)
   await page.evaluate(() => localStorage.setItem('dbf-color-scheme', 'dark'))
 
@@ -634,7 +685,8 @@ test('the stored choice is shown before the scripts of the manual run; the switc
   await page.reload()
   await expect(page.locator('html')).toHaveAttribute('data-dbf-color-scheme', 'dark')
   expect(await background(page)).toBe(mode.dark)
-  expect(await firstLogoExample(page)).toMatch(/_dark\.svg$/)
+  expect(await shownLogo(page)).toMatch(/_dark\.svg$/)
+  expect(await firstPicture(page)).toMatch(/_dark\.\w+$/)
 
   // The HTML checks „Wie dein Gerät“; a visible switch would contradict the page and do nothing.
   await expect(page.locator(HEADER)).toHaveCSS('visibility', 'hidden')
@@ -651,20 +703,22 @@ test('pictures with a dark source follow the choice, also on the next page', asy
   await page.goto('/marke/farben')
   await (await workingSwitch(page)).getByRole('radio', { name: 'Dunkel' }).check()
   await expect(page.locator('html')).toHaveAttribute('data-dbf-color-scheme', 'dark')
-  expect(await chosenImage(page.locator('.manual-logo img'))).toMatch(/_dark\.svg$/)
+  expect(await shownLogo(page)).toMatch(/_dark\.svg$/)
 
   // A page loaded by the manual itself, without reloading.
   await page
     .getByRole('navigation', { name: 'Kapitel', exact: true })
-    .getByRole('link', { name: 'Logo', exact: true })
+    .getByRole('link', { name: WITH_PICTURES.name, exact: true })
     .click()
-  await expect(page).toHaveURL(/\/marke\/logo$/)
-  await expect.poll(() => firstLogoExample(page)).toMatch(/_dark\.svg$/)
+  await page.waitForURL(`**${WITH_PICTURES.path}`)
+  await expect.poll(() => firstPicture(page)).toMatch(/_dark\.\w+$/)
 
   await (await workingSwitch(page)).getByRole('radio', { name: 'Wie dein Gerät' }).check()
-  await expect.poll(() => firstLogoExample(page)).toMatch(/_light\.svg$/)
+  await expect.poll(() => firstPicture(page)).toMatch(/_light\.\w+$/)
+  expect(await shownLogo(page)).toMatch(/_light\.svg$/)
   await page.emulateMedia({ colorScheme: 'dark' })
-  await expect.poll(() => firstLogoExample(page)).toMatch(/_dark\.svg$/)
+  await expect.poll(() => firstPicture(page)).toMatch(/_dark\.\w+$/)
+  expect(await shownLogo(page)).toMatch(/_dark\.svg$/)
 })
 
 test('a held arrow key changes the colors only when it is released', async ({ page }) => {
@@ -805,23 +859,23 @@ test('the switch is not printed', async ({ page }) => {
   await expect(page.locator(HEADER)).toBeHidden()
 })
 
-for (const [theme, stored, logo] of [
-  ['light', 'dark', /_light\.svg$/],
-  ['dark', 'light', /_dark\.svg$/],
+for (const [theme, stored, version] of [
+  ['light', 'dark', /_light\.\w+$/],
+  ['dark', 'light', /_dark\.\w+$/],
 ] as const) {
   test(`a ${theme} contrast theme decides over the stored choice „${stored}“`, async ({
     browser,
   }) => {
     const context = await browser.newContext({ forcedColors: 'active', colorScheme: theme })
     const page = await context.newPage()
-    await page.goto('/marke/logo')
+    await page.goto(WITH_PICTURES.path)
     const role = await backgroundRole(page)
     await page.evaluate((value) => localStorage.setItem('dbf-color-scheme', value), stored)
     await page.reload()
     await expect(page.locator('html')).toHaveAttribute('data-dbf-color-scheme', stored)
     expect(await backgroundRole(page)).toBe(role)
-    expect(await chosenImage(page.locator('.manual-logo img'))).toMatch(logo)
-    expect(await firstLogoExample(page)).toMatch(logo)
+    expect(await shownLogo(page)).toMatch(version)
+    expect(await firstPicture(page)).toMatch(version)
     await expect(page.locator(HEADER)).toBeHidden()
     await context.close()
   })

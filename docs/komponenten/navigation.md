@@ -55,6 +55,8 @@ Die Bereiche der Website stehen nebeneinander. Der Balken des aktuellen Bereichs
 
 Bis zu vier Bereiche sind immer zu sehen, auch auf einem Smartphone. Der letzte Eintrag darf ein [Aufruf](/komponenten/button#varianten) sein, also ein Link, der wie ein Button aussieht. Der Aufruf steht dann auf jeder Seite, auch neben ihrer Hauptaktion. Das ist eine Ausnahme von [Prinzip 2](/marke/prinzipien#_2-eine-sache-fallt-auf). Nimm den Aufruf deshalb nur für das, was auf der ganzen Website am wichtigsten ist, etwa „Mitglied werden“.
 
+Was außerdem in den Kopf gehört, etwa Logo und Suche, steht auf der Seite [Header](/komponenten/header).
+
 <figure class="example"><div class="example-stage"><nav class="navigation navigation-row" aria-label="Beispiel: Bereiche mit Aufruf"><ul class="navigation-list"><li><a href="/marke/farben">Farben</a></li><li><a href="/marke/typografie">Typografie</a></li><li><a href="/komponenten/" aria-current="true">Komponenten</a></li><li><a class="call-to-action" href="/marke/logo#die-dateien">Zu den Logo-Dateien</a></li></ul></nav></div><figcaption class="example-caption">Drei Bereiche und ein Aufruf. Alle vier bleiben in jedem Fenster sichtbar.</figcaption></figure>
 
 ### Unter „Menü“ {#unter-menu}
@@ -104,6 +106,10 @@ Auf langen Seiten führt eine Spalte mit dem Namen „Auf dieser Seite“ zu den
 
 Im Fuß stehen die Links zu den Seiten, die jede Website braucht, nebeneinander und in kleiner Schrift. Hier sind die Links unterstrichen, weil im Fuß oft auch gewöhnlicher Text steht. Nur der Link zur aktuellen Seite trägt stattdessen den Balken, auch hier unter den Wörtern, und steht in Semibold. In einem schmalen Fenster stehen die Links untereinander, und der Balken steht vor den Wörtern.
 
+Nur in einem [Footer](/komponenten/footer) laufen die Reihen auch dort in der nächsten Zeile weiter. Untereinander würden diese kleinen Links ein halbes Smartphone füllen.
+
+Was außerdem in den Fuß gehört, etwa der Kontakt, steht auf der Seite [Footer](/komponenten/footer).
+
 <figure class="example"><div class="example-stage"><div class="band band-emphasis band-without-ring"><div class="page-content example-footer"><nav class="navigation navigation-row navigation-secondary" aria-label="Beispiel: Rechtliches"><ul class="navigation-list"><li><a href="https://digitale-barrierefreiheit.org/legal-notice" aria-current="page">Impressum</a></li><li><a href="https://digitale-barrierefreiheit.org/privacy-policy">Datenschutz</a></li><li><a href="https://digitale-barrierefreiheit.org/accessibility-statement">Erklärung zur Barrierefreiheit</a></li></ul></nav></div></div></div><figcaption class="example-caption">Drei Links in kleiner Schrift auf dem betonten Band. Der Balken markiert die aktuelle Seite.<span class="example-in-contrast-theme"> Im Kontrastmodus entfällt die Fläche.</span><span class="example-on-paper"> Auf Papier ist das Band weiß.</span></figcaption></figure>
 
 ### Sprunglink
@@ -124,7 +130,7 @@ Der Sprunglink ist der erste Link jeder Seite. Er führt an Kopf und Navigation 
 | Zwischentitel | 32&#8239;px Abstand zur Liste darüber, 8&#8239;px zur eigenen Liste. Der Zwischentitel steht in Großbuchstaben, nur in Fenstern unter 20&#8239;rem Breite nicht. Hat die Navigation auch Gruppen, trennt ihn dort eine feine Linie von der Liste darüber. |
 | Titel einer Gruppe | so hoch und so breit wie ein Eintrag. Nach einer offenen Gruppe bleiben 8&#8239;px frei. |
 | „Menü“ | 48&#8239;px hoch, mit geraden Ecken und einem Rahmen von 2&#8239;px |
-| Breite, ab der die Einträge eines Menüs und die Links im Fuß nebeneinanderstehen | 40&#8239;rem, also 640&#8239;px bei normaler Schrift |
+| Breite, ab der die Einträge eines Menüs und die Links im Fuß nebeneinanderstehen | 40&#8239;rem, also 640&#8239;px bei normaler Schrift, im [Kopf einer Website](/komponenten/header#schmales-fenster) 64&#8239;rem |
 
 Alles wächst mit der Schrift, auch die Breite von 40&#8239;rem. Wer die Schrift vergrößert, sieht das „Menü“ deshalb auch in einem breiteren Fenster. Gleich stark bleiben nur die Rahmen und der Balken in einer Spalte. In Fenstern unter 20&#8239;rem Breite wächst auch der Platz im Rand nicht mit der Schrift. So haben lange Wörter mehr Platz. Ein langer Name bricht um.
 
@@ -179,7 +185,7 @@ Auf Papier fehlen Navigationen und Sprunglink. Nur die Beispiele dieser Seite we
 - Eine Linie am oberen oder unteren Rand dieser Spalte zeigt, dass dort noch Einträge folgen. Der aktuelle Eintrag ist zu sehen, wenn die Seite lädt, möglichst mit seiner ganzen Gruppe. Auch der Eintrag mit dem Fokus ist immer ganz zu sehen.
 - Wird der Platz knapp, etwa weil jemand die Seite vergrößert oder ein Tablet dreht, verschwinden die Einträge wieder unter „Menü“. Der Text unter der Navigation verrutscht dabei nicht. Steht der Fokus gerade in der Navigation, bleibt sie offen. Sonst ginge er verloren.
 
-Wo die Spalte neben dem Text steht und ab welcher Fensterbreite, beschreiben wir später in einem Kapitel über Layouts.
+Die Spalte steht neben dem Inhalt, sobald das Fenster 64&#8239;rem breit ist, bei normaler Schrift also 1.024&#8239;px. In einem schmaleren Fenster klappt man ihre Einträge auf, wie in diesem Handbuch. Den ganzen Rahmen mit einer solchen Spalte zeigt die Seite [App im Browser](/layouts/app-im-browser).
 
 ## Barrierefreiheit
 
@@ -231,7 +237,7 @@ WCAG&nbsp;2.2: 1.3.1 Info und Beziehungen, 1.4.1 Benutzung von Farbe, 1.4.6 Kont
 - Ein Eintrag heißt wie die Seite, zu der er führt, oder trägt eine Kurzform ihres Titels. So merkt man, dass man richtig ist. Nur die eigene Seite einer Gruppe heißt dort anders, etwa „Alle Komponenten“.
 - Ein Eintrag hat ein bis drei Wörter: „Farben“, nicht „Alles über unsere Farben“.
 - Zuerst kommt, was die meisten suchen.
-- Auf Websites stehen vor den Einträgen keine Symbole. Die Wörter genügen, und Symbole brauchen Platz.
+- Auf Websites stehen vor den Einträgen keine Symbole. Die Wörter genügen, und Symbole brauchen Platz. In der [Spalte einer App im Browser](/layouts/app-im-browser#bereiche) steht vor jedem Bereich eines, denn dort kann man die Namen ausblenden.
 - Führt ein Eintrag zu einer anderen Website oder in einen geschützten Bereich, trägt er das Symbol dafür, wie [jeder andere Link](/komponenten/link#varianten).
 - Zu jeder Seite führt neben der Navigation ein zweiter Weg, etwa eine Suche oder eine Seitenübersicht (Erfolgskriterium 2.4.5).
 
@@ -253,10 +259,10 @@ Die Klassen liegen im Paket `@digitale-barrierefreiheit/css`.
 | --- | --- |
 | `.navigation` | Auf `<nav>`: die Einträge stehen untereinander. Balken und Fokusrahmen ragen in den Rand. Dort bleibt mindestens so viel frei wie am Rand der Seite auf dem Smartphone (siehe [Seitenbreite](/digital/bausteine#seitenbreite-page-content)). |
 | `.navigation-row` | Zusammen mit `.navigation`: die Einträge stehen nebeneinander. |
-| `.navigation-secondary` | Zusammen mit `.navigation`: kleine Schrift. Zusammen mit `.navigation-row` sind die Links unterstrichen, bis auf den aktuellen, und stehen in einem schmalen Fenster untereinander. |
+| `.navigation-secondary` | Zusammen mit `.navigation`: kleine Schrift. Zusammen mit `.navigation-row` sind die Links unterstrichen, bis auf den aktuellen, und stehen in einem schmalen Fenster untereinander, außer in einem `.footer`. |
 | `.navigation-list` | Auf `<ul>`: die Einträge. Eine Liste in einer Liste ist eingerückt. |
 | `.navigation-title` | Auf einem Absatz über einer Liste: der Zwischentitel. Die Liste verweist mit `aria-labelledby` auf ihn. |
-| `.navigation-menu`, `.navigation-menu-title` | Auf `<details>` und `<summary>`: das Menü und sein Titel. In einer Zeile ist es ab 40&#8239;rem immer offen und hat keinen Titel. |
+| `.navigation-menu`, `.navigation-menu-title` | Auf `<details>` und `<summary>`: das Menü und sein Titel. In einer Zeile ist es ab 40&#8239;rem immer offen und hat keinen Titel, in einem `.header` ab 64&#8239;rem. |
 | `data-has-room` | Auf dem `<details>` des Menüs, zusammen mit `open`: Ein Skript hat es geöffnet, weil der Platz für alle Einträge reicht. Reicht er nicht mehr, verbirgt das CSS die Einträge sofort. |
 | `.navigation-group`, `.navigation-group-title` | Auf `<details>` und `<summary>`: eine Gruppe zum Aufklappen und ihr Titel. Stehen neben den Gruppen auch einzelne Links, kommt alles in eine gemeinsame `.navigation-list`, jede Gruppe in ein eigenes `<li>`. |
 | `aria-current` | Auf dem Link: `page`, `true` oder `location`. Es zeichnet auch den Balken. Auf dem Titel einer Gruppe: `true`, wenn die aktuelle Seite darin liegt |
@@ -612,10 +618,10 @@ DbfNavigation(
 
 - In einer App führt die Navigation zu drei bis fünf gleich wichtigen Bereichen. So empfiehlt es Material&nbsp;3.
 - Grundlage ist `NavigationSuiteScaffold`. In einem schmalen Fenster liegt die Leiste am unteren Rand (`NavigationSuiteType.NavigationBar`), in einem breiten an der Seite (`NavigationSuiteType.NavigationRail`). Breit ist ein Fenster ab 640&#8239;dp. Bei großer Schrift muss es breiter sein. In einem niedrigen Fenster, etwa auf einem Smartphone im Querformat, bleibt die Leiste unten, wie Material&nbsp;3 es empfiehlt.
-- Jeder Bereich hat ein Symbol und ein Wort, und das Wort ist immer zu sehen. Bei großer Schrift ist jeder Bereich so breit wie sein längstes Wort. Passen dann nicht alle auf den Bildschirm, scrollt die Leiste. Die Symbole der Bereiche kommen aus [unserem Satz](/marke/symbole#in-apps), nicht vom System.
+- Jeder Bereich hat ein Symbol und ein Wort, und das Wort ist immer zu sehen. Bei großer Schrift ist jeder Bereich so breit wie sein längstes Wort. Passen dann nicht alle nebeneinander, stehen sie in zwei Reihen. So bleiben alle im Blick, auch für Menschen, die nicht wischen können. Die Symbole der Bereiche kommen aus [unserem Satz](/marke/symbole#in-apps), nicht vom System.
 - Der aktuelle Bereich hat eine Fläche in `selected` hinter dem Symbol, das Symbol steht in `onSelected` und das Wort in Semibold.
 - TalkBack erfährt von Material, welcher Bereich ausgewählt ist. Wie es das ansagt, ist auf einem Gerät noch zu prüfen.
-- Die Seiten eines Bereichs zeigt die App als Liste mit Zeilen von mindestens 48&#8239;dp Höhe (`DbfTokens.Sizes.targetAndroid`), nicht als zweite Leiste.
+- Die Seiten eines Bereichs zeigt die App als Liste mit Zeilen von mindestens 48&#8239;dp Höhe (`DbfTokens.Sizes.targetAndroid`), nicht als zweite Leiste. Wie eine ganze Seite mit Titel, Zeilen und dem Weg zurück aussieht, steht unter [App auf dem Smartphone](/layouts/app-auf-dem-smartphone).
 
 Wartet in einem Bereich etwas, zeigt `count` an seinem Symbol, wie viel es ist (siehe [Zahl in einem Badge](/komponenten/badge#zahl)):
 
@@ -683,7 +689,7 @@ DbfNavigation(
 - Die Wörter in der Leiste wachsen nicht mit <span lang="en">Dynamic Type</span>. Bei sehr großer Schrift zeigt iOS einen Tab groß an, solange man ihn gedrückt hält. Auf einem Gerät ist das noch zu prüfen.
 - Der aktuelle Bereich steht in der Farbe `link`, gesetzt mit `.tint()`. Das Material der Leiste bestimmt iOS.
 - VoiceOver erfährt von `TabView`, welcher Tab ausgewählt ist. Wie es das ansagt, ist auf einem Gerät noch zu prüfen.
-- Die Seiten eines Bereichs zeigt die App in einem `NavigationStack` als `List`.
+- Die Seiten eines Bereichs zeigt die App in einem `NavigationStack` als `List` (siehe [App auf dem Smartphone](/layouts/app-auf-dem-smartphone)).
 
 Wartet in einem Bereich etwas, zeigt `count` an seinem Symbol, wie viel es ist (siehe [Zahl in einem Badge](/komponenten/badge#zahl)):
 
@@ -722,6 +728,8 @@ Wartet in einem Bereich etwas, zeigt `count` an seinem Symbol, wie viel es ist (
 
 ## Verwandte Komponenten
 
+- [Header](/komponenten/header){lang=en} – der ganze Kopf einer Website, mit Logo, Suche und dieser Navigation
+- [Footer](/komponenten/footer){lang=en} – der ganze Fuß einer Website, mit Kontakt und Links
 - [Breadcrumbs](/komponenten/breadcrumbs){lang=en} – zeigen, wo eine Seite in der Website liegt
 - [Link](/komponenten/link) – ein einzelner Link im Text und die Linkliste
 - [Disclosure](/komponenten/disclosure){lang=en} – klappt Text auf statt Links

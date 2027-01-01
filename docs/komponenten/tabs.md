@@ -97,7 +97,7 @@ Alles wächst mit der Schrift. Nur der Rahmen bleibt 1&#8239;px stark. Hat ein N
 
 Im dunklen Modus ist der gewählte Tab fast schwarz, so wie die Seite, und die anderen sind etwas heller (Neutral 900). Der Balken ist hellblau (Blau 300).
 
-Hat jemand auf dem Gerät mehr Kontrast eingestellt, haben alle Tabs einen kräftigen Rahmen (siehe [Farben mit mehr Kontrast](/marke/farben#mehr-kontrast)). Bei Tabs, die nicht gewählt sind, wird dieser Rahmen unter dem Zeiger doppelt so stark.
+Hat jemand mehr Kontrast eingestellt, haben alle Tabs einen kräftigen Rahmen (siehe [Farben mit mehr Kontrast](/marke/farben#mehr-kontrast)). Bei Tabs, die nicht gewählt sind, wird dieser Rahmen unter dem Zeiger doppelt so stark.
 
 In den Kontrastmodi von Windows verschwinden die Flächen, und die Rahmen bleiben. Bei den Tabs, die nicht gewählt sind, haben Name und Rahmen die Systemfarbe für Links, beim gewählten die für Text. Steht der Zeiger auf einem Tab, der nicht gewählt ist, hat dieser einen Rahmen von 2&#8239;px in der Hervorhebungsfarbe.
 

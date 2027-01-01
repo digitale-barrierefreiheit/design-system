@@ -106,10 +106,12 @@
     /* With more contrast (D-088) the frame at rest is close to the color of links (1.3 : 1, in dark mode
        1.4 : 1): there it also grows to twice its width under a pointer, inward. With the
        focus, the outline is the ring. */
-    @media (hover: hover) and (prefers-contrast: more) and (forced-colors: none) {
+    @media (hover: hover) and (forced-colors: none) {
       &:hover:not(:disabled, [aria-disabled='true'], :focus-visible) {
-        outline: calc(2 * var(--dbf-border-control)) solid var(--dbf-color-role-link-hover);
-        outline-offset: calc(-2 * var(--dbf-border-control));
+        @variant more-contrast {
+          outline: calc(2 * var(--dbf-border-control)) solid var(--dbf-color-role-link-hover);
+          outline-offset: calc(-2 * var(--dbf-border-control));
+        }
       }
     }
 

@@ -39,7 +39,8 @@
  *   count is no error message, which appears only after a check (D-068).
  *
  * - `.field-with-action`: one field and the button that applies it, such as a setting or a search, in one
- *   row and on one edge; the button stands below the field where the row is too narrow.
+ *   row and on one edge; the button stands below the field where the row is too narrow. A button that shows only a
+ *   symbol, as beside a search, stays there also on a phone, and the field gets narrower.
  *
  * Two states keep people from typing (D-071):
  *
@@ -56,6 +57,11 @@
 @layer components {
   .form {
     @apply flex flex-col gap-8;
+  }
+
+  /* A sentence between the fields, such as another way to register. */
+  .form > p {
+    @apply max-w-reading;
   }
 
   /* A notice about the whole form, such as a lost connection, ends on one edge with the fields. The script
@@ -80,9 +86,25 @@
     @apply flex flex-col gap-8 m-0 p-0 border-0 min-w-0;
   }
 
-  /* 32 px of the form and 32 px more: 64 px between sections. */
-  .form > .form-section:not(:first-child) {
+  /* 32 px of the form and 32 px more: 64 px between sections. Below a step, a section is the page of that step. */
+  .form > .form-section:not(:first-child, .kicker + *) {
     @apply mt-8;
+  }
+
+  /* Below a section the buttons belong to all of its fields, not to the last one: 48 px, further than fields are apart. */
+  .form > .form-section + .actions {
+    @apply mt-4;
+  }
+
+  /* An Error Summary stands 48 px above the title of its page, whether that is a question or the topic of several ones, and
+     above the step that stands over it. */
+  .form > .error-summary + :is(.kicker, :is(.field, .field-group, .form-section):has(h1)) {
+    @apply mt-4;
+  }
+
+  /* „Schritt 2 von 5“ belongs to the title below it: 12 px. */
+  .form > .kicker {
+    margin-block-end: calc(var(--spacing) * -5);
   }
 
   /* The size of a heading of the third level, where a section of a page stands. */
@@ -106,6 +128,31 @@
 
   .field-optional {
     @apply font-normal;
+  }
+
+  /*
+   * A page of a form in steps (docs/layouts/formular-in-schritten.md). If it asks one question, this is its title and names
+   * the field or the group at once, so that nobody hears it twice. If it asks several, the title names their topic, as that
+   * of any other section. The `<h1>` stands around the label, or inside the legend, and sets the type of both. It ends about
+   * where the fields end.
+   */
+  .field > h1,
+  :is(.field-legend, .form-section-title) > h1 {
+    @apply heading-2 max-w-title;
+  }
+
+  h1 > .field-label {
+    font: inherit;
+    color: inherit;
+    text-wrap: inherit;
+  }
+
+  .field > h1 {
+    @apply mb-3;
+  }
+
+  .field-legend:has(> h1) {
+    @apply pb-3;
   }
 
   .field-hint {
@@ -231,9 +278,14 @@
    * custom property they take the declaration for valid until they compute it, and then drop the first
    * height with it. Without `rows` it has 5. People may still drag it higher or lower at its corner; on
    * paper, where nobody can scroll, it holds its whole text again.
+   *
+   * Browsers give a text area a rule of their own for long words, so it does not take that of its field. With
+   * it a long word, such as the address of a page that somebody pastes, counted toward the least width of a
+   * field that grows with its text, and a page whose parts stand in a grid got wider than a phone (1.4.10).
    */
   textarea.field-input {
     @apply resize-y print:resize-none;
+    overflow-wrap: anywhere;
     field-sizing: content;
     min-block-size: calc(5lh + 2 * (var(--spacing) * 2 + var(--dbf-border-control)));
 
@@ -258,6 +310,19 @@
 
     & > .field {
       @apply min-w-0;
+    }
+
+    /* Nobody fills in a search on paper. */
+    &[role='search'] {
+      @apply print:hidden;
+    }
+
+    &:has(> .button-icon-only) {
+      @apply narrow:flex-nowrap;
+
+      & > .button-icon-only {
+        @apply shrink-0;
+      }
     }
   }
 

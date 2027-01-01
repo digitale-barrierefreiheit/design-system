@@ -38,9 +38,9 @@ Komponenten tragen ihre englischen Namen, etwa Card, Notice und Toggle Button. S
 
 In deutschen Sätzen stehen die Namen ohne Anführungszeichen. Ihr Artikel ist fest:
 
-- die: Card, Notice, Error Summary, Text Area, Disclosure, Navigation, Pagination, Toolbar, Data Table und Selection List
+- die: Card, Collection, Notice, Error Summary, Text Area, Disclosure, Navigation, Pagination, Toolbar, Data Table, Description List und Selection List
 - das: Text Field, Dropdown, Segment, Accordion, Popover, Badge, Carousel und Ribbon
-- der: Radio Button, Toggle Button, Segmented Button, Switch, Dialog, Tooltip, Callout, Tree und Rich Text Editor
+- der: Header, Footer, Radio Button, Toggle Button, Segmented Button, Switch, Dialog, Tooltip, Callout, Tree und Rich Text Editor
 
 Die Breadcrumbs stehen immer in der Mehrzahl, und die Einzahl von Tabs ist der Tab. Progress steht ohne Artikel. Zusammensetzungen bekommen Bindestriche. Jede Seite sagt im ersten Satz auf Deutsch, was die Komponente ist.
 
@@ -156,12 +156,12 @@ Sorgfältig gesetzter Text liest sich ruhiger und wirkt glaubwürdiger. Diese Re
 | Große Zahlen | 10.670, bei Geld 10.000&#8239;€ (Punkt als Tausendertrennzeichen) | 10,670 |
 | Verhältnisse | 7&#8239;:&#8239;1 | 7:1 |
 | Dateigrößen | 120&#8239;KB, 2,6&#8239;MB (1&#8239;KB sind 1.024 Byte, wie in Windows) | 120KB, 120&#8239;kB (kB sind 1.000 Byte) |
-| Datum | 17.12.2026 oder 17. Dezember 2026 | 12/17/2026 |
+| Datum | 17.12.2026 oder 17.&nbsp;Dezember 2026 | 12/17/2026 |
 | Abkürzungen | z.&#8239;B., d.&#8239;h., S.&#8239;12 | z.B., zB |
 | Telefonnummern | +49 911 1234567 | 0911/1234567 |
 | Großes Eszett | STRASSE oder STRAẞE in Versalien | – |
 
-Das schmale geschützte Leerzeichen verhindert, dass Zahl und Einheit am Zeilenende getrennt werden. Auf Websites schreibst du es als `&#8239;`. Facit enthält dieses Zeichen und das große ẞ nicht. Word nimmt dann eine Ersatzschrift. Prüfe deshalb gedruckte Dokumente an diesen Stellen und vermeide Versalsatz mit ß in Facit.
+Das schmale geschützte Leerzeichen verhindert, dass Zahl und Einheit am Zeilenende getrennt werden. Auf Websites schreibst du es als `&#8239;`. Auch Tag und Monat bleiben zusammen, mit einem breiteren geschützten Leerzeichen: `9.&nbsp;April`. Facit enthält dieses Zeichen und das große ẞ nicht. Word nimmt dann eine Ersatzschrift. Prüfe deshalb gedruckte Dokumente an diesen Stellen und vermeide Versalsatz mit ß in Facit.
 
 ## Zahlen
 
@@ -177,7 +177,7 @@ Eine Zahl ohne Quelle ist eine Behauptung. Für einen Verein, der von Vertrauen 
 Den Punkt in großen Zahlen zeichnet auf Websites das CSS. Screenreader bekommen dann nur die Ziffern und lesen sie als eine Zahl vor. Braillezeilen zeigen die Zahl allerdings ohne Gliederung. Im HTML steht `10<span class="thousands-separator"></span>670`. In diesem Handbuch setzt das Programm, das das Handbuch erzeugt, auch diese Klasse selbst. Du schreibst einfach 10.670. Bei IP-Adressen und Versionsnummern mit mehreren Punkten setzt es sie nicht. Eine Versionsnummer wie 1\.100 schreibst du als `1\.100`. Wo es passt, schreib große Zahlen als Wort: „1,2 Millionen“. Das lesen alle leicht, auch Menschen mit Braillezeile. Wie das für den Doppelpunkt beim Gendern funktioniert, steht unter [Sprache für alle Geschlechter](#geschlechtergerechte-sprache).
 
 <figure class="example"><div class="example-stage">
-<ul class="key-figures">
+<ul class="key-figures" role="list">
   <li class="key-figure">
     <p class="key-figure-value">6,2</p>
     <p class="key-figure-label">Millionen Erwachsene in Deutschland können nur eingeschränkt lesen und schreiben.</p>
@@ -187,7 +187,7 @@ Den Punkt in großen Zahlen zeichnet auf Websites das CSS. Screenreader bekommen
 </div><figcaption class="example-caption">Eine Kennzahl mit Quelle und Jahr. Die Quelle steht direkt bei der Zahl, nicht in einer Fußnote.</figcaption></figure>
 
 ```html
-<ul class="key-figures">
+<ul class="key-figures" role="list">
   <li class="key-figure">
     <p class="key-figure-value">6,2</p>
     <p class="key-figure-label">

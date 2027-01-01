@@ -77,15 +77,15 @@ Der Balken beginnt gerade und endet rund, wie die [Buttons](/komponenten/button)
 
 ### Schritte
 
-Geht ein Formular über mehrere Seiten, probierst du es zuerst ohne Fortschrittsanzeige aus. Das rät auch die britische Regierung in ihrem Design-System. In einem ihrer Online-Anträge hatten die meisten die Anzeige gar nicht gesehen, und manche hatte sie verunsichert. Ohne sie füllten genauso viele den Antrag fertig aus (Holliday 2014).
+Geht ein Formular über mehrere Seiten, kann es anzeigen, wie weit jemand schon ist. Ob es das tut, entscheidest du für jedes Formular neu (siehe [Formular in Schritten](/layouts/formular-in-schritten)). Probier es zuerst ohne diese Anzeige aus. Das rät auch die britische Regierung in ihrem Design-System. In einem ihrer Online-Anträge hatten die meisten die Anzeige gar nicht gesehen, und manche hatte sie verunsichert. Ohne sie füllten genauso viele den Antrag fertig aus (Holliday 2014).
 
-Fehlt Menschen im Test die Übersicht, schreibst du die Schritte in Worten über den Titel, als [Dachzeile](/digital/bausteine#dachzeile-kicker):
+Zeig die Schritte, wenn Menschen im Test die Übersicht fehlt oder wenn keine Seite vor den Fragen sagt, wie viele es sind. Schreib die Schritte dann in Worten über den Titel, als [Dachzeile](/digital/bausteine#dachzeile-kicker):
 
 <figure class="example"><div class="example-stage"><p class="kicker">Schritt 2 von 5</p><p class="example-section-title">Wie können wir dich erreichen?</p></div><figcaption class="example-caption">Der Schritt steht in Worten über dem Titel der Seite.</figcaption></figure>
 
 - Dasselbe steht im `<title>` der Seite: „Schritt 2 von 5: Wie können wir dich erreichen?“. So hören es auch Menschen mit Screenreader.
 - Die Gesamtzahl nennst du nur, wenn sie sicher stimmt. Fallen je nach Antwort Schritte weg, heißt es „Schritt 2“.
-- Eine Reihe aus Kreisen oder Balken über dem Formular gibt es nicht. Sie braucht viel Platz, vor allem auf einem Smartphone.
+- Die Seite, auf der man alle Antworten prüft, zählt als Schritt mit. Die Seite nach dem Absenden zählt nicht, denn dort ist nichts mehr zu tun.
 - Hat ein Ablauf genau drei Schritte, dürfen die [drei Punkte](/marke/motive#drei-punkte-der-armbinde) aus dem Logo neben den Worten stehen. Sie ersetzen die Worte nie.
 
 ### Ziel
@@ -152,7 +152,7 @@ Mit dem Balken verschwindet auch „Abbrechen“. Steht der Fokus gerade darauf,
 
 ### Dunkler Modus, Kontrastmodi und Druck
 
-Im dunklen Modus ist die Füllung hellblau. Wer auf dem Gerät mehr Kontrast eingestellt hat, sieht den Rahmen des Balkens doppelt so breit. Beim Ring eines Ziels sind die vollen Segmente dann fast schwarz, im dunklen Modus fast weiß. So heben sie sich besser von den leeren ab.
+Im dunklen Modus ist die Füllung hellblau. Wer mehr Kontrast eingestellt hat, sieht den Rahmen des Balkens doppelt so breit. Beim Ring eines Ziels sind die vollen Segmente dann fast schwarz, im dunklen Modus fast weiß. So heben sie sich besser von den leeren ab.
 
 In den Kontrastmodi von Windows hat der Balken die Farben des Systems. Der Ring fehlt dort, wie alle Motive aus dem Logo. Die Wörter sagen alles, was er zeigt.
 
@@ -218,7 +218,7 @@ WCAG&nbsp;2.2: 1.1.1 Nicht-Text-Inhalt, 1.4.1 Benutzung von Farbe, 1.4.10 Umflus
 | --- | --- |
 | „Die Termine werden geladen.“ | „Bitte warten …“ |
 | Ein Zeichen für den ganzen Bereich | Ein Ring in jeder Card |
-| „Schritt 2 von 5“ über dem Titel | Eine Reihe aus fünf Kreisen |
+| „Schritt 2 von 5“ über dem Titel | Eine Reihe aus fünf Kreisen ohne Worte |
 | Nach 15 Sekunden eine Notice mit „Erneut versuchen“ | Ein Ring, der sich dreht, bis jemand die Seite schließt |
 
 ## Schnittstelle: CSS-Klassen

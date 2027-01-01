@@ -22,6 +22,7 @@
  *
  * @module
  */
+import { readFileSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
 import { luminance, painted, ratio } from './contrast'
 import { setTextSize, TEXT_SPACING } from './reader-settings'
@@ -82,6 +83,8 @@ for (const route of ROUTES) {
             external,
             isProtected,
             visible: anchor.checkVisibility(),
+            // Assistive technology gets nothing of a picture that nobody can use.
+            reachable: anchor.checkVisibility() && !anchor.closest('[inert]'),
             marked: anchor.classList.contains('link-external'),
             hiddenText: hidden?.textContent ?? null,
             hiddenLang: hidden?.closest('[lang]')?.getAttribute('lang') ?? null,
@@ -114,7 +117,7 @@ for (const route of ROUTES) {
       expect(name.split('externer Link'), `"externer Link" once in "${name}"`).toHaveLength(2)
     }
     expect(names, 'every visible link to another website in the accessibility tree').toHaveLength(
-      links.filter((link) => link.external && link.visible).length,
+      links.filter((link) => link.external && link.reachable).length,
     )
   })
 }
@@ -476,14 +479,19 @@ for (const { setting, textSize } of [
   })
 }
 
-/** Links in running text, as the variant `in-running-text` of the CSS package finds them. */
-const IN_RUNNING_TEXT =
-  'main :is(p, li, dd, td, th, figcaption, blockquote) a:not(.link-list a, nav a, .tree-entry, .card-title a, .tab, .call-to-action, .button, .button-secondary, .button-quiet, [inert] a)'
+/** Where the variant `in-running-text` of the CSS package looks for links, and which of them stand alone. */
+const [, BLOCKS, ALONE] = readFileSync('packages/css/reference.css', 'utf8').match(
+  /@custom-variant in-running-text \(&:where\(:where\((.+?)\) \*\):not\(:where\((.+?)\)\)\);/,
+)!
+
+/** Links in running text, as this variant finds them. */
+const IN_RUNNING_TEXT = `main :is(${BLOCKS}) a:not(${ALONE}, [inert] a)`
 
 /**
  * Links in every context of the focus (D-077): running text on the page, on the calm band, on the
  * emphasis band, in a notice and in the text of a card show the ring made for text; a link list, a
- * tree, a call to action and the title of a card keep the ring of every other element. Placed at the start
+ * tree, a call to action and the title of a card or of an entry of a Collection keep the ring of every other
+ * element. Placed at the start
  * of the page, so that the roles of each surface apply.
  */
 const FOCUS_CONTEXTS = `
@@ -497,6 +505,7 @@ const FOCUS_CONTEXTS = `
   </ul>
   <ul class="link-list"><li><a data-ring href="/marke/farben">Farben</a></li></ul>
   <ul class="tree" role="list"><li><a data-ring class="tree-entry" href="/marke/farben">Farben</a></li></ul>
+  <ul class="collection" role="list"><li class="collection-item"><h3 class="collection-title"><a data-ring href="/marke/farben">Farben</a></h3></li></ul>
   <p><a data-ring class="call-to-action" href="/marke/farben">Zu den Farben</a></p>
   <ul class="card-list" role="list">
     <li class="card card-raised"><h3 class="card-title"><a data-ring href="/marke/farben">Farben</a></h3><p>Text</p></li>
@@ -1130,7 +1139,8 @@ async function standInForVisited(page: Page): Promise<number> {
 
 /**
  * Links in every context of a visited link (D-066): running text on the page, on the calm band, on
- * the emphasis band and in a notice, a link list and a tree take the role `link-visited` of their surface;
+ * the emphasis band and in a notice, a link list, a tree and the titles of a list of pages take the role
+ * `link-visited` of their surface;
  * a call to action, the current entry of a tree, the title of a card and a link in a text that somebody
  * writes keep their colors.
  */
@@ -1144,6 +1154,7 @@ const VISITED_CONTEXTS = `
     <li><a data-washed class="tree-entry" href="/marke/farben">Farben</a></li>
     <li><a data-kept class="tree-entry" href="/marke/typografie" aria-current="true">Typografie</a></li>
   </ul>
+  <ul class="collection" role="list"><li class="collection-item"><h2 class="collection-title"><a data-washed href="/marke/farben">Farben</a></h2><p>Text</p></li></ul>
   <p><a data-kept class="call-to-action" href="/marke/farben">Zu den Farben</a></p>
   <div class="field-input rich-text-editor-text"><p>Siehe <a data-kept href="/marke/farben">Farben</a>.</p></div>
   <ul class="card-list" role="list">
@@ -1184,7 +1195,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
         }),
       )
     const washed = await look('[data-washed]')
-    expect(washed).toHaveLength(6)
+    expect(washed).toHaveLength(7)
     for (const link of washed) {
       expect(link.fresh, 'a new link').toBe(link.roleLink)
       expect(link.visited, 'a visited link').toBe(link.roleVisited)
@@ -1196,7 +1207,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
       expect(link.visited, 'a call to action and the title of a card keep their colors').toBe(link.fresh)
     }
     // Under a pointer a visited link takes the color of every link under a pointer.
-    for (const selector of ['p > [data-washed]', '.link-list [data-washed]', '.tree [data-washed]']) {
+    for (const selector of ['p > [data-washed]', '.link-list [data-washed]', '.tree [data-washed]', '.collection [data-washed]']) {
       const link = page.locator(`main ${selector}`).first()
       await link.hover()
       const [color, hover] = await link.evaluate((element) => {

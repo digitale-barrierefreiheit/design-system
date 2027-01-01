@@ -52,10 +52,13 @@
    * its possibilities keep from each other (24 px between their words, as targets 8 px apart): 48 px
    * instead of the 32 px between text fields, so that each group reads as one unit. Below a group, its
    * last possibility adds the room of a target, so a group that follows a group needs no margin of
-   * its own. In a section, the legend of the section comes first. A segmented button and a row of
-   * toggle buttons (toggle-button.css) have a visible edge, like a text field, and keep its 32 px.
+   * its own. In a section, the legend of the section comes first, and below a step the question is the
+   * title of its page (field.css). A segmented button and a row of toggle buttons (toggle-button.css)
+   * have a visible edge, like a text field, and keep its 32 px.
    */
-  :is(.form, .form-section) > :not(legend, .field-group:has(> .field-choices)) + .field-group:has(> .field-choices) {
+  :is(.form, .form-section)
+    > :not(legend, .kicker, .field-group:has(> .field-choices))
+    + .field-group:has(> .field-choices) {
     @apply mt-4;
   }
 
@@ -252,8 +255,8 @@
        1.3 : 1): there it also grows to twice its width.
        Outward, as on a switch: inward the frame of a chosen radio button would almost touch its dot, and that
        of a checked checkbox would vanish in its fill. With the focus, the outline is the ring. */
-    @media (prefers-contrast: more) {
-      .field-choice:hover > :is(.field-checkbox, .field-radio):not(:disabled, :focus-visible) {
+    .field-choice:hover > :is(.field-checkbox, .field-radio):not(:disabled, :focus-visible) {
+      @variant more-contrast {
         outline: calc(2 * var(--dbf-border-control)) solid var(--dbf-color-role-text);
         outline-offset: calc(-1 * var(--dbf-border-control));
 

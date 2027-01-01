@@ -13,6 +13,8 @@
  * - `.entry-list`: an index of links with a short description each (a `<dl>` whose groups are
  *   `<div>`s), in two columns on wide screens (three entries: one row of three), divided by
  *   hairlines instead of boxed as cards.
+ * - `.facts`: a few short facts about something in one quiet row, such as time, place and topic below the title of an event
+ *   or a post: a `<ul role="list">`, whose entries may begin with a symbol.
  * - `.numeric`: a cell (`<th>`, `<td>`) of a column of numbers: figures of equal width, aligned
  *   at the end, so that digits line up. In the manual's Markdown, a column aligned right (`---:`)
  *   gets the class.
@@ -70,8 +72,9 @@
     }
 
     /* What lies above the page, such as a dialog, is no part of the text: its margins say where it stands in the
-       window. And a field right below a bar with buttons shares a frame with it. */
-    & > * + :where(:not(dialog, [popover], :is(.toolbar, .ribbon) + .field-input)) {
+       window. The note about help keeps the distance that it has on every page. And a field right below a bar with
+       buttons shares a frame with it. */
+    & > * + :where(:not(dialog, [popover], .form-help, :is(.toolbar, .ribbon) + .field-input)) {
       @apply mt-5;
     }
 
@@ -89,6 +92,12 @@
 
     & > h4 {
       @apply mt-8 mb-0 max-narrow:mt-6;
+    }
+
+    /* What begins a text needs no room above itself: the section around it has some already. No heavier than the rules
+       above, so that a page can give it some (`.page-head`). */
+    & > :is(h2, h3, h4):where(:first-child) {
+      @apply mt-0;
     }
 
     & > :is(h2, h3, h4) + :where(:not(dialog, [popover])) {
@@ -284,6 +293,22 @@
     & dt a {
       @apply block w-fit px-1 -ms-1;
       padding-block: max(0px, (var(--dbf-target-web) - 1lh) / 2);
+    }
+  }
+
+  .facts {
+    @apply flex flex-wrap gap-x-5 gap-y-1 m-0 p-0 list-none text-small text-text-muted;
+
+    & > li {
+      @apply m-0;
+    }
+
+    & .icon {
+      @apply me-1.5;
+    }
+
+    & strong {
+      @apply font-semibold text-text;
     }
   }
 

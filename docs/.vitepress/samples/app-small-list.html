@@ -1,0 +1,61 @@
+<div class="app-head">
+  <h1>Ausleihen</h1>
+  <a class="call-to-action" href="/leihregal/neu">Ausleihe eintragen</a>
+</div>
+
+<form class="field-with-action" action="/leihregal" role="search">
+  <div class="field">
+    <label class="field-label" for="suche">Ausleihen suchen</label>
+    <input class="field-input" id="suche" name="suche" type="text" size="32">
+  </div>
+  <button class="button-secondary button-icon-only">
+    <span class="icon icon-search" aria-hidden="true"></span>
+    <span class="visually-hidden">Suchen</span>
+  </button>
+</form>
+
+<p class="app-count">5 Ausleihen</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Tabelle „Ausleihen“">
+  <table role="table">
+    <thead role="rowgroup">
+      <tr role="row">
+        <th role="columnheader">Gerät</th>
+        <th role="columnheader">Ausweis</th>
+        <th role="columnheader">Zurück bis</th>
+        <th role="columnheader">Stand</th>
+      </tr>
+    </thead>
+    <tbody role="rowgroup">
+      <tr role="row">
+        <th role="rowheader" scope="row" class="record-link"><a href="/leihregal/ausleihe-1042">Bohrmaschine</a></th>
+        <td role="cell" data-label="Ausweis" class="identifier">1042</td>
+        <td role="cell" data-label="Zurück bis">2.&nbsp;April&nbsp;2027</td>
+        <td role="cell" data-label="Stand"><span class="badge badge-warning">Überfällig</span></td>
+      </tr>
+      <tr role="row">
+        <th role="rowheader" scope="row" class="record-link"><a href="/leihregal/ausleihe-877">Nähmaschine</a></th>
+        <td role="cell" data-label="Ausweis" class="identifier">877</td>
+        <td role="cell" data-label="Zurück bis">9.&nbsp;April&nbsp;2027</td>
+        <td role="cell" data-label="Stand">Ausgeliehen</td>
+      </tr>
+      <tr role="row">
+        <th role="rowheader" scope="row" class="record-link"><a href="/leihregal/ausleihe-1310">Mikroskop</a></th>
+        <td role="cell" data-label="Ausweis" class="identifier">1310</td>
+        <td role="cell" data-label="Zurück bis">12.&nbsp;April&nbsp;2027</td>
+        <td role="cell" data-label="Stand">Ausgeliehen</td>
+      </tr>
+      <tr role="row">
+        <th role="rowheader" scope="row" class="record-link"><a href="/leihregal/ausleihe-402">Abspielgerät für Hörbücher</a></th>
+        <td role="cell" data-label="Ausweis" class="identifier">402</td>
+        <td role="cell" data-label="Zurück bis">16.&nbsp;April&nbsp;2027</td>
+        <td role="cell" data-label="Stand"><span class="badge">Vorgemerkt</span></td>
+      </tr>
+      <tr role="row">
+        <th role="rowheader" scope="row" class="record-link"><a href="/leihregal/ausleihe-1188">Beamer</a></th>
+        <td role="cell" data-label="Ausweis" class="identifier">1188</td>
+        <td role="cell" data-label="Zurück bis">19.&nbsp;April&nbsp;2027</td>
+        <td role="cell" data-label="Stand">Ausgeliehen</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

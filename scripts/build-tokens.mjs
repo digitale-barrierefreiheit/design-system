@@ -6,7 +6,8 @@
  *   `:root`, dark mode on screens by the system setting (`prefers-color-scheme`) or by the
  *   attribute `data-dbf-color-scheme` of the root element, which a switch of the page sets (D-064)
  *   and which contrast themes overrule, more contrast in both modes for people who have asked their
- *   device for it (`prefers-contrast: more`, D-088), and print in `@media print`
+ *   device for it (`prefers-contrast: more`, D-088) or the page alone, by the attribute
+ *   `data-dbf-contrast="more"`, and print in `@media print`
  * - packages/css/tokens.css: the same file, for the CSS package, which has to hold everything that it
  *   needs: outside this repository there is no folder beside it
  * - packages/css/theme.css: the Tailwind CSS `@theme inline` block that maps the variables to
@@ -228,8 +229,15 @@ const webPrimitives = primitives.filter(
   (token) => !(token.value && typeof token.value === 'object' && ['dp', 'pt'].includes(token.value.unit)),
 )
 
-/** When a page shows more contrast: the setting of the device, on screens, but no contrast theme. */
-const MORE_CONTRAST_QUERY = '@media screen and (forced-colors: none) and (prefers-contrast: more)'
+/** Where the color roles of screens apply: not on paper and in no contrast theme, which decides alone. */
+const SCREEN_QUERY = '@media screen and (forced-colors: none)'
+
+/**
+ * The two ways in which a page shows more contrast: the setting of the device, and a button of the page, which only adds
+ * to it (D-088).
+ */
+const MORE_CONTRAST_QUERY = `${SCREEN_QUERY} and (prefers-contrast: more)`
+const MORE_CONTRAST_CHOICE = "[data-dbf-contrast='more']"
 
 const tokensCss = `/* ${GENERATED} */
 
@@ -240,12 +248,20 @@ ${declarations(roles.light, '  ')}
 }
 
 /*
- * More contrast, on screens only, for people who have asked their device for it (D-088): the roles
- * that change in light mode. Those of dark mode follow below, after dark mode itself. A contrast
- * theme of the system decides alone, as it does between light and dark.
+ * More contrast, on screens only, for people who have asked for it (D-088), their device or this page
+ * alone: a button of the page may set data-dbf-contrast="more" on the root element. It only adds to
+ * the setting of the device. Here stand the roles that change in light mode; those of dark mode follow
+ * below, after dark mode itself. A contrast theme of the system decides alone, as it does between
+ * light and dark.
  */
 ${MORE_CONTRAST_QUERY} {
   :root {
+${declarations(changes.light, '    ')}
+  }
+}
+
+${SCREEN_QUERY} {
+  :root:where(${MORE_CONTRAST_CHOICE}) {
 ${declarations(changes.light, '    ')}
   }
 }
@@ -257,13 +273,13 @@ ${declarations(changes.light, '    ')}
  * choice of the page would put the colors of the other mode beside the theme's, in logos and
  * examples that keep their colors. The selectors stay as specific as :root.
  */
-@media screen and (forced-colors: none) and (prefers-color-scheme: dark) {
+${SCREEN_QUERY} and (prefers-color-scheme: dark) {
   :root:where(:not([data-dbf-color-scheme='light'])) {
 ${declarations(roles.dark, '    ')}
   }
 }
 
-@media screen and (forced-colors: none) {
+${SCREEN_QUERY} {
   :root:where([data-dbf-color-scheme='dark']) {
 ${declarations(roles.dark, '    ')}
   }
@@ -275,7 +291,7 @@ ${declarations(roles.dark, '    ')}
   }
 }
 
-/* Dark mode with more contrast: the same two ways into dark mode, after both of them. */
+/* Dark mode with more contrast: both ways into dark mode, each with both ways to more contrast. */
 ${MORE_CONTRAST_QUERY} and (prefers-color-scheme: dark) {
   :root:where(:not([data-dbf-color-scheme='light'])) {
 ${declarations(changes.dark, '    ')}
@@ -284,6 +300,18 @@ ${declarations(changes.dark, '    ')}
 
 ${MORE_CONTRAST_QUERY} {
   :root:where([data-dbf-color-scheme='dark']) {
+${declarations(changes.dark, '    ')}
+  }
+}
+
+${SCREEN_QUERY} and (prefers-color-scheme: dark) {
+  :root:where(${MORE_CONTRAST_CHOICE}:not([data-dbf-color-scheme='light'])) {
+${declarations(changes.dark, '    ')}
+  }
+}
+
+${SCREEN_QUERY} {
+  :root:where(${MORE_CONTRAST_CHOICE}[data-dbf-color-scheme='dark']) {
 ${declarations(changes.dark, '    ')}
   }
 }
@@ -330,7 +358,7 @@ const themeLines = themeMappings.flatMap(([, include, name, literal]) =>
 const roleLines = roles.light.map((token) => `  --color-${token.path.slice(2).join('-')}: var(${cssName(token.path)});`)
 
 /**
- * The utility for a surface that keeps one mode and follows the device in its contrast.
+ * The utility for a surface that keeps one mode and follows the device and the page in its contrast.
  *
  * @param {'light' | 'dark'} mode - The mode that stays.
  * @returns {string} The utility.
@@ -340,6 +368,12 @@ ${declarations(roles[mode], '  ')}
 
   ${MORE_CONTRAST_QUERY} {
 ${declarations(changes[mode], '    ')}
+  }
+
+  ${SCREEN_QUERY} {
+    &:where(:root${MORE_CONTRAST_CHOICE} *) {
+${declarations(changes[mode], '      ')}
+    }
   }
 }`
 
@@ -380,7 +414,7 @@ ${roleLines.join('\n')}
 /*
  * The color roles of one mode, for a surface that keeps that mode in every color scheme, such as
  * an example of the dark logo on the background of dark mode. The contrast still follows the device
- * (D-088). Apply them for screens only: on paper the print roles stay.
+ * and the page (D-088). Apply them for screens only: on paper the print roles stay.
  */
 ${keptMode('light')}
 

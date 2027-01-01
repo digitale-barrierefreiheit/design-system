@@ -45,13 +45,14 @@ Ohne sichtbares Wort dürfen nur diese Symbole stehen:
 - Abspielen und Pause in einem Video- oder Audioplayer.
 - „Zurück“ und „Weiter“ in einem [Carousel](/komponenten/carousel). Viele kennen die beiden Pfeile von anderen Websites. Ihr versteckter Name sagt, was kommt, zum Beispiel „Nächstes Foto“.
 - Symbole zum Bearbeiten von Texten, etwa „Fett“ und „Rückgängig“, aber nur in einer [Toolbar](/komponenten/toolbar) oder einem [Ribbon](/komponenten/ribbon). Viele kennen sie aus Textprogrammen. Alle acht stehen unter [Texte bearbeiten](#texte-bearbeiten).
+- Die Bereiche in der Spalte einer App im Browser und der Button „Namen zeigen“ darüber, solange jemand die Namen selbst [ausgeblendet hat](/layouts/app-im-browser#nur-symbole). Von sich aus zeigt eine App die Namen immer.
 - Aufklappen am Ende eines [Dropdowns](/komponenten/dropdown). Einen versteckten Namen hat das Symbol dort nicht: Dass sich eine Liste öffnet, sagt das Auswahlfeld den Screenreadern selbst.
 - Aufklappen und Zuklappen hinter einem Titel, der etwas öffnet, und am Button eines Popovers. Auch dort sagt der Browser den Screenreadern selbst, ob der Bereich offen ist.
 - „Weiter“ zwischen den Stufen von [Breadcrumbs](/komponenten/breadcrumbs). Screenreader erfahren die Reihenfolge aus der Liste.
 - Die Pfeile neben den Namen der Spalten in einer [Data Table](/komponenten/data-table). Wie eine Spalte sortiert ist, steht für Screenreader im HTML.
 - Der Winkel vor den Titeln in einem [Tree](/komponenten/tree). Ob etwas offen ist, sagt der Browser den Screenreadern auch hier selbst.
 
-Alle anderen Symbole bekommen ein Wort, auch Löschen, Teilen, Einstellungen, Merken, Filtern und „Mehr“. Eine Ausnahme ist der [Umschalter für den hellen und dunklen Modus](/marke/farben#schalter-fur-den-hellen-und-dunklen-modus) auf den Websites des Vereins: Dort stehen Sonne, Bildschirm und Mond ohne Wort. So passen alle drei Möglichkeiten in die Kopfzeile jeder Seite, und ein Klick genügt. Kleine Schilder (Tooltips) zeigen die Namen der drei Symbole, aber nicht auf Touchscreens. Das Symbol für das Menü steht immer mit dem Wort „Menü“. Für Apps gibt es eine kleine Ausnahme (siehe [In Apps](#in-apps)).
+Alle anderen Symbole bekommen ein Wort, auch Löschen, Teilen, Einstellungen, Merken, Filtern und „Mehr“. Eine Ausnahme ist der Kopf unserer Websites und unserer Apps im Browser. Im [Umschalter für den hellen und dunklen Modus](/marke/farben#schalter-fur-den-hellen-und-dunklen-modus) stehen dort Sonne, Bildschirm und Mond ohne Wort. Direkt daneben steht der Kreis für [mehr Kontrast](/marke/farben#wer-die-farben-mit-mehr-kontrast-sieht). So passen alle Möglichkeiten nebeneinander, und ein Klick genügt. Kleine Schilder (Tooltips) zeigen die Namen dieser vier Symbole, aber nicht auf Touchscreens und nicht in älteren Browsern. Das Symbol für das Menü steht immer mit dem Wort „Menü“. Für Apps gibt es eine kleine Ausnahme (siehe [In Apps](#in-apps)).
 
 <figure class="example"><div class="example-stage"><div class="actions"><button type="button" class="button-quiet button-icon-only"><span class="icon icon-close" aria-hidden="true"></span><span class="visually-hidden">Schließen</span></button><button type="button" class="button-quiet button-icon-only"><span class="icon icon-search" aria-hidden="true"></span><span class="visually-hidden">Suchen</span></button><button type="button" class="button-quiet button-icon-only"><span class="icon icon-print" aria-hidden="true"></span><span class="visually-hidden">Drucken</span></button><a class="button-quiet button-icon-only" href="/"><span class="icon icon-home" aria-hidden="true"></span><span class="visually-hidden">Startseite</span></a></div></div><figcaption class="example-caption">Vier Symbole, die ohne Wort stehen dürfen, jedes mit unsichtbarem Namen: Schließen, Suchen, Drucken, Startseite.</figcaption></figure>
 
@@ -112,12 +113,29 @@ In einer Toolbar oder einem Ribbon dürfen diese acht Symbole ohne Wort stehen. 
 | <span class="icon icon-redo" aria-hidden="true"></span> Wiederholen<br>`icon-redo` | derselbe Pfeil, nach rechts (`arrow-forward-up`) | folgt der Leserichtung; holt zurück, was „Rückgängig“ gerade weggenommen hat |
 | <span class="icon icon-heading" aria-hidden="true"></span> Überschrift<br>`icon-heading` | der Buchstabe H (`heading`) | macht aus einem Absatz eine Überschrift |
 | <span class="icon icon-subheading" aria-hidden="true"></span> Unterüberschrift<br>`icon-subheading` | ein H und eine kleine 2 (`h-2`) | nur neben „Überschrift“ |
-| <span class="icon icon-bold" aria-hidden="true"></span> Fett<br>`icon-bold` | der Buchstabe B (`bold`) | B steht für das englische Wort <span lang="en">bold</span>, wie in vielen Texteditoren im Web |
+| <span class="icon icon-bold" aria-hidden="true"></span> Fett<br>`icon-bold` | der Buchstabe F mit kräftigen Strichen (eigenes) | auf deutschen Seiten; in jeder anderen Sprache ein B, siehe [Zwei Buchstaben für „Fett“](#fett) |
 | <span class="icon icon-link" aria-hidden="true"></span> Verlinken<br>`icon-link` | zwei Glieder einer Kette (`link`) | fügt einen Link in einen Text ein. Vor oder hinter einem Link steht es nie. |
 | <span class="icon icon-list" aria-hidden="true"></span> Liste<br>`icon-list` | drei Punkte, neben jedem ein Strich (eigenes) | folgt der Leserichtung |
 | <span class="icon icon-list-numbered" aria-hidden="true"></span> Nummerierung<br>`icon-list-numbered` | die Ziffern 1 und 2 neben drei Strichen (`list-numbers`) | macht aus Absätzen eine nummerierte Liste |
 
 </div>
+
+#### Zwei Buchstaben für „Fett“ {#fett}
+
+Ein F erinnert an „fett“, ein B nicht. Auf deutschen Seiten steht darum ein F, auf Seiten in jeder anderen Sprache ein B für das englische Wort <span lang="en">bold</span>. Auch die Symbole von Microsoft und LibreOffice zeigen auf Deutsch ein F.
+
+<figure class="example"><div class="example-stage" inert><div class="demo-columns"><div class="demo-column stack"><p class="example-side-title">Auf einer deutschen Seite</p><div class="toolbar toolbar-in-blocks" role="group" aria-label="Text gestalten"><div class="toolbar-group"><button type="button" class="button-secondary button-icon-only"><span class="icon icon-undo" aria-hidden="true"></span><span class="visually-hidden">Rückgängig</span></button></div><div class="toolbar-group"><label class="toggle-button toggle-button-without-check-mark"><input class="toggle-button-control" type="checkbox"><span class="icon icon-heading" aria-hidden="true"></span><span class="visually-hidden">Überschrift</span></label><label class="toggle-button toggle-button-without-check-mark"><input class="toggle-button-control" type="checkbox"><span class="icon icon-bold" aria-hidden="true"></span><span class="visually-hidden">Fett</span></label><label class="toggle-button toggle-button-without-check-mark"><input class="toggle-button-control" type="checkbox"><span class="icon icon-list" aria-hidden="true"></span><span class="visually-hidden">Liste</span></label></div><div class="toolbar-group"><button type="button" class="button-secondary button-icon-only"><span class="icon icon-link" aria-hidden="true"></span><span class="visually-hidden">Verlinken</span></button></div></div></div><div class="demo-column stack"><p class="example-side-title">Auf einer englischen Seite</p><div class="toolbar toolbar-in-blocks" role="group" aria-label="Format the text" lang="en"><div class="toolbar-group"><button type="button" class="button-secondary button-icon-only"><span class="icon icon-undo" aria-hidden="true"></span><span class="visually-hidden">Undo</span></button></div><div class="toolbar-group"><label class="toggle-button toggle-button-without-check-mark"><input class="toggle-button-control" type="checkbox"><span class="icon icon-heading" aria-hidden="true"></span><span class="visually-hidden">Heading</span></label><label class="toggle-button toggle-button-without-check-mark"><input class="toggle-button-control" type="checkbox"><span class="icon icon-bold" aria-hidden="true"></span><span class="visually-hidden">Bold</span></label><label class="toggle-button toggle-button-without-check-mark"><input class="toggle-button-control" type="checkbox"><span class="icon icon-list" aria-hidden="true"></span><span class="visually-hidden">List</span></label></div><div class="toolbar-group"><button type="button" class="button-secondary button-icon-only"><span class="icon icon-link" aria-hidden="true"></span><span class="visually-hidden">Link</span></button></div></div></div></div></div><figcaption class="example-caption">Dieselbe Toolbar in zwei Sprachen: Für „Fett“ steht einmal ein F, einmal ein B.</figcaption></figure>
+
+Du schreibst immer dieselbe Klasse. Welcher Buchstabe erscheint, liest das CSS am Attribut `lang` ab:
+
+```html
+<html lang="de">
+  …
+  <!-- zeigt ein F -->
+  <span class="icon icon-bold" aria-hidden="true"></span>
+```
+
+Hat nur ein Teil der Seite eine andere Sprache, gilt dort der Buchstabe dieser Sprache. Die Tasten bleiben gleich: Strg+B schaltet auch auf deutschen Seiten „Fett“ ein, wie in anderen Texteditoren im Web.
 
 ### Kontakt und Termine
 
@@ -129,6 +147,26 @@ In einer Toolbar oder einem Ribbon dürfen diese acht Symbole ohne Wort stehen. 
 | <span class="icon icon-phone" aria-hidden="true"></span> Telefon<br>`icon-phone` | Telefonhörer (`phone`) | vor der Telefonnummer |
 | <span class="icon icon-location" aria-hidden="true"></span> Ort<br>`icon-location` | Markierung wie auf einer Karte: ein Tropfen mit Kreis (`map-pin`) | vor der Adresse oder dem Ort |
 | <span class="icon icon-date" aria-hidden="true"></span> Datum<br>`icon-date` | Kalenderblatt (`calendar`) | vor dem Datum |
+| <span class="icon icon-time" aria-hidden="true"></span> Uhrzeit<br>`icon-time` | Uhr mit zwei Zeigern (`clock`) | vor der Uhrzeit |
+
+</div>
+
+### Bereiche einer App
+
+Die ersten sechs Symbole stehen vor den Namen der [Bereiche in der Spalte einer App im Browser](/layouts/app-im-browser#bereiche). Dort hat jeder Bereich ein eigenes. Die letzten beiden stehen auf dem Button, der diese Namen aus- und wieder einblendet. Ohne Wort ist ein Symbol nur zu sehen, solange jemand die Namen ausgeblendet hat. Wir haben diese Symbole noch nicht mit Menschen getestet.
+
+<div class="symbol-table">
+
+| Bedeutung | Form | Verwendung |
+| --- | --- | --- |
+| <span class="icon icon-overview" aria-hidden="true"></span> Übersicht<br>`icon-overview` | vier Kästen, zwei hohe und zwei flache (`layout-dashboard`) | erste Seite einer App, mit dem Wichtigsten aus allen Bereichen |
+| <span class="icon icon-inspection" aria-hidden="true"></span> Prüfung<br>`icon-inspection` | Blatt mit zwei Zeilen und einem Haken (`checklist`) | Bereich mit Prüfungen |
+| <span class="icon icon-defect" aria-hidden="true"></span> Mangel<br>`icon-defect` | Fahne (`flag`) | Bereich mit Mängeln, die jemand gemeldet hat |
+| <span class="icon icon-report" aria-hidden="true"></span> Bericht<br>`icon-report` | Blatt mit drei Zeilen (`notes`) | Bereich mit Berichten |
+| <span class="icon icon-template" aria-hidden="true"></span> Vorlage<br>`icon-template` | leerer Aufbau einer Seite: ein Balken, darunter ein Kasten und drei Zeilen (`template`) | Bereich mit Vorlagen |
+| <span class="icon icon-settings" aria-hidden="true"></span> Einstellungen<br>`icon-settings` | Zahnrad (`settings`) | Bereich mit den Einstellungen der App |
+| <span class="icon icon-column-narrow" aria-hidden="true"></span> Spalte verkleinern<br>`icon-column-narrow` | Fenster mit einer Spalte am Anfang, daneben ein Winkel, der zu ihr zeigt (`layout-sidebar-left-collapse`) | Button „Nur Symbole zeigen“ über den Bereichen |
+| <span class="icon icon-column-wide" aria-hidden="true"></span> Spalte vergrößern<br>`icon-column-wide` | dasselbe Fenster, der Winkel zeigt von der Spalte weg (`layout-sidebar-left-expand`) | derselbe Button, solange die Namen ausgeblendet sind |
 
 </div>
 
@@ -145,7 +183,7 @@ In einer Toolbar oder einem Ribbon dürfen diese acht Symbole ohne Wort stehen. 
 | <span class="icon icon-sign-language" aria-hidden="true"></span> Gebärdensprache<br>`icon-sign-language` | zwei offene Hände übereinander, als gefüllte Form (eigenes) | steht auf dem Toggle Button unter einem Video, auch in anderen Bedienelementen und in Angaben zur Gebärdensprache, immer mit dem Wort. Noch nicht mit Menschen getestet (siehe [Zeichen für Barrierefreiheit](#zeichen-fur-barrierefreiheit)) |
 | <span class="icon icon-keyboard" aria-hidden="true"></span> Tastatur<br>`icon-keyboard` | Tastatur mit Tasten und Leertaste (`keyboard`) | Bedienung mit der Tastatur, Tastenkürzel |
 | <span class="icon icon-text-size" aria-hidden="true"></span> Schriftgröße<br>`icon-text-size` | ein großes und ein kleines T (`text-size`) | Schriftgröße einstellen |
-| <span class="icon icon-contrast" aria-hidden="true"></span> Kontrast<br>`icon-contrast` | Kreis, in seiner rechten Hälfte ein Halbkreis (`contrast`) | Kontrast einstellen |
+| <span class="icon icon-contrast" aria-hidden="true"></span> Kontrast<br>`icon-contrast` | Kreis, in seiner rechten Hälfte ein Halbkreis (`contrast`) | Kontrast einstellen, im Kopf einer Website oder einer App im Browser ohne Wort und mit Tooltip, noch nicht mit Menschen getestet |
 
 </div>
 
@@ -175,9 +213,10 @@ Symbole wachsen mit der Schrift. Ihre Größe hängt darum an der Schriftgröße
 | --- | --- | --- |
 | Neben Beschriftungen: Buttons, Navigation, Fehlermeldungen an Feldern | 1,25&#8239;em | 22,5&#8239;px neben 18&#8239;px Schrift |
 | In Notices vor dem Wort, das die Art nennt | 1,5&#8239;em | 24&#8239;px neben 16&#8239;px Schrift |
+| In einer App im Browser vor den Namen der Bereiche | 1,33&#8239;em | 24&#8239;px neben 18&#8239;px Schrift |
 | Im Fließtext, etwa in einem Link | 1,125&#8239;em | 20,25&#8239;px in 18&#8239;px Schrift |
 
-- Alle Symbole aus Strichen haben dieselbe Strichstärke: 2 von 24 Einheiten. Bei 1,25&#8239;em ist ihr Strich so dick wie der Grundstrich von Inter Medium. Weil Symbole aus langen, geschlossenen Linien bestehen, wirken sie kräftiger und passen so zu Beschriftungen in Semibold.
+- Alle Symbole aus Strichen haben dieselbe Strichstärke: 2 von 24 Einheiten. Nur „Fett“ hat kräftigere Striche, denn das Symbol zeigt, was es tut. Bei 1,25&#8239;em ist ein Strich von 2 Einheiten so dick wie der Grundstrich von Inter Medium. Weil Symbole aus langen, geschlossenen Linien bestehen, wirken sie kräftiger und passen so zu Beschriftungen in Semibold.
 - Im Fließtext steht die Schrift in Regular, nicht in Semibold. Dort ist das Symbol etwas kleiner, damit es nicht schwerer wirkt als die Buchstaben. Das CSS regelt das selbst.
 - Kein Symbol ist kleiner als die Schrift daneben (1&#8239;em).
 - In Buttons und Beschriftungen steht das Symbol vor dem Wort. Symbole, die zeigen, wohin es geht, stehen hinter dem Wort: „Weiter“, „Externer Link“ und beim Aufruf zu einer Datei „Herunterladen“. Auch „Aufklappen“ und „Zuklappen“ stehen direkt hinter dem Titel, der etwas öffnet. Am Ende einer breiten Zeile übersieht man sie, wenn man den Bildschirm stark vergrößert. Nur in einem Tree steht der Winkel vor dem Titel. Im Fließtext steht das Symbol am Ende des Links, damit es den Satz nicht unterbricht.
@@ -236,7 +275,7 @@ In Komponenten setzt das CSS ein Symbol ohne eigenes Element, etwa vor das Wort,
 - Wer unter Windows einen Kontrastmodus nutzt, sieht jedes Symbol in der Systemfarbe des Worts daneben: in Links in der Linkfarbe, in Buttons in der Buttonfarbe, sonst in der Textfarbe. Auch die Winkel in [Breadcrumbs](/komponenten/breadcrumbs) haben die Textfarbe, denn sie gehören zu keinem Link. Dasselbe gilt für den Pfeil der sortierten Spalte in einer Data Table. In Bedienelementen, die nicht verfügbar sind, sind Symbol und Wort grau.
 - Im Druck erscheinen die Symbole auch dann, wenn im Druckdialog die Hintergrundgrafiken abgeschaltet sind. Auf Papier klickt aber niemand. Deshalb fehlen dort „Herunterladen“, „Externer Link“ und „Geschützter Bereich“ hinter Links. Auch „Aufklappen“ und „Zuklappen“ fehlen, ebenso „Sortierbar“ in einer Data Table und die Winkel in einem Tree. Der Pfeil der sortierten Spalte bleibt stehen, denn er sagt, wie die Tabelle geordnet ist.
 - Ohne CSS verschwinden die Symbole, die Wörter bleiben. Der versteckte Name eines Buttons erscheint dann als Text.
-- Die Symbole stecken als `data:`-Adressen im CSS. Erlaubt eine Website Bilder nur vom eigenen Server, braucht sie in ihrer Sicherheitsregel für Inhalte (Content Security Policy) die Angabe `img-src 'self' data:`. Das [Häkchen in Bedienelementen](#das-häkchen-in-bedienelementen) erscheint auch ohne diese Angabe.
+- Die Symbole stecken als `data:`-Adressen im CSS. Erlaubt eine Website Bilder nur vom eigenen Server, braucht sie in ihrer Sicherheitsregel für Inhalte (Content Security Policy) die Angabe `img-src 'self' data:` (siehe [Nur eigene Dateien](/layouts/website#nur-eigene-dateien)). Das [Häkchen in Bedienelementen](#das-häkchen-in-bedienelementen) erscheint auch ohne diese Angabe.
 
 ## In Apps
 
@@ -259,6 +298,7 @@ Für Aktionen, die es in jeder App gibt, nehmen Apps die Symbole des Systems: SF
 - Löschen steht immer mit Wort, denn es vernichtet Daten.
 - Das Symbol „Im Browser öffnen“ steht nach einem Link, der die App verlässt. Das gilt für jeden Link ins Web, auch für Links auf die Websites des Vereins, denn wichtig ist, dass man die App verlässt.
 - Symbole neben Text wachsen mit der Schriftgröße. In SwiftUI tun SF Symbols das von selbst. In Jetpack Compose bekommt ein solches Symbol seine Größe in `sp` statt in `dp`.
+- Der Buchstabe für „Fett“ gehört zur Sprache, in der die App ihre Texte zeigt, nicht zu der des Geräts. Als Dateien liegen die Zeichnungen darum auf Android wie die Texte: Zu `values` gehört `drawable`, zu `values-en` gehört `drawable-en`. Auf iOS bekommt das Symbol im Asset-Katalog für jede Sprache der App eine eigene Fassung. Die Dateien heißen `bold.svg` und `bold-de.svg`.
 - Unsere eigenen Symbole liegen bis auf Weiteres als SVG in `packages/icons/svg/`. Unsere [Bibliothek für Android](/digital/android) enthält sie schon, als `DbfIcons`. Dateien für Jetpack Compose (`ImageVector`) und eigene SF Symbols erzeugt das System in einer späteren Etappe.
 
 ## Auf Papier
@@ -334,10 +374,11 @@ So sind unsere Symbole gebaut:
 - Kreise mit Radius 9, Punkte als Strich der Länge null mit runden Enden;
 - die Farbe `currentColor`, also die Textfarbe.
 
-Vier Ausnahmen gibt es von dieser Bauweise:
+Fünf Ausnahmen gibt es von dieser Bauweise:
 
 - „Gebärdensprache“ ist eine gefüllte Form ohne Strich. Das Symbol zeigt zehn Finger. Mit Strichen gezeichnet, würden die Finger ineinanderlaufen. Oben und unten reicht die Form eine halbe Einheit in den Rand. So sind die Finger etwas größer.
 - Das Häkchen in Bedienelementen hat einen Strich von 3 statt 2 Einheiten. So bleibt es auch in einer Checkbox von 24&#8239;px kräftig. Seine Enden sind rund wie bei allen Symbolen.
+- Die beiden Buchstaben für „Fett“ haben einen Strich von 3,5 statt 2 Einheiten. Mit dem gewöhnlichen Strich wäre jeder nur ein Buchstabe wie das H von „Überschrift“.
 - „Zweig geschlossen“ und „Zweig offen“ sind gefüllte Dreiecke ohne Strich, mit runden Ecken. Es gibt sie nur für den [Tree mit Dreiecken](/komponenten/tree#mit-dreiecken), von dem wir abraten.
 - Die Punkte im Symbol „Liste“ sind 3,25 statt 2 Einheiten groß. Kleinere Punkte fallen auf einem Button kaum auf, und dann sieht das Symbol aus wie „Menü“.
 
@@ -362,6 +403,26 @@ Vier Ausnahmen gibt es von dieser Bauweise:
 <p>Das Häkchen: Der Strich ist 3&nbsp;Einheiten breit, das Raster so groß wie das Kästchen einer Checkbox.</p>
 </div>
 <div class="construction-drawing-item">
+<svg viewBox="0 0 24 24" role="img" aria-label="„Fett“ auf dem Raster: ein F mit einem Strich von 3,5 Einheiten">
+<path class="construction-drawing-margin" fill-rule="evenodd" d="M0 0H24V24H0ZM2 2V22H22V2Z"/>
+<path class="construction-drawing-grid" d="M0 0V24M1 0V24M2 0V24M3 0V24M4 0V24M5 0V24M6 0V24M7 0V24M8 0V24M9 0V24M10 0V24M11 0V24M12 0V24M13 0V24M14 0V24M15 0V24M16 0V24M17 0V24M18 0V24M19 0V24M20 0V24M21 0V24M22 0V24M23 0V24M24 0V24M0 0H24M0 1H24M0 2H24M0 3H24M0 4H24M0 5H24M0 6H24M0 7H24M0 8H24M0 9H24M0 10H24M0 11H24M0 12H24M0 13H24M0 14H24M0 15H24M0 16H24M0 17H24M0 18H24M0 19H24M0 20H24M0 21H24M0 22H24M0 23H24M0 24H24"/>
+<rect class="construction-drawing-keyline" x="2" y="2" width="20" height="20"/>
+<g class="construction-drawing-stroke" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 5H8v14.5M8 12h7.5"/></g>
+<g class="construction-drawing-path" fill="none"><path d="M17 5H8v14.5M8 12h7.5"/></g>
+</svg>
+<p>„Fett“ auf deutschen Seiten: Der Strich ist 3,5&nbsp;Einheiten breit.</p>
+</div>
+<div class="construction-drawing-item">
+<svg viewBox="0 0 24 24" role="img" aria-label="„Fett“ in anderen Sprachen auf dem Raster: ein B mit demselben Strich">
+<path class="construction-drawing-margin" fill-rule="evenodd" d="M0 0H24V24H0ZM2 2V22H22V2Z"/>
+<path class="construction-drawing-grid" d="M0 0V24M1 0V24M2 0V24M3 0V24M4 0V24M5 0V24M6 0V24M7 0V24M8 0V24M9 0V24M10 0V24M11 0V24M12 0V24M13 0V24M14 0V24M15 0V24M16 0V24M17 0V24M18 0V24M19 0V24M20 0V24M21 0V24M22 0V24M23 0V24M24 0V24M0 0H24M0 1H24M0 2H24M0 3H24M0 4H24M0 5H24M0 6H24M0 7H24M0 8H24M0 9H24M0 10H24M0 11H24M0 12H24M0 13H24M0 14H24M0 15H24M0 16H24M0 17H24M0 18H24M0 19H24M0 20H24M0 21H24M0 22H24M0 23H24M0 24H24"/>
+<rect class="construction-drawing-keyline" x="2" y="2" width="20" height="20"/>
+<g class="construction-drawing-stroke" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12V5h5a3.5 3.5 0 0 1 0 7H8v7.5h5.5a3.75 3.75 0 0 0 0-7.5"/></g>
+<g class="construction-drawing-path" fill="none"><path d="M8 12V5h5a3.5 3.5 0 0 1 0 7H8v7.5h5.5a3.75 3.75 0 0 0 0-7.5"/></g>
+</svg>
+<p>„Fett“ auf Seiten in jeder anderen Sprache: ein B mit demselben Strich.</p>
+</div>
+<div class="construction-drawing-item">
 <svg viewBox="0 0 24 24" role="img" aria-label="Symbol „Zweig geschlossen“ auf dem Raster: ein Dreieck, das nach rechts zeigt">
 <path class="construction-drawing-margin" fill-rule="evenodd" d="M0 0H24V24H0ZM2 2V22H22V2Z"/>
 <path class="construction-drawing-grid" d="M0 0V24M1 0V24M2 0V24M3 0V24M4 0V24M5 0V24M6 0V24M7 0V24M8 0V24M9 0V24M10 0V24M11 0V24M12 0V24M13 0V24M14 0V24M15 0V24M16 0V24M17 0V24M18 0V24M19 0V24M20 0V24M21 0V24M22 0V24M23 0V24M24 0V24M0 0H24M0 1H24M0 2H24M0 3H24M0 4H24M0 5H24M0 6H24M0 7H24M0 8H24M0 9H24M0 10H24M0 11H24M0 12H24M0 13H24M0 14H24M0 15H24M0 16H24M0 17H24M0 18H24M0 19H24M0 20H24M0 21H24M0 22H24M0 23H24M0 24H24"/>
@@ -379,7 +440,7 @@ Vier Ausnahmen gibt es von dieser Bauweise:
 </svg>
 <p>„Zweig offen“: dasselbe Dreieck, um ein Viertel gedreht.</p>
 </div>
-<figcaption>Die ersten drei Ausnahmen auf demselben Raster.</figcaption>
+<figcaption>Die ersten vier Ausnahmen auf demselben Raster.</figcaption>
 </figure>
 
 Spitze Formen wie das Dreieck von „Achtung“ dürfen mit der halben Strichbreite in den Rand ragen, damit sie nicht kleiner wirken als ein Kreis. Ihr Pfad, die Mitte des Strichs, reicht nie in den Rand.
@@ -397,14 +458,14 @@ Das Häkchen einer ausgewählten Checkbox gehört zum Bedienelement und ist kein
 3. Findest du keins, zeichne ein eigenes nach den Regeln oben und leg es als Entwurf in `icons/proposals/` ab.
 4. Teste es mit Menschen, die es später nutzen. Dafür wollen wir später mit Vereinen zusammenarbeiten, in denen Menschen mit Einschränkungen für sich selbst sprechen. Zeig das Symbol erst ohne Wort und frag, was es bedeutet. Zeig es dann mit Wort.
 5. Hat der Verein deine Zeichnung angenommen, leg sie in `icons/own/` ab.
-6. Trag das Symbol in die Liste `icons/icons.json` ein: mit einem englischen Namen nach der Bedeutung (`download`, nicht `arrow-down`) und dem deutschen Namen.
+6. Trag das Symbol in die Liste `icons/icons.json` ein: mit einem englischen Namen nach der Bedeutung (`download`, nicht `arrow-down`) und dem deutschen Namen. Hängt die Zeichnung von der Sprache ab wie bei „Fett“, stehen die übrigen unter `languages`.
 7. Führ `npm run icons:build` aus. Das Skript prüft die Bauweise jedes Symbols – Raster, Strich, runde Enden und dass kein Pfad in den Rand reicht – und erzeugt die CSS-Klassen und die SVG-Dateien. Ob ein Symbol gut lesbar ist, prüft es nicht: Das zeigt nur der Test mit Menschen.
 
 ## Die Bibliothek: Tabler Icons
 
 Die meisten Symbole zeichnen wir nicht selbst. Sie stammen aus [Tabler Icons](https://tabler.io/icons), einer freien Sammlung mit rund 5.700 Symbolen (Stand: Dezember 2026). Für Tabler spricht:
 
-- Bis auf „Gebärdensprache“ und die beiden Dreiecke folgen unsere eigenen Symbole derselben Bauweise: Raster aus 24 Einheiten, Strich 2, runde Enden, Kreise mit Radius 9. Unsere fünf Symbole für Status passen ohne Änderung dazu.
+- Bis auf „Gebärdensprache“, „Fett“ und die beiden Dreiecke folgen unsere eigenen Symbole derselben Bauweise: Raster aus 24 Einheiten, Strich 2, runde Enden, Kreise mit Radius 9. Unsere fünf Symbole für Status passen ohne Änderung dazu.
 - Unter den Sammlungen mit Strichsymbolen hat Tabler die meisten Symbole zur Barrierefreiheit, etwa für Brailleschrift, Audiodeskription und Schriftgröße.
 - Die Lizenz ist frei (<span lang="en">MIT</span>), die Sammlung wird gepflegt, und es gibt sie als Paket für Vue.
 
@@ -433,4 +494,8 @@ Unsere eigenen Symbole stehen unter der <span lang="en">MIT-</span>Lizenz, wie d
 - Netzwerk Leichte Sprache: [Das Qualitätssiegel](https://www.netzwerk-leichte-sprache.de/de/infos-zur-leichten-sprache/das-qualitaetssiegel).
 - Apple: [Human Interface Guidelines: SF Symbols](https://developer.apple.com/design/human-interface-guidelines/sf-symbols){lang=en}.
 - Android Developers: [Material icons in Compose](https://developer.android.com/develop/ui/compose/graphics/images/material){lang=en}.
+- Android Developers: [App resources overview](https://developer.android.com/guide/topics/resources/providing-resources){lang=en} – Ordner für Sprachen, etwa `drawable-en`.
+- Apple: [Localizing assets in a catalog](https://developer.apple.com/documentation/xcode/localizing-assets-in-a-catalog){lang=en}.
+- Microsoft: [Fluent UI System Icons, <span lang="en">Text Bold</span>](https://github.com/microsoft/fluentui-system-icons/tree/main/assets/Text%20Bold){lang=en} – mit eigenen Zeichnungen für mehr als 20 Sprachen, auf Deutsch ein F.
+- <span lang="en">The Document Foundation</span>: [Symbole von LibreOffice für die deutsche Oberfläche](https://github.com/LibreOffice/core/tree/master/icon-themes/colibre/cmd/de) – ein F für „fett“, ein K für „kursiv“.
 - Tabler Icons, <span lang="en">MIT-</span>Lizenz: [Quellcode auf GitHub](https://github.com/tabler/tabler-icons).

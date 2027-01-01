@@ -197,7 +197,13 @@
       "h1": { "$value": 0.12, "$extensions": { "org.digitale-barrierefreiheit": { "platforms": ["web"] } } },
       "h2": { "$value": 0.105, "$extensions": { "org.digitale-barrierefreiheit": { "platforms": ["web"] } } },
       "h3": { "$value": 0.09, "$extensions": { "org.digitale-barrierefreiheit": { "platforms": ["web"] } } },
-      "h4": { "$value": 0.09, "$extensions": { "org.digitale-barrierefreiheit": { "platforms": ["web"] } } }
+      "h4": { "$value": 0.09, "$extensions": { "org.digitale-barrierefreiheit": { "platforms": ["web"] } } },
+      "app-name": { "$value": 0.056, "$description": "The name of an app in its bar (D-115): in a window narrower than 393 px it gets smaller, down to the size of text, because it stands beside „Menü“. So a word of eight letters fits there at 320 px, also with the letter spacing of WCAG 1.4.12.", "$extensions": { "org.digitale-barrierefreiheit": { "platforms": ["web"] } } }
+    },
+    "size-share-of-height": {
+      "$type": "number",
+      "$description": "The most that the title of a landing page takes of the height of the window as its size, so that its action is in view on a laptop, too (D-114). A share, and no smaller size for low windows: a title would shrink otherwise when somebody enlarges the page, which makes the window lower.",
+      "display": { "$value": 0.105, "$extensions": { "org.digitale-barrierefreiheit": { "platforms": ["web"] } } }
     },
     "size-least": {
       "$type": "dimension",
@@ -258,6 +264,20 @@
           "unit": "em"
         },
         "$description": "Leichte Sprache: at most about 45 characters per line."
+      },
+      "title": {
+        "$value": {
+          "value": 14,
+          "unit": "em"
+        },
+        "$description": "The longest line of the title of a page: about 22 letters (D-113). Longer, it would run far beyond the lead below it, which keeps the reading measure.",
+        "$extensions": {
+          "org.digitale-barrierefreiheit": {
+            "platforms": [
+              "web"
+            ]
+          }
+        }
       },
       "setting": {
         "$value": {

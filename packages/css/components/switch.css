@@ -11,7 +11,7 @@
  *   (`control.choice`) and twice as wide.
  * - `.switch-with-check-mark`: shows a check mark in the room that the knob leaves while the switch is on,
  *   for people who do not know which side is on. The author of the page chooses it, for all switches of a
- *   page or for none. People who have asked their device for more contrast see it on every switch.
+ *   page or for none. People who have asked for more contrast see it on every switch.
  * - `.switches-at-end`, on the `.field-choices`: the words stand at the start of the row and the switch at
  *   its end, as in the settings of a phone. All rows are as wide as the longest, so that the switches stand
  *   below each other right behind the longest words: at the far edge of a wide row, people who enlarge the
@@ -115,9 +115,13 @@
     @apply switch-check-mark;
   }
 
-  /* And on every page for people who have asked their device for more contrast: they want clearer signs. */
-  .switch-control:checked::after {
-    @apply more-contrast:switch-check-mark;
+  /* And on every page for people who have asked for more contrast: they want clearer signs. */
+  .switch-control:checked {
+    @variant more-contrast {
+      &::after {
+        @apply switch-check-mark;
+      }
+    }
   }
 
   /* Not available (D-071): gray like a checkbox, on and off, unchanged under a pointer. */
@@ -234,8 +238,8 @@
       }
     }
 
-    @media (prefers-contrast: more) {
-      &:not(:checked, :focus-visible) {
+    &:not(:checked, :focus-visible) {
+      @variant more-contrast {
         outline: calc(1.5 * var(--dbf-border-control)) solid var(--dbf-color-role-text);
         outline-offset: calc(-0.5 * var(--dbf-border-control));
       }

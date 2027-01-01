@@ -29,11 +29,11 @@ Your markup then uses the classes of the design system, not the utilities of Tai
 ```
 
 - **Light and dark mode** follow the setting of the device. A switch on your page sets `data-dbf-color-scheme="light"` or `"dark"` on the `<html>` element.
-- **More contrast:** people who have asked their device for it get stronger colors in both modes, and clearer signs on some controls. You do nothing for it.
+- **More contrast:** people who have asked their device for it get stronger colors in both modes, and clearer signs on some controls. You do nothing for it. A button on your page switches these colors on for everybody else with `data-dbf-contrast="more"` on the `<html>` element.
 - **Some components need a script** to be usable by everybody, for example so that Enter switches a switch. The Vue components bring it. For other websites the manual shows it on the page of the component.
 - **Images from `data:` addresses:** the symbols are masks in the CSS. A Content Security Policy that restricts images needs `img-src 'self' data:`; the ring of the logo is a file of its own.
 - **Typefaces and the ring** are files beside the CSS. A bundler such as Vite copies them. The command line of Tailwind CSS does not: put the folders `fonts/` and `motifs/` of this package beside your style sheet.
 
 ## Licence
 
-MIT for the CSS. The typefaces and the symbols from Tabler Icons have licences of their own, and all rights to the ring of the logo are reserved, except for its use in four components of this package: see [LICENSE.md](LICENSE.md). No use may look as if it came from the association or as if the association endorsed it.
+MIT for the CSS. The typefaces and the symbols from Tabler Icons have licences of their own, and all rights to the ring of the logo are reserved, except for its use in five places of this package: see [LICENSE.md](LICENSE.md). No use may look as if it came from the association or as if the association endorsed it.

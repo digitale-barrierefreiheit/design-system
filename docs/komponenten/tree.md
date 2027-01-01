@@ -28,7 +28,7 @@ Status: Entwurf. Regeln und Schnittstellen können sich noch ändern.
 - Für Menschen mit wenig Erfahrung am Computer nimmst du einzelne Seiten mit Links. Microsoft rät bei ihnen von einem Tree ab. Auf unseren öffentlichen Seiten steht deshalb selten einer.
 - Zum Auswählen aus vielen Möglichkeiten gibt es die [Selection List](/komponenten/selection-list). Ein Tree hat keine Checkboxen.
 - Hast du mehr als drei Ebenen, bekommt jeder Ordner eine eigene Seite. Wo man gerade ist, zeigen dann [Breadcrumbs](/komponenten/breadcrumbs).
-- In Apps gibt es keinen Tree. Dort öffnet sich jede Ebene auf einem eigenen Bildschirm, und „Zurück“ führt eine Ebene höher.
+- In Apps für Android und iOS gibt es keinen Tree. Dort öffnet sich jede Ebene auf einem eigenen Bildschirm, und „Zurück“ führt eine Ebene höher.
 
 Drei Ebenen sind die Grenze, denn mit jeder weiteren Ebene dauert die Suche länger. In einer Untersuchung suchten 21 Menschen in Listen zum Aufklappen und auf einzelnen Seiten. In den Listen brauchten sie länger, und der Abstand wuchs mit jeder Ebene. Die Forschenden halten das Aufklappen deshalb nur bei zwei oder drei Ebenen für vertretbar. In einer zweiten Untersuchung mit 48 Menschen dauerte beides etwa gleich lang, und in den Listen machten die Menschen weniger Fehler (siehe [Quellen](#quellen)).
 
@@ -162,7 +162,7 @@ Die Zeilen stoßen aneinander, ohne die 8&#8239;px Abstand aus [Prinzip&nbsp;5](
 | Titel unter dem Zeiger auf seiner getönten Fläche | hell | 9,6&#8239;:&#8239;1 | 7&#8239;:&#8239;1 (AAA) |
 | Titel unter dem Zeiger auf seiner getönten Fläche | dunkel | 15,3&#8239;:&#8239;1 | 7&#8239;:&#8239;1 (AAA) |
 
-Die Linie ist blass, denn sie ist nur eine zusätzliche Hilfe: Was zu einem Titel gehört, zeigt schon die Einrückung. Wer auf seinem Gerät mehr Kontrast eingestellt hat, sieht eine kräftige Linie.
+Die Linie ist blass, denn sie ist nur eine zusätzliche Hilfe: Was zu einem Titel gehört, zeigt schon die Einrückung. Wer mehr Kontrast eingestellt hat, sieht eine kräftige Linie.
 
 ### Angestrebte Erfolgskriterien
 

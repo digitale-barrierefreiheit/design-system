@@ -349,6 +349,7 @@ const {
   hint,
   error,
   optional = false,
+  asPageTitle = false,
   readonly = false,
   disabled = false,
   rows = 5,
@@ -358,6 +359,7 @@ const {
   hint?: string
   error?: string
   optional?: boolean
+  asPageTitle?: boolean
   readonly?: boolean
   disabled?: boolean
   rows?: number
@@ -373,7 +375,7 @@ const value = defineModel<string>({ required: true })
 | `limit` | Prop | `number` | – | Die größte Länge in Zeichen. Mit `limit` zeigt die Komponente den Zähler, und Screenreader lesen ihn vor. Das Skript von oben brauchst du dann nicht. Den Text kürzt die Komponente nie. Nur mit `hint`, der die Grenze nennt; fehlt er, warnt die Komponente beim Entwickeln. |
 | `v-model` | Model | `string` | – | Pflicht. Der Text im Feld |
 
-`label`, `hint`, `error`, `optional`, `readonly` und `disabled` sind wie bei [`DbfTextField`](/komponenten/text-field#schnittstelle-vue-und-nuxt). Weitere Attribute wie `name` gibt die Komponente an das `<textarea>` weiter.
+`label`, `hint`, `error`, `optional`, `asPageTitle`, `readonly` und `disabled` sind wie bei [`DbfTextField`](/komponenten/text-field#schnittstelle-vue-und-nuxt). Weitere Attribute wie `name` gibt die Komponente an das `<textarea>` weiter.
 
 ## Schnittstelle: Jetpack Compose
 

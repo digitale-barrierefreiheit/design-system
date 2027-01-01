@@ -493,7 +493,7 @@ test('the scripts that the page shows move the focus to the summary and lead its
   page.on('pageerror', (error) => errors.push(error.message))
   await withoutManualScripts(page)
   await page.goto(SUMMARY)
-  const [focus, lead] = samples('komponenten/error-summary', 'js')
+  const [, focus, lead] = samples('komponenten/error-summary', 'js')
   // Whoever sends a form stands at its end, far below the summary that appears at its beginning.
   const summary = page.locator('main .error-summary').first()
   await page.evaluate(() => scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }))
@@ -531,7 +531,7 @@ test('the scripts that the page shows move the focus to the summary and lead its
 async function openWithScript(page: Page): Promise<void> {
   await withoutManualScripts(page)
   await page.goto(SUMMARY)
-  await page.addScriptTag({ content: samples('komponenten/error-summary', 'js')[1] })
+  await page.addScriptTag({ content: samples('komponenten/error-summary', 'js')[2] })
 }
 
 /**

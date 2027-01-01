@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /**
- * Frame of every page of the manual: a skip link, the header with the logo and the switch for
- * light and dark mode, the chapter navigation, the in-page navigation ("Auf dieser Seite"), the
+ * Frame of every page of the manual: a skip link, the header with the logo, the switch for light and
+ * dark mode and the button for more contrast, the chapter navigation, the in-page navigation ("Auf dieser Seite"), the
  * content of the page and the footer with the legal links. Both navigations fold on narrow screens and
  * stand open beside the content on wide ones. CSS alone does that (`navigation-menu-open` in the CSS
  * package): they are closed in the HTML, work without JavaScript, and the page does not jump when the
@@ -11,6 +11,7 @@ import { computed, nextTick, onBeforeMount, onMounted, onUnmounted, ref, watch }
 import { Content, useData, useRoute, useRouter, withBase } from 'vitepress'
 import countHeldKeyOnce from 'page-scripts:disclosure'
 import ColorSchemeSwitch from './components/ColorSchemeSwitch.vue'
+import ContrastSwitch from './components/ContrastSwitch.vue'
 import { clearStatus, copyAsPlainCode, copyCode } from './code-copy'
 import { focusText, rememberPage, restorePage, setOpen, type FoldingNavigation } from './page-return'
 
@@ -605,22 +606,28 @@ function isCurrent(link: string): boolean {
   <header class="manual-header">
     <div class="manual-header-bar" :class="{ 'is-documentation': !isHome }">
       <a :href="withBase('/')" class="manual-logo" rel="home">
-        <picture>
-          <source
-            :srcset="withBase('/brand/logo/logo-wordmark_dark.svg')"
-            media="screen and (prefers-color-scheme: dark)"
-          />
-          <img
-            :src="withBase('/brand/logo/logo-wordmark_light.svg')"
-            alt="Logo des Vereins Digitale Barrierefreiheit e.V. &ndash; Startseite des Design-Systems"
-            width="200"
-            height="45"
-          />
-        </picture>
+        <img
+          class="in-light-mode"
+          :src="withBase('/brand/logo/logo-wordmark_light.svg')"
+          alt="Digitale Barrierefreiheit e.V. &ndash; Startseite des Design-Systems"
+          width="200"
+          height="45"
+        />
+        <img
+          class="in-dark-mode"
+          :src="withBase('/brand/logo/logo-wordmark_dark.svg')"
+          alt="Digitale Barrierefreiheit e.V. &ndash; Startseite des Design-Systems"
+          width="200"
+          height="45"
+          loading="lazy"
+        />
       </a>
       <div class="manual-name-and-settings">
         <p class="manual-name">Design-System</p>
-        <ColorSchemeSwitch />
+        <div class="appearance">
+          <ColorSchemeSwitch />
+          <ContrastSwitch />
+        </div>
       </div>
     </div>
   </header>

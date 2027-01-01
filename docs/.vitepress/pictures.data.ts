@@ -17,8 +17,17 @@ interface Entry {
   alt: string
   shows?: string
   for: string
+  opening?: Opening
   compared?: string
   checkedBy?: string | null
+}
+
+/** How a drawing stands at the beginning of a landing page, where a part of it is cut off (D-114). */
+export interface Opening {
+  /** Its `object-position`, such as „23%“; without it the middle shows. */
+  position?: string
+  /** The color around a drawing in which nothing touches the upper or the lower edge, such as `blue-500`. */
+  ground?: string
 }
 
 /** A picture as the page shows it. */
@@ -31,6 +40,8 @@ export interface Picture {
   /** What the alternative text leaves out. */
   shows?: string
   for: string
+  /** Missing where a word, a face or an aid would be cut off at the beginning of a landing page. */
+  opening?: Opening
   /** What of it was compared with real photos, where it shows how people with a disability do something. */
   compared?: string
   /** Whether somebody who lives with that disability has checked it. Their name stays in the list. */
@@ -51,12 +62,12 @@ const sizeOf = (path: string): string => `${Math.round(statSync(new URL(path, FO
 
 /** Adds its files to an entry. */
 const withFiles = (entry: Entry, folder: string, formats: Record<string, string>, width: number, height: number): Picture => {
-  const { name, group, title, alt, shows, for: use, compared, checkedBy } = entry
+  const { name, group, title, alt, shows, for: use, opening, compared, checkedBy } = entry
   const files = Object.entries(formats).map(([ending, format]) => {
     const path = `${folder}/${name}.${ending}`
     return { path: `/pictures/${path}`, format, size: sizeOf(path) }
   })
-  return { name, group, title, alt, shows, for: use, compared, checked: Boolean(checkedBy), image: files.at(-1)!.path, width, height, files }
+  return { name, group, title, alt, shows, for: use, opening, compared, checked: Boolean(checkedBy), image: files.at(-1)!.path, width, height, files }
 }
 
 export default defineLoader({

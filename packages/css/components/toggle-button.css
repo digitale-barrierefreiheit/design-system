@@ -27,8 +27,8 @@
  * - `.segmented-button-short-words`: the author says that no word has more than five letters. The segments then
  *   stand side by side on a phone, too.
  * - `.toggle-button-without-check-mark`, `.segmented-button-without-check-mark`: the author of the page leaves
- *   the check mark out; the fill alone then says „on“. People who have asked their device for more contrast see the
- *   mark all the same, as on a switch (D-103).
+ *   the check mark out; the fill alone then says „on“. People who have asked for more contrast see the mark all
+ *   the same, as on a switch (D-103).
  *
  * On, the button is filled in the blue of the buttons (the roles `selected`, `on-selected` and
  * `selected-hover`), right inside its own frame, and keeps its symbol. Words without a symbol show
@@ -63,7 +63,7 @@
 
   /* A symbol with hidden words: as wide as it is high, at least a target of 44 CSS px. */
   :is(.toggle-button, .segment):has(> .visually-hidden) {
-    @apply px-0;
+    @apply p-0;
     inline-size: var(--dbf-target-web);
   }
 
@@ -139,10 +139,14 @@
 
   /* With more contrast (D-088), as in contrast themes below: on a fill that is almost as dark as text, in
      dark mode almost as light, a line in the color of its words runs inside the frame. */
-  @media screen and (hover: hover) and (prefers-contrast: more) and (forced-colors: none) {
-    .toggle-button:has(> :checked):not(:has(> :disabled, > [aria-disabled='true'])):hover::after {
-      border-width: var(--dbf-border-control);
-      box-shadow: inset 0 0 0 var(--dbf-border-control) var(--dbf-color-role-on-selected);
+  @media screen and (hover: hover) and (forced-colors: none) {
+    .toggle-button:has(> :checked):not(:has(> :disabled, > [aria-disabled='true'])):hover {
+      @variant more-contrast {
+        &::after {
+          border-width: var(--dbf-border-control);
+          box-shadow: inset 0 0 0 var(--dbf-border-control) var(--dbf-color-role-on-selected);
+        }
+      }
     }
   }
 
@@ -618,7 +622,7 @@
     @apply toggle-full-without-check-mark;
   }
 
-  @media not (prefers-contrast: more) {
+  @variant standard-contrast {
     &:where(.toggle-button-without-check-mark, .segmented-button-without-check-mark *) {
       @apply toggle-full-without-check-mark;
     }

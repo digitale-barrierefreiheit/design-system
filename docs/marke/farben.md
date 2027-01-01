@@ -126,7 +126,7 @@ Für Warnung, Fehler und Erfolg gibt es außerdem einzelne Stufen in Bernstein, 
 
 ## Farbrollen: Farben nach ihrer Aufgabe
 
-In Gestaltungen und im Code verwendest du keine Farbe direkt, sondern eine Rolle. Die Rolle sagt, wofür eine Farbe da ist: Text, Link, Rahmen. Welcher Farbwert dahintersteht, hängt vom Modus ab. So stimmt der Kontrast im hellen und im dunklen Modus und auf Papier, ohne dass du etwas umstellen musst. Viele Rollen haben noch eine zweite Farbe für Menschen, die auf ihrem Gerät mehr Kontrast einstellen (siehe [Mehr Kontrast](#mehr-kontrast)).
+In Gestaltungen und im Code verwendest du keine Farbe direkt, sondern eine Rolle. Die Rolle sagt, wofür eine Farbe da ist: Text, Link, Rahmen. Welcher Farbwert dahintersteht, hängt vom Modus ab. So stimmt der Kontrast im hellen und im dunklen Modus und auf Papier, ohne dass du etwas umstellen musst. Viele Rollen haben noch eine zweite Farbe für Menschen, die mehr Kontrast einstellen (siehe [Mehr Kontrast](#mehr-kontrast)).
 
 Im Code heißen die Rollen `--dbf-color-role-…`, also zum Beispiel `--dbf-color-role-text`.
 
@@ -355,7 +355,7 @@ Oben auf jeder Seite wählst du, ob das Handbuch hell oder dunkel erscheint. Der
 - Der Bildschirm steht für „Wie dein Gerät“. Das ist voreingestellt: Das Handbuch folgt der Einstellung deines Geräts. Wechselt dein Gerät abends von selbst in den dunklen Modus, wechselt das Handbuch mit.
 - Der Mond steht für „Dunkel“.
 
-„Hell“ und „Dunkel“ gelten, auch wenn dein Gerät anders eingestellt ist. So kannst du zum Beispiel beide Modi vergleichen.
+„Hell“ und „Dunkel“ gelten, auch wenn dein Gerät anders eingestellt ist. So kannst du zum Beispiel beide Modi vergleichen. Direkt neben dem Umschalter steht der Button für [mehr Kontrast](#mehr-kontrast).
 
 <figure class="example"><div class="example-stage" inert><fieldset class="segmented-button color-scheme is-ready" role="radiogroup"><legend class="visually-hidden">Darstellung</legend><label class="segment"><input class="segment-control" type="radio" name="darstellung-bild" value="hell"><span class="icon icon-color-scheme-light" aria-hidden="true"></span><span class="visually-hidden">Hell</span></label><label class="segment"><input class="segment-control" type="radio" name="darstellung-bild" value="geraet" checked><span class="icon icon-color-scheme-device" aria-hidden="true"></span><span class="visually-hidden">Wie dein Gerät</span></label><label class="segment"><input class="segment-control" type="radio" name="darstellung-bild" value="dunkel"><span class="icon icon-color-scheme-dark" aria-hidden="true"></span><span class="visually-hidden">Dunkel</span></label><span class="demo-tooltip-sign" aria-hidden="true">Wie dein Gerät</span></fieldset><p class="color-scheme-missing">Hier steht sonst ein Bild des Umschalters mit dem Tooltip „Wie dein Gerät“.</p></div><figcaption class="example-caption">So erscheint der Tooltip, wenn der Zeiger auf „Wie dein Gerät“ ruht oder der Fokus dort liegt. Auf Touchscreens zeigt ihn nur dieses Bild.</figcaption></figure>
 
@@ -363,33 +363,13 @@ Normalerweise steht neben einem Symbol ein Wort (siehe [Symbole ohne Wort](/mark
 
 Dein Browser merkt sich deine Wahl ohne Cookie, wenn er Website-Daten speichern darf. Sie verlässt dein Gerät nicht. Ohne JavaScript fehlt der Umschalter. Dann gilt die Einstellung deines Geräts. Ein [Kontrastmodus](#erzwungene-farben-und-hoher-kontrast), der die Farben der Seite ersetzt, geht vor, etwa ein Kontrastdesign von Windows: Solange er eingeschaltet ist, gelten seine Farben. Der Umschalter fehlt dann, denn er würde nichts ändern.
 
-Jede Website des Vereins, die beide Modi hat, bekommt denselben Umschalter, auch dort mit den drei Symbolen ohne Wort. Wer ihn einmal kennt, findet ihn überall wieder. Das CSS-Paket enthält dafür die Klassen des Segmented Buttons, die drei Symbole und den [Tooltip](/komponenten/tooltip), aber nicht das Skript, das die Farben umschaltet. Für das Skript nimmst du den Umschalter dieses Handbuchs als Vorlage. Der Umschalter verwendet den Segmented Button aus unserer [Bibliothek „InCL Vue“ (englisch)](https://github.com/digitale-barrierefreiheit/incl-vue). Der übrige Code liegt im Repository des Design-Systems unter `docs/.vitepress/`:
-
-- `theme/color-scheme.ts`, `theme/color-scheme-choice.ts` und `theme/components/ColorSchemeSwitch.vue`: das Verhalten des Umschalters
-- `config.ts`: das kurze Skript für das Element `head`
-
-Die Namen der drei Symbole zeigt der Segmented Button aus der Bibliothek von selbst. Auf einer Website ohne Vue zeigst du sie mit dem [Skript des Tooltips](/komponenten/tooltip#skript-für-websites-ohne-vue).
-
-Das CSS-Paket liest das Attribut `data-dbf-color-scheme` am Element `html`. Mit `dark` erscheint auf Bildschirmen alles dunkel, was unsere Farbrollen nutzt, mit `light` hell – ganz gleich, ob das Gerät hell oder dunkel eingestellt ist. Fehlt das Attribut, folgt die Seite der Einstellung des Geräts. Auf Papier ist sie immer hell. Ersetzt ein Kontrastmodus die Farben, entscheidet er allein zwischen hell und dunkel.
-
-Für den Umschalter gilt:
-
-- Er steht am Ende des Seitenkopfs, wie in diesem Handbuch.
-- Die drei Möglichkeiten sind [Radio Buttons](/komponenten/radio-button) in einer Gruppe mit dem Namen „Darstellung“. In HTML ist das ein `fieldset` mit der Rolle `radiogroup` und einer `legend`, ohne `aria-required`: Eine Einstellung hat immer einen Wert (siehe die Variante [Einstellung](/komponenten/radio-button#einstellung)).
-- Auf Touchscreens fehlt der Tooltip. Darum erklärt jede Website die drei Symbole auch in Worten, etwa in ihrer Erklärung zur Barrierefreiheit.
-- Mit den Pfeiltasten gehst du von Möglichkeit zu Möglichkeit, und der Browser wählt jede sofort aus. Die Seite wechselt ihre Farben aber erst, wenn du die Pfeiltaste losgelassen hast und 0,3&nbsp;Sekunden lang keine weitere drückst. Sonst würde die ganze Seite flackern, solange eine Pfeiltaste gedrückt bleibt (WCAG&nbsp;2.2, Erfolgskriterium 2.3.1). Auch würde eine dunkle Seite kurz hell aufblitzen, wenn du auf dem Weg zu „Dunkel“ über „Hell“ gehst. Klickst oder tippst du auf eine Möglichkeit, wechselt die Seite ihre Farben sofort. Zwischen zwei Wechseln liegt aber immer mindestens eine halbe Sekunde.
-- Die gespeicherte Wahl gilt, bevor die Seite erscheint. Ein kurzes Skript im Element `head` setzt das Attribut, damit die Seite nicht erst im anderen Modus aufblitzt.
-- Der Umschalter erscheint erst, wenn sein Skript läuft. Vorher kennt er die gespeicherte Wahl nicht und würde vielleicht „Wie dein Gerät“ zeigen, obwohl die Seite schon dunkel ist. Auf Papier fehlt er.
-- Eigene Regeln im CSS und eigene Skripte fragen nie selbst die Einstellung des Geräts ab (`prefers-color-scheme`), denn dabei übersehen sie die Wahl. Nimm die Farbrollen oder die Variante `dark:` (siehe [Eigene Klassen](/digital/bausteine#eigene-klassen-schreibst-du-mit-apply)).
-- Bilder in einem Element `picture` wählen ihre dunkle Fassung nach der Einstellung des Geräts und sehen das Attribut nicht. Ein Skript passt deshalb die Bedingung im Attribut `media` des Elements `source` an die Wahl an. So macht es auch dieses Handbuch.
-- Ersetzt ein Kontrastmodus die Farben, fehlt der Umschalter, und die Bilder bekommen ihre ursprüngliche Bedingung zurück. Sonst stünde zum Beispiel das Logo für dunkle Flächen auf dem hellen Grund eines Kontrastdesigns und wäre kaum zu sehen. Das Skript achtet auch darauf, ob jemand den Kontrastmodus erst einschaltet, während die Seite offen ist.
-- Das Skript speichert die Wahl im Browser, nicht in einem Cookie. Der Browser speichert sie für jede Website getrennt: Eine Wahl im Handbuch gilt deshalb nicht auf der Website des Vereins.
+Jede Website des Vereins, die beide Modi hat, bekommt denselben Umschalter. Wer ihn einmal kennt, findet ihn überall wieder. Er gehört zum Header. Wie du ihn baust, mit HTML und Skript, steht unter [Umschalter im Header](/komponenten/header#umschalter-fur-den-hellen-und-dunklen-modus).
 
 Apps folgen der Einstellung des Geräts. Android-Apps können die Wahl auch selbst anbieten. Google empfiehlt dafür dieselben drei Möglichkeiten. Voreingestellt ist wie bei uns die Einstellung des Geräts (siehe [Implement dark theme](https://developer.android.com/develop/ui/views/theming/darktheme){lang=en}). Apple rät iOS-Apps von einem eigenen Umschalter ab (siehe [Dark Mode](https://developer.apple.com/design/human-interface-guidelines/dark-mode){lang=en}). Wir folgen beiden Empfehlungen: Android-Apps bieten die drei Möglichkeiten in ihren Einstellungen an, iOS-Apps keine. Eine Ausnahme ist die App des Vereins: Sie bietet die Wahl auch unter iOS an, damit sie auf beiden Systemen dieselben Einstellungen hat.
 
 ## Mehr Kontrast
 
-Kontrast ist der Unterschied zwischen Hell und Dunkel, etwa zwischen einer Schrift und ihrem Hintergrund. Zahlen wie 7&#8239;:&#8239;1 sagen, wie groß dieser Unterschied ist: 1&#8239;:&#8239;1 heißt kein Unterschied, Schwarz auf Weiß erreicht 21&#8239;:&#8239;1. Manche Menschen brauchen mehr Kontrast und stellen das auf ihrem Gerät ein. Für sie gibt es den hellen und den dunklen Modus noch einmal mit Farben, die sich stärker vom Hintergrund abheben. Der Aufbau einer Seite bleibt dabei gleich.
+Kontrast ist der Unterschied zwischen Hell und Dunkel, etwa zwischen einer Schrift und ihrem Hintergrund. Zahlen wie 7&#8239;:&#8239;1 sagen, wie groß dieser Unterschied ist: 1&#8239;:&#8239;1 heißt kein Unterschied, Schwarz auf Weiß erreicht 21&#8239;:&#8239;1. Manche Menschen brauchen mehr Kontrast und stellen ihn auf ihrem Gerät oder auf der Website ein. Für sie gibt es den hellen und den dunklen Modus noch einmal mit Farben, die sich stärker vom Hintergrund abheben. Der Aufbau einer Seite bleibt dabei gleich.
 
 <figure class="example"><div class="example-stage" inert><div class="contrast-panel-names"><p class="contrast-panel-name">Übliche Farben</p><p class="contrast-panel-name">Mehr Kontrast</p></div><div v-for="mode in ['light', 'dark']" :key="mode" class="contrast-panel" :class="`contrast-panel-${mode}`"><div v-for="[contrast, name] in [['standard', 'Übliche Farben'], ['more', 'Mehr Kontrast']]" :key="contrast" class="stack" :class="`contrast-panel-${contrast}`"><p class="contrast-panel-name">{{ name }}</p><p class="contrast-panel-title">Barriere melden</p><p>Hast du eine Barriere gefunden? Schreib uns hier oder <a href="mailto:verein@digitale-barrierefreiheit.org">per E-Mail</a>.</p><hr><div class="field"><label class="field-label" :for="`barriere-${mode}-${contrast}`">Was hat nicht geklappt?</label><p class="field-hint" :id="`barriere-${mode}-${contrast}-hint`">Nenne auch die Seite.</p><textarea class="field-input" rows="3" :id="`barriere-${mode}-${contrast}`" :aria-describedby="`barriere-${mode}-${contrast}-hint`"></textarea></div><div class="actions"><button type="button" class="button">Meldung senden</button><button type="button" class="button-secondary">Abbrechen</button></div></div></div></div><figcaption class="example-caption">Derselbe Ausschnitt in den üblichen Farben und mit mehr Kontrast, hell und dunkel. Am größten ist der Unterschied bei der Trennlinie und den Rahmen.</figcaption></figure>
 
@@ -399,15 +379,19 @@ Unser Fließtext hat schon in den üblichen Farben viel Kontrast: 13,2&#8239;:&#
 
 ### Wer die Farben mit mehr Kontrast sieht
 
-Websites folgen der Einstellung des Geräts:
+Auf unseren Websites und in diesem Handbuch gibt es zwei Wege zu diesen Farben: die Einstellung des Geräts und einen Button. Einer von beiden genügt.
+
+Die Einstellung des Geräts gilt von selbst für alle Websites, die solche Farben haben. So findest du sie:
 
 - Auf iPhone und iPad schaltest du „Kontrast erhöhen“ ein: Einstellungen, Bedienungshilfen, Anzeige &amp; Textgröße.
 - Auf dem Mac heißt die Einstellung ebenso. Du findest sie unter Systemeinstellungen, Bedienungshilfen, Anzeige.
 - Auf Android heißt sie „Farbkontrast“ und hat drei Stufen. Seit Android&nbsp;15 steht sie in den Einstellungen unter „Display“, je nach Hersteller auch an anderer Stelle. Websites zeigen die Farben mit mehr Kontrast nur in zwei Fällen: auf der höchsten Stufe oder wenn „Text mit hohem Kontrast“ eingeschaltet ist. Ab Android&nbsp;16 heißt diese zweite Einstellung „Text mit Kontur“.
-- Windows hat keine solche Einstellung, nur Kontrastdesigns, die alle Farben ersetzen (siehe [Erzwungene Farben im Kontrastmodus](#erzwungene-farben-und-hoher-kontrast)). Wer keines einschaltet, sieht die üblichen Farben.
+- Windows hat keine solche Einstellung, nur Kontrastdesigns, die alle Farben ersetzen (siehe [Erzwungene Farben im Kontrastmodus](#erzwungene-farben-und-hoher-kontrast)). Wer keines einschaltet, sieht die üblichen Farben und kann den Button benutzen.
 - Unter Linux übernehmen Chromium und Firefox die Einstellung der Desktop-Umgebung, zum Beispiel von GNOME.
 
-Einen eigenen Umschalter für mehr Kontrast haben unsere Websites bisher nicht. Auch dieses Handbuch hat keinen: Es folgt der Einstellung deines Geräts.
+Der Button „Mehr Kontrast“ steht oben auf jeder Seite, direkt neben dem [Umschalter für den hellen und dunklen Modus](#schalter-fur-den-hellen-und-dunklen-modus). Sein Symbol ist ein Kreis, in dessen rechter Hälfte ein Halbkreis steht. In einem Menü stehen stattdessen die Wörter „Mehr Kontrast“. In diesem Handbuch kannst du den Button gleich ausprobieren. Er hilft vor allem unter Windows, auf Android-Geräten mit der mittleren Stufe und an fremden Geräten.
+
+Der Button kann den Kontrast nur erhöhen, nie senken. Meldet dein Gerät dem Browser, dass mehr Kontrast eingestellt ist, siehst du die kräftigeren Farben immer, und der Button fehlt. Dein Browser merkt sich deine Wahl ohne Cookie. Wie du den Button baust, steht unter [Button „Mehr Kontrast“ im Header](/komponenten/header#mehr-kontrast).
 
 Auch Apps folgen der Einstellung des Geräts. Das verlangt die europäische Norm EN&nbsp;301&nbsp;549 in Abschnitt&nbsp;11.7. Android-Apps zeigen die Farben mit mehr Kontrast ab der mittleren der drei Stufen. Eine App kann diese Farben außerdem selbst anbieten. Das hilft vor allem auf Geräten mit Android&nbsp;14 oder älter, denn dort fehlen die drei Stufen meist noch. Die Wahl in der App kann den Kontrast erhöhen, aber nie senken. Ist auf dem Gerät mehr Kontrast eingestellt, zeigt die App immer die Farben mit mehr Kontrast.
 
@@ -506,7 +490,7 @@ Manche Menschen stellen in Windows einen Kontrastmodus ein, in Windows 11 heißt
 - Keine Information steckt nur in einer Hintergrundfarbe, die der Kontrastmodus entfernt. Die gelbe Markierung wird dort zu einer Unterstreichung. Eingeschaltete Toggle Buttons und gewählte Segmente behalten eine Fläche, und zwar in der Hervorhebungsfarbe des Systems. Dasselbe gilt für eingeschaltete Switches, für die gewählte Möglichkeit in der offenen Liste eines Dropdowns und für das Kästchen der aktuellen Seite in einer Pagination.
 - Nur Logo und Farbmuster behalten ihre eigenen Farben (`forced-color-adjust: none`). Symbole erscheinen in der Systemfarbe des Worts daneben, die Winkel in [Breadcrumbs](/komponenten/breadcrumbs) in der Textfarbe. Auch die Streifen vor Dachzeilen und unter Kennzahlen nehmen die Farbe der Schrift an, ebenso die Linie neben Zitaten. Motive wie der Bogen des Rings sind Schmuck und verschwinden im Kontrastmodus.
 
-„Kontrast erhöhen“ in macOS und iOS und die Kontrasteinstellungen von Android ersetzen die Farben einer Website dagegen nicht. Für diese Einstellungen haben wir eigene [Farben mit mehr Kontrast](#mehr-kontrast). Der [Umschalter für den hellen und dunklen Modus](#schalter-fur-den-hellen-und-dunklen-modus) bleibt dabei sichtbar, und deine Wahl gilt weiter.
+„Kontrast erhöhen“ in macOS und iOS und die Kontrasteinstellungen von Android ersetzen die Farben einer Website dagegen nicht. Für diese Einstellungen haben wir eigene [Farben mit mehr Kontrast](#mehr-kontrast). Der [Umschalter für den hellen und dunklen Modus](#schalter-fur-den-hellen-und-dunklen-modus) bleibt dabei sichtbar, und deine Wahl gilt weiter. Nur der Button „Mehr Kontrast“ fehlt, sobald du diese Farben schon durch dein Gerät siehst.
 
 ## Quellen
 

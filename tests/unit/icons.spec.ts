@@ -13,7 +13,14 @@ import { describe, expect, it } from 'vitest'
 import { buildIcons, generateIcons } from '../../scripts/build-icons.mjs'
 import { checkMarkLine } from '../e2e/check-mark-line'
 
-type Entry = { name: string; de: string; svg: string; drawing?: string; decision?: string }
+type Entry = {
+  name: string
+  de: string
+  svg: string
+  drawing?: string
+  decision?: string
+  languages?: Record<string, { svg: string }>
+}
 
 const files: Map<string, string> = generateIcons()
 const css = files.get('packages/css/icons.css') ?? ''
@@ -37,21 +44,48 @@ describe('symbols', () => {
 
   it('only the exceptions named here leave the shared construction, each with its entry in the log', () => {
     const log = readFileSync(new URL('../../DECISIONS.md', import.meta.url), 'utf8')
-    const solid = icons.filter((icon) => icon.drawing)
-    expect(solid.map(({ name, drawing, decision }) => [name, drawing, decision])).toEqual([
+    const exceptions = icons.filter((icon) => icon.drawing)
+    expect(exceptions.map(({ name, drawing, decision }) => [name, drawing, decision])).toEqual([
       ['branch-closed', 'solid', 'D-100'],
       ['branch-open', 'solid', 'D-100'],
+      ['bold', 'strong', 'D-117'],
       ['sign-language', 'solid', 'D-080'],
     ])
     expect(marks.map(({ name, decision }) => [name, decision])).toEqual([['check-mark', 'D-081']])
-    for (const { name, decision } of [...solid, ...marks]) {
+    for (const { name, decision } of [...exceptions, ...marks]) {
       expect(log, `${name}: the decision that it names`).toContain(`### ${decision} `)
     }
     // The dots of „Liste“ are larger than a line is wide, or the symbol reads as „Menü“ (D-106).
     const withDots: Record<string, string[]> = { list: ['2', '3.25'] }
-    for (const { name, svg } of icons) {
-      const lines = solid.some((icon) => icon.name === name) ? [] : (withDots[name] ?? ['2'])
-      expect([...svg.matchAll(/stroke-width="([^"]*)"/g)].map(([, width]) => width), name).toEqual(lines)
+    const ofDrawing: Record<string, string[]> = { solid: [], strong: ['3.5'] }
+    for (const { name, svg, drawing, languages = {} } of icons) {
+      const lines = drawing ? ofDrawing[drawing] : (withDots[name] ?? ['2'])
+      for (const file of [svg, ...Object.values(languages).map((language) => language.svg)]) {
+        expect([...file.matchAll(/stroke-width="([^"]*)"/g)].map(([, width]) => width), name).toEqual(lines)
+      }
+    }
+  })
+
+  it('a symbol with a drawing for a language takes it from the page, as a file of its own for the apps', () => {
+    const withLanguages = icons.filter((icon) => icon.languages)
+    expect(withLanguages.map(({ name, languages }) => [name, Object.keys(languages!)])).toEqual([['bold', ['de']]])
+    const { name, svg, languages } = withLanguages[0]
+    expect(files.get(`packages/icons/svg/${name}.svg`)?.trim(), 'the letter of every other language').toBe(svg)
+    expect(files.get(`packages/icons/svg/${name}-de.svg`)?.trim(), 'the letter on German pages').toBe(languages!.de.svg)
+    expect(svg).not.toBe(languages!.de.svg)
+    // Pseudo-elements drop a nested selector, so the elements that name their language hold the drawing,
+    // and the class of the symbol only reads it.
+    const utility = css.match(new RegExp(`@utility icon-${name} \\{([^}]*)\\}`))![1]
+    expect(utility).toContain(`var(--dbf-icon-${name})`)
+    expect(utility, 'no drawing of its own').not.toContain('data:image')
+    expect(css).toMatch(/:is\(:root, \[lang\]\):lang\(de\)/)
+  })
+
+  it('the page of the symbols draws our letters for „Fett“ as the files have them', () => {
+    const page = readFileSync(new URL('../../docs/marke/symbole.md', import.meta.url), 'utf8')
+    for (const file of ['bold', 'bold-de']) {
+      const [, path] = files.get(`packages/icons/svg/${file}.svg`)!.match(/ d="([^"]*)"/)!
+      expect(page.split(`<path d="${path}"/>`).length - 1, `${file}: its line and its path`).toBe(2)
     }
   })
 

@@ -1406,6 +1406,36 @@ export async function checkTooltipChanges(page: Page): Promise<void> {
 }
 
 /**
+ * The name of the control with the focus stays while the page moves under a pointer that nobody moves, as when a key has
+ * scrolled it or has made something narrower: another symbol may lie there then, and browsers tell the page that the
+ * pointer has come to it. Once somebody moves the pointer, that symbol shows its name.
+ *
+ * @param page - A page of any engine.
+ */
+export async function checkTooltipWhilePageMoves(page: Page): Promise<void> {
+  const body = `<div id="room" style="block-size: 200px"></div>
+      <div class="actions" style="padding-block-end: 80px">${sample('tooltip')}${symbolButton('search', 'Suchen', 'id="search"')}</div>`
+  await openAbove(page, body, ['tooltip'])
+  const print = page.locator('.button-quiet').first()
+  const search = page.locator('#search')
+  const sign = nameSign(page)
+  const { left, top, width, height } = await placeOf(search)
+  const [x, y] = [left + width / 2, top + height / 2 - 100]
+  await page.mouse.move(x, y)
+  await page.keyboard.press('Tab')
+  await expect(print).toBeFocused()
+  await expect(sign).toHaveText('Drucken')
+  await page.locator('#room').evaluate((element) => (element.style.blockSize = '100px'))
+  await expect
+    .poll(() => search.evaluate((button) => button.matches(':hover')), 'below the pointer now')
+    .toBe(true)
+  await page.waitForTimeout(450)
+  await expect(sign, 'while nobody moves the pointer').toHaveText('Drucken')
+  await page.mouse.move(x + 3, y)
+  await expect(sign, 'once somebody moves it').toHaveText('Suchen')
+}
+
+/**
  * In a dialog the sign lies above it, and the Escape key closes the sign first and the dialog only after that. A name
  * from the page behind a dialog never shows, and where a browser shows no sign, the Escape key closes the dialog at once.
  *

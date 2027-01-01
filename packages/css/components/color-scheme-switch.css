@@ -1,0 +1,80 @@
+/*
+ * How a page looks (docs/komponenten/header.md, D-064, D-075, D-088): the switch for light and dark mode, a
+ * `.segmented-button` of three symbols, and right beside it a button for more contrast. Both stand in the strip of a header
+ * and at the end of its menu.
+ *
+ * - `.appearance`: an element around both. In a strip they stand side by side, in a menu and on a page of settings one
+ *   below the other.
+ * - `.color-scheme-switch`: together with `.segmented-button`. In a menu its name stands above it.
+ * - `.contrast-switch`: together with `.toggle-button`, in a strip with a symbol alone, in a menu with words. In an app with
+ *   everything in one column it holds both (app-frame.css). It only adds to the setting of the device: whoever has asked
+ *   their device for more contrast has it already, and the button is missing.
+ * - Both need a script, which says with `data-has-script` that it runs: until then they keep their room but do not show,
+ *   because they do not know yet what somebody has chosen before. They are missing without JavaScript, on paper and in
+ *   contrast themes, which decide by themselves.
+ * - `.in-light-mode`, `.in-dark-mode`: two versions of one picture, such as the logo, of which CSS shows the one that fits
+ *   what somebody has chosen, the setting of the device or a contrast theme; on paper always the light one. A surface that
+ *   is dark in both modes shows the dark one on screens (`roles-emphasis`). A `<picture>` asks the device alone and does
+ *   not see the choice, and Safari does not choose its image anew for paper.
+ */
+@layer components {
+  .appearance {
+    @apply flex flex-col items-start gap-5;
+  }
+
+  .appearance,
+  .color-scheme-switch {
+    @apply text-small;
+  }
+
+  .appearance,
+  .color-scheme-switch,
+  .contrast-switch {
+    @apply print:hidden forced:hidden;
+
+    @media (scripting: none) {
+      display: none;
+    }
+  }
+
+  :is(.color-scheme-switch, .contrast-switch):not([data-has-script]) {
+    visibility: hidden;
+  }
+
+  .contrast-switch {
+    @media (prefers-contrast: more) {
+      display: none;
+    }
+  }
+
+  /* Each class twice, so that a rule for the pictures of a component cannot show the hidden one again. */
+  .in-light-mode.in-light-mode {
+    @apply dark:hidden;
+  }
+
+  .in-dark-mode.in-dark-mode {
+    @apply hidden dark:block;
+  }
+}
+
+/* Side by side, close enough to be seen as one group. Where four targets that grow with the text have no room beside
+   each other, as on a phone with enlarged text, all four get smaller alike, down to 44 px, so that the button stays as
+   high as the switch. Where even that is too wide, as on a phone at 200 % zoom, the button stands below the switch. The
+   hairline is a reserve: Firefox rounds each part by itself, and without it the button went below the switch at every
+   other width. */
+@utility appearance-in-row {
+  @apply window-margin flex-row flex-wrap items-center max-w-full;
+  gap: var(--dbf-target-gap-floor);
+  --dbf-appearance-target: clamp(
+    var(--dbf-target-web-floor),
+    (
+        100cqi - 2 * var(--dbf-window-margin) - var(--dbf-target-gap-floor) - 2 * var(--dbf-border-control) -
+          var(--dbf-border-hairline)
+      ) / 4,
+    var(--dbf-target-web)
+  );
+
+  & > * {
+    --dbf-target-web: var(--dbf-appearance-target);
+  }
+}

@@ -29,7 +29,7 @@ Nimm ein Ribbon nur, wenn beides stimmt:
 - Reicht eine Toolbar, dann nimm sie. Dort sieht man alle Buttons auf einmal, und niemand muss zuerst den richtigen Tab finden. In einem Versuch waren geübte Menschen mit einem Ribbon langsamer, als wenn sie alle Befehle auf einmal sahen (Scarr und andere 2012).
 - Prüfe, ob wirklich alle Buttons nötig sind. In Word 2003 wählten Menschen in etwa einem Drittel der Fälle einen von nur fünf Befehlen: „Kopieren“, „Einfügen“, „Speichern“, „Rückgängig“ oder „Fett“ (Harris 2005).
 - Auf einer Website für Besucher:innen steht nie ein Ribbon. Wer nur kurz da ist, will nicht erst lernen, was in welchem Tab steht.
-- In Apps gibt es kein Ribbon. In einem Versuch mit Smartphones waren Menschen am langsamsten, wenn die Leiste nicht alle Befehle auf einmal zeigte (Beattie und andere 2026).
+- In Apps für Android und iOS gibt es kein Ribbon. In einem Versuch mit Smartphones waren Menschen am langsamsten, wenn die Leiste nicht alle Befehle auf einmal zeigte (Beattie und andere 2026).
 - Ein Ribbon braucht viel Platz. Auf einem Smartphone füllt ein Ribbon schon mit sieben Buttons in jedem Tab fast die Hälfte des Fensters, mit doppelter Textgröße fast das ganze.
 - Wirkt ein Button nur auf ein Bild oder eine Tabelle im Text, steht er direkt am Bild oder an der Tabelle. Dort haben höchstens zwei Buttons Platz. Brauchst du mehr, öffnet einer davon einen [Dialog](/komponenten/dialog), zum Beispiel „Bild ändern“. Wer den Bildschirm stark vergrößert, sieht Text und Ribbon oft nicht gleichzeitig. In einem Versuch mit zehn Menschen, die den Bildschirm vergrößern, gab es für die meisten Probleme zwei Gründe. Text und Ribbon lagen weit auseinander, und die Buttons waren über eine große Breite verteilt (Lee und andere 2021).
 - Zu anderen Seiten oder Bereichen führt eine [Navigation](/komponenten/navigation), nie ein Tab.
@@ -115,7 +115,7 @@ In einem Fenster unter 20&#8239;rem Breite, etwa auf einem Smartphone mit doppel
 ### Dunkler Modus, Kontrastmodi und Druck
 
 - Im dunklen Modus ist die Fläche der Toolbar etwas heller als die Seite, und der Balken ist hellblau.
-- Wer auf dem Gerät mehr Kontrast eingestellt hat, sieht um die Toolbar und um alle Tabs Linien in einer kräftigen Farbe. Unter dem Zeiger wird die Linie eines geschlossenen Tabs doppelt so stark.
+- Wer mehr Kontrast eingestellt hat, sieht um die Toolbar und um alle Tabs Linien in einer kräftigen Farbe. Unter dem Zeiger wird die Linie eines geschlossenen Tabs doppelt so stark.
 - In den Kontrastmodi von Windows verschwinden die Flächen. Linien um die Toolbar und um alle Tabs sieht man auch dort. Bei geschlossenen Tabs haben Name und Rahmen die Systemfarbe für Links. Am offenen Tab sieht man den Balken und die kräftigere Schrift.
 - Auf Papier fehlt das Ribbon, denn dort kann man nichts drücken. Nur die Bilder auf dieser Seite zeigen es auch gedruckt.
 

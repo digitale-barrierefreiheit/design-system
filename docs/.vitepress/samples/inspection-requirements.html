@@ -1,0 +1,39 @@
+<form class="form" action="/pruefbuch/buecherei/neu/frist" method="post" novalidate>
+  <p class="kicker">Schritt 2 von 3</p>
+  <fieldset class="form-section">
+    <legend class="form-section-title"><h1>Wie viel geprüft wird</h1></legend>
+    <fieldset class="field-group" role="radiogroup" aria-required="true" aria-invalid="false">
+      <legend class="field-legend">Anforderungen</legend>
+      <div class="field-choices">
+        <label class="field-choice">
+          <input class="field-radio" type="radio" name="anforderungen" value="aa">
+          WCAG&nbsp;2.2, Stufe&nbsp;AA
+        </label>
+        <label class="field-choice">
+          <input class="field-radio" type="radio" name="anforderungen" value="aaa">
+          WCAG&nbsp;2.2, Stufe&nbsp;AAA
+        </label>
+      </div>
+    </fieldset>
+    <div class="field">
+      <label class="field-label" for="umfang">Seiten und Abläufe</label>
+      <p class="field-hint" id="umfang-hint">
+        Je Zeile eine Seite oder ein Ablauf, zum Beispiel „Startseite“ oder „Kind anmelden“.
+      </p>
+      <textarea
+        class="field-input"
+        id="umfang"
+        name="umfang"
+        rows="5"
+        aria-required="true"
+        aria-invalid="false"
+        aria-describedby="umfang-hint"></textarea>
+    </div>
+  </fieldset>
+  <div class="actions">
+    <a class="button-secondary button-backward" href="/pruefbuch/buecherei/neu"><span
+        class="icon icon-back"
+        aria-hidden="true"></span>Zurück</a>
+    <button class="button">Weiter<span class="icon icon-forward" aria-hidden="true"></span></button>
+  </div>
+</form>

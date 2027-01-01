@@ -201,7 +201,9 @@ test('in a window narrower than 20 rem, an example is as wide as its column, a b
   await page.goto('/marke/logo')
   for (const width of [320, 640, 1280]) {
     await page.setViewportSize({ width, height: 900 })
-    const room = await page.locator(`main :is(${surfaces}) img[width="120"]`).evaluateAll((marks) =>
+    // Of the two versions of the logo, one shows on each surface.
+    const shown = page.locator(`main :is(${surfaces}) img[width="120"]`).filter({ visible: true })
+    const room = await shown.evaluateAll((marks) =>
       marks.map((mark) => {
         const box = mark.getBoundingClientRect()
         const surface = mark.closest('.example-stage')!.getBoundingClientRect()

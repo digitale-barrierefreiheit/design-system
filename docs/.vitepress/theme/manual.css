@@ -9,21 +9,25 @@
   }
 
   /*
-   * The header's items are as tall as a target and share the start of their row. Name and switch wrap
-   * together, so that the header has three arrangements, and fewer rows as the window widens: logo,
-   * name and switch in three rows below 316 px, the logo above name and switch below 532 px, one row
-   * from 532 px on. Against a header without the switch, it costs a row of 48 px below 316 px and of
-   * 52 px from 388 to 531 px. The separator and the wide gaps come only where the row still fits with
-   * them.
+   * The header's items are as tall as a target and share the start of their row. The name and the controls behind it –
+   * the switch for light and dark mode and the button for more contrast – wrap together, so that the header has three
+   * arrangements, and fewer rows as the window widens: three rows below 20 rem, as on a phone with enlarged text, then the
+   * logo above name and controls, and one row as soon as everything fits beside each other, from 572 px on. On a screen of
+   * 320 px the name takes two lines beside the controls, which are as high as a target. The larger name, the separator and
+   * the wide gaps come only where the row still fits with them.
    */
   .manual-header-bar {
-    /* On a small phone the switch stands right below the logo, whose focus ring needs 6 px there. */
+    /* On a phone the controls stand right below the logo, whose focus ring needs 6 px there. */
     @apply page-width flex flex-wrap items-start gap-x-4 gap-y-2 py-4.5 md:gap-x-6;
   }
 
-  /* As wide as name and switch together, so that it moves below the logo as a whole. */
+  /* As wide as the name and the controls together, so that it moves below the logo as a whole. */
   .manual-name-and-settings {
-    @apply grow flex flex-wrap items-start gap-x-2 gap-y-1 sm:gap-x-4 md:gap-x-6;
+    @apply grow flex items-start gap-x-2 gap-y-1 max-narrow:flex-wrap sm:gap-x-4 md:gap-x-6;
+
+    & > .appearance {
+      @apply appearance-in-row shrink-0 ms-auto max-narrow:ms-0;
+    }
   }
 
   /* Header and footer line up with documentation pages, which grow wider than the start page. */
@@ -32,17 +36,19 @@
   }
 
   .manual-logo {
-    @apply flex items-center min-h-(--dbf-target-web);
+    @apply flex items-center min-h-(--dbf-target-web) -mx-1 px-1;
 
+    /* Moved out like that in the header of a website (header.css), so that its ring stands on the line of all words. */
     & img {
       @apply block w-50 h-auto;
+      translate: calc(-100% * var(--dbf-layout-logo-inset) * var(--dbf-reading-direction, 1)) 0;
     }
   }
 
-  /* On phones in the size of the text, so that the switch fits beside it on a screen of 320 px. */
+  /* In the smallest size of type at first, so that it has room beside logo and controls. */
   .manual-name {
-    @apply flex items-center min-h-(--dbf-target-web) m-0 text-body sm:text-lead font-semibold text-heading;
-    @apply sm:ps-4 sm:border-s-2 sm:border-border md:ps-6;
+    @apply flex items-center min-h-(--dbf-target-web) m-0 font-semibold text-small md:text-lead leading-tight text-heading;
+    @apply md:ps-6 md:border-s-2 md:border-border;
   }
 
   /*
@@ -50,7 +56,8 @@
    * the CSS package (toggle-button.css) with a symbol in each of its three segments. Only what the
    * manual adds stands here. The switch needs JavaScript: it stays invisible until it works, and is
    * missing without JavaScript, on paper and in contrast themes, which decide between light and dark.
-   * Its symbols have the size of the small text of the header.
+   * Its symbols have the size of the small text of the header. Right beside it stands the button for more contrast
+   * (ContrastSwitch.vue), of which the package holds everything (`.contrast-switch`).
    */
   .color-scheme {
     @apply relative text-small print:hidden forced:hidden;
@@ -64,8 +71,9 @@
     }
   }
 
-  .manual-header .color-scheme {
-    @apply ms-auto;
+  /* The label of the library's toggle button is as high as its box, not as a line of text. */
+  .manual-header .contrast-switch > .toggle-button {
+    @apply flex;
   }
 
   /* The picture of the switch on the page „Farben“ keeps room below it for its tooltip, so that the
@@ -719,6 +727,20 @@
     forced-color-adjust: none;
   }
 
+  /* On both dark stages the logo has its version for dark surfaces in every mode, also in contrast themes, which leave
+     their colors alone. Paper shows the one for light surfaces. */
+  @media screen {
+    :is(.example-stage-dark-mode, .example-stage-fixed-colors) {
+      & .in-light-mode.in-light-mode {
+        display: none;
+      }
+
+      & .in-dark-mode.in-dark-mode {
+        display: block;
+      }
+    }
+  }
+
   /* An example that only works on screens, such as a logo with effects on a dark band: on paper
      every surface turns white, and the example would show something else than its caption says. */
   .example-screen-only {
@@ -961,7 +983,7 @@
     @apply hidden forced:inline;
   }
 
-  /* The part of a caption for people who have asked their device for more contrast, where an example looks
+  /* The part of a caption for people who have asked for more contrast, where an example looks
      different to them, such as a switch, which then always shows its check mark. */
   .example-with-more-contrast {
     @apply hidden more-contrast:inline;
@@ -1152,14 +1174,78 @@
     @apply print:border-0 print:px-0;
   }
 
+  /* A picture of a whole window, such as that of a layout: with a line around it like every phone of this manual
+     (`.demo-phone`), because its edges can have the color of what surrounds it. */
+  .window-picture {
+    @apply block w-full h-auto outline-(length:--dbf-border-control) outline-solid outline-border-control;
+  }
+
+  /* Small, beside its name in the overview of all layouts, with a line as quiet as those of the list. */
+  .collection-picture.window-picture {
+    @apply outline-(length:--dbf-border-hairline) outline-border;
+  }
+
+  /* The same page in a wide window and on a phone (layouts/): 1,280 × 800 px beside 392 × 848 px, side by side and equally
+     high, because their columns share the width as the two windows would. Where the phone would get too small to recognize
+     anything, it stands below the wide window, half as wide as a real one. */
+  .window-pair {
+    @apply grid gap-6;
+    grid-template-columns: minmax(0, 1fr);
+
+    @variant @segments-three {
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 0.4623fr);
+    }
+
+    & > picture + picture {
+      @variant @max-segments-three {
+        @apply w-49 max-w-full;
+      }
+    }
+  }
+
+  .example-stage:has(> .window-pair) {
+    container-type: inline-size;
+  }
+
+  /* A picture of a whole page with numbers, and beside it the list that explains them, so that both are in view together.
+     On a phone the list stands below. The picture is narrower than half of the column: it is much higher than wide. */
+  .picture-with-list {
+    @apply grid grid-cols-1 items-start gap-x-8 gap-y-6;
+    @apply sm:grid-cols-[2fr_3fr] print:grid-cols-[2fr_3fr];
+
+    & > * {
+      @apply m-0;
+    }
+
+    /* A phone takes half of the column, or nobody could read what is on it. Where the list stands below, it is as large
+       as a real one, 392 px, and no larger. */
+    &.picture-with-list-phone {
+      @apply sm:grid-cols-2 print:grid-cols-2;
+
+      & .window-picture {
+        @apply max-w-98;
+      }
+    }
+
+    /* Where all numbers stand before the picture, it needs no room behind it. */
+    & .numbered-picture {
+      @apply print:w-auto print:mx-8;
+
+      &:not(:has(> .picture-number-end)) {
+        @apply me-0;
+      }
+    }
+  }
+
   /* On paper the sentence that says what a slide or a plan is for stays with its picture, as a sentence before a
      list does. Only here: a higher example and the headings above it could together be higher than a page. */
-  p:has(+ .example :is(.slide-picture, .room-plan)) {
+  p:has(+ .example :is(.slide-picture, .window-picture, .room-plan)) {
     @apply print:break-after-avoid;
   }
 
   /* The title of a side of a comparison, which reaches back into the gap of a stage, stays clear of its picture. */
-  .example-side-title + .slide-picture {
+  .example-side-title + :is(.slide-picture, .collection),
+  .example-side-title + picture > .window-picture {
     @apply mt-6;
   }
 
@@ -1169,18 +1255,35 @@
   }
 
   /* A picture of a page with numbers that the list below it explains (praxis/). The numbers stand beside the picture at
-     the height of what they mean (`--at`), so that the picture stays as it is and nothing in it is covered. */
+     the height of what they mean (`--at`), so that the picture stays as it is and nothing in it is covered. In a window
+     narrower than 20 rem, as on a phone with text twice as large, the picture is so small that two numbers of the size
+     of the text would overlap: there they take a share of the width of the window, and the room beside the picture
+     follows them. */
   .numbered-picture {
     @apply relative mx-5 sm:mx-8 print:w-2/3 print:mx-auto;
+
+    @variant max-narrow {
+      --dbf-picture-number-size: min(theme(--text-body), 7.5vw);
+      margin-inline: calc(var(--dbf-picture-number-size) * 1.1);
+    }
   }
 
   .picture-number {
-    @apply absolute end-full me-2 sm:me-3 -translate-y-1/2 text-lead max-narrow:text-body font-bold leading-none text-heading;
+    @apply absolute end-full me-2 sm:me-3 -translate-y-1/2 text-lead font-bold leading-none text-heading;
     inset-block-start: var(--at);
+
+    @variant max-narrow {
+      font-size: var(--dbf-picture-number-size);
+      margin-inline-end: 0.4em;
+    }
   }
 
   .picture-number-end {
     @apply end-auto start-full me-0 ms-2 sm:ms-3;
+
+    @variant max-narrow {
+      margin-inline: 0.4em 0;
+    }
   }
 
   /* The numbers of that list look like the ones beside the picture, so that people find each of them again. The
@@ -1336,8 +1439,8 @@
 
   .melody-note {
     @apply flex items-center self-end ps-2 sm:ps-3 bg-ornament text-background text-lead font-bold leading-[0.9] rounded-s-full;
-    /* The numbers in the notes are large enough for 5.1 : 1. Where the device asks for more contrast they reach 9 : 1. */
-    @apply contrast-more:bg-ornament-text;
+    /* The numbers in the notes are large enough for 5.1 : 1. For people who want more contrast they reach 9 : 1. */
+    @apply more-contrast:bg-ornament-text;
     grid-row: 1;
     grid-column-end: span calc(var(--long) + var(--room, 0));
     min-block-size: var(--melody-thick);
@@ -2057,8 +2160,24 @@
 
   /* A picture of a page wider than the column of this manual, as wide as two Cards and the arrows beside them need it.
      It shrinks as a whole to the width of its stage. In a window narrower than 20 rem nobody could read it. */
-  .example-stage:has(.demo-wide-page) {
+  .example-stage:has(:is(.demo-wide-page, .demo-page-on-phone)) {
     container-type: inline-size;
+  }
+
+  /* The surface of a real footer goes on below it, to the lower edge of the window. */
+  .example-stage .footer {
+    box-shadow: none;
+    clip-path: none;
+  }
+
+  /* What reaches to both edges of a window, such as a header, on a phone 392 px wide: as large as there, or a share of
+     it for what would be higher than a page of A4 (`--dbf-demo-share`), and smaller where the stage is narrower. */
+  .demo-page-on-phone {
+    --dbf-demo-width: calc(var(--spacing) * 98);
+    inline-size: var(--dbf-demo-width);
+    zoom: min(var(--dbf-demo-share, 1), tan(atan2(100cqi, var(--dbf-demo-width))));
+    /* The widths of small letters as they are, or its lines would break elsewhere than on a phone. */
+    text-rendering: geometricPrecision;
   }
 
   .demo-wide-page {
@@ -2261,10 +2380,14 @@
     }
   }
 
-  @media screen and (prefers-contrast: more) and (forced-colors: none) {
-    .demo-pointer.toggle-button:has(> :checked):not(:has(> :disabled))::after {
-      border-width: var(--dbf-border-control);
-      box-shadow: inset 0 0 0 var(--dbf-border-control) var(--dbf-color-role-on-selected);
+  @media screen and (forced-colors: none) {
+    .demo-pointer.toggle-button:has(> :checked):not(:has(> :disabled)) {
+      @variant more-contrast {
+        &::after {
+          border-width: var(--dbf-border-control);
+          box-shadow: inset 0 0 0 var(--dbf-border-control) var(--dbf-color-role-on-selected);
+        }
+      }
     }
   }
 
@@ -2564,21 +2687,67 @@
     );
   }
 
+  /* Pictures of windows are equally high. So they stand on one line at their lower edge, and a title that takes one line
+     less than its neighbor stays right above its picture. Four wide ones always stand in pairs: in one row they would be
+     smaller on a large screen than on a phone. */
+  .demo-columns:has(> .demo-column > picture > .window-picture) {
+    @apply items-end;
+
+    &:not(.demo-columns-of-phones):has(> .demo-column:nth-child(4)) {
+      --dbf-demo-column-least: min(100%, max(calc(var(--spacing) * 40), 50% - var(--spacing) * 6));
+    }
+  }
+
   /* The text column of a phone 320 px wide with room at its sides: there a navigation in a row folds under
      „Menü“. */
   .demo-column-phone {
     @apply w-70;
   }
 
+  /* On paper two of them stand side by side also between the wider margins of Firefox. */
+  .demo-columns:has(> .demo-column-phone) {
+    @apply print:gap-x-4;
+  }
+
   /* Whole windows of phones side by side, such as three pages of a case study (praxis/): in equal parts, at most as
      wide as the text column of a phone and never so narrow that nobody recognizes anything in them. So three of them
-     stand in one row on a tablet and on paper. */
-  .demo-columns-of-phones:has(> .demo-column > .slide-picture) {
+     stand in one row on a tablet and on paper. Two of them leave room in a wide figure, half of it on either side. */
+  .demo-columns-of-phones:has(> .demo-column > :is(.slide-picture, picture)) {
     --dbf-demo-column-least: min(100%, calc(var(--spacing) * 44));
-    @apply gap-x-6;
+    @apply justify-center gap-x-6;
 
     & > .demo-column {
       @apply max-w-70;
+    }
+  }
+
+  /* Corners of a window side by side, such as the column of an app with and without its names: as large as they are
+     there and no larger, 304 px. Where two of them have no room, as on a phone, they stand one below the other. */
+  .demo-columns-of-corners:has(> .demo-column > picture) {
+    --dbf-demo-column-least: min(100%, calc(var(--spacing) * 64));
+    @apply justify-center gap-x-6;
+
+    & > .demo-column {
+      @apply max-w-76;
+    }
+  }
+
+  /* Four of them, such as the steps of a form, stand in one row as soon as each is nearly as wide there as in a pair on
+     a phone (33 rem for all four), and always on paper, where two rows would be higher than a page. Else they stand in
+     pairs, by the same factor as the four sides above. */
+  .demo-columns-of-phones:has(> .demo-column:nth-child(4)) {
+    --dbf-demo-column-least: min(
+      50% - var(--spacing) * 2,
+      max(calc(var(--spacing) * 28), (var(--spacing) * 132 - 100%) * 999)
+    );
+    @apply gap-x-4;
+
+    @media print {
+      --dbf-demo-column-least: calc(var(--spacing) * 28);
+    }
+
+    & > .demo-column {
+      @apply max-w-50;
     }
   }
 
@@ -2848,14 +3017,15 @@
   }
 
   /* With more contrast the frame grows under a pointer too. */
-  @media (prefers-contrast: more) {
-    .card-raised.demo-pointer {
+  .card-raised.demo-pointer {
+    @variant more-contrast {
       outline: var(--dbf-border-control) solid var(--dbf-color-role-link);
       outline-offset: calc(-1 * var(--dbf-border-control));
     }
   }
 
-  .card-raised.demo-pointer .card-title a {
+  .card-raised.demo-pointer .card-title a,
+  .collection-title a.demo-pointer {
     @apply text-link-hover link-underline-hover;
   }
 
@@ -3019,8 +3189,13 @@
     }
 
     & figcaption {
-      @apply sm:col-span-2 mt-2 text-small text-text-muted;
+      @apply col-span-full mt-2 text-small text-text-muted;
     }
+  }
+
+  /* Five drawings and more stand in rows of three: in pairs they are higher than a window and than a page of A4. */
+  .construction-drawing:has(> .construction-drawing-item:nth-child(5)) {
+    @apply md:grid-cols-3 md:max-w-reading print:grid-cols-3 print:max-w-reading;
   }
 
   .construction-drawing-margin {

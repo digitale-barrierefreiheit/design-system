@@ -29,7 +29,7 @@ Ein Editor muss doppelt barrierefrei sein: Menschen mit Einschränkungen schreib
 - Für eine einzelne Zeile, etwa den Titel des Beitrags, nimmst du ein [Text Field](/komponenten/text-field).
 - Lange Dokumente, etwa eine Satzung oder ein Jahresbericht, entstehen in einem Textprogramm wie Word.
 - Braucht ein Programm viel mehr Buttons, gibt es das [Ribbon](/komponenten/ribbon).
-- In Apps gibt es keinen Rich Text Editor. Die Textfelder von Jetpack Compose und SwiftUI ändern nur, wie Text aussieht. Von echten Überschriften und Listen steht in ihren Anleitungen nichts (Google 2026, Apple 2026). Wer unterwegs an einem Beitrag schreibt, öffnet die Website im Browser.
+- In Apps für Android und iOS gibt es keinen Rich Text Editor. Die Textfelder von Jetpack Compose und SwiftUI ändern nur, wie Text aussieht. Von echten Überschriften und Listen steht in ihren Anleitungen nichts (Google 2026, Apple 2026). Wer unterwegs an einem Beitrag schreibt, öffnet die Website im Browser.
 
 ## Anatomie
 

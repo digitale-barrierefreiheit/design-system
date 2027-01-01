@@ -114,7 +114,7 @@ Im dunklen Modus sind die Titel fast weiß (Neutral 50) und die Symbole hellblau
 
 In den Kontrastmodi von Windows haben Titel und Symbol die Systemfarbe für Links, denn ein Klick darauf bewirkt etwas. Unter dem Zeiger steht um die Zeile ein Rahmen von 2&#8239;px in der Hervorhebungsfarbe.
 
-Hat jemand auf dem Gerät mehr Kontrast eingestellt, sind die Linien deutlicher (siehe [Farben mit mehr Kontrast](/marke/farben#mehr-kontrast)).
+Hat jemand mehr Kontrast eingestellt, sind die Linien deutlicher (siehe [Farben mit mehr Kontrast](/marke/farben#mehr-kontrast)).
 
 Auf Papier sind alle Bereiche offen, und die Symbole fehlen. Welche Browser das können, steht unter [Disclosure auf Papier](/komponenten/disclosure#dunkler-modus-kontrastmodi-und-druck).
 

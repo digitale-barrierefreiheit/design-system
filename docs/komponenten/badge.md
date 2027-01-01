@@ -24,7 +24,7 @@ Status: Entwurf. Regeln und Schnittstellen können sich noch ändern.
 - Der Normalfall bekommt kein Badge. Steht hinter jedem Termin eines, fällt „Abgesagt“ kaum noch auf.
 - Das Thema oder die Art eines Eintrags, etwa „Vortrag“ oder „online“, steht in der Zeile unter dem Namen, bei Datum und Ort.
 - Zum Anklicken ist ein Badge nicht da. Zum Filtern nimmst du [Toggle Buttons](/komponenten/toggle-button), und zu einer anderen Seite führt ein [Link](/komponenten/link).
-- Im Titel einer Seite steht kein Badge. Fällt ein Termin aus, sagt das auf seiner eigenen Seite eine [Notice](/komponenten/notice) in einem ganzen Satz.
+- Im Titel einer Seite steht kein Badge. Fällt ein Termin aus, sagt das auf seiner eigenen Seite eine [Notice](/komponenten/notice) in einem ganzen Satz. Das Badge steht dort hinter dem alten Tag.
 - Über einem Titel steht kein Badge, sondern höchstens eine [Dachzeile](/digital/bausteine#dachzeile-kicker).
 - Eine neue Funktion erklärst du mit einem [Callout](/komponenten/callout).
 - Ein Badge wirbt nicht. „Beliebt“ hilft kaum weiter, und „Schnell anmelden“ setzt Menschen unter Druck.
@@ -89,7 +89,7 @@ Dafür heben sich eckige Etiketten weniger von Cards und Feldern ab, die auch ec
 - Wofür die Zahl steht, sagt die Seite hinter dem Link gleich am Anfang in Worten: „3 neue Nachrichten“.
 - Wie viele Einträge es insgesamt gibt, steht nicht im Punkt, sondern im Text: „12 Termine“.
 - Ist nichts neu und nichts offen, fehlt der Punkt. Eine „0“ zeigt er nie.
-- Ein Punkt ohne Zahl sagt zu wenig. Den gibt es bei uns nicht.
+- Ein Punkt ohne Zahl sagt zu wenig. Es gibt ihn nur in der Spalte einer App im Browser, solange jemand die [Namen der Bereiche ausgeblendet](/layouts/app-im-browser#nur-symbole) hat. Dort nennt der Tooltip die Zahl.
 - Auf Websites steht immer die genaue Zahl. In der Navigationsleiste einer App ist dafür kein Platz: Dort steht ab 100 „99+“.
 
 Mit `.badge-count-quiet` ist der Punkt dunkelblau, im dunklen Modus weiß. Das passt, wenn mehrere Einträge fast immer eine Zahl tragen. Viele gelbe Punkte lenken ab, und keiner fällt mehr auf. Dafür sieht man eine neue Nachricht nicht so schnell. Eine Website nimmt für alle Zahlen dieselbe Farbe.
@@ -133,7 +133,7 @@ Ein Badge hat keine eigenen Zustände. Es bekommt keinen Fokus und ändert sich 
 
 Die blasse Fläche hinter einem Wort besteht zu 10&#8239;% aus der Farbe der Schrift, und der Hintergrund scheint durch. So passt sie überall. Ein Etikett in einer Statusfarbe hat dieselbe Fläche wie eine Notice dieser Art. Der gelbe Punkt ist in allen Modi gleich gelb.
 
-Wer auf dem Gerät mehr Kontrast eingestellt hat, sieht um Etiketten und Punkte einen dünnen Rahmen, ebenso auf Papier und in den Kontrastmodi von Windows. Bei `.badge-emphasis-in-frame` und `.badge-important` ist er immer doppelt so breit. In den Kontrastmodi gibt es keine Flächen. Dort haben auch gefüllte Etiketten und die in Statusfarben den breiten Rahmen.
+Wer mehr Kontrast eingestellt hat, sieht um Etiketten und Punkte einen dünnen Rahmen, ebenso auf Papier und in den Kontrastmodi von Windows. Bei `.badge-emphasis-in-frame` und `.badge-important` ist er immer doppelt so breit. In den Kontrastmodi gibt es keine Flächen. Dort haben auch gefüllte Etiketten und die in Statusfarben den breiten Rahmen.
 
 In den Kontrastmodi haben Schrift und Rahmen die Farbe von einfachem Text, auch in einem Link. In der Farbe eines Links sähe ein Wort mit Rahmen aus wie ein Button.
 

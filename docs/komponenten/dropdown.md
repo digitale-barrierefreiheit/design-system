@@ -277,7 +277,7 @@ Die Klassen liegen im Paket `@digitale-barrierefreiheit/css`. Für Beschriftung,
 | `data-size` | Breite in Zeichen: die Länge der längsten Möglichkeit plus 5 (siehe [Breite](#breite)) |
 | `value=""` | An der ersten Möglichkeit „Bitte wählen“: Sie zählt nicht als Antwort und steht in der Farbe für Nebentext. |
 | `disabled` | Nicht verfügbar. Immer mit einem Hilfetext, der sagt, warum. |
-| `.field-with-action` | Um ein Feld und den Button, der es anwendet: Beide stehen in einer Zeile. Ist sie zu schmal, steht der Button darunter. |
+| `.field-with-action` | Um ein Feld und den Button, der es anwendet: Beide stehen in einer Zeile. Ist sie zu schmal, steht der Button darunter. Nur ein runder Button, etwa der einer [Suche](/layouts/app-im-browser#suche), bleibt auch auf einem Smartphone daneben. |
 
 ```html
 <div class="field">
@@ -345,6 +345,7 @@ const {
   hint,
   error,
   optional = false,
+  asPageTitle = false,
   setting = false,
   disabled = false,
 } = defineProps<{
@@ -353,6 +354,7 @@ const {
   hint?: string
   error?: string
   optional?: boolean
+  asPageTitle?: boolean
   setting?: boolean
   disabled?: boolean
 }>()
@@ -366,7 +368,7 @@ const value = defineModel<string>({ default: '' })
 | `setting` | Prop | `boolean` | `false` | Macht das Dropdown zu einer [Einstellung](#einstellung): ohne „Bitte wählen“, ohne `aria-required` und ohne „(freiwillig)“. |
 | `v-model` | Model | `string` | `''` | Der Wert der gewählten Möglichkeit. Leer heißt: noch nichts gewählt. |
 
-`label`, `hint`, `error`, `optional` und `disabled` sind wie bei [`DbfTextField`](/komponenten/text-field#schnittstelle-vue-und-nuxt). Die Breite berechnet die Komponente aus der längsten Möglichkeit. Auf die Tabulatortaste reagiert die Komponente von selbst, ohne das Skript aus dem Abschnitt [Tabulatortaste](#tabulatortaste). Weitere Attribute wie `name` und `autocomplete` gibt die Komponente an das `<select>` weiter. Einen Prop `readonly` gibt es nicht: Eine Antwort, die feststeht, zeigst du als Text.
+`label`, `hint`, `error`, `optional`, `asPageTitle` und `disabled` sind wie bei [`DbfTextField`](/komponenten/text-field#schnittstelle-vue-und-nuxt). Die Breite berechnet die Komponente aus der längsten Möglichkeit. Auf die Tabulatortaste reagiert die Komponente von selbst, ohne das Skript aus dem Abschnitt [Tabulatortaste](#tabulatortaste). Weitere Attribute wie `name` und `autocomplete` gibt die Komponente an das `<select>` weiter. Einen Prop `readonly` gibt es nicht: Eine Antwort, die feststeht, zeigst du als Text.
 
 ## Schnittstelle: Jetpack Compose
 

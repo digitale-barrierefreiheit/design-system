@@ -93,29 +93,40 @@ test('on paper no caption sends people to a key or a click', async ({ page }) =>
 })
 
 for (const colorScheme of ['light', 'dark'] as const) {
-  test(`in a ${colorScheme} contrast theme every dark logo keeps the surface its caption names`, async ({
-    browser,
-  }) => {
+  test(`in a ${colorScheme} contrast theme every logo has the version for its surface`, async ({ browser }) => {
     // The dark logo was made for dark surfaces; in a light contrast theme the emphasis band behind it
     // turned white, the light grey of the ring vanished and the caption's contrast values were
-    // false (Review 1b). A stage whose surface belongs to the example keeps its colors. App
-    // symbols and profile pictures bring their own dark ground, which no theme changes.
+    // false (Review 1b). A stage whose surface belongs to the example keeps its colors, everywhere else
+    // the logo follows the theme. App symbols and profile pictures bring their own ground, which no theme changes.
     const context = await browser.newContext({ forcedColors: 'active', colorScheme })
     const page = await context.newPage()
-    let checked = 0
+    let kept = 0
+    let following = 0
     for (const route of ROUTES) {
       await page.goto(route)
-      const loose = await page
-        .locator('figure .example-stage img[src*="_dark."]:not([src*="app-icon"]):not([src*="avatar"])')
+      const logos = await page
+        .locator('.manual-logo img, figure .example-stage img[src*="/brand/logo/logo"]:is([src*="_dark."], [src*="_light."])')
         .evaluateAll((images) =>
-          images
-            .filter((image) => (image as HTMLImageElement).checkVisibility())
-            .map((image) => ({ src: image.getAttribute('src'), adjust: getComputedStyle(image).forcedColorAdjust })),
+          (images as HTMLImageElement[])
+            .filter((image) => image.checkVisibility())
+            .map((image) => ({
+              src: image.getAttribute('src')!,
+              version: /_(light|dark)\./.exec(image.currentSrc || image.src)?.[1],
+              stage: getComputedStyle(image).forcedColorAdjust === 'none' && image.closest('.example-stage')!.className,
+            })),
         )
-      for (const { src, adjust } of loose) expect(adjust, `${route}: ${src}`).toBe('none')
-      checked += loose.length
+      for (const { src, version, stage } of logos) {
+        if (stage) {
+          expect(version, `${route}: ${src}`).toBe(stage.includes('example-stage-light-mode') ? 'light' : 'dark')
+          kept += 1
+        } else {
+          expect(version, `${route}: ${src}`).toBe(colorScheme)
+          following += 1
+        }
+      }
     }
-    expect(checked).toBeGreaterThan(0)
+    expect(kept, 'logos on a surface that stays').toBeGreaterThan(0)
+    expect(following, 'logos that follow the theme').toBeGreaterThan(ROUTES.length)
     await context.close()
   })
 }

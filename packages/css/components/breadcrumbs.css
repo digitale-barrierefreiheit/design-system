@@ -9,6 +9,9 @@
  *
  * The symbol „Weiter“ stands between the steps and before the page itself, so that a line that wraps begins
  * with it and shows that it goes on. CSS draws it, and screen readers hear the numbered list instead.
+ *
+ * With very large text on a phone every step has a line of its own. There targets and gaps keep their least measures,
+ * or the way to a page would push its title out of the window.
  */
 @layer components {
   .breadcrumbs {
@@ -16,6 +19,7 @@
   }
 
   .breadcrumbs-list {
+    --dbf-breadcrumbs-target: var(--dbf-target-web);
     @apply flex flex-wrap gap-y-2 m-0 p-0 list-none;
 
     /* The room before the symbol belongs to the step before it, so that a new line begins with the symbol
@@ -33,13 +37,16 @@
       block-size: calc(var(--dbf-icon-scale-default) * 1em);
       mask-size: auto 100%;
       /* In the middle of the first line of a name that wraps. */
-      margin-block-start: calc((var(--dbf-target-web) - var(--dbf-icon-scale-default) * 1em) / 2);
+      margin-block-start: calc((max(var(--dbf-breadcrumbs-target), 1lh) - var(--dbf-icon-scale-default) * 1em) / 2);
     }
 
     /* In a window narrower than 20 rem every step has a line of its own, which begins with its symbol like
        every new line. Long words need the room, so the gap behind the symbol is smaller there: half of it is
        the padding of a step, and its focus ring needs the other half. */
     @variant max-narrow {
+      --dbf-breadcrumbs-target: var(--dbf-target-web-floor);
+      row-gap: var(--dbf-target-gap-floor);
+
       & > li:not(:last-child) {
         @apply me-0;
       }
@@ -57,11 +64,11 @@
        indicator off the letters; a negative margin keeps the words where they would stand without it. */
     & :is(a, [aria-current]) {
       @apply block;
-      padding-block: max(0px, (var(--dbf-target-web) - 1lh) / 2);
+      padding-block: max(0px, (var(--dbf-breadcrumbs-target) - 1lh) / 2);
     }
 
     & a {
-      @apply min-w-(--dbf-target-web) px-1 -mx-1;
+      @apply min-w-(--dbf-breadcrumbs-target) px-1 -mx-1;
     }
 
     & [aria-current] {

@@ -26,6 +26,7 @@ import {
   checkTooltip,
   checkTooltipChanges,
   checkTooltipInDialog,
+  checkTooltipWhilePageMoves,
   crossFaults,
   DOUBLE_CLICK,
   drawn,
@@ -74,6 +75,9 @@ test('a tooltip names a symbol for the pointer and for the keyboard', ({ page })
   checkTooltip(page))
 test('a tooltip follows its control and gives way to a click and to the Escape key', ({ page }) =>
   checkTooltipChanges(page))
+test('the name of what has the focus stays while the page moves under a resting pointer', ({
+  page,
+}) => checkTooltipWhilePageMoves(page))
 test('the Escape key closes a tooltip before the dialog around it', ({ page }) =>
   checkTooltipInDialog(page))
 test('a callout closes for good and gives the focus to what it explains', ({ page }) =>

@@ -1,5 +1,6 @@
 /**
- * Routes of all pages of the built manual, read from docs/.vitepress/dist.
+ * Routes of all pages of the built manual, read from docs/.vitepress/dist, and those of the sample pages,
+ * which are whole pages of a website and of an app and no pages of the manual.
  *
  * @module
  */
@@ -10,8 +11,11 @@ import { fileURLToPath } from 'node:url'
 /** Root of the built manual. */
 const DIST = fileURLToPath(new URL('../../docs/.vitepress/dist/', import.meta.url))
 
+/** Folder of the sample pages (docs/.vitepress/samples.ts). */
+const SAMPLES = 'muster'
+
 /**
- * Lists the routes of the HTML pages below a folder, also of pages that have moved.
+ * Lists the routes of the HTML pages below a folder, also of pages that have moved, without the sample pages.
  *
  * @param dir - Folder to search.
  * @returns Routes such as `/marke/farben`.
@@ -19,7 +23,7 @@ const DIST = fileURLToPath(new URL('../../docs/.vitepress/dist/', import.meta.ur
 function findRoutes(dir: string): string[] {
   return readdirSync(dir).flatMap((name) => {
     const path = join(dir, name)
-    if (statSync(path).isDirectory()) return name === 'assets' || name === 'brand' ? [] : findRoutes(path)
+    if (statSync(path).isDirectory()) return ['assets', 'brand', SAMPLES].includes(name) ? [] : findRoutes(path)
     if (!name.endsWith('.html') || name === '404.html') return []
     return ['/' + relative(DIST, path).replace(/(index)?\.html$/, '').replace(/\/$/, '')]
   })
@@ -42,3 +46,6 @@ export const MOVED = findRoutes(DIST).filter(hasMoved)
 
 /** All routes of the manual, without the addresses of pages that have moved. */
 export const ROUTES = findRoutes(DIST).filter((route) => !hasMoved(route))
+
+/** All sample pages: whole pages of a website and of an app, such as `/muster/termine`. */
+export const SAMPLE_ROUTES = findRoutes(join(DIST, SAMPLES))

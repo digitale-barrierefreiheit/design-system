@@ -55,6 +55,7 @@ Es gibt eine Form. Auch ein einzelner Fehler steht als Link in der Liste.
 | Abstand zwischen Titel und Liste | 8&#8239;px |
 | Links | mindestens 44&#8239;px hoch, 8&#8239;px voneinander entfernt |
 | Abstand zum ersten Feld | 32&#8239;px, wie zwischen zwei Feldern |
+| Abstand zum Titel der Seite in einem [Formular in Schritten](/layouts/formular-in-schritten) oder zur Dachzeile darüber | 48&#8239;px |
 
 In Fenstern unter 20&#8239;rem Breite, etwa auf einem Smartphone mit doppelter Textgröße, ist der Titel nur so groß wie der Text. Vor den Links fehlen dann die Punkte. So haben lange Wörter Platz.
 
@@ -98,6 +99,29 @@ Prüft der Server das Formular und schickt die Seite mit den Fehlern neu, bekomm
 
 Im `<form>` steht dafür in `action` immer eine Adresse ohne `#`. Fehlt `action`, nimmt der Browser die Adresse der Seite. Nach „Zum Inhalt springen“ endet diese Adresse mit `#` und einem Ziel, ohne JavaScript auch nach einem Link der Error Summary. Dann springt der Fokus zu diesem Ziel statt auf die Error Summary.
 
+Bei vielen Fehlern oder sehr großer Schrift ist eine Error Summary manchmal höher als das Fenster. Der Browser zeigt dann nur ihre Mitte, und ihr Titel ist nicht zu sehen. Dieses Skript scrollt zu ihrem Anfang:
+
+```js
+// Erst nach zwei Bildern hat jeder Browser den Fokus gesetzt.
+requestAnimationFrame(() => {
+  requestAnimationFrame(() => {
+    const summary = document.activeElement
+    if (!summary?.matches('.error-summary')) return
+    // Nach dem Neuladen und nach „Zurück“ bleibt die Seite,
+    // wo sie ist: Dort hat jemand schon gelesen.
+    const [visit] = performance.getEntriesByType('navigation')
+    if (visit?.type !== 'navigate') return
+    // Kommt das Skript spät an, hat jemand vielleicht schon
+    // weitergelesen. Auch dann bleibt die Seite, wo sie ist.
+    const [paint] = performance.getEntriesByType('paint')
+    if (performance.now() - paint?.startTime > 1000) return
+    const { top, bottom } = summary.getBoundingClientRect()
+    const isCutOff = top < 0 || bottom > innerHeight
+    if (isCutOff) summary.scrollIntoView()
+  })
+})
+```
+
 Prüft ein Skript das Formular im Browser, fügt es die Error Summary ein. Danach ruft es diese Funktion auf, die den Fokus zu ihr führt:
 
 ```js
@@ -108,7 +132,7 @@ function showErrorSummary(summary) {
 ```
 
 - In dieser Funktion ist `scrollIntoView()` nötig: In Safari&nbsp;27 bleibt die Seite sonst beim Button zum Absenden stehen. Die Error Summary hat dann den Fokus, ist aber nicht zu sehen.
-- Hat der Server die Error Summary geschickt, genügt `autofocus`. Ruf die Funktion dann nicht auf. Sonst scrollt Safari die Seite manchmal so weit, dass die Error Summary nicht mehr zu sehen ist.
+- Hat der Server die Error Summary geschickt, genügen `autofocus` und das erste Skript. Ruf die Funktion dann nicht auf. Sonst scrollt Safari die Seite manchmal so weit, dass die Error Summary nicht mehr zu sehen ist.
 
 ### Zum Feld springen
 
@@ -307,7 +331,7 @@ const {
 
 `errors` geht an die Error Summary und an die Felder. So stehen an beiden Stellen dieselben Worte.
 
-Bekommt die Komponente ein neues Objekt mit Fehlern, setzt sie den Fokus auf die Error Summary und scrollt zu ihr. Das gilt auch, wenn es dieselben Fehler sind wie vorher. Leg das Objekt deshalb bei jedem Abschicken neu an. Stehen die Fehler schon fest, wenn Nuxt die Seite auf dem Server erzeugt, bekommt die Error Summary `autofocus`.
+Bekommt die Komponente ein neues Objekt mit Fehlern, setzt sie den Fokus auf die Error Summary und scrollt zu ihr. Das gilt auch, wenn es dieselben Fehler sind wie vorher. Leg das Objekt deshalb bei jedem Abschicken neu an. Stehen die Fehler schon fest, wenn Nuxt die Seite auf dem Server erzeugt, bekommt die Error Summary `autofocus`. Ist sie dann höher als das Fenster, scrollt die Komponente zu ihrem Anfang.
 
 Den Titel der Seite änderst du selbst, in Nuxt mit `useHead()`:
 

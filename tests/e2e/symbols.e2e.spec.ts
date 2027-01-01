@@ -1,13 +1,15 @@
 /**
  * Symbols (docs/marke/symbole.md) in the built manual: names for assistive technology, the colors of
  * contrast themes, the reading direction, edges without a line, drawings without a hole, buttons that show only a
- * symbol as circles, and a compiled stylesheet without dropped rules.
+ * symbol as circles, the letter for bold in the language of the page, and a compiled stylesheet without
+ * dropped rules.
  *
  * @module
  */
 import { readFileSync, readdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { expect, test } from '@playwright/test'
+import { boldLetters, checkBoldLetter } from './bold-letter'
 import { setTextSize } from './reader-settings'
 import { checkSymbolEdges } from './symbol-edges'
 
@@ -35,11 +37,11 @@ test('a button with a symbol only is named by its hidden text; other symbols sta
   const buttons = (nodes as AXNode[]).filter((node) => node.role?.value === 'button').map((node) => node.name?.value)
   expect(buttons).toContain('Schließen')
   // The symbols in the tables stand next to their words and are hidden: the only images of the
-  // page are the logo and the six construction drawings, all of them named.
+  // page are the logo and the eight construction drawings, all of them named.
   const images = (nodes as AXNode[]).filter((node) => node.role?.value === 'image' && !node.ignored)
   expect(images.every((node) => node.name?.value)).toBe(true)
-  expect(images.filter((node) => node.name?.value?.includes('auf dem Raster'))).toHaveLength(6)
-  expect(images).toHaveLength(7)
+  expect(images.filter((node) => node.name?.value?.includes('auf dem Raster'))).toHaveLength(8)
+  expect(images).toHaveLength(9)
   // Drawn: every symbol has a shape and a size.
   const drawn = await page.locator('.icon').evaluateAll((icons) =>
     icons.map((icon) => {
@@ -65,7 +67,9 @@ for (const [width, textSize] of [
       await page.goto(route)
       await setTextSize(page, textSize)
       const shapes = await page.evaluate(() => {
-        const alone = [...document.querySelectorAll('main :is(.button, .button-secondary, .button-quiet)')].filter((button) => {
+        // In a Toolbar one keeps the shape of the actions beside it (toolbar.e2e.spec.ts).
+        const all = document.querySelectorAll('main :is(.button, .button-secondary, .button-quiet):not(.toolbar *)')
+        const alone = [...all].filter((button) => {
           const seen = button.cloneNode(true) as Element
           for (const hidden of seen.querySelectorAll('.visually-hidden')) hidden.remove()
           return !seen.textContent!.trim()
@@ -140,7 +144,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
         }
       }),
     )
-    expect(drawings).toHaveLength(6)
+    expect(drawings).toHaveLength(8)
     for (const { grid, square } of drawings) {
       expect(square.color).not.toBe(grid.color)
       expect(square.width).toBeGreaterThanOrEqual(3 * grid.width)
@@ -150,6 +154,13 @@ for (const colorScheme of ['light', 'dark'] as const) {
     await context.close()
   })
 }
+
+test('the symbol for bold is an F in German and a B in every other language', async ({ page }) => {
+  await checkBoldLetter(page)
+  await page.goto('/marke/symbole')
+  // In the list of all symbols, and in the picture of a bar in both languages.
+  expect(await boldLetters(page)).toEqual(['F', 'F', 'B'])
+})
 
 test('a symbol behind words is painted without a line at its edges, wherever it stands', ({ browser, baseURL }) =>
   checkSymbolEdges(browser, baseURL))

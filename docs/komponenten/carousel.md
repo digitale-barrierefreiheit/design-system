@@ -296,7 +296,7 @@ Statt der Bilder stehen Cards in derselben Liste. Alles andere bleibt gleich. Un
     <a href="/termine/kochkurs">Kochkurs für alle</a>
   </h3>
   <p>Wir kochen zusammen, auch mit wenig Erfahrung.</p>
-  <p>Freitag, 9. April, 18&#8239;Uhr</p>
+  <p>Freitag, 9.&nbsp;April, 18&#8239;Uhr</p>
 </li>
 ```
 

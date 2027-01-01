@@ -221,67 +221,67 @@
     @apply bg-background border-border-control;
   }
 
-  @media not ((prefers-contrast: more) or (forced-colors: active)) {
+  @media (forced-colors: none) {
     .toolbar-in-frame {
-      --dbf-toolbar-room: calc(var(--spacing) + var(--dbf-border-control));
-      /* Twice as far between two groups as between the words of one: without frames nothing but distance divides them. */
-      @apply gap-x-10 gap-y-3;
+      @variant standard-contrast {
+        --dbf-toolbar-room: calc(var(--spacing) + var(--dbf-border-control));
+        /* Twice as far between two groups as between the words of one: without frames nothing but distance divides them. */
+        @apply gap-x-10 gap-y-3;
 
-      /* Symbols stand closer together than words, so that three groups fit into a row on a phone. */
-      &:where(:has(> .toolbar-group > * > .visually-hidden)) {
-        @apply gap-x-6;
-      }
+        /* Symbols stand closer together than words, so that three groups fit into a row on a phone. */
+        &:where(:has(> .toolbar-group > * > .visually-hidden)) {
+          @apply gap-x-6;
+        }
 
-      & > .toolbar-group {
-        @apply gap-1;
+        & > .toolbar-group {
+          @apply gap-1;
 
-        /* Words that wrap begin one below the other, as in a quiet button: no frame holds them together. */
-        & > :is(.button-secondary, .toggle-button) {
-          @apply text-start border-transparent;
+          /* Words that wrap begin one below the other, as in a quiet button: no frame holds them together. */
+          & > :is(.button-secondary, .toggle-button) {
+            @apply text-start border-transparent;
 
-          & > .icon {
-            translate: none;
+            & > .icon {
+              translate: none;
+            }
+          }
+
+          /* Its ring is wider than the room beside it: what stands behind or below it would cover a part. */
+          & > .button-secondary:focus-visible {
+            @apply z-1;
           }
         }
 
-        /* Its ring is wider than the room beside it: what stands behind or below it would cover a part. */
-        & > .button-secondary:focus-visible {
-          @apply z-1;
+        /* What has no such padding of its own stands as far from the frame of the bar: a segmented button, whose frame would
+           run right beside it otherwise, and the number of chosen rows of a Data Table, which begins on the line of the
+           words. */
+        & > .segmented-button {
+          margin: calc(var(--dbf-target-gap-floor) / 2) var(--dbf-target-gap-floor);
         }
-      }
 
-      /* What has no such padding of its own stands as far from the frame of the bar: a segmented button, whose frame would
-         run right beside it otherwise, and the number of chosen rows of a Data Table, which begins on the line of the
-         words. */
-      & > .segmented-button {
-        margin: calc(var(--dbf-target-gap-floor) / 2) var(--dbf-target-gap-floor);
-      }
+        & > .data-table-chosen {
+          @apply content-center;
+          min-block-size: var(--dbf-target-web);
+          padding-inline: calc(var(--dbf-toolbar-word-room, var(--spacing) * 3.5) + var(--dbf-border-control));
+        }
 
-      & > .data-table-chosen {
-        @apply content-center;
-        min-block-size: var(--dbf-target-web);
-        padding-inline: calc(var(--dbf-toolbar-word-room, var(--spacing) * 3.5) + var(--dbf-border-control));
-      }
-    }
+        /* Without a frame the words alone say what is available. Usually their gray is as strong as the blue of the
+           others, and only its hue would tell them apart: so the blue is a step stronger here and the gray a step paler,
+           2.1 : 1 apart, in dark mode 2.7 : 1. On paper roles have other values, and these two would be white. */
+        @media screen {
+          --dbf-color-role-link: var(--dbf-color-role-action-hover);
+          --dbf-color-role-text-disabled: var(--dbf-color-role-selected-disabled);
+        }
 
-    /* Without a frame the words alone say what is available. Usually their gray is as strong as the blue of the others,
-       and only its hue would tell them apart: so the blue is a step stronger here and the gray a step paler, 2.1 : 1
-       apart, in dark mode 2.7 : 1. On paper roles have other values, and these two would be white. */
-    @media screen {
-      .toolbar-in-frame {
-        --dbf-color-role-link: var(--dbf-color-role-action-hover);
-        --dbf-color-role-text-disabled: var(--dbf-color-role-selected-disabled);
-      }
-    }
+        @media (hover: hover) {
+          & > .toolbar-group > .button-secondary:not([aria-disabled='true']):hover {
+            @apply border-link-hover;
+          }
 
-    @media (hover: hover) {
-      .toolbar-in-frame > .toolbar-group > .button-secondary:not([aria-disabled='true']):hover {
-        @apply border-link-hover;
-      }
-
-      /* As strong as that of a button beside it: nothing has to outdo a frame at rest. */
-      .toolbar-in-frame > .toolbar-group > .toggle-button:hover::after {
-        border-width: var(--dbf-border-control);
+          /* As strong as that of a button beside it: nothing has to outdo a frame at rest. */
+          & > .toolbar-group > .toggle-button:hover::after {
+            border-width: var(--dbf-border-control);
+          }
+        }
       }
     }
   }

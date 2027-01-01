@@ -8,20 +8,23 @@
  *   utility also holds its SVG in the custom property `--dbf-icon-<name>`, so that one box can draw
  *   two symbols as two layers of its mask, as a link into a protected area on another website
  *   does (D-070). The utilities hold plain declarations only, no nested selectors: components
- *   apply them to ::before and ::after, where a nested selector would compile to an empty `:is()`
+ *   apply them to ::before and ::after, where a nested selector would compile to an empty `:is()`.
+ *   Where a symbol has a drawing for a language, such as another letter, a rule for the elements that
+ *   name their language sets this property, and everything inside them inherits it
  * - packages/css/icons.css, too: one utility `<name>-shape` per mark that only controls draw, such as
  *   the check mark. It clips a box to the outline of the mark, so that the border of the box draws it:
  *   a border prints, contrast themes draw it in their colors, and no security policy for images can
  *   take the mark away, which alone says that a checkbox is checked
- * - packages/icons/svg/<name>.svg and packages/icons/icons.json: clean SVGs and their metadata for
- *   the component library and the apps
+ * - packages/icons/svg/<name>.svg, or <name>-<language>.svg for one language, and
+ *   packages/icons/icons.json: clean SVGs and their metadata for the component library and the apps
  * - LICENSES/tabler-icons.txt in both packages: the MIT notice of the library glyphs
  *
  * Library glyphs come from @tabler/icons (outline style, MIT; D-048), our own symbols
  * from icons/own/. Every symbol must follow the shared construction: 24-unit grid, stroke width 2,
  * round caps and joins, no fill, `currentColor`, no path in the margin of 2 units. The build stops
  * at the first symbol that does not. An exception names the decision that allows it: a symbol with
- * `"drawing": "solid"` is a filled shape, and a mark has a line of 3 units.
+ * `"drawing": "solid"` is a filled shape, one with `"drawing": "strong"` has lines of 3.5 units, and a
+ * mark has a line of 3 units.
  *
  * Usage: node scripts/build-icons.mjs [--check]
  * With --check nothing is written; the build fails if a generated file is out of date.
@@ -45,7 +48,7 @@ const svgDir = join(root, 'packages', 'icons', 'svg')
 /**
  * A symbol of the manifest.
  *
- * @typedef {{ name: string, source: string, de: string, mirror?: boolean, drawing?: 'solid', status?: 'proposed', decision?: string }} Icon
+ * @typedef {{ name: string, source: string, languages?: Record<string, string>, de: string, mirror?: boolean, drawing?: 'solid' | 'strong', status?: 'proposed', decision?: string }} Icon
  */
 
 /**
@@ -60,6 +63,7 @@ const LINE_ATTRIBUTES = ['fill="none"', 'stroke="currentColor"', 'stroke-linecap
 /** What the `<svg>` element holds, by the kind of drawing. */
 const DRAWINGS = {
   line: [...LINE_ATTRIBUTES, 'stroke-width="2"'],
+  strong: [...LINE_ATTRIBUTES, 'stroke-width="3.5"'],
   mark: [...LINE_ATTRIBUTES, 'stroke-width="3"'],
   solid: ['fill="currentColor"'],
 }
@@ -343,7 +347,7 @@ export function generateIcons() {
   const names = [...manifest.icons, ...manifest.marks].map((icon) => icon.name)
   const duplicates = names.filter((name, index) => names.indexOf(name) !== index)
   if (duplicates.length) throw new Error(`Each meaning has one symbol; duplicate names: ${duplicates.join(', ')}.`)
-  const sources = [...manifest.icons, ...manifest.marks].map((icon) => icon.source)
+  const sources = [...manifest.icons, ...manifest.marks].flatMap((icon) => [icon.source, ...Object.values(icon.languages ?? {})])
   const reused = sources.filter((source, index) => sources.indexOf(source) !== index)
   if (reused.length) throw new Error(`Each symbol has one meaning; glyphs used twice: ${reused.join(', ')}.`)
   const unfounded = [...manifest.icons.filter((icon) => icon.drawing), ...manifest.marks].filter((icon) => !icon.decision)
@@ -369,16 +373,41 @@ export function generateIcons() {
  */
 @source inline("icon-{${manifest.icons.filter((icon) => !icon.status).map((icon) => icon.name).join(',')}}");
 `
+  /**
+   * Reads and checks a drawing and writes its file for the component library and the apps.
+   *
+   * @param {Icon} icon - The symbol.
+   * @param {string} [language] - The language for which it is drawn; without one, the drawing for all others.
+   * @returns {string} The SVG.
+   */
+  const draw = (icon, language) => {
+    const name = language ? `${icon.name}-${language}` : icon.name
+    const svg = normalize(loadSource(language ? icon.languages[language] : icon.source), name, icon.drawing)
+    checkMargin(svg, name, icon.drawing === 'solid' ? 1 : undefined)
+    files.set(`packages/icons/svg/${name}.svg`, `${svg}\n`)
+    return svg
+  }
   const metadata = []
   for (const icon of manifest.icons) {
-    const svg = normalize(loadSource(icon.source), icon.name, icon.drawing)
-    checkMargin(svg, icon.name, icon.drawing === 'solid' ? 1 : undefined)
-    files.set(`packages/icons/svg/${icon.name}.svg`, `${svg}\n`)
+    const svg = draw(icon)
+    const languages = Object.entries(icon.languages ?? {}).map(([language, source]) => ({ language, source, svg: draw(icon, language) }))
     const exception = icon.drawing ? { drawing: icon.drawing, decision: icon.decision } : {}
     const proposal = icon.status ? { status: icon.status, decision: icon.decision } : {}
-    metadata.push({ name: icon.name, de: icon.de, mirror: Boolean(icon.mirror), source: icon.source, ...exception, ...proposal, svg })
+    const forLanguages = languages.length ? { languages: Object.fromEntries(languages.map(({ language, ...drawing }) => [language, drawing])) } : {}
+    metadata.push({ name: icon.name, de: icon.de, mirror: Boolean(icon.mirror), source: icon.source, ...exception, ...proposal, svg, ...forLanguages })
     const note = icon.status ? ` – proposed (${icon.decision}), not decided: it may still change` : ''
-    css += `\n/* ${icon.de} (${icon.source})${note} */\n@utility icon-${icon.name} {\n  --dbf-icon-${icon.name}: ${dataUri(svg)};\n  mask-image: var(--dbf-icon-${icon.name}), linear-gradient(transparent, transparent);\n`
+    const property = `--dbf-icon-${icon.name}`
+    if (languages.length) {
+      // No selector for a language in the utility: on ::before and ::after it would be dropped.
+      const rule = (selector, drawing) => `  ${selector} {\n    ${property}: ${dataUri(drawing)};\n  }\n`
+      css += `\n/* ${icon.de}: every element that names its language sets the drawing for all symbols inside it. */\n@layer base {\n`
+      css += [rule(':is(:root, [lang])', svg), ...languages.map(({ language, svg: drawing }) => rule(`:is(:root, [lang]):lang(${language})`, drawing))].join('\n')
+      css += '}\n'
+    }
+    const names = [icon.source, ...languages.map(({ language, source }) => `${source} in „${language}“`)].join(', ')
+    css += `\n/* ${icon.de} (${names})${note} */\n@utility icon-${icon.name} {\n`
+    if (!languages.length) css += `  ${property}: ${dataUri(svg)};\n`
+    css += `  mask-image: var(${property}), linear-gradient(transparent, transparent);\n`
     // A plain declaration, not a nested selector: it must also work on ::before and ::after.
     if (icon.mirror) css += `\n  /* Points the way: mirrored in right-to-left text (base.css). */\n  scale: var(--dbf-reading-direction, 1) 1;\n`
     css += '}\n'

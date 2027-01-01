@@ -13,7 +13,7 @@
  * where they fall between two pixels (WebKit, InlineBoxPainter::paintMask). The layer is a transparent
  * gradient, not `none`: with that, Firefox draws no symbol at all.
  */
-@source inline("icon-{close,search,menu,back,forward,expand,collapse,branch-closed,branch-open,external,protected,download,print,home,delete,undo,redo,heading,subheading,bold,link,list,list-numbered,mail,phone,location,date,accessibility,braille,captions,audio-description,sign-language,keyboard,text-size,contrast,color-scheme-light,color-scheme-device,color-scheme-dark,status-error,status-warning,status-info,status-success,status-important}");
+@source inline("icon-{close,search,menu,back,forward,expand,collapse,branch-closed,branch-open,external,protected,download,print,home,delete,undo,redo,heading,subheading,bold,link,list,list-numbered,mail,phone,location,date,time,settings,overview,inspection,defect,report,template,column-narrow,column-wide,accessibility,braille,captions,audio-description,sign-language,keyboard,text-size,contrast,color-scheme-light,color-scheme-device,color-scheme-dark,status-error,status-warning,status-info,status-success,status-important}");
 
 /* Schließen (tabler:x) */
 @utility icon-close {
@@ -165,9 +165,19 @@
   mask-image: var(--dbf-icon-subheading), linear-gradient(transparent, transparent);
 }
 
-/* Fett (tabler:bold) */
+/* Fett: every element that names its language sets the drawing for all symbols inside it. */
+@layer base {
+  :is(:root, [lang]) {
+    --dbf-icon-bold: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 12V5h5a3.5 3.5 0 0 1 0 7H8v7.5h5.5a3.75 3.75 0 0 0 0-7.5'/%3E%3C/svg%3E");
+  }
+
+  :is(:root, [lang]):lang(de) {
+    --dbf-icon-bold: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 5H8v14.5M8 12h7.5'/%3E%3C/svg%3E");
+  }
+}
+
+/* Fett (own:bold, own:bold-de in „de“) */
 @utility icon-bold {
-  --dbf-icon-bold: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 5h6a3.5 3.5 0 0 1 0 7h-6l0 -7'/%3E%3Cpath d='M13 12h1a3.5 3.5 0 0 1 0 7h-7v-7'/%3E%3C/svg%3E");
   mask-image: var(--dbf-icon-bold), linear-gradient(transparent, transparent);
 }
 
@@ -214,6 +224,66 @@
 @utility icon-date {
   --dbf-icon-date: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12'/%3E%3Cpath d='M16 3v4'/%3E%3Cpath d='M8 3v4'/%3E%3Cpath d='M4 11h16'/%3E%3C/svg%3E");
   mask-image: var(--dbf-icon-date), linear-gradient(transparent, transparent);
+}
+
+/* Uhrzeit (tabler:clock) */
+@utility icon-time {
+  --dbf-icon-time: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0'/%3E%3Cpath d='M12 7v5l3 3'/%3E%3C/svg%3E");
+  mask-image: var(--dbf-icon-time), linear-gradient(transparent, transparent);
+}
+
+/* Einstellungen (tabler:settings) */
+@utility icon-settings {
+  --dbf-icon-settings: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065'/%3E%3Cpath d='M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0'/%3E%3C/svg%3E");
+  mask-image: var(--dbf-icon-settings), linear-gradient(transparent, transparent);
+}
+
+/* Übersicht (tabler:layout-dashboard) */
+@utility icon-overview {
+  --dbf-icon-overview: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 4h4a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-6a1 1 0 0 1 1 -1'/%3E%3Cpath d='M5 16h4a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-2a1 1 0 0 1 1 -1'/%3E%3Cpath d='M15 12h4a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-6a1 1 0 0 1 1 -1'/%3E%3Cpath d='M15 4h4a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-2a1 1 0 0 1 1 -1'/%3E%3C/svg%3E");
+  mask-image: var(--dbf-icon-overview), linear-gradient(transparent, transparent);
+}
+
+/* Prüfung (tabler:checklist) */
+@utility icon-inspection {
+  --dbf-icon-inspection: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9.615 20h-2.615a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v8'/%3E%3Cpath d='M14 19l2 2l4 -4'/%3E%3Cpath d='M9 8h4'/%3E%3Cpath d='M9 12h2'/%3E%3C/svg%3E");
+  mask-image: var(--dbf-icon-inspection), linear-gradient(transparent, transparent);
+}
+
+/* Mangel (tabler:flag) */
+@utility icon-defect {
+  --dbf-icon-defect: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 5a5 5 0 0 1 7 0a5 5 0 0 0 7 0v9a5 5 0 0 1 -7 0a5 5 0 0 0 -7 0v-9'/%3E%3Cpath d='M5 21v-7'/%3E%3C/svg%3E");
+  mask-image: var(--dbf-icon-defect), linear-gradient(transparent, transparent);
+}
+
+/* Bericht (tabler:notes) */
+@utility icon-report {
+  --dbf-icon-report: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 5a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2l0 -14'/%3E%3Cpath d='M9 7l6 0'/%3E%3Cpath d='M9 11l6 0'/%3E%3Cpath d='M9 15l4 0'/%3E%3C/svg%3E");
+  mask-image: var(--dbf-icon-report), linear-gradient(transparent, transparent);
+}
+
+/* Vorlage (tabler:template) */
+@utility icon-template {
+  --dbf-icon-template: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 5a1 1 0 0 1 1 -1h14a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-14a1 1 0 0 1 -1 -1l0 -2'/%3E%3Cpath d='M4 13a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -6'/%3E%3Cpath d='M14 12l6 0'/%3E%3Cpath d='M14 16l6 0'/%3E%3Cpath d='M14 20l6 0'/%3E%3C/svg%3E");
+  mask-image: var(--dbf-icon-template), linear-gradient(transparent, transparent);
+}
+
+/* Spalte verkleinern (tabler:layout-sidebar-left-collapse) */
+@utility icon-column-narrow {
+  --dbf-icon-column-narrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2l0 -12'/%3E%3Cpath d='M9 4v16'/%3E%3Cpath d='M15 10l-2 2l2 2'/%3E%3C/svg%3E");
+  mask-image: var(--dbf-icon-column-narrow), linear-gradient(transparent, transparent);
+
+  /* Points the way: mirrored in right-to-left text (base.css). */
+  scale: var(--dbf-reading-direction, 1) 1;
+}
+
+/* Spalte vergrößern (tabler:layout-sidebar-left-expand) */
+@utility icon-column-wide {
+  --dbf-icon-column-wide: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2l0 -12'/%3E%3Cpath d='M9 4v16'/%3E%3Cpath d='M14 10l2 2l-2 2'/%3E%3C/svg%3E");
+  mask-image: var(--dbf-icon-column-wide), linear-gradient(transparent, transparent);
+
+  /* Points the way: mirrored in right-to-left text (base.css). */
+  scale: var(--dbf-reading-direction, 1) 1;
 }
 
 /* Barrierefreiheit (tabler:accessible) */

@@ -96,6 +96,8 @@ Ein Link im Satz ist so groß wie seine Wörter. Steht ein Link für sich, muss 
 
 In diesem Handbuch bekommt jede Aufzählung in Markdown, deren Einträge nur je ein Link sind, die Klasse `.link-list` von selbst.
 
+Ein einziger Link, der für sich steht, etwa in einem Formular oder unter einem Bild, braucht keine Liste. Das Element um ihn herum bekommt die Klasse `.record-link`. Dann ist er genauso leicht zu treffen, und die Abstände zum Text bleiben gleich.
+
 ### Auf Bändern und in Notices {#auf-bandern-und-in-meldungen}
 
 Die Bänder und die [Notices](/komponenten/notice) setzen die Farbrollen neu, auch die Linkfarbe. Auf dem ruhigen Band und in Notices wird ein Link im hellen Modus dunkler (Blau 800, unter dem Mauszeiger Blau 900), im dunklen Modus bleibt er hellblau (Blau 300, unter dem Mauszeiger weiß). Auf dem betonten Band ist er weiß. Du musst dafür nichts tun. Wie Links auf den Bändern aussehen, zeigt das [Beispiel auf der Seite Farben](/marke/farben#beispiel-text-auf-den-beiden-bandern).
@@ -123,7 +125,7 @@ Die Stärke der Unterstreichung ist in rem angegeben, ihr Abstand zur Grundlinie
 | Normal | Schrift in der Linkfarbe (`blue-700` hell, `blue-300` dunkel), 1&#8239;px unterstrichen |
 | Zeiger darüber | Schrift eine Stufe dunkler (hell, `blue-800`, auf dem ruhigen Band und in Notices `blue-900`) oder weiß (dunkel), 2&#8239;px unterstrichen; auf dem betonten Band bleibt sie weiß. Nur bei Geräten mit Maus. |
 | Fokus | Der Fokusrahmen wie bei allen Bedienelementen: eine dunkle Linie mit gelbem Saum. Um einen Link im Text ist er seitlich schmaler und unten kräftiger, und er ersetzt die Unterstreichung. Nur um einen Link im Text ist im dunklen Modus die Linie gelb und der Saum dunkel. |
-| Besucht | Im Text und in Linklisten ein gedämpftes Blau, gleich hell wie ein noch nicht besuchter Link: Blau 700 gedämpft, im dunklen Modus Blau 300 gedämpft, auf dem ruhigen Band und in Notices Blau 800 gedämpft; auf dem betonten Band und in betonten Cards bleibt er weiß. Navigation, Aufrufe, Buttons und die Titel von Cards zeigen keinen besuchten Zustand. In den Kontrastmodi von Windows wie ein noch nicht besuchter Link. Auch die Namen von [Tabs](/komponenten/tabs) und die Links einer [Pagination](/komponenten/pagination) sehen nach dem Besuch aus wie vorher. |
+| Besucht | Im Text, in Linklisten und in den Titeln einer [Collection](/komponenten/collection) ein gedämpftes Blau, gleich hell wie ein noch nicht besuchter Link: Blau 700 gedämpft, im dunklen Modus Blau 300 gedämpft, auf dem ruhigen Band und in Notices Blau 800 gedämpft; auf dem betonten Band und in betonten Cards bleibt er weiß. Navigation, Aufrufe, Buttons und die Titel von Cards zeigen keinen besuchten Zustand. In den Kontrastmodi von Windows wie ein noch nicht besuchter Link. Auch die Namen von [Tabs](/komponenten/tabs) und die Links einer [Pagination](/komponenten/pagination) sehen nach dem Besuch aus wie vorher. |
 | Nicht verfügbar | Gibt es nicht. Ein Link, der nirgendwohin führt, gehört nicht auf die Seite. Gibt es ein Ziel noch nicht, steht sein Name als Text auf der Seite, mit dem Grund: „Die Tagesordnung kommt mit der Einladung, spätestens zwei Wochen vor der Versammlung.“ |
 | Schreibgeschützt | Gibt es nicht. Ein Link ändert nichts, er führt nur zu seinem Ziel. |
 

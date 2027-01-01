@@ -62,13 +62,14 @@ Für den [Callout](/komponenten/callout) gelten drei Ausnahmen. Er besteht aus e
 
 Der Ring ist das größte und bekannteste Motiv. Seine Aufgabe ist Rahmen und Hervorhebung: Er markiert eine Fläche als besonders, ohne sie zu füllen.
 
-Im System steckt er schon an fünf Stellen:
+Im System steckt er schon an sechs Stellen:
 
 - Auf dem betonten Band (`.band-emphasis`) ragt oben rechts ein großer Bogen des äußeren Rings herein. Er ist nur wenig heller als das Band. Sichtbar wird er erst, wenn das Band mindestens 48&#8239;rem breit ist, bei normaler Schriftgröße also 768&#8239;px. Der Text im Band endet dann vor dem Bogen; der Bogen liegt nie hinter Schrift.
 - Auf der Startseite dieses Handbuchs steht auf breiten Bildschirmen ein blasser Ring neben der Überschrift, angeschnitten vom Rand des Fensters.
 - Als Ladezeichen dreht sich der äußere Ring in einem [Button, der gerade arbeitet](/komponenten/button#ladt), und neben einem Satz, [während Inhalte laden](/komponenten/progress#ladezeichen). Er dreht sich höchstens fünf Sekunden lang und nur, wenn im System nicht „Bewegung reduzieren“ eingestellt ist.
 - Steht auf einer Seite ein einzelnes [Ziel](/komponenten/progress#ziel-mit-ring) im Mittelpunkt, etwa für Spenden, kann der äußere Ring es zeigen: Seine Segmente füllen sich.
 - Auf [Folien](/digital/praesentationen#alle-layouts-auf-einen-blick) steht der äußere Ring normalerweise groß auf der Titelfolie, bei jedem neuen Teil und bei Zitaten. Schrift liegt auch dort nie auf seinen Segmenten.
+- Eine Landingpage über den Verein selbst kann [mit dem Ring beginnen](/layouts/landingpage#mit-ring). In einem breiten Fenster ragt er dort neben Titel und Aufruf vom Rand her auf eine dunkle Fläche.
 
 <figure class="example"><div class="example-stage"><div class="band band-emphasis"><div class="section page-content stack"><p class="kicker">Mitmachen</p><p class="lead">Werde Mitglied und hilf mit, digitale Barrieren abzubauen.</p></div></div></div><figcaption class="example-caption">Betontes Band. Ist es breit genug, ragt ein Bogen des Rings als Schmuck in die Ecke.<span class="example-in-contrast-theme"> Im Kontrastmodus entfallen Fläche und Bogen.</span><span class="example-on-paper"> Auf Papier wird das Band weiß, ohne Bogen.</span></figcaption></figure>
 
@@ -224,10 +225,10 @@ Im Logo führt der Ring vom blauen Fuß unten links über Grau zum gelben Segmen
 
 Im System zeigt der Streifen unter Kennzahlen diese vier Stufen.
 
-<figure class="example"><div class="example-stage"><ul class="key-figures"><li class="key-figure"><p class="key-figure-value">9</p><p class="key-figure-label">Segmente im äußeren Ring des Logos</p><p class="key-figure-source">Quelle: Logo-Datei logo_light.svg</p></li><li class="key-figure"><p class="key-figure-value">3</p><p class="key-figure-label">Punkte auf der Armbinde</p><p class="key-figure-source">Quelle: Logo-Datei logo_light.svg</p></li></ul></div><figcaption class="example-caption">Kennzahlen mit dem Streifen in vier Stufen. Jede Zahl nennt ihre Quelle.</figcaption></figure>
+<figure class="example"><div class="example-stage"><ul class="key-figures" role="list"><li class="key-figure"><p class="key-figure-value">9</p><p class="key-figure-label">Segmente im äußeren Ring des Logos</p><p class="key-figure-source">Quelle: Logo-Datei logo_light.svg</p></li><li class="key-figure"><p class="key-figure-value">3</p><p class="key-figure-label">Punkte auf der Armbinde</p><p class="key-figure-source">Quelle: Logo-Datei logo_light.svg</p></li></ul></div><figcaption class="example-caption">Kennzahlen mit dem Streifen in vier Stufen. Jede Zahl nennt ihre Quelle.</figcaption></figure>
 
 ```html
-<ul class="key-figures">
+<ul class="key-figures" role="list">
   <li class="key-figure">
     <p class="key-figure-value">9</p>
     <p class="key-figure-label">

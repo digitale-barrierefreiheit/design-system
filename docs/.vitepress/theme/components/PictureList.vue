@@ -28,6 +28,7 @@ const pictures = data.filter((picture) => picture.group === group)
         alt,
         shows,
         for: use,
+        opening,
         compared,
         checked,
         image,
@@ -59,6 +60,18 @@ const pictures = data.filter((picture) => picture.group === group)
         <div v-if="shows">
           <dt>Außerdem zu sehen</dt>
           <dd>{{ shows }}</dd>
+        </div>
+        <div v-if="group">
+          <dt>Landingpage</dt>
+          <dd v-if="!opening">Für den Anfang einer Landingpage ist diese Zeichnung zu breit.</dd>
+          <dd v-else>
+            <template v-if="opening.position"
+              >Ausschnitt <code>object-position: {{ opening.position }}</code></template
+            ><template v-if="opening.position && opening.ground">, </template
+            ><template v-if="opening.ground"
+              >Hintergrund <code>--dbf-color-{{ opening.ground }}</code></template
+            >
+          </dd>
         </div>
         <div v-if="compared">
           <dt>Prüfung</dt>

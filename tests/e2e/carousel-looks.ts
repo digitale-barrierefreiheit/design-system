@@ -405,7 +405,8 @@ export async function checkLargeCarousel(page: Page): Promise<void> {
     await openCarousel(page, html, { setting })
     const carousel = page.locator('.carousel')
     for (const width of [320, 390, 768, 1280]) {
-      await page.setViewportSize({ width, height: 900 })
+      // High enough for a Card whose text still stands in the typeface before ours, which takes more lines
+      await page.setViewportSize({ width, height: 1200 })
       await untilAt(carousel, 1, of, inView)
       const at = await parts(carousel)
       checkArrowsAndDots(at, `${what} at ${width} px and 200 % text`, 2)

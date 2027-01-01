@@ -64,7 +64,7 @@ Zwei weitere Dateien gelten für Menschen, die mehr Kontrast eingestellt haben: 
 
 <ul class="swatches"><li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-role-action)"></div><div class="swatch-text"><p><strong>Aktion</strong></p><p><code class="token-name"><span>--dbf-color-role-</span><span>action</span></code></p><p>Hell: <code>blue-700</code></p><p>Dunkel: <code>blue-300</code></p></div></li><li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-role-surface-calm)"></div><div class="swatch-text"><p><strong>Ruhiges Band</strong></p><p><code class="token-name"><span>--dbf-color-role-</span><span>surface-calm</span></code></p><p>Hell: <code>blue-75</code></p><p>Dunkel: <code>neutral-900</code></p></div></li><li class="swatch"><div class="swatch-color" style="background: var(--dbf-color-role-surface-emphasis)"></div><div class="swatch-text"><p><strong>Betontes Band</strong></p><p><code class="token-name"><span>--dbf-color-role-</span><span>surface-emphasis</span></code></p><p>Hell: <code>blue-800</code></p><p>Dunkel: <code>blue-900</code></p></div></li></ul>
 
-Diese Felder zeigen die Rollen im Modus, in dem du diese Seite gerade siehst. Wählst du oben auf der Seite einen anderen Modus, ändern sich auch die Farben der Felder. Ohne JavaScript folgen sie der Einstellung deines Geräts. Hast du auf deinem Gerät mehr Kontrast eingestellt, zeigen „Aktion“ und „Betontes Band“ andere Farben als die, die hier stehen. Bei „Betontes Band“ gilt das nur im hellen Modus. Auf Papier sind alle drei Felder weiß.
+Diese Felder zeigen die Rollen im Modus, in dem du diese Seite gerade siehst. Wählst du oben auf der Seite einen anderen Modus, ändern sich auch die Farben der Felder. Ohne JavaScript folgen sie der Einstellung deines Geräts. Hast du mehr Kontrast eingestellt, zeigen „Aktion“ und „Betontes Band“ andere Farben als die, die hier stehen. Bei „Betontes Band“ gilt das nur im hellen Modus. Auf Papier sind alle drei Felder weiß.
 
 ## Der Generator
 
@@ -124,7 +124,7 @@ Jedes Token wird zu einer CSS-Variable mit dem Präfix `--dbf-` und dem Pfad des
 
 Der dunkle Modus gilt nur für Bildschirme. Ein Ausdruck ist deshalb immer hell, auch wenn das Gerät oder die Seite gerade dunkel eingestellt ist.
 
-Ein Umschalter auf deiner Website kann das Attribut `data-dbf-color-scheme` am Element `html` setzen. Mit `light` oder `dark` gilt dann dieser Modus statt der Einstellung des Geräts (siehe [Umschalter für den hellen und dunklen Modus](/marke/farben#schalter-fur-den-hellen-und-dunklen-modus)). Ersetzt ein [Kontrastmodus](/marke/farben#erzwungene-farben-und-hoher-kontrast) die Farben, etwa ein Kontrastdesign von Windows, entscheidet er allein zwischen hell und dunkel.
+Ein Umschalter auf deiner Website kann das Attribut `data-dbf-color-scheme` am Element `html` setzen. Mit `light` oder `dark` gilt dann dieser Modus statt der Einstellung des Geräts (siehe [Umschalter für den hellen und dunklen Modus](/komponenten/header#umschalter-fur-den-hellen-und-dunklen-modus)). Ersetzt ein [Kontrastmodus](/marke/farben#erzwungene-farben-und-hoher-kontrast) die Farben, etwa ein Kontrastdesign von Windows, entscheidet er allein zwischen hell und dunkel.
 
 ### Tailwind-Theme
 
@@ -194,7 +194,7 @@ public enum DbfTokens {
 
 ### Mehr Kontrast
 
-Viele Rollen haben eine zweite Farbe für Menschen, die auf ihrem Gerät oder in einer App mehr Kontrast eingestellt haben. Welche Rollen das sind, steht unter [Farben mit mehr Kontrast](/marke/farben#mehr-kontrast).
+Viele Rollen haben eine zweite Farbe für Menschen, die mehr Kontrast eingestellt haben: auf ihrem Gerät, auf der Website oder in einer App. Welche Rollen das sind, steht unter [Farben mit mehr Kontrast](/marke/farben#mehr-kontrast).
 
 Auf Websites musst du nichts tun, wenn du die Farbrollen nutzt. `tokens.css` setzt sie neu, sobald auf dem Gerät mehr Kontrast eingestellt ist:
 
@@ -207,7 +207,7 @@ Auf Websites musst du nichts tun, wenn du die Farbrollen nutzt. `tokens.css` set
 }
 ```
 
-Für den dunklen Modus enthält `tokens.css` weitere Regeln. Sie machen die Farben heller, nur die Flächen der Notices werden dunkler.
+Dasselbe gilt, wenn am Element `html` das Attribut `data-dbf-contrast="more"` steht. Der [Button „Mehr Kontrast“](/komponenten/header#mehr-kontrast) setzt es. Für den dunklen Modus enthält `tokens.css` weitere Regeln. Sie machen die Farben heller, nur die Flächen der Notices werden dunkler.
 
 Eine eigene Regel schreibst du nur, wenn sich mehr ändern soll als eine Farbe, etwa die Breite einer Linie. Dafür gibt es im CSS-Paket die Variante `more-contrast:`. Sie wirkt auch auf Papier. Eine Regel, die nur am Bildschirm gelten soll, schreibst du deshalb in `@media screen`. Auch in den meisten Kontrastmodi von Windows wirkt die Variante.
 

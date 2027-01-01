@@ -49,35 +49,41 @@ describe('what no licence covers', () => {
       'the symbol "Wichtig", and the lines that the CSS draws around a callout and beside a quotation',
     )
     expect(licence).toContain(
-      'only as part of the package and only in the four components that packages/css/LICENSE.md names',
+      'only as part of the package and only in the five places that packages/css/LICENSE.md names',
     )
     const css = read('packages/css/LICENSE.md')
     expect(css).toContain(
-      'in four components: the emphasis band (`.band-emphasis`), the loading button (`.button[aria-busy]`), the loading sign (`.loading`) and the ring of a goal (`.goal-ring`)',
+      'in five places: the emphasis band (`.band-emphasis`), the opening of a page (`.opening-with-ring`), the loading button (`.button[aria-busy]`), the loading sign (`.loading`) and the ring of a goal (`.goal-ring`)',
     )
-    // Everybody may show a goal with the ring, but nobody a collection that looks like one of the association.
-    expect(css).toContain('If you collect money with such a goal, say whose collection it is.')
-    expect(read('docs/lizenzen.md')).toContain(
-      'Sammelst du mit so einem Ziel Geld, schreib dazu, wer es sammelt.',
+    // Everybody may open a page or show a goal with the ring, but nobody's page or collection may look like one of
+    // the association.
+    expect(css).toContain(
+      'If a page begins with the ring, your own name or logo stands above it. If you collect money with such a goal, say whose collection it is.',
     )
+    const page = read('docs/lizenzen.md')
+    expect(page).toContain(
+      'Beginnt deine Seite mit dem Ring, steht darüber dein eigener Name oder dein Logo. Sammelst du mit einem Ziel Geld, schreib dazu, wer es sammelt.',
+    )
+    for (const place of ['band-emphasis', 'opening-with-ring', 'loading', 'goal-ring'])
+      expect(page).toContain(`(\`.${place}\`)`)
   })
 
   it('every class of the package that shows the ring has its place in the licence', () => {
-    const styles = ['bricks/layout', 'components/button', 'components/progress']
+    const styles = ['bricks/layout', 'bricks/page', 'components/button', 'components/progress']
     const shown = readdirSync(new URL('../../packages/css/', import.meta.url), { recursive: true })
       .map(String)
       .filter((file) => file.endsWith('.css') && !file.startsWith('node_modules'))
       .filter((file) => /@apply[^;]*\bmotif-ring-outer\b/.test(read(`packages/css/${file}`)))
     expect(shown.sort()).toEqual(styles.map((name) => `${name}.css`))
     // The class whose rule holds each of them, also inside a rule for a pseudo-element.
-    const progress = readFileSync(
-      new URL('../../packages/css/components/progress.css', import.meta.url),
-      'utf8',
-    )
-    const rings = [...progress.matchAll(/@apply[^;]*\bmotif-ring-outer\b/g)].map(({ index }) =>
-      [...progress.slice(0, index).matchAll(/^ {2}(\.[a-z-]+)/gm)].map(([, name]) => name).at(-1),
-    )
-    expect(rings).toEqual(['.loading', '.goal-ring'])
+    const shownBy = (path: string) => {
+      const css = readFileSync(new URL(`../../packages/css/${path}.css`, import.meta.url), 'utf8')
+      return [...css.matchAll(/@apply[^;]*\bmotif-ring-outer\b/g)].map(({ index }) =>
+        [...css.slice(0, index).matchAll(/^ {2}(\.[a-z-]+)/gm)].map(([, name]) => name).at(-1),
+      )
+    }
+    expect(shownBy('components/progress')).toEqual(['.loading', '.goal-ring'])
+    expect(shownBy('bricks/page')).toEqual(['.opening-with-ring'])
   })
 
   it('LICENSE says it before the text of the MIT License, which stays as others know it', () => {

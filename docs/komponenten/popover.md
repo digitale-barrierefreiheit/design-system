@@ -118,7 +118,7 @@ Ein Button, der Einstellungen oder eine Erklärung öffnet, ist immer verfügbar
 
 ### Dunkler Modus, Kontrastmodi und Druck
 
-Im dunklen Modus hat die Fläche die Farbe Neutral 900 und ist etwas heller als die Seite. Hat jemand auf dem Gerät mehr Kontrast eingestellt, hat die Fläche die Farbe der Seite. Dafür wird der Rahmen noch kräftiger (siehe [Farben mit mehr Kontrast](/marke/farben#mehr-kontrast)). Solange das Popover offen ist, ist dann auch der Rahmen seines Nebenbuttons doppelt so stark wie sonst.
+Im dunklen Modus hat die Fläche die Farbe Neutral 900 und ist etwas heller als die Seite. Hat jemand mehr Kontrast eingestellt, hat die Fläche die Farbe der Seite. Dafür wird der Rahmen noch kräftiger (siehe [Farben mit mehr Kontrast](/marke/farben#mehr-kontrast)). Solange das Popover offen ist, ist dann auch der Rahmen seines Nebenbuttons doppelt so stark wie sonst.
 
 In den Kontrastmodi von Windows fehlt der Schatten, und allein der Rahmen zeigt, wo das Popover endet. Solange es offen ist, ist der Rahmen seines Buttons dort doppelt so stark wie sonst und hat die Hervorhebungsfarbe des Systems.
 

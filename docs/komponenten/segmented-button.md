@@ -54,11 +54,11 @@ Alle Segmente eines Segmented Buttons sind gleich gebaut: Entweder haben alle ei
 
 Ohne Symbol zeigt das gewählte Segment ein Häkchen vor seinem Wort. Es sagt ausdrücklich, was gewählt ist. Du kannst es weglassen, wenn eine Leiste ruhiger wirken soll. Dann zeigt nur die Fläche, was gewählt ist, und die Wörter bleiben beim Wählen an ihrem Platz.
 
-<figure class="example"><div class="example-stage"><DbfSegmentedButton model-value="liste" legend="Termine zeigen als" hide-check-mark><DbfSegment value="liste">Liste</DbfSegment><DbfSegment value="kalender">Kalender</DbfSegment></DbfSegmentedButton></div><figcaption class="example-caption">„Liste“ ist gewählt. Das Häkchen ist hier weggelassen.<span class="example-with-more-contrast"> Auf deinem Gerät ist mehr Kontrast eingestellt, deshalb siehst du es trotzdem.</span></figcaption></figure>
+<figure class="example"><div class="example-stage"><DbfSegmentedButton model-value="liste" legend="Termine zeigen als" hide-check-mark><DbfSegment value="liste">Liste</DbfSegment><DbfSegment value="kalender">Kalender</DbfSegment></DbfSegmentedButton></div><figcaption class="example-caption">„Liste“ ist gewählt. Das Häkchen ist hier weggelassen.<span class="example-with-more-contrast"> Du hast mehr Kontrast eingestellt, deshalb siehst du es trotzdem.</span></figcaption></figure>
 
 Soll kein Häkchen erscheinen, gibst du dem Segmented Button die Zusatzklasse `.segmented-button-without-check-mark`. Halte es auf einer Seite einheitlich: Entweder zeigen dort alle Toggle Buttons und Segmented Buttons ohne Symbol das Häkchen, oder keiner zeigt es (siehe [Toggle Buttons mit oder ohne Häkchen](/komponenten/toggle-button#mit-oder-ohne-hakchen)).
 
-Wer auf dem Gerät mehr Kontrast eingestellt hat, sieht das Häkchen immer, auch wenn du es weglässt. Lässt du das Häkchen weg, ist jedes Segment ohne Symbol auf diesen Geräten 24&#8239;px breiter als auf anderen.
+Wer mehr Kontrast eingestellt hat, sieht das Häkchen immer, auch wenn du es weglässt. Lässt du das Häkchen weg, ist jedes Segment ohne Symbol für diese Menschen 24&#8239;px breiter als für alle anderen.
 
 ### Gleich breite Segmente
 
@@ -70,7 +70,7 @@ Für gleich breite Segmente setzt du ein Element mit der Klasse `.segmented-butt
 
 ### Nur Symbole
 
-Ohne Wort versteht man nur wenige Symbole, etwa „Schließen“ und „Suchen“ (siehe [Symbole ohne Wort](/marke/symbole#symbole-ohne-wort)). Ein Segmented Button nur mit Symbolen ist deshalb eine Ausnahme. Bisher gibt es eine: den [Umschalter für den hellen und dunklen Modus](/marke/farben#schalter-fur-den-hellen-und-dunklen-modus), für jede Website des Vereins, die beide Modi hat. In diesem Handbuch steht der Umschalter oben auf jeder Seite. Brauchst du eine weitere Ausnahme, frag vorher den Verein.
+Ohne Wort versteht man nur wenige Symbole, etwa „Schließen“ und „Suchen“ (siehe [Symbole ohne Wort](/marke/symbole#symbole-ohne-wort)). Ein Segmented Button nur mit Symbolen ist deshalb eine Ausnahme. Bisher gibt es eine: den [Umschalter für den hellen und dunklen Modus](/komponenten/header#umschalter-fur-den-hellen-und-dunklen-modus), für jede Website des Vereins, die beide Modi hat. In diesem Handbuch steht der Umschalter oben auf jeder Seite. Brauchst du eine weitere Ausnahme, frag vorher den Verein.
 
 Ohne sichtbare Wörter stehen die Namen der Segmente als versteckter Text in den Labels. Ein [Tooltip](/komponenten/tooltip) zeigt den Namen eines Segments, wenn der Zeiger auf ihm ruht oder der Fokus dort liegt.
 
@@ -194,7 +194,7 @@ Ein Klick oder Fingertipp irgendwo auf ein Segment wählt es.
 
 In einem Formular schickt die Eingabetaste auf einem Segment das Formular nicht ab. Darum hat es immer einen sichtbaren Button zum Absenden.
 
-Die Wahl gilt sofort, in einem Formular erst beim Absenden. Sie ändert nur, was auf derselben Seite zum Segmented Button gehört. Sie öffnet keine andere Seite und verschiebt den Fokus nicht (Erfolgskriterium 3.2.2). Manche Wahl ändert die Farben der ganzen Seite, etwa die zwischen hellem und dunklem Modus. Dann wechselt die Seite ihre Farben erst, wenn du die Pfeiltaste losgelassen hast. So flackert die Seite nicht (siehe [Umschalter für den hellen und dunklen Modus](/marke/farben#schalter-fur-den-hellen-und-dunklen-modus)).
+Die Wahl gilt sofort, in einem Formular erst beim Absenden. Sie ändert nur, was auf derselben Seite zum Segmented Button gehört. Sie öffnet keine andere Seite und verschiebt den Fokus nicht (Erfolgskriterium 3.2.2). Manche Wahl ändert die Farben der ganzen Seite, etwa die zwischen hellem und dunklem Modus. Dann wechselt die Seite ihre Farben erst, wenn du die Pfeiltaste losgelassen hast. So flackert die Seite nicht (siehe [Umschalter für den hellen und dunklen Modus](/komponenten/header#umschalter-fur-den-hellen-und-dunklen-modus)).
 
 Hältst du eine Pfeiltaste gedrückt, blinken die Segmente nicht (Erfolgskriterium 2.3.1). Ein Segment zeigt seine neuen Farben erst, wenn der Fokus knapp eine Viertelsekunde auf ihm bleibt, auch in den Kontrastmodi. Segmente, über die der Fokus nur hinweggeht, behalten ihre Farben; nur das kleine Häkchen erscheint und verschwindet sofort. Ein Klick wirkt sofort.
 
@@ -242,7 +242,7 @@ Die Segmente stoßen aneinander, ohne die 8&#8239;px Abstand aus [Prinzip 5 „L
 | Gewählt: Fläche nicht verfügbar `neutral-600` neben Fläche verfügbar `blue-700` | hell | 1,5&#8239;:&#8239;1 | keine, der Hilfetext nennt den Unterschied |
 | Gewählt: Fläche nicht verfügbar `neutral-500` neben Fläche verfügbar `blue-300` | dunkel | 2,0&#8239;:&#8239;1 | keine, der Hilfetext nennt den Unterschied |
 
-Die Werte beziehen sich auf den Hintergrund der Seite. Segmented Buttons stehen nur dort, in einem [Popover](/komponenten/popover), in einem [Dialog](/komponenten/dialog) oder in einer Toolbar. In der Toolbar haben Segmente, die nicht gewählt sind, die Farbe der Seite. Für Rahmen und gefüllte Flächen gelten dort eigene Werte (siehe [Kontraste der Toolbar](/komponenten/toolbar#kontraste)). Auf einem Band oder in einer [Notice](/komponenten/notice) stehen Segmented Buttons nie, denn dort setzen die Flächen ihre Farbrollen neu.
+Die Werte beziehen sich auf den Hintergrund der Seite. Segmented Buttons stehen nur dort, in einem [Popover](/komponenten/popover), in einem [Dialog](/komponenten/dialog) oder in einer Toolbar. In der Toolbar haben Segmente, die nicht gewählt sind, die Farbe der Seite. Für Rahmen und gefüllte Flächen gelten dort eigene Werte (siehe [Kontraste der Toolbar](/komponenten/toolbar#kontraste)). Auf einem Band oder in einer [Notice](/komponenten/notice) stehen Segmented Buttons nie, denn dort setzen die Flächen ihre Farbrollen neu. Die einzige Ausnahme ist der Umschalter für den hellen und dunklen Modus. Er steht im Streifen eines Headers (siehe [Kontraste des Headers](/komponenten/header#kontraste)) oder im Rahmen einer [App im Browser](/layouts/app-im-browser), auch auf Dunkelblau. Dort erreicht sein Rahmen mindestens 10,8&#8239;:&#8239;1 und die Füllung mindestens 5,8&#8239;:&#8239;1.
 
 ### Angestrebte Erfolgskriterien
 
@@ -276,7 +276,7 @@ Die Klassen liegen im Paket `@digitale-barrierefreiheit/css`.
 | `.segmented-button` | Der Segmented Button auf einem `<fieldset>`, mit der Gruppenbeschriftung in der `<legend>`, in einem Formular auf einem `<div>`. Mit Wörtern steht er in einer eigenen Zeile oder als letzte Gruppe in einer Toolbar, sonst nicht neben anderen Elementen: Er misst die Breite seiner Zeile, um zu entscheiden, ob seine Segmente untereinanderrücken. |
 | `.segment` | Ein Segment auf einem `<label>` um sein `<input>` und seine Beschriftung, mit oder ohne Symbol. Zeigt es nur ein Symbol, steht sein Name in `.visually-hidden`. Steht in der Beschriftung ein weiteres Element, etwa ein Wort mit `lang`, setzt du die ganze Beschriftung in ein `<span>`. Sonst rücken ihre Teile auseinander. |
 | `.segment-control` | Das `<input type="radio">`. Es liegt unsichtbar über dem ganzen Segment. |
-| `.segmented-button-without-check-mark` | Zusatz: Das gewählte Segment zeigt kein Häkchen, nur die Fläche. Wer auf dem Gerät mehr Kontrast eingestellt hat, sieht das Häkchen trotzdem. |
+| `.segmented-button-without-check-mark` | Zusatz: Das gewählte Segment zeigt kein Häkchen, nur die Fläche. Wer mehr Kontrast eingestellt hat, sieht das Häkchen trotzdem. |
 | `.segmented-button-short-words` | Zusatz, wenn in jedem Segment nur ein Wort mit höchstens fünf Buchstaben und kein Symbol steht: Zwei oder drei Segmente bleiben auch auf den meisten Smartphones nebeneinander. Nicht zusammen mit gleich breiten Segmenten. |
 | `.segmented-button-equal` | Ein Element um die Segmente, innerhalb des Segmented Buttons: Alle sind so breit wie das breiteste. |
 | `role="radiogroup"` | Am `<fieldset>` |
@@ -465,7 +465,7 @@ defineSlots<{ default(): unknown }>()
 | `legend` | Prop des Segmented Buttons | `string` | – | Die Gruppenbeschriftung. Pflicht, außer in einer `DbfRadioGroup`: Dort stellt die Gruppe die Frage. |
 | `hideLegend` | Prop des Segmented Buttons | `boolean` | `false` | Die Gruppenbeschriftung steht nur als versteckter Text da. |
 | `name` | Prop des Segmented Buttons | `string` | – | Der gemeinsame `name` der Radio Buttons. Ohne ihn nimmt der Segmented Button den seiner Gruppe oder einen aus `useId()`. |
-| `hideCheckMark` | Prop des Segmented Buttons | `boolean` | `false` | Nur ohne Symbole: Mit `true` zeigt das gewählte Segment kein Häkchen, nur die Fläche. Wer auf dem Gerät mehr Kontrast eingestellt hat, sieht das Häkchen trotzdem. |
+| `hideCheckMark` | Prop des Segmented Buttons | `boolean` | `false` | Nur ohne Symbole: Mit `true` zeigt das gewählte Segment kein Häkchen, nur die Fläche. Wer mehr Kontrast eingestellt hat, sieht das Häkchen trotzdem. |
 | `equalWidth` | Prop des Segmented Buttons | `boolean` | `false` | Mit `true` sind alle Segmente so breit wie das breiteste, sonst jedes so breit wie sein Wort. |
 | `shortWords` | Prop des Segmented Buttons | `boolean` | `false` | Mit `true` bleiben zwei oder drei Segmente auch auf den meisten Smartphones nebeneinander. Nur, wenn in jedem Segment ein einziges Wort mit höchstens fünf Buchstaben und kein Symbol steht (siehe [Kurze Wörter](#kurze-wörter)) |
 | `disabled` | Prop des Segmented Buttons | `boolean` | `false` | Die ganze Wahl ist im Moment nicht möglich. Nur mit `hint`, der sagt, warum. |

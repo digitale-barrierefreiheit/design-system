@@ -8,10 +8,9 @@
  */
 import { expect, type Locator, type Page } from '@playwright/test'
 import { farthestApart, LOOKS_THE_SAME } from './contrast'
-import { openWithStyles, samples } from './samples'
 
-/** Groups of radio buttons in the examples of the manual that people can use, and the switch in its header, with the
-    width of the window in which each is looked at. */
+/** Groups of radio buttons in the examples of the manual that people can use, the switch of a website and that of the
+    manual, with the width of the window in which each is looked at. */
 export const GROUPS: [name: string, path: string, group: string, width: number][] = [
   ['radio buttons', '/komponenten/radio-button', '.example-stage:not([inert]) .field-group', 1280],
   [
@@ -26,7 +25,8 @@ export const GROUPS: [name: string, path: string, group: string, width: number][
     '.example-stage:not([inert]) .segmented-button',
     320,
   ],
-  ['a switch with symbols', '/komponenten/radio-button', '.manual-header .color-scheme', 1280],
+  ['the switch of a website', '/muster/termine', 'header .color-scheme-switch', 1280],
+  ['the switch of the manual', '/komponenten/radio-button', '.manual-header .color-scheme', 1280],
 ]
 
 /** How far the ring reaches out of its element, and a pixel more. The name of a symbol opens further away. */
@@ -120,40 +120,23 @@ export async function checkRingAfterArrowKey(page: Page, selector: string): Prom
   }
 }
 
-/** Segments that show a symbol each, with its name behind it. */
-const SYMBOLS = [
-  ['list', 'Liste'],
-  ['date', 'Kalender'],
-  ['location', 'Karte'],
-]
-  .map(
-    ([symbol, name], i) => `<label class="segment">
-      <input class="segment-control" type="radio" name="view" value="${symbol}"${i ? '' : ' checked'}>
-      <span class="icon icon-${symbol}" aria-hidden="true"></span><span class="visually-hidden">${name}</span></label>`,
-  )
-  .join('')
-
 /**
  * Looks at the name of a symbol while arrow keys lead from one to the next, with the script that the page of the
  * Tooltip prints.
  *
  * @param page - A page of any engine.
+ * @param path - Address of a sample page with a switch for light and dark mode.
  */
-export async function checkNameAfterArrowKey(page: Page): Promise<void> {
-  await openWithStyles(
-    page,
-    `<main class="page-content" style="padding-block: 80px"><fieldset class="segmented-button" role="radiogroup">
-      <legend class="visually-hidden">Ansicht</legend>${SYMBOLS}</fieldset></main>`,
-  )
-  await page.addScriptTag({ content: samples('komponenten/tooltip', 'js').join('\n') })
-  const options = page.getByRole('radio')
+export async function checkNameAfterArrowKey(page: Page, path: string): Promise<void> {
+  await page.goto(path)
+  const options = page.locator('header .color-scheme-switch').first().getByRole('radio')
   const sign = page.locator('.tooltip')
   await options.first().evaluate((radio) => radio.focus({ focusVisible: true } as FocusOptions))
-  await expect(sign).toHaveText('Liste')
+  await expect(sign).toHaveText('Hell')
   for (const [key, name] of [
-    ['ArrowRight', 'Kalender'],
-    ['ArrowRight', 'Karte'],
-    ['ArrowLeft', 'Kalender'],
+    ['ArrowRight', 'Wie dein Gerät'],
+    ['ArrowRight', 'Dunkel'],
+    ['ArrowLeft', 'Wie dein Gerät'],
   ]) {
     await page.keyboard.press(key)
     await expect(sign).toBeVisible()

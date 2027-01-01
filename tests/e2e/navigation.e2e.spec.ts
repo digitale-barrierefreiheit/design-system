@@ -22,6 +22,7 @@
  * @module
  */
 import { expect, test, type Page } from '@playwright/test'
+import { changesAroundText } from './around-text'
 import { checkCutOffEntries, checkDoubleClick, checkEdgeLines, checkLastEntry, checkMenuBeforeScripts, checkPlaceAfterReload, checkPlaceInSections, checkPlaceWhenTurned, checkReturn, checkReturnToExample, checkReturnWithoutLink, checkSectionAtStart, checkTitlesAboveText, checkTitlesWithoutScript, checkTwoQuickReturns, checkWholeEntries, checkWidthChange } from './manual-navigation'
 import { setTextSize } from './reader-settings'
 import { ROUTES } from './routes'
@@ -552,41 +553,11 @@ for (const textSize of [16, 32])
     await checkPlaceInSections(page)
   })
 
-/* A browser gives up that place as soon as a padding, a margin or a width of an element around the text becomes another
-   value with the window, also by a unit such as `vw`. Percentages and lengths that depend on them stay one value. Only
-   the rows and cells of a table, which stack in a narrow window, change theirs. */
 test('nothing around a text gets another padding, margin or width as the window changes', async ({ page }) => {
-  const changes = new Set<string>()
-  for (const route of ['/', '/marke/farben', '/marke/logo', '/marke/sprache', '/digital/bausteine', '/komponenten/button', '/lizenzen']) {
-    await page.setViewportSize({ width: 256, height: 800 })
-    await page.goto(route)
-    const around = await page.evaluateHandle(() => {
-      const texts = [...document.querySelectorAll('main :is(p, li, dt, dd, td, h1, h2, h3)')]
-      const elements = new Set<Element>()
-      for (const text of texts.filter((text) => !text.closest('[inert], figure, nav')))
-        for (let element = text.parentElement; element; element = element.parentElement) elements.add(element)
-      return [...elements].filter((element) => !element.matches('tr, th, td'))
-    })
-    const read = (): Promise<string[]> =>
-      around.evaluate((elements) => {
-        const sides = ['top', 'right', 'bottom', 'left']
-        const names = ['margin', 'padding'].flatMap((name) => sides.map((side) => `${name}-${side}`))
-        return elements.flatMap((element) => {
-          const style = element.computedStyleMap()
-          return [...names, 'width', 'min-width', 'max-width', 'position'].map(
-            (name) => `${element.localName}.${element.className} { ${name}: ${style.get(name)} }`,
-          )
-        })
-      })
-    const first = await read()
-    expect(first.length, route).toBeGreaterThan(40)
-    for (const width of [300, 330, 600, 660, 1000, 1040, 1260, 1300]) {
-      await page.setViewportSize({ width, height: 800 })
-      const now = await read()
-      now.forEach((value, i) => value !== first[i] && changes.add(`${route}: ${first[i]} → ${value}`))
-    }
-  }
-  expect([...changes]).toEqual([])
+  const changes: string[] = []
+  for (const route of ['/', '/marke/farben', '/marke/logo', '/marke/sprache', '/digital/bausteine', '/komponenten/button', '/layouts/', '/lizenzen'])
+    changes.push(...(await changesAroundText(page, route)))
+  expect(changes).toEqual([])
 })
 
 test('the Tab key shows every entry of a navigation that scrolls on its own whole', ({ page }) => checkWholeEntries(page))

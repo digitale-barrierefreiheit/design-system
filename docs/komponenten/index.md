@@ -12,6 +12,8 @@ outline: [2, 3]
 
 Die Namen der Komponenten sind englisch, wie in vielen anderen Design-Systemen, in unseren CSS-Klassen und in den Apps. So heißt eine Komponente überall gleich, und du findest sie leichter. Was sie ist, erklärt jede Seite im ersten Satz auf Deutsch.
 
+Mit „Apps“ meinen diese Seiten Apps für Android und iOS. In einer [App im Browser](/layouts/app-im-browser) gelten für jede Komponente dieselben Regeln wie auf Websites.
+
 Der [Status](#status) sagt dir, wie verlässlich die Seite einer Komponente ist.
 
 ### Anzeige&shy;komponenten
@@ -19,6 +21,8 @@ Der [Status](#status) sagt dir, wie verlässlich die Seite einer Komponente ist.
 | Komponente | Status | Zweck |
 | --- | --- | --- |
 | [Card](/komponenten/card){lang=en} | Entwurf | Eine Fläche mit Titel und kurzem Text, wie eine Karteikarte. Steht mit weiteren Cards in einer Liste von zwei bis sechs. Zeigt einen Inhalt direkt auf der Seite oder führt mit ihrer ganzen Fläche zu einer anderen Seite. |
+| [Collection](/komponenten/collection){lang=en} | Entwurf | Eine Liste von Einträgen einer Art, etwa von Beiträgen, Terminen oder Projekten. Jeder Titel führt zu einer eigenen Seite. |
+| [Description List](/komponenten/description-list){lang=en} | Entwurf | Eine Liste aus Namen und Werten, etwa Ort, Kosten und Anmeldeschluss eines Termins. |
 | [Notice](/komponenten/notice){lang=en} | Entwurf | Meldet einen Fehler, eine Warnung, einen Hinweis, einen Erfolg oder etwas Wichtiges – immer mit Farbe, Symbol und Wort. |
 | [Error Summary](/komponenten/error-summary){lang=en} | Entwurf | Nennt oben im Formular alle Fehler und verlinkt auf ihre Felder. |
 | [Progress](/komponenten/progress){lang=en} | Entwurf | Zeigt, dass etwas noch läuft oder wie weit es ist, etwa beim Hochladen einer Datei. |
@@ -69,6 +73,8 @@ Diese Komponenten verbinden, was die anderen einzeln tun: Sie zeigen Inhalte, ne
 
 | Komponente | Status | Zweck |
 | --- | --- | --- |
+| [Header](/komponenten/header){lang=en} | Entwurf | Der Kopf jeder Seite einer Website: mit Logo, Navigation, Suche, dem Umschalter für den hellen und dunklen Modus und einem Button für mehr Kontrast. |
+| [Footer](/komponenten/footer){lang=en} | Entwurf | Der Fuß jeder Seite einer Website: mit Kontakt, Impressum, Datenschutz und der Erklärung zur Barrierefreiheit. |
 | [Ribbon](/komponenten/ribbon){lang=en} | Entwurf | Leiste mit Tabs, Toolbars und weiteren Bedienelementen, wie in Textprogrammen. |
 | [Rich Text Editor](/komponenten/rich-text-editor){lang=en} | Entwurf | Eingabefeld für Text, den du formatieren kannst (kurz <span lang="en">RTE</span>). |
 | [Data Table](/komponenten/data-table){lang=en} | Entwurf | Zeigt viele gleich aufgebaute Einträge in Zeilen und Spalten. Du kannst sie sortieren, filtern und auswählen. |

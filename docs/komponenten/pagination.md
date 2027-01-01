@@ -17,6 +17,7 @@ Status: Entwurf. Regeln und Schnittstellen können sich noch ändern. Die Beispi
 
 - Nimm eine Pagination, wenn eine Liste zu lang für eine einzige Seite ist: wenn sie zu langsam lädt oder kaum noch zu überblicken ist.
 - Bis etwa 100 Einträge zeigst du besser alle auf einer Seite. Dann findet auch die Suche des Browsers jeden davon.
+- Hat jeder Eintrag auch ein Bild oder einen Satz, wie in einer [Collection](/komponenten/collection), folgt die Pagination schon nach etwa zehn Einträgen.
 
 ## Wann nicht verwenden
 
@@ -25,7 +26,7 @@ Status: Entwurf. Regeln und Schnittstellen können sich noch ändern. Die Beispi
 - Einen Button „Mehr laden“ gibt es nicht. Wer danach einen Eintrag öffnet und zurückgeht, steht oft wieder am Anfang der Liste (siehe [Quellen](#quellen)).
 - Für die Schritte eines Formulars nimmst du [Buttons](/komponenten/button), denn dort sendet man Angaben ab.
 - Haben die Seiten eigene Titel, wie die Kapitel dieses Handbuchs, sagt eine Zahl zu wenig. Dann führt ein Link mit dem Titel zur nächsten Seite.
-- In Apps gibt es keine Pagination. Wie eine lange Liste dort weitergeht, ist noch offen.
+- In Apps für Android und iOS gibt es keine Pagination. Wie eine lange Liste dort weitergeht, ist noch offen.
 
 ## Anatomie
 
@@ -54,7 +55,7 @@ Wähle eine Form für die ganze Website: Alle Paginationen sehen gleich aus. Das
 - Viele Menschen springen in den Listen der Website zwischen den Seiten hin und her, etwa in einem Archiv. Dann soll besonders deutlich sein, wo sie gerade sind.
 - Die Website hat keine Navigation, in der ein Balken den aktuellen Eintrag zeigt.
 
-Stehen bei einer Liste auch [Toggle Buttons](/komponenten/toggle-button) oder ein [Segmented Button](/komponenten/segmented-button), etwa als Filter, bleibst du auf der ganzen Website beim Balken. Denn bei diesen Buttons zeigt eine blaue Fläche, was eingeschaltet oder gewählt ist. Der [Umschalter für den hellen und dunklen Modus](/marke/farben#schalter-fur-den-hellen-und-dunklen-modus), der oben auf jeder Seite steht, zählt dabei nicht mit.
+Stehen bei einer Liste auch [Toggle Buttons](/komponenten/toggle-button) oder ein [Segmented Button](/komponenten/segmented-button), etwa als Filter, bleibst du auf der ganzen Website beim Balken. Denn bei diesen Buttons zeigt eine blaue Fläche, was eingeschaltet oder gewählt ist. Der [Umschalter für den hellen und dunklen Modus](/marke/farben#schalter-fur-den-hellen-und-dunklen-modus) und der [Button „Mehr Kontrast“](/komponenten/header#mehr-kontrast) zählen dabei nicht mit, denn sie stehen oben auf jeder Seite.
 
 Für das Kästchen gibst du jeder Pagination die Zusatzklasse `.pagination-current-in-box`.
 
@@ -85,7 +86,7 @@ Reicht der Platz auch für die Zahlen nicht, gehen sie in der nächsten Zeile we
 
 Eine Pagination steht direkt unter ihrer Liste auf dem Hintergrund der Seite. Über der Liste steht keine zweite Pagination, sondern nur eine Zeile wie „112 Artikel, Seite 5 von 12“.
 
-Eine Pagination ist höchstens so breit wie der Text der Seite. Sonst stünde „Nächste Seite“ auf großen Bildschirmen weit weg von den Einträgen. Unter einer Data Table darf sie bis zu 48&#8239;rem breit sein, so breit wie eine Tabelle mit drei Spalten.
+Eine Pagination ist höchstens so breit wie der Text der Seite. Sonst stünde „Nächste Seite“ auf großen Bildschirmen weit weg von den Einträgen. Unter einer Data Table darf sie bis zu 48&#8239;rem breit sein, so breit wie eine Tabelle mit drei Spalten. Unter einer Liste über die ganze Seite (`.page-list`) ist ihre Linie so breit wie die Liste, aber die Links bleiben beisammen.
 
 ## Größen und Abstände
 
@@ -98,7 +99,7 @@ Eine Pagination ist höchstens so breit wie der Text der Seite. Sonst stünde �
 | Balken | 4&#8239;px stark, so breit wie die Trefferfläche der Zahl |
 | Kästchen | so groß wie die Trefferfläche der Zahl |
 | Linie | 1&#8239;px, 20&#8239;px über den Links |
-| Breite | höchstens 612&#8239;px, so breit wie der Text der Seite, unter einer Data Table höchstens 48&#8239;rem |
+| Breite | höchstens 612&#8239;px, so breit wie der Text der Seite, unter einer Data Table höchstens 48&#8239;rem; in einer `.page-list` reicht nur die Linie weiter |
 
 Alles wächst mit der Schrift, nur die Linie bleibt 1&#8239;px stark. In einem Fenster unter 20&#8239;rem Breite ist die Trefferfläche einer Zahl nur so breit und so hoch wie nötig. So passen mehrere Zahlen in eine Zeile, und das Kästchen wird nicht zu einem hohen Streifen.
 

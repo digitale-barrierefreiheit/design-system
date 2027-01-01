@@ -28,6 +28,8 @@
  *     inside the card: the card with the focus stays the stronger one when the pointer rests on
  *     another (D-072). On screens only: a card under the pointer or with the focus when someone
  *     prints keeps the frame of every other card.
+ * - `.card-picture`: a picture on top of a plain card, as wide as the card, with an empty alternative text where the title
+ *   says what follows (D-114).
  * - `.card-title`: the heading of a card (`<h2>` to `<h4>`, one level below the heading above the
  *   list), in the size and weight of a heading of level 4 at every level, so that it fits the card,
  *   and with the line height of a lead: the underline of a title that wraps keeps clear of its next
@@ -45,7 +47,7 @@
  * reads as a lighter edge of the layer rather than a shadow, and the light of „Ebenen“ does not
  * apply: a darker shadow would vanish on Neutral 950. The shadow no longer says
  * that a card can be clicked; the link of a card is known by the underline of its title. For people who
- * have asked their device for more contrast, lines are much clearer (D-088), and so is the frame around
+ * have asked for more contrast, lines are much clearer (D-088), and so is the frame around
  * every card, as narrow as before: in dark mode also around emphasis cards, whose navy differs from
  * the page by only 1.24 : 1, as the seams of joined cards do. In light mode their navy stands out from
  * the page by 14.2 : 1 on its own then, and a gray frame would only blur that edge: there it takes the
@@ -75,7 +77,8 @@
 
   .card {
     --dbf-card-shadow-depth: var(--dbf-shadow-offset);
-    @apply relative flex flex-col gap-(--dbf-space-3) m-0 p-(--dbf-layout-card-narrow) text-text;
+    --dbf-card-room: var(--dbf-layout-card-narrow);
+    @apply relative flex flex-col gap-(--dbf-space-3) m-0 p-(--dbf-card-room) text-text;
     @apply print:border-(length:--dbf-border-hairline) print:border-border;
     /* On paper a card stays on one page. */
     break-inside: avoid;
@@ -83,6 +86,24 @@
     & > * {
       @apply m-0 max-w-reading;
     }
+  }
+
+  /* It takes the room of the words back on three sides, and they keep it below the picture. */
+  .card > .card-picture {
+    @apply block aspect-video max-w-none object-cover;
+    inline-size: calc(100% + 2 * var(--dbf-card-room));
+    margin: calc(-1 * var(--dbf-card-room)) calc(-1 * var(--dbf-card-room)) var(--dbf-space-2);
+  }
+
+  /* Two versions in one element, for the light and for the dark mode. Lighter than the rules that hide the one that does
+     not fit (`.in-light-mode`, `.in-dark-mode`). */
+  :where(.card > .card-picture) > img {
+    @apply block size-full object-cover;
+  }
+
+  /* In a row of cards the facts stand on one line at their lower edge. */
+  .card > .facts {
+    @apply mt-auto pt-2;
   }
 
   .card-title {
@@ -154,10 +175,12 @@
       /* With more contrast the frame at rest is already clear, and the color of links differs from it by
          only about 2 : 1: there the frame grows to 2 px under a pointer too. The ring around the title
          keeps the focus the stronger state. */
-      @media (hover: hover) and (prefers-contrast: more) {
+      @media (hover: hover) {
         &:has(.card-title a:hover) {
-          outline: var(--dbf-border-control) solid var(--dbf-color-role-link);
-          outline-offset: calc(-1 * var(--dbf-border-control));
+          @variant more-contrast {
+            outline: var(--dbf-border-control) solid var(--dbf-color-role-link);
+            outline-offset: calc(-1 * var(--dbf-border-control));
+          }
         }
       }
     }
@@ -196,13 +219,28 @@
      would take a fifth of the list there. */
   @variant @max-narrow {
     .card {
-      @apply p-(--dbf-space-4);
+      --dbf-card-room: var(--dbf-space-4);
     }
   }
 
   @variant @max-tight {
     .card {
-      @apply p-(--dbf-space-2);
+      --dbf-card-room: var(--dbf-space-2);
+    }
+  }
+
+  /* On paper cards with pictures stand in two columns: each as wide as the page, two of them would fill a sheet. Who
+     prints at twice the size gets one column, because two would be narrower than the words of the titles. */
+  @variant @cards-two-on-paper {
+    @media print {
+      .card-list:has(> .card > .card-picture) > .card {
+        &:nth-child(odd) {
+          @apply col-start-1;
+        }
+        &:nth-child(even) {
+          @apply col-start-2;
+        }
+      }
     }
   }
 
@@ -210,7 +248,7 @@
      that takes a column after the first opens it; the next card that takes the first starts a row. */
   @variant @cards-two {
     .card {
-      @apply p-card;
+      --dbf-card-room: var(--dbf-layout-card);
     }
 
     .card-list:is(

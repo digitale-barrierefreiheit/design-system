@@ -99,7 +99,7 @@ In einem Versuch arbeiteten Menschen mit einem Programm, das sie nicht kannten. 
 
 <figure class="example"><div class="example-stage" inert><div><div class="toolbar" role="group" aria-label="Beispiel: Dokument"><div class="toolbar-group"><button type="button" class="button-secondary button-backward"><span class="icon icon-back" aria-hidden="true"></span>Vorige Seite</button><button type="button" class="button-secondary">Nächste Seite<span class="icon icon-forward" aria-hidden="true"></span></button></div><div class="toolbar-group"><button type="button" class="button-secondary"><span class="icon icon-search" aria-hidden="true"></span>Suchen</button></div><div class="toolbar-group"><button type="button" class="button-secondary"><span class="icon icon-print" aria-hidden="true"></span>Drucken</button><button type="button" class="button-secondary"><span class="icon icon-download" aria-hidden="true"></span>Herunterladen</button></div></div><div class="demo-toolbar-content"><p class="demo-toolbar-heading">Satzung</p><p class="demo-toolbar-details">Seite 3 von 12</p></div></div></div><figcaption class="example-caption">Symbole und Wörter über einer Satzung. In sehr schmalen Fenstern fehlen die Symbole.</figcaption></figure>
 
-Zeigen die Buttons nur Wörter, lässt du das Häkchen bei Toggle Buttons und Segmented Buttons am besten weg, und zwar auf der ganzen Seite. Dann bleibt die Toolbar ruhig, und die Wörter verrutschen beim Schalten nicht. Wer auf dem Gerät mehr Kontrast eingestellt hat, sieht das Häkchen trotzdem. Neben einem Symbol steht nie ein Häkchen.
+Zeigen die Buttons nur Wörter, lässt du das Häkchen bei Toggle Buttons und Segmented Buttons am besten weg, und zwar auf der ganzen Seite. Dann bleibt die Toolbar ruhig, und die Wörter verrutschen beim Schalten nicht. Wer mehr Kontrast eingestellt hat, sieht das Häkchen trotzdem. Neben einem Symbol steht nie ein Häkchen.
 
 ### Nur Symbole
 
@@ -137,7 +137,7 @@ Zeigen die Buttons nur Wörter, lässt du das Häkchen bei Toggle Buttons und Se
 In den beiden anderen Formen ist manches anders:
 
 - In Blöcken teilen sich die Buttons einer Gruppe ihre Linien. Jeder ist deshalb mindestens 48&#8239;px hoch und breit. So bleiben zwischen den Linien 44&#8239;px für jeden. Zwei Blöcke stehen 16&#8239;px auseinander, auch nebeneinander.
-- In einem Rahmen stehen die Buttons einer Gruppe enger: 4&#8239;px voneinander und 4&#8239;px vom Rahmen entfernt. Die Gruppen stehen dafür weiter auseinander, denn hier trennt sie allein der Abstand: 40&#8239;px nebeneinander und 12&#8239;px untereinander. Zeigen die Buttons nur Symbole, sind es nebeneinander 24&#8239;px. Wer auf dem Gerät mehr Kontrast eingestellt hat, sieht die üblichen Abstände.
+- In einem Rahmen stehen die Buttons einer Gruppe enger: 4&#8239;px voneinander und 4&#8239;px vom Rahmen entfernt. Die Gruppen stehen dafür weiter auseinander, denn hier trennt sie allein der Abstand: 40&#8239;px nebeneinander und 12&#8239;px untereinander. Zeigen die Buttons nur Symbole, sind es nebeneinander 24&#8239;px. Wer mehr Kontrast eingestellt hat, sieht die üblichen Abstände.
 
 In einem Fenster unter 20&#8239;rem Breite, etwa auf einem Smartphone mit doppelter Textgröße, wird die Toolbar enger. Die Abstände wachsen dort nicht mit der Schrift: Zwischen zwei einzelnen Buttons sind es 8&#8239;px, zwischen zwei Gruppen immer 24&#8239;px, auch untereinander. Blöcke füllen dort die ganze Breite der Toolbar. Ein Button ist dann nur so hoch, wie sein Wort es braucht, aber nie niedriger als 44&#8239;px. Auch neben dem Wort ist weniger Platz, ein Häkchen ist kleiner, und Symbole neben Wörtern fehlen.
 
@@ -170,7 +170,7 @@ In einer [Data Table](/komponenten/data-table) werden Buttons nicht grau. Dort f
 ### Dunkler Modus, Kontrastmodi und Druck
 
 - Im dunklen Modus ist die Toolbar etwas heller als die Seite. Die Buttons sind so dunkel wie die Seite, eingeschaltete hellblau.
-- Wer auf dem Gerät mehr Kontrast eingestellt hat, sieht eine dünne Linie um die Toolbar. Über einem Feld ist sie so kräftig wie dessen Rahmen. Steht die Toolbar in einem Rahmen, hat dann auch jeder Button seine eigene Linie. All das gilt auch in den Kontrastmodi von Windows.
+- Wer mehr Kontrast eingestellt hat, sieht eine dünne Linie um die Toolbar. Über einem Feld ist sie so kräftig wie dessen Rahmen. Steht die Toolbar in einem Rahmen, hat dann auch jeder Button seine eigene Linie. All das gilt auch in den Kontrastmodi von Windows.
 - Sind in einem Block zwei Buttons nebeneinander eingeschaltet, trennt sie eine Linie in der Farbe ihrer Wörter. In einem Fenster unter 20&#8239;rem Breite stehen sie meist untereinander. Dort läuft die Linie ganz um den zweiten Button.
 - Auf Papier fehlt die Toolbar, denn dort kann man nichts drücken. Nur die Beispiele in diesem Handbuch sehen auch gedruckt aus wie am Bildschirm.
 

@@ -82,16 +82,16 @@ Ein Symbol steht neben der Beschriftung, nicht an ihrer Stelle. Es hilft, einen 
 | Symbol und Beschriftung | vor der Beschriftung | eine vertraute Aktion, etwa „Seite drucken“ mit dem Drucker |
 | Schritt vor oder zurück | „Weiter“ hinter der Beschriftung, „Zurück“ davor | Buttons, die in einem Formular mit mehreren Schritten vor- oder zurückführen. Rundung und Symbol zeigen in dieselbe Richtung. |
 | Aufruf mit Ziel | hinter der Beschriftung, an der Stelle des Pfeils | „Externer Link“, „Geschützter Bereich“ oder „Herunterladen“, je nach Ziel (siehe die Abschnitte darunter) |
-| Nur Symbol | allein in einem Button, der meist rund ist, mit verstecktem Namen | nur Schließen, Suchen und Drucken, in Playern auch Abspielen und Pause, in einem Carousel die beiden Pfeile, in einer Toolbar die Symbole zum Bearbeiten von Texten (siehe [Name und Rolle](#name-und-rolle)) |
+| Nur Symbol | allein in einem Button, der meist rund ist, mit verstecktem Namen | nur Schließen, Suchen und Drucken, in Playern auch Abspielen und Pause, in einem Carousel die beiden Pfeile, in einer Toolbar die Symbole zum Bearbeiten von Texten, über der Spalte einer App im Browser „Namen zeigen“ (siehe [Name und Rolle](#name-und-rolle)) |
 
 <figure class="example"><div class="example-stage"><div class="actions"><button type="button" class="button-secondary"><span class="icon icon-print" aria-hidden="true"></span>Seite drucken</button><button type="button" class="button-quiet button-icon-only"><span class="icon icon-close" aria-hidden="true"></span><span class="visually-hidden">Schließen</span></button></div></div><figcaption class="example-caption">Ein Nebenbutton mit Symbol vor der Beschriftung und ein Button „Schließen“ nur mit Symbol.</figcaption></figure>
 
-<figure class="example"><div class="example-stage"><div class="actions"><button type="button" class="button-secondary button-backward"><span class="icon icon-back" aria-hidden="true"></span>Zurück zu deinen Angaben</button><button type="button" class="button">Weiter zur Übersicht<span class="icon icon-forward" aria-hidden="true"></span></button></div></div><figcaption class="example-caption">Zwei Schritte eines Formulars: zurück mit dem Symbol davor, weiter mit dem Symbol dahinter.</figcaption></figure>
+<figure class="example"><div class="example-stage"><div class="actions"><button type="button" class="button-secondary button-backward"><span class="icon icon-back" aria-hidden="true"></span>Zurück zu deinen Angaben</button><button type="button" class="button">Weiter zur Übersicht<span class="icon icon-forward" aria-hidden="true"></span></button></div></div><figcaption class="example-caption">Bei beiden Buttons steht fest, wohin sie führen. Das Symbol „Zurück“ steht vor den Wörtern, „Weiter“ dahinter.</figcaption></figure>
 
 - Das Symbol bekommt `aria-hidden="true"`. Den Namen gibt die Beschriftung, Screenreader lesen das Symbol nicht vor.
 - Zwischen Symbol und Beschriftung liegen 8&#8239;px. Das Symbol ist 1,25&#8209;mal so groß wie die Schrift.
 - Kein Symbol als Schmuck und kein Symbol für eine andere Bedeutung als die der Beschriftung.
-- Ein Button für den nächsten Schritt sagt, wohin es geht: „Weiter zur Übersicht“, nicht nur „Weiter“.
+- Ein Button für den nächsten Schritt sagt, wohin es geht: „Weiter zur Übersicht“, nicht nur „Weiter“. Eine Ausnahme ist ein Formular in Schritten, denn dort hängt oft von der Antwort ab, was folgt (siehe [„Zurück“ und „Weiter“](/layouts/formular-in-schritten#zurueck-und-weiter)).
 
 ### Zu einer anderen Website
 
@@ -243,7 +243,7 @@ Bewegung gibt es nur, wenn die Person sie zulässt. Das gilt für das kurze Absi
 
 Der zugängliche Name eines Buttons ist seine Beschriftung. Screenreader sagen den Namen und die Rolle an – je nach Programm „Schalter“, „Taste“ oder „Schaltfläche“. Ein Aufruf wird als „Link“ angesagt. Führt er auf eine andere Website, endet sein Name mit „(externer Link)“. Führt er zu einer Datei, nennt sein Name auch Format und Größe, etwa „(PDF,&nbsp;96&#8239;KB)“.
 
-Ein Button nur mit Symbol braucht einen Namen. Schreib ihn als Text mit der Klasse `.visually-hidden` in den Button: Screenreader lesen ihn vor, und Übersetzungsprogramme im Browser übersetzen ihn mit. Ein `aria-label` erfüllt die WCAG auch, wird aber nicht immer übersetzt. Das Symbol selbst bekommt `aria-hidden="true"`. Reine Symbolbuttons sind die Ausnahme: nur Schließen, Suchen und Drucken. In Playern kommen Abspielen und Pause dazu, in einem Carousel die beiden Pfeile und in einer Toolbar die [Symbole zum Bearbeiten](/marke/symbole#texte-bearbeiten). Alle diese Buttons zeigen ihren Namen zusätzlich als [Tooltip](/komponenten/tooltip), also als kleines Schild am Symbol (siehe [Symbole ohne Wort](/marke/symbole#symbole-ohne-wort)). Der Link zur Startseite ist ein `<a>`, kein Button. Auch er darf nur das Symbol zeigen, ebenso die drei Segmente des [Umschalters für den hellen und dunklen Modus](/marke/farben#schalter-fur-den-hellen-und-dunklen-modus).
+Ein Button nur mit Symbol braucht einen Namen. Schreib ihn als Text mit der Klasse `.visually-hidden` in den Button: Screenreader lesen ihn vor, und Übersetzungsprogramme im Browser übersetzen ihn mit. Ein `aria-label` erfüllt die WCAG auch, wird aber nicht immer übersetzt. Das Symbol selbst bekommt `aria-hidden="true"`. Reine Symbolbuttons sind die Ausnahme: nur Schließen, Suchen und Drucken. In Playern kommen Abspielen und Pause dazu, in einem Carousel die beiden Pfeile und in einer Toolbar die [Symbole zum Bearbeiten](/marke/symbole#texte-bearbeiten). Über der Spalte einer App im Browser steht „Namen zeigen“, solange jemand [die Namen ausgeblendet hat](/layouts/app-im-browser#nur-symbole). Alle diese Buttons zeigen ihren Namen zusätzlich als [Tooltip](/komponenten/tooltip), also als kleines Schild am Symbol (siehe [Symbole ohne Wort](/marke/symbole#symbole-ohne-wort)). Der Link zur Startseite ist ein `<a>`, kein Button. Auch er darf nur das Symbol zeigen, ebenso die drei Segmente des [Umschalters für den hellen und dunklen Modus](/marke/farben#schalter-fur-den-hellen-und-dunklen-modus) und der [Button „Mehr Kontrast“](/komponenten/header#mehr-kontrast) daneben.
 
 Steht die Beschriftung sichtbar da, schreibst du kein abweichendes `aria-label`. Wer per Sprache steuert, spricht die sichtbare Beschriftung aus. Ein anderer Name im Code würde das verhindern.
 
@@ -275,7 +275,7 @@ WCAG&nbsp;2.2: 1.4.6 Kontrast (erhöht), 1.4.11 Nicht-Text-Kontrast, 2.1.1 Tasta
 
 - Die Beschriftung nennt, was passiert: ein Verb und ein Objekt. „Antrag herunterladen“, „Termin speichern“, „Newsletter abonnieren“.
 - Das Wichtigste steht vorn. Viele Menschen lesen nur die ersten zwei Wörter eines Links oder Buttons.
-- Kein „Hier klicken“, kein „Mehr“, kein „Weiter“ ohne Ziel. Screenreader bieten Listen aller Buttons und Links an – dort muss jede Beschriftung allein verständlich sein.
+- Kein „Hier klicken“, kein „Mehr“ und, außer in einem Formular in Schritten, kein „Weiter“ ohne Ziel. Screenreader bieten Listen aller Buttons und Links an – dort muss jede Beschriftung allein verständlich sein.
 - Schreib nach deutscher Rechtschreibung: nur das erste Wort und Substantive groß. Also „Antrag herunterladen“, nicht „Antrag Herunterladen“.
 - Kurz bleiben: zwei bis vier Wörter. Kein Punkt am Ende.
 - Bei Dateien nennst du Format und Größe: „Mitgliedsantrag herunterladen (PDF,&nbsp;96&#8239;KB)“.
@@ -290,7 +290,7 @@ WCAG&nbsp;2.2: 1.4.6 Kontrast (erhöht), 1.4.11 Nicht-Text-Kontrast, 2.1.1 Tasta
 | `<a class="call-to-action" href="/mitglied-werden">` für einen Seitenwechsel | `<button>` mit Skript, das die Seite wechselt |
 | Nicht verfügbar mit `aria-disabled` und sichtbarer Begründung | `disabled` ohne Erklärung |
 | „Seite drucken“ mit dem Drucker davor | Ein Symbol vor jedem Button einer Reihe, nur als Schmuck |
-| „Weiter zur Übersicht“ mit dem Symbol „Weiter“ dahinter | „Weiter“ allein, ohne Ziel |
+| „Weiter zur Übersicht“ mit dem Symbol „Weiter“ dahinter | „Weiter“ allein, außer in einem Formular in Schritten |
 | Einfarbige Fläche in der Aktionsfarbe | Verläufe, Schatten oder Leuchteffekte am Button |
 | Rundung am Ende bei „Weiter“, am Anfang bei „Zurück“ (`.button-backward`) | Rundung am Anfang bei „Antrag absenden“ – der Button scheint zurückzuzeigen |
 | `.button-nondirectional` für Aktionen ohne Richtung, etwa „Text kopieren“ | An beiden Enden abgerundete Buttons als Standard für alle Aktionen |
@@ -299,7 +299,7 @@ WCAG&nbsp;2.2: 1.4.6 Kontrast (erhöht), 1.4.11 Nicht-Text-Kontrast, 2.1.1 Tasta
 
 ## Schnittstelle: CSS-Klassen
 
-Die Klassen liegen im Paket `@digitale-barrierefreiheit/css`. Sie funktionieren nur auf den passenden Elementen: Buttons auf `<button>`, Aufrufe auf `<a>`.
+Die Klassen liegen im Paket `@digitale-barrierefreiheit/css`. Sie funktionieren nur auf den passenden Elementen: Buttons auf `<button>`, Aufrufe auf `<a>`. Eine Ausnahme ist „Zurück“ in einem [Formular in Schritten](/layouts/formular-in-schritten): ein Link mit `button-secondary` und `button-backward`. In Vue und Nuxt ist das ein `NuxtLink` mit denselben Klassen.
 
 | Klasse oder Attribut | Wirkung |
 | --- | --- |
@@ -710,6 +710,7 @@ Mehr zu Tokens und Farbrollen auf der Seite [Design-Tokens](/digital/tokens).
 - Fitts (1954): [The information capacity of the human motor system in controlling the amplitude of movement](https://doi.org/10.1037/h0055392){lang=en}. <span lang="en">Journal of Experimental Psychology</span> 47(6), 381–391.
 - Nielsen (2000): [Reset and Cancel Buttons](https://www.nngroup.com/articles/reset-and-cancel-buttons/){lang=en}. <span lang="en">Nielsen Norman Group</span>.
 - Nielsen (2009): [First 2 Words: A Signal for the Scanning Eye](https://www.nngroup.com/articles/first-2-words-a-signal-for-scanning/){lang=en}. <span lang="en">Nielsen Norman Group</span>.
+- Couper, Baker und Mechling (2011): [Placement and Design of Navigation Buttons in Web Surveys](https://www.surveypractice.org/article/3054-placement-and-design-of-navigation-buttons-in-web-surveys){lang=en}. <span lang="en">Survey Practice</span> 4(1) – 1.720 Menschen füllten die Umfrage aus. Stand „Zurück“ links von „Weiter“, drückten 5&#8239;% mindestens einmal auf „Zurück“. Stand es rechts davon, waren es rund 20&#8239;%. In zwei früheren Umfragen standen „Zurück“ und „Weiter“ an den beiden Rändern der Seite. Damals drückten die Befragten öfter auf „Zurück“, wenn es links stand.
 - Romano Bergstrom und andere (2016): [Navigation Buttons in Web-Based Surveys](https://www.surveypractice.org/article/2826.pdf){lang=en}. <span lang="en">Survey Practice</span> 9(1) – 39 von 41 Menschen wollten „Weiter“ rechts von „Zurück“ haben. Schneller waren sie damit nicht.
 - Nichols und andere (2022): [Linear Navigation Guideline](https://web.archive.org/web/20240701055215/https://www.fcsm.gov/assets/files/docs/2022-conference-docs/H5.1_Nichols%20Feuer%20Katz%20Horwitz%20Olmsted-Hawala%20Holland.pdf){lang=en}. Folien eines Vortrags, <span lang="en">US Census Bureau</span> – 400 Menschen sahen zwei Buttons ohne Wörter. Über 97&#8239;% wählten den rechten, um weiterzukommen.
 - W3C (2021): [Making Content Usable for People with Cognitive and Learning Disabilities](https://www.w3.org/TR/coga-usable/){lang=en}.

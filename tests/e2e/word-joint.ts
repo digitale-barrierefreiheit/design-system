@@ -18,6 +18,8 @@ const BLOCKS = [
   `<ul><li>Mehr dazu steht unter ${LONG_WORD} und auf anderen Seiten.</li></ul>`,
   `<h2>Was digitale ${LONG_WORD} für alle bedeutet</h2>`,
   `<h3 class="card-title">Was digitale ${LONG_WORD} für alle bedeutet</h3>`,
+  `<ul class="collection collection-with-pictures"><li class="collection-item collection-item-large">
+    <h3 class="collection-title">Was digitale ${LONG_WORD} für alle bedeutet</h3></li></ul>`,
 ]
 
 /**

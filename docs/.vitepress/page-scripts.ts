@@ -31,7 +31,7 @@ const PAGES = fileURLToPath(new URL('../komponenten/', import.meta.url))
  * @param language - The language of the samples.
  * @returns Its code samples in this language, as they are written.
  */
-const readSamples = (page: string, language: 'js' | 'html') =>
+export const readSamples = (page: string, language: 'js' | 'html') =>
   [...page.matchAll(/^```(\w+)\n([\s\S]*?)\n```$/gm)]
     .filter(([, name]) => name === language)
     .map(([, , sample]) => sample)

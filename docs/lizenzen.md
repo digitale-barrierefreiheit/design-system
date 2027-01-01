@@ -45,7 +45,7 @@ An diesen Teilen behält der Verein alle Rechte:
 - am Namen „Digitale Barrierefreiheit e.V.“
 - an den Motiven aus dem Logo, etwa am Ring, an der Sprechblase und an den drei Punkten der Armbinde
 
-Das gilt auch, wenn das Logo oder ein Motiv in einem Bild dieses Handbuchs zu sehen ist, zum Beispiel auf den [Folien](/digital/praesentationen#alle-layouts-auf-einen-blick).
+Das gilt auch, wenn das Logo oder ein Motiv in einem Bild dieses Handbuchs zu sehen ist, zum Beispiel auf den [Folien](/digital/praesentationen#alle-layouts-auf-einen-blick), oder auf einer unserer [Musterseiten](/layouts/#muster).
 
 Die einfachen Streifen, die in unseren [Zeichnungen](/marke/bilder) anstelle von Text stehen, gehören nicht zu den Motiven. Für sie gilt dieselbe Lizenz wie für die Zeichnungen.
 
@@ -55,14 +55,15 @@ Logo, Name, Motive und Klänge zeigen, dass etwas vom Verein kommt. Wer für den
 
 Das Symbol „Wichtig“ ist nach der Sprechblase gezeichnet, aber ein Symbol wie die anderen. Es steht unter der <span lang="en">MIT-</span>Lizenz. Dasselbe gilt für die Linien, mit denen das CSS-Paket den Fuß der Sprechblase nachzeichnet: um einen [Callout](/komponenten/callout) und neben Zitaten.
 
-Der Ring aus dem Logo im CSS-Paket steht nicht unter der <span lang="en">MIT-</span>Lizenz. Als Teil des Pakets darfst du ihn trotzdem weitergeben und an vier Stellen verwenden, auch wenn du nicht für den Verein gestaltest:
+Der Ring aus dem Logo im CSS-Paket steht nicht unter der <span lang="en">MIT-</span>Lizenz. Als Teil des Pakets darfst du ihn trotzdem weitergeben und an fünf Stellen verwenden, auch wenn du nicht für den Verein gestaltest:
 
 - im betonten Band (`.band-emphasis`)
+- am [Anfang einer Seite](/layouts/landingpage#mit-ring) (`.opening-with-ring`)
 - im Button, während er lädt (`aria-busy`)
 - im Ladezeichen (`.loading`)
 - neben einem [Ziel](/komponenten/progress#ziel-mit-ring), wo er sich füllt (`.goal-ring`)
 
-Dabei muss die Datei des Rings unverändert bleiben. Sammelst du mit so einem Ziel Geld, schreib dazu, wer es sammelt. Sonst sieht deine Aktion aus wie unsere. Außerhalb des Pakets bleibt der Ring dem Verein vorbehalten wie alle Motive.
+Dabei muss die Datei des Rings unverändert bleiben, und niemand darf glauben, dass deine Arbeit von uns kommt. Beginnt deine Seite mit dem Ring, steht darüber dein eigener Name oder dein Logo. Sammelst du mit einem Ziel Geld, schreib dazu, wer es sammelt. Außerhalb des Pakets bleibt der Ring dem Verein vorbehalten wie alle Motive.
 
 ## Im Namen des Vereins spricht nur der Verein {#im-namen-des-vereins}
 

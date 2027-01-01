@@ -12,7 +12,8 @@
  *
  * @module
  */
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test } from '@playwright/test'
+import { brokenWords } from './broken-words'
 import { setTextSize } from './reader-settings'
 import { ROUTES } from './routes'
 import { checkWordJoint, checkWordJointInSentence } from './word-joint'
@@ -90,46 +91,6 @@ test('an element inside a word leaves no gap: in a kicker as it is, in a control
 const WORDS =
   'main :is(.button, .button-secondary, .button-quiet, .call-to-action, h1, h2, h3, h4, p > a, li > a, .lead, figcaption)'
 
-/**
- * Lists the words that break in the middle on the page.
- *
- * @param page - A page of the manual.
- * @param selector - The elements whose words count.
- * @returns The broken words.
- */
-function brokenWords(page: Page, selector = WORDS): Promise<string[]> {
-  return page.evaluate((selector) => {
-    const found: string[] = []
-    for (const element of document.querySelectorAll(selector)) {
-      const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT)
-      for (let node = walker.nextNode(); node; node = walker.nextNode()) {
-        const text = node.textContent ?? ''
-        // Parts between spaces, hyphens, dashes, slashes and soft hyphens: each must stay on one line. Neighbouring
-        // letters are compared, because a part after a soft hyphen also reports the hyphen that
-        // the browser draws at the end of the line before.
-        const boxes = (index: number) => {
-          const range = document.createRange()
-          range.setStart(node!, index)
-          range.setEnd(node!, index + 1)
-          return [...range.getClientRects()].filter((rect) => rect.width > 0)
-        }
-        const part = /[^\s\u00ad/–-]+/g
-        for (let match = part.exec(text); match; match = part.exec(text)) {
-          for (let index = match.index + 1; index < match.index + match[0].length; index++) {
-            const before = boxes(index - 1).at(-1)
-            const after = boxes(index).at(0)
-            if (before && after && Math.round(before.top) !== Math.round(after.top)) {
-              found.push(match[0])
-              break
-            }
-          }
-        }
-      }
-    }
-    return found
-  }, selector)
-}
-
 for (const [width, textSize] of [
   [320, 16],
   [640, 32],
@@ -144,7 +105,7 @@ for (const [width, textSize] of [
     for (const route of ROUTES) {
       await page.goto(route)
       await page.evaluate(() => document.fonts.ready)
-      failures.push(...(await brokenWords(page)).map((word) => `${route}: ${word}`))
+      failures.push(...(await brokenWords(page, WORDS)).map((word) => `${route}: ${word}`))
     }
     expect(failures, 'words broken in the middle').toEqual([])
   })
@@ -331,9 +292,11 @@ for (const widths of [
  */
 for (const { textSize, widths } of [
   { textSize: 16, widths: [320, 1280] },
-  { textSize: 32, widths: [320, 360, 375, 390, 414, 430] },
+  // Two tests, because all pages at six widths took more than half of the time that a test has.
+  { textSize: 32, widths: [320, 360, 375] },
+  { textSize: 32, widths: [390, 414, 430] },
 ]) {
-  test(`at ${textSize * 6.25} % text, the symbol of a link stays inside the line of its last word wherever both fit there`, async ({
+  test(`at ${textSize * 6.25} % text in windows of ${widths.join(', ')} px, the symbol of a link stays inside the line of its last word wherever both fit there`, async ({
     page,
   }) => {
     if (textSize !== 16) await setTextSize(page, textSize)

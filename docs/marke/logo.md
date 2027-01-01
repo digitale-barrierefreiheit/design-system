@@ -34,7 +34,7 @@ In den Fassungen für dunkle Flächen ist das Blau aufgehellt, damit es auf jede
 
 Die Dateien sind für alle, die für den Verein gestalten. Alle Rechte am Logo behält der Verein. Willst du es für etwas anderes verwenden, frag den Verein vorher. Mehr dazu steht auf der Seite Lizenzen unter [Logo, Name, Motive und Klänge](/lizenzen#ausgenommen-logo-name-und-motive).
 
-Nimm das Logo mit Namen, wenn der Name des Vereins nicht ohnehin danebensteht. Das ist der Normalfall: Briefbogen, Website, Plakat. Die Bildmarke allein passt dort, wo nur ein Quadrat Platz hat und der Name in der Nähe steht, etwa als Profilbild neben dem Kontonamen.
+Nimm das Logo mit Namen, wenn der Name des Vereins nicht ohnehin danebensteht. Das ist der Normalfall: Briefbogen, Website, Plakat. Die Bildmarke allein passt dort, wo nur ein Quadrat Platz hat und der Name in der Nähe steht, etwa als Profilbild neben dem Kontonamen. In einer [App im Browser](/layouts/app-im-browser) steht sie vor dem Namen der App. Den Namen des Vereins nennt dort die letzte Zeile jeder Seite.
 
 Folien mit dem Ring sind eine Ausnahme: Dort steht der Name als Text, und nur die [Schlussfolie](/digital/praesentationen#schlussfolie) zeigt daneben die Bildmarke. Denn der große Ring ist selbst ein Teil des Logos. In der [Variante „Zeile für Zeile“](/digital/praesentationen#variante-zeile-fur-zeile) steht das Logo mit Namen auf der Titelfolie.
 
@@ -44,46 +44,47 @@ Für besondere Fälle gibt es weitere Fassungen: einfarbig, mit dem Namen unter 
 
 ### Auf hellen Flächen
 
-<figure class="example"><div class="example-stage"><div class="stack"><picture><source srcset="/brand/logo/logo-wordmark_dark.svg" media="screen and (prefers-color-scheme: dark)"><img src="/brand/logo/logo-wordmark_light.svg" alt="Logo des Vereins Digitale Barrierefreiheit e.V." width="320" height="72"></picture><picture><source srcset="/brand/logo/logo_dark.svg" media="screen and (prefers-color-scheme: dark)"><img src="/brand/logo/logo_light.svg" alt="Logo des Vereins Digitale Barrierefreiheit e.V." width="120" height="120"></picture></div></div><div class="band band-calm"><div class="section page-content stack"><picture><source srcset="/brand/logo/logo-wordmark_dark.svg" media="screen and (prefers-color-scheme: dark)"><img src="/brand/logo/logo-wordmark_light.svg" alt="Logo des Vereins Digitale Barrierefreiheit e.V." width="320" height="72"></picture></div></div><figcaption class="example-caption">Oben Logo mit Namen und Bildmarke auf der Grundfläche der Seite, unten das Logo mit Namen auf dem ruhigen Band (<code>.band-calm</code>).</figcaption></figure>
-
-```html
-<picture>
-  <source srcset="/brand/logo/logo-wordmark_dark.svg"
-          media="screen and (prefers-color-scheme: dark)">
-  <img src="/brand/logo/logo-wordmark_light.svg"
-       alt="Logo des Vereins Digitale Barrierefreiheit e.V."
-       width="320" height="72">
-</picture>
-```
+<figure class="example"><div class="example-stage"><div class="stack"><img class="in-light-mode" src="/brand/logo/logo-wordmark_light.svg" alt="Logo des Vereins Digitale Barrierefreiheit e.V." width="320" height="72"><img class="in-dark-mode" src="/brand/logo/logo-wordmark_dark.svg" alt="Logo des Vereins Digitale Barrierefreiheit e.V." width="320" height="72" loading="lazy"><img class="in-light-mode" src="/brand/logo/logo_light.svg" alt="Logo des Vereins Digitale Barrierefreiheit e.V." width="120" height="120"><img class="in-dark-mode" src="/brand/logo/logo_dark.svg" alt="Logo des Vereins Digitale Barrierefreiheit e.V." width="120" height="120" loading="lazy"></div></div><div class="band band-calm"><div class="section page-content stack"><img class="in-light-mode" src="/brand/logo/logo-wordmark_light.svg" alt="Logo des Vereins Digitale Barrierefreiheit e.V." width="320" height="72"><img class="in-dark-mode" src="/brand/logo/logo-wordmark_dark.svg" alt="Logo des Vereins Digitale Barrierefreiheit e.V." width="320" height="72" loading="lazy"></div></div><figcaption class="example-caption">Oben Logo mit Namen und Bildmarke auf der Grundfläche der Seite, unten das Logo mit Namen auf dem ruhigen Band (<code>.band-calm</code>).</figcaption></figure>
 
 Im hellen Modus ist die Grundfläche weiß und das ruhige Band hellblau. Im dunklen Modus zeigen beide Beispiele die dunkle Fassung: oben auf Fast-Schwarz, unten auf dem ruhigen Band, das dann Neutral 900 wird. Auf Papier sind beide Flächen weiß.
 
-Die Bedingung `screen and …` sorgt dafür, dass beim Drucken immer die helle Fassung kommt. Hat deine Website einen Umschalter für den hellen und dunklen Modus, folgt diese Bedingung trotzdem nur der Einstellung des Geräts. Dann kann die falsche Fassung erscheinen, etwa die helle Fassung auf einer dunklen Fläche. Wie du das löst, steht unter [Umschalter für den hellen und dunklen Modus](/marke/farben#schalter-fur-den-hellen-und-dunklen-modus).
+Auf einer Website stehen beide Fassungen im HTML, jede mit ihrer Klasse:
+
+```html
+<img
+  class="in-light-mode"
+  src="/brand/logo/logo-wordmark_light.svg"
+  alt="Logo des Vereins Digitale Barrierefreiheit e.V."
+  width="320"
+  height="72">
+<img
+  class="in-dark-mode"
+  src="/brand/logo/logo-wordmark_dark.svg"
+  alt="Logo des Vereins Digitale Barrierefreiheit e.V."
+  width="320"
+  height="72"
+  loading="lazy">
+```
+
+Unser CSS zeigt immer nur eine davon, und Screenreader lesen nur diese vor. Welche es ist, entscheidet der [Umschalter für den hellen und dunklen Modus](/komponenten/header#umschalter-fur-den-hellen-und-dunklen-modus), ohne ihn die Einstellung des Geräts. Auf Papier erscheint die helle Fassung.
+
+Nimm dafür kein `<picture>`. Es kennt nur die Einstellung des Geräts und nicht, was jemand am Umschalter gewählt hat. Außerdem druckt Safari damit im dunklen Modus die dunkle Fassung. Ihr helles Grau ist auf weißem Papier kaum zu sehen.
 
 ### Auf dunklen Flächen
 
 Am Bildschirm gehört die dunkle Fassung auf jede dunkle Fläche: auf Fast-Schwarz `#18191b`, den Hintergrund des dunklen Modus, und auf farbige Flächen wie Marineblau. Warum, steht unter [Welche Fassung auf welche Fläche](#welche-fassung-auf-welche-flache).
 
-<figure class="example"><div class="example-stage example-stage-dark-mode"><div class="stack"><picture><source srcset="/brand/logo/logo-wordmark_light.svg" media="print"><img src="/brand/logo/logo-wordmark_dark.svg" alt="Logo des Vereins Digitale Barrierefreiheit e.V." width="320" height="72"></picture><picture><source srcset="/brand/logo/logo_light.svg" media="print"><img src="/brand/logo/logo_dark.svg" alt="Bildmarke des Vereins Digitale Barrierefreiheit e.V." width="120" height="120"></picture></div></div><figcaption class="example-caption">Logo mit Namen und Bildmarke, dunkle Fassung auf Fast-Schwarz, dem Hintergrund des dunklen Modus. Das aufgehellte Blau erreicht hier 6,6&#8239;:&#8239;1.<span class="example-on-paper"> Auf Papier zeigt das Beispiel die helle Fassung auf Weiß.</span></figcaption></figure>
+<figure class="example"><div class="example-stage example-stage-dark-mode"><div class="stack"><img class="in-light-mode" src="/brand/logo/logo-wordmark_light.svg" alt="Logo des Vereins Digitale Barrierefreiheit e.V." width="320" height="72"><img class="in-dark-mode" src="/brand/logo/logo-wordmark_dark.svg" alt="Logo des Vereins Digitale Barrierefreiheit e.V." width="320" height="72"><img class="in-light-mode" src="/brand/logo/logo_light.svg" alt="Bildmarke des Vereins Digitale Barrierefreiheit e.V." width="120" height="120"><img class="in-dark-mode" src="/brand/logo/logo_dark.svg" alt="Bildmarke des Vereins Digitale Barrierefreiheit e.V." width="120" height="120"></div></div><figcaption class="example-caption">Logo mit Namen und Bildmarke, dunkle Fassung auf Fast-Schwarz, dem Hintergrund des dunklen Modus. Das aufgehellte Blau erreicht hier 6,6&#8239;:&#8239;1.<span class="example-on-paper"> Auf Papier zeigt das Beispiel die helle Fassung auf Weiß.</span></figcaption></figure>
 
-<figure class="example"><div class="example-stage example-stage-fixed-colors"><div class="band band-emphasis band-without-ring"><div class="section page-content stack"><picture><source srcset="/brand/logo/logo-wordmark_light.svg" media="print"><img src="/brand/logo/logo-wordmark_dark.svg" alt="Logo des Vereins Digitale Barrierefreiheit e.V." width="320" height="72"></picture><picture><source srcset="/brand/logo/logo_light.svg" media="print"><img src="/brand/logo/logo_dark.svg" alt="Bildmarke des Vereins Digitale Barrierefreiheit e.V." width="120" height="120"></picture></div></div></div><figcaption class="example-caption">Logo mit Namen und Bildmarke, dunkle Fassung auf dem betonten Band ohne den Bogen des Rings. Das Blau erreicht dort mindestens 4&#8239;:&#8239;1.<span class="example-on-paper"> Auf Papier zeigt das Beispiel die helle Fassung auf Weiß.</span></figcaption></figure>
-
-```html
-<picture>
-  <source
-    srcset="/brand/logo/logo-wordmark_light.svg"
-    media="print">
-  <img
-    src="/brand/logo/logo-wordmark_dark.svg"
-    alt="Logo des Vereins Digitale Barrierefreiheit e.V."
-    width="320"
-    height="72">
-</picture>
-```
+<figure class="example"><div class="example-stage example-stage-fixed-colors"><div class="band band-emphasis band-without-ring"><div class="section page-content stack"><img class="in-light-mode" src="/brand/logo/logo-wordmark_light.svg" alt="Logo des Vereins Digitale Barrierefreiheit e.V." width="320" height="72"><img class="in-dark-mode" src="/brand/logo/logo-wordmark_dark.svg" alt="Logo des Vereins Digitale Barrierefreiheit e.V." width="320" height="72"><img class="in-light-mode" src="/brand/logo/logo_light.svg" alt="Bildmarke des Vereins Digitale Barrierefreiheit e.V." width="120" height="120"><img class="in-dark-mode" src="/brand/logo/logo_dark.svg" alt="Bildmarke des Vereins Digitale Barrierefreiheit e.V." width="120" height="120"></div></div></div><figcaption class="example-caption">Logo mit Namen und Bildmarke, dunkle Fassung auf dem betonten Band ohne den Bogen des Rings. Das Blau erreicht dort mindestens 4&#8239;:&#8239;1.<span class="example-on-paper"> Auf Papier zeigt das Beispiel die helle Fassung auf Weiß.</span></figcaption></figure>
 
 Diese Beispiele zeigen Flächen, die am Bildschirm in jedem Modus dunkel sind. Auf Papier werden sie weiß, deshalb kommt dann die helle Fassung.
 
+Das HTML ist dasselbe wie auf hellen Flächen. Auf dem betonten Band, auf einer betonten Card und im [Footer](/komponenten/footer) zeigt unser CSS am Bildschirm in jedem Modus die dunkle Fassung.
+
 Auf dem betonten Band steht das Logo ohne den Bogen des Rings (`.band-emphasis.band-without-ring`). Das Logo bringt seinen eigenen Ring mit; ein zweiter Ring in derselben Ansicht würde mit ihm konkurrieren.
+
+Eine Ausnahme ist die [Landingpage mit Ring](/layouts/landingpage#mit-ring): Dort bleibt das kleine Logo im Header stehen. Daran erkennen Menschen auf jeder Seite, bei wem sie sind.
 
 ## Welche Fassung auf welche Fläche
 
@@ -178,7 +179,7 @@ Manchmal steht nur eine Farbe zur Verfügung: beim Fax, beim Stempel, bei einer 
 
 Die schwierigste Stelle ist die Armbinde. Im farbigen Logo ist sie gelb mit drei dunklen Punkten. In einer Farbe würde sie mit dem Körper verschmelzen, und die Punkte wären weg. Deshalb trennt eine schmale Lücke die Armbinde vom Körper, und die drei Punkte sind aus der Binde ausgespart. Die Lücke ist etwas schmaler als die Lücken zwischen den Segmenten des Rings, damit der Körper seine Form behält. So bleibt die Armbinde mit ihren drei Punkten erkennbar, ganz ohne zweite Farbe.
 
-<figure class="example"><div class="example-stage"><div class="stack"><picture><source srcset="/brand/logo/logo-wordmark_white.svg" media="screen and (prefers-color-scheme: dark)"><img src="/brand/logo/logo-wordmark_black.svg" alt="Logo des Vereins Digitale Barrierefreiheit e.V., einfarbig" width="320" height="72"></picture><picture><source srcset="/brand/logo/logo_white.svg" media="screen and (prefers-color-scheme: dark)"><img src="/brand/logo/logo_black.svg" alt="Logo des Vereins Digitale Barrierefreiheit e.V., einfarbig" width="160" height="160"></picture></div></div><figcaption class="example-caption">Logo mit Namen und Bildmarke in Schwarz auf Weiß. Im dunklen Modus zeigt das Beispiel die weiße Fassung, denn Schwarz würde dort verschwinden.</figcaption></figure>
+<figure class="example"><div class="example-stage"><div class="stack"><img class="in-light-mode" src="/brand/logo/logo-wordmark_black.svg" alt="Logo des Vereins Digitale Barrierefreiheit e.V., einfarbig" width="320" height="72"><img class="in-dark-mode" src="/brand/logo/logo-wordmark_white.svg" alt="Logo des Vereins Digitale Barrierefreiheit e.V., einfarbig" width="320" height="72" loading="lazy"><img class="in-light-mode" src="/brand/logo/logo_black.svg" alt="Logo des Vereins Digitale Barrierefreiheit e.V., einfarbig" width="160" height="160"><img class="in-dark-mode" src="/brand/logo/logo_white.svg" alt="Logo des Vereins Digitale Barrierefreiheit e.V., einfarbig" width="160" height="160" loading="lazy"></div></div><figcaption class="example-caption">Logo mit Namen und Bildmarke in Schwarz auf Weiß. Im dunklen Modus zeigt das Beispiel die weiße Fassung, denn Schwarz würde dort verschwinden.</figcaption></figure>
 
 - [Logo mit Namen in Schwarz <span class="file-link-details">(SVG, 16&#8239;KB)</span>](/brand/logo/logo-wordmark_black.svg){.file-link}
 - [Bildmarke in Schwarz <span class="file-link-details">(SVG, 6&#8239;KB)</span>](/brand/logo/logo_black.svg){.file-link}
@@ -195,7 +196,7 @@ Das hohe Format stellt den Namen unter die Bildmarke. Es passt auf schmale, hohe
 
 Die Bildmarke ist hier doppelt so groß wie im Logo mit Namen daneben. Der Name ist derselbe, nur als Ganzes verschoben.
 
-<figure class="example"><div class="example-stage"><picture><source srcset="/brand/logo/logo-stacked_dark.svg" media="screen and (prefers-color-scheme: dark)"><img src="/brand/logo/logo-stacked_light.svg" alt="Logo des Vereins Digitale Barrierefreiheit e.V." width="240" height="174"></picture></div><figcaption class="example-caption">Hohes Format in der hellen Fassung, im dunklen Modus in der dunklen Fassung.</figcaption></figure>
+<figure class="example"><div class="example-stage"><img class="in-light-mode" src="/brand/logo/logo-stacked_light.svg" alt="Logo des Vereins Digitale Barrierefreiheit e.V." width="240" height="174"><img class="in-dark-mode" src="/brand/logo/logo-stacked_dark.svg" alt="Logo des Vereins Digitale Barrierefreiheit e.V." width="240" height="174" loading="lazy"></div><figcaption class="example-caption">Hohes Format in der hellen Fassung, im dunklen Modus in der dunklen Fassung.</figcaption></figure>
 
 - [Logo mit Namen darunter, helle Fassung <span class="file-link-details">(SVG, 17&#8239;KB)</span>](/brand/logo/logo-stacked_light.svg){.file-link}
 - [Logo mit Namen darunter, dunkle Fassung <span class="file-link-details">(SVG, 17&#8239;KB)</span>](/brand/logo/logo-stacked_dark.svg){.file-link}
@@ -236,7 +237,7 @@ Wir haben die ganze Bildmarke in diesen Größen geprüft. Bei 32&#8239;Pixeln i
 
 Das Favicon ist deshalb eine vereinfachte Bildmarke. Sie behält den äußeren Ring, den blauen Fuß und den Menschen mit der Armbinde. Der innere Ring, die Punkte und die Streifen fallen weg. Bei 16&#8239;Pixeln bleiben so die Sprechblase und der Mensch mit gelber Binde sichtbar. Ist der Browser dunkel eingestellt, wird das Grau hell und das Blau heller.
 
-<figure class="example"><div class="example-stage"><div class="split"><div class="stack"><p>Ganze Bildmarke</p><p><picture><source srcset="/brand/logo/logo_dark.svg" media="screen and (prefers-color-scheme: dark)"><img src="/brand/logo/logo_light.svg" alt="Logo des Vereins Digitale Barrierefreiheit e.V., 32&#8239;Pixel groß" width="32" height="32"></picture> <picture><source srcset="/brand/logo/logo_dark.svg" media="screen and (prefers-color-scheme: dark)"><img src="/brand/logo/logo_light.svg" alt="Logo des Vereins Digitale Barrierefreiheit e.V., 16&#8239;Pixel groß" width="16" height="16"></picture></p></div><div class="stack"><p>Favicon</p><p><img src="/brand/logo/favicon.svg" alt="Vereinfachte Bildmarke von Digitale Barrierefreiheit e.V. als Favicon, 32&#8239;Pixel" width="32" height="32"> <img src="/brand/logo/favicon.svg" alt="Vereinfachte Bildmarke von Digitale Barrierefreiheit e.V. als Favicon, 16&#8239;Pixel" width="16" height="16"></p></div></div></div><figcaption class="example-caption">Die ganze Bildmarke und das Favicon in echter Größe, mit 32 und 16&#8239;Pixeln. Auf Bildschirmen mit hoher Auflösung wirken beide schärfer als im Tab.</figcaption></figure>
+<figure class="example"><div class="example-stage"><div class="split"><div class="stack"><p>Ganze Bildmarke</p><p><img class="in-light-mode" src="/brand/logo/logo_light.svg" alt="Logo des Vereins Digitale Barrierefreiheit e.V., 32&#8239;Pixel groß" width="32" height="32"><img class="in-dark-mode" src="/brand/logo/logo_dark.svg" alt="Logo des Vereins Digitale Barrierefreiheit e.V., 32&#8239;Pixel groß" width="32" height="32" loading="lazy"> <img class="in-light-mode" src="/brand/logo/logo_light.svg" alt="Logo des Vereins Digitale Barrierefreiheit e.V., 16&#8239;Pixel groß" width="16" height="16"><img class="in-dark-mode" src="/brand/logo/logo_dark.svg" alt="Logo des Vereins Digitale Barrierefreiheit e.V., 16&#8239;Pixel groß" width="16" height="16" loading="lazy"></p></div><div class="stack"><p>Favicon</p><p><img src="/brand/logo/favicon.svg" alt="Vereinfachte Bildmarke von Digitale Barrierefreiheit e.V. als Favicon, 32&#8239;Pixel" width="32" height="32"> <img src="/brand/logo/favicon.svg" alt="Vereinfachte Bildmarke von Digitale Barrierefreiheit e.V. als Favicon, 16&#8239;Pixel" width="16" height="16"></p></div></div></div><figcaption class="example-caption">Die ganze Bildmarke und das Favicon in echter Größe, mit 32 und 16&#8239;Pixeln. Auf Bildschirmen mit hoher Auflösung wirken beide schärfer als im Tab.</figcaption></figure>
 
 - [Favicon <span class="file-link-details">(SVG, 3&#8239;KB)</span>](/brand/logo/favicon.svg){.file-link}
 
@@ -318,11 +319,11 @@ Wo das Logo als Bild eingebunden ist, bekommt es diesen Alternativtext:
 
 > Logo des Vereins Digitale Barrierefreiheit e.V.
 
-Ist das Logo ein Link, nennt der Alternativtext auch das Ziel. Sonst weiß jemand mit Screenreader nicht, wohin der Link führt:
+Ist das Logo ein Link, nennt der Alternativtext auch das Ziel. Sonst weiß jemand mit Screenreader nicht, wohin der Link führt. Das Wort „Logo“ fehlt dann, denn der Text ist der Name des Links:
 
-> Logo des Vereins Digitale Barrierefreiheit e.V. – zur Startseite
+> Digitale Barrierefreiheit e.V. – Startseite
 
-Steht der Name des Vereins direkt daneben als Text, und ist das Logo kein Link, ist es schmückend. Dann bekommt es ein leeres `alt=""`, damit der Name nicht zweimal vorgelesen wird.
+Steht der Name des Vereins direkt daneben als Text, und ist das Logo kein Link, ist es schmückend. Dann bekommt es ein leeres `alt=""`, damit der Name nicht zweimal vorgelesen wird. Ein leeres `alt=""` hat auch die Bildmarke vor dem Namen einer App, denn der Link um beide heißt wie die App.
 
 ## Druck
 

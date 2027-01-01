@@ -13,7 +13,7 @@
  * - `.page-content`: content width with side gutters.
  * - `.reading`: running text limited to a readable line length (about 70 characters).
  * - `.split`: two columns, the second wider (2 : 3), stacked on narrow screens; `.split-reverse`
- *   puts the second column first on wide screens.
+ *   puts the second column first on wide screens. Running text in them keeps the reading measure.
  * - `.stack`: vertical rhythm between blocks of text; running text in it keeps the reading measure.
  */
 @layer components {
@@ -27,7 +27,7 @@
   .section {
     padding-block: clamp(
       var(--dbf-layout-section-narrow),
-      var(--dbf-layout-section) + (100% - 40rem) * 999,
+      var(--dbf-layout-section) + (100% - theme(--breakpoint-sm)) * 999,
       var(--dbf-layout-section)
     );
     @apply print:py-6;
@@ -199,10 +199,10 @@
 
   /* A link that is the whole name of a record is a target like the links of a list (`.link-list`): 44 px high
      and at least as wide. Negative margins take the room for it back, so that a row stays as high as its
-     words. */
+     words. It lies above what follows, or the next cell of a stacked record would take the clicks in that room. */
   .record-link > a {
     --dbf-record-link-room: max(0px, (var(--dbf-target-web) - 1lh) / 2);
-    @apply block w-fit min-w-(--dbf-target-web) px-1 -ms-1;
+    @apply relative block w-fit min-w-(--dbf-target-web) px-1 -ms-1;
     padding-block: var(--dbf-record-link-room);
     margin-block: calc(-1 * var(--dbf-record-link-room));
 
@@ -226,9 +226,14 @@
   }
 
   .split {
-    @apply grid gap-8 md:grid-cols-[2fr_3fr] md:gap-16 items-start;
+    /* A column as wide as the page, never as wide as its longest word. */
+    @apply grid grid-cols-1 gap-8 md:grid-cols-[2fr_3fr] md:gap-16 items-start;
     /* Paper: one column in source order, with the same gap. */
     @apply print:grid-cols-1 print:gap-8;
+  }
+  /* A heading above its content stands closer to it than to what comes before. */
+  .split:has(> :is(h1, h2, h3):first-child) {
+    @apply max-md:gap-y-4 print:gap-y-4;
   }
 
   /* One below the other, a half that begins with a chapter stands as far from the half above it as a section from the
@@ -240,6 +245,11 @@
 
   .split-reverse > :first-child {
     @apply md:order-last print:order-none;
+  }
+
+  /* A paragraph that is a whole column. */
+  .split > p {
+    @apply max-w-reading;
   }
 
   .stack {

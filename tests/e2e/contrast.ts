@@ -122,6 +122,48 @@ export async function farthestApart(page: Page, one: Buffer, other: Buffer): Pro
 }
 
 /**
+ * Compares two pictures of the same words where the first one shows letters, for what must not cover them, such as the
+ * focus ring of something beside them.
+ *
+ * @param page - A page of the browser, in which they are compared.
+ * @param before - The words as they stand there, on one color.
+ * @param after - The same place later.
+ * @returns How far the farthest pixel of a letter is from what it was, from 0 to 255.
+ */
+export async function changedLetters(page: Page, before: Buffer, after: Buffer): Promise<number> {
+  return page.evaluate(
+    async (pictures) => {
+      const [one, other] = await Promise.all(
+        pictures.map(async (picture) => {
+          const image = await createImageBitmap(await (await fetch(picture)).blob())
+          const canvas = new OffscreenCanvas(image.width, image.height)
+          const context = canvas.getContext('2d')!
+          context.drawImage(image, 0, 0)
+          return context.getImageData(0, 0, image.width, image.height).data
+        }),
+      )
+      // The ground is the color that most pixels have.
+      const count = new Map<number, number>()
+      const colorAt = (data: Uint8ClampedArray, at: number) =>
+        (data[at] << 16) | (data[at + 1] << 8) | data[at + 2]
+      for (let at = 0; at < one.length; at += 4)
+        count.set(colorAt(one, at), (count.get(colorAt(one, at)) ?? 0) + 1)
+      const [ground] = [...count].reduce((most, next) => (next[1] > most[1] ? next : most))
+      const apart = (a: number, b: number) =>
+        Math.max(
+          ...[16, 8, 0].map((shift) => Math.abs(((a >> shift) & 255) - ((b >> shift) & 255))),
+        )
+      let farthest = 0
+      for (let at = 0; at < one.length; at += 4)
+        if (apart(colorAt(one, at), ground) > 40)
+          farthest = Math.max(farthest, apart(colorAt(one, at), colorAt(other, at)))
+      return farthest
+    },
+    [before, after].map((picture) => `data:image/png;base64,${picture.toString('base64')}`),
+  )
+}
+
+/**
  * Relative luminance of an opaque color `rgb(r, g, b)`.
  *
  * @param color - An opaque color in `rgb()`, as `painted` returns it.

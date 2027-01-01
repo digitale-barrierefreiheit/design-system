@@ -35,12 +35,12 @@ const PAGES = files('docs', '.md').map((page) => {
 })
 
 /** Every custom property that the CSS package, the generated tokens or the manual's theme declares, and those
-    that the package takes from a script: it reads them with a fallback. */
+    that their styles take from a script or from the HTML: they read them with a fallback. */
 const DECLARED = new Set([
   ...[...files('packages', '.css'), ...files('docs/.vitepress/theme', '.css', '.vue', '.ts')].flatMap((file) =>
     [...read(file).matchAll(/(--dbf-[a-z0-9-]*[a-z0-9])\s*:/g)].map(([, name]) => name),
   ),
-  ...files('packages/css', '.css').flatMap((file) =>
+  ...[...files('packages/css', '.css'), ...files('docs/.vitepress/theme', '.css')].flatMap((file) =>
     [...read(file).matchAll(/var\((--dbf-[a-z0-9-]*[a-z0-9])\s*,/g)].map(([, name]) => name),
   ),
 ])

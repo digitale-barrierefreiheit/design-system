@@ -176,10 +176,12 @@
     &.button-secondary {
       @apply border-link-hover;
 
-      @media (prefers-contrast: more) and (forced-colors: none) {
+      @media (forced-colors: none) {
         &:not(:focus-visible) {
-          outline: calc(2 * var(--dbf-border-control)) solid var(--dbf-color-role-link-hover);
-          outline-offset: calc(-2 * var(--dbf-border-control));
+          @variant more-contrast {
+            outline: calc(2 * var(--dbf-border-control)) solid var(--dbf-color-role-link-hover);
+            outline-offset: calc(-2 * var(--dbf-border-control));
+          }
         }
       }
     }

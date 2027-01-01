@@ -1,10 +1,12 @@
 /**
- * The colors for people who have asked their device for more contrast (D-088).
+ * The colors for people who have asked their device or a button of the page for more contrast (D-088).
  *
  * * Every way into light and dark mode – the device, the switch of a page, paper, a contrast theme –
  *   leads to the right set of colors, with the usual and with more contrast.
- * * A surface that keeps one mode, such as the stage of the dark logo, follows the contrast of the
- *   device. What shows a color beside its name or compares two sets keeps its colors.
+ * * A surface that keeps one mode, such as the stage of the dark logo, follows device and button.
+ *   What shows a color beside its name or compares two sets keeps its colors.
+ * * The button changes every element of every page as the setting of a device does, also lines, sizes
+ *   and marks, in light and dark mode and on paper.
  * * With more contrast every word on every page reaches at least 9 : 1 and every line and frame at
  *   least 4.5 : 1, in light and dark mode, also in pictures that nobody can use, and lines do so on
  *   every surface that has colors of its own. Two exceptions: words on the marker, and what is not
@@ -23,8 +25,8 @@ import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Locator, type Page } from '@playwright/test'
 import { computed, luminance, ratio } from './contrast'
 import { setTextSize } from './reader-settings'
-import { ROUTES } from './routes'
-import { openWithStyles, untilScriptsHaveRun } from './samples'
+import { ROUTES, SAMPLE_ROUTES } from './routes'
+import { openWithStyles, untilReady, untilScriptsHaveRun } from './samples'
 
 /** The colors of every role in every set, as the token build has written them. */
 const { roles } = JSON.parse(
@@ -33,6 +35,9 @@ const { roles } = JSON.parse(
 
 /** What keeps the usual colors: words beside the values of their color, and the picture of both sets. */
 const KEEPS_ITS_COLORS = ['.code-specimen', '.contrast-panel']
+
+/** The sample pages on which the button is compared with the setting of a device: one for every frame and look. */
+const WITH_BUTTON = /^\/muster\/(termine|mitglied-werden|leihregal|pruefbuch[a-z-]*)$|\/pruefungen$/
 
 /** What is not available: a control, or what is drawn around one that the browser does not draw. */
 const NOT_AVAILABLE =
@@ -59,14 +64,30 @@ async function rolesOf(element: Locator): Promise<Record<string, string>> {
   }, Object.keys(roles.light))
 }
 
-test('every way into light and dark mode leads to the colors with the contrast of the device', async ({
+/** What the button of a page does: it sets this attribute on the root element, or takes it away. */
+const setButton = (page: Page, isOn: boolean): Promise<void> =>
+  page.evaluate((value) => {
+    if (value) document.documentElement.setAttribute('data-dbf-contrast', 'more')
+    else document.documentElement.removeAttribute('data-dbf-contrast')
+  }, isOn)
+
+/** The ways to more contrast: the setting of a device, the button of a page, and both. */
+const WAYS = [
+  { contrast: 'no-preference', isOn: false },
+  { contrast: 'more', isOn: false },
+  { contrast: 'no-preference', isOn: true },
+  { contrast: 'more', isOn: true },
+] as const
+
+test('every way into light and dark mode leads to the colors with the contrast of the device or of the button', async ({
   page,
 }) => {
   await openWithStyles(page, '<main></main>')
   const root = page.locator('html')
   for (const forcedColors of ['none', 'active'] as const) {
     for (const media of ['screen', 'print'] as const) {
-      for (const contrast of ['no-preference', 'more'] as const) {
+      for (const { contrast, isOn } of WAYS) {
+        await setButton(page, isOn)
         for (const device of ['light', 'dark'] as const) {
           await page.emulateMedia({ colorScheme: device, contrast, forcedColors, media })
           for (const chosen of [undefined, 'light', 'dark'] as const) {
@@ -76,11 +97,11 @@ test('every way into light and dark mode leads to the colors with the contrast o
             }, chosen)
             // A contrast theme decides alone, and on paper there is only one set.
             const mode = forcedColors === 'active' ? device : (chosen ?? device)
-            const more = contrast === 'more' && forcedColors === 'none'
+            const more = (contrast === 'more' || isOn) && forcedColors === 'none'
             const set = media === 'print' ? 'print' : more ? `${mode}-more-contrast` : mode
             expect(
               await rolesOf(root),
-              `device ${device}, contrast ${contrast}, page ${chosen ?? 'like the device'}, ${media}, contrast theme ${forcedColors}`,
+              `device ${device}, contrast ${contrast}, button ${isOn ? 'on' : 'off'}, page ${chosen ?? 'like the device'}, ${media}, contrast theme ${forcedColors}`,
             ).toEqual(roles[set])
           }
         }
@@ -89,7 +110,7 @@ test('every way into light and dark mode leads to the colors with the contrast o
   }
 })
 
-test('what keeps one mode follows the contrast of the device, unless it shows or compares colors', async ({
+test('what keeps one mode follows device and button, unless it shows or compares colors', async ({
   page,
 }) => {
   const surfaces: [route: string, selector: string, usual: string, more: string][] = [
@@ -117,18 +138,87 @@ test('what keeps one mode follows the contrast of the device, unless it shows or
   for (const route of new Set(surfaces.map(([address]) => address))) {
     await page.goto(route)
     for (const colorScheme of ['light', 'dark'] as const) {
-      for (const contrast of ['no-preference', 'more'] as const) {
+      for (const { contrast, isOn } of WAYS) {
+        await setButton(page, isOn)
         await page.emulateMedia({ colorScheme, contrast })
         for (const [, selector, usual, more] of surfaces.filter(([address]) => address === route)) {
           expect(
             await rolesOf(page.locator(selector).first()),
-            `${selector} on a device in ${colorScheme} mode, contrast ${contrast}`,
-          ).toEqual(roles[contrast === 'more' ? more : usual])
+            `${selector} on a device in ${colorScheme} mode, contrast ${contrast}, button ${isOn ? 'on' : 'off'}`,
+          ).toEqual(roles[contrast === 'more' || isOn ? more : usual])
         }
       }
     }
   }
 })
+
+/** What can change with more contrast: colors, lines, marks, and the room that they take. */
+const PROPERTIES = [
+  ...['color', 'background-color', 'background-image', 'box-shadow', 'opacity', 'fill', 'stroke'],
+  ...['top', 'right', 'bottom', 'left'].flatMap((side) => [
+    ...[`border-${side}-color`, `border-${side}-style`, `border-${side}-width`],
+    ...[`padding-${side}`, `margin-${side}`],
+  ]),
+  ...['outline-color', 'outline-style', 'outline-width', 'outline-offset'],
+  ...['content', 'display', 'visibility', 'width', 'height', 'column-gap', 'row-gap', 'translate'],
+  ...['font-weight', 'text-decoration-line', 'text-decoration-color'],
+]
+
+/** Reads how every element of a page looks, with what CSS draws before and after it. */
+const looks = (page: Page): Promise<[name: string, look: string][]> =>
+  page.evaluate(
+    (properties) =>
+      [...document.querySelectorAll('body, body *')].flatMap((element) =>
+        ['', '::before', '::after'].flatMap((pseudo): [string, string][] => {
+          const style = getComputedStyle(element, pseudo)
+          if (pseudo && style.content === 'none') return []
+          const name = `${element.localName}.${[...element.classList].join('.')}${pseudo}`
+          return [[name, properties.map((name) => style.getPropertyValue(name)).join(' | ')]]
+        }),
+      ),
+    PROPERTIES,
+  )
+
+for (const route of [...ROUTES, ...SAMPLE_ROUTES.filter((address) => WITH_BUTTON.test(address))]) {
+  test(`${route}: the button for more contrast changes every element as the setting of a device does`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 900 })
+    await page.goto(route)
+    // The sample pages run the scripts that the manual prints, not its own.
+    await (SAMPLE_ROUTES.includes(route) ? untilReady(page) : untilScriptsHaveRun(page))
+    // Nothing is on its way while the looks are read, and every picture has its size.
+    await page.addStyleTag({
+      content: '*, ::before, ::after { transition: none !important; animation: none !important }',
+    })
+    await page.evaluate(async () => {
+      // The button itself is missing on a device that asks for more contrast, which gives its neighbors more room.
+      for (const button of document.querySelectorAll('header .contrast-switch')) button.remove()
+      await document.fonts.ready
+      for (const image of document.images) image.loading = 'eager'
+      await Promise.all([...document.images].map((image) => image.decode().catch(() => {})))
+    })
+    for (const media of ['screen', 'print'] as const)
+      for (const colorScheme of ['light', 'dark'] as const) {
+        await page.emulateMedia({ media, colorScheme, contrast: 'no-preference' })
+        const usual = await looks(page)
+        await setButton(page, true)
+        const button = await looks(page)
+        await setButton(page, false)
+        await page.emulateMedia({ contrast: 'more' })
+        const device = await looks(page)
+        const where = `${media}, ${colorScheme}`
+        expect(button, where).toHaveLength(device.length)
+        expect(
+          device.filter(([, look], i) => look !== button[i][1]).map(([name]) => name),
+          `what the button leaves as it is, or changes alone, ${where}`,
+        ).toEqual([])
+        // If nothing were to change, the comparison would say nothing.
+        if (media === 'screen')
+          expect(device.filter(([, look], i) => look !== usual[i]?.[1]).length).toBeGreaterThan(5)
+      }
+  })
+}
 
 /**
  * Lists the lines and frames of a page that people hardly see: those that stand out from neither of

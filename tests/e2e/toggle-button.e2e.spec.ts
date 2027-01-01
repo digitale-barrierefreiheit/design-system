@@ -93,12 +93,13 @@ const WITH_ONE_ON = PAGES.filter((route) => !/toolbar|ribbon|editor/.test(route)
 
 /**
  * Pages that show them only in pictures, which nobody can use: as filters, in a popover, beside a callout, and the switch
- * in the header (color-scheme.e2e.spec.ts).
+ * for light and dark mode, on the page of the colors and in the pictures of a Header (color-scheme.e2e.spec.ts).
  */
 const PICTURES = [
   '/komponenten/badge',
   '/komponenten/callout',
   '/komponenten/data-table',
+  '/komponenten/header',
   '/komponenten/popover',
   '/marke/farben',
 ]

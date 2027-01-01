@@ -1,0 +1,57 @@
+<form class="form" action="/pruefbuch/buecherei/neu/anforderungen" method="post" novalidate>
+  <p class="kicker">Schritt 1 von 3</p>
+  <fieldset class="form-section">
+    <legend class="form-section-title"><h1>Was geprüft wird</h1></legend>
+    <div class="field">
+      <label class="field-label" for="pruefung">Name der Prüfung</label>
+      <p class="field-hint" id="pruefung-hint">So steht sie später in der Liste.</p>
+      <input
+        class="field-input"
+        id="pruefung"
+        name="pruefung"
+        size="32"
+        autocomplete="off"
+        aria-required="true"
+        aria-invalid="false"
+        aria-describedby="pruefung-hint">
+    </div>
+    <fieldset class="field-group" role="radiogroup" aria-required="true" aria-invalid="false">
+      <legend class="field-legend">Art</legend>
+      <div class="field-choices">
+        <label class="field-choice">
+          <input class="field-radio" type="radio" name="art" value="website">
+          Website
+        </label>
+        <label class="field-choice">
+          <input class="field-radio" type="radio" name="art" value="app">
+          App
+        </label>
+        <label class="field-choice">
+          <input class="field-radio" type="radio" name="art" value="dokument">
+          Dokument, zum Beispiel ein PDF
+        </label>
+      </div>
+    </fieldset>
+    <div class="field">
+      <label class="field-label" for="adresse">Adresse im Internet
+        <span class="field-optional">(freiwillig)</span></label>
+      <p class="field-hint" id="adresse-hint">Zum Beispiel www.example.org</p>
+      <input
+        class="field-input"
+        id="adresse"
+        name="adresse"
+        inputmode="url"
+        autocapitalize="none"
+        autocorrect="off"
+        spellcheck="false"
+        aria-invalid="false"
+        aria-describedby="adresse-hint">
+    </div>
+  </fieldset>
+  <div class="actions">
+    <a class="button-secondary button-backward" href="/pruefbuch/buecherei/pruefungen"><span
+        class="icon icon-back"
+        aria-hidden="true"></span>Zurück</a>
+    <button class="button">Weiter<span class="icon icon-forward" aria-hidden="true"></span></button>
+  </div>
+</form>

@@ -11,10 +11,12 @@
  *   without the typeface.
  * - Every file says in its own data that a program with artificial intelligence has made it.
  * - The page shows every group, and all drawings at a glance.
+ * - Where a drawing fits the beginning of a landing page, the list names the part that shows, or the color that goes on
+ *   around it, and every sample has the same.
  *
  * @module
  */
-import { readdirSync, readFileSync } from 'node:fs'
+import { globSync, readdirSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { drawings } from '../../scripts/pictures/drawings.mjs'
 import { CC_BY, markOf, svgFile } from '../../scripts/pictures/files.mjs'
@@ -32,6 +34,8 @@ interface Entry {
   compared?: string
   with?: string
   checkedBy?: string | null
+  /** For the beginning of a landing page: `object-position` along the width, and the token of what lies around. */
+  opening?: { position?: string; ground?: string }
 }
 
 const FOLDER = new URL('../../pictures/', import.meta.url)
@@ -98,6 +102,49 @@ describe('list of pictures', () => {
     expect(shown.sort()).toEqual([...new Set(list.drawings.map(({ group }) => group))].sort())
     expect(page).toContain('<PictureList />')
     expect(page).toContain('<PictureOverview />')
+  })
+})
+
+describe('drawings at the beginning of a landing page', () => {
+  const openings = new Map(
+    list.drawings.flatMap(({ name, opening }) => (opening ? [[name, opening] as const] : [])),
+  )
+
+  it('name the part that shows, the color of their ground, or both', () => {
+    expect(openings.size).toBeGreaterThan(10)
+    for (const [name, { position, ground }] of openings) {
+      expect(position ?? ground, name).toBeTruthy()
+      if (position) expect(position, name).toMatch(/^\d{1,2}%$/)
+      if (!ground) continue
+      const drawn = /<rect x="-10" y="-10" width="1620" height="920" fill="([^"]+)"/.exec(
+        fileOf(`drawings/${name}.svg`),
+      )
+      expect(c[ground.replace('-', '') as keyof typeof c], name).toBe(drawn![1])
+    }
+  })
+
+  it('stand in every sample as the list says', () => {
+    const docs = new URL('../docs/', FOLDER)
+    const figures = globSync(['**/*.md', '.vitepress/samples/*.html'], {
+      cwd: docs,
+      exclude: ['node_modules'],
+    }).flatMap((path) => [
+      ...readFileSync(new URL(path, docs), 'utf8').matchAll(
+        /<figure\s[^>]*opening-picture[^>]*>[\s\S]*?<\/figure>/g,
+      ),
+    ])
+    expect(figures.length).toBeGreaterThan(1)
+    for (const [html] of figures) {
+      const name = /\/drawings\/([a-z-]+)\.svg/.exec(html)![1]!
+      const ground = /--dbf-picture-ground: var\(--dbf-color-([a-z]+-\d+)\)/.exec(html)?.[1]
+      const position = /object-position: (\d+%)/.exec(html)?.[1]
+      expect({ position, ground }, name).toEqual({
+        position: undefined,
+        ground: undefined,
+        ...openings.get(name),
+      })
+      expect(html.includes('opening-picture-on-ground'), name).toBe(Boolean(ground))
+    }
   })
 })
 

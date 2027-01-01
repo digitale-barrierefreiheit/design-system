@@ -22,6 +22,7 @@ Status: Entwurf. Regeln und Schnittstellen können sich noch ändern.
 
 ## Wann nicht verwenden
 
+- Für Inhalte, zu denen immer wieder etwas dazukommt, etwa alle Beiträge oder Termine: Nimm eine [Collection](/komponenten/collection).
 - Für mehr als sechs Links, für Links, die man überfliegt oder vergleicht, und für Suchergebnisse: Nimm das [Verzeichnis](/digital/bausteine#verzeichnis-entry-list). Eine Liste lässt sich schneller überfliegen als Cards, und Cards brauchen mehr Platz (Laubheimer 2016).
 - Für Schritte, deren Reihenfolge zählt: Nimm die [Schritte](/digital/bausteine#schritte-steps).
 - Für eine einzelne Botschaft mit Aufruf: Nimm das [betonte Band](/digital/bausteine#band-band-band-calm-band-emphasis-band-without-ring) mit einem [Aufruf](/komponenten/button).
@@ -44,7 +45,7 @@ Eine schlichte Card hat fünf Teile:
 4. Titel (<span lang="en">title</span>): eine Überschrift, so groß und kräftig wie eine Überschrift der vierten Ebene. Führt die Card zu einer anderen Seite, ist er ihr Link, und seine Trefferfläche reicht über die ganze Card.
 5. Text (<span lang="en">content</span>): ein bis drei Sätze. Führt die Card zu einer anderen Seite, sagen sie, was dort steht.
 
-Eine betonte Card hat Fläche, Titel und Text, aber keinen Rahmen: Ihren Umriss zeigt ihre Fläche. Einen sichtbaren Rahmen bekommt sie am Bildschirm nur in einem Kontrastmodus und im dunklen Modus, wenn jemand auf dem Gerät mehr Kontrast einstellt. Auf Papier hat jede Card einen. Einen Schatten hat sie nur, wenn sie mit Abstand zu den anderen Cards steht.
+Eine betonte Card hat Fläche, Titel und Text, aber keinen Rahmen: Ihren Umriss zeigt ihre Fläche. Einen sichtbaren Rahmen bekommt sie am Bildschirm nur in einem Kontrastmodus und im dunklen Modus, wenn jemand mehr Kontrast einstellt. Auf Papier hat jede Card einen. Einen Schatten hat sie nur, wenn sie mit Abstand zu den anderen Cards steht.
 
 ## Varianten
 
@@ -87,6 +88,18 @@ Der Schatten ist scharf, eine Kopie der Card ohne Unschärfe. Mit ihm liegt die 
 
 Weiche Schatten gibt es nur in den Fassungen des Logos mit Effekten. An einer Card würden sie die Kante verwischen und im dunklen Modus fast verschwinden. Weiche Schatten um Cards zählen auch zu den [beliebigen Merkmalen](/marke/prinzipien#wie-wir-entwurfe-prufen), die wir meiden. Soll eine Fläche über der Seite liegen, empfiehlt der Forschungsbericht „<span lang="en">Human design vs. AI slop</span>“ eine feine Linie oder einen scharfen, versetzten Schatten. Die Card hat beides.
 
+### Card mit Bild {#mit-bild}
+
+<figure class="example"><div class="example-stage" inert><!-- picture: two-posts-as-cards --></div><figcaption class="example-caption">Zwei Beiträge als schlichte Cards mit Bild.</figcaption></figure>
+
+Eine schlichte Card kann oben ein Bild zeigen, das bis an ihren Rahmen reicht. Unter dem Text stehen dann auf Wunsch zwei oder drei [Angaben](/digital/bausteine#angaben-facts), etwa Datum und Thema eines Beitrags. Sind die Texte verschieden lang, stehen die Angaben einer Reihe trotzdem auf einer Linie. Eine ganze Seite mit solchen Cards kannst du im Browser ansehen: [Muster einer Liste aus Cards](/muster/beitraege-als-cards).
+
+Das passt zu wenigen Beiträgen, deren Bilder viel erzählen, etwa zu einer Auswahl auf einer Startseite. Dagegen spricht: Cards überfliegt man langsamer als eine Liste. Und sie zeigen nicht, was jemand schon gelesen hat. Für alle Beiträge eignet sich deshalb eine [Collection mit Bildern](/komponenten/collection#mit-bildern) besser.
+
+- In einer Liste haben alle Cards ein Bild oder keine.
+- Jedes Bild zeigt etwas vom Thema der Zielseite. Dasselbe Bild auf zwei Cards sagt nichts.
+- Das Bild hat einen leeren Alternativtext, denn wohin die Card führt, sagt schon ihr Titel.
+
 ### Auf eine andere Website oder in einen geschützten Bereich
 
 Führt eine Card auf eine andere Website, steht hinter ihrem Titel das Symbol „Externer Link“, und Screenreader lesen nach dem Titel „externer Link“ vor. Führt sie in einen geschützten Bereich, steht dort das Schloss, und Screenreader lesen „Anmeldung nötig“ vor. Liegt der geschützte Bereich auf einer anderen Website, stehen dort beide Symbole: erst „Externer Link“, dann das Schloss. Der Titel folgt allen Regeln für [Links](/komponenten/link).
@@ -109,6 +122,7 @@ Darunter stehen die Cards untereinander. Dabei zählt die Breite der Liste, nich
 - Der Innenabstand ist 24&#8239;px. Ab 38&#8239;rem Breite der Liste ist er 32&#8239;px, wie auf der Website. In schmalen Listen rücken die Wörter näher an den Rand: Unter 20&#8239;rem, etwa auf einem Smartphone mit 320&#8239;px Bildschirmbreite, ist der Innenabstand 1&#8239;rem. Unter 12&#8239;rem ist er 0,5&#8239;rem. So schmal wird eine Liste nur mit vergrößerter Schrift, etwa bei 200&#8239;% Textgröße auf einem Smartphone.
 - So passt ein Titel wie „Anbietervergleich“ bei normaler Textgröße ab 320&#8239;px Bildschirmbreite in eine Zeile. Mit 200&#8239;% Textgröße oder mehr Abstand zwischen den Buchstaben passt er nicht mehr hinein und bricht mitten im Wort um.
 - Der Titel ist so groß und kräftig wie eine Überschrift der vierten Ebene: 22&#8239;px in Semibold, auf jeder Ebene der Überschrift gleich. Sein Zeilenabstand ist der eines Vorspanns. So bleibt die Unterstreichung eines Titels über zwei Zeilen frei von der nächsten Zeile.
+- Ein Bild ist so breit wie die Card und hat das Format 16&#8239;:&#8239;9. Andere Formate beschneidet die Card an den Rändern. Bis zum Titel sind es 20&#8239;px.
 - Zwischen Titel und Text liegen 12&#8239;px, halb so viel wie zwischen zwei Cards mit Abstand (siehe Prinzip 3, [Abstand gruppiert, Rahmen grenzen ab](/marke/prinzipien#_3-abstand-gruppiert-rahmen-grenzen-ab)).
 - Jede Zeile ist höchstens so lang wie die Lesebreite, etwa 70 Zeichen.
 
@@ -132,9 +146,9 @@ Auf dem Bildschirm kannst du die Zustände der Tabelle an den Cards im ersten Be
 - Im dunklen Modus ist die schlichte Card Neutral 900, eine Stufe heller als die Seite. Ihr Rahmen ist Neutral 700, ihr Schatten Neutral 800 und damit heller als die Card selbst. Die Fläche allein hebt sich mit 1,24&#8239;:&#8239;1 kaum von der Seite ab. Den Umriss zeigt der Rahmen.
 - Betonte Cards sind im dunklen Modus Blau 900. Ihre Fläche hebt sich mit 1,24&#8239;:&#8239;1 nur leise von der Seite ab, und ebenso leise zeigen sich die Fugen zwischen verbundenen Cards. Jede Card erkennt man trotzdem an ihrem Titel. Stehen sie mit Abstand, zeigt ihr Schatten rechts und unten eine hellere Kante in Blau 800, eine Stufe heller als ihre Fläche.
 - In den Kontrastmodi von Windows entfallen Flächen und Schatten. Jede Card hat dort einen Rahmen in der Textfarbe des Systems. Führt sie zu einer anderen Seite, nimmt ihr Rahmen unter dem Mauszeiger, beim Drücken und mit dem Fokus die Hervorhebungsfarbe des Systems an und wird doppelt so breit: Eine neue Farbe allein wäre kaum zu sehen. Den Fokus zeigt zudem der Fokusrahmen um den Titel. Verbundene Cards bilden einen Block, geteilt durch Linien in der Textfarbe des Systems.
-- Wer auf dem Gerät mehr Kontrast einstellt, etwa mit „Kontrast erhöhen“ in macOS und iOS, sieht einen deutlicheren Rahmen (siehe [Farben mit mehr Kontrast](/marke/farben#mehr-kontrast)). Der Rahmen ist dann Neutral 600, im dunklen Modus Neutral 400, und bleibt so schmal wie sonst. Im dunklen Modus bekommen auch betonte Cards diesen Rahmen. So sieht man dort jede Card und jede Fuge deutlich. Im hellen Modus werden betonte Cards Blau 900 und heben sich mit 14,2&#8239;:&#8239;1 klar von der Seite ab. Ein grauer Rahmen würde ihren Rand nur weicher machen. Deshalb hat der Rahmen einer betonten Card im hellen Modus dieselbe Farbe wie ihre Fläche.
+- Wer mehr Kontrast einstellt, etwa mit „Kontrast erhöhen“ in macOS und iOS, sieht einen deutlicheren Rahmen (siehe [Farben mit mehr Kontrast](/marke/farben#mehr-kontrast)). Der Rahmen ist dann Neutral 600, im dunklen Modus Neutral 400, und bleibt so schmal wie sonst. Im dunklen Modus bekommen auch betonte Cards diesen Rahmen. So sieht man dort jede Card und jede Fuge deutlich. Im hellen Modus werden betonte Cards Blau 900 und heben sich mit 14,2&#8239;:&#8239;1 klar von der Seite ab. Ein grauer Rahmen würde ihren Rand nur weicher machen. Deshalb hat der Rahmen einer betonten Card im hellen Modus dieselbe Farbe wie ihre Fläche.
 - Mit mehr Kontrast wird der Rahmen einer Card mit Link auch unter dem Mauszeiger 2&#8239;px breit. Denn die Farbe der Links allein hebt sich vom Grau des Rahmens nur mit rund 2&#8239;:&#8239;1 ab.
-- Auf Papier werden alle Flächen weiß, und kein Schatten wird gedruckt. Jede Card ist dort ein weißer Block mit grauem Rahmen. Betonte Cards haben dort Schrift in Anthrazit, verbundene bilden einen Block, geteilt durch graue Linien. Ein Seitenumbruch teilt nie eine Card.
+- Auf Papier werden alle Flächen weiß, und kein Schatten wird gedruckt. Jede Card ist dort ein weißer Block mit grauem Rahmen. Betonte Cards haben dort Schrift in Anthrazit, verbundene bilden einen Block, geteilt durch graue Linien. Ein Seitenumbruch teilt nie eine Card. Cards mit Bild stehen auf Papier zu zweit nebeneinander, sonst füllte jede eine halbe Seite. Nur in einem stark vergrößerten Ausdruck stehen sie untereinander.
 
 ## Verhalten
 
@@ -164,6 +178,7 @@ Auf dem Bildschirm kannst du die Zustände der Tabelle an den Cards im ersten Be
 | Text `anthracite` auf `neutral-0` | hell | 13,2&#8239;:&#8239;1 | 7&#8239;:&#8239;1 (AAA) |
 | Titel als Link, Rahmen unter dem Mauszeiger, beim Drücken und mit dem Fokus `blue-700` auf `neutral-0` | hell | 7,7&#8239;:&#8239;1 | 7&#8239;:&#8239;1 (AAA) |
 | Titel einer Card, die nur informiert, und Titel unter dem Mauszeiger `blue-800` auf `neutral-0` | hell | 10,8&#8239;:&#8239;1 | 7&#8239;:&#8239;1 (AAA) |
+| Angaben `neutral-700` auf `neutral-0` | hell | 7,7&#8239;:&#8239;1 | 7&#8239;:&#8239;1 (AAA) |
 | Rahmen `neutral-300` auf `neutral-0` | hell | 1,9&#8239;:&#8239;1 | keine |
 | Schatten `neutral-200` auf `neutral-0` | hell | 1,4&#8239;:&#8239;1 | keine |
 | Rahmen bei mehr Kontrast `neutral-600` auf `neutral-0` | hell | 5,1&#8239;:&#8239;1 | keine |
@@ -172,6 +187,7 @@ Auf dem Bildschirm kannst du die Zustände der Tabelle an den Cards im ersten Be
 | Titel als Link, Rahmen unter dem Mauszeiger, beim Drücken und mit dem Fokus `blue-300` auf `neutral-900` | dunkel | 7,6&#8239;:&#8239;1 | 7&#8239;:&#8239;1 (AAA) |
 | Titel unter dem Mauszeiger `neutral-0` auf `neutral-900` | dunkel | 14,2&#8239;:&#8239;1 | 7&#8239;:&#8239;1 (AAA) |
 | Titel einer Card, die nur informiert, `neutral-50` auf `neutral-900` | dunkel | 13,0&#8239;:&#8239;1 | 7&#8239;:&#8239;1 (AAA) |
+| Angaben `neutral-300` auf `neutral-900` | dunkel | 7,6&#8239;:&#8239;1 | 7&#8239;:&#8239;1 (AAA) |
 | Rahmen `neutral-700` an der Fläche `neutral-900` | dunkel | 1,8&#8239;:&#8239;1 | keine |
 | Schatten `neutral-800` auf der Seite `neutral-950` | dunkel | 1,6&#8239;:&#8239;1 | keine |
 | Rahmen bei mehr Kontrast `neutral-400` an der Fläche `neutral-900` | dunkel | 5,3&#8239;:&#8239;1 | keine |
@@ -179,7 +195,7 @@ Auf dem Bildschirm kannst du die Zustände der Tabelle an den Cards im ersten Be
 | Schatten der betonten Card `blue-800` auf der Seite `neutral-950` | dunkel | 1,6&#8239;:&#8239;1 | keine |
 | Rahmen der betonten Card bei mehr Kontrast `neutral-400` auf der Seite `neutral-950` | dunkel | 6,6&#8239;:&#8239;1 | keine |
 
-Den Link erkennt man am unterstrichenen Titel. Rahmen und Schatten braucht man dafür nicht. Deshalb verlangt das Erfolgskriterium 1.4.11 für sie keinen Kontrast. Die Erläuterung des W3C nennt beide Fälle in den Abschnitten „<span lang="en">Boundaries</span>“ und „<span lang="en">Hover states</span>“. Ein Bedienelement braucht keinen sichtbaren Rand um seine Trefferfläche, wenn ein sichtbarer Inhalt es erkennbar macht. Und was sich unter dem Mauszeiger außerdem ändert, ist nur ein zusätzlicher Hinweis. Wer auf dem Gerät mehr Kontrast einstellt, sieht den Rahmen deutlicher. Unter dem Mauszeiger, beim Drücken und mit dem Fokus hebt er sich mit mindestens 7,6&#8239;:&#8239;1 ab.
+Den Link erkennt man am unterstrichenen Titel. Rahmen und Schatten braucht man dafür nicht. Deshalb verlangt das Erfolgskriterium 1.4.11 für sie keinen Kontrast. Die Erläuterung des W3C nennt beide Fälle in den Abschnitten „<span lang="en">Boundaries</span>“ und „<span lang="en">Hover states</span>“. Ein Bedienelement braucht keinen sichtbaren Rand um seine Trefferfläche, wenn ein sichtbarer Inhalt es erkennbar macht. Und was sich unter dem Mauszeiger außerdem ändert, ist nur ein zusätzlicher Hinweis. Wer mehr Kontrast einstellt, sieht den Rahmen deutlicher. Unter dem Mauszeiger, beim Drücken und mit dem Fokus hebt er sich mit mindestens 7,6&#8239;:&#8239;1 ab.
 
 Die Fläche einer schlichten Card hebt sich im dunklen Modus nur mit 1,24&#8239;:&#8239;1 von der Seite ab. Den Umriss zeigt dort der Rahmen. Die Werte der Tabelle prüfen die automatischen Tests bei jeder Änderung, ebenso den Fokusrahmen auf der Fläche der Card.
 
@@ -224,6 +240,8 @@ WCAG&nbsp;2.2: 1.3.1 Info und Beziehungen, 1.4.1 Benutzung von Farbe, 1.4.6 Kont
 | `.card-emphasis` | zusammen mit `.card` | Betonte Card |
 | `.card-raised` | zusammen mit `.card` | Schlichte Card. Führt sie zu einer anderen Seite, steht ihr einziger Link im Titel. |
 | `.card-title` | `<h2>` bis `<h4>` | Titel, eine Ebene unter der Überschrift über der Liste. Führt die Card zu einer anderen Seite, steht der Link darin. |
+| `.card-picture` | `<img alt="">` | Bild oben in einer schlichten Card, bis an den Rahmen. Hat es für den dunklen Modus eine eigene Fassung, steht die Klasse an einem `<div>` um beide Bilder. Sie tragen dann `.in-light-mode` und `.in-dark-mode`. |
+| `.facts` | `<ul role="list">` | Angaben am unteren Rand der Card |
 
 ```html
 <ul class="card-list" role="list">
@@ -260,6 +278,28 @@ WCAG&nbsp;2.2: 1.3.1 Info und Beziehungen, 1.4.1 Benutzung von Farbe, 1.4.6 Kont
   </li>
   <!-- Inter, Literata, JetBrains Mono -->
 </ul>
+```
+
+```html
+<li class="card card-raised">
+  <img
+    class="card-picture"
+    src="/bilder/website-pruefen.svg"
+    alt=""
+    width="1600"
+    height="900">
+  <h3 class="card-title">
+    <a href="/beitraege/overlay-tools">Overlay-Tools sind keine Lösung</a>
+  </h3>
+  <p>
+    Sie wirken auf den ersten Blick hilfreich – doch sie
+    schaffen keine echte Barrierefreiheit.
+  </p>
+  <ul class="facts" role="list">
+    <li><time datetime="2026-12-12">12. Dezember 2026</time></li>
+    <li>Technik</li>
+  </ul>
+</li>
 ```
 
 ```html
@@ -336,16 +376,19 @@ const {
   emphasis = false,
   to,
   signInRequired = false,
+  image,
 } = defineProps<{
   headingLevel: 2 | 3 | 4
   emphasis?: boolean
   to?: string
   signInRequired?: boolean
+  image?: { src: string; width: number; height: number }
 }>()
 
 defineSlots<{
   title(): any
   default(): any
+  facts?(): any
 }>()
 ```
 
@@ -357,10 +400,12 @@ defineSlots<{
 | `emphasis` | Prop | `boolean` | `false` | Macht die Card zur betonten Card. Ohne `emphasis` ist sie eine schlichte Card. |
 | `to` | Prop | `string` | – | Nur ohne `emphasis`: Die Card führt zu diesem Ziel, ihr Titel wird ein `DbfLink`. Ohne `to` informiert sie nur. |
 | `signInRequired` | Prop | `boolean` | `false` | Nur mit `to`: ein Ziel in einem geschützten Bereich, wie bei `DbfLink` |
+| `image` | Prop | `{ src: string; width: number; height: number }` | – | Nur ohne `emphasis`: das Bild oben in der Card, mit leerem Alternativtext |
 | `title` | Slot | – | – | Der Titel, ohne Link. Den Link setzt die Komponente. |
 | `default` | Slot | – | – | Der Text, ein bis drei Sätze |
+| `facts` | Slot | – | – | Die Angaben unter dem Text, jede in einem `<li>` |
 
-`DbfCardList` rendert eine `<ul class="card-list" role="list">`, mit `joined` zusätzlich mit `.card-list-joined`. In einer Liste haben entweder alle Cards `emphasis` oder keine. Cards ohne `emphasis` haben entweder alle ein `to` oder keine. Beim Entwickeln warnt die Komponente, wenn Cards gemischt sind oder wenn `joined` Cards ohne `emphasis` verbinden soll.
+`DbfCardList` rendert eine `<ul class="card-list" role="list">`, mit `joined` zusätzlich mit `.card-list-joined`. In einer Liste haben entweder alle Cards `emphasis` oder keine. Cards ohne `emphasis` haben entweder alle ein `to` oder keine. Beim Entwickeln warnt die Komponente, wenn Cards gemischt sind, wenn nur manche ein `image` haben oder wenn `joined` Cards ohne `emphasis` verbinden soll.
 
 `DbfCard` rendert ein `<li class="card">`, mit `emphasis` als `.card-emphasis`, sonst als `.card-raised`. Mit `to` setzt sie den Titel in einen [`DbfLink`](/komponenten/link#dbflink). Er tut alles, was ein Link tut: Ein Ziel auf einer anderen Website bekommt das Symbol und den versteckten Text, und Seiten der App öffnen sich ohne Neuladen. Einen Prop für einen Button gibt es bewusst nicht: Eine Card, die zu einer anderen Seite führt, hat genau einen Link.
 
@@ -382,6 +427,8 @@ fun DbfCard(
     onClick: (() -> Unit)? = null,
     url: String? = null,
     signInRequired: Boolean = false,
+    image: Painter? = null,
+    facts: List<String> = emptyList(),
     content: @Composable ColumnScope.() -> Unit,
 )
 ```
@@ -417,6 +464,7 @@ DbfCardList {
 - Mit `emphasis = true` ist die Card eine betonte Card: `Card` mit Ecken ohne Rundung (`RectangleShape`), der Fläche `surfaceEmphasis` und der Schrift `emphasisText`, ohne Rahmen. Sie setzt `LocalDbfSurface` auf `DbfSurface.Emphasis`, damit Links in ihrem Text die Farbe des betonten Bands bekommen.
 - Der Titel ist eine Überschrift (`Modifier.semantics { heading() }`) in der Größe `textSizeLead`. TalkBack liest eine Card, die zu einem Ziel führt, als ein Element, mit Titel und Text. Ob TalkBack den Titel dabei als Überschrift anbietet, ist auf einem Gerät noch zu prüfen.
 - Mit `signInRequired = true` steht hinter dem Titel das Schloss, wie bei `DbfLink`.
+- Ein `image` steht nur in einer schlichten Card, oben und so breit wie sie, im Format 16&#8239;:&#8239;9 (`Modifier.aspectRatio(16f / 9f)`, `ContentScale.Crop`). Es hat keine Beschreibung (`contentDescription = null`). Die `facts` stehen am unteren Rand der Card.
 - `DbfCardList` ordnet die Cards in Spalten, nach denselben Regeln wie im Web. Die Breiten, ab denen sie Spalten öffnet, sind `DbfTokens.Sizes.containerCardsTwo`, `containerCardsThree` und `containerCardsFour`: 608, 928 und 1.152&#8239;sp, also 38, 58 und 72&#8239;rem. Bei großer Schrift braucht jede Spalte mehr Platz. Android vergrößert Werte ab 100&#8239;sp aber nicht. Darum misst die Liste ihre Breite an der Größe, die Fließtext auf dem Gerät hat. Mit `joined = true` verbindet sie betonte Cards mit Fugen von 4&#8239;dp (`DbfTokens.Sizes.space1`), ohne Schatten. Sonst stehen die Cards 24&#8239;dp auseinander (`space6`), jede mit ihrem Schatten. `joined` mit Cards ohne `emphasis` ist ein Fehler.
 - Der Innenabstand ist 24&#8239;dp (`layoutCardNarrow`), ab 38&#8239;rem Breite der Liste 32&#8239;dp (`layoutCard`), unter `containerNarrow` (320&#8239;sp) 16&#8239;dp (`space4`) und unter `containerNarrowest` (160&#8239;sp) 8&#8239;dp (`space2`). Die Schrift ist in `sp` gesetzt, die Card hat keine feste Höhe.
 
@@ -450,6 +498,8 @@ public struct DbfCard<Content: View>: View {
         isEmphasized: Bool = false,
         destination: URL? = nil,
         isSignInRequired: Bool = false,
+        image: Image? = nil,
+        facts: [LocalizedStringKey] = [],
         @ViewBuilder content: () -> Content
     )
 }
@@ -464,6 +514,7 @@ public struct DbfCard<Content: View>: View {
 - Mit einer Tastatur, etwa am iPad oder über die Tastatursteuerung, zeichnet das System den Fokusrahmen um die Card.
 - Die Fläche ist immer deckend, nie <span lang="en">Liquid Glass</span>.
 - Mit `isSignInRequired: true` steht hinter dem Titel das Schloss, wie bei `DbfLink`.
+- Ein `image` steht nur in einer schlichten Card, oben und so breit wie sie, im Format 16&#8239;:&#8239;9 (`.aspectRatio(16 / 9, contentMode: .fill)`, `.clipped()`). VoiceOver überspringt es (`.accessibilityHidden(true)`). Die `facts` stehen am unteren Rand der Card.
 - `DbfCardList` ordnet die Cards in einem `Grid`, mit Spalten nach denselben Regeln wie im Web. Mit `isJoined: true` verbindet sie betonte Cards, sonst stehen die Cards mit Abstand. Schrift, Abstände und die Breiten, ab denen sich Spalten öffnen (`DbfTokens.Sizes.containerCardsTwo`, `containerCardsThree` und `containerCardsFour`), wachsen mit <span lang="en">Dynamic Type</span>, Abstände und Breiten über `@ScaledMetric(relativeTo: .body)`.
 
 ## Verwendete Design-Tokens
@@ -475,6 +526,7 @@ public struct DbfCard<Content: View>: View {
 | `--dbf-color-role-shadow` | Schatten der schlichten Card. Bei betonten Cards setzt `roles-emphasis` hier `emphasis-shadow` ein. |
 | `--dbf-color-role-emphasis-shadow` | Schatten der betonten Card, die mit Abstand steht: Neutral 200, im dunklen Modus Blau 800 |
 | `--dbf-color-role-surface-emphasis`, `--dbf-color-role-emphasis-text`, `--dbf-color-role-emphasis-link` (über `roles-emphasis`) | Fläche der betonten Card, im hellen Modus auch ihr Rahmen bei mehr Kontrast; Schrift und Links darauf |
+| `--dbf-color-role-text-muted` | Angaben |
 | `--dbf-color-role-text`, `--dbf-color-role-heading`, `--dbf-color-role-link`, `--dbf-color-role-link-hover` | Text und Titel der schlichten Card. Bei einer Card mit Link hat der Rahmen unter dem Mauszeiger, beim Drücken und mit dem Fokus die Farbe `link`. |
 | `--dbf-shadow-offset`, `--dbf-shadow-offset-hover` (in den Apps `DbfTokens.Sizes.shadowOffset` und `DbfTokens.Sizes.shadowOffsetHover`) | Tiefe des Schattens: 4&#8239;px normal, bei einer Card mit Link 8&#8239;px unter dem Mauszeiger, beim Drücken und mit dem Fokus |
 | `--dbf-border-hairline` | Rahmen, auch in den Kontrastmodi und auf Papier |
@@ -495,6 +547,7 @@ Mehr zu Tokens und Farbrollen auf der Seite [Design-Tokens](/digital/tokens).
 ## Verwandte Komponenten
 
 - [Link](/komponenten/link) – der Titel einer Card, die zu einer anderen Seite führt, ist ein Link, mit allen Regeln für Links
+- [Collection](/komponenten/collection){lang=en} – alle Beiträge, Termine oder Projekte in einer Liste
 - [Verzeichnis](/digital/bausteine#verzeichnis-entry-list) – viele Links mit einer kurzen Beschreibung, ruhiger als Cards
 - [Carousel](/komponenten/carousel){lang=en} – zeigt Bilder oder schlichte Cards nacheinander an derselben Stelle
 - [Schritte](/digital/bausteine#schritte-steps) – für Abläufe, deren Reihenfolge zählt
@@ -510,3 +563,5 @@ Mehr zu Tokens und Farbrollen auf der Seite [Design-Tokens](/digital/tokens).
 - W3C (2023): WCAG&nbsp;2.2, Erfolgskriterium 2.4.4 [Link Purpose (In Context)](https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context.html){lang=en}.
 - Google (2026): [Card](https://developer.android.com/develop/ui/compose/components/card){lang=en} – Cards in Jetpack Compose.
 - Forschungsbericht „<span lang="en">Human design vs. AI slop</span>“ dieses Design-Systems (2026): Abschnitt 3.1, Merkmale 2, 11 und 14, `research/human-design-vs-ai-slop.md`.
+
+Die Zeichnungen auf dieser Seite hat ein Programm mit künstlicher Intelligenz (KI) gemacht.

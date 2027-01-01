@@ -1,5 +1,5 @@
 {
-  "$comment": "The pictures of the design system: drawings made by scripts/pictures, and pictures that look like photos and come from an image generator (D-102). `title`, `alt`, `shows`, `for` and `compared` are German, because the page docs/marke/bilder.md shows them. `alt` has at most 80 characters. `shows` says what the alternative text leaves out, above all every word that stands in the picture. `for` completes the sentence „Passt zu Texten über …“. `group` is the part of the page that shows a drawing. `made` says when and with which tool a picture was made. `compared` completes the sentence „Mit echten Fotos verglichen haben wir …“, `with` says which photos those were, and `checkedBy` names who lives with the disability shown and has checked the picture, or is null (D-033, D-080).",
+  "$comment": "The pictures of the design system: drawings made by scripts/pictures, and pictures that look like photos and come from an image generator (D-102). `title`, `alt`, `shows`, `for` and `compared` are German, because the page docs/marke/bilder.md shows them. `alt` has at most 80 characters. `shows` says what the alternative text leaves out, above all every word that stands in the picture. `for` completes the sentence „Passt zu Texten über …“. `group` is the part of the page that shows a drawing. `opening` says how a drawing stands at the beginning of a landing page, whose picture shows between about 38 and 100 % of its width (`.opening-picture`, D-114): `position` is its `object-position`, `ground` the color around a drawing in which nothing touches the upper or the lower edge. A drawing without it is too wide for that place: in some windows a word, a face or an aid would be cut off. `made` says when and with which tool a picture was made. `compared` completes the sentence „Mit echten Fotos verglichen haben wir …“, `with` says which photos those were, and `checkedBy` names who lives with the disability shown and has checked the picture, or is null (D-033, D-080).",
   "drawings": [
     {
       "name": "round-table",
@@ -8,6 +8,7 @@
       "alt": "Acht Menschen, einer im Rollstuhl, an einem runden Tisch, ein Stuhl ist frei.",
       "shows": "Der freie Stuhl ist gelb. Auf dem Tisch liegen ein Blatt Papier und ein Smartphone, daneben stehen zwei Tassen.",
       "for": "den Verein, seine Mitglieder und alle, die mitmachen wollen",
+      "opening": { "ground": "blue-500" },
       "made": "2026-12-24, drawn by an AI agent with scripts/pictures",
       "compared": "den Rollstuhl von oben",
       "with": "photos",
@@ -20,6 +21,7 @@
       "alt": "Fünf Hände halten gleich große weiße Stimmkarten mit einer Eins hoch.",
       "shows": "Einer der fünf Ärmel ist gelb.",
       "for": "Abstimmungen und Wahlen",
+      "opening": { "position": "23%" },
       "made": "2026-12-24, drawn by an AI agent with scripts/pictures"
     },
     {
@@ -37,6 +39,7 @@
       "alt": "Eine Hand zeigt mit einem Stift auf einen gelb markierten Tag im Kalender.",
       "shows": "Oben auf dem Kalender steht „Termine“. Markiert ist Mittwoch, der 14.",
       "for": "Termine, Veranstaltungen und Fristen",
+      "opening": { "position": "40%" },
       "made": "2026-12-24, drawn by an AI agent with scripts/pictures"
     },
     {
@@ -46,6 +49,7 @@
       "alt": "Mappe mit Satzung und Antrag, ein gelber Pfeil zeigt, wo man unterschreibt.",
       "shows": "Neben der Mappe liegt ein Stift. In der Satzung stehen § 1 bis § 4.",
       "for": "Mitgliedschaft und Formulare",
+      "opening": { "position": "83%" },
       "made": "2026-12-24, drawn by an AI agent with scripts/pictures"
     },
     {
@@ -55,6 +59,7 @@
       "alt": "Smartphone mit einer gelben Euromünze, daneben Münzen und ein Geldschein.",
       "shows": "Auf dem Geldschein steht die Zahl 20.",
       "for": "Beiträge und Spenden",
+      "opening": { "position": "20%", "ground": "blue-600" },
       "made": "2026-12-24, drawn by an AI agent with scripts/pictures"
     },
     {
@@ -63,6 +68,7 @@
       "title": "Telefon und Brief",
       "alt": "Telefon mit Hörer und Tasten, dahinter ein Brief mit gelber Briefmarke.",
       "for": "Kontakt und Beratung",
+      "opening": { "position": "85%", "ground": "blue-75" },
       "made": "2026-12-24, drawn by an AI agent with scripts/pictures"
     },
     {
@@ -90,6 +96,7 @@
       "alt": "Smartphone mit einem Text von KI, daneben ein Blatt mit Korrekturen und Haken.",
       "shows": "Über dem Text auf dem Smartphone steht „KI“ auf gelbem Grund. Ein Stift berührt mit der Spitze den Haken.",
       "for": "künstliche Intelligenz",
+      "opening": { "position": "26%" },
       "made": "2026-12-24, drawn by an AI agent with scripts/pictures"
     },
     {
@@ -99,6 +106,7 @@
       "alt": "Ein Finger drückt auf einer Tastatur die gelbe Tabulatortaste.",
       "shows": "Auf der Taste stehen „Tab“ und zwei Pfeile, die in entgegengesetzte Richtungen zeigen.",
       "for": "die Bedienung ohne Maus",
+      "opening": { "position": "16%" },
       "made": "2026-12-24, drawn by an AI agent with scripts/pictures"
     },
     {
@@ -117,6 +125,7 @@
       "alt": "Ein Finger tippt auf ein Smartphone, das die gelb umrandete Stelle vorliest.",
       "shows": "Neben dem Smartphone liegt ein Kopfhörer.",
       "for": "Screenreader und Texte zum Anhören",
+      "opening": { "position": "23%" },
       "made": "2026-12-24, drawn by an AI agent with scripts/pictures"
     },
     {
@@ -126,6 +135,7 @@
       "alt": "Zwei Smartphones in der Sonne: Eine Seite ist blass, die andere gut lesbar.",
       "shows": "Auf der gut lesbaren Seite ist ein Button gelb. Die Smartphones liegen auf einem Badetuch neben einem Sonnenschirm.",
       "for": "Kontrast und Farben",
+      "opening": { "position": "57%" },
       "made": "2026-12-24, drawn by an AI agent with scripts/pictures"
     },
     {
@@ -144,6 +154,7 @@
       "alt": "Website auf einem Tablet, daneben eine Liste mit Haken und Kreuzen.",
       "shows": "Auf der Website ist ein Button gelb umrandet. Ein Bild dort zeigt einen Menschen mit Langstock.",
       "for": "Tests und Studien",
+      "opening": { "position": "56%" },
       "made": "2026-12-24, drawn by an AI agent with scripts/pictures",
       "compared": "den Langstock von oben",
       "with": "photos",
@@ -156,6 +167,7 @@
       "alt": "Gesetzbuch mit Paragrafenzeichen, eine Lupe vergrößert das Wort „Recht“.",
       "shows": "Die Stelle unter der Lupe ist gelb markiert.",
       "for": "Gesetze und Urteile",
+      "opening": { "position": "73%" },
       "made": "2026-12-24, drawn by an AI agent with scripts/pictures"
     },
     {
@@ -172,6 +184,7 @@
       "title": "Anmelden",
       "alt": "Laptop mit einem Formular zum Anmelden, daneben liegt ein gelber Schlüssel.",
       "for": "Konten, Passwörter und geschützte Bereiche",
+      "opening": { "position": "84%" },
       "made": "2026-12-24, drawn by an AI agent with scripts/pictures"
     },
     {

@@ -6,6 +6,11 @@
  * stands in `@media (hover: hover)`. Every style sheet of the CSS package and the manual's own
  * classes are checked; comments are left out.
  *
+ * More contrast has two ways, the setting of a device and the button of a page (D-088): a rule that asked
+ * the device alone would miss the button, so every rule takes the variants `more-contrast:` and
+ * `standard-contrast:` of reference.css, which ask both. Like `dark:` they put a selector on the root
+ * element, and no browser knows such a selector behind a pseudo-element: `before:dark:…` holds nowhere.
+ *
  * @module
  */
 import { readFileSync, readdirSync } from 'node:fs'
@@ -75,6 +80,23 @@ function unguarded(css: string): string[] {
   return found
 }
 
+/** Where a style sheet asks the device itself for more contrast, and how often. */
+const ASKS_FOR_CONTRAST: Record<string, number> = {
+  // The variants themselves.
+  'packages/css/reference.css': 2,
+  // The button is missing where the device asks already.
+  'packages/css/components/color-scheme-switch.css': 1,
+  // A frame that only people see whose device knows the question.
+  'packages/css/components/dialog.css': 1,
+  // Written by the token build, which asks both ways itself; contrast.spec.ts and more-contrast.e2e.spec.ts look at it.
+  'packages/css/theme.css': 2,
+  'packages/css/tokens.css': 3,
+}
+
+/** The variants that put a selector on the root element, written behind one that leads to a pseudo-element. */
+const BEHIND_PSEUDO_ELEMENT =
+  /(?:before|after|placeholder|marker|selection|backdrop|file|first-letter|first-line):(?:[\w-]+:)*(?:dark|more-contrast|standard-contrast|contrast-more):[^\s;]+/g
+
 describe('selectors', () => {
   it('finds the style sheets', () => {
     expect(SHEETS.length).toBeGreaterThan(5)
@@ -91,6 +113,20 @@ describe('selectors', () => {
       expect(unguarded(readFileSync(new URL(sheet, ROOT), 'utf8'))).toEqual([])
     })
   }
+
+  for (const sheet of SHEETS) {
+    it(`${sheet}: asks for more contrast by the variants, in front of a pseudo-element`, () => {
+      const code = readFileSync(new URL(sheet, ROOT), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')
+      expect(code.match(/prefers-contrast/g)?.length ?? 0).toBe(ASKS_FOR_CONTRAST[sheet] ?? 0)
+      expect(code.match(BEHIND_PSEUDO_ELEMENT) ?? []).toEqual([])
+    })
+  }
+
+  it('would find a variant behind a pseudo-element', () => {
+    expect('before:dark:bg-text'.match(BEHIND_PSEUDO_ELEMENT)).toHaveLength(1)
+    expect('after:hover:more-contrast:border-2'.match(BEHIND_PSEUDO_ELEMENT)).toHaveLength(1)
+    expect('more-contrast:before:border-2 dark:after:bg-text'.match(BEHIND_PSEUDO_ELEMENT)).toBeNull()
+  })
 
   it('would find a rule for a pointer that does not ask for one', () => {
     expect(unguarded('.a { &:hover { color: red; } }')).toEqual(['&:hover'])

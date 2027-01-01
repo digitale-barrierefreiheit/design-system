@@ -1,0 +1,100 @@
+/*
+ * Footer (docs/komponenten/footer.md, D-113): the end of every page of a website, on the surface of the emphasis band. It
+ * says who is responsible and how people reach the association, and leads to what they look for at the end of a page.
+ *
+ * - `.footer`: the `<footer>` of the page.
+ * - `.footer-content`: the one element in it, as wide as the page. Its width decides about the columns.
+ * - `.footer-parts`: `.footer-contact` and one or two groups of links, each a `.navigation` with a
+ *   `.navigation-title`. In a wide footer they stand on the lines of a `.split`, the two groups in the halves of its
+ *   second column.
+ * - `.footer-contact`: the logo for dark surfaces, `.footer-motto` with the motto of the association, and address, phone
+ *   and mail as text.
+ * - Below them one or two rows of links (`.navigation.navigation-row.navigation-secondary`), the last with what the law
+ *   asks for. They run on in rows at every width: one below the other, these small links would take half of a phone.
+ *
+ * On paper the contact remains, in dark letters on white.
+ */
+@layer components {
+  /* Contrast themes drop the surface: there the transparent line shows where the footer begins. */
+  .footer {
+    @apply roles-emphasis bg-surface-emphasis text-text border-t border-transparent;
+
+    /* On a page shorter than its window the surface goes on to the lower edge, as a shadow, which takes no room. A least
+       height of the page in units of the window would do the same, but then people lose their place in the text when they
+       turn a phone. */
+    @media screen {
+      box-shadow: 0 0 0 100vmax var(--color-surface-emphasis);
+      clip-path: inset(0 0 -100vmax);
+    }
+  }
+
+  .footer-content {
+    @apply page-width py-14 print:py-6;
+    container-type: inline-size;
+
+    & > .navigation-row > .navigation-list {
+      @apply navigation-entries-in-row;
+    }
+
+    /* Between two rows of links as much room as between two of their lines. */
+    & > .navigation-row + .navigation-row {
+      @apply mt-4;
+    }
+  }
+
+  .footer-parts {
+    @apply grid items-start gap-x-8 gap-y-10 mb-12;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--spacing) * 38), 1fr));
+
+    /* The title of a group begins beside the capitals of the logo. */
+    & > .navigation > .navigation-title {
+      @apply mt-1;
+    }
+  }
+
+  .footer-contact {
+    @apply col-span-full;
+
+    & img {
+      @apply block w-60 h-auto max-w-full;
+      translate: calc(-100% * var(--dbf-layout-logo-inset) * var(--dbf-reading-direction, 1)) 0;
+    }
+
+    & > p {
+      @apply mt-3 mb-0;
+    }
+
+    /* Phone and mail are targets of 44 px (2.5.5), although the lines of this text stand closer: what reaches beyond the
+       words takes no room and shows nowhere. */
+    & > p a {
+      @apply relative;
+
+      &::after {
+        @apply absolute inset-x-0 -inset-y-3 print:hidden;
+        content: '';
+      }
+    }
+  }
+
+  .footer-contact > .footer-motto {
+    @apply heading-4 font-semibold mt-5 mb-6;
+  }
+
+  @variant @navigation-row {
+    .footer-parts {
+      @apply gap-x-16;
+      grid-template-columns: calc((100% - var(--spacing) * 16) * 0.4) minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .footer-contact {
+      @apply col-span-1;
+    }
+  }
+
+  /* On paper nobody follows a link in a navigation: only the contact remains, over the whole width. */
+  @media print {
+    .footer-parts {
+      @apply grid-cols-1 mb-0;
+    }
+  }
+}

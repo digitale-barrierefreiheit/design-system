@@ -200,7 +200,9 @@ In Buttons, Links und Überschriften setzt du nie ein weiches Trennzeichen. Dort
 
 Dass Wörter am Bildschirm ganz bleiben, hat zwei Gründe. Die automatische Trennung der Browser (`hyphens: auto`) ist im Deutschen ungleichmäßig. Und ganze Wörter lesen sich mit Screenreader, Braillezeile und bei Legasthenie leichter. Setze auch weiche Trennzeichen sparsam: Manche Kombinationen aus Screenreader und Braillezeile zeigen sie an.
 
-Für Apps gibt es eine Ausnahme: Dort darf das Gerät lange Wörter in Überschriften automatisch trennen. Als Titel ist „Behindertengleichstellungsgesetzes“ fast doppelt so breit wie die Textspalte auf einem Smartphone. Ohne automatische Trennung bricht das Wort an einer beliebigen Stelle um, ohne Trennstrich. Alle anderen Texte in Apps werden nicht getrennt. Ob die Ausnahme auch für die Titel von Cards und Notices gilt und wie kurz ein abgetrennter Teil sein darf, ist noch offen.
+In Apps für Android und iOS gibt es eine Ausnahme. Ist ein Wort länger als eine ganze Zeile, trennt es das Gerät automatisch und setzt einen Trennstrich. Das gilt für jeden Text, vom Titel bis zum Hilfetext. Alle anderen Wörter bleiben auch in diesen Apps ganz. Als Titel ist „Behindertengleichstellungsgesetzes“ fast doppelt so breit wie die Textspalte auf einem Smartphone. Mit doppelter Textgröße passt es auch im Fließtext nicht in eine Zeile. Ohne Trennstrich sähe niemand, dass das Wort in der nächsten Zeile weitergeht.
+
+Wo das Wort getrennt wird, entscheidet das Gerät nach den Regeln der Sprache. In Adressen, Nummern und Codes steht nie ein Trennstrich, der nicht dazugehört. Sonst tippt ihn jemand mit ab.
 
 ## Eine Serifenschrift für besondere Fälle
 

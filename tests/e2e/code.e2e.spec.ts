@@ -247,7 +247,7 @@ const PREFIXED =
 /** Classes in samples that the CSS package does not hold, on purpose. */
 const OTHER_CLASSES: Record<string, string[]> = {
   // An example of what not to write, and a class that a website adds itself.
-  '/digital/bausteine': ['bg-blue-50', 'py-24', 'px-9', 'event-date'],
+  '/digital/bausteine': ['bg-blue-50', 'py-24', 'px-9', 'membership-fee'],
 }
 
 test('the names of the design system stand out in every sample, nothing else does, and every class exists', async ({
@@ -257,6 +257,9 @@ test('the names of the design system stand out in every sample, nothing else doe
   const surplus: string[] = []
   const unknown: string[] = []
   let marked = 0
+  // The package has grown: once it had got a class of the name that stood here as somebody's own.
+  const taken = Object.values(OTHER_CLASSES).flat().filter((name) => CLASS_NAMES.has(name))
+  expect(taken, 'classes of the package that the manual calls somebody’s own').toEqual([])
   for (const route of ROUTES) {
     await page.goto(route)
     const samples = await page.locator('.code-sample pre code').evaluateAll((codes) => {

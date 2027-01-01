@@ -15,33 +15,15 @@
  *
  * @module
  */
-import { createServer } from 'node:http'
 import { execFileSync } from 'node:child_process'
-import { createReadStream, existsSync, mkdirSync, readdirSync, readFileSync, statSync } from 'node:fs'
-import { extname, join, relative } from 'node:path'
+import { mkdirSync, readdirSync, readFileSync, statSync } from 'node:fs'
+import { join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { chromium } from '@playwright/test'
-
-/** Root of the built manual. */
-const DIST = fileURLToPath(new URL('../docs/.vitepress/dist/', import.meta.url))
+import { DIST, serveBuild } from './serve-build.mjs'
 
 /** Folder of the screenshots. */
 const OUT = fileURLToPath(new URL('../.review/', import.meta.url))
-
-/** Port of the temporary static server. */
-const PORT = 4399
-
-/** Content types of the files the manual consists of. */
-const TYPES = {
-  '.html': 'text/html; charset=utf-8',
-  '.js': 'text/javascript',
-  '.css': 'text/css',
-  '.svg': 'image/svg+xml',
-  '.woff2': 'font/woff2',
-  '.png': 'image/png',
-  '.webp': 'image/webp',
-  '.json': 'application/json',
-}
 
 /** Rendering variants: color scheme or print, and viewport width. */
 const VARIANTS = [
@@ -59,8 +41,9 @@ const VARIANTS = [
 ]
 
 /**
- * Lists the routes of all HTML pages of the build, without the pages at old addresses, which only
- * pass the reader on (docs/.vitepress/redirects.ts).
+ * Lists the routes of all pages of the manual in the build, without the pages at old addresses, which
+ * only pass the reader on (docs/.vitepress/redirects.ts), and without the sample pages below /muster/,
+ * which a run can name.
  *
  * @param {string} dir - Folder to search.
  * @returns {string[]} Routes such as `/marke/farben`.
@@ -68,30 +51,14 @@ const VARIANTS = [
 function routes(dir = DIST) {
   return readdirSync(dir).flatMap((name) => {
     const path = join(dir, name)
-    if (statSync(path).isDirectory()) return name === 'assets' ? [] : routes(path)
+    if (statSync(path).isDirectory()) return name === 'assets' || name === 'muster' ? [] : routes(path)
     if (!name.endsWith('.html') || name === '404.html') return []
     if (readFileSync(path, 'utf8').includes('http-equiv="refresh"')) return []
     return ['/' + relative(DIST, path).replace(/(index)?\.html$/, '').replace(/\/$/, '')]
   })
 }
 
-/**
- * Resolves a request path to a file of the build, as a static host with clean URLs does.
- *
- * @param {string} url - Path of the request.
- * @returns {string | undefined} The file, or none.
- */
-function fileFor(url) {
-  const path = decodeURIComponent(url.split('?')[0])
-  for (const candidate of [path, `${path}.html`, join(path, 'index.html')]) {
-    const file = join(DIST, candidate)
-    if (existsSync(file) && statSync(file).isFile()) return file
-  }
-  return undefined
-}
-
-if (!existsSync(DIST)) throw new Error('No build found: run `npm run docs:build` first.')
-
+const server = await serveBuild()
 const args = process.argv.slice(2)
 const only = args.find((arg) => arg.startsWith('--only='))?.slice(7).split(',')
 const slice = args.includes('--slice')
@@ -100,16 +67,6 @@ const SLICE_HEIGHT = 1600
 const selectedRoutes = args.filter((arg) => !arg.startsWith('--'))
 const pages = selectedRoutes.length ? selectedRoutes : routes()
 const variants = only ? VARIANTS.filter((variant) => only.includes(variant.name)) : VARIANTS
-
-const server = createServer((request, response) => {
-  const file = fileFor(request.url ?? '/')
-  if (!file) {
-    response.writeHead(404).end()
-    return
-  }
-  response.writeHead(200, { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream' })
-  createReadStream(file).pipe(response)
-}).listen(PORT)
 
 mkdirSync(OUT, { recursive: true })
 const browser = await chromium.launch()
@@ -125,7 +82,7 @@ try {
     const page = await context.newPage()
     if (variant.media) await page.emulateMedia({ media: variant.media })
     for (const route of pages) {
-      await page.goto(`http://localhost:${PORT}${route}`, { waitUntil: 'networkidle' })
+      await page.goto(server.address + route, { waitUntil: 'networkidle' })
       await page.evaluate(() => document.fonts.ready)
       const name = (route.replace(/^\/|\/$/g, '').replace(/\//g, '_') || 'index') + `.${variant.name}.png`
       // A full-page screenshot drops Chromium's forced colors (matchMedia still reports them):
@@ -155,7 +112,7 @@ try {
     const context = await browser.newContext()
     const page = await context.newPage()
     for (const route of pages) {
-      await page.goto(`http://localhost:${PORT}${route}`, { waitUntil: 'networkidle' })
+      await page.goto(server.address + route, { waitUntil: 'networkidle' })
       await page.evaluate(() => document.fonts.ready)
       const base = (route.replace(/^\/|\/$/g, '').replace(/\//g, '_') || 'index') + '.a4'
       const file = join(OUT, `${base}.pdf`)

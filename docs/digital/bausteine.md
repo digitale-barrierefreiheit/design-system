@@ -20,7 +20,7 @@ Dein Projekt bindet Tailwind CSS selbst ein, und zwar genau einmal. In die zentr
 @import '@digitale-barrierefreiheit/css';
 ```
 
-Danach stehen Schriften, Farben, Abstände, Fokusrahmen und alle Bausteine bereit. Heller und dunkler Modus, Farben mit mehr Kontrast, Druck und Kontrastmodi von Windows sind schon eingebaut. Für einen Umschalter zwischen hellem und dunklem Modus liest das Paket das Attribut `data-dbf-color-scheme` am Element `html`. Worauf du beim Umschalter selbst achten musst, steht unter [Umschalter für den hellen und dunklen Modus](/marke/farben#schalter-fur-den-hellen-und-dunklen-modus).
+Danach stehen Schriften, Farben, Abstände, Fokusrahmen und alle Bausteine bereit. Heller und dunkler Modus, Farben mit mehr Kontrast, Druck und Kontrastmodi von Windows sind schon eingebaut. Was jemand auf deiner Website selbst einstellt, liest das Paket am Element `html` ab: den Modus am Attribut `data-dbf-color-scheme`, mehr Kontrast an `data-dbf-contrast`. Die beiden Bedienelemente dafür findest du beim Header, mit ihren Skripten (siehe [Umschalter für den hellen und dunklen Modus](/komponenten/header#umschalter-fur-den-hellen-und-dunklen-modus) und [Button „Mehr Kontrast“](/komponenten/header#mehr-kontrast)).
 
 Das Paket steht unter der <span lang="en">MIT-</span>Lizenz, einer kurzen, weit verbreiteten Lizenz für Software. Du darfst es auch für eigene Projekte verwenden. Eine Ausnahme ist der Ring aus dem Logo: Er steht nicht unter dieser Lizenz. Wo das Paket ihn zeigt, darfst du ihn trotzdem verwenden und weitergeben, aber nur unverändert und nur als Teil des Pakets. Dein Projekt darf nicht so wirken, als käme es vom Verein. Mehr dazu steht im Abschnitt [Im Namen des Vereins spricht nur der Verein](/lizenzen#im-namen-des-vereins). Was sonst gilt, etwa für die Schriften, steht unter [Lizenzen](/lizenzen).
 
@@ -40,11 +40,11 @@ Der Grund: Eine Klasse wie `key-figure` sagt, was das Element ist. Ändert sich 
 
 ### Eigene Klassen schreibst du mit `@apply`
 
-Braucht dein Projekt etwas, das es hier nicht gibt, schreibst du eine eigene Klasse. Sie bekommt einen Namen aus deinem Fachgebiet, etwa `event-date` oder `membership-fee`. Darin setzt du Tailwind-Utilities mit `@apply` zusammen, in der Ebene `components`:
+Braucht dein Projekt etwas, das es hier nicht gibt, schreibst du eine eigene Klasse. Sie bekommt einen Namen aus deinem Fachgebiet, etwa `membership-fee` oder `office-hours`. Trägt schon eine Klasse im Paket diesen Namen, nimm einen anderen: Sonst ändert deine Regel auch sie. In der Klasse setzt du Tailwind-Utilities mit `@apply` zusammen, in der Ebene `components`:
 
 ```css
 @layer components {
-  .event-date {
+  .membership-fee {
     @apply m-0 text-small font-semibold text-text-muted;
   }
 }
@@ -54,7 +54,7 @@ Farben nimmst du immer über die Farbrollen, also `text-text`, `text-text-muted`
 
 Brauchst du doch eine Regel nur für den dunklen Modus, nimmst du die Variante `dark:`. Sie steht immer vor `before:` und `after:`. `dark:before:…` wirkt, `before:dark:…` verwirft der Browser stillschweigend. Schreibst du eine Regel direkt für `::before` oder `::after`, wirkt `dark:` darin nie. Dort nimmst du nur Farbrollen.
 
-Auch wenn jemand auf dem Gerät [mehr Kontrast](/marke/farben#mehr-kontrast) eingestellt hat, reichen die Farbrollen fast immer: Sie bekommen dann von selbst andere Farben. Soll sich noch mehr ändern als die Farbe, etwa die Breite einer Linie, nimmst du die Variante `more-contrast:`. Sie wirkt auch auf Papier. Eine Regel nur für den Bildschirm schreibst du deshalb in `@media screen`.
+Auch wenn jemand [mehr Kontrast](/marke/farben#mehr-kontrast) eingestellt hat, reichen die Farbrollen fast immer: Sie bekommen dann von selbst andere Farben. Soll sich noch mehr ändern als die Farbe, etwa die Breite einer Linie, nimmst du die Variante `more-contrast:`. Auch sie steht immer vor `before:` und `after:`. Sie wirkt auch auf Papier. Eine Regel nur für den Bildschirm schreibst du deshalb in `@media screen`.
 
 Den Fokusrahmen zeichnet das Paket von selbst. Soll sich mit dem Fokus noch etwas anderes ändern, nimmst du die Variante `focus-seen:`. Steht das Element mit dem Fokus innerhalb deiner Klasse, nimmst du `focus-seen-inside:`. `:focus-visible` allein reicht nicht: In Safari gilt es nicht für einen Radio Button, den jemand mit einer Pfeiltaste erreicht.
 
@@ -66,15 +66,13 @@ In Vue und Nuxt wird jeder `<style scoped>`-Block getrennt verarbeitet. Damit `@
 
 ```vue
 <template>
-  <p class="event-date">
-    <time :datetime="iso">{{ label }}</time>
-  </p>
+  <p class="membership-fee">{{ fee }} im Jahr</p>
 </template>
 
 <style scoped>
 @reference '~/assets/css/main.css';
 
-.event-date {
+.membership-fee {
   @apply m-0 text-small font-semibold text-text-muted;
 }
 </style>
@@ -84,7 +82,7 @@ Jeder solche Block ist ein eigener Durchlauf von Tailwind und kostet Bauzeit. F�
 
 ## Bausteine für das Layout
 
-Layout-Bausteine teilen eine Seite in Abschnitte, Flächen und Spalten. Sie lassen sich verschachteln: Ein Band enthält einen Abschnitt, der Abschnitt enthält Spalten.
+Layout-Bausteine teilen eine Seite in Abschnitte, Flächen und Spalten. Sie lassen sich verschachteln: Ein Band enthält einen Abschnitt, der Abschnitt enthält Spalten. Wie daraus ganze Seiten werden, zeigt das Kapitel [Layouts](/layouts/).
 
 Die Beispiele auf dieser Seite setzen Überschriften als h4, damit die Gliederung dieser Seite stimmt. Im Code darunter steht die Ebene, die eine echte Seite verwenden würde.
 
@@ -119,7 +117,7 @@ Macht jemand das Fenster breiter oder schmaler, halten Browser wie Chrome und Fi
 Ein Band ist eine Fläche über die ganze Breite der Seite. Es trennt Abschnitte stärker als ein Abstand. Ein Band setzt die Farbrollen für seinen Inhalt neu. Text, Links, Überschriften und Buttons im Band passen sich deshalb von selbst an. Formulare und Codebeispiele stellst du nie auf ein Band. Dort erreicht die Farbe für Fehler im hellen Modus keine 7&#8239;:&#8239;1, und die Farben für Code gelten nur auf dem Hintergrund der Seite.
 
 - `.band-calm` ist das ruhige Band, hellblau im hellen und dunkelgrau im dunklen Modus. Es setzt einen Abschnitt leicht ab, etwa ein Zitat oder die Kontaktdaten.
-- `.band-emphasis` ist das betonte Band mit heller Schrift, im hellen Modus Marineblau, im dunklen Blau 900. Oben rechts scheint ein Bogen des Rings aus dem Logo durch. Nimm es sparsam, höchstens einmal pro Seite – für das, worum es auf der Seite eigentlich geht. Auf dem betonten Band steht nie eine [Notice](/komponenten/notice).
+- `.band-emphasis` ist das betonte Band mit heller Schrift, im hellen Modus Marineblau, im dunklen Blau 900. Oben rechts scheint ein Bogen des Rings aus dem Logo durch. Nimm es sparsam, höchstens einmal pro Seite – für das, worum es auf der Seite eigentlich geht. Auf dem betonten Band steht nie eine [Notice](/komponenten/notice). Direkt über einem [Footer](/komponenten/footer) steht es auch nicht: Beide sind dunkelblau, und niemand sähe, wo der Inhalt aufhört.
 - `.band-without-ring` lässt den Bogen weg. Nimm die Klasse, wenn im Band schon ein Ring steht, etwa im Logo – zwei Ringe in einer Ansicht konkurrieren.
 
 Ist das betonte Band schmaler als 48&#8239;rem, zeigt es keinen Bogen, weil er dort quer durch den Text laufen würde. Den Inhalt eines Bandes setzt du in ein Element mit `.page-content`, das direkt im Band steht. Dann beginnt er auf derselben Linie wie der übrige Inhalt der Seite. Im betonten Band endet er vor dem Bogen, auch bei einer langen Überschrift.
@@ -222,6 +220,8 @@ Inhalts-Bausteine sind wiederkehrende Elemente von Texten. Einige greifen eine F
 
 Eine kurze Zeile über einer Überschrift, die das Thema oder die Rubrik nennt. Vor ihr steht ein Streifen aus dem Logo, auf dem betonten Band in Gelb. In Fenstern unter 20&#8239;rem Breite, etwa auf einem Smartphone mit doppelter Textgröße, steht der Streifen darüber. So haben lange Wörter die ganze Zeile. Die Dachzeile ist ein Absatz, keine Überschrift. Sie gehört deshalb vor die Überschrift, nicht in sie.
 
+Hat die Seite [Breadcrumbs](/komponenten/breadcrumbs), nennen diese den Bereich schon. In Fenstern unter 40&#8239;rem Breite blendet das CSS die Dachzeile über dem Titel dann aus.
+
 <figure class="example"><div class="example-stage"><div class="stack"><p class="kicker">Veranstaltung</p><h4>Barrierefreie PDFs in der Praxis</h4></div></div><figcaption class="example-caption">Dachzeile mit dem Streifen aus dem Logo über einer Überschrift.</figcaption></figure>
 
 ```html
@@ -262,10 +262,12 @@ Wenige Zahlen, groß gesetzt, jede mit Beschriftung und Quelle. Unter jeder Zahl
 
 Die Quelle ist Pflicht. Eine Zahl ohne Quelle ist eine Behauptung, und für einen Verein, der für Glaubwürdigkeit steht, reicht das nicht. Zeig höchstens vier Zahlen. Mehr Zahlen gehören in eine Tabelle. Auf Folien steht jede Kennzahl allein (siehe [Kennzahl auf Folien](/digital/praesentationen#kennzahl)).
 
-<figure class="example"><div class="example-stage"><ul class="key-figures"><li class="key-figure"><p class="key-figure-value">7,8</p><p class="key-figure-label">Millionen Menschen in Deutschland haben eine amtlich anerkannte schwere Behinderung.</p><p class="key-figure-source">Stand: Ende 2025. Quelle: Statistisches Bundesamt, Pressemitteilung Nr.&nbsp;246, 2026</p></li><li class="key-figure"><p class="key-figure-value">12,1&#8239;%</p><p class="key-figure-label">der Erwachsenen in Deutschland können nur eingeschränkt lesen und schreiben.</p><p class="key-figure-source">Erwachsene von 18&nbsp;bis&nbsp;64 Jahren, die Deutsch sprechen. Quelle: LEO-Studie, Universität Hamburg, 2018</p></li></ul></div><figcaption class="example-caption">Zwei Kennzahlen mit Beschriftung und Quelle.</figcaption></figure>
+Schreib `role="list"` an die Liste, damit auch Safari mit VoiceOver sie als Liste ansagt.
+
+<figure class="example"><div class="example-stage"><ul class="key-figures" role="list"><li class="key-figure"><p class="key-figure-value">7,8</p><p class="key-figure-label">Millionen Menschen in Deutschland haben eine amtlich anerkannte schwere Behinderung.</p><p class="key-figure-source">Stand: Ende 2025. Quelle: Statistisches Bundesamt, Pressemitteilung Nr.&nbsp;246, 2026</p></li><li class="key-figure"><p class="key-figure-value">12,1&#8239;%</p><p class="key-figure-label">der Erwachsenen in Deutschland können nur eingeschränkt lesen und schreiben.</p><p class="key-figure-source">Erwachsene von 18&nbsp;bis&nbsp;64 Jahren, die Deutsch sprechen. Quelle: LEO-Studie, Universität Hamburg, 2018</p></li></ul></div><figcaption class="example-caption">Zwei Kennzahlen mit Beschriftung und Quelle.</figcaption></figure>
 
 ```html
-<ul class="key-figures">
+<ul class="key-figures" role="list">
   <li class="key-figure">
     <p class="key-figure-value">7,8</p>
     <p class="key-figure-label">
@@ -333,6 +335,35 @@ Technisch ist es eine Beschreibungsliste (`<dl>`), deren Paare in `<div>` stehen
   </div>
   …
 </dl>
+```
+
+Auch ohne Links passt das Verzeichnis: für wenige kurze Punkte mit je einem Satz, etwa unsere vier Aufgaben auf einer [Landingpage](/layouts/landingpage). Für Angaben, die man nachschlägt, etwa Ort und Kosten eines Termins, gibt es die [Description List](/komponenten/description-list).
+
+### Angaben: `.facts`
+
+Zwei bis fünf kurze Angaben in einer ruhigen Zeile, etwa Datum und Thema unter dem Titel eines Beitrags. Man versteht jede auch ohne einen Namen davor. Braucht eine Angabe einen Namen wie „Kosten“, nimmst du eine Description List.
+
+Vor einer Angabe kann ein [Symbol](/marke/symbole) stehen. In einem schmalen Fenster bricht die Zeile zwischen zwei Angaben um. Es ist eine Liste: Schreib `role="list"` dazu, damit auch Safari mit VoiceOver sie als Liste ansagt.
+
+<figure class="example"><div class="example-stage"><!-- picture: facts --></div><figcaption class="example-caption">Vier Angaben zu einem Termin, jede mit einem Symbol.</figcaption></figure>
+
+<!-- sample: facts -->
+
+```html
+<ul class="facts" role="list">
+  <li>
+    <span class="icon icon-time" aria-hidden="true"></span>17 bis 19&nbsp;Uhr
+  </li>
+  <li>
+    <span class="icon icon-location" aria-hidden="true"></span>Online
+  </li>
+  <li>
+    <span class="icon icon-captions" aria-hidden="true"></span>Untertitel
+  </li>
+  <li>
+    <span class="icon icon-sign-language" aria-hidden="true"></span>Gebärden&shy;sprache
+  </li>
+</ul>
 ```
 
 ### Markierung: `<mark>` und `.key-phrase` {#markierung}
@@ -406,7 +437,8 @@ Ein Link im Text braucht keine Klasse. Ein Link auf eine Datei bekommt `.file-li
   <li>
     <a
       class="link-external"
-      href="https://www.gesetze-im-internet.de/bitv_2_0/">BITV 2.0<span
+      href="https://www.gesetze-im-internet.de/bitv_2_0/">
+      BITV 2.0<span
         class="visually-hidden"> (externer Link)</span></a>
   </li>
 </ul>
@@ -552,9 +584,9 @@ In den Markdown-Tabellen dieses Handbuchs setzt das Programm, das aus ihnen die 
 
 ## Eine ganze Seite
 
-So setzen sich die Bausteine zu einer kurzen Seite zusammen: Einstieg mit Dachzeile und Vorspann, ein Abschnitt in zwei Spalten mit Schritten und am Ende ein betontes Band mit einem Aufruf. Im Markup unten steht alles in `<main>`, und die Überschriften beginnen mit h1. Im Beispiel liegen sie zwei Ebenen tiefer, denn diese Handbuchseite hat schon eine h1, ein `<main>` und diesen Abschnitt. Ihre Größe folgt trotzdem ihrer Rolle auf einer echten Seite.
+So wird aus den Bausteinen eine kurze Seite: Einstieg mit Dachzeile und Vorspann, ruhiges Band mit Schritten, am Ende ein Abschnitt mit Aufruf. Im Markup unten steht alles in `<main>`, und die Überschriften beginnen mit h1. Im Beispiel liegen sie zwei Ebenen tiefer, denn diese Handbuchseite hat schon eine h1, ein `<main>` und diesen Abschnitt. Ihre Größe folgt trotzdem ihrer Rolle auf einer echten Seite. Vorlagen für ganze Seiten, etwa für Beiträge oder Termine, findest du unter [Alle Layouts](/layouts/).
 
-<figure class="example"><div class="example-stage"><section class="section page-content stack"><p class="kicker">Mitmachen</p><h3 class="example-page-title">Werde Mitglied im Verein</h3><p class="lead">Mitglieder bestimmen mit, wofür wir uns einsetzen. Jeder Beitrag stärkt unsere Arbeit für digitale Inklusion in Deutschland.</p></section><section class="band band-calm"><div class="section page-content split"><h4 class="example-section-title">So wirst du Mitglied</h4><ol class="steps" role="list"><li><p class="step-title">Antrag ausfüllen</p><p class="step-text">Das Formular hat zwei Seiten.</p></li><li><p class="step-title">Antrag abschicken</p><p class="step-text">Unterschreib ihn und schick ihn an den Vorstand.</p></li></ol></div></section><section class="band band-emphasis"><div class="section page-content stack"><h4 class="example-section-title">Fragen zur Mitgliedschaft?</h4><p>Schreib uns, wir helfen dir gern weiter.</p><p><a class="call-to-action" href="mailto:verein@digitale-barrierefreiheit.org">E-Mail schreiben</a></p></div></section></div><figcaption class="example-caption">Eine kurze Seite aus Abschnitt, ruhigem Band mit Schritten und betontem Band mit Aufruf.</figcaption></figure>
+<figure class="example"><div class="example-stage"><section class="section page-content stack"><p class="kicker">Mitmachen</p><h3 class="example-page-title">Werde Mitglied im Verein</h3><p class="lead">Mitglieder bestimmen mit, wofür wir uns einsetzen. Jeder Beitrag stärkt unsere Arbeit für digitale Inklusion in Deutschland.</p></section><section class="band band-calm"><div class="section page-content split"><h4 class="example-section-title">So wirst du Mitglied</h4><ol class="steps" role="list"><li><p class="step-title">Antrag ausfüllen</p><p class="step-text">Das Formular hat zwei Seiten.</p></li><li><p class="step-title">Antrag abschicken</p><p class="step-text">Unterschreib ihn und schick ihn an den Vorstand.</p></li></ol></div></section><section class="section page-content stack"><h4 class="example-section-title">Fragen zur Mitgliedschaft?</h4><p>Schreib uns, wir helfen dir gern weiter.</p><p><a class="call-to-action" href="mailto:verein@digitale-barrierefreiheit.org">E-Mail schreiben</a></p></section></div><figcaption class="example-caption">Eine kurze Seite: Einstieg, ruhiges Band mit Schritten und am Ende ein Abschnitt mit Aufruf.</figcaption></figure>
 
 ```html
 <main>
@@ -588,16 +620,15 @@ So setzen sich die Bausteine zu einer kurzen Seite zusammen: Einstieg mit Dachze
     </div>
   </section>
 
-  <section class="band band-emphasis">
-    <div class="section page-content stack">
-      <h2>Fragen zur Mitgliedschaft?</h2>
-      <p>Schreib uns, wir helfen dir gern weiter.</p>
-      <p>
-        <a
-          class="call-to-action"
-          href="mailto:verein@digitale-barrierefreiheit.org">E-Mail schreiben</a>
-      </p>
-    </div>
+  <section class="section page-content stack">
+    <h2>Fragen zur Mitgliedschaft?</h2>
+    <p>Schreib uns, wir helfen dir gern weiter.</p>
+    <p>
+      <a
+        class="call-to-action"
+        href="mailto:verein@digitale-barrierefreiheit.org">
+        E-Mail schreiben</a>
+    </p>
   </section>
 </main>
 ```

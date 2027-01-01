@@ -23,6 +23,7 @@ Weiter unten steht jede Zeichnung noch einmal größer, <span class="example-on-
 
 - Nimm die PNG-Datei für Word, PowerPoint, den Mitgliederbereich und soziale Medien.
 - Nimm die SVG-Datei für Websites und für die Druckerei.
+- Am Anfang einer Landingpage ist nur ein Teil der Zeichnung zu sehen. Welcher das sein soll, steht unter „Landingpage“ (siehe [HTML für den Anfang mit Zeichnung](/layouts/landingpage#html-mit-zeichnung)).
 
 Die Zeichnungen sind nach Themen geordnet: [Der Verein](#der-verein), [Kontakt und Medien](#kontakt-und-medien), [Barrierefreiheit am Bildschirm](#barrierefreiheit-am-bildschirm) und [Recht und Alltag](#recht-und-alltag). Passt keine, lies unter [Neue Bilder für die Sammlung](#neue-bilder-fur-die-sammlung), wie es weitergeht.
 
@@ -62,6 +63,7 @@ Fotos echter Menschen haben Vorrang. Fehlt ein Foto, nimm eine Zeichnung: Bei ih
 - Nimm die Datei, die zu deinem Zweck passt. Eine SVG-Datei bleibt in jeder Größe scharf. Eine PNG-Datei ist 1.920&nbsp;Pixel breit. KI-Bilder gibt es nur als JPEG-Datei mit einer Breite von 1.536&nbsp;Pixeln.
 - Nimm für kleine Stellen, etwa in einer Liste mit Nachrichten, eine Zeichnung ohne Wörter. Wörter sind dort zu klein zum Lesen.
 - Schneide nur wenig von den Rändern ab. Danach muss noch alles zu sehen sein, was der Alternativtext nennt. In jeder Zeichnung ist genau eine Sache gelb, meist die wichtigste. Auch sie muss ganz zu sehen sein.
+- Am Anfang einer [Landingpage](/layouts/landingpage) fehlt in manchen Fenstern mehr als die Hälfte. Nimm dort nur eine Zeichnung, bei der ein Ausschnitt angegeben ist. Im Alternativtext nennst du nur, was in jedem Fenster zu sehen ist.
 
 ### Das machst du nicht
 
@@ -85,6 +87,7 @@ Anderswo lässt du „auf dieser Seite“ weg. Dort steht der Satz:
 - in einer Präsentation auf einer Folie nach der Schlussfolie
 - in sozialen Medien im Text des Beitrags
 - auf Papier im Impressum oder am Ende
+- in einer App auf der Seite über die App, bei den Lizenzen
 
 ### Bei KI-Bildern
 

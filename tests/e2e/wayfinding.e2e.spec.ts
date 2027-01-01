@@ -855,6 +855,25 @@ for (const [width, textSize] of [
   })
 }
 
+test('three steps of breadcrumbs take no more than a fifth of a phone whose text is twice as large', async ({
+  page,
+}) => {
+  await setTextSize(page, 32)
+  for (const width of [360, 392]) {
+    await page.setViewportSize({ width, height: 848 })
+    await openWithStyles(page, `<main style="padding: 0 20px">${TRAIL}</main>`)
+    const steps = await boxes(page, '.breadcrumbs li')
+    expect(steps.length).toBe(3)
+    const [list] = await boxes(page, '.breadcrumbs')
+    expect(list.height, `at ${width} px`).toBeLessThan(848 / 5)
+    const links = await boxes(page, '.breadcrumbs a')
+    for (const [i, link] of links.entries()) {
+      expect(link.height, `at ${width} px`).toBeGreaterThanOrEqual(43.9)
+      if (i) expect(link.y - links[i - 1].y - links[i - 1].height).toBeGreaterThanOrEqual(7.9)
+    }
+  }
+})
+
 for (const [width, direction] of [
   [320, 'ltr'],
   [390, 'ltr'],
@@ -949,12 +968,18 @@ test('the title of a side stands much closer to what it names than to the side a
     await page.goto(route)
     const found = await page.locator('main .demo-column > .example-side-title').evaluateAll((all) =>
       all.map((title) => {
-        const { top, bottom } = title.getBoundingClientRect()
-        const above = title.parentElement!.previousElementSibling
+        const { top, bottom, left, right } = title.getBoundingClientRect()
+        const sides = [...title.closest('.demo-columns')!.children]
+        // Four phones stand in pairs: the side above is the last one in the same column.
+        const above = sides
+          .slice(0, sides.indexOf(title.parentElement!))
+          .map((side) => side.getBoundingClientRect())
+          .filter((side) => side.left < right && side.right > left)
+          .at(-1)
         return {
           name: title.textContent,
           own: title.nextElementSibling!.getBoundingClientRect().top - bottom,
-          above: above ? top - above.getBoundingClientRect().bottom : Infinity,
+          above: above ? top - above.bottom : Infinity,
         }
       }),
     )

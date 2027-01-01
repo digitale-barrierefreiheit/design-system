@@ -6,20 +6,20 @@ The association has an app for Android and iOS with news, contact details and se
 
 | No. | Need | Where the app needs it | What the app takes until then |
 | --- | --- | --- | --- |
-| 1 | Rows of a list | „Nachrichten“, „Verein“ | The rows of the systems |
-| 2 | Frame of an app | Every screen | The pattern of the example apps |
-| 3 | Refreshing content | „Nachrichten“ | The gesture and the indicator of the systems, and a way without a gesture |
+| 1 | Rows of a list | „Nachrichten“, „Verein“ | Met: D-116, page „App auf dem Smartphone“ (`docs/layouts/app-auf-dem-smartphone.md`) |
+| 2 | Frame of an app | Every screen | Met: D-116, the same page |
+| 3 | Refreshing content | „Nachrichten“ | Met: D-104 and D-116, the same page |
 | 4 | An animated loading indicator | „Nachrichten“, every part of a screen that waits | Met: the loading sign of D-104, page „Progress“ |
 | 5 | Colors with more contrast that an app can also switch on itself | Every screen | Met: the colors of D-088 |
 | 6 | Long words in headings | Titles of news and screens | Automatic hyphenation, set by the app |
-| 7 | Settings for light and dark mode and for the text size | „Einstellungen“, first start | The radio buttons of the libraries. That the text size adds to that of the device is decided (D-089) |
+| 7 | Settings for light and dark mode and for the text size | „Einstellungen“, first start | Met: D-089 and D-116, the same page |
 | 8 | Symbols for the three areas | Navigation | Met: the symbols of D-087 |
 
 When a need is met, name the page or the decision in its section.
 
 ## What the association has answered
 
-The agent of the app had put these points to the association. These are its answers of 2026-12-23. `DECISIONS.md` holds five of them: the drawings of the symbols (D-087), the colors with more contrast (D-088), the text size (D-089), and, confirmed by the association on the same day, the two that go against older entries: the setting for light and dark mode on iOS (D-064) and the hyphenation of headings (D-017). Where another answer goes against a decided entry, that entry binds until the answer is recorded there.
+The agent of the app had put these points to the association. These are its answers of 2026-12-23. `DECISIONS.md` holds five of them: the drawings of the symbols (D-087), the colors with more contrast (D-088), the text size (D-089), and, confirmed by the association on the same day, the two that go against older entries: the setting for light and dark mode on iOS (D-064) and the hyphenation of headings (D-017), which the association extended to every text on 2027-01-01. Where another answer goes against a decided entry, that entry binds until the answer is recorded there.
 
 | Point | Answer | What follows |
 | --- | --- | --- |
@@ -29,7 +29,7 @@ The agent of the app had put these points to the association. These are its answ
 | A third area „Verein“ beside „Nachrichten“ and „Einstellungen“ | "ok" | No. 8 |
 | Symbols for these areas | "Create symbols in design system if not yet available", and after seeing the drawings: "Symbols are great" | The drawings of D-087 are decided (No. 8). |
 | Colors with more contrast that an app can switch on itself | "So we should add it?" The agent of the app recommended it. The answer: "yes" | The design system adds them (No. 5). |
-| Automatic hyphenation of headings in apps | "ok" | For headings in apps only (recorded in D-017, No. 6). |
+| Automatic hyphenation of headings in apps | "ok" | For headings in apps (recorded in D-017, No. 6), since 2027-01-01 for every text in them. |
 | A row for lists | "Tell the design system project that you need it." | No. 1 |
 | Top bar and frame of an app | "You can use current until design system has a solution. Tell design system about the requirement. Don't influence its design. Design System project should build it with design expert and UX expert knowledge, not based on current design." | No. 2 |
 | Refreshing and loading | "On mobile pulling is also available with typical gestures. Please tell design system about the requirement. We also should tell design system that we require an animated loading indicator/circle." | No. 3 and 4 |
@@ -82,6 +82,8 @@ Many people who use the app see little or nothing, or have difficulty with their
 
 **To settle.** How much of a news text a row shows; whether the titles are headings; whether settings stand in rows as well.
 
+**Met on 2026-12-27** (D-116, item 3), section „Zeilen“ of the page. Four kinds of rows look different: one that opens a page of the app, one that leaves the app, one that starts a mail or a call, and one that only informs. A row of the news shows title and date and none of the text. Only the titles of groups are headings. Settings stand in rows, too, and each says what holds now.
+
 ## 2 Frame of an app
 
 **Situation.** D-054 asks for the frames of apps, and batch 2c plans them. The app has the screens named above.
@@ -96,6 +98,8 @@ Many people who use the app see little or nothing, or have difficulty with their
 - meet the same parts in the same order on every screen, also with a screen reader;
 - reach everything: nothing is hidden behind the camera, the bars of the system or the keyboard, and no part of the app covers what has the focus (WCAG 2.4.11);
 - understand a screen that waits, is empty or has failed, and see what they can do there.
+
+**Met on 2026-12-27** (D-116), on the same page, with the interface of a `DbfScreen` for Compose and for SwiftUI: title, way back, „Stand“ with „Aktualisieren“, and the content, inside the navigation that the manual had already. The first start is one page, already set like the device, with one button that leads on. The page shows our app as drawings on Android. In a real app, with a screen reader and with people nobody has tried it yet.
 
 ## 3 Refreshing content
 
@@ -115,6 +119,8 @@ Many people who use the app see little or nothing, or have difficulty with their
 - Apple asks apps to refresh by themselves as well: "Don't make people responsible for initiating every update."
 
 **Settled in part** (D-104). While somebody pulls, both systems show their own indicator. Beside the gesture there is always a button „Aktualisieren“. Where it stands belongs to the frame of an app (No. 2).
+
+**Met on 2026-12-27** (D-116, item 4). The button stands at the top of the list, beside „Stand“, which says when the app has last looked and, after a tap, whether something new has come. While somebody reads, the list never changes by itself.
 
 ## 4 An animated loading indicator
 
@@ -165,11 +171,11 @@ What the libraries for apps have to take over from it (proposed, D-088 and D-078
 
 **Situation.** On a phone 360 dp wide, 320 dp remain between the margins. At the size of a title there (level 1, 38 sp), „Behindertengleichstellungsgesetzes“ takes about 630 dp, „Barrierefreiheitsstärkungsgesetz“ about 570 and „Benachrichtigungen“ about 350. The first two stand in titles of the news today. So far such a word breaks between any two letters, without a hyphen. A size that keeps „Barrierefreiheitsstärkungsgesetz“ whole would be about 21 sp, hardly larger than running text (18 sp).
 
-The association agreed to automatic hyphenation of headings in apps (recorded in D-017 on 2026-12-23). For websites and for all other text in apps D-017 („No automatic hyphenation on screen“) holds without a change.
+The association agreed to automatic hyphenation of headings in apps (recorded in D-017 on 2026-12-23). For all other text in apps D-017 („No automatic hyphenation on screen“) went on then; for websites it still holds.
 
 **Known so far.** On Android, Compose hyphenates if the language of the text is German (`Hyphens.Auto`): „Barrierefreiheits-stärkungsgesetz“. The text itself stays as it is, so screen readers get the whole word (tried in a test environment, not on a phone). Without this setting, Android does not even end a line after a hyphen that is there: „E-Mail-Adresse“ and „Mecklenburg-Vorpommern“ break between any two letters where they do not fit (measured by the agent of the Android library, also in a test environment). On iOS, `Text` in SwiftUI does not hyphenate German by itself: at the largest text size, „Mitgliederversammlung“ broke into „Mitgliederversa“ and „mmlung“, without a hyphen (seen by the agent of the iOS library in the simulator, iPhone 17 with iOS 27.2). It takes another way there, and none has been tried yet. That agent offers to measure two of them once the exception to D-017 is recorded.
 
-**To settle.** Which titles count as headings here (cards, notices, rows); and how short a part of a word may be. The section „Silbentrennung am Bildschirm“ in `docs/marke/typografie.md` names the exception since 2026-12-23.
+**Met on 2027-01-01** (D-017), section „Silbentrennung am Bildschirm“ of `docs/marke/typografie.md`. A word that is longer than its line gets a hyphen in every text of an app, and a word that fits into a line stays whole. So nobody has to decide which titles count as headings (cards, notices, rows), and nobody sets how short a part of a word may be, because iOS offers no such choice.
 
 ## 7 Settings for light and dark mode and for the text size
 
@@ -191,6 +197,8 @@ The text size of the app adds to the one of the device (answer of the associatio
 **Known so far.** An app cannot store its text size in the system. iOS lets it only read the size; people can set one for a single app themselves, in the accessibility settings of the iPhone („Per-App Settings“). Android has no text size for a single app. So the app keeps this choice itself. iOS has twelve text sizes: at the largest one, an app that goes up in these steps cannot add anything, so the choice shows no effect there. On Android the sizes of device and app multiply. Up to 200 % in total, large headings grow much less than running text; beyond that, all sizes grow alike (measured by the agent of the Android library in a test environment). So headings can grow much more than the text from one step of the app to the next.
 
 **Partly met on 2026-12-23** (D-089): the text size of an app adds to that of the device and never replaces it (`docs/marke/typografie.md`, section „Schriftgrößen am Bildschirm“). What stands under „To settle“ comes with the frames of apps (batch 2c).
+
+**Met on 2026-12-27** (D-116, items 6 and 7), section „Einstellungen“ of the page „App auf dem Smartphone“. People choose among four sizes (decided by the association): that of the device and about 1.2, 1.4 and 1.6 times that, on iOS two, three or four of its text sizes more. Each choice is shown in its own size. Text size, light and dark mode and more contrast stand together on one page, „Darstellung“, and the first start asks for the same three.
 
 ## 8 Symbols for the three areas
 

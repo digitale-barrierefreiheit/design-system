@@ -323,16 +323,18 @@
   /* The lines stay on paper, in contrast themes and for people who have asked for more contrast, for whom a surface so
      pale says nothing, and so does the line that ends the table. A chosen row keeps its own where another one follows,
      or both would melt into one surface. */
-  @media screen and (forced-colors: none) and (not (prefers-contrast: more)) {
+  @media screen and (forced-colors: none) {
     .data-table-with-stripes .data-table-records > tbody > tr:not(:last-child) {
-      &,
-      & > *,
-      & > :first-child::before {
-        border-color: transparent;
-      }
+      @variant standard-contrast {
+        &,
+        & > *,
+        & > :first-child::before {
+          border-color: transparent;
+        }
 
-      &:not(:has(+ tr > .data-table-choice > .field-choice > :checked)) > .data-table-choice::after {
-        content: none;
+        &:not(:has(+ tr > .data-table-choice > .field-choice > :checked)) > .data-table-choice::after {
+          content: none;
+        }
       }
     }
   }

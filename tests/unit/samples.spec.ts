@@ -51,9 +51,41 @@ describe('regions that screen readers read out', () => {
   })
 })
 
+describe('HTML that the pages print', () => {
+  // Many websites allow their pages files from their own server only, which keeps foreign scripts out
+  // (docs/layouts/website.md, „Nur eigene Dateien“). There no script, no style sheet and no handler inside the HTML
+  // works, and no `style` attribute either: these three pages show one, which the page about websites names.
+  const WITH_STYLE = ['docs/digital/bausteine.md', 'docs/layouts/landingpage.md', 'docs/layouts/projekte.md']
+  const pages = ['digital', 'komponenten', 'layouts', 'marke'].flatMap((folder) =>
+    readdirSync(new URL(`../../docs/${folder}/`, import.meta.url))
+      .filter((name) => name.endsWith('.md'))
+      .map((name) => `docs/${folder}/${name}`),
+  )
+  const htmlOf = (page: string) => [...read(page).matchAll(/^```html\n([\s\S]*?)^```/gm)].map(([, html]) => html).join('\n')
+
+  it('names scripts and style sheets by their files', () => {
+    const inside = pages.flatMap((page) =>
+      [...htmlOf(page).matchAll(/<script\b(?![^>]*\ssrc=)[^>]*>|<style\b|\son[a-z]+="|href="javascript:/g)].map(
+        ([part]) => `${page}: ${part}`,
+      ),
+    )
+    expect(inside).toEqual([])
+    expect(pages.filter((page) => /<script\b/.test(htmlOf(page))).length).toBeGreaterThan(2)
+  })
+
+  it('holds a `style` attribute only where the author of a page decides', () => {
+    expect(pages.filter((page) => /\sstyle="/.test(htmlOf(page)))).toEqual(WITH_STYLE)
+  })
+
+  it('gets no style from a script as text, which such a website would drop as well', () => {
+    const scripts = pages.flatMap((page) => [...read(page).matchAll(/```js\n([\s\S]*?)```/g)].map(([, script]) => `${page}: ${script}`))
+    expect(scripts.filter((script) => /setAttribute\(\s*'style'|createElement\('style'\)|cssText|<style/.test(script))).toEqual([])
+  })
+})
+
 describe('scripts that the pages print', () => {
   it('can stand in one file, without two of them giving one name to different things', () => {
-    const pages = ['digital', 'komponenten'].flatMap((folder) =>
+    const pages = ['digital', 'komponenten', 'layouts'].flatMap((folder) =>
       readdirSync(new URL(`../../docs/${folder}/`, import.meta.url))
         .filter((name) => name.endsWith('.md'))
         .map((name) => `docs/${folder}/${name}`),

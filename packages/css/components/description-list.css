@@ -1,0 +1,83 @@
+/*
+ * Description List (docs/komponenten/description-list.md, D-114): names and their values, such as place, date and costs of
+ * an event. A `<dl>`, whose pairs each stand in a `<div>`, because screen readers keep a name and its value together then.
+ *
+ * - `.description-list`: the pairs one below the other, each name quiet above its value. What people look for in a value
+ *   stands in a `<strong>`, what explains it below or behind it.
+ * - `.description-list-in-columns`: as many columns as there is room for, 14 rem each.
+ * - `.description-list-of-terms`: names that people look for themselves, such as „Gebärdensprache“, in the size and the
+ *   color of text, with an explanation as their value.
+ * - A value that is one link takes `.record-link` (bricks/layout.css), which makes it a target of 44 px.
+ * - `.change-link`, beside `.record-link`: the link below a value that leads to where people change it. In such a list
+ *   every short value stands in a `<strong>`, or its links would be louder than what they change. A longer text, such as
+ *   the answer from a Text Area, stays regular, one `<p>` for each paragraph: thirteen bold lines stress nothing.
+ *
+ * An index of links with a short description each is an `.entry-list` (bricks/content.css).
+ */
+@layer components {
+  .description-list {
+    @apply grid gap-y-6 m-0;
+
+    /* On paper a name stays with its value. */
+    & > div {
+      @apply grid grid-cols-1 content-start gap-1 break-inside-avoid;
+    }
+
+    & dt {
+      @apply m-0 text-small font-semibold text-text-muted;
+    }
+
+    & dd {
+      @apply m-0 max-w-reading;
+    }
+
+    & strong {
+      @apply font-semibold text-heading;
+    }
+
+    /* The paragraphs of a longer text. */
+    & dd > p + p {
+      @apply mt-2;
+    }
+
+    /* The area of a link that is the whole value reaches over the name above it, which nobody can click. Its focus ring
+       stays at the words, or it would cover the letters of that name. */
+    & .record-link > a {
+      @apply py-0 my-0;
+
+      &::after {
+        @apply content-[''] absolute inset-x-0 print:hidden;
+        inset-block: calc(-1 * var(--dbf-record-link-room));
+      }
+    }
+
+    /* On paper nobody can change anything. */
+    & .change-link {
+      @apply print:hidden;
+    }
+  }
+
+  /* All answers of a form, before somebody sends it (docs/layouts/formular-in-schritten.md). The sentence below the title
+     belongs to the title, as the hint of a question does: 16 px below it, 48 px above the list. The button that sends the
+     answers belongs to the whole list and not to its last pair, which keeps 24 px from the others: 48 px below it. */
+  :is(.page-head, .app-content) > :is(h1, .app-head) + p:has(+ .description-list) {
+    @apply -mt-4 mb-4;
+  }
+
+  .description-list + form {
+    @apply mt-4;
+  }
+
+  .description-list-in-columns {
+    @apply gap-x-10;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--spacing) * 56)), 1fr));
+
+    .event-facts > & {
+      @apply gap-x-16;
+    }
+  }
+
+  .description-list-of-terms dt {
+    @apply text-body text-text;
+  }
+}

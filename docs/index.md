@@ -81,6 +81,10 @@ title: Über dieses Design-System
       <dt><a href="/komponenten/">Komponenten</a></dt>
       <dd>Bedienelemente für Web, Android und iOS: wie sie aussehen, sich verhalten und heißen.</dd>
     </div>
+    <div>
+      <dt><a href="/layouts/">Layouts</a></dt>
+      <dd>Vorlagen für ganze Seiten: Landingpages, Beiträge, Termine, Projekte, Newsletter und Apps.</dd>
+    </div>
   </dl>
   <p>Manche Programme geben vieles vor. Wie Seiten darin trotzdem nach uns aussehen, zeigt ein Beispiel aus der Praxis: unser <a href="/praxis/intranet">Intranet mit SharePoint</a>.</p>
 </section>

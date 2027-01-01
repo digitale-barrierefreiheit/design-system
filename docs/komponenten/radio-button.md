@@ -55,7 +55,7 @@ Eine Auswahl lässt sich nicht wieder aufheben, nur ändern. Ist „Keine davon�
 
 Eine Einstellung hat immer einen Wert. Dort ist der Wert ausgewählt, der gerade gilt. Darum bekommt eine Einstellung weder „(freiwillig)“ noch `aria-required`.
 
-Ein Beispiel steht oben auf jeder Seite dieses Handbuchs: der [Umschalter für den hellen und dunklen Modus](/marke/farben#schalter-fur-den-hellen-und-dunklen-modus). Seine drei Radio Buttons sehen aus wie ein [Segmented Button](/komponenten/segmented-button). „Wie dein Gerät“ ist dort ausgewählt, bis du etwas anderes wählst.
+Ein Beispiel steht oben auf jeder Seite dieses Handbuchs: der [Umschalter für den hellen und dunklen Modus](/komponenten/header#umschalter-fur-den-hellen-und-dunklen-modus). Seine drei Radio Buttons sehen aus wie ein [Segmented Button](/komponenten/segmented-button). „Wie dein Gerät“ ist dort ausgewählt, bis du etwas anderes wählst.
 
 ## Größen und Abstände
 
@@ -127,7 +127,7 @@ Ein Klick oder Fingertipp auf den Kreis oder auf die Beschriftung wählt die Mö
 
 Die Pfeiltasten wählen jede Möglichkeit aus, an der sie vorbeikommen. Eine Auswahl öffnet deshalb nie sofort eine andere Seite und schickt das Formular nicht ab (3.2.2). Auch was sie auf der Seite ändert, gilt erst mit einem Button.
 
-Eine Ausnahme ist eine Einstellung wie die Darstellung: Sie darf sofort gelten, denn sie ändert nur das Aussehen. Auch ein [Segmented Button](/komponenten/segmented-button) gilt außerhalb eines Formulars sofort. Ändert eine Einstellung die Farben der ganzen Seite, wartet sie, bis du die Pfeiltaste losgelassen hast. So flackert die Seite nicht (siehe [Umschalter für den hellen und dunklen Modus](/marke/farben#schalter-fur-den-hellen-und-dunklen-modus)).
+Eine Ausnahme ist eine Einstellung wie die Darstellung: Sie darf sofort gelten, denn sie ändert nur das Aussehen. Auch ein [Segmented Button](/komponenten/segmented-button) gilt außerhalb eines Formulars sofort. Ändert eine Einstellung die Farben der ganzen Seite, wartet sie, bis du die Pfeiltaste losgelassen hast. So flackert die Seite nicht (siehe [Umschalter für den hellen und dunklen Modus](/komponenten/header#umschalter-fur-den-hellen-und-dunklen-modus)).
 
 Das Formular prüft eine Gruppe wie jedes Feld erst, wenn jemand es abschickt. Hat die Gruppe dann einen Fehler, zeigt sie ihre Fehlermeldung und die Leiste. Die Übersicht der Fehler oben im Formular, die [Error Summary](/komponenten/error-summary), verlinkt auf die erste verfügbare Möglichkeit der Gruppe. Der Link setzt den Fokus auf diese Möglichkeit. Die Seite scrollt so, dass auch Frage und Fehlermeldung zu sehen sind.
 
@@ -199,7 +199,7 @@ Die Klassen liegen im Paket `@digitale-barrierefreiheit/css`. Gruppe, Gruppenbes
 | Klasse oder Attribut | Wirkung |
 | --- | --- |
 | `.field-group` | Die Gruppe auf einem `<fieldset>`. In einem `.form` hält sie 48&#8239;px Abstand zu den Feldern davor und danach. |
-| `.field-legend` | Die Gruppenbeschriftung auf der `<legend>` |
+| `.field-legend` | Die Gruppenbeschriftung auf der `<legend>`. Auf einer Seite, die nur eine Frage stellt, enthält sie die `<h1>` (siehe [Eine Frage mit Antworten zur Auswahl](/layouts/formular-in-schritten#html-auswahl)). |
 | `.field-optional` | „(freiwillig)“ in der Gruppenbeschriftung, in Regular |
 | `.field-hint`, `.field-error` | Hilfetext und Fehlermeldung, wie beim Text Field. Mit einer Fehlermeldung bekommt die Gruppe die Leiste. |
 | `.field-choices` | Die Möglichkeiten untereinander |
@@ -329,6 +329,7 @@ const {
   hint,
   error,
   optional = false,
+  asPageTitle = false,
   setting = false,
   name,
 } = defineProps<{
@@ -336,6 +337,7 @@ const {
   hint?: string
   error?: string
   optional?: boolean
+  asPageTitle?: boolean
   setting?: boolean
   name?: string
 }>()
@@ -362,6 +364,7 @@ defineSlots<{ default(): unknown }>()
 | `hint` | Prop der Gruppe | `string` | – | Der Hilfetext der Gruppe |
 | `error` | Prop der Gruppe | `string` | – | Die Fehlermeldung ohne das Wort „Fehler:“, das die Komponente davorsetzt. Ist sie gesetzt, bekommt die Gruppe `aria-invalid="true"` und die Leiste, sonst `aria-invalid="false"`. |
 | `optional` | Prop der Gruppe | `boolean` | `false` | Setzt „(freiwillig)“ in die Gruppenbeschriftung. Ohne `optional` bekommt die Gruppe `aria-required="true"`, außer bei einer Einstellung. |
+| `asPageTitle` | Prop der Gruppe | `boolean` | `false` | Setzt die Frage in eine `<h1>`. Nur auf einer Seite, die allein diese Frage stellt (siehe [Eine Seite mit einer Frage](/layouts/formular-in-schritten#eine-frage)). |
 | `setting` | Prop der Gruppe | `boolean` | `false` | Macht die Gruppe zu einer [Einstellung](#einstellung). Sie hat immer einen Wert und bekommt weder `aria-required` noch „(freiwillig)“. |
 | `name` | Prop der Gruppe | `string` | – | Der gemeinsame `name` der Radio Buttons, unter dem das Formular die Antwort abschickt. Ohne ihn nimmt die Gruppe einen aus `useId()`. |
 | `v-model` | Model der Gruppe | `string` | – | Der Wert der ausgewählten Möglichkeit. Ohne Wert ist keine ausgewählt, was nur bei einer Frage vorkommt. |

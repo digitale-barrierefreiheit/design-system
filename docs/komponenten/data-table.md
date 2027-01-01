@@ -28,7 +28,7 @@ Das sind drei der vier wichtigsten Dinge, die Menschen in großen Tabellen tun (
 - Hat jeder Eintrag nur einen Namen und sonst keine Angaben, nimmst du eine [Linkliste](/komponenten/link#linkliste). Zum Auswählen gibt es die [Selection List](/komponenten/selection-list).
 - Liegen die Einträge auf mehreren Ebenen ineinander, etwa Dateien in Ordnern, nimmst du einen [Tree](/komponenten/tree).
 - Die Zellen einer Data Table sind nur zum Lesen da. Einen Eintrag ändert man auf seiner eigenen Seite, in Feldern mit Beschriftung.
-- In Apps gibt es keine Data Table. Dort zeigt eine Liste von jedem Eintrag den Namen und das Wichtigste. Ein Fingertipp öffnet den ganzen Eintrag. Auch Apples Tabelle zeigt auf dem iPhone nur ihre erste Spalte.
+- In Apps für Android und iOS gibt es keine Data Table. Dort zeigt eine Liste von jedem Eintrag den Namen und das Wichtigste. Ein Fingertipp öffnet den ganzen Eintrag. Auch Apples Tabelle zeigt auf dem iPhone nur ihre erste Spalte.
 
 ## Anatomie
 
@@ -65,7 +65,7 @@ So entscheidest du dich:
 
 Ob Streifen beim Lesen helfen, ist umstritten. In einer Untersuchung mit 590 Menschen an Smartphones machten weder Linien noch Streifen die Antworten auf Fragen zu einer Tabelle schneller (Tensmeyer und andere 2023). Gemocht haben die Menschen aber beides. In einem Versuch im Internet waren die Antworten mit Streifen bei drei von acht Fragen genauer als mit Linien (Enders 2008). Bei den anderen fünf war kein Unterschied sicher.
 
-Kräftiger dürfen die Streifen nicht sein, sonst hätten Links darauf zu wenig Kontrast. Weil sie so blass sind, sehen Menschen, die an ihrem Gerät mehr Kontrast eingestellt haben, zusätzlich Linien. In den Kontrastmodi von Windows und auf Papier stehen nur Linien.
+Kräftiger dürfen die Streifen nicht sein, sonst hätten Links darauf zu wenig Kontrast. Weil sie so blass sind, sehen Menschen, die mehr Kontrast eingestellt haben, zusätzlich Linien. In den Kontrastmodi von Windows und auf Papier stehen nur Linien.
 
 Für Streifen gibst du der Data Table die Zusatzklasse `.data-table-with-stripes`.
 

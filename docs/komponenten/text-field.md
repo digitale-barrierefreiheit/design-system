@@ -229,11 +229,11 @@ Die Klassen liegen im Paket `@digitale-barrierefreiheit/css`.
 
 | Klasse oder Attribut | Wirkung |
 | --- | --- |
-| `.form` | Die Felder eines Formulars untereinander, 32&#8239;px voneinander entfernt |
+| `.form` | Die Felder eines Formulars untereinander, 32&#8239;px voneinander entfernt. Ein [`.kicker`](/digital/bausteine#dachzeile-kicker) darin steht 12&#8239;px über dem Titel, zu dem er gehört. |
 | `.form-section` | Ein Abschnitt eines längeren Formulars auf einem `<fieldset>`, 64&#8239;px vom vorigen entfernt |
-| `.form-section-title` | Die Überschrift des Abschnitts auf seiner `<legend>`. Sie sagt, ob seine Angaben Pflicht oder freiwillig sind. |
+| `.form-section-title` | Die Überschrift des Abschnitts auf seiner `<legend>`. Sie sagt, ob seine Angaben Pflicht oder freiwillig sind. In einem Formular in Schritten enthält sie die `<h1>` (siehe [Eine Frage mit mehreren Feldern](/layouts/formular-in-schritten#html-mehrere-felder)). |
 | `.field` | Das ganze Feld: Beschriftung, Hilfetext, Fehlermeldung und Eingabefeld |
-| `.field-label` | Die Beschriftung auf einem `<label>` |
+| `.field-label` | Die Beschriftung auf einem `<label>`. Auf einer Seite, die nur eine Frage stellt, steht es in der `<h1>` (siehe [Eine Frage mit einem Feld](/layouts/formular-in-schritten#html-frage)). |
 | `.field-optional` | „(freiwillig)“ in der Beschriftung, in Regular |
 | `.field-hint` | Der Hilfetext, in der Farbe für Nebentext |
 | `.field-error` | Die Fehlermeldung mit dem Symbol „Fehler“. Sie beginnt mit dem Wort „Fehler:“. |
@@ -383,6 +383,7 @@ const {
   hint,
   error,
   optional = false,
+  asPageTitle = false,
   readonly = false,
   disabled = false,
   inputmode = 'text',
@@ -392,6 +393,7 @@ const {
   hint?: string
   error?: string
   optional?: boolean
+  asPageTitle?: boolean
   readonly?: boolean
   disabled?: boolean
   inputmode?: 'text' | 'email' | 'tel' | 'url' | 'numeric'
@@ -407,6 +409,7 @@ const value = defineModel<string>({ required: true })
 | `hint` | Prop | `string` | – | Der Hilfetext |
 | `error` | Prop | `string` | – | Die Fehlermeldung ohne das Wort „Fehler:“, das die Komponente davorsetzt. Ist sie gesetzt, bekommt das Eingabefeld `aria-invalid="true"`, sonst `aria-invalid="false"`. |
 | `optional` | Prop | `boolean` | `false` | Setzt „(freiwillig)“ in die Beschriftung. Ohne `optional` bekommt das Feld `aria-required="true"`. |
+| `asPageTitle` | Prop | `boolean` | `false` | Setzt die Beschriftung in eine `<h1>`. Nur auf einer Seite, die allein diese Frage stellt (siehe [Eine Seite mit einer Frage](/layouts/formular-in-schritten#eine-frage)). |
 | `readonly` | Prop | `boolean` | `false` | [Schreibgeschützt](#schreibgeschützt): Das Feld sieht aus wie Text. Nur mit `hint`, der sagt, warum; fehlt er, warnt die Komponente beim Entwickeln. |
 | `disabled` | Prop | `boolean` | `false` | [Nicht verfügbar](#nicht-verfügbar). Nur mit `hint`, der sagt, warum; fehlt er, warnt die Komponente beim Entwickeln. Mit `readonly` oder `disabled` bekommt das Feld weder `aria-required` noch `aria-invalid`. |
 | `inputmode` | Prop | `'text' \| 'email' \| 'tel' \| 'url' \| 'numeric'` | `'text'` | Art der Eingabe; sie wählt auf dem Smartphone die Tastatur. Das Eingabefeld bleibt ein einfaches Feld für Text, das der Browser nicht prüft. Bei `email` und `url` setzt die Komponente auch `autocapitalize="none"`, `autocorrect="off"` und `spellcheck="false"`. |

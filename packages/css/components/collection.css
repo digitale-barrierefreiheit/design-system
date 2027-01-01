@@ -1,0 +1,273 @@
+/*
+ * Collection (docs/komponenten/collection.md, D-114): entries of one kind that lead to pages of their own, such as posts,
+ * events or projects. A `<ul class="collection" role="list">`, in which lines divide the entries.
+ *
+ * - `.collection-item`: an entry. In the HTML its title comes first, then a sentence and its `.facts` (bricks/content.css),
+ *   at the end a picture. The grid sets a picture or a date before the title.
+ * - `.collection-title`: a heading, whose link is the whole title and the one link of the entry, a target of 44 px.
+ * - `.collection-with-pictures`: with a `.collection-picture` before every entry, with an empty alternative text, because
+ *   the title says what follows. A click on the picture follows the link of the title. On a phone the sentence is
+ *   missing beside the smaller picture: it stands at the beginning of the page to which the title leads. Where a picture
+ *   has a version of its own for the dark mode, the element around both carries the class, such as a `<picture>`.
+ * - `.collection-item-large`: on the first entry of such a list, the newest one, with a large picture beside or above it.
+ * - `.collection-by-date`: for events, with a `.collection-date` in each entry, which holds a `<time class="calendar-day">`
+ *   with the day as a large number, the month and the weekday.
+ *
+ * The list is a container: its own width decides how an entry looks, not that of the window. A title is as large there as
+ * on a phone, also in a narrow column of a wide window.
+ */
+@layer components {
+  .collection {
+    @apply m-0 p-0 list-none;
+    container-type: inline-size;
+  }
+
+  .collection-item {
+    @apply relative grid grid-cols-1 content-start gap-2 m-0 py-7 border-t border-border;
+
+    & > * {
+      @apply m-0 max-w-reading;
+    }
+
+    &:last-child {
+      @apply border-b;
+    }
+
+    @media print {
+      break-inside: avoid;
+    }
+  }
+
+  /* Beside a heading, the first line stands at the height of its capitals. The same below it: a margin that changes with
+     the window would take the place from whoever reads. */
+  .split > .collection,
+  .split > .stack > .collection:first-child {
+    @apply mt-1.5;
+  }
+
+  .collection-title {
+    @apply heading-3;
+
+    /* The link is the whole title and one box, or browsers would draw a focus ring around each of its lines. Padding
+       makes it a target of 44 px, a negative margin takes its room back. */
+    & > a {
+      --dbf-collection-title-room: max(0px, (var(--dbf-target-web) - 1lh) / 2);
+      @apply block w-fit max-w-full px-1 -ms-1;
+      padding-block: var(--dbf-collection-title-room);
+      margin-block: calc(-1 * var(--dbf-collection-title-room));
+
+      /* Whoever comes back sees which entries they have read already (D-066). */
+      &:visited {
+        @apply text-link-visited;
+      }
+
+      @media (hover: hover) {
+        &:visited:hover {
+          @apply text-link-hover;
+        }
+      }
+    }
+  }
+
+  /* 12 px below a small title: the padding of its link and the focus ring around it take that much. */
+  @variant @max-collection-date {
+    .collection-title {
+      @apply heading-4 mb-1;
+    }
+  }
+
+  /* With pictures. The last row takes what a picture is higher than the words, so that these stay together. */
+  .collection-picture {
+    @apply block w-full aspect-video object-cover;
+
+    & > img {
+      @apply block size-full object-cover;
+    }
+  }
+
+  .collection-with-pictures > .collection-item {
+    /* On a phone of 320 px and with enlarged text a smaller one, or „Barrierefreiheit“ would have no room beside it. */
+    --dbf-collection-picture: clamp(var(--spacing) * 16, 100% - var(--spacing) * 50, var(--spacing) * 26);
+    @apply gap-x-4;
+    grid-template-columns: var(--dbf-collection-picture) minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+
+    & > * {
+      grid-column: 2;
+    }
+
+    & > .collection-picture {
+      @apply max-w-none self-start mt-1;
+      grid-area: 1 / 1 / span 3;
+    }
+
+    /* A click on the picture follows the link: people expect it, and the target is larger. */
+    & > .collection-title > a::before {
+      @apply absolute inset-s-0 top-8 aspect-video;
+      inline-size: var(--dbf-collection-picture);
+      content: '';
+    }
+  }
+
+  /* The line of a Pagination closes the list. */
+  .collection:has(+ .pagination) > .collection-item:last-child {
+    @apply border-b-0;
+  }
+
+  @variant @max-collection-picture {
+    .collection-with-pictures > .collection-item:not(.collection-item-large) {
+      & > .collection-title {
+        @apply heading-4 mb-1;
+      }
+
+      & > p {
+        @apply hidden;
+      }
+    }
+  }
+
+  @variant @collection-picture {
+    .collection-with-pictures > .collection-item {
+      --dbf-collection-picture: calc(var(--spacing) * 56);
+      @apply gap-x-10;
+
+      /* At the height of the capitals beside it. */
+      & > .collection-picture {
+        @apply mt-1.5;
+      }
+
+      & > .collection-title > a::before {
+        @apply top-8.5;
+      }
+    }
+  }
+
+  /* A picture above the words: in a list narrower than 16 rem, as on a phone with much larger text, where a long word would
+     break beside it, and for the newest entry. */
+  @variant @max-collection-beside {
+    .collection-with-pictures > .collection-item:not(.collection-item-large) {
+      @apply collection-picture-above;
+
+      & > .collection-title > a::before {
+        @apply top-7;
+      }
+    }
+  }
+
+  /* The newest entry, large: from 48 rem on its picture stands beside the words, on the lines of a `.split`. */
+  .collection-with-pictures > .collection-item-large {
+    @apply collection-picture-above gap-x-16 pt-0 pb-12 border-t-0;
+
+    & > .collection-title {
+      @apply heading-2 mb-2 text-balance;
+
+      & > a::before {
+        @apply top-0;
+      }
+    }
+  }
+
+  @variant @collection-large {
+    .collection-with-pictures > .collection-item-large {
+      --dbf-collection-picture: calc((100% - var(--spacing) * 16) * 0.6);
+      grid-template-columns: 2fr 3fr;
+      grid-template-rows: 1fr auto auto auto 1fr;
+
+      & > .collection-title {
+        grid-row: 2;
+
+        & > a::before {
+          @apply inset-s-auto inset-e-0;
+        }
+      }
+
+      & > p {
+        grid-row: 3;
+      }
+
+      & > .facts {
+        grid-row: 4;
+      }
+
+      & > .collection-picture {
+        @apply mb-0;
+        grid-area: 1 / 2 / -1;
+      }
+    }
+  }
+
+  /* By date. In a narrow list the day stands in one line with month and weekday above the title. */
+  .collection-by-date > .collection-item > .collection-date {
+    @apply -order-1 mb-2;
+  }
+
+  .calendar-day {
+    @apply block text-text;
+
+    & > .calendar-number {
+      @apply me-1;
+      font-size: min(
+        var(--dbf-text-size-min-figure),
+        max(var(--dbf-text-size-least-display), var(--dbf-text-size-share-display) * 100vw)
+      );
+    }
+  }
+
+  .calendar-month {
+    @apply font-semibold text-heading;
+
+    /* „9. April, Freitag“ */
+    &::after {
+      @apply font-normal text-text;
+      content: ',';
+    }
+  }
+
+  @variant @collection-date {
+    .collection-by-date > .collection-item {
+      @apply gap-x-8;
+      grid-template-columns: calc(var(--spacing) * 28) minmax(0, 1fr);
+      grid-template-rows: auto auto 1fr;
+
+      & > * {
+        grid-column: 2;
+      }
+
+      & > .collection-date {
+        @apply order-none m-0;
+        grid-area: 1 / 1 / span 3;
+      }
+    }
+
+    .calendar-day {
+      @apply grid gap-0 content-start;
+
+      & > .calendar-number {
+        @apply figure-size me-0 mb-2;
+      }
+    }
+
+    .calendar-month::after {
+      content: none;
+    }
+
+    .calendar-weekday {
+      @apply text-small;
+    }
+  }
+}
+
+@utility collection-picture-above {
+  --dbf-collection-picture: 100%;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto;
+
+  & > * {
+    grid-column: 1;
+  }
+
+  & > .collection-picture {
+    @apply m-0 mb-4;
+    grid-area: 1 / 1;
+  }
+}

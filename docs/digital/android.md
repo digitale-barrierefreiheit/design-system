@@ -111,14 +111,14 @@ CompositionLocalProvider(LocalDensity provides chosen) {
 }
 ```
 
-- `textSize` ist die Wahl in deiner App, etwa `1.3f` für „Groß“. Mit `1f` ist die Schrift so groß wie auf dem Gerät.
+- `textSize` ist die Wahl in deiner App: `1f`, `1.2f`, `1.4f` oder `1.6f` (siehe [Darstellung in einer App](/layouts/app-auf-dem-smartphone#darstellung)). Mit `1f` ist die Schrift so groß wie auf dem Gerät.
 - Unsere Komponenten übernehmen diese Größe überall, auch in der offenen Liste eines Dropdowns.
 - Gerät und App zusammen können die Schrift auf mehr als 200&#8239;% vergrößern. Texte in unseren [Textstilen](#farben-schrift-und-symbole) wachsen auch dort gleichmäßig weiter. Einen Text mit einer eigenen Größe vergrößert Jetpack Compose dort plötzlich viel stärker, eine Überschrift fast auf das Doppelte.
 - Ein Dialog von Material&nbsp;3 ist ein eigenes Fenster. Darin gilt wieder nur die Größe des Geräts. Gib seinem Inhalt darum die Größe deiner App noch einmal mit, ebenfalls über `LocalDensity`.
 
 ### Die erste Seite
 
-Eine Seite ist ein `Scaffold` von Material&nbsp;3, in dem eine Spalte mit Abschnitten steht. Die Spalte scrollt. So kann man die Seite auch bei sehr großer Schrift ganz lesen.
+Eine Seite ist ein `Scaffold` von Material&nbsp;3, in dem eine Spalte mit Abschnitten steht. Die Spalte scrollt. So kann man die Seite auch bei sehr großer Schrift ganz lesen. Wie Listen, Einstellungen und der Weg zurück aussehen, steht unter [App auf dem Smartphone](/layouts/app-auf-dem-smartphone).
 
 ```kotlin
 @Composable
@@ -513,7 +513,7 @@ Einige Wörter bringen die Komponenten selbst mit, etwa „(freiwillig)“ und �
 
 Leg dafür in deiner App einen Text mit demselben Namen an. Für „(freiwillig)“ auf Englisch steht in `res/values-en/strings.xml`: `<string name="dbf_optional">(optional)</string>`. Alle Namen beginnen mit `dbf_`. Sie stehen bei der Bibliothek in der Datei `ui/src/main/res/values/strings.xml`.
 
-Übersetz auch den Text `dbf_language`. Er nennt die Sprache der Wörter, etwa `en` für Englisch. Nach ihren Regeln trennt das Gerät lange Wörter in Überschriften.
+Übersetz auch den Text `dbf_language`. Er nennt die Sprache der Wörter, etwa `en` für Englisch. Nach den Regeln dieser Sprache trennt das Gerät lange Wörter.
 
 ## Hinweise beim Entwickeln
 

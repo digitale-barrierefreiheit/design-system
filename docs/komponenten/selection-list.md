@@ -942,6 +942,7 @@ const {
   hint,
   error,
   optional = false,
+  asPageTitle = false,
   name,
 } = defineProps<{
   legend: string
@@ -954,6 +955,7 @@ const {
   hint?: string
   error?: string
   optional?: boolean
+  asPageTitle?: boolean
   name?: string
 }>()
 
@@ -971,7 +973,7 @@ const value = defineModel<string[] | string>()
 | `name` | Prop | `string` | – | Der gemeinsame `name` aller Möglichkeiten, unter dem das Formular die Antwort abschickt. Ohne ihn nimmt die Komponente einen aus `useId()`. |
 | `v-model` | Model | `string[] \| string` | – | Die Werte der ausgewählten Möglichkeiten, mit `single` ein einzelner Wert |
 
-`legend`, `hint`, `error` und `optional` sind wie bei [`DbfCheckboxGroup`](/komponenten/checkbox#schnittstelle-vue-und-nuxt) und [`DbfRadioGroup`](/komponenten/radio-button#schnittstelle-vue-und-nuxt).
+`legend`, `hint`, `error`, `optional` und `asPageTitle` sind wie bei [`DbfCheckboxGroup`](/komponenten/checkbox#schnittstelle-vue-und-nuxt) und [`DbfRadioGroup`](/komponenten/radio-button#schnittstelle-vue-und-nuxt).
 
 Gibst du der Liste eine `id`, bekommt ihre erste Möglichkeit diese `id`: Auf sie verlinkt die Error Summary. Der Server liefert die Liste schon mit der Auswahl aus. Erscheint eine Fehlermeldung, leert die Komponente die Suche selbst.
 

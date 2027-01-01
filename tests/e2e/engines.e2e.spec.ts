@@ -4,7 +4,7 @@
  * that people send again; the count of a text area; the script that brings a notice into view, below a switch
  * and at the end of a form, where some engines keep the place of the page and others do not; the check
  * mark, whose size each engine rounds in its own way; the symbols behind words, which one engine masked less
- * than it had colored; and the open list of a dropdown, which the browser
+ * than it had colored, and the symbol for bold, whose letter follows the language of the page; and the open list of a dropdown, which the browser
  * places and scrolls and whose check mark and keys it brings along – also after somebody has come to its
  * field with the Tab key, because the engines scroll to a field in ways of their own; and what unfolds: the
  * sign behind its title, the row of a navigation that CSS alone shows although it is closed in the HTML, a
@@ -61,7 +61,37 @@ import {
   checkTooltip,
   checkTooltipChanges,
   checkTooltipInDialog,
+  checkTooltipWhilePageMoves,
 } from './above-page'
+import {
+  checkColumnButton,
+  checkColumnDot,
+  checkColumnMemory,
+  checkColumnPointer,
+  checkColumnPresses,
+  checkColumnRing,
+  checkColumnSigns,
+  checkPlaceBesideColumn,
+  checkWithoutButton,
+  SHRINKING,
+} from './app-column'
+import {
+  APP_ALWAYS,
+  APP_FOLDABLE,
+  checkAppOrder,
+  checkColumnInView,
+  checkEndOfColumn,
+  checkLongNames,
+  checkNameBesideMenu,
+  checkRingsInColumn,
+  checkSwitchOnBar,
+  LOOKS,
+  SMALL_APP,
+  SMALL_APP_ALWAYS,
+  SMALL_APP_FOLDABLE,
+  WITHOUT_TENANT,
+  WITHOUT_TENANT_FOLDABLE,
+} from './app-frame'
 import {
   checkBadgeInTable,
   checkBadgePlace,
@@ -73,7 +103,24 @@ import {
   checkNameStaysTogether,
   checkUnderlineAboveBadge,
 } from './badge'
+import { checkBoldLetter } from './bold-letter'
 import { checkPaintedDash, checkPaintedMark } from './check-mark'
+import {
+  checkCardsWithPicture,
+  checkDates,
+  checkListsOnPaper,
+  checkPairs,
+  checkPictureClicks,
+  checkPicturePlace,
+  checkRings,
+} from './collection'
+import {
+  checkContrastBeforeScript,
+  checkContrastButton,
+  checkContrastElsewhere,
+  checkContrastInManual,
+  checkContrastPlace,
+} from './contrast-button'
 import {
   checkActionsInPictures,
   checkChoosing,
@@ -138,6 +185,24 @@ import {
   GROUPS,
   withRulesForSafari,
 } from './focus-on-radio'
+import {
+  checkEndOfShortPage,
+  checkHeldPlace,
+  checkLogos,
+  checkMenuTitle,
+  checkMissingSwitch,
+  checkPlaceInText,
+  checkSkipLink,
+  checkSwitch,
+  checkSwitchBeforeScript,
+  checkSwitchHaste,
+  checkSwitchInOtherTab,
+  checkSwitchNames,
+  checkSwitchOnLeaving,
+  checkTop,
+  WEBSITE_ALWAYS,
+  WEBSITE_FOLDABLE,
+} from './frame'
 import { checkChoiceOnLeaving } from './leaving'
 import {
   checkCutOffEntries,
@@ -165,6 +230,15 @@ import {
   checkReturnedFocus,
 } from './notice-into-view'
 import { checkEnds, checkTab } from './open-list'
+import {
+  checkHelp,
+  checkHighErrorSummary,
+  checkLongAddress,
+  checkPagesWithErrors,
+  checkStepButtons,
+  checkWayThroughForm,
+  WITH_ERROR,
+} from './question-pages'
 import {
   checkRibbonBlocks,
   checkRibbonExample,
@@ -269,6 +343,7 @@ import {
   checkSearchInBox,
 } from './selection-list-box'
 import { checkSentNotice } from './sent-notice'
+import { checkStrictPolicy } from './strict-policy'
 import { checkNotice } from './switch-notice'
 import { checkSymbolEdges } from './symbol-edges'
 import { checkTableRegions } from './table-regions'
@@ -379,7 +454,7 @@ for (const engine of [firefox, webkit]) {
 
     test('an Error Summary that a script inserts takes the focus and comes into view', async () => {
       const [sample] = samples('komponenten/error-summary', 'html')
-      const [focus] = samples('komponenten/error-summary', 'js')
+      const [, focus] = samples('komponenten/error-summary', 'js')
       await openWithStyles(page, sample.replace(/\sautofocus/, ''))
       // People send a form at its end; the summary comes at its beginning, far above the window.
       await page.addScriptTag({ content: focus })
@@ -487,7 +562,7 @@ for (const engine of [firefox, webkit]) {
           <div class="field"><label class="field-label" for="text">Deine Nachricht</label>
             <textarea class="field-input" id="text">${lines}</textarea></div></main>`,
       )
-      await page.addScriptTag({ content: samples('komponenten/error-summary', 'js')[1] })
+      await page.addScriptTag({ content: samples('komponenten/error-summary', 'js')[2] })
       await page.getByRole('link').click()
       const area = page.locator('#text')
       await expect(area).toBeFocused()
@@ -583,6 +658,9 @@ for (const engine of [firefox, webkit]) {
     test('a symbol behind words is painted without a line at its edges, wherever it stands', ({
       baseURL,
     }) => checkSymbolEdges(browser, baseURL))
+
+    test('the symbol for bold is an F in German and a B in every other language', () =>
+      checkBoldLetter(page))
 
     test('the sign of a title that unfolds something stands right behind its last word', () =>
       checkSigns(page))
@@ -846,21 +924,13 @@ for (const engine of [firefox, webkit]) {
       checkPopoverScroll(page))
     test('a popover stands at its button and inside the window at every place', () =>
       checkPopoverPlaces(page))
-    for (const [name, path, group, width] of GROUPS)
-      test(`${name}: the focus ring after an arrow key is the one after the Tab key`, async () => {
-        await withRulesForSafari(page)
-        await page.setViewportSize({ width, height: 800 })
-        await page.goto(path)
-        await untilReady(page)
-        await checkRingAfterArrowKey(page, group)
-      })
-
-    test('the name of a symbol shows after an arrow key, too', () => checkNameAfterArrowKey(page))
     test('a choice of light or dark mode holds on the next page, however soon somebody goes there', () =>
       checkChoiceOnLeaving(page))
     test('a tooltip names a symbol for the pointer and for the keyboard', () => checkTooltip(page))
     test('a tooltip follows its control and gives way to a click and to the Escape key', () =>
       checkTooltipChanges(page))
+    test('the name of what has the focus stays while the page moves under a resting pointer', () =>
+      checkTooltipWhilePageMoves(page))
     test('the Escape key closes a tooltip before the dialog around it', () =>
       checkTooltipInDialog(page))
     test('a callout closes for good and gives the focus to what it explains', () =>
@@ -1270,5 +1340,144 @@ for (const engine of [firefox, webkit]) {
       await checkBoxWithoutScript(await context.newPage())
       await context.close()
     })
+    test('search, area for members and switch of a website show once, and every control in its header answers', () =>
+      checkTop(page, '/termine', WEBSITE_FOLDABLE, WEBSITE_ALWAYS))
+    test('the first link of a website and of an app leads into the content', async () => {
+      await checkSkipLink(page, '/termine')
+      await checkSkipLink(page, LOOKS[0].path)
+      await checkSkipLink(page, SMALL_APP)
+    })
+    test('„Menü“ of a website pushes the page down and stays in its place', () =>
+      checkMenuTitle(page, '/beitraege/overlay-tools'))
+    test('every logo of a website is the one for its surface', () =>
+      checkLogos(page, '/termine', { top: 'logo-wordmark', end: 'logo-wordmark' }))
+    test('the footer of a website reaches the lower edge of a high window', () =>
+      checkEndOfShortPage(page, '/newsletter/abbestellt'))
+    test('a choice at the switch for light and dark mode holds on every page', () =>
+      checkSwitch(page, '/termine', '/beitraege/overlay-tools'))
+    test('a stored choice shows before the scripts of a website run', () =>
+      checkSwitchBeforeScript(page, '/termine'))
+    test('neither a held arrow key nor quick clicks at the switch let a website flash', () =>
+      checkSwitchHaste(page, '/termine'))
+    test('a choice at the switch holds on the next page, however soon somebody goes there', () =>
+      checkSwitchOnLeaving(page, '/termine', '/beitraege/overlay-tools'))
+    test('another tab follows a choice at the switch', () =>
+      checkSwitchInOtherTab(page, '/termine', '/beitraege/overlay-tools'))
+    test('the symbols of the switch show their names', () => checkSwitchNames(page, '/termine'))
+    test('the button for more contrast does what the setting of a device does, on every page', () =>
+      checkContrastButton(page, '/termine', '/beitraege/overlay-tools'))
+    test('a stored choice for more contrast shows before the scripts of a website run', () =>
+      checkContrastBeforeScript(page, '/termine'))
+    test('a choice for more contrast holds however soon somebody goes on, and other tabs follow it', () =>
+      checkContrastElsewhere(page, '/termine', '/beitraege/overlay-tools'))
+    test('switch and button for more contrast are one group of targets of 44 px at every width', async () => {
+      for (const path of ['/termine', LOOKS[0].path, `${SMALL_APP}/abmelden`])
+        await checkContrastPlace(page, path)
+    })
+    test('the button for more contrast in the header of this manual does the same', () =>
+      checkContrastInManual(page))
+    for (const [name, path, group, width] of GROUPS)
+      test(`${name}: the focus ring after an arrow key is the one after the Tab key`, async () => {
+        await withRulesForSafari(page)
+        await page.setViewportSize({ width, height: 800 })
+        await page.goto(path)
+        await untilReady(page)
+        await checkRingAfterArrowKey(page, group)
+      })
+    test('the name of a symbol shows after an arrow key, too', () =>
+      checkNameAfterArrowKey(page, '/muster/termine'))
+    test('the switch is missing on paper, in contrast themes and without JavaScript', () =>
+      checkMissingSwitch(page, '/termine'))
+    for (const { name, path, column, isTopDark } of LOOKS) {
+      test(`an app with ${name} shows areas, account and switch once, and every control answers`, async () => {
+        await checkAppOrder(page, path)
+        await checkTop(page, path, APP_FOLDABLE, APP_ALWAYS)
+      })
+      test(`in an app with ${name} the column stays in view in high windows, with its focus rings whole`, async () => {
+        await checkColumnInView(page, path, column)
+        await checkRingsInColumn(page, path, column)
+      })
+      test(`„Menü“ of an app with ${name} stays in its place, beside a short name`, async () => {
+        await checkMenuTitle(page, path)
+        await checkNameBesideMenu(page, path)
+      })
+      test(`signet and switch of an app with ${name} fit their surface`, async () => {
+        await checkLogos(page, path, { top: 'logo', isTopDark })
+        await checkSwitchOnBar(page, path)
+      })
+    }
+    test('the column of an app shrinks to its symbols, and nothing else moves', async () => {
+      for (const { path, column } of SHRINKING) {
+        await checkColumnButton(page, path)
+        await checkRingsInColumn(page, path, column, 'symbols')
+      }
+    })
+    test('the column has no button where it holds more than areas, in a narrow window and on paper', () =>
+      checkWithoutButton(page))
+    test('the browser remembers a shrunk column and shows it before the scripts of the app run', () =>
+      checkColumnMemory(page, LOOKS[0].path, `${LOOKS[0].path}/website`))
+    test('one press changes the column once, also a double click and a held Enter key', () =>
+      checkColumnPresses(page, LOOKS[0].path))
+    test('whoever reads in an app keeps the line while the column changes', () =>
+      checkPlaceBesideColumn(page, LOOKS[0].path))
+    test('a sign beside each symbol of a shrunk column names its area', () =>
+      checkColumnSigns(page, LOOKS[0].path))
+    test('a dot takes the place of a number, and symbols answer a pointer, in every mode', async () => {
+      await checkColumnDot(page, LOOKS[0].path)
+      await checkColumnPointer(page, LOOKS[0].path)
+      // No test can show a contrast theme in the engine of Safari.
+      if (engine !== webkit) await checkColumnRing(page, LOOKS[0].path)
+    })
+    test('long names and text spacing break neither a word nor the row of the controls of an app', () =>
+      checkLongNames(page, LOOKS[0].path))
+    test('switch and button at the end of one column show in a low window of a laptop', () =>
+      checkEndOfColumn(page, '/pruefbuch-in-einer-spalte'))
+    test('a small app shows areas, account and switch once, and every control answers', () =>
+      checkTop(page, SMALL_APP, SMALL_APP_FOLDABLE, SMALL_APP_ALWAYS))
+    test('„Menü“ of a small app stays in its place, beside a short name', async () => {
+      await checkMenuTitle(page, SMALL_APP)
+      await checkNameBesideMenu(page, SMALL_APP)
+    })
+    test('signet and switch of a small app fit their surface', async () => {
+      await checkLogos(page, SMALL_APP, { top: 'logo' })
+      await checkSwitchOnBar(page, SMALL_APP)
+    })
+    test('an app shows account and switch once on a page without organisation, too', () =>
+      checkTop(page, WITHOUT_TENANT, WITHOUT_TENANT_FOLDABLE, ['header .app-name']))
+    test('the last line of an app stands at the lower edge of the window', async () => {
+      await checkEndOfShortPage(page, '/pruefbuch/abmelden')
+      await checkEndOfShortPage(page, `${SMALL_APP}/abmelden`)
+    })
+    test('a click on the picture of an entry follows its link', () => checkPictureClicks(page))
+    test('a small picture stands beside the words of an entry where these have room, else above them', () =>
+      checkPicturePlace(page))
+    test('no focus ring in a list covers a letter around its link', () => checkRings(page))
+    test('the day of an event stands before its title in a wide list and above it in a narrow one', () =>
+      checkDates(page))
+    test('the picture of a Card fills it, and the facts of a row stand on one line', () =>
+      checkCardsWithPicture(page))
+    test('paper shows picture and sentence of every entry', () => checkListsOnPaper(page))
+    test('the pairs of a Description List keep their order in every number of columns', () =>
+      checkPairs(page))
+    test('somebody gets through a form in steps, there and back', () => checkWayThroughForm(page))
+    test('a page that comes back with errors stands at its top, with the focus on its Error Summary', () =>
+      checkPagesWithErrors(page))
+    test('an Error Summary that is higher than the window shows its beginning', () =>
+      checkHighErrorSummary(page))
+    test('a long address in a text area leaves the page as wide as the window', () =>
+      checkLongAddress(page))
+    test('„Zurück“ stands before „Weiter“, and both right below the answer', () =>
+      checkStepButtons(page))
+    test('every page of a form ends with the same note about help', () => checkHelp(page))
+    test('whole pages keep their looks and their scripts on a website with a strict security policy', () =>
+      checkStrictPolicy(page, ['/termine', '/mitglied-werden', SMALL_APP, WITH_ERROR]))
+    for (const path of ['/beitraege/overlay-tools', ...LOOKS.map((look) => look.path), SMALL_APP])
+      test(`people keep their place on ${path} when something above them gets higher`, () =>
+        checkHeldPlace(page, path))
+    // Safari loses the place of whoever reads on every page whose window changes its width.
+    if (engine.name() === 'firefox')
+      for (const path of ['/beitraege/overlay-tools', ...LOOKS.map((look) => look.path), SMALL_APP])
+        test(`people keep their place on ${path} when the window changes its width`, () =>
+          checkPlaceInText(page, path))
   })
 }
