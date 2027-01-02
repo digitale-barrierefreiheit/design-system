@@ -172,6 +172,8 @@ const sidebar = [
       { text: 'Toolbar', link: '/komponenten/toolbar' },
       { text: 'Text Field', link: '/komponenten/text-field', lang: 'en' },
       { text: 'Text Area', link: '/komponenten/text-area', lang: 'en' },
+      { text: 'Password Field', link: '/komponenten/password-field', lang: 'en' },
+      { text: 'Code Field', link: '/komponenten/code-field', lang: 'en' },
       { text: 'Switch', link: '/komponenten/switch', lang: 'en' },
       { text: 'Checkbox', link: '/komponenten/checkbox' },
       { text: 'Toggle Button', link: '/komponenten/toggle-button', lang: 'en' },

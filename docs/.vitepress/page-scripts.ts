@@ -24,6 +24,9 @@ const ADDRESS = /^\0page-(scripts|html):(.+)$/
 /** Folder of the pages about components. */
 const PAGES = fileURLToPath(new URL('../komponenten/', import.meta.url))
 
+/** Folder of what these scripts import by a path of their own, such as `./password-words.js`. */
+const IMPORTED = new URL('theme/', import.meta.url)
+
 /**
  * Reads the samples in the Markdown of a page.
  *
@@ -60,7 +63,11 @@ export function toModule(scripts: string[]): string {
 export function pageScripts(): Plugin {
   return {
     name: 'dbf-page-scripts',
-    resolveId: (id) => (ADDRESS.test(`\0${id}`) ? `\0${id}` : undefined),
+    resolveId(id, importer) {
+      if (ADDRESS.test(`\0${id}`)) return `\0${id}`
+      if (importer && ADDRESS.test(importer) && id.startsWith('./'))
+        return fileURLToPath(new URL(`${id.slice(2, -3)}.ts`, IMPORTED))
+    },
     load(id) {
       const [, kind, pages] = ADDRESS.exec(id) ?? []
       if (!pages) return

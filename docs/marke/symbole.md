@@ -32,7 +32,7 @@ Vertraute Symbole helfen Menschen mit kognitiven Einschränkungen, wenn die Symb
 - Eine Bedeutung, die nur beim Darüberfahren mit der Maus erscheint.
 - Ein Symbol für zwei Bedeutungen oder zwei Symbole für eine Bedeutung.
 - Die drei Punkte der Armbinde oder die Punkte des Logos als Symbol für „Mehr“, als Aufzählungszeichen oder als Menü (siehe [Motive](/marke/motive)).
-- Symbole, die einen Mangel zeigen: ein durchgestrichenes Ohr, ein durchgestrichenes Auge, ein Puzzleteil.
+- Symbole, die eine Einschränkung als Mangel zeigen: ein durchgestrichenes Ohr, ein durchgestrichenes Auge, ein Puzzleteil. Nur in einem [Password Field](/komponenten/password-field) darf ein durchgestrichenes Auge stehen. Dort verbirgt es das Passwort.
 - Ein Rollstuhl als Zeichen für Barrierefreiheit allgemein (siehe [Zeichen für Barrierefreiheit](#zeichen-fur-barrierefreiheit)).
 - Logos anderer Organisationen, etwa von Mastodon oder LinkedIn, als Symbole. Sie kommen aus den Logo-Dateien der jeweiligen Organisation und gehören nicht zu unseren Symbolen.
 
@@ -44,6 +44,8 @@ Ohne sichtbares Wort dürfen nur diese Symbole stehen:
 - Schließen, aber nur oben in der Ecke eines Dialogs, eines Popovers oder einer Notice. An anderen Stellen steht das Wort daneben. In der Ecke ist das Kreuz seit Langem üblich. Unsere [Dialoge](/komponenten/dialog) haben es trotzdem nur als Variante, denn „Abbrechen“ sagt genauer, was passiert. Unsere [Popover](/komponenten/popover) haben nie ein Kreuz.
 - Abspielen und Pause in einem Video- oder Audioplayer.
 - „Zurück“ und „Weiter“ in einem [Carousel](/komponenten/carousel). Viele kennen die beiden Pfeile von anderen Websites. Ihr versteckter Name sagt, was kommt, zum Beispiel „Nächstes Foto“.
+- Das Auge in einem [Password Field](/komponenten/password-field), offen oder durchgestrichen. Viele Websites zeigen es an derselben Stelle. Sein versteckter Name sagt, was ein Klick bewirkt: „Passwort anzeigen“ oder „Passwort verbergen“.
+- „Erledigt“ vor jeder Regel, die ein neues Passwort schon erfüllt, ebenfalls in einem [Password Field](/komponenten/password-field). Die Regel steht in Worten daneben. Screenreader lesen dahinter „erfüllt“.
 - Symbole zum Bearbeiten von Texten, etwa „Fett“ und „Rückgängig“, aber nur in einer [Toolbar](/komponenten/toolbar) oder einem [Ribbon](/komponenten/ribbon). Viele kennen sie aus Textprogrammen. Alle acht stehen unter [Texte bearbeiten](#texte-bearbeiten).
 - Die Bereiche in der Spalte einer App im Browser und der Button „Namen zeigen“ darüber, solange jemand die Namen selbst [ausgeblendet hat](/layouts/app-im-browser#nur-symbole). Von sich aus zeigt eine App die Namen immer.
 - Aufklappen am Ende eines [Dropdowns](/komponenten/dropdown). Einen versteckten Namen hat das Symbol dort nicht: Dass sich eine Liste öffnet, sagt das Auswahlfeld den Screenreadern selbst.
@@ -82,6 +84,8 @@ Unter jeder Bedeutung steht ihre Klasse. Die Spalte „Form“ beschreibt, was d
 | <span class="icon icon-print" aria-hidden="true"></span> Drucken<br>`icon-print` | Drucker (`printer`) | darf ohne Wort stehen |
 | <span class="icon icon-home" aria-hidden="true"></span> Startseite<br>`icon-home` | Haus mit Tür (`home`) | darf ohne Wort stehen |
 | <span class="icon icon-delete" aria-hidden="true"></span> Löschen<br>`icon-delete` | Papierkorb mit Deckel (`trash`) | nur mit seinem Wort, denn es vernichtet Daten |
+| <span class="icon icon-show" aria-hidden="true"></span> Anzeigen<br>`icon-show` | offenes Auge (`eye`) | zeigt in einem [Password Field](/komponenten/password-field) das Passwort, ohne Wort und mit Tooltip, noch nicht mit Menschen getestet |
+| <span class="icon icon-hide" aria-hidden="true"></span> Verbergen<br>`icon-hide` | Auge mit Strich (`eye-off`) | verbirgt in einem [Password Field](/komponenten/password-field) das Passwort wieder, nur dort erlaubt, ohne Wort und mit Tooltip, noch nicht mit Menschen getestet |
 | <span class="icon icon-menu" aria-hidden="true"></span> Menü<br>`icon-menu` | drei waagrechte Striche (`menu-2`) | nur mit dem Wort „Menü“. In der [Navigation](/komponenten/navigation) einer Website steht hinter dem Wort stattdessen das Symbol „Aufklappen“. |
 | <span class="icon icon-back" aria-hidden="true"></span> Zurück<br>`icon-back` | Winkel nach links (`chevron-left`) | folgt der Leserichtung, steht vor dem Wort. In einem [Carousel](/komponenten/carousel) steht es ohne Wort. |
 | <span class="icon icon-forward" aria-hidden="true"></span> Weiter<br>`icon-forward` | Winkel nach rechts (`chevron-right`) | folgt der Leserichtung, steht hinter dem Wort; auch der Pfeil des Aufrufs. In einem [Carousel](/komponenten/carousel) steht es ohne Wort. In [Breadcrumbs](/komponenten/breadcrumbs) steht es zwischen den Stufen und vor der aktuellen Seite. In einem [Tree](/komponenten/tree) zeigt es einen geschlossenen Zweig an und steht vor dem Titel. |
@@ -198,7 +202,7 @@ Die fünf Symbole für Status zeichnen wir selbst. Sie unterscheiden sich in der
 | <span class="icon icon-status-error" aria-hidden="true"></span> Fehler<br>`icon-status-error` | Kreuz im Kreis (eigenes) | Notices der Art „Fehler“ und Fehlermeldungen am [Text Field](/komponenten/text-field) |
 | <span class="icon icon-status-warning" aria-hidden="true"></span> Achtung<br>`icon-status-warning` | Ausrufezeichen im Dreieck (eigenes) | Notices der Art „Achtung“ |
 | <span class="icon icon-status-info" aria-hidden="true"></span> Hinweis<br>`icon-status-info` | „i“ im Kreis (eigenes) | Notices der Art „Hinweis“ |
-| <span class="icon icon-status-success" aria-hidden="true"></span> Erledigt<br>`icon-status-success` | Haken im Kreis (eigenes) | Notices der Art „Erledigt“, auch für einen erledigten Stand in Tabellen und für Bestätigungen wie „Kopiert“ |
+| <span class="icon icon-status-success" aria-hidden="true"></span> Erledigt<br>`icon-status-success` | Haken im Kreis (eigenes) | Notices der Art „Erledigt“, auch für einen erledigten Stand in Tabellen, für Bestätigungen wie „Kopiert“ und vor einer erfüllten Regel in einem [Password Field](/komponenten/password-field) |
 | <span class="icon icon-status-important" aria-hidden="true"></span> Wichtig<br>`icon-status-important` | Ausrufezeichen in der Sprechblase aus dem Logo (eigenes) | Notices der Art „Wichtig“, nur für Botschaften des Vereins |
 
 </div>
@@ -213,7 +217,7 @@ Symbole wachsen mit der Schrift. Ihre Größe hängt darum an der Schriftgröße
 | --- | --- | --- |
 | Neben Beschriftungen: Buttons, Navigation, Fehlermeldungen an Feldern | 1,25&#8239;em | 22,5&#8239;px neben 18&#8239;px Schrift |
 | In Notices vor dem Wort, das die Art nennt | 1,5&#8239;em | 24&#8239;px neben 16&#8239;px Schrift |
-| In einer App im Browser vor den Namen der Bereiche | 1,33&#8239;em | 24&#8239;px neben 18&#8239;px Schrift |
+| In einer App im Browser vor den Namen der Bereiche; das Auge in einem [Password Field](/komponenten/password-field) | 1,33&#8239;em | 24&#8239;px neben 18&#8239;px Schrift |
 | Im Fließtext, etwa in einem Link | 1,125&#8239;em | 20,25&#8239;px in 18&#8239;px Schrift |
 
 - Alle Symbole aus Strichen haben dieselbe Strichstärke: 2 von 24 Einheiten. Nur „Fett“ hat kräftigere Striche, denn das Symbol zeigt, was es tut. Bei 1,25&#8239;em ist ein Strich von 2 Einheiten so dick wie der Grundstrich von Inter Medium. Weil Symbole aus langen, geschlossenen Linien bestehen, wirken sie kräftiger und passen so zu Beschriftungen in Semibold.
@@ -221,7 +225,7 @@ Symbole wachsen mit der Schrift. Ihre Größe hängt darum an der Schriftgröße
 - Kein Symbol ist kleiner als die Schrift daneben (1&#8239;em).
 - In Buttons und Beschriftungen steht das Symbol vor dem Wort. Symbole, die zeigen, wohin es geht, stehen hinter dem Wort: „Weiter“, „Externer Link“ und beim Aufruf zu einer Datei „Herunterladen“. Auch „Aufklappen“ und „Zuklappen“ stehen direkt hinter dem Titel, der etwas öffnet. Am Ende einer breiten Zeile übersieht man sie, wenn man den Bildschirm stark vergrößert. Nur in einem Tree steht der Winkel vor dem Titel. Im Fließtext steht das Symbol am Ende des Links, damit es den Satz nicht unterbricht.
 
-Ein Symbol übernimmt die Farbe des Worts daneben: im Link die Linkfarbe, im Button die Farbe der Beschriftung. In Notices haben die Symbole für Status eigene Farben. In Tabellen und in Bestätigungen wie „Kopiert“ stehen auch sie in der Textfarbe. Die Winkel hinter Titeln, die etwas aufklappen, haben die Linkfarbe, und der Winkel in [Breadcrumbs](/komponenten/breadcrumbs) hat die Farbe von Nebentext. Auch die Winkel in einem Tree haben die Linkfarbe. In einer Data Table sind die zwei Pfeile einer Spalte, die sich sortieren lässt, grau. Der eine Pfeil der sortierten Spalte hat die Textfarbe. Die WCAG verlangen für Grafiken, die man zum Verstehen oder Bedienen braucht, einen Kontrast von 3&#8239;:&#8239;1 (Erfolgskriterium 1.4.11). Symbole in der Textfarbe erreichen mindestens 7&#8239;:&#8239;1, die Symbole der Notices auf ihren Flächen mindestens 6,2&#8239;:&#8239;1. Die Tests des Systems prüfen das für jede Farbrolle.
+Ein Symbol übernimmt die Farbe des Worts daneben: im Link die Linkfarbe, im Button die Farbe der Beschriftung. In Notices haben die Symbole für Status eigene Farben, ebenso „Erledigt“ vor einer erfüllten Regel in einem Password Field. In Tabellen und in Bestätigungen wie „Kopiert“ stehen auch diese Symbole in der Textfarbe. Die Winkel hinter Titeln, die etwas aufklappen, haben die Linkfarbe, und der Winkel in [Breadcrumbs](/komponenten/breadcrumbs) hat die Farbe von Nebentext. Auch die Winkel in einem Tree haben die Linkfarbe. In einer Data Table sind die zwei Pfeile einer Spalte, die sich sortieren lässt, grau. Der eine Pfeil der sortierten Spalte hat die Textfarbe. Die WCAG verlangen für Grafiken, die man zum Verstehen oder Bedienen braucht, einen Kontrast von 3&#8239;:&#8239;1 (Erfolgskriterium 1.4.11). Symbole in der Textfarbe erreichen mindestens 7&#8239;:&#8239;1, die Symbole der Notices auf ihren Flächen mindestens 6,2&#8239;:&#8239;1. Die Tests des Systems prüfen das für jede Farbrolle.
 
 ## Im Web
 

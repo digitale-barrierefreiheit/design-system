@@ -66,7 +66,7 @@
       "screen-data": {
         "$type": "string",
         "$value": "\"cv05\" 1, \"cv08\" 1, \"zero\" 1, \"tnum\" 1",
-        "$description": "Codes, IBANs, membership numbers, form input of identifiers: slashed zero and tabular figures."
+        "$description": "Codes, IBANs, membership numbers, form input of identifiers and of passwords: slashed zero and tabular figures. A field for a code of digits alone keeps the plain zero (D-121)."
       }
     },
     "print-size-factor": {
@@ -247,6 +247,33 @@
           "unit": "em"
         },
         "$description": "All-caps labels (max. three words)."
+      },
+      "digits": {
+        "$value": {
+          "value": 0.06,
+          "unit": "em"
+        },
+        "$description": "The digits of a code that people copy from a letter (D-121): a little further apart, so that each can be compared with the paper.",
+        "$extensions": { "org.digitale-barrierefreiheit": { "platforms": ["web"] } }
+      }
+    },
+    "word-spacing": {
+      "$type": "dimension",
+      "digits": {
+        "$value": {
+          "value": 0.36,
+          "unit": "em"
+        },
+        "$description": "Between two groups of such a code, added to the space: the gap is then as wide as a digit.",
+        "$extensions": { "org.digitale-barrierefreiheit": { "platforms": ["web"] } }
+      }
+    },
+    "character-share": {
+      "$type": "number",
+      "digits": {
+        "$value": 0.73,
+        "$description": "The room of one character of such a code, digit or gap, as a share of its size, in groups of four digits: with its letter spacing it takes up to 0.71, and 0.73 with the text spacing that some people set (WCAG 1.4.12). A field for a code knows from it how wide it has to be, and how large its digits can be in a narrow column.",
+        "$extensions": { "org.digitale-barrierefreiheit": { "platforms": ["web"] } }
       }
     },
     "measure": {
@@ -284,7 +311,7 @@
           "value": 24,
           "unit": "em"
         },
-        "$description": "The widest row with its words at the start and its control at the end, such as a switch (D-081, proposed): 432 px at the default text size, as wide as on a large phone. Longer words wrap. Also the width of a popover and the greatest width of a callout (D-094, proposed)."
+        "$description": "The widest row with its words at the start and its control at the end, such as a switch (D-081, proposed): 432 px at the default text size, as wide as on a large phone. Longer words wrap. Also the width of a popover and the greatest width of a callout (D-094, proposed), and of a form with a password (D-121)."
       },
       "caption": {
         "$value": {

@@ -164,6 +164,44 @@ export async function changedLetters(page: Page, before: Buffer, after: Buffer):
 }
 
 /**
+ * Counts the pixels of two pictures of one place whose colors have a contrast of at least 3 : 1, for the area of a focus
+ * indicator (2.4.13).
+ *
+ * @param page - A page of the browser, in which they are compared.
+ * @param before - The place without the focus, as `page.screenshot()` returns it.
+ * @param after - The same place with the focus, as large.
+ * @returns The area in px².
+ */
+export async function changedArea(page: Page, before: Buffer, after: Buffer): Promise<number> {
+  return page.evaluate(
+    async (pictures) => {
+      const [one, other] = await Promise.all(
+        pictures.map(async (picture) => {
+          const image = await createImageBitmap(await (await fetch(picture)).blob())
+          const context = new OffscreenCanvas(image.width, image.height).getContext('2d')!
+          context.drawImage(image, 0, 0)
+          return context.getImageData(0, 0, image.width, image.height).data
+        }),
+      )
+      const light = (data: Uint8ClampedArray, at: number) => {
+        const [r, g, b] = [0, 1, 2].map((channel) => {
+          const c = data[at + channel] / 255
+          return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4
+        })
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b + 0.05
+      }
+      let area = 0
+      for (let at = 0; at < one.length; at += 4) {
+        const [a, b] = [light(one, at), light(other, at)]
+        if (Math.max(a, b) / Math.min(a, b) >= 3) area += 1
+      }
+      return area
+    },
+    [before, after].map((picture) => `data:image/png;base64,${picture.toString('base64')}`),
+  )
+}
+
+/**
  * Relative luminance of an opaque color `rgb(r, g, b)`.
  *
  * @param color - An opaque color in `rgb()`, as `painted` returns it.

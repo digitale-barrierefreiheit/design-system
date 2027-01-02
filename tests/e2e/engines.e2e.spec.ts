@@ -22,7 +22,10 @@
  * and line each engine places on its own; and the hyphen that CSS draws in a long word; and a Toolbar, whose groups and segments wrap by the width that each
  * engine gives their words and whose blocks share lines, which some engines round to whole pixels; and a Ribbon, whose names wrap by that width, too, and are open to their toolbar only
  * in the last row, and from which people come back to their place in a long text, which some engines lose; and a Rich
- * Text Editor, where each engine marks, writes, pastes and scrolls to the caret in ways of its own. On
+ * Text Editor, where each engine marks, writes, pastes and scrolls to the caret in ways of its own; and a Password Field
+ * and a Code Field, whose scripts change what stands in an input while somebody writes, where each engine keeps the caret
+ * and „Rückgängig“ in ways of its own; and the pictures that are drawn larger or smaller, where one engine counts a unit
+ * twice. On
  * 2026-12-22 an Error Summary that a script inserts had the focus in WebKit 27 and stayed out of sight, the open
  * list lost its frame there as soon as it stood above its field, its check marks stood 3 px too high, because the
  * engine gives them a type of their own, the Tab key dropped the possibility with the focus, in five of 16 cases a
@@ -231,6 +234,21 @@ import {
 } from './notice-into-view'
 import { checkEnds, checkTab } from './open-list'
 import {
+  checkDoubleClick,
+  checkEye,
+  checkLatePassword,
+  checkLeavingPassword,
+  checkPasswordLetters,
+  checkPasswordRules,
+  checkReplacedPassword,
+  checkRoomOfEye,
+  checkSentencesInView,
+  checkSignOfEye,
+  checkSuggestion,
+  checkTwoPasswords,
+  ROOMS,
+} from './password-field'
+import {
   checkHelp,
   checkHighErrorSummary,
   checkLongAddress,
@@ -378,6 +396,16 @@ import {
   checkRingBesideCards,
 } from './carousel-looks'
 import {
+  checkCorrectedCode,
+  checkFilledInCode,
+  checkOwnGaps,
+  checkPastedCode,
+  checkRoomOfCode,
+  checkScannedCode,
+  checkTypedCode,
+  ROOMS_OF_CODE,
+} from './code-field'
+import {
   checkTabKeys,
   checkTabsAddress,
   checkTabsBeforeScript,
@@ -429,6 +457,7 @@ import {
   checkTitleStaysInBoxes,
 } from './unfolding'
 import { checkWordJoint, checkWordJointInSentence } from './word-joint'
+import { checkZoomedPictures } from './zoomed-pictures'
 
 for (const engine of [firefox, webkit]) {
   test.describe(engine.name(), () => {
@@ -1459,6 +1488,55 @@ for (const engine of [firefox, webkit]) {
     test('paper shows picture and sentence of every entry', () => checkListsOnPaper(page))
     test('the pairs of a Description List keep their order in every number of columns', () =>
       checkPairs(page))
+    test('the eye shows and hides a password, once for each press, and the caret stays', () =>
+      checkEye(page))
+    test('each rule of a password gets its check mark, and screen readers hear after a pause what is missing', () =>
+      checkPasswordRules(page))
+    test('a letter that a system refuses stands in a rule and brings a line at once, which does not name it', () =>
+      checkPasswordLetters(page))
+    test('a suggested password is five words, shown in the field and in a sentence', () =>
+      checkSuggestion(page))
+    test('a password that a suggestion has replaced comes back, step by step', () =>
+      checkReplacedPassword(page))
+    test('a double click on „Passwort vorschlagen“ does not undo itself', () =>
+      checkDoubleClick(page))
+    test('what appears below a Password Field comes into view, and the field stays there', () =>
+      checkSentencesInView(page))
+    test('the sign with the name of the eye stands beside it, and covers no button', () =>
+      checkSignOfEye(page))
+    test('whoever leaves the page finds the password hidden, and gone once it was sent', () =>
+      checkLeavingPassword(page))
+    test('two Password Fields on one page do not disturb each other', () => checkTwoPasswords(page))
+    test('the script of a Password Field moves nothing when it arrives late', () =>
+      checkLatePassword(page))
+    test('the eye is a target of 44 px inside the field and never over its letters', async () => {
+      for (let index = 0; index < ROOMS; index++) await checkRoomOfEye(page, index)
+    })
+    test('the gaps of a code come and go with the digits behind them', () => checkTypedCode(page))
+    test('every way of writing a code stays until somebody leaves the field', () =>
+      checkOwnGaps(page))
+    test('whoever corrects a digit of a code goes on at the same place', () =>
+      checkCorrectedCode(page))
+    test('a pasted code stands in its groups at once', () => checkPastedCode(page))
+    test('a code that a program or the server writes stands in its groups, too', () =>
+      checkFilledInCode(page))
+    test('the code of a QR code comes into the field and out of the address', () =>
+      checkScannedCode(page))
+    test('the whole code is in view in one line, in digits of one width', async () => {
+      for (let index = 0; index < ROOMS_OF_CODE; index++) await checkRoomOfCode(page, index)
+    })
+    if (engine === firefox)
+      test('a field for numbers hands on nothing of a code with gaps, as the page says', async () => {
+        await openWithStyles(page, '<input id="code" type="number">')
+        await page.locator('#code').pressSequentially('4821 7390 1156')
+        expect(await page.locator('#code').evaluate((input: HTMLInputElement) => input.value)).toBe(
+          '',
+        )
+      })
+    test('a picture that is drawn larger or smaller has the measures that it has in Chromium', ({
+      playwright,
+      baseURL,
+    }) => checkZoomedPictures(page, playwright, baseURL))
     test('somebody gets through a form in steps, there and back', () => checkWayThroughForm(page))
     test('a page that comes back with errors stands at its top, with the focus on its Error Summary', () =>
       checkPagesWithErrors(page))

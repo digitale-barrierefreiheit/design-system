@@ -149,8 +149,8 @@ Man erkennt sie an einem [Badge](/komponenten/badge) hinter dem Namen der App: [
 
 Zum Anmelden soll niemand etwas auswendig wissen, abtippen oder lösen müssen (W3C 2026):
 
-- Ein Passwort-Manager darf die Felder ausfüllen, und man kann ein Passwort einfügen. Die Felder tragen dafür `autocomplete="username"` und `autocomplete="current-password"`.
-- Ein Code hat ein einziges Feld mit `autocomplete="one-time-code"`. Hat jede Ziffer ein eigenes, kommt beim Einfügen manchmal nur die erste an.
+- Ein Passwort-Manager darf die Felder ausfüllen, und man kann ein Passwort einfügen. Dafür trägt das Feld für den Namen des Kontos `autocomplete="username"` und das [Password Field](/komponenten/password-field) `autocomplete="current-password"`.
+- Ein Code hat ein einziges Feld, ein [Code Field](/komponenten/code-field) mit `autocomplete="one-time-code"`. Hat jede Ziffer ein eigenes, kommt beim Einfügen manchmal nur die erste an.
 - Es gibt einen Weg ganz ohne Code, zum Beispiel einen Passkey. Dafür reicht, womit man auch das Gerät entsperrt: Fingerabdruck, Gesicht oder PIN.
 - Bilderrätsel und andere Aufgaben gibt es nicht.
 - Danach öffnet sich die Seite, zu der man wollte.

@@ -32,6 +32,8 @@
 @import './components/breadcrumbs.css';
 @import './components/pagination.css';
 @import './components/field.css';
+@import './components/password-field.css';
+@import './components/code-field.css';
 @import './components/choice.css';
 @import './components/dropdown.css';
 @import './components/switch.css';

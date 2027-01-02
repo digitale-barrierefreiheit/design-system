@@ -251,6 +251,9 @@
   --dbf-text-line-height-lead: 1.45;
   --dbf-text-tracking-display: -0.01em;
   --dbf-text-tracking-caps: 0.07em;
+  --dbf-text-tracking-digits: 0.06em;
+  --dbf-text-word-spacing-digits: 0.36em;
+  --dbf-text-character-share-digits: 0.73;
   --dbf-text-measure-reading: 34em;
   --dbf-text-measure-easy: 24em;
   --dbf-text-measure-title: 14em;

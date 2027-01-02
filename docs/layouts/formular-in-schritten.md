@@ -117,7 +117,7 @@ Nicht jedes Formular braucht alle vier Teile:
 
 „Weiter“ prüft die Antworten der Seite sofort, nicht erst am Ende. Stimmt etwas nicht, kommt dieselbe Seite noch einmal: [Muster einer Frage mit einem Fehler](/muster/leihregal/ausweis-beantragen/adresse-mit-fehler), [Muster einer Gruppe mit zwei Fehlern](/muster/pruefbuch/buecherei/neu/frist-mit-fehlern).
 
-- Alles, was jemand eingegeben hat, steht noch da.
+- Alles, was jemand eingegeben hat, steht noch da. Nur ein Passwort schickt der Server nie zurück (siehe [Codes und Passwörter](#codes-und-passwoerter)).
 - Über dem Titel der Seite steht eine Übersicht der Fehler, die [Error Summary](/komponenten/error-summary), auch bei einem einzigen Fehler. Sie bekommt den Fokus. Stehen mehrere Fragen auf der Seite, nennt sie alle Fehler in der Reihenfolge der Fragen.
 - Am Feld steht noch einmal, wie es richtig ist, mit einem Beispiel.
 - Der Titel im Browser beginnt mit „Fehler:“.
@@ -188,7 +188,7 @@ Niemand soll etwas noch einmal eintippen müssen:
 Andere sollen die Antworten nicht lesen können:
 
 - Ein Skript legt sie nie im Speicher des Browsers ab. Dort könnten andere sie finden, zum Beispiel an einem Computer in einer Bücherei.
-- Auch in der Adresse der Seite stehen sie nie, denn der Browser speichert jede Adresse im Verlauf. Deshalb schickt das Formular die Antworten mit `method="post"` ab.
+- Auch in der Adresse der Seite stehen sie nie, denn der Browser speichert jede Adresse im Verlauf. Deshalb schickt das Formular die Antworten mit `method="post"` ab. Eine Ausnahme ist ein Code, den ein QR-Code mitbringt, denn ein solcher Code gilt nur ein einziges Mal.
 - Ohne Anmeldung erkennt der Server jemanden an einem Cookie wieder. Weil es kein Ablaufdatum hat, löschen Browser es normalerweise, wenn man sie schließt. Dann kommt auch am selben Computer niemand mehr an die Antworten. Soll jemand an einem anderen Tag oder Gerät weitermachen können, ist deshalb eine Anmeldung nötig.
 
 ### Codes und Passwörter {#codes-und-passwoerter}
@@ -197,12 +197,12 @@ Wer einen Code oder ein Passwort eingibt, muss vorher wissen, dass die Seite ech
 
 - Der Brief oder die E-Mail dazu nennt die Adresse der Seite als Text, nicht nur als QR-Code. So kann man sie mit der Adresse im Browser vergleichen.
 - Auf jeder Seite stehen oben der Name der App und unten der Name des Vereins.
-- Steht der Code nach dem Scannen des QR-Codes schon im Feld, erklärt das der Hilfetext. Er bittet auch, den Code mit dem im Brief zu vergleichen.
-- Codes und Passwörter gibt man neu ein, wenn man zurückgeht. Alle anderen Antworten stehen noch da.
+- Steht der Code nach dem Scannen des QR-Codes schon im Feld, erklärt das der Hilfetext. Er bittet auch, den Code mit dem im Brief zu vergleichen (siehe [Ein QR-Code, der das Feld ausfüllt](/komponenten/code-field#ein-qr-code-der-das-feld-ausfullt)).
+- Geht man zurück, gibt man ein Passwort neu ein. Das Feld für einen Code darf leer sein, sobald der Code benutzt ist. Alle anderen Antworten stehen noch da.
 - Stimmt ein Code nicht, bleibt er trotzdem stehen, damit man eine Ziffer verbessern kann. Ein Passwort schickt der Server nie zurück, das Feld ist dann leer. Prüft schon ein Skript im Browser, bleibt das Passwort stehen.
 - Auf der Seite steht auch: „Wir fragen dich nie am Telefon nach deinem Passwort.“ Lass diesen Satz weg, wenn er nicht stimmt.
 
-Was für das Anmelden selbst gilt, steht unter [Anmelden](/layouts/app-im-browser#anmelden).
+Für Codes und Passwörter gibt es eigene Felder: das [Code Field](/komponenten/code-field) und das [Password Field](/komponenten/password-field). Was für das Anmelden selbst gilt, steht unter [Anmelden](/layouts/app-im-browser#anmelden).
 
 ## In einer App und auf einer Website {#rahmen}
 

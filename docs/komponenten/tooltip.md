@@ -13,7 +13,7 @@ Status: Entwurf. Regeln und Schnittstellen können sich noch ändern. Die Beispi
 
 <figure class="example"><div class="example-stage" inert><div class="actions"><button class="button-quiet button-icon-only" type="button"><span class="icon icon-search" aria-hidden="true"></span><span class="visually-hidden">Suchen</span></button><span class="demo-tooltip"><button class="button-quiet button-icon-only demo-pointer" type="button"><span class="icon icon-print" aria-hidden="true"></span><span class="visually-hidden">Drucken</span></button><span class="demo-tooltip-sign" aria-hidden="true">Drucken</span><svg class="demo-cursor" viewBox="0 0 15 21" aria-hidden="true"><path d="M1.5 1.5v15.2l3.6-3.2 2.5 5.6 2.6-1.1-2.5-5.6h5z"/></svg></span><a class="button-quiet button-icon-only" href="/"><span class="icon icon-home" aria-hidden="true"></span><span class="visually-hidden">Startseite</span></a></div></div><figcaption class="example-caption">Der Zeiger ruht auf dem Drucker. Das Schild zeigt den Namen des Symbols: „Drucken“.</figcaption></figure>
 
-Am Bildschirm kannst du einen Tooltip ganz oben auf dieser Seite ausprobieren, mit der Maus oder mit der Tastatur. Dort zeigen der [Umschalter für den hellen und dunklen Modus](/marke/farben#schalter-fur-den-hellen-und-dunklen-modus) und der Button für mehr Kontrast so die Namen ihrer Symbole. Auch die beiden Pfeile auf der Seite [Carousel](/komponenten/carousel) haben einen Tooltip.
+Am Bildschirm kannst du einen Tooltip ganz oben auf dieser Seite ausprobieren, mit der Maus oder mit der Tastatur. Dort zeigen der [Umschalter für den hellen und dunklen Modus](/marke/farben#schalter-fur-den-hellen-und-dunklen-modus) und der Button für mehr Kontrast so die Namen ihrer Symbole. Auch die beiden Pfeile auf der Seite [Carousel](/komponenten/carousel) und das Auge auf der Seite [Password Field](/komponenten/password-field) haben einen Tooltip.
 
 ## Wann verwenden
 
@@ -22,6 +22,7 @@ Jedes Bedienelement, das nur ein Symbol zeigt, bekommt einen Tooltip. Das sind w
 - Buttons und Links mit einem Symbol, das ohne Wort stehen darf, etwa „Suchen“, „Drucken“ oder „Startseite“ (siehe [Symbole ohne Wort](/marke/symbole#symbole-ohne-wort))
 - die Buttons einer Toolbar, die nur Symbole zeigt (siehe [Nur Symbole in einer Toolbar](/komponenten/toolbar#nur-symbole))
 - die beiden Pfeile in einem [Carousel](/komponenten/carousel)
+- das Auge in einem [Password Field](/komponenten/password-field)
 - die Bereiche in der Spalte einer App im Browser und der Button „Namen zeigen“ darüber, solange jemand [die Namen ausgeblendet hat](/layouts/app-im-browser#nur-symbole)
 - im Kopf einer Website oder einer App im Browser die Segmente des Umschalters für den hellen und dunklen Modus und der [Button „Mehr Kontrast“](/komponenten/header#mehr-kontrast)
 
@@ -38,7 +39,7 @@ Ein Tooltip macht ein unklares Symbol nicht verständlich. Er ist leicht zu übe
 ## Anatomie
 
 1. Bedienelement (<span lang="en">control</span>): der Button, der Link oder das Segment mit dem Symbol
-2. Schild (<span lang="en">sign</span>): eine dunkle Fläche mit einem feinen Rahmen, unter dem Bedienelement, in der Spalte einer App im Browser daneben
+2. Schild (<span lang="en">sign</span>): eine dunkle Fläche mit einem feinen Rahmen, unter dem Bedienelement, in der Spalte einer App im Browser und in einem Password Field daneben
 3. Name (<span lang="en">label</span>): dasselbe Wort, das auch Screenreader vorlesen
 
 Eine Spitze hat das Schild nicht. Es steht so nah am Symbol, dass man sieht, wozu es gehört.
@@ -91,7 +92,7 @@ Auf Papier gibt es keinen Tooltip, denn dort zeigt niemand auf etwas.
 - Schreibt jemand in ein Feld, verschwindet das Schild. Unter den Symbolen eines Texteditors würde es sonst genau den Text verdecken, der gerade entsteht.
 - Öffnet sich ein Popover, verschwindet das Schild auch. Symbole außerhalb des Popovers zeigen ihre Namen erst wieder, wenn es geschlossen ist. Sonst läge ein Schild über dem Text im Popover.
 - Ändert sich der Name eines Symbols, ändert sich auch das Schild, etwa wenn aus „Abspielen“ nach einem Klick „Pause“ wird.
-- Ist unter dem Symbol kein Platz, erscheint das Schild darüber. In der Spalte einer App im Browser steht es daneben, denn darunter würde es das nächste Symbol verdecken.
+- Ist unter dem Symbol kein Platz, erscheint das Schild darüber. In der Spalte einer App im Browser steht es daneben, denn darunter würde es das nächste Symbol verdecken. Auch beim Auge eines [Password Fields](/komponenten/password-field) steht es daneben, wenn dort Platz ist. Darunter würde es Sätze verdecken, die man beim Schreiben braucht.
 - Klickt jemand mit der Maus auf das Symbol, zählt nur der Zeiger, nicht der Fokus. Sonst bliebe das Schild stehen, obwohl der Zeiger längst woanders ist.
 - Auf Touchscreens erscheint auf Websites kein Tooltip. In Android-Apps erscheint er, wenn man den Finger lange auf dem Symbol hält.
 - Browser, die das Schild nicht am Symbol platzieren können, zeigen keines: Safari vor Version&nbsp;26 und Firefox vor Version&nbsp;147. Der Name für Screenreader bleibt.
@@ -145,7 +146,7 @@ Die Klassen liegen im Paket `@digitale-barrierefreiheit/css`.
 | Klasse oder Attribut | Wirkung |
 | --- | --- |
 | `.tooltip` | Auf dem Schild: die dunkle Fläche unter dem Bedienelement. Das Skript legt das Schild an. |
-| `.tooltip-beside` | Auf dem Schild, zusätzlich: Es steht neben dem Bedienelement statt darunter. Das Skript setzt die Klasse in der Spalte einer App. |
+| `.tooltip-beside` | Auf dem Schild, zusätzlich: Es steht neben dem Bedienelement statt darunter. Das Skript setzt die Klasse in der Spalte einer App und in einem Password Field. |
 | `popover="manual"` | Auf dem Schild: Es liegt über allem anderen, auch über einem offenen Dialog. |
 | `.icon` und `.visually-hidden` | Im Bedienelement: das Symbol und direkt dahinter sein Name. Daran erkennt das Skript, welches Bedienelement einen Tooltip bekommt. |
 
@@ -217,10 +218,11 @@ function showName(symbol) {
   namedSymbol = name ? symbol : null
   if (!name) return
   nameSign.textContent = name
-  // In einer Spalte verdeckt das Schild so nicht das nächste
-  // Symbol
-  const isInColumn = symbol.closest('.app-areas') !== null
-  nameSign.classList.toggle('tooltip-beside', isInColumn)
+  // In einer Spalte und in einem Password Field verdeckt das
+  // Schild so nicht, was darunter steht
+  const isBeside =
+    symbol.closest('.app-areas, .field-password') !== null
+  nameSign.classList.toggle('tooltip-beside', isBeside)
   // Ist ein Dialog offen, erreicht der Zeiger nur, was in
   // ihm steht
   const layer = symbol.closest('dialog, [popover]')
@@ -378,6 +380,8 @@ Eine eigene Komponente gibt es nicht. Komponenten, die nur ein Symbol zeigen, br
 - der [`DbfIconButton`](/komponenten/button#dbficonbutton)
 - der `DbfToggleButton` und das `DbfSegment` mit `hide-label`
 - die [`DbfToolbar`](/komponenten/toolbar#dbftoolbar) mit `labels="symbols"`
+- das [`DbfCarousel`](/komponenten/carousel#dbfcarousel) für seine Pfeile
+- das [`DbfPasswordField`](/komponenten/password-field#dbfpasswordfield) für sein Auge
 
 Für einen eigenen Link nur mit Symbol, etwa zur Startseite, rufst du in deiner App einmal die Funktion `useTooltips()` auf. Danach zeigt jedes Bedienelement nur mit Symbol seinen Namen:
 
@@ -433,6 +437,7 @@ Auf iPhone und iPad gibt es keinen Tooltip. Ein Symbol ohne Wort muss dort also 
 - [Segmented Button](/komponenten/segmented-button){lang=en} – mit Segmenten, die nur Symbole zeigen
 - [Toolbar](/komponenten/toolbar) – ihre Buttons dürfen Symbole ohne Wort zeigen
 - [Carousel](/komponenten/carousel){lang=en} – mit zwei Pfeilen ohne Wort
+- [Password Field](/komponenten/password-field){lang=en} – mit einem Auge ohne Wort
 - [Alle Komponenten](/komponenten/) – Übersicht mit dem Status jeder Komponente
 
 ## Quellen

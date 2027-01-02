@@ -35,7 +35,8 @@ const readParts = (page: Page, element: string, parts: string) =>
  * @param baseURL - Where the build is served.
  * @param figure - What stands in the stage of the figure.
  * @param parts - A selector for the parts to compare.
- * @param options - Whether the device asks for more contrast, and styles that the real page needs in addition.
+ * @param options - Whether the device asks for more contrast, styles that the real page needs in addition, and what it has
+ * in the place of a part that only a picture has, such as the title of the page.
  * @returns How many parts were compared, and a line for each difference of a pixel or more.
  */
 export async function comparePhones(
@@ -43,7 +44,15 @@ export async function comparePhones(
   baseURL: string | undefined,
   figure: string,
   parts: string,
-  { contrast, style = '' }: { contrast?: 'more' | 'no-preference'; style?: string } = {},
+  {
+    contrast,
+    style = '',
+    asOnPage = (html) => html,
+  }: {
+    contrast?: 'more' | 'no-preference'
+    style?: string
+    asOnPage?: (html: string) => string
+  } = {},
 ): Promise<{ count: number; faults: string[] }> {
   // Without this, Chromium on Linux rounds the width of every letter to whole pixels.
   const browser = await browsers.chromium.launch({ args: ['--font-render-hinting=none'] })
@@ -73,7 +82,7 @@ export async function comparePhones(
     // With the side margin of a real page.
     await openWithStyles(
       page,
-      `<style>${style}</style><main class="page-content" style="padding-block: 24px">${html}</main>`,
+      `<style>${style}</style><main class="page-content" style="padding-block: 24px">${asOnPage(html)}</main>`,
     )
     const real = await readParts(page, 'main', parts)
     if (real.length !== drawn[index].length) faults.push(`${text} px text: ${real.length} parts`)

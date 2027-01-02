@@ -261,7 +261,8 @@ for (const { setting, width, textSize, spacing } of [
       await page.evaluate(() => document.fonts.ready)
       const lists = await page.locator('main :is(ul, ol)').evaluateAll((elements) =>
         elements.flatMap((list) => {
-          if (list.closest('nav')) return []
+          // The picture of a phone is half as large as the phone; phone-picture.ts compares it with a real window.
+          if (list.closest('nav, .demo-phone')) return []
           const marked = list.classList.contains('link-list')
           if (!marked && list.classList.length > 0) return []
           const items = [...list.children]

@@ -16,6 +16,7 @@ import { openAbove, sample, script } from './above-page'
 import { CAROUSEL, openCarousel, openExample, untilAt } from './carousel'
 import { openDataTable, sortButton } from './data-table'
 import { openFiles } from './notice-into-view'
+import { openPassword } from './password-field'
 import { finish, REGION, SCRIPT as PROGRESS, start } from './progress'
 import { ribbon, SCRIPTS as RIBBON_SCRIPTS } from './ribbon'
 import { mark, openEditor, textOf } from './rich-text-editor'
@@ -196,6 +197,38 @@ export const PLACES: Record<string, Place> = {
     },
     sees: (page) => expect(page.getByRole('heading', { name: /Datei 15/ })).toHaveCount(1),
     says: 'Erledigt: Die Datei „Datei 15“ ist gelöscht.',
+  },
+  'that a password shows now': {
+    open: async (page) => {
+      await openPassword(page)
+      // Without the focus: whoever writes hears after a pause whether anything is missing.
+      const field = page.locator('#passwort')
+      await field.evaluate((input: HTMLInputElement) => (input.value = 'Regen Tasse Wolke'))
+    },
+    press: (page) => page.getByRole('button', { name: 'Neues Passwort anzeigen' }).click(),
+    sees: (page) => expect(page.locator('#passwort')).toHaveAttribute('type', 'text'),
+    says: 'Dein Passwort ist jetzt zu sehen.',
+    isGoneLater: true,
+  },
+  'which password is suggested in the example of the Password Field': {
+    open: openPage('password-field'),
+    press: (page) => page.locator('.field:has(#passwort-neu) .button-secondary').click(),
+    sees: (page) => expect(page.locator('.field:has(#passwort-neu) strong')).toBeVisible(),
+    says: /^Speichere dein neues Passwort oder schreib es auf, bevor du weitergehst\. So lautet es, mit großen Anfangsbuchstaben und mit Leerzeichen: (\S+ ){4}\S+$/,
+    line: (page) => page.locator('.field:has(#passwort-neu)').getByRole('status'),
+    isGoneLater: true,
+  },
+  'that a password is back that a suggestion has replaced': {
+    open: async (page) => {
+      await openPassword(page)
+      await page.locator('#passwort').evaluate((input: HTMLInputElement) => (input.value = 'Meins'))
+      await page.locator('.field-suggestion .button-secondary').click()
+      await page.clock.runFor(6000)
+    },
+    press: (page) => page.getByRole('button', { name: 'Rückgängig machen' }).click(),
+    sees: (page) => expect(page.locator('#passwort')).toHaveValue('Meins'),
+    says: 'Im Feld steht wieder das Passwort von vorhin.',
+    isGoneLater: true,
   },
   'that a list has loaded': {
     open: async (page) => {

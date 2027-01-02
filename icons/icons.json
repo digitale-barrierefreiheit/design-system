@@ -19,6 +19,8 @@
     { "name": "print", "source": "tabler:printer", "de": "Drucken" },
     { "name": "home", "source": "tabler:home", "de": "Startseite" },
     { "name": "delete", "source": "tabler:trash", "de": "Löschen" },
+    { "name": "show", "source": "tabler:eye", "de": "Anzeigen" },
+    { "name": "hide", "source": "tabler:eye-off", "de": "Verbergen" },
     { "name": "undo", "source": "tabler:arrow-back-up", "mirror": true, "de": "Rückgängig" },
     { "name": "redo", "source": "tabler:arrow-forward-up", "mirror": true, "de": "Wiederholen" },
     { "name": "heading", "source": "tabler:heading", "de": "Überschrift" },

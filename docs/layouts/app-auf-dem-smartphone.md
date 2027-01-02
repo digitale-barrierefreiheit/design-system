@@ -139,6 +139,7 @@ Unsere App braucht kein Konto. Hat deine eines, gilt dasselbe wie im Browser, f�
 
 - Das Konto ist die erste Zeile unter „Einstellungen“. „Abmelden“ steht auf seiner Seite.
 - Der Name der Organisation steht auf jeder Seite unter dem Titel. Am Ende dieser Zeile steht „Wechseln“, so wie „Aktualisieren“ neben „Stand“.
+- Für ein Passwort und für einen Code haben wir in Apps noch keine eigene Komponente. Nimm dort die Felder, die das System mitbringt.
 
 ## Android und iOS {#android-und-ios}
 

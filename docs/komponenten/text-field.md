@@ -26,6 +26,7 @@ Nimm ein Text Field für eine Antwort, die in eine Zeile passt und für die es k
 ## Wann nicht verwenden
 
 - Für längere Texte, etwa eine Nachricht, nimmst du eine [Text Area](/komponenten/text-area), ein Eingabefeld mit mehreren Zeilen.
+- Für ein Passwort nimmst du ein [Password Field](/komponenten/password-field). Für einen Code aus Ziffern, etwa aus einem Brief oder einer SMS, nimmst du ein [Code Field](/komponenten/code-field).
 - Für eine Auswahl aus wenigen Möglichkeiten nimmst du [Radio Buttons](/komponenten/radio-button) oder [Checkboxen](/komponenten/checkbox). Für 7 bis etwa 15 Möglichkeiten nimmst du ein [Dropdown](/komponenten/dropdown), das du aufklappst, für noch mehr eine [Selection List](/komponenten/selection-list) mit einer Suche.
 - Frag nur, was du wirklich wissen musst. Jedes Feld kostet Zeit und Kraft, und viele Menschen geben ungern mehr von sich preis als nötig.
 
@@ -79,7 +80,7 @@ Im Web fragt ein Feld nach Straße und Hausnummer zusammen. Dann füllt der Brow
 | Abstand zwischen zwei Feldern | 32&#8239;px (`.form`), mehr als doppelt so viel wie innerhalb eines Felds |
 | Abstand zwischen zwei Abschnitten | 64&#8239;px; die Überschrift eines Abschnitts steht 24&#8239;px über seinem ersten Feld |
 | Leiste bei einem Fehler | 4&#8239;px breit, mit 8&#8239;px Abstand zum Feld, auf breiteren Bildschirmen (ab 40&#8239;rem, bei normaler Textgröße 640&#8239;px) 12&#8239;px. Sie ragt um Breite und Abstand in den Rand. |
-| Größte Breite | die Lesebreite, etwa 70 Zeichen |
+| Größte Breite | die Lesebreite, etwa 70 Zeichen; in einem Formular mit einem [Password Field](/komponenten/password-field) 432&#8239;px |
 
 Abstände in rem wachsen mit der Textgröße, auch der Abstand der Leiste. Nur in Fenstern unter 20&#8239;rem Breite wächst er nicht mit, denn dort ist der Rand der Seite schmal. Auf einem Smartphone sind es bei doppelter Textgröße 8 bis 11&#8239;px, bei 200&#8239;% Zoom 6&#8239;px. Weniger werden es nie: So weit reicht der Fokusrahmen über das Eingabefeld hinaus. Fokusrahmen und Leiste liegen deshalb nie aufeinander.
 
@@ -140,12 +141,12 @@ Im dunklen Modus wird das Feld fast schwarz (Neutral 950), sein Rahmen grau (Neu
 
 ### Prüfen
 
-Ein Formular prüft die Eingaben erst, wenn jemand es abschickt. Findet es Fehler, gilt:
+Ein Formular prüft die Eingaben erst, wenn jemand es abschickt. Nur die Regeln für ein neues Passwort hakt ein [Password Field](/komponenten/password-field) schon beim Schreiben ab. Findet das Formular Fehler, gilt:
 
 - Oben im Formular steht eine Übersicht der Fehler, die Error Summary, und der Fokus springt auf sie. Sie nennt jeden Fehler und verlinkt auf sein Feld. Ein Link der Übersicht setzt den Fokus ins Feld und scrollt die Seite so, dass auch die Beschriftung zu sehen ist. Wie das geht, zeigt der Abschnitt [Verhalten der Error Summary](/komponenten/error-summary#verhalten).
 - Der Titel der Seite beginnt mit „Fehler:“. So hört man schon beim Laden der Seite, dass etwas nicht stimmt.
 - Jedes Feld mit einem Fehler zeigt seine Fehlermeldung, mit denselben Worten wie in der Übersicht.
-- Was jemand eingegeben hat, bleibt stehen, auch das Falsche. Niemand muss etwas zweimal schreiben.
+- Was jemand eingegeben hat, bleibt stehen, auch das Falsche. So muss niemand etwas zweimal schreiben. Nur ein Passwort schickt der Server nie zurück.
 - Die Fehlermeldungen bleiben stehen, bis jemand das Formular wieder abschickt. So lange melden Screenreader das Feld als ungültig, auch wenn jemand den Fehler schon behoben hat.
 
 Während jemand tippt oder von Feld zu Feld geht, erscheint keine Fehlermeldung. Wer sich noch vertippt oder ein Feld später ausfüllt, wird nicht unterbrochen.
@@ -158,7 +159,7 @@ Während jemand tippt oder von Feld zu Feld geht, erscheint keine Fehlermeldung.
 - Bei E-Mail-Adressen und Webadressen schalten `autocapitalize="none"` und `autocorrect="off"` auf dem Smartphone den großen Anfangsbuchstaben und die automatische Korrektur ab.
 - `spellcheck="false"` schaltet die Rechtschreibprüfung bei Namen, E-Mail-Adressen und Nummern ab. Sonst unterstreicht der Browser sie rot, als wären sie falsch.
 - Frag jede Angabe nur einmal, auch die E-Mail-Adresse. Statt sie ein zweites Mal eingeben zu lassen, zeig sie vor dem Absenden noch einmal zum Prüfen. Erfolgskriterium 3.3.7 verlangt, dass niemand dieselbe Angabe zweimal eingeben muss.
-- Einfügen ist immer erlaubt, auch bei Passwörtern. Wer Daten aus einem Passwortmanager oder einer Notiz einfügt, macht weniger Fehler.
+- Einfügen ist immer erlaubt, auch bei Passwörtern. Wer Daten aus einem Passwort-Manager oder einer Notiz einfügt, macht weniger Fehler.
 
 ## Barrierefreiheit
 
@@ -416,7 +417,7 @@ const value = defineModel<string>({ required: true })
 | `size` | Prop | `number` | – | Breite in Zeichen, für Antworten mit bekannter Länge |
 | `v-model` | Model | `string` | – | Pflicht. Der Text im Feld |
 
-Die Komponente vergibt die `id` des Eingabefelds selbst (`useId()`) und verbindet Beschriftung, Hilfetext und Fehlermeldung damit. Gibst du dem Feld eine `id`, nimmt die Komponente diese: Auf sie verlinkt die Error Summary. Weitere Attribute wie `name`, `autocomplete` und `spellcheck` gibt die Komponente an das `<input>` weiter, nicht an das äußere Element. Das gilt auch für eine Klasse wie `identifier`. Einen Prop `placeholder` gibt es bewusst nicht. Für Passwörter ist eine eigene Komponente geplant, mit einem Button, der das Passwort zeigt.
+Die Komponente vergibt die `id` des Eingabefelds selbst (`useId()`) und verbindet Beschriftung, Hilfetext und Fehlermeldung damit. Gibst du dem Feld eine `id`, nimmt die Komponente diese: Auf sie verlinkt die Error Summary. Weitere Attribute wie `name`, `autocomplete` und `spellcheck` gibt die Komponente an das `<input>` weiter, nicht an das äußere Element. Das gilt auch für eine Klasse wie `identifier`. Einen Prop `placeholder` gibt es bewusst nicht. Für Passwörter gibt es [`DbfPasswordField`](/komponenten/password-field#schnittstelle-vue-und-nuxt), für Codes aus Ziffern [`DbfCodeField`](/komponenten/code-field#schnittstelle-vue-und-nuxt).
 
 ## Schnittstelle: Jetpack Compose
 
@@ -528,6 +529,8 @@ Mehr zu Tokens und Farbrollen auf der Seite [Design-Tokens](/digital/tokens).
 - [Notice](/komponenten/notice){lang=en} – meldet, ob das Absenden geklappt hat
 - [Error Summary](/komponenten/error-summary){lang=en} – nennt oben im Formular alle Fehler und verlinkt auf ihre Felder
 - [Text Area](/komponenten/text-area){lang=en} – für längere Texte, etwa eine Nachricht
+- [Password Field](/komponenten/password-field){lang=en} – für ein Passwort
+- [Code Field](/komponenten/code-field){lang=en} – für einen Code aus Ziffern
 - [Checkbox](/komponenten/checkbox) und [Radio Button](/komponenten/radio-button){lang=en} – für eine Auswahl aus wenigen Möglichkeiten
 - [Dropdown](/komponenten/dropdown) – für eine Auswahl aus einer längeren Liste
 - [Selection List](/komponenten/selection-list){lang=en} – für mehr als etwa 15 Möglichkeiten, mit einer Suche

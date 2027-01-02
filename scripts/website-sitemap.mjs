@@ -28,11 +28,22 @@ export const MANUAL = 'https://design.digitale-barrierefreiheit.org'
 /** Address of the sitemap that lists the pages of the manual. */
 export const SITEMAP = 'https://digitale-barrierefreiheit.org/sitemap.xml'
 
-/** Pages whose names in the navigation of the manual would say too little among those of the website. */
+/**
+ * Pages whose names in the navigation of the manual would say too little among those of the website,
+ * or something else: visitors would take „Termine“ for the events of the association, and „Beiträge“
+ * for what a membership costs.
+ */
 const NAMES_FOR_VISITORS = new Map([
   ['/', 'Design-System'],
   ['/komponenten/', 'Komponenten'],
   ['/komponenten/link', 'Komponente Link'],
+  ['/layouts/', 'Layouts'],
+  ['/layouts/beitraege', 'Layout für Beiträge'],
+  ['/layouts/termine', 'Layout für Termine'],
+  ['/layouts/projekte', 'Layout für Projekte'],
+  ['/layouts/newsletter', 'Layout für Newsletter'],
+  ['/layouts/app-im-browser', 'Layout für Apps im Browser'],
+  ['/layouts/app-auf-dem-smartphone', 'Layout für Apps auf dem Smartphone'],
 ])
 
 /**

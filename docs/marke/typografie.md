@@ -55,6 +55,8 @@ Für Codes, IBANs, Mitgliedsnummern und Eingabefelder für solche Kennungen komm
 
 Das Token dafür heißt `--dbf-font-feature-screen-data`, die Klasse dazu `.identifier`. In Tabellen bekommen nur Spalten mit Zahlen gleich breite Ziffern: Ihre Zellen haben die Klasse `.numeric` und stehen rechtsbündig. In diesem Handbuch bekommen rechtsbündige Spalten (`---:`) die Klasse von selbst. Im Fließtext und in Spalten mit Wörtern bleiben die Ziffern unterschiedlich breit (proportional). Denn in Inter macht `tnum` auch den Bindestrich und den Doppelpunkt so breit wie eine Ziffer, und Wörter wie „Fast-Schwarz“ fallen auseinander.
 
+`zero` und `tnum` gelten auch für ein Passwort, das gerade zu sehen ist (siehe [Password Field](/komponenten/password-field)). In einem [Code Field](/komponenten/code-field) hat die Null dagegen keinen Schrägstrich, denn dort stehen nur Ziffern und nie ein „O“.
+
 Nie verwendest du die Stilsätze `ss02` und `ss04` von Inter. Sie ändern „l“ und „I“ ähnlich, tauschen aber zusätzlich das ß gegen eine ungewohnte Form aus.
 
 In Grafik- und Videowerkzeugen stellst du dieselben Varianten ein, wenn das Werkzeug OpenType-Funktionen anbietet. Werkzeuge ohne diese Einstellung, etwa PowerPoint, zeigen Inter ohne die Varianten. Für Microsoft&nbsp;365 bauen wir deshalb eine eigene Schriftdatei, in der „l“ und „I“ von Anfang an die deutlichen Formen haben. Wir verwenden sie, sobald sie in PowerPoint unter Windows und auf dem Mac funktioniert hat. Bis dahin sind die einfachen Formen in Ordnung.

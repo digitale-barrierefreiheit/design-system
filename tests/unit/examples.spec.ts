@@ -82,8 +82,8 @@ describe('the examples and the code samples of the manual', () => {
     for await (const path of glob('**/*.md', { cwd: DOCS }))
       for (const [html, , classes] of readFileSync(DOCS + path, 'utf8').matchAll(alone)) {
         found.push(path)
-        // The cross of a dialog has a class of its own, which does the same.
-        if (!/\b(?:button-icon-only|dialog-close)\b/.test(classes))
+        // The cross of a dialog and the eye in a password field have classes of their own, which do the same.
+        if (!/\b(?:button-icon-only|dialog-close|field-password-button)\b/.test(classes))
           nameless.push(`${path}: ${html}`)
       }
     expect(new Set(found).size, 'pages that show one').toBeGreaterThan(3)

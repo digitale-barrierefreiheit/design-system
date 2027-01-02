@@ -57,6 +57,8 @@ Der [Status](#status) sagt dir, wie verlässlich die Seite einer Komponente ist.
 | --- | --- | --- |
 | [Text Field](/komponenten/text-field){lang=en} | Entwurf | Nimmt eine Zeile Text auf, mit Beschriftung, Hilfetext und Fehlermeldung. |
 | [Text Area](/komponenten/text-area){lang=en} | Entwurf | Nimmt längere Texte auf, etwa eine Nachricht. |
+| [Password Field](/komponenten/password-field){lang=en} | Entwurf | Nimmt ein Passwort auf und verbirgt es, bis jemand es sehen will. Zeigt beim Schreiben, was einem neuen Passwort noch fehlt. |
+| [Code Field](/komponenten/code-field){lang=en} | Entwurf | Nimmt einen Code aus Ziffern auf, etwa aus einem Brief oder einer SMS, und zeigt ihn in Gruppen. |
 | [Switch](/komponenten/switch){lang=en} | Entwurf | Schaltet eine Einstellung sofort ein oder aus, mit einem Knopf, der hin- und hergleitet, wie in vielen Apps. |
 | [Checkbox](/komponenten/checkbox) | Entwurf | Lässt aus wenigen Möglichkeiten alle wählen, die zutreffen. Einzeln steht sie für eine freiwillige Wahl oder eine Einwilligung. |
 | [Toggle Button](/komponenten/toggle-button){lang=en} | Entwurf | Schaltet direkt neben einem Inhalt etwas ein und aus, etwa die Untertitel eines Videos. Sieht aus wie ein Button und bleibt eingeschaltet, bis du ihn ausschaltest. |

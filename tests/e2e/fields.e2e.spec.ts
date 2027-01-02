@@ -1,7 +1,8 @@
 /**
  * Text fields (docs/komponenten/text-field.md), and what text areas (docs/komponenten/text-area.md) and
  * dropdowns (docs/komponenten/dropdown.md) share with them: every field is named by its visible label and
- * described by its hint and error message, in this order; it is required unless its label says
+ * described by its hint, the rules of a new password (docs/komponenten/password-field.md) and its error message, in this
+ * order; it is required unless its label says
  * „(freiwillig)“ or it is a setting, which always has a value; it is invalid in the accessibility tree only after an error, not while people
  * type an address that is not complete yet; no field lets the browser check it, because Firefox
  * reports a field that breaks a rule of the browser as invalid whatever `aria-invalid` says; and
@@ -43,6 +44,9 @@ const FIELDS = 'main :is(.field-input, .field-dropdown-control)'
 /** The pages that specify them. */
 const FIELD_ROUTES = ['/komponenten/text-field', '/komponenten/text-area', '/komponenten/dropdown']
 
+/** Those and the two whose input stands in a box of its own, and has the bar of an error beside all of it, too. */
+const BAR_ROUTES = [...FIELD_ROUTES, '/komponenten/password-field', '/komponenten/code-field']
+
 /**
  * Reads what assistive technology gets for each field outside an inert stage.
  *
@@ -66,6 +70,10 @@ async function readFields(page: Page) {
           // A dropdown without „Bitte wählen“ is a setting: something is always chosen.
           setting: input instanceof HTMLSelectElement && ![...input.options].some(({ value }) => value === ''),
           hint: text(field?.querySelector('.field-hint') ?? null),
+          // What a new password needs. The browser sets a space before the hidden comma after each rule.
+          rules: [...(field?.querySelectorAll('.field-rules > li > :first-child') ?? [])]
+            .map((rule) => text(rule).replace(/,$/, ' ,'))
+            .join(' '),
           error: text(field?.querySelector('.field-error') ?? null),
         }
       }),
@@ -122,7 +130,7 @@ test('every field is named by its label, described by its hint and error message
       expect(field.roleInTree, where).toBe(field.role)
       if (field.role === 'combobox') dropdowns += 1
       expect(field.name, where).toBe(field.label)
-      expect(field.description, where).toBe(normalize([field.hint, field.error].join(' ')))
+      expect(field.description, where).toBe(normalize([field.hint, field.rules, field.error].join(' ')))
       expect(field.invalid, where).toBe(field.error ? 'true' : 'false')
       // What nobody can change is neither required nor wrong, and its hint says why (D-071).
       const unchangeable = field.readonly === 'true' || field.disabled === 'true'
@@ -435,13 +443,14 @@ for (const setting of BAR_SETTINGS) {
     const page = await context.newPage()
     if ('textSize' in setting) await setTextSize(page, setting.textSize)
     if ('print' in setting) await page.emulateMedia({ media: 'print' })
-    for (const route of FIELD_ROUTES) {
+    for (const route of BAR_ROUTES) {
       await page.goto(route)
       if ('spacing' in setting) await page.addStyleTag({ content: TEXT_SPACING })
       // No example of a dropdown shows an error: the first one gets it here.
       if (route === '/komponenten/dropdown')
         await page.locator(FIELDS).first().evaluate((field) => field.setAttribute('aria-invalid', 'true'))
-      const invalid = 'main .field:has(> .field-input[aria-invalid="true"], > .field-dropdown > [aria-invalid="true"])'
+      const invalid =
+        'main .field:has(> .field-input[aria-invalid="true"], > :is(.field-dropdown, .field-password, .field-code) > [aria-invalid="true"])'
       const bars = await page.locator(invalid).evaluateAll((fields) =>
         fields.map((field) => {
           const bar = getComputedStyle(field, '::before')

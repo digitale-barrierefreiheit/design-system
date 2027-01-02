@@ -14,8 +14,9 @@
  * `role="list"`, because Safari takes a list without bullets for running text.
  */
 @layer components {
-  /* As wide as the fields below it, so that both end on one edge. A script that inserts it scrolls to it:
-     the focus ring keeps its room at the edge of the window. */
+  /* As wide as the fields below it, so that both end on one edge; a form with a password is narrower
+     (password-field.css). A script that inserts it scrolls to it: the focus ring keeps its room at the edge of the
+     window. */
   .error-summary {
     @apply max-w-reading scroll-mt-4;
   }

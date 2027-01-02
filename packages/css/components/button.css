@@ -398,8 +398,23 @@
    * every other color of the page there, but keeps a system color that the page sets. This rule
    * stands last: the gray of each variant above has the same specificity and would otherwise win,
    * and the browser would then draw the button like one that is available.
+   *
+   * The browser also colors the frame of a button itself there, under a pointer and with the focus in `Highlight`.
+   * Chromium does not take that back once people have clicked, moved the pointer away and then gone on, with the Tab key
+   * or elsewhere (seen with Chrome 160 on 2027-01-02): the button would look as if the pointer still lay on it. So the
+   * frame names its system colors itself, as that of a field does (field.css). With the focus it has the ring.
    */
   @media (forced-colors: active) {
+    :where(button):is(.button-secondary, .button-quiet) {
+      border-color: ButtonText;
+    }
+
+    @media (hover: hover) {
+      :where(button):is(.button-secondary, .button-quiet):hover {
+        border-color: Highlight;
+      }
+    }
+
     :is(.button, .button-secondary, .button-quiet):is(:disabled, [aria-disabled='true']) {
       color: GrayText;
       border-color: GrayText;

@@ -64,8 +64,9 @@
     @apply max-w-reading;
   }
 
-  /* A notice about the whole form, such as a lost connection, ends on one edge with the fields. The script
-     that brings it into view leaves some room around it, and around the button that has sent the form. */
+  /* A notice about the whole form, such as a lost connection, ends on one edge with the fields, also in a form with a
+     password, which is narrower (password-field.css). The script that brings it into view leaves some room around it,
+     and around the button that has sent the form. */
   .form > .notice,
   .form > :is([role='alert'], [role='status'], [aria-live]) > .notice {
     @apply max-w-reading scroll-my-4;
@@ -193,7 +194,7 @@
    * legend carries the part beside it.
    */
   .field:has(> .field-input[aria-invalid='true'])::before,
-  .field:has(> :is(.field-dropdown, .rich-text-editor) > [aria-invalid='true'])::before,
+  .field:has(> :is(.field-dropdown, .field-password, .field-code, .rich-text-editor) > [aria-invalid='true'])::before,
   .field-group:has(> .field-error)::before,
   .field-group:has(> .field-error) > .field-legend::before {
     --dbf-field-bar-gap: var(--dbf-hanging-room);

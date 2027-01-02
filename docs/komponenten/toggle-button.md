@@ -23,6 +23,7 @@ Status: Entwurf. Regeln und Schnittstellen können sich noch ändern.
 
 - Gilt immer nur eine von wenigen Möglichkeiten, etwa eine Ansicht als Liste oder als Kalender, nimmst du einen [Segmented Button](/komponenten/segmented-button).
 - Löst ein Klick eine Aktion aus, etwa „Speichern“ oder „Senden“, nimmst du einen [Button](/komponenten/button). Er springt nach seiner Aktion zurück.
+- Das Auge in einem [Password Field](/komponenten/password-field) bleibt ein Button, obwohl seine Wirkung anhält. Warum das so ist, steht beim Button unter [Eingeschaltet](/komponenten/button#eingeschaltet).
 - Führt ein Klick auf eine andere Seite, nimmst du einen [Link](/komponenten/link).
 - Für lange Antworten, für Antworten mit einem Hilfetext und für Einwilligungen nimmst du [Checkboxen](/komponenten/checkbox).
 - Für eine Einstellung in einer Liste von Einstellungen nimmst du einen [Switch](/komponenten/switch), etwa für „Benachrichtigungen“.

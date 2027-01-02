@@ -12,6 +12,7 @@
  * - A text field with a `size` has room for its answer and does not fill the line.
  * - A dropdown has room for its longest possibility on one line, keeps its width with every choice, and
  *   leaves its open list to the browser.
+ * - A Code Field is as wide as a code of a usual length, and has room for twelve digits with any other number.
  *
  * Others cannot show a closed area by CSS (`::details-content`): Chrome and Edge before 131, Firefox before
  * 143, Safari before 18.4. There a navigation keeps „Menü“ at every width, which opens it; without that
@@ -143,6 +144,21 @@ for (const engine of [chromium, firefox, webkit]) {
         expect(digits, `digits in #${id}`).toBeGreaterThan(size - 0.1)
         expect(share, `share of the line that #${id} takes`).toBeLessThan(0.5)
       }
+    })
+
+    test('a code field is as wide as every usual code, and as wide as twelve digits otherwise', async () => {
+      const [html] = samples('komponenten/code-field', 'html')
+      const widths = []
+      for (const size of [7, 9, 14, 19, 11]) {
+        await openWithStyles(
+          page,
+          `<main class="page-content">${html.replace('size="14"', `size="${size}"`)}</main>`,
+        )
+        const box = await page.locator('#code').boundingBox()
+        widths.push(Math.round(box!.width))
+      }
+      // As the table of the page says for browsers that read the number.
+      expect(widths).toEqual([135, 167, 248, 328, 248])
     })
 
     test('a dropdown has room for its longest possibility, also with text spacing, keeps its width, and leaves its list to the browser', async () => {

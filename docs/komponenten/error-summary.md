@@ -49,7 +49,7 @@ Es gibt eine Form. Auch ein einzelner Fehler steht als Link in der Liste.
 
 | Maß | Wert |
 | --- | --- |
-| Breite | die Lesebreite, etwa 70 Zeichen, wie die Felder darunter |
+| Breite | wie die Felder darunter: die Lesebreite, etwa 70 Zeichen, oder 432&#8239;px in einem Formular mit einem [Password Field](/komponenten/password-field) |
 | Innenabstand | siehe [Größen und Abstände der Notice](/komponenten/notice#größen-und-abstände) |
 | Titel | 22&#8239;px in Semibold |
 | Abstand zwischen Titel und Liste | 8&#8239;px |

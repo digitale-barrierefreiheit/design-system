@@ -122,6 +122,7 @@
   --leading-lead: var(--dbf-text-line-height-lead);
   --tracking-display: var(--dbf-text-tracking-display);
   --tracking-caps: var(--dbf-text-tracking-caps);
+  --tracking-digits: var(--dbf-text-tracking-digits);
   --container-reading: var(--dbf-text-measure-reading);
   --container-easy: var(--dbf-text-measure-easy);
   --container-title: var(--dbf-text-measure-title);

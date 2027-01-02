@@ -1,0 +1,73 @@
+/*
+ * Code Field (docs/komponenten/code-field.md, D-121): a text field (field.css) for a code of digits that people read from
+ * a letter or from a message. One input takes all digits and shows them in groups, as they stand on paper.
+ *
+ * - `.field-code`: around the input. It measures its column, so that the digits get smaller where they do not fit into
+ *   one line, as on a phone with text twice as large: nobody can compare a code whose end is out of view.
+ * - The `size` of the input counts the digits and the gaps between the groups: 14 for „4821 7390 1156“. The digits are as
+ *   large as a lead and all equally wide, a little apart, and a gap is as wide as a digit. The groups run from left to
+ *   right as on paper, also on a page that runs the other way, where they would stand in reverse order. The zero has no
+ *   slash, unlike in other codes (`.identifier`): only digits stand here, and a letter rarely prints one.
+ *
+ * A script sets the gaps. Without it people write the code as they like, and every way is right.
+ */
+@layer components {
+  .field-code {
+    @apply w-full mt-1;
+    container-type: inline-size;
+  }
+
+  .field-code > .field-input {
+    /* The characters of the code, also with the text spacing that some people set (1.4.12), and a little room for the
+       caret. Behind a complete code as much stays free as before it: with more, a digit would seem to be missing. So
+       this room takes the place of the padding there, and only a rest of that remains. */
+    --dbf-field-code-length: 14;
+    --dbf-field-code-room: calc((var(--dbf-field-code-length) + 0.3) * var(--dbf-text-character-share-digits));
+    --dbf-field-code-end: calc(var(--spacing) / 2);
+    --dbf-field-code-sides: calc(
+      var(--dbf-field-padding-inline) + var(--dbf-field-code-end) + 2 * var(--dbf-border-control)
+    );
+    @apply mt-0 tracking-digits;
+    padding-inline-end: var(--dbf-field-code-end);
+    /* The line height of the font. With another one the digits stand 2 px too high in Chrome and Edge. */
+    line-height: normal;
+    direction: ltr;
+    font-size: min(theme(--text-lead), (100cqi - var(--dbf-field-code-sides)) / var(--dbf-field-code-room));
+    font-variant-numeric: tabular-nums lining-nums;
+    /* Chrome on Linux rounds the width of every digit by itself otherwise, and some are two pixels wider than others. */
+    text-rendering: geometricPrecision;
+    word-spacing: var(--dbf-text-word-spacing-digits);
+    inline-size: calc(var(--dbf-field-code-room) * 1em + var(--dbf-field-code-sides));
+
+    /* The usual lengths, for browsers that cannot yet read a number from an attribute: 6, 8 and 16 digits. */
+    &[size='7'] {
+      --dbf-field-code-length: 7;
+    }
+
+    &[size='9'] {
+      --dbf-field-code-length: 9;
+    }
+
+    &[size='19'] {
+      --dbf-field-code-length: 19;
+    }
+
+    @supports (x: attr(x type(*))) {
+      --dbf-field-code-length: attr(size type(<number>), 14);
+    }
+
+    @apply max-narrow:code-field-narrow;
+  }
+}
+
+/* In a window narrower than 20 rem the digits need the room more than the sides do. They are smaller there than the text
+   around them, so the field is only as high as they need: as high as that text, it would look half empty. Yet they are
+   larger than in a wide window, and with them grows what they keep free for the text spacing of a reader. That alone is
+   the room behind a complete code then, or much more would stay free behind it than before it. */
+@utility code-field-narrow {
+  --dbf-field-padding-inline: calc(var(--spacing) * 2);
+  --dbf-field-code-end: 0px;
+  --dbf-field-code-room: calc((var(--dbf-field-code-length) + 0.2) * var(--dbf-text-character-share-digits));
+  min-block-size: var(--dbf-target-web-floor);
+  padding-block: calc(var(--spacing) * 1.5);
+}

@@ -997,19 +997,31 @@
 
   /* Headings in an example of a whole page lie two levels deeper than on a real page, so that the
      outline of the manual page stays right. They keep the size of their role on the real page:
-     the title of the page and the headings of its sections. */
+     the title of the page and the headings of its sections. Their lines are evened out as there, not like
+     those of a paragraph, which they are here. */
   .example-stage .example-page-title {
-    @apply heading-1 text-heading font-bold leading-heading;
+    @apply heading-1 text-heading font-bold leading-heading text-balance;
   }
 
   .example-stage .example-section-title {
-    @apply heading-2 text-heading font-bold leading-heading;
+    @apply heading-2 text-heading font-bold leading-heading text-balance;
+  }
+
+  /* On a page that asks one question the label of the field is that title (field.css). */
+  .field > .example-section-title {
+    @apply max-w-title mb-3;
+
+    & > .field-label {
+      font: inherit;
+      color: inherit;
+      text-wrap: inherit;
+    }
   }
 
   /* A heading at the top of a manual page has to be one of level 2. In an example it would look like the first
      chapter of that page, so it takes the size of a smaller one. */
   .example-stage .example-subsection-title {
-    @apply heading-3 text-heading font-bold leading-heading;
+    @apply heading-3 text-heading font-bold leading-heading text-balance;
   }
 
   /* The title of a section below such a heading, one step smaller again: in the size of an `<h4>`, and on phones,
@@ -2187,6 +2199,19 @@
     zoom: tan(atan2(100cqi, var(--dbf-demo-width)));
   }
 
+  /* Safari counts `cqi` twice inside an element with `zoom`, and the arrows on a picture or beside it would stand far
+     from its middle. So they take half of its width from the page that is drawn here. */
+  .demo-wide-page > .carousel > .carousel-controls > button {
+    --dbf-carousel-half: calc(var(--dbf-demo-width) / 2);
+  }
+
+  .demo-wide-page > .carousel.carousel-arrows-beside:not(.carousel-with-words) > .carousel-controls > button {
+    --dbf-carousel-half: min(
+      var(--dbf-demo-width) / 2 - var(--dbf-carousel-arrow),
+      var(--dbf-carousel-widest) / 2
+    );
+  }
+
   .example:has(.demo-wide-page) {
     @apply max-narrow:hidden;
   }
@@ -2462,6 +2487,38 @@
     @apply dropdown-pointer;
   }
 
+  /* The pictures of a Password Field show its eye and the button that suggests a password on paper too, and where no
+     scripts run, because the words beside them describe both. */
+  .example-stage .field-suggestion:has(> p:empty) {
+    @apply print:flex;
+  }
+
+  .example-stage[inert] {
+    .field-password-button {
+      @apply noscript:inline-flex;
+    }
+
+    .field-suggestion {
+      @apply noscript:flex;
+    }
+
+    .field-problem:not(:empty) {
+      @apply noscript:block;
+    }
+
+    .field-password > .field-input {
+      padding-inline-end: calc(var(--dbf-field-button) + var(--spacing));
+    }
+  }
+
+  .field-password-button.demo-pointer {
+    @apply field-password-button-pointer;
+  }
+
+  .field-password-button.demo-focus {
+    @apply focus-ring-inside;
+  }
+
   .switch.demo-pointer > .switch-control {
     @apply switch-pointer;
   }
@@ -2687,6 +2744,67 @@
     );
   }
 
+  /* The beginning of a letter, beside the field that takes its code (code-field.md): the sheet goes on below, so it is
+     torn off there. Two surfaces with the same torn edge draw the line around it, because a border runs along straight
+     edges only. */
+  .demo-letter {
+    --dbf-demo-torn: polygon(
+      0 0,
+      100% 0,
+      100% calc(100% - 0.625rem),
+      84% calc(100% - 0.125rem),
+      63% calc(100% - 0.5rem),
+      45% 100%,
+      27% calc(100% - 0.4375rem),
+      12% calc(100% - 0.0625rem),
+      0 calc(100% - 0.5rem)
+    );
+    @apply roles-raised relative isolate grid gap-2 p-5 pb-9 bg-border-control text-text;
+    clip-path: var(--dbf-demo-torn);
+    print-color-adjust: exact;
+
+    &::before {
+      content: '';
+      @apply absolute -z-1 bg-surface-raised;
+      inset: var(--dbf-border-hairline);
+      clip-path: var(--dbf-demo-torn);
+    }
+
+    & > :first-child {
+      @apply mb-3 text-text-muted;
+    }
+
+    /* Contrast themes give all surfaces one color, and the line would be gone. */
+    @media (forced-colors: active) {
+      forced-color-adjust: none;
+      background: CanvasText;
+
+      &::before {
+        background: Canvas;
+      }
+
+      &,
+      & > :first-child {
+        color: CanvasText;
+      }
+    }
+  }
+
+  /* The code stands there as in the field: as large, in the same groups and with the same gaps. Where it has no room
+     on one line, as on a phone with text twice as large, each group has a line of its own: smaller than the text
+     around it, a code on paper would be no example. */
+  .demo-letter > .demo-letter-code {
+    @apply text-lead leading-lead tracking-digits;
+    font-variant-numeric: tabular-nums lining-nums;
+    text-rendering: geometricPrecision;
+    word-spacing: var(--dbf-text-word-spacing-digits);
+  }
+
+  /* Four fields always stand in pairs, or each would be too narrow for the password in it. */
+  .demo-columns:has(> .demo-column > .field):has(> .demo-column:nth-child(4)) {
+    --dbf-demo-column-least: min(100%, max(calc(var(--spacing) * 40), 50% - var(--spacing) * 6));
+  }
+
   /* Pictures of windows are equally high. So they stand on one line at their lower edge, and a title that takes one line
      less than its neighbor stays right above its picture. Four wide ones always stand in pairs: in one row they would be
      smaller on a large screen than on a phone. */
@@ -2784,6 +2902,10 @@
       @apply dropdown-control-narrow print:pb-2;
     }
 
+    & .field-code > .field-input {
+      @apply code-field-narrow;
+    }
+
     & .switch {
       @apply switch-narrow;
     }
@@ -2827,8 +2949,14 @@
       transform-origin: 0 0;
     }
 
-    & .actions {
+    /* A form keeps its buttons apart from its fields itself. */
+    & .actions:not(.form > *) {
       @apply mt-6;
+    }
+
+    /* The title of a page, as large as on a phone (`heading-2`, reference.css). */
+    & .example-section-title {
+      font-size: var(--dbf-text-size-min-h2);
     }
   }
 
@@ -2859,6 +2987,28 @@
     /* As in a window narrower than 13 rem (button.css). */
     & :where(.button, .button-secondary) {
       @apply narrow:px-3;
+    }
+
+    /* As in a window narrower than 20 rem: a share of its width. A reader whose own window is that narrow has the
+       size of that window instead. */
+    & .example-section-title {
+      @apply heading-2;
+
+      @variant narrow {
+        font-size: max(var(--dbf-text-size-least-h2), var(--dbf-text-size-share-h2) * var(--spacing) * 49);
+      }
+    }
+
+    /* The digits of a code, too: as large as the column of this window lets them be (code-field.css). Safari counts
+       `cqi` twice inside an element with `zoom`, and the end of the code would be cut off. */
+    & .field-code > .field-input {
+      @variant narrow {
+        font-size: min(
+          theme(--text-lead),
+          (var(--spacing) * 49 * (1 - 2 * var(--dbf-layout-gutter-share)) - var(--dbf-field-code-sides)) /
+            var(--dbf-field-code-room)
+        );
+      }
     }
   }
 

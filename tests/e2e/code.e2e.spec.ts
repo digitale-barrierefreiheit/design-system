@@ -300,8 +300,9 @@ test('the names of the design system stand out in every sample, nothing else doe
           else if (!OTHER_CLASSES[route]?.includes(name)) unknown.push(`${route}: ${name}`)
         }
       }
-      // In CSS and in the selectors of a script: a class of the package after its point.
-      for (const { index, 0: selector } of text.matchAll(/(?<![\w)\]])\.[a-z][a-z0-9]*(?:-[a-z0-9]+)*(?![\w(-])/g)) {
+      // In CSS and in the selectors of a script: a class of the package after its point, which can follow the name of an
+      // element at the start of a text.
+      for (const { index, 0: selector } of text.matchAll(/(?<=^|[^\w)\]]|'[a-z]+)\.[a-z][a-z0-9]*(?:-[a-z0-9]+)*(?![\w(-])/g)) {
         if (own[index] && CLASS_NAMES.has(selector.slice(1))) expect(index, selector)
       }
       // In a script also as a text of its own, such as the class that it sets.

@@ -26,8 +26,8 @@
  * segment, a switch whose author wants one and the open list of a dropdown – shows the same one, and a
  * picture shows it as it is drawn, with round ends and without a hole. A checkbox that stands for a list of
  * which only a part is chosen shows a dash in its place, in the same colors in every mode (D-099). In
- * contrast themes, where browsers color controls themselves, no checkbox, radio button, switch or field
- * keeps the frame of the pointer or of the focus once both have left. What assistive technology receives is
+ * contrast themes, where browsers color controls themselves, no checkbox, radio button, switch, field or button
+ * keeps the frame of the pointer or of the focus once both have left, in whatever order. What assistive technology receives is
  * read from the browser's accessibility tree.
  *
  * @module
@@ -850,6 +850,10 @@ const CONTROLS = `
       <label class="field-choice"><input class="field-radio" type="radio" name="radio">Per Videotelefonie</label>
       <label class="switch"><input class="switch-control" type="checkbox" role="switch" id="switch">Untertitel</label>
     </div>
+    <div class="actions">
+      <button class="button-secondary" type="button" id="secondary">Entwurf speichern</button>
+      <button class="button-quiet" type="button" id="quiet">Abbrechen</button>
+    </div>
   </main>`
 
 for (const colorScheme of ['light', 'dark'] as const) {
@@ -869,6 +873,8 @@ for (const colorScheme of ['light', 'dark'] as const) {
       ['switch', () => page.mouse.click(...middle)],
       // Chosen by the click below; the next one takes its place.
       ['radio', () => page.keyboard.press('ArrowDown')],
+      ['secondary', async () => {}],
+      ['quiet', async () => {}],
     ] as [string, () => Promise<void>][]) {
       const { x, y, width, height } = (await page.locator(`#${id}`).boundingBox())!
       middle = [x + 12, y + 12]
@@ -884,6 +890,8 @@ for (const colorScheme of ['light', 'dark'] as const) {
       for (const [how, leave] of [
         ['the Tab key, then the pointer', () => page.keyboard.press('Tab').then(picture).then(away)],
         ['the pointer, then a click beside it', () => away().then(beside)],
+        // The usual order after a click. Chromium kept the frame of a button then, but not in the two above.
+        ['the pointer, then the Tab key', () => away().then(picture).then(() => page.keyboard.press('Tab'))],
       ] as [string, () => Promise<void>][]) {
         await beside()
         await page.mouse.move(...middle)

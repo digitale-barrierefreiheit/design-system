@@ -5,8 +5,9 @@
  * read that name anyway.
  *
  * - `.tooltip`: the sign, an element with `popover="manual"`, opened with `showPopover({ source: control })`.
- * - `.tooltip-beside`: beside it, the sign stands behind the symbol instead of below it, as in the column of an app that
- *   shows only the symbols of its areas: below, it would cover the next one.
+ * - `.tooltip-beside`: beside it, the sign stands behind the symbol instead of below it, where it would cover what people
+ *   need next: in the column of an app that shows only the symbols of its areas the next symbol, and at the eye of a
+ *   password the sentences below the field. Without room there, as on a phone, it stands below or above all the same.
  *
  * The sign has the dark roles in both modes: in light mode it stands out against the page, and in dark mode no
  * bright area dazzles people who chose that mode. It stands below the control, right behind its focus ring, above
@@ -42,13 +43,12 @@
         }
 
         &.tooltip-beside {
-          margin: var(--spacing) var(--dbf-tooltip-gap);
+          margin: var(--dbf-tooltip-gap);
           position-area: inline-end;
-          position-try-fallbacks: flip-inline;
+          position-try-fallbacks: block-end, block-start;
 
           &::before {
             inset-inline: calc(-1 * var(--dbf-tooltip-gap) - var(--dbf-border-hairline));
-            inset-block: 0;
           }
         }
       }
