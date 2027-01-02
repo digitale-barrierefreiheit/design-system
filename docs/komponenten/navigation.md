@@ -185,7 +185,7 @@ Auf Papier fehlen Navigationen und Sprunglink. Nur die Beispiele dieser Seite we
 - Eine Linie am oberen oder unteren Rand dieser Spalte zeigt, dass dort noch Einträge folgen. Der aktuelle Eintrag ist zu sehen, wenn die Seite lädt, möglichst mit seiner ganzen Gruppe. Auch der Eintrag mit dem Fokus ist immer ganz zu sehen.
 - Wird der Platz knapp, etwa weil jemand die Seite vergrößert oder ein Tablet dreht, verschwinden die Einträge wieder unter „Menü“. Der Text unter der Navigation verrutscht dabei nicht. Steht der Fokus gerade in der Navigation, bleibt sie offen. Sonst ginge er verloren.
 
-Die Spalte steht neben dem Inhalt, sobald das Fenster 64&#8239;rem breit ist, bei normaler Schrift also 1.024&#8239;px. In einem schmaleren Fenster klappt man ihre Einträge auf, wie in diesem Handbuch. Den ganzen Rahmen mit einer solchen Spalte zeigt die Seite [App im Browser](/layouts/app-im-browser).
+Die Spalte steht neben dem Inhalt, sobald das Fenster 64&#8239;rem breit ist, bei normaler Schrift also 1.024&#8239;px. In einem schmaleren Fenster klappt man ihre Einträge auf, wie in diesem Handbuch. Mit einer solchen Spalte beginnt jede Seite einer App im Browser (siehe [App Frame](/komponenten/app-frame)).
 
 ## Barrierefreiheit
 
@@ -237,7 +237,7 @@ WCAG&nbsp;2.2: 1.3.1 Info und Beziehungen, 1.4.1 Benutzung von Farbe, 1.4.6 Kont
 - Ein Eintrag heißt wie die Seite, zu der er führt, oder trägt eine Kurzform ihres Titels. So merkt man, dass man richtig ist. Nur die eigene Seite einer Gruppe heißt dort anders, etwa „Alle Komponenten“.
 - Ein Eintrag hat ein bis drei Wörter: „Farben“, nicht „Alles über unsere Farben“.
 - Zuerst kommt, was die meisten suchen.
-- Auf Websites stehen vor den Einträgen keine Symbole. Die Wörter genügen, und Symbole brauchen Platz. In der [Spalte einer App im Browser](/layouts/app-im-browser#bereiche) steht vor jedem Bereich eines, denn dort kann man die Namen ausblenden.
+- Auf Websites stehen vor den Einträgen keine Symbole. Die Wörter genügen, und Symbole brauchen Platz. In der [Spalte einer App im Browser](/komponenten/app-frame#inhaltliche-richtlinien) steht vor jedem Bereich eines, denn dort kann man die Namen ausblenden.
 - Führt ein Eintrag zu einer anderen Website oder in einen geschützten Bereich, trägt er das Symbol dafür, wie [jeder andere Link](/komponenten/link#varianten).
 - Zu jeder Seite führt neben der Navigation ein zweiter Weg, etwa eine Suche oder eine Seitenübersicht (Erfolgskriterium 2.4.5).
 

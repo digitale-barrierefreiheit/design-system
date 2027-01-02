@@ -1,5 +1,5 @@
 /**
- * The column of an app that people shrink to the symbols of its areas (docs/layouts/app-im-browser.md, D-115), on the
+ * The column of an app that people shrink to the symbols of its areas (docs/komponenten/app-frame.md, D-115), on the
  * sample pages of an invented app, which consist of the HTML and the scripts that the manual prints.
  *
  * For the tests in every engine.

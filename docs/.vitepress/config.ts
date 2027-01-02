@@ -183,6 +183,7 @@ const sidebar = [
       { text: 'Selection List', link: '/komponenten/selection-list', lang: 'en' },
       { text: 'Header', link: '/komponenten/header', lang: 'en' },
       { text: 'Footer', link: '/komponenten/footer', lang: 'en' },
+      { text: 'App Frame', link: '/komponenten/app-frame', lang: 'en' },
       { text: 'Ribbon', link: '/komponenten/ribbon', lang: 'en' },
       { text: 'Rich Text Editor', link: '/komponenten/rich-text-editor', lang: 'en' },
       { text: 'Data Table', link: '/komponenten/data-table', lang: 'en' },

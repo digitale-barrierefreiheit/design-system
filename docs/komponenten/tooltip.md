@@ -23,7 +23,7 @@ Jedes Bedienelement, das nur ein Symbol zeigt, bekommt einen Tooltip. Das sind w
 - die Buttons einer Toolbar, die nur Symbole zeigt (siehe [Nur Symbole in einer Toolbar](/komponenten/toolbar#nur-symbole))
 - die beiden Pfeile in einem [Carousel](/komponenten/carousel)
 - das Auge in einem [Password Field](/komponenten/password-field)
-- die Bereiche in der Spalte einer App im Browser und der Button „Namen zeigen“ darüber, solange jemand [die Namen ausgeblendet hat](/layouts/app-im-browser#nur-symbole)
+- die Bereiche in der Spalte einer App im Browser und der Button „Namen zeigen“ darüber, solange jemand [die Namen ausgeblendet hat](/komponenten/app-frame#nur-symbole)
 - im Kopf einer Website oder einer App im Browser die Segmente des Umschalters für den hellen und dunklen Modus und der [Button „Mehr Kontrast“](/komponenten/header#mehr-kontrast)
 
 ## Wann nicht verwenden

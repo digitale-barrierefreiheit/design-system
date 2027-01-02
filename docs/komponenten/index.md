@@ -77,6 +77,7 @@ Diese Komponenten verbinden, was die anderen einzeln tun: Sie zeigen Inhalte, ne
 | --- | --- | --- |
 | [Header](/komponenten/header){lang=en} | Entwurf | Der Kopf jeder Seite einer Website: mit Logo, Navigation, Suche, dem Umschalter für den hellen und dunklen Modus und einem Button für mehr Kontrast. |
 | [Footer](/komponenten/footer){lang=en} | Entwurf | Der Fuß jeder Seite einer Website: mit Kontakt, Impressum, Datenschutz und der Erklärung zur Barrierefreiheit. |
+| [App Frame](/komponenten/app-frame){lang=en} | Entwurf | Der Rahmen um jede Seite einer App im Browser: mit Name, Organisation und Konto, einer Spalte mit den Bereichen und einer Zeile am Ende. |
 | [Ribbon](/komponenten/ribbon){lang=en} | Entwurf | Leiste mit Tabs, Toolbars und weiteren Bedienelementen, wie in Textprogrammen. |
 | [Rich Text Editor](/komponenten/rich-text-editor){lang=en} | Entwurf | Eingabefeld für Text, den du formatieren kannst (kurz <span lang="en">RTE</span>). |
 | [Data Table](/komponenten/data-table){lang=en} | Entwurf | Zeigt viele gleich aufgebaute Einträge in Zeilen und Spalten. Du kannst sie sortieren, filtern und auswählen. |

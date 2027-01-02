@@ -89,7 +89,7 @@ Dafür heben sich eckige Etiketten weniger von Cards und Feldern ab, die auch ec
 - Wofür die Zahl steht, sagt die Seite hinter dem Link gleich am Anfang in Worten: „3 neue Nachrichten“.
 - Wie viele Einträge es insgesamt gibt, steht nicht im Punkt, sondern im Text: „12 Termine“.
 - Ist nichts neu und nichts offen, fehlt der Punkt. Eine „0“ zeigt er nie.
-- Ein Punkt ohne Zahl sagt zu wenig. Es gibt ihn nur in der Spalte einer App im Browser, solange jemand die [Namen der Bereiche ausgeblendet](/layouts/app-im-browser#nur-symbole) hat. Dort nennt der Tooltip die Zahl.
+- Ein Punkt ohne Zahl sagt zu wenig. Es gibt ihn nur in der Spalte einer App im Browser, solange jemand die [Namen der Bereiche ausgeblendet](/komponenten/app-frame#nur-symbole) hat. Dort nennt der Tooltip die Zahl.
 - Auf Websites steht immer die genaue Zahl. In der Navigationsleiste einer App ist dafür kein Platz: Dort steht ab 100 „99+“.
 
 Mit `.badge-count-quiet` ist der Punkt dunkelblau, im dunklen Modus weiß. Das passt, wenn mehrere Einträge fast immer eine Zahl tragen. Viele gelbe Punkte lenken ab, und keiner fällt mehr auf. Dafür sieht man eine neue Nachricht nicht so schnell. Eine Website nimmt für alle Zahlen dieselbe Farbe.

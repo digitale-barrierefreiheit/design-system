@@ -336,7 +336,7 @@ export const colorsScript = () =>
 
 /** What the `<head>` of an app loads after it: whether somebody has hidden the names of its areas. */
 export const columnScript = () =>
-  readSamples(readFileSync(join(DOCS, 'layouts/app-im-browser.md'), 'utf8'), 'js')[0]
+  readSamples(readFileSync(join(DOCS, 'komponenten/app-frame.md'), 'utf8'), 'js')[0]
 
 /**
  * Writes the sample pages, their style sheet and their scripts into the build.

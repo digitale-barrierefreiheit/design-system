@@ -22,7 +22,7 @@ Im [Muster einer Terminliste](/muster/termine) kannst du den Header ausprobieren
 
 ## Wann nicht verwenden
 
-- Eine [App im Browser](/layouts/app-im-browser) mit vielen Bereichen hat einen eigenen Kopf mit dem Namen der App und dem Konto. Für eine [kleine App](/layouts/app-im-browser#kleine-app) reicht der Header.
+- Eine App im Browser mit vielen Bereichen hat einen [App Frame](/komponenten/app-frame) mit einem eigenen Kopf, in dem der Name der App und das Konto stehen. Für eine [kleine App](/komponenten/app-frame#kleine-app) reicht der Header.
 - In Apps für Android und iOS gibt es keinen Header. Was dort oben steht, zeigt die Seite [App auf dem Smartphone](/layouts/app-auf-dem-smartphone).
 - Der Titel einer Seite gehört nicht in den Header, sondern an den Anfang des Inhalts.
 
@@ -192,7 +192,7 @@ Die Klassen liegen im Paket `@digitale-barrierefreiheit/css`. Gehört deine Webs
 | `.header-areas` | Auf dem `<nav class="navigation">` mit den Bereichen, mit oder ohne „Menü“ |
 | `.header-also-in-menu` | Auf allem im Streifen, was auch unter „Menü“ steht. In einem schmalen Header fehlt es im Streifen. |
 | `.header-menu-end` | Das Ende des Menüs mit Suche, Mitgliederbereich, Umschalter und Button „Mehr Kontrast“. In einem breiten Header fehlt es. |
-| `.app-name`, `.app-tenant`, `.app-account` | Nur in einer [kleinen App im Browser](/layouts/app-im-browser#kleine-app): der Name der App anstelle des Logos, im Streifen die Organisation und das Konto |
+| `.app-name`, `.app-tenant`, `.app-account` | Nur in einer [kleinen App im Browser](/komponenten/app-frame#kleine-app): der Name der App anstelle des Logos, im Streifen die Organisation und das Konto |
 | `.appearance` | Ein Element um Umschalter und Button „Mehr Kontrast“. Im Streifen stehen beide nebeneinander, sonst untereinander. |
 | `.color-scheme-switch` | Zusammen mit `.segmented-button`: der Umschalter. Er erscheint, sobald sein Skript läuft. |
 | `.contrast-switch` | Zusammen mit `.toggle-button`: der Button „Mehr Kontrast“. Er erscheint, sobald sein Skript läuft, und fehlt, wenn auf dem Gerät mehr Kontrast eingestellt ist. |

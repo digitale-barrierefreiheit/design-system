@@ -77,6 +77,7 @@ Since 2026-12-22 the components carry English names (D-076). Older entries keep 
 | D-119 | 2026-12-28 | decided by the association on 2026-12-28 (its sound logo, music that grows out of it for four occasions in six styles each, and a place for it in the design system, items 1 to 3) and on the same day, as proposed by the agent, with the yes to the page „Klang“ (what the manual shows, that no licence covers the sounds, which style fits what, other music only after asking, how the page looks, what stands beside a sound and three sentences of our principles, items 4 to 10); the agent settled the rest |
 | D-120 | 2026-12-28 | decided by the association on 2026-12-28 (computer voices of Azure AI Speech, one woman and one man, speak our name, announcements and texts, and the manual says how such texts are made, items 1 to 3) and on the same day, as proposed by the agent, with the yes to the page „Gesprochene Texte“ (which two voices, how they sound, which of them speaks where, where a person speaks, that the voice says it is a computer, the words of the announcements, what the manual offers, who may use the recordings, what a text reader can do and that a person listens first, items 4 to 13); the agent settled the rest |
 | D-121 | 2027-01-01 | decided by the association (an eye in the field for a password, a check mark for each rule that is met, a button that suggests a password, the digits of a code in groups of four); settled by the agent on 2027-01-02 is everything else about both components |
+| D-122 | 2027-01-02 | decided by the association (the frame of an app in the browser is a component with a page of its own, so that the library for Vue can hold it); settled by the agent on the same day is everything else about it |
 
 ## Decided
 
@@ -2556,3 +2557,20 @@ Everything else is settled when they are built (`ROADMAP.md`).
 **Left as it is:** showing or hiding a password ends „Rückgängig“ in every browser; no sign warns of the caps lock key, because the eye shows what it has done; no number counts the characters beside the password; a password of one's own is never repeated below the field; `speak-as: digits`, which only Safari knows, is left out until somebody has tried it with VoiceOver; the Code Field does not count missing digits while people type; the further lines of an error message begin below its symbol, as in every other field; in a window of 700 px and below, the sign with the name of the eye covers a part of the sentence about letters while somebody points at the eye; no sentence says which kinds of characters are missing, because the page advises against a mixture in any case; in a low window „Passwort vorschlagen“ leaves the view once it is pressed, because what it has brought goes first.
 
 **Not tried:** NVDA, JAWS, VoiceOver, TalkBack, a voice, a braille display, keyboards of phones, real password managers and programs for speech input; no trial with people.
+
+### D-122 The frame of an app as a component: App Frame
+
+**Decided by the association on 2027-01-02** (its wish for the library of Vue components and a sample app: what helps to build the frame of an app, „like a component for the shrinkable left side navigation“, belongs to the components of the design system):
+
+1. **The frame of an app in the browser is a component with a page of its own.** Its look and its behaviour stay as they were decided and settled in D-115. *Against it:* one more page beside the layout „App im Browser“, and both have to fit together.
+
+**Settled by the agent on 2027-01-02** (D-103, item 1). What gave the answers are the rules of D-115, the pages that the manual lets people try, and a library that renders this frame in all its variants:
+
+2. **One component holds the whole frame, not one for the column alone.** The button above the column changes how wide the content is, the organisation stands in the bar or at the top of the column, and below 64 rem the areas, the account and the appearance stand together under „Menü“: no part can stand without the others. An app writes each area as a `DbfAppArea`. *Against it:* whoever wants nothing but the column has to take the frame.
+3. **It is called App Frame,** in English like every component (D-076), „der App Frame“ in a German sentence: D-054 and the classes had that name already, and „Header“ and „Footer“ name its neighbours. It stands right after them in the list of components.
+4. **The component page says how the frame looks, what it does and which classes it has; the layout page says what stands in an app and when a column pays:** organisation, account, search, messages, signing in, a page of its own for each thing. Nothing stands on both. The four looks, „Nur Symbole“, the small app and the organisation in the column moved, with their HTML and the script of the column.
+5. **The small app is a variant of the same component** (`variant="small"`), although its HTML is that of a header: for whoever builds the app the parts are the same, and an app that grows beyond five areas changes one word.
+6. **The area that leads to the same page as the name of the app is the current one on this page only.** Its address is the beginning of all others, so „Übersicht“ would be marked everywhere else.
+7. **The name of the association in the last row is a default that an app can change** (`owner`), because the library is free for everybody and our name is not (D-057).
+8. **While somebody develops an app, the component says what people would miss later:** no link at the end of the page, an area without a symbol in the column, a small app with more than five areas.
+9. **Android and iOS get no such component:** their apps have a bar of areas of their own (D-116, `DbfScreen`).

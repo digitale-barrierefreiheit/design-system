@@ -641,7 +641,7 @@ export const PAGES: SamplePage[] = [
     variantOf: '/pruefbuch/buecherei/pruefungen',
     look: 'app-frame-emphasis app-frame-plain-column',
     parts: ['app-list'],
-    explainedBy: 'layouts/app-im-browser',
+    explainedBy: 'komponenten/app-frame',
   },
   {
     path: '/pruefbuch-in-dunkelblau-mit-heller-spalte',
@@ -650,7 +650,7 @@ export const PAGES: SamplePage[] = [
     variantOf: '/pruefbuch/buecherei/pruefungen',
     look: 'app-frame-emphasis',
     parts: ['app-list'],
-    explainedBy: 'layouts/app-im-browser',
+    explainedBy: 'komponenten/app-frame',
   },
   {
     path: '/pruefbuch-in-einer-spalte',
@@ -660,7 +660,7 @@ export const PAGES: SamplePage[] = [
     look: 'app-frame-in-one-column',
     parts: ['app-list'],
     frameChanges: [WITHOUT_COLUMN_BUTTON, CONTRAST_WITH_SYMBOL],
-    explainedBy: 'layouts/app-im-browser',
+    explainedBy: 'komponenten/app-frame',
   },
   {
     path: '/pruefbuch-mit-organisation-in-der-spalte',
@@ -669,21 +669,21 @@ export const PAGES: SamplePage[] = [
     variantOf: '/pruefbuch/buecherei/pruefungen',
     parts: ['app-list'],
     frameChanges: TENANT_IN_COLUMN,
-    explainedBy: 'layouts/app-im-browser',
+    explainedBy: 'komponenten/app-frame',
   },
   {
     path: '/leihregal',
     title: 'Ausleihen',
     description: 'Muster einer kleinen App mit dem Header einer Website.',
     parts: ['app-small-list'],
-    explainedBy: 'layouts/app-im-browser',
+    explainedBy: 'komponenten/app-frame',
   },
   {
     path: '/leihregal/konto',
     title: 'Mein Konto',
     description: 'Deine Angaben.',
     parts: ['missing-in-app'],
-    explainedBy: 'layouts/app-im-browser',
+    explainedBy: 'komponenten/app-frame',
   },
   {
     path: '/leihregal/abmelden',
@@ -691,7 +691,7 @@ export const PAGES: SamplePage[] = [
     description: 'Was du gemacht hast, ist gespeichert.',
     parts: ['app-signed-out'],
     changes: [['/pruefbuch/buecherei/pruefungen', '/leihregal']],
-    explainedBy: 'layouts/app-im-browser',
+    explainedBy: 'komponenten/app-frame',
   },
   {
     path: FORM,

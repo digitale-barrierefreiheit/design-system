@@ -567,7 +567,7 @@ test('a corner of a window is as large as in the window, and never so small that
 }) => {
   const corners = PICTURES.filter(({ corner }) => corner)
   expect(corners.length).toBeGreaterThanOrEqual(4)
-  for (const path of ['/layouts/app-im-browser', '/komponenten/header']) {
+  for (const path of ['/komponenten/app-frame', '/komponenten/header']) {
     await page.goto(path)
     for (const width of [1440, 1280, 768, 392, 320]) {
       await page.setViewportSize({ width, height: 900 })

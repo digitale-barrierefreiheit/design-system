@@ -47,7 +47,7 @@ Ohne sichtbares Wort dürfen nur diese Symbole stehen:
 - Das Auge in einem [Password Field](/komponenten/password-field), offen oder durchgestrichen. Viele Websites zeigen es an derselben Stelle. Sein versteckter Name sagt, was ein Klick bewirkt: „Passwort anzeigen“ oder „Passwort verbergen“.
 - „Erledigt“ vor jeder Regel, die ein neues Passwort schon erfüllt, ebenfalls in einem [Password Field](/komponenten/password-field). Die Regel steht in Worten daneben. Screenreader lesen dahinter „erfüllt“.
 - Symbole zum Bearbeiten von Texten, etwa „Fett“ und „Rückgängig“, aber nur in einer [Toolbar](/komponenten/toolbar) oder einem [Ribbon](/komponenten/ribbon). Viele kennen sie aus Textprogrammen. Alle acht stehen unter [Texte bearbeiten](#texte-bearbeiten).
-- Die Bereiche in der Spalte einer App im Browser und der Button „Namen zeigen“ darüber, solange jemand die Namen selbst [ausgeblendet hat](/layouts/app-im-browser#nur-symbole). Von sich aus zeigt eine App die Namen immer.
+- Die Bereiche in der Spalte einer App im Browser und der Button „Namen zeigen“ darüber, solange jemand die Namen selbst [ausgeblendet hat](/komponenten/app-frame#nur-symbole). Von sich aus zeigt eine App die Namen immer.
 - Aufklappen am Ende eines [Dropdowns](/komponenten/dropdown). Einen versteckten Namen hat das Symbol dort nicht: Dass sich eine Liste öffnet, sagt das Auswahlfeld den Screenreadern selbst.
 - Aufklappen und Zuklappen hinter einem Titel, der etwas öffnet, und am Button eines Popovers. Auch dort sagt der Browser den Screenreadern selbst, ob der Bereich offen ist.
 - „Weiter“ zwischen den Stufen von [Breadcrumbs](/komponenten/breadcrumbs). Screenreader erfahren die Reihenfolge aus der Liste.
@@ -157,7 +157,7 @@ Hat nur ein Teil der Seite eine andere Sprache, gilt dort der Buchstabe dieser S
 
 ### Bereiche einer App
 
-Die ersten sechs Symbole stehen vor den Namen der [Bereiche in der Spalte einer App im Browser](/layouts/app-im-browser#bereiche). Dort hat jeder Bereich ein eigenes. Die letzten beiden stehen auf dem Button, der diese Namen aus- und wieder einblendet. Ohne Wort ist ein Symbol nur zu sehen, solange jemand die Namen ausgeblendet hat. Wir haben diese Symbole noch nicht mit Menschen getestet.
+Die ersten sechs Symbole stehen vor den Namen der [Bereiche in der Spalte einer App im Browser](/komponenten/app-frame#inhaltliche-richtlinien). Dort hat jeder Bereich ein eigenes. Die letzten beiden stehen auf dem Button, der diese Namen aus- und wieder einblendet. Ohne Wort ist ein Symbol nur zu sehen, solange jemand die Namen ausgeblendet hat. Wir haben diese Symbole noch nicht mit Menschen getestet.
 
 <div class="symbol-table">
 

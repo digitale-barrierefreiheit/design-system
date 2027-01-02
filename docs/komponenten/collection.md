@@ -276,7 +276,10 @@ Die Abschnitte zu Vue, Jetpack Compose und SwiftUI beschreiben nur die Schnittst
     <template #title>Offenes Treffen</template>
     Lern den Verein kennen und bring deine Fragen mit.
     <template #facts>
-      <li><DbfIcon name="time" />10 bis 13&nbsp;Uhr</li>
+      <li>
+        <span class="icon icon-time" aria-hidden="true"></span>10
+        bis 13&nbsp;Uhr
+      </li>
       …
     </template>
   </DbfCollectionItem>

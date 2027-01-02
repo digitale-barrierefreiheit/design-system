@@ -60,7 +60,7 @@ Die Regeln in diesem Kapitel können sich noch ändern.
 <ul class="collection collection-with-pictures" role="list">
 <li class="collection-item">
 <h3 class="collection-title"><a href="/layouts/app-im-browser">App im Browser</a></h3>
-<p>Eine App im Browser ist ein Werkzeug, mit dem Menschen oft und lange arbeiten. Der Rahmen der App zeigt ihnen immer, wo sie gerade sind und für wen sie arbeiten.</p>
+<p>Eine App im Browser ist ein Werkzeug, mit dem Menschen oft und lange arbeiten. Jede Seite zeigt ihnen, wo sie gerade sind und für wen sie arbeiten.</p>
 <picture class="collection-picture window-picture"><source srcset="/layouts/small-app-im-browser_dark.webp" media="screen and (prefers-color-scheme: dark)"><img src="/layouts/small-app-im-browser_light.webp" alt="" width="448" height="252" loading="lazy"></picture>
 </li>
 <li class="collection-item">

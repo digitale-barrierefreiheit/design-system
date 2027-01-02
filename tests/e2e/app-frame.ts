@@ -1,5 +1,5 @@
 /**
- * The frame of an app in the browser (docs/layouts/app-im-browser.md, D-115) in its four looks and with the organisation
+ * The frame of an app in the browser (docs/komponenten/app-frame.md, D-115) in its four looks and with the organisation
  * at the top of the column, on the sample pages of an invented app. frame.ts holds what it has in common with the frame
  * of a website.
  *

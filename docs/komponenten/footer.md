@@ -22,7 +22,7 @@ Im [Muster einer Textseite](/muster/barriere-melden) siehst du den Footer am End
 
 ## Wann nicht verwenden
 
-- Eine [App im Browser](/layouts/app-im-browser) hat am Ende nur eine schmale Zeile mit Hilfe, Barrierefreiheit, Impressum und Datenschutz.
+- Eine App im Browser hat einen [App Frame](/komponenten/app-frame). Er hat am Ende nur eine schmale Zeile mit Hilfe, Barrierefreiheit, Impressum und Datenschutz.
 - In Apps für Android und iOS gibt es keinen Footer. Impressum, Datenschutz und Barrierefreiheit stehen dort in den Einstellungen.
 - Was man für eine Seite braucht, steht nicht nur im Footer. Fragen zu einem Termin beantwortet die Seite dieses Termins.
 

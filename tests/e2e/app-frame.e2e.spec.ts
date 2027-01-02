@@ -1,5 +1,5 @@
 /**
- * The frame of an app in the browser (docs/layouts/app-im-browser.md, D-115) on the sample pages, with the scripts that
+ * The frame of an app in the browser (docs/komponenten/app-frame.md, D-115) on the sample pages, with the scripts that
  * the manual prints. app-frame.ts and frame.ts hold the checks, which also run in the engines of Firefox and Safari.
  *
  * For each of the four looks and with the organisation at the top of the column:

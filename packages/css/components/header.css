@@ -15,7 +15,7 @@
  * - `.header-also-in-menu`: on what the strip shows only from that width on, because it stands at the end of the menu
  *   below it (`.header-menu-end`). Each of the two is there at one width only, for everybody, also for screen readers.
  *
- * A small app in the browser takes it, too (docs/layouts/app-im-browser.md, D-115): then the strip begins with the
+ * A small app in the browser takes it, too (docs/komponenten/app-frame.md, D-115): then the strip begins with the
  * `.app-tenant`, the organisation in which somebody works, and ends with the account (`.app-account`) and how the page
  * looks, and the `.app-name` stands in the place of the logo.
  *
