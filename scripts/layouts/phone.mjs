@@ -16,19 +16,42 @@ const TABLER = fileURLToPath(
   new URL('../../node_modules/@tabler/icons/icons/outline/', import.meta.url),
 )
 
-/**
- * The three areas of the app with the symbols that the association has chosen for them (D-087): as
- * Tabler draws them, until our own set holds them.
- */
-const AREAS = [
-  { word: 'Nachrichten', glyph: 'news' },
-  { word: 'Verein', glyph: 'users' },
-  { word: 'Einstellungen', glyph: 'settings' },
-]
-
 /** A drawing of Tabler without its classes, one of which is a class of our symbols, too. */
 const glyph = (name) =>
   readFileSync(`${TABLER}${name}.svg`, 'utf8').replace(/ class="[^"]*"/, ' aria-hidden="true"')
+
+/**
+ * Tabler’s two people as the association has chosen them: with bodies that are open at the lower
+ * edge. Newer versions of Tabler close them (seen in 3.65.0), and the app keeps the open ones.
+ */
+const TWO_PEOPLE = `
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="24"
+    height="24"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M5 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" />
+    <path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" />
+    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+    <path d="M21 21v-2a4 4 0 0 0 -3 -3.85" />
+  </svg>`
+
+/**
+ * The three areas of the app with the drawings that the association has chosen for them (D-087).
+ * They stand here until our own set holds them.
+ */
+const AREAS = [
+  { word: 'Nachrichten', drawing: glyph('news') },
+  { word: 'Verein', drawing: TWO_PEOPLE },
+  { word: 'Einstellungen', drawing: glyph('settings') },
+]
 
 const icon = (name) => `<span class="icon icon-${name}" aria-hidden="true"></span>`
 
@@ -36,9 +59,9 @@ const icon = (name) => `<span class="icon icon-${name}" aria-hidden="true"></spa
 const areas = (current) => `
   <nav class="phone-areas" aria-label="Bereiche">
     ${AREAS.map(
-      ({ word, glyph: name }) => `
+      ({ word, drawing }) => `
         <a href="#"${word === current ? ' aria-current="page"' : ''}>
-          <span class="phone-area-symbol">${glyph(name)}</span>${word}
+          <span class="phone-area-symbol">${drawing}</span>${word}
         </a>`,
     ).join('')}
   </nav>`

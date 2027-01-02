@@ -252,6 +252,8 @@ Decided by the association at Review 1 on 2026-12-17. The association writes gen
 
 Decided by the association at Review 1 on 2026-12-17. Dependencies are not pinned to exact versions; they follow their latest releases (caret ranges; VitePress follows its 2.x prereleases until 2.0 is stable). Dependabot (`.github/dependabot.yml`) proposes updates every week, as on the website.
 
+**Added by the agent on 2027-01-02** (D-103, item 1): no generated file names the version of a package. `packages/css/icons.css` and `packages/icons/icons.json` named that of Tabler Icons, so the test that compares them with the script failed for every proposal of Dependabot with a newer one, although no drawing of ours had changed. Now it fails only where a drawing has changed, and then somebody has to look at it. Which version is installed stands in `package-lock.json`. A drawing that people of the association have chosen stays as it was, until they have seen the new one. The first case came with this very update: Tabler has closed the bodies of its figures (`user`, `users`) at the lower edge. None of our symbols is one of them, but the pictures of our app show two people for „Verein“, so `scripts/layouts/phone.mjs` holds that drawing itself now.
+
 ### D-032 Leichte Sprache for every important page
 
 Decided by the association at Review 1 on 2026-12-17. Every important page and document of the association is also offered in Leichte Sprache. Complex technical descriptions, such as the component specifications of this manual, are not translated; the design system describes respectfully which content needs a version in Leichte Sprache and why technical specifications do not.
