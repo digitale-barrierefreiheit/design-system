@@ -26,6 +26,7 @@ import { changesAroundText } from './around-text'
 import { checkCutOffEntries, checkDoubleClick, checkEdgeLines, checkLastEntry, checkMenuBeforeScripts, checkPlaceAfterReload, checkPlaceInSections, checkPlaceWhenTurned, checkReturn, checkReturnToExample, checkReturnWithoutLink, checkSectionAtStart, checkTitlesAboveText, checkTitlesWithoutScript, checkTwoQuickReturns, checkWholeEntries, checkWidthChange } from './manual-navigation'
 import { setTextSize } from './reader-settings'
 import { ROUTES } from './routes'
+import { untilScriptsHaveRun } from './samples'
 import { TEXTS } from '../../docs/.vitepress/theme/page-return'
 
 /** Pages with their own layout and without navigations. */
@@ -307,7 +308,7 @@ test('the chapter navigation fits itself to fonts that arrive late and to a wind
   await page.setViewportSize({ width: 1440, height: 900 })
   await delayFonts(page, 400)
   await page.goto('/marke/logo')
-  await expect(page.locator('.manual-header .color-scheme')).toHaveClass(/is-ready/)
+  await untilScriptsHaveRun(page)
   await settled(page)
   expect(await cutEntries(page), 'after the fonts').toEqual([])
   for (const height of [860, 700, 1000]) {
@@ -337,7 +338,7 @@ test('the chapter navigation starts where people see the whole chapter of the cu
         const page = await browser.newPage({ viewport: { width, height } })
         if (late) await delayFonts(page, late)
         await page.goto(route)
-        await expect(page.locator('.manual-header .color-scheme')).toHaveClass(/is-ready/)
+        await untilScriptsHaveRun(page)
         await settled(page)
         places.push(
           await page.locator(CHAPTERS).evaluate((box) => {
@@ -384,7 +385,7 @@ test('fonts that arrive late do not move the chapter navigation while people use
   await page.setViewportSize({ width: 1440, height: 700 })
   await delayFonts(page, 1200)
   await page.goto('/marke/logo', { waitUntil: 'commit' })
-  await expect(page.locator('.manual-header .color-scheme')).toHaveClass(/is-ready/)
+  await untilScriptsHaveRun(page)
   const list = page.locator(CHAPTERS)
   await list.hover()
   await page.mouse.wheel(0, 200)
@@ -588,7 +589,7 @@ test('a menu that people open before the scripts of the page arrive stays open, 
 
 test('a page opened by its address leaves the focus where the browser puts it', async ({ page }) => {
   await page.goto('/komponenten/button')
-  await expect(page.locator('.manual-header .color-scheme')).toHaveClass(/is-ready/)
+  await untilScriptsHaveRun(page)
   expect(await page.evaluate(() => document.activeElement === document.body)).toBe(true)
 })
 
@@ -623,7 +624,7 @@ for (const { name, width, late, holds } of [
     ]) {
       await page.goto('about:blank')
       await page.goto(address)
-      await expect(page.locator('.manual-header .color-scheme')).toHaveClass(/is-ready/)
+      await untilScriptsHaveRun(page)
       const top = await page.evaluate(async () => {
         await document.fonts.ready
         for (let frame = 0; frame < 3; frame++) await new Promise(requestAnimationFrame)

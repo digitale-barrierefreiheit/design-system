@@ -472,7 +472,7 @@ test('the examples on the page do what the script does, and the eye shows its na
   await expect(field.locator('strong')).toHaveText(suggested)
   const eye = field.getByRole('button', { name: 'Neues Passwort verbergen' })
   await eye.hover()
-  const signs = page.locator('.tooltip, .color-scheme-sign').filter({ visible: true })
+  const signs = page.locator('.tooltip').filter({ visible: true })
   await expect(signs).toHaveText('Neues Passwort verbergen')
   await expect(signs).toHaveCount(1)
   await eye.click()

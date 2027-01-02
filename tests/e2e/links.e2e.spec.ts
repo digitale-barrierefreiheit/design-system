@@ -27,6 +27,7 @@ import { expect, test, type Page } from '@playwright/test'
 import { luminance, painted, ratio } from './contrast'
 import { setTextSize, TEXT_SPACING } from './reader-settings'
 import { ROUTES } from './routes'
+import { untilScriptsHaveRun } from './samples'
 
 /** Domain of the association. */
 const OWN_DOMAIN = 'digitale-barrierefreiheit.org'
@@ -363,10 +364,11 @@ test('links with the same name lead to the same target on every page', async ({ 
   let forms = 0
   for (const route of ROUTES) {
     await page.goto(route)
-    // A form that people can send shows the links of its Error Summary once they have.
-    const form = page.locator('main .example-stage:not([inert]) form:has([type="submit"])')
+    // A form that people can send shows the links of its Error Summary once they have. Neither the form of a table nor
+    // the one in a dialog has such a summary, and a dialog is closed when its page opens.
+    const form = page.locator('main .example-stage:not([inert]) form.form:has([type="submit"]:visible)')
     if (await form.count()) {
-      await expect(page.locator('.manual-header .color-scheme')).toHaveClass(/is-ready/)
+      await untilScriptsHaveRun(page)
       await form.locator('[type="submit"]').click()
       await expect(form.locator('.error-summary')).toBeVisible()
       forms += 1

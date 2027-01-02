@@ -48,7 +48,8 @@ export const symbolButton = (icon: string, name: string, rest = ''): string =>
   `<button class="button-quiet" type="button" ${rest}><span class="icon icon-${icon}" aria-hidden="true"></span><span class="visually-hidden">${name}</span></button>`
 
 /**
- * Opens a page of a test with the scripts of some components at its end.
+ * Opens a page of a test with the scripts of some components at its end. Its `<main>` can take the focus, as on every page
+ * with the frame of a website or of an app: the browser gives it the focus with each click on words.
  *
  * @param page - The page.
  * @param body - HTML of its body.
@@ -57,7 +58,7 @@ export const symbolButton = (icon: string, name: string, rest = ''): string =>
 export const openAbove = (page: Page, body: string, names: Above[]): Promise<void> =>
   openWithStyles(
     page,
-    `<main style="padding: 40px">${body}</main>${names.map((name) => `<script>${script(name)}</script>`).join('')}`,
+    `<main tabindex="-1" style="padding: 40px">${body}</main>${names.map((name) => `<script>${script(name)}</script>`).join('')}`,
   )
 
 /** Waits until the page has been laid out, with whatever a script or the browser has just opened. */
@@ -956,6 +957,47 @@ export async function checkPopover(page: Page): Promise<void> {
   await button.focus()
   await holdEnter(page)
   expect(await changes(), 'while somebody holds the Enter key').toEqual(['open', 'closed', 'open'])
+}
+
+/**
+ * A click in a popover leaves it open, also one on words, although the browser gives the focus to the `<main>` around it
+ * then. Safari does so also after a click on a switch or on a button: whoever has opened a popover with the keyboard still
+ * closes it with a click on its button.
+ *
+ * @param page - A page of any engine.
+ */
+export async function checkPopoverClicks(page: Page): Promise<void> {
+  await openAbove(page, POPOVER_PAGE, ['popover'])
+  const button = page.locator('.popover-button').first()
+  const popover = page.locator('.popover').first()
+  const setting = popover.getByRole('switch')
+  await button.click()
+  await page.waitForTimeout(DOUBLE_CLICK)
+  for (const [place, target] of [
+    ['on its words', popover.getByText('Dunkle Fläche')],
+    ['on the switch itself', setting],
+  ] as const) {
+    const isOn = await setting.isChecked()
+    await target.click()
+    await expect(setting, `a click ${place}`).toBeChecked({ checked: !isOn })
+    await expect(popover, `a click ${place}`).toBeVisible()
+    await page.waitForTimeout(DOUBLE_CLICK)
+  }
+  await page.keyboard.press('Escape')
+
+  await button.press('Enter')
+  await expect(popover).toBeVisible()
+  await page.waitForTimeout(DOUBLE_CLICK)
+  await button.click()
+  await drawn(page)
+  await expect(popover, 'opened with a key and closed with a click').toBeHidden()
+
+  await page.waitForTimeout(DOUBLE_CLICK)
+  await page.locator('#second').click()
+  await page.waitForTimeout(DOUBLE_CLICK)
+  await page.locator('#text').getByText('Bei einer Audiodeskription').click()
+  await drawn(page)
+  await expect(page.locator('#text'), 'after a click on an explanation').toBeVisible()
 }
 
 /** A popover with settings, more than fit beside its button in a window of 600 px. */

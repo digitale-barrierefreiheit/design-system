@@ -27,7 +27,7 @@ import { narrowPicture } from './narrow-picture'
 import { checkEnds, checkTab, isOpen, open, readList } from './open-list'
 import { setTextSize, TEXT_SPACING } from './reader-settings'
 import { ROUTES } from './routes'
-import { openWithStyles, samples, withoutManualScripts } from './samples'
+import { openWithStyles, samples, withoutManualScripts, untilScriptsHaveRun } from './samples'
 
 const DROPDOWN = '/komponenten/dropdown'
 
@@ -851,7 +851,7 @@ test('a disabled dropdown is gray with its symbol, unchanged under a pointer, an
   // After „Zurück“ the two agree, whether the browser restores the check or the example starts anew.
   await page.goto('/lizenzen')
   await page.goBack()
-  await expect(page.locator('.manual-header .color-scheme')).toHaveClass(/is-ready/)
+  await untilScriptsHaveRun(page)
   expect(await select.isEnabled(), 'after „Zurück“').toBe(await box.isChecked())
   await box.check()
   await expect(select).toBeEnabled()

@@ -166,7 +166,9 @@ for (const colorScheme of ['light', 'dark'] as const) {
     for (const width of [320, 390, 1280]) {
       await page.setViewportSize({ width, height: 700 })
       await page.goto('/marke/farben')
-      await expect(page.locator('.manual-header .color-scheme.is-ready')).toBeVisible()
+      await expect(
+        page.locator('.manual-header .color-scheme-switch[data-has-script]'),
+      ).toBeVisible()
       const { left, right, top, bottom } = await ringBox(page.locator('.manual-logo'))
       const along = Array.from(
         { length: Math.floor((right - left) / 4) },

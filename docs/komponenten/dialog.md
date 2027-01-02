@@ -5,11 +5,15 @@ status: entwurf
 platforms: [web, vue, compose, swiftui]
 ---
 
+<script setup>
+import DialogExample from '../.vitepress/theme/components/DialogExample.vue'
+</script>
+
 # Dialog
 
 <p class="lead">Ein Dialog ist ein Fenster, das sich über die Seite legt. Er stellt eine Frage oder eine kleine Aufgabe. Die Seite dahinter wartet, bis du geantwortet hast.</p>
 
-Status: Entwurf. Regeln und Schnittstellen können sich noch ändern. Die Beispiele sind noch Bilder, die man nicht bedienen kann.
+Status: Entwurf. Regeln und Schnittstellen können sich noch ändern.
 
 <figure class="example"><div class="example-stage" inert><div class="demo-window"><div class="demo-window-page stack"><h3 class="example-section-title">Beitrag bearbeiten</h3><div class="form"><div class="field"><label class="field-label" for="bild-frage-titel">Titel</label><input class="field-input" id="bild-frage-titel" type="text" value="Untertitel für dein Video" aria-required="true" aria-invalid="false"></div><div class="field"><label class="field-label" for="bild-frage-text">Text</label><textarea class="field-input" id="bild-frage-text" rows="5" aria-required="true" aria-invalid="false">Untertitel helfen allen, die nicht oder schlecht hören oder den Ton gerade nicht einschalten können. Sie geben wieder, was gesprochen wird, und nennen wichtige Geräusche. Schreib zuerst auf, was im Video gesagt wird. Viele Programme machen dir dafür einen Vorschlag. Lies ihn genau durch, denn Namen und Fachwörter stimmen oft nicht.</textarea></div><div class="actions"><button class="button" type="button">Veröffentlichen</button><button class="button-quiet" type="button">Entwurf löschen</button></div></div></div><div class="dialog"><p class="dialog-title">Entwurf löschen?</p><p>Der Text ist dann weg. Du kannst ihn nicht zurückholen.</p><div class="actions"><button class="button" type="button">Entwurf löschen</button><button class="button-secondary" type="button">Abbrechen</button></div></div></div></div><figcaption class="example-caption">Eine Frage, bevor ein Entwurf für immer gelöscht wird. Die Seite dahinter tritt zurück.</figcaption></figure>
 
@@ -189,6 +193,10 @@ In den Kontrastmodi von Windows zeigt allein der Rahmen, wo der Dialog endet. Di
 Auf Papier fehlt ein offener Dialog. Gedruckt wird die Seite dahinter.
 
 ## Verhalten
+
+<p class="example-with-script">Hier kannst du zwei Dialoge ausprobieren, eine kleine Aufgabe und eine Frage. Beide ändern den Text über den Buttons. Gespeichert wird nichts.</p>
+
+<figure class="example example-with-script"><div class="example-stage"><DialogExample /></div><figcaption class="example-caption">Achte darauf, wo der Fokus zuerst steht: beim Link im Feld, beim Löschen auf „Abbrechen“.</figcaption></figure>
 
 | Taste | Wirkung |
 | --- | --- |

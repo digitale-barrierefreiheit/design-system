@@ -1,7 +1,7 @@
 /**
- * Switch for light and dark mode (D-064, D-075) at the end of the header: a segmented button
- * (toggle-button.css) with three symbols, whose radio buttons are named „Hell“, „Wie dein Gerät“ and
- * „Dunkel“. The reader's choice overrides the setting of the device on screens and leaves paper
+ * Switch for light and dark mode (D-064, D-075) at the end of the header of the manual, a component of the library
+ * (D-083): a segmented button (toggle-button.css) with three symbols, whose radio buttons are named „Hell“, „Wie dein
+ * Gerät“ and „Dunkel“. The reader's choice overrides the setting of the device on screens and leaves paper
  * light; it is kept on the device without a cookie and shown before the page is drawn, on every page
  * and in pictures with a dark source. Contrast themes decide over the choice. The switch is invisible
  * until it works and missing without JavaScript, on paper and in contrast themes. Arrow keys, which
@@ -30,10 +30,10 @@ import { checkChoiceOnLeaving } from './leaving'
 import { setTextSize, TEXT_SPACING } from './reader-settings'
 
 /** The switch in the header. */
-const HEADER = '.manual-header .color-scheme'
+const HEADER = '.manual-header .color-scheme-switch'
 
 /** The picture of the switch on the page „Farben“, in an inert example. */
-const PICTURE = '.example-stage[inert] > .color-scheme'
+const PICTURE = '.example-stage[inert] > .color-scheme-switch'
 
 /** The names of the segments, in the order shown. */
 const NAMES = ['Hell', 'Wie dein Gerät', 'Dunkel']
@@ -222,7 +222,7 @@ async function recordRest(page: Page): Promise<() => Promise<number>> {
  * @returns The group of radio buttons.
  */
 async function workingSwitch(page: Page): Promise<Locator> {
-  await expect(page.locator(HEADER)).toHaveClass(/is-ready/)
+  await expect(page.locator(HEADER)).toHaveAttribute('data-has-script', '')
   // In the header only: roles are also found in the picture of the switch, although it is inert.
   return page.getByRole('banner').getByRole('radiogroup', { name: 'Darstellung', exact: true })
 }
@@ -555,7 +555,7 @@ for (const [textSize, spacing] of [
           [
             '.manual-logo',
             '.manual-name',
-            '.manual-header .color-scheme',
+            '.manual-header .color-scheme-switch',
             '.manual-header',
           ].flatMap((selector) => {
             const box = document.querySelector(selector)!.getBoundingClientRect()
@@ -693,7 +693,7 @@ test('the stored choice is shown before the scripts of the manual run; the switc
   for (let press = 0; press < 3; press++) {
     await page.keyboard.press('Tab')
     expect(
-      await page.evaluate(() => Boolean(document.activeElement?.closest('.color-scheme'))),
+      await page.evaluate(() => Boolean(document.activeElement?.closest('.color-scheme-switch'))),
     ).toBe(false)
   }
 })

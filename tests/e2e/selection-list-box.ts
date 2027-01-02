@@ -1,11 +1,11 @@
 /**
  * What has to work in every engine where all possibilities of a Selection List stand in a box that scrolls
- * (docs/komponenten/selection-list.md, D-101), with the picture and the script of that page.
+ * (docs/komponenten/selection-list.md, D-101), with the HTML and the script that this page prints, and with its example.
  *
  * The box is never higher than half of the window, and it ends in the middle of the words of a row, also where names
  * take two lines, after the window or the spacing of the text has changed, and in an area that opens later: phones
  * show no bar until somebody scrolls, and a box that ends between two rows looks like the whole list. So does the
- * picture of the page, at every width. Where only the row that it cuts would be missing, the box shows that, too, and
+ * example of the page, at every width. Where only the row that it cuts would be missing, the box shows that, too, and
  * whoever has scrolled to the last row sees it whole after the window has got higher. Nothing in it scrolls to the
  * side. In a window so small that the box would show fewer than three whole rows there is none, also while somebody
  * searches: the whole list stands on the page.
@@ -41,25 +41,16 @@ import { BOX, BOX_HTML, choice, clearForm, LIST, openList, shown, words } from '
 /** Room that the focus ring takes around a checkbox, in px. */
 const RING = 6
 
-/** The list with the link past it, which the picture of the page leaves out, because nobody can use it there. */
-export const BOX_WITH_LINK = BOX.replace(
-  '<div class="field selection-list-search">',
-  '<a class="selection-list-skip" href="#liste-kasten-ende">Kriterien überspringen</a>$&',
-)
-
 /** The same list for a single answer, which already stands there when the page loads. */
 const oneAnswer = (value: string): string =>
-  BOX_WITH_LINK.replaceAll(
-    'class="field-checkbox" type="checkbox"',
-    'class="field-radio" type="radio"',
-  )
+  BOX.replaceAll('class="field-checkbox" type="checkbox"', 'class="field-radio" type="radio"')
     .replaceAll(' aria-invalid="false"', '')
     .replace('<fieldset class="field-group"', '$& role="radiogroup" aria-required="true"')
     .replace(`value="${value}"`, '$& checked')
 
 /** The same list with its first rows only. */
 const withRows = (count: number): string =>
-  BOX_WITH_LINK.replace(
+  BOX.replace(
     /(<div class="field-choices"[^>]*>)(.*?)(<\/div>)/,
     (_, start: string, rows: string, end: string) =>
       start +
@@ -156,7 +147,7 @@ export async function checkBoxHeight(page: Page): Promise<void> {
   const heights: number[] = []
   for (const size of windows) {
     await page.setViewportSize(size)
-    await openList(page, BOX_WITH_LINK)
+    await openList(page, BOX)
     heights.push((await expectCut(size, 'as the page loads')).height)
   }
   // Seven rows, half of the next one, and the line with the room above them.
@@ -189,7 +180,7 @@ export async function checkBoxHeight(page: Page): Promise<void> {
     { width: 320, height: 440 },
   ]) {
     await page.setViewportSize(size)
-    await openList(page, BOX_WITH_LINK)
+    await openList(page, BOX)
     const where = `no box at ${size.width} × ${size.height} px`
     const expectAll = async (when: string) => {
       const seen = await look(page)
@@ -227,7 +218,7 @@ async function expectWordsCut(page: Page, when: string): Promise<void> {
 export async function checkBoxAfterChanges(page: Page): Promise<void> {
   for (const width of [390, 360]) {
     await page.setViewportSize({ width, height: 740 })
-    await openList(page, BOX_WITH_LINK)
+    await openList(page, BOX)
     await expectWordsCut(page, `at ${width} px`)
     const { content } = await look(page)
     await page.addStyleTag({ content: TEXT_SPACING })
@@ -255,7 +246,7 @@ export async function checkBoxAfterChanges(page: Page): Promise<void> {
     [390, 740, 56],
   ]) {
     await page.setViewportSize({ width, height })
-    await openList(page, BOX_WITH_LINK)
+    await openList(page, BOX)
     const { scrolls } = await look(page)
     expect(scrolls, `a box at ${width} × ${height} px`).toBe(true)
     await boxOf(page).evaluate((box) => (box.scrollTop = box.scrollHeight))
@@ -269,17 +260,17 @@ export async function checkBoxAfterChanges(page: Page): Promise<void> {
 }
 
 /**
- * Checks the picture of the box in the manual: like the real one it ends inside the words of a row at every width, and
- * a small window shows the whole list.
+ * Checks the box that people use in the manual, which the library for Vue draws: like that of the script it ends inside
+ * the words of a row at every width, and a small window shows the whole list.
  *
  * @param page - A page.
  */
-export async function checkBoxPicture(page: Page): Promise<void> {
+export async function checkBoxExample(page: Page): Promise<void> {
   await page.setViewportSize({ width: 390, height: 800 })
   await page.goto('/komponenten/selection-list')
   for (const width of [390, 320, 344, 360, 375, 412, 430, 768, 1280]) {
     await page.setViewportSize({ width, height: 800 })
-    await expectWordsCut(page, `of the picture at ${width} px`)
+    await expectWordsCut(page, `of the example at ${width} px`)
     expect((await look(page)).height, `at ${width} px`).toBeLessThanOrEqual(400)
   }
   await page.setViewportSize({ width: 390, height: 440 })
@@ -333,7 +324,7 @@ export async function checkKeysInBox(page: Page): Promise<void> {
     { width: 390, height: 664 },
   ]) {
     await page.setViewportSize(size)
-    await openList(page, BOX_WITH_LINK)
+    await openList(page, BOX)
     await page.keyboard.press(tab)
     await expect(skipLink(page)).toBeFocused()
     await page.keyboard.press(tab)
@@ -367,7 +358,7 @@ export async function checkKeysInBox(page: Page): Promise<void> {
         await expect(choice(page, name), key).toBeChecked()
         await expect.poll(hidden, `${key} to ${name}, ${size.width} px`).toEqual([])
       }
-    await openList(page, BOX_WITH_LINK)
+    await openList(page, BOX)
   }
 
   const place = () => boxOf(page).evaluate((box) => Math.round(box.scrollTop))
@@ -430,7 +421,7 @@ export async function checkFocusInBox(page: Page): Promise<void> {
   ])
     for (const index of [5, 11, 17, 22]) {
       await page.setViewportSize({ width: from[0], height: from[1] })
-      if (index === 5) await openList(page, BOX_WITH_LINK)
+      if (index === 5) await openList(page, BOX)
       await focusRow(index)
       const isChosen = index % 2 === 0
       if (isChosen) await page.keyboard.press('Space')
@@ -451,7 +442,7 @@ export async function checkFocusInBox(page: Page): Promise<void> {
   await expect.poll(hidden, 'a radio button that arrow keys have chosen').toEqual([])
 
   await page.setViewportSize({ width: 390, height: 740 })
-  await openList(page, BOX_WITH_LINK)
+  await openList(page, BOX)
   await focusRow(22)
   await page.evaluate(() => {
     document.body.style.paddingBlockEnd = '3000px'
@@ -462,7 +453,7 @@ export async function checkFocusInBox(page: Page): Promise<void> {
   await changeWindow(page, 390, 664)
   expect(await scrolled(), 'the page, with the focus out of view').toBe(1500)
 
-  await openList(page, BOX_WITH_LINK)
+  await openList(page, BOX)
   await focusRow(3)
   await boxOf(page).evaluate((box) => (box.scrollTop = 500))
   const edge = (await boxOf(page).boundingBox())!
@@ -505,7 +496,7 @@ const scrollToEnd = (page: Page): Promise<void> =>
 export async function checkClickedRows(page: Page): Promise<void> {
   await page.setViewportSize({ width: 1100, height: 900 })
   for (const [form, list] of [
-    ['checkboxes', BOX_WITH_LINK],
+    ['checkboxes', BOX],
     ['radio buttons', oneAnswer('')],
   ]) {
     await openList(page, list)
@@ -531,7 +522,7 @@ export async function checkClickedRows(page: Page): Promise<void> {
  */
 export async function checkCutRows(page: Page): Promise<void> {
   for (const [form, list] of [
-    ['checkboxes', BOX_WITH_LINK],
+    ['checkboxes', BOX],
     ['radio buttons', oneAnswer('1.2.5')],
   ])
     for (const [width, height] of [
@@ -592,13 +583,9 @@ export async function checkBoxAtEndOfPage(page: Page): Promise<void> {
   const short = ['1.2.4 Untertitel (Live)', '2.4.7 Fokus sichtbar', '4.1.3 Statusmeldungen']
   await page.setViewportSize({ width: 390, height: 740 })
   for (const [form, list, first] of [
-    ['checkboxes', BOX_WITH_LINK, [long, ...short]],
+    ['checkboxes', BOX, [long, ...short]],
     ['radio buttons', oneAnswer('1.2.5'), [long]],
-    [
-      'checkboxes in a page whose main part scrolls',
-      SCROLLING_MAIN + BOX_WITH_LINK,
-      [long, ...short],
-    ],
+    ['checkboxes in a page whose main part scrolls', SCROLLING_MAIN + BOX, [long, ...short]],
   ] as const) {
     const isSeveral = form.startsWith('checkboxes')
     await openList(page, list)
@@ -629,7 +616,7 @@ export async function checkListOnShortPage(page: Page): Promise<void> {
   await page.setViewportSize({ width: 1100, height: 2400 })
   for (const [form, list] of [
     ['the most frequent ones first', LIST],
-    ['a box', BOX_WITH_LINK],
+    ['a box', BOX],
   ]) {
     await openList(page, list)
     expect(
@@ -662,7 +649,7 @@ export async function checkListBesideColumn(page: Page): Promise<void> {
   await page.setViewportSize({ width: 1100, height: 800 })
   for (const [form, list] of [
     ['the most frequent ones first', LIST],
-    ['a box', BOX_WITH_LINK],
+    ['a box', BOX],
   ])
     for (const longer of [80, 300]) {
       const column =
@@ -711,7 +698,7 @@ const WAYS_ON: Record<string, (page: Page) => Promise<unknown>> = {
  */
 export async function checkBoxAfterZooming(page: Page): Promise<void> {
   for (const [form, list] of [
-    ['checkboxes', BOX_WITH_LINK],
+    ['checkboxes', BOX],
     ['radio buttons', oneAnswer('')],
   ])
     for (const isClicked of [true, false])
@@ -764,7 +751,7 @@ export async function checkClickedAnswer(page: Page): Promise<void> {
 export async function checkBoxOnReturn(page: Page): Promise<void> {
   await page.setViewportSize({ width: 1100, height: 800 })
   for (const [form, list] of [
-    ['checkboxes', BOX_WITH_LINK],
+    ['checkboxes', BOX],
     ['radio buttons', oneAnswer('')],
   ]) {
     await openList(page, list)
@@ -796,7 +783,7 @@ export async function checkBoxOnReturn(page: Page): Promise<void> {
 export async function checkClearedBox(page: Page): Promise<void> {
   await page.setViewportSize({ width: 1100, height: 900 })
   for (const [form, list] of [
-    ['checkboxes', BOX_WITH_LINK],
+    ['checkboxes', BOX],
     ['radio buttons', oneAnswer('')],
     ['a radio button that is chosen', oneAnswer('1.4.12')],
   ]) {
@@ -827,7 +814,7 @@ export async function checkLinkPastList(page: Page): Promise<void> {
   ]) {
     const where = `${size.width} × ${size.height} px`
     await page.setViewportSize(size)
-    await openList(page, BOX_WITH_LINK)
+    await openList(page, BOX)
     const link = page.locator('.selection-list-skip')
     expect((await link.boundingBox())!.height, `without the focus at ${where}`).toBeLessThan(2)
     const before = await searchBox(page).boundingBox()
@@ -844,7 +831,7 @@ export async function checkLinkPastList(page: Page): Promise<void> {
     })
     expect(isOnTop, `nothing covers it at ${where}`).toBe(true)
     await page.keyboard.press('Enter')
-    await expect.poll(() => page.evaluate(() => location.hash)).toBe('#liste-kasten-ende')
+    await expect.poll(() => page.evaluate(() => location.hash)).toBe('#kriterien-ende')
     // The page goes along to the end of the list, also of one without a box, which is higher than the window.
     const end = () =>
       page
@@ -866,7 +853,7 @@ export async function checkLinkPastList(page: Page): Promise<void> {
  */
 export async function checkSearchInBox(page: Page): Promise<void> {
   await page.setViewportSize({ width: 1100, height: 800 })
-  await openList(page, BOX_WITH_LINK)
+  await openList(page, BOX)
   const line = page.locator('.selection-list-chosen')
   expect(await words(page)).toEqual(['24 Kriterien, nichts ausgewählt', '–', ''])
   await expect(line, 'nothing chosen').toBeHidden()
@@ -928,7 +915,7 @@ export async function checkSearchInBox(page: Page): Promise<void> {
  */
 export async function checkChosenNames(page: Page): Promise<void> {
   await page.setViewportSize({ width: 320, height: 800 })
-  await openList(page, BOX_WITH_LINK)
+  await openList(page, BOX)
   const long = '1.4.13 Inhalt bei Überfahren mit dem Zeiger oder Tastaturfokus'
   for (const name of ['1.2.4 Untertitel (Live)', long, '2.4.7 Fokus sichtbar'])
     await choice(page, name).check()
@@ -1055,8 +1042,8 @@ export async function checkBar(page: Page, isDrawn = true): Promise<number> {
   await page.setViewportSize({ width: 1100, height: 800 })
   const contrasts: number[] = []
   for (const times of [1, 12]) {
-    const rows = BOX_WITH_LINK.match(/<label class="field-choice.*?<\/label>/g)!.join('')
-    await openList(page, BOX_WITH_LINK.replace(rows, rows.repeat(times)))
+    const rows = BOX.match(/<label class="field-choice.*?<\/label>/g)!.join('')
+    await openList(page, BOX.replace(rows, rows.repeat(times)))
     const { left, width, top, bottom } = await boxOf(page).evaluate((box) => {
       const edge = box.getBoundingClientRect()
       // Beside the content, which ends where the bar begins.
@@ -1112,7 +1099,7 @@ export async function checkPrintedBox(page: Page): Promise<void> {
  * @param page - A page whose browser runs no scripts, 1100 px wide and 800 px high.
  */
 export async function checkBoxWithoutScript(page: Page): Promise<void> {
-  await openList(page, BOX_WITH_LINK)
+  await openList(page, BOX)
   for (const part of ['search', 'count', 'chosen'])
     await expect(page.locator(`.selection-list-${part}`), part).toBeHidden()
   const seen = await look(page)
@@ -1136,7 +1123,7 @@ export async function checkBoxWithoutScript(page: Page): Promise<void> {
  */
 export async function checkBoxOnPaper(page: Page): Promise<void> {
   await page.setViewportSize({ width: 390, height: 740 })
-  await openList(page, BOX_WITH_LINK)
+  await openList(page, BOX)
   const names = ['1.2.4 Untertitel (Live)', '1.2.5 Audiodeskription (aufgezeichnet)']
   for (const name of names) await choice(page, name).check()
   await scrollToEnd(page)
@@ -1152,7 +1139,7 @@ export async function checkBoxOnPaper(page: Page): Promise<void> {
 
   // As wide as a sheet of A4 between the margins of the manual.
   await page.setViewportSize({ width: 718, height: 1000 })
-  await openList(page, BOX_WITH_LINK)
+  await openList(page, BOX)
   await choice(page, '1.4.3 Kontrast (Minimum)').check()
   await boxOf(page).evaluate((box) => (box.scrollTop = 300))
   await searchBox(page).fill('Fokus')

@@ -56,8 +56,9 @@ const BAR_ROUTES = [...FIELD_ROUTES, '/komponenten/password-field', '/komponente
 async function readFields(page: Page) {
   const shown = await page.locator(FIELDS).evaluateAll((inputs) =>
     inputs
-      // An editor hides the text area whose place it takes, and the fields of a closed dialog do not exist for anybody.
-      .filter((input) => !input.closest('[inert], [hidden], dialog:not([open])'))
+      // Nobody gets what does not show: the text area whose place an editor takes, the fields of a closed dialog, and the
+      // dropdown that sorts a Data Table only where its heads are missing.
+      .filter((input) => !input.closest('[inert]') && input.checkVisibility())
       .map((input) => {
         const text = (element: Element | null) => (element?.textContent ?? '').replace(/\s+/g, ' ').trim()
         const field = input.closest('.field')
@@ -67,8 +68,11 @@ async function readFields(page: Page) {
           ariaRequired: String(input.getAttribute('aria-required') === 'true'),
           label: text(document.querySelector(`label[for="${input.id}"]`)),
           optional: Boolean(field?.querySelector('.field-label .field-optional')),
-          // A dropdown without „Bitte wählen“ is a setting: something is always chosen.
-          setting: input instanceof HTMLSelectElement && ![...input.options].some(({ value }) => value === ''),
+          // Two fields are settings that ask nothing: a dropdown without „Bitte wählen“, in which something is always
+          // chosen, and the field that searches a Selection List.
+          setting:
+            input.closest('.selection-list-search') !== null ||
+            (input instanceof HTMLSelectElement && ![...input.options].some(({ value }) => value === '')),
           hint: text(field?.querySelector('.field-hint') ?? null),
           // What a new password needs. The browser sets a space before the hidden comma after each rule.
           rules: [...(field?.querySelectorAll('.field-rules > li > :first-child') ?? [])]
@@ -250,7 +254,7 @@ test('after „Zurück“, the field of the example and the checkbox above it ag
   await expect(field).toBeEnabled()
   await page.goto('/lizenzen')
   await page.goBack()
-  await expect(page.locator('.manual-header .color-scheme')).toHaveClass(/is-ready/)
+  await untilScriptsHaveRun(page)
   // The browser may restore the check without an event that the page could hear, or the example starts
   // anew: a field that stays gray below a check would be wrong, and so would one that is free without it.
   expect(await field.isEnabled()).toBe(await box.isChecked())

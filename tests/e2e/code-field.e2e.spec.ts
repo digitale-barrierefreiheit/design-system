@@ -74,12 +74,13 @@ test('assistive technology gets the name, the hint and what a QR code has change
   })
   expect(letter.state('required')).toBe('true')
   expect(letter.state('invalid')).toBe('false')
-  // The address of this page with a code behind it, as a QR code opens it: the first field takes it.
+  // The address of a page with a code behind it, as a QR code opens it. The printed script reads it, and in an app the
+  // page does so, not the field of the library.
+  await openCode(page)
   await page.evaluate(() => void (location.hash = '#code=482173901156'))
-  await expect(page.locator('#code-brief')).toHaveValue('4821 7390 1156')
-  const [scanned] = await accessibleElements(page, '#code-brief')
+  await expect(page.locator('#code')).toHaveValue('4821 7390 1156')
+  const [scanned] = await accessibleElements(page, '#code')
   expect(scanned.description).toBe(FILLED_IN)
-  await expect(page.locator('#code-sms'), 'only the first field').toHaveValue('')
 })
 
 test('the measures that the page states', async ({ page }) => {

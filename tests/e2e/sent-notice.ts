@@ -5,6 +5,7 @@
  * @module
  */
 import { expect, type Page } from '@playwright/test'
+import { untilScriptsHaveRun } from './samples'
 
 /**
  * The ways in which people can put the form right: in the order of the summary or in one of their own, and
@@ -36,7 +37,7 @@ const WAYS = [
 export async function checkSentNotice(page: Page): Promise<void> {
   for (const { name, fields, send } of WAYS) {
     await page.goto('/komponenten/error-summary')
-    await expect(page.locator('.manual-header .color-scheme')).toHaveClass(/is-ready/)
+    await untilScriptsHaveRun(page)
     const form = page.locator('main form.form')
     const links = form.locator('.error-summary').getByRole('link')
     const button = form.getByRole('button', { name: 'Anmeldung absenden' })

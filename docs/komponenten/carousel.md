@@ -7,9 +7,6 @@ platforms: [web, vue, compose, swiftui]
 
 <script setup>
 import CarouselExample from '../.vitepress/theme/components/CarouselExample.vue'
-import { usePageScripts } from '../.vitepress/theme/run-page-scripts'
-
-usePageScripts(() => import('page-scripts:tooltip,carousel'))
 </script>
 
 # <span lang="en">Carousel</span>

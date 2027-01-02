@@ -5,19 +5,13 @@ status: entwurf
 platforms: [web, vue]
 ---
 
-<script setup>
-import { usePageScripts } from '../.vitepress/theme/run-page-scripts'
-
-usePageScripts(() => import('page-scripts:code-field'))
-</script>
-
 # <span lang="en">Code Field</span>
 
 <p class="lead">Ein Code Field ist ein Eingabefeld für einen Code, den jemand aus einem Brief oder einer SMS abschreibt. Die Ziffern sind groß und stehen in Gruppen, wie auf dem Papier. So kann man sie leichter vergleichen.</p>
 
 Status: Entwurf. Regeln und Schnittstellen können sich noch ändern.
 
-<figure class="example"><div class="example-stage"><div class="field"><label class="field-label" for="code-brief">Code</label><p class="field-hint" id="code-brief-hint">Er steht oben in deinem Brief und hat 12&nbsp;Ziffern.</p><div class="field-code"><input class="field-input" id="code-brief" size="14" inputmode="numeric" autocomplete="off" spellcheck="false" aria-required="true" aria-invalid="false" aria-describedby="code-brief-hint"></div></div></div><figcaption class="example-caption">Ein Code Field für einen Code aus einem Brief.<span class="example-on-screen"> Probier es aus: Schreib 12&nbsp;Ziffern, mit Lücken oder ohne.</span></figcaption></figure>
+<figure class="example"><div class="example-stage"><DbfCodeField id="code-brief" model-value="" label="Code" hint="Er steht oben in deinem Brief und hat 12&nbsp;Ziffern." :digits="12" /></div><figcaption class="example-caption">Ein Code Field für einen Code aus einem Brief.<span class="example-on-screen"> Probier es aus: Schreib 12&nbsp;Ziffern, mit Lücken oder ohne.</span></figcaption></figure>
 
 ## Wann verwenden
 
@@ -60,7 +54,7 @@ Druck den Code im Brief in denselben Gruppen, in denen ihn das Feld zeigt. Grupp
 
 ### Aus einer SMS oder einer App
 
-<figure class="example"><div class="example-stage"><div class="field"><label class="field-label" for="code-sms">Code aus der SMS</label><p class="field-hint" id="code-sms-hint">Wir haben ihn dir gerade geschickt. Er hat 6&nbsp;Ziffern.</p><div class="field-code"><input class="field-input" id="code-sms" size="7" data-group="3" inputmode="numeric" autocomplete="one-time-code" spellcheck="false" aria-required="true" aria-invalid="false" aria-describedby="code-sms-hint"></div></div></div><figcaption class="example-caption">Ein Code Field für sechs Ziffern aus einer SMS.<span class="example-on-screen"> Schreib sechs Ziffern: Die Lücke in der Mitte erscheint von selbst.</span></figcaption></figure>
+<figure class="example"><div class="example-stage"><DbfCodeField id="code-sms" model-value="" label="Code aus der SMS" hint="Wir haben ihn dir gerade geschickt. Er hat 6&nbsp;Ziffern." :digits="6" :group-size="3" autocomplete="one-time-code" /></div><figcaption class="example-caption">Ein Code Field für sechs Ziffern aus einer SMS.<span class="example-on-screen"> Schreib sechs Ziffern: Die Lücke in der Mitte erscheint von selbst.</span></figcaption></figure>
 
 - Ein Code aus einer SMS hat meist fünf oder sechs Ziffern (Kitamura 2020). Sechs stehen in zwei Gruppen zu je drei.
 - Mit `autocomplete="one-time-code"` weiß der Browser, dass der Code aus einer Nachricht kommt. Safari schlägt ihn dann auf dem iPhone, dem iPad und dem Mac von selbst vor (Kitamura 2020).

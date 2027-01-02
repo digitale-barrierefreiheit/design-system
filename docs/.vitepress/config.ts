@@ -10,12 +10,11 @@ import { dirname, join } from 'node:path'
 import { defineConfig } from 'vitepress'
 import tailwindcss from '@tailwindcss/vite'
 import { CODE_THEME, recolor } from './code-colors.ts'
-import { pageScripts } from './page-scripts.ts'
+import { pageScripts, readSamples } from './page-scripts.ts'
 import { writeRedirects } from './redirects.ts'
 import { isSample, serveSamples, withPictures, writeSamples } from './samples.ts'
 import { vueLibrary } from './vue-library.ts'
-import { adaptMediaQuery, showStoredColorSchemeEarly } from './theme/color-scheme.ts'
-import { showStoredContrastEarly } from './theme/contrast-choice.ts'
+import { adaptMediaQuery, adjustPicturesEarly } from './theme/picture-sources.ts'
 
 /**
  * Path under which the manual is served: "/" on its own domain, "/design-system/" on the project
@@ -23,6 +22,15 @@ import { showStoredContrastEarly } from './theme/contrast-choice.ts'
  * from actions/configure-pages; locally the manual is served at "/".
  */
 const base = `/${(process.env.DOCS_BASE ?? '').replace(/^\/+|\/+$/g, '')}/`.replace('//', '/')
+
+/**
+ * The script that the page about websites prints for the head of every page: it shows the reader's choice of light or dark
+ * mode and of more contrast before anything is drawn (D-064, D-088). The manual runs the very script that it prints.
+ */
+const [COLORS] = readSamples(
+  readFileSync(new URL('../layouts/website.md', import.meta.url), 'utf8'),
+  'js',
+)
 
 /** File of the build with the licences of all programs that the manual holds, for the page „Lizenzen“. */
 const LICENCES = 'licenses.txt'
@@ -56,6 +64,15 @@ function isExternal(href: string): boolean {
   const host = new URL(href).hostname.toLowerCase()
   return host !== OWN_DOMAIN && !host.endsWith(`.${OWN_DOMAIN}`)
 }
+
+/**
+ * Tells whether a link leads to a page that VitePress does not know: to a sample page (samples.ts), or to the demo of
+ * the Vue library, which only the workflow puts among the files of the manual (D-123).
+ *
+ * @param href - Address of the link as the Markdown names it, without the base path.
+ * @returns Whether the page is none of the manual's own.
+ */
+const isApart = (href: string): boolean => isSample(href) || href.startsWith('/demo/')
 
 /**
  * Puts the base path in front of the root-relative links of raw HTML, which VitePress leaves as
@@ -921,19 +938,15 @@ export default defineConfig({
     'Das Design-System von Digitale Barrierefreiheit e.V.: Marke, Gestaltung, Komponenten, Druck und digitale Medien.',
   base,
   cleanUrls: true,
-  // The sample pages are written after this check; scripts/check-links.mjs follows every link of the finished build.
-  ignoreDeadLinks: [isSample],
+  // The sample pages and the demo come after this check; scripts/check-links.mjs follows every link of the finished build.
+  ignoreDeadLinks: [isApart],
   lastUpdated: false,
   appearance: false,
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: `${base}brand/logo/favicon.svg` }],
-    // The reader's choice of light or dark mode and of more contrast, shown before anything is drawn (D-064, D-088). These
-    // functions stand alone, so that their text runs in the page.
-    [
-      'script',
-      {},
-      `(${showStoredContrastEarly.toString()})();(${showStoredColorSchemeEarly.toString()})(${adaptMediaQuery.toString()})`,
-    ],
+    // The pictures follow the choice right after the page does. These functions stand alone, so that their text runs in the
+    // page.
+    ['script', {}, `${COLORS}\n(${adjustPicturesEarly.toString()})(${adaptMediaQuery.toString()})`],
   ],
   markdown: {
     anchor: { permalink: undefined },
@@ -1162,11 +1175,11 @@ export default defineConfig({
         }
       })
 
-      // The sample pages (samples.ts) are pages of their own, which the router of VitePress does not know: with a
-      // target it leaves the click to the browser. Raw HTML sets the target itself.
-      md.core.ruler.push('links-to-samples', (state) => {
+      // The router of VitePress knows neither the sample pages nor the demo: with a target it leaves the click to the
+      // browser. Raw HTML sets the target itself.
+      md.core.ruler.push('links-to-pages-apart', (state) => {
         for (const link of state.tokens.flatMap(({ children }) => children ?? [])) {
-          if (link.type === 'link_open' && isSample(link.attrGet('href') ?? '')) link.attrSet('target', '_self')
+          if (link.type === 'link_open' && isApart(link.attrGet('href') ?? '')) link.attrSet('target', '_self')
         }
       })
 

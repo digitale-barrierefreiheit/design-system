@@ -51,34 +51,9 @@
     @apply md:ps-6 md:border-s-2 md:border-border;
   }
 
-  /*
-   * Switch for light and dark mode (D-064, D-075) at the end of the header: a segmented button of
-   * the CSS package (toggle-button.css) with a symbol in each of its three segments. Only what the
-   * manual adds stands here. The switch needs JavaScript: it stays invisible until it works, and is
-   * missing without JavaScript, on paper and in contrast themes, which decide between light and dark.
-   * Its symbols have the size of the small text of the header. Right beside it stands the button for more contrast
-   * (ContrastSwitch.vue), of which the package holds everything (`.contrast-switch`).
-   */
-  .color-scheme {
-    @apply relative text-small print:hidden forced:hidden;
-
-    @media (scripting: none) {
-      display: none;
-    }
-
-    &:not(.is-ready) {
-      visibility: hidden;
-    }
-  }
-
-  /* The label of the library's toggle button is as high as its box, not as a line of text. */
-  .manual-header .contrast-switch > .toggle-button {
-    @apply flex;
-  }
-
-  /* The picture of the switch on the page „Farben“ keeps room below it for its tooltip, so that the
-     sign stays inside the frame of the example. */
-  .example-stage:has(> .color-scheme) {
+  /* The picture of the switch for light and dark mode on the page „Farben“ keeps room below it for its tooltip, so that
+     the sign stays inside the frame of the example. */
+  .example-stage:has(> .color-scheme-switch) {
     /* A container, so that the sign, which a long name at 200 % text makes wider than the stage of a
        phone, wraps inside the frame of the example instead of standing out of it. */
     container-type: inline-size;
@@ -88,17 +63,19 @@
     }
   }
 
-  /* Where the stage is narrower than the longest name, as on a phone at 200 % text, the sign wraps
-     onto a second line: the picture keeps a line more below it. A container cannot ask its own
-     width, so the room grows on the switch, inside the room of the stage. */
-  @variant @max-narrowest {
-    .example-stage > .color-scheme {
+  .example-stage > .color-scheme-switch {
+    @apply relative;
+
+    /* Where the stage is narrower than the longest name, as on a phone at 200 % text, the sign wraps
+       onto a second line: the picture keeps a line more below it. A container cannot ask its own
+       width, so the room grows on the switch, inside the room of the stage. */
+    @variant @max-narrowest {
       @apply mb-4;
     }
   }
 
   /* The tooltip of the segment in the middle, which is the middle of the whole switch. */
-  .color-scheme > .demo-tooltip-sign {
+  .color-scheme-switch > .demo-tooltip-sign {
     max-inline-size: 100cqi;
   }
 
@@ -629,6 +606,17 @@
 
     @media screen {
       @apply roles-dark bg-background;
+    }
+  }
+
+  /* As people set it in the popover below the picture (PopoverExample.vue). */
+  .demo-video-subtitle-large {
+    @apply heading-3;
+  }
+
+  .demo-video-subtitle-without-surface {
+    @media screen {
+      @apply roles-emphasis bg-transparent;
     }
   }
 
@@ -2042,13 +2030,13 @@
     }
   }
 
-  .example-stage .segmented-button:not(.color-scheme) {
+  .example-stage .segmented-button:not(.color-scheme-switch) {
     @apply print:flex;
   }
 
   /* And so does what says why one of them is not available. */
   .example-stage .actions > p:not([role]),
-  .example-stage .segmented-button:not(.color-scheme) + :is(p, [role='status']) {
+  .example-stage .segmented-button:not(.color-scheme-switch) + :is(p, [role='status']) {
     @apply print:block;
   }
 

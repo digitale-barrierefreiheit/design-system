@@ -78,6 +78,7 @@ Since 2026-12-22 the components carry English names (D-076). Older entries keep 
 | D-120 | 2026-12-28 | decided by the association on 2026-12-28 (computer voices of Azure AI Speech, one woman and one man, speak our name, announcements and texts, and the manual says how such texts are made, items 1 to 3) and on the same day, as proposed by the agent, with the yes to the page „Gesprochene Texte“ (which two voices, how they sound, which of them speaks where, where a person speaks, that the voice says it is a computer, the words of the announcements, what the manual offers, who may use the recordings, what a text reader can do and that a person listens first, items 4 to 13); the agent settled the rest |
 | D-121 | 2027-01-01 | decided by the association (an eye in the field for a password, a check mark for each rule that is met, a button that suggests a password, the digits of a code in groups of four); settled by the agent on 2027-01-02 is everything else about both components |
 | D-122 | 2027-01-02 | decided by the association (the frame of an app in the browser is a component with a page of its own, so that the library for Vue can hold it); settled by the agent on the same day is everything else about it |
+| D-123 | 2027-01-02 | decided by the association (a sample app that shows the library of Vue components, with a switch between the four looks of an app; examples of the manual that are components of the library wherever that makes sense and saves a second script); settled by the agent on the same day is how |
 
 ## Decided
 
@@ -2574,3 +2575,29 @@ Everything else is settled when they are built (`ROADMAP.md`).
 7. **The name of the association in the last row is a default that an app can change** (`owner`), because the library is free for everybody and our name is not (D-057).
 8. **While somebody develops an app, the component says what people would miss later:** no link at the end of the page, an area without a symbol in the column, a small app with more than five areas.
 9. **Android and iOS get no such component:** their apps have a bar of areas of their own (D-116, `DbfScreen`).
+
+### D-123 The sample app, and a manual that runs the components of the library
+
+**Decided by the association on 2027-01-02,** once the frame of an app was published:
+
+1. **The library gets a sample app, its demo,** best with a switch between the four looks of an app (D-115). It stands below `/demo/` of the manual's address, as planned since D-083.
+2. **The manual shows components of the library in its examples wherever that makes sense and saves a second script.** *Against it:* an error in the library shows in the manual, too.
+
+**Settled by the agent on 2027-01-02** (D-103, item 1):
+
+*The demo:*
+
+3. **It is an invented app, the „Prüfbuch“ of our sample pages,** with the same organisations, areas and kinds of pages, and not a list of components alone: so it shows what the parts look like together. An area „Komponenten“ shows each of them in its variants and states. The sample pages below `/muster/` stay: they consist of the HTML and the scripts that the manual prints for websites without Vue.
+4. **A strip above the app says that it is a demo and holds the switch.** The choice stands in the storage of the browser and not in the address, like that for light and dark mode. Everything else is the app itself.
+5. **It works without a server,** as static pages that the workflow of this repository builds from the published state of the library and adds to the manual. So nothing in it is sent, and what somebody writes there is gone after a reload, as the notice after every form says. A push to the library alone does not change it: somebody starts the workflow by hand, as for the manual itself.
+6. **Search engines leave it out** (`noindex`), because its pages speak of events and organisations that do not exist.
+
+*The manual:*
+
+7. **Carousel, Toolbar, Ribbon, Rich Text Editor, Error Summary, Selection List, Password Field and Code Field** show what the library renders, and so do the switch for light and dark mode and the button for more contrast in the header. They look as before, compared pixel by pixel in both modes, at 320 px, on paper and in a contrast theme. Gone are the helpers that ran the printed scripts inside a page, and everything of ours that did once more what the library does.
+8. **The printed scripts stay, and the tests run them as they are printed** (D-083), no longer inside the examples. So nobody sees at a glance any more whether a printed script works; the tests say it in three engines.
+9. **The pictures of the manual follow the switch by a script of its own** (`theme/picture-sources.ts`), the only one left: no other website needs it, because there a picture in two versions stands in the HTML twice.
+10. **The early script in the `<head>` of every page is read from the page „Website“,** which prints it, instead of a copy.
+11. **Pages that had nothing but pictures get an example that people can use.** On the page of the Selection List these are the three lists that show its kinds. Dialog, Popover, Tooltip, Callout and Data Table, which could only be looked at so far, each begin their section „Verhalten“ with one. Every button in it does something that shows, such as a link that gets into a text, and nobody can lose anything: a reload brings all of it back. The pictures stay, because they show states that somebody would have to bring about first, and paper has nothing else. Filters and several pages of a Data Table stand in the demo only, because they need an address of their own. Pagination and Footer keep pictures alone: their links would lead nowhere.
+12. **The rule about kinds of characters for a password names „Satzzeichen“ instead of „Ausrufezeichen“** (D-121, item 7). The component takes a rule as plain text, in which no joint can stand, and the longer word broke without a hyphen on a phone with text twice as large.
+13. **A click in a popover never closes it** (D-094). The focus that leaves button and popover closes it, but not when it goes to what surrounds both, such as `<main tabindex="-1">`: browsers give it the focus with each click on words, Safari also with one on a switch. Before, a setting could not be changed with the pointer on a page with our own frame. The script that the page prints and the library both do so now, tried in three engines.

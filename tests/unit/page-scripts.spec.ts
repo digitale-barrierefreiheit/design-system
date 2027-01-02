@@ -1,5 +1,5 @@
 /**
- * The modules that run the printed scripts of pages in the examples of the manual (docs/.vitepress/page-scripts.ts).
+ * The modules that run the printed scripts of pages in the manual and in its tests (docs/.vitepress/page-scripts.ts).
  *
  * @module
  */
@@ -25,7 +25,7 @@ it('runs the scripts in their order and returns every function that they declare
   expect(Object.keys(functions)).toEqual(['say', 'hear'])
   functions.say('three')
   expect(await functions.hear()).toBe('one two three')
-  // An example that people open a second time begins anew.
+  // Whoever runs them a second time begins anew.
   expect(await run().hear()).toBe('one two')
 })
 
@@ -40,21 +40,19 @@ it('puts everything that the scripts import above the function that runs them', 
   expect(toModule(scripts).split('export default')[1]).not.toContain('import')
 })
 
-it('finds a script, or a sample in HTML, on every page that an example names', () => {
+it('finds a script on every page that the manual names', () => {
   const files = readdirSync(new URL('theme/', VITEPRESS), { recursive: true, encoding: 'utf8' })
     .filter((file) => /\.(ts|vue)$/.test(file))
     .map((file) => readFileSync(new URL(`theme/${file}`, VITEPRESS), 'utf8'))
   const names = files.flatMap((code) =>
-    [...code.matchAll(/^(?!\s*\*).*'page-(scripts|html):([^']+)'/gm)].flatMap(([, kind, pages]) =>
-      pages.split(',').map((page) => `${kind} ${page}`),
+    [...code.matchAll(/^(?!\s*\*).*'page-scripts:([^']+)'/gm)].flatMap(([, pages]) =>
+      pages.split(','),
     ),
   )
-  expect(new Set(names).size).toBeGreaterThan(4)
-  expect(names).toContain('html rich-text-editor')
+  expect(names).toContain('disclosure')
   for (const name of new Set(names)) {
-    const [kind, file] = name.split(' ')
-    const page = new URL(`../komponenten/${file}.md`, VITEPRESS)
+    const page = new URL(`../komponenten/${name}.md`, VITEPRESS)
     expect(existsSync(page), name).toBe(true)
-    expect(readFileSync(page, 'utf8'), name).toMatch(kind === 'html' ? /^```html$/m : /^```js$/m)
+    expect(readFileSync(page, 'utf8'), name).toMatch(/^```js$/m)
   }
 })

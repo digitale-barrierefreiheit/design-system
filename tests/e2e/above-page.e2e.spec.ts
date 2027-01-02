@@ -20,6 +20,7 @@ import {
   checkDialogRing,
   checkNothingAboveOnPaper,
   checkPopover,
+  checkPopoverClicks,
   checkPopoverPlaces,
   checkPopoverScroll,
   checkSessionDialog,
@@ -67,6 +68,9 @@ test('the button and the Escape key both extend a session, until its time is up'
 test('a popover opens and closes with its button, and closes once the focus has left it', ({
   page,
 }) => checkPopover(page))
+test('a popover stays open while somebody clicks in it, also where the browser gives the focus to what is around it', ({
+  page,
+}) => checkPopoverClicks(page))
 test('a popover scrolls to its end and keeps its place when its last setting changes', ({ page }) =>
   checkPopoverScroll(page))
 test('a popover stands at its button and inside the window at every place', ({ page }) =>

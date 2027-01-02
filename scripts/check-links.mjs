@@ -3,7 +3,9 @@
  * the site lies below the base path, points to a file that exists and, with a fragment, to an
  * element with that id. Run it after `npm run docs:build`, with the same DOCS_BASE as the build
  * (D-055). Examples are left out: their links show markup for the association's website, such as
- * `/mitglied-werden`, and lead nowhere in the manual. Code is left out as well.
+ * `/mitglied-werden`, and lead nowhere in the manual. Code is left out as well. The workflow puts the
+ * demo of the Vue library into the build (D-123), whose links are checked there, too. Without it, as
+ * after a build on one's own computer, the links that lead to it are left out.
  *
  * Usage: DOCS_BASE=/design-system/ node scripts/check-links.mjs
  *
@@ -18,6 +20,9 @@ const DIST = fileURLToPath(new URL('../docs/.vitepress/dist/', import.meta.url))
 
 /** Base path of the build, as in docs/.vitepress/config.ts. */
 const BASE = `/${(process.env.DOCS_BASE ?? '').replace(/^\/+|\/+$/g, '')}/`.replace('//', '/')
+
+/** Folder of the demo below the root of the build, which only the workflow fills. */
+const DEMO = 'demo/'
 
 /**
  * Lists the HTML files below a folder.
@@ -102,6 +107,7 @@ for (const page of htmlFiles(DIST)) {
         continue
       }
       const sitePath = path.startsWith('/') ? path.slice(BASE.length) : relative(DIST, join(dirname(page), path))
+      if (sitePath.startsWith(DEMO) && !existsSync(join(DIST, DEMO))) continue
       target = fileFor(sitePath)
       if (!target) {
         problems.push(`${pageName}: ${url} leads to no file`)

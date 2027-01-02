@@ -154,25 +154,25 @@ packages/
 docs/                VitePress manual (German) with a custom theme; theme/manual.css holds the
                      classes of the manual itself (examples, swatches, specimens), which are not
                      part of the CSS package; theme/fonts/ holds the Literata web fonts (SIL OFL)
-                     of the type specimens; theme/color-scheme.ts, theme/color-scheme-choice.ts
-                     and theme/components/ColorSchemeSwitch.vue hold the switch for light and dark
-                     mode (D-064, D-075), theme/contrast-choice.ts and theme/components/ContrastSwitch.vue the button
-                     for more contrast beside it (D-113, item 16), theme/components/ErrorSummaryExample.vue the form that people
-                     can send on the page of the Error Summary, theme/components/ToolbarExample.vue the bar whose
-                     gray buttons they can try, theme/components/CarouselExample.vue the pictures,
-                     the Cards and the talk that they can go through, as HTML alone, on which the page runs the scripts
-                     that it prints, with the words of the slides from theme/talk.ts, theme/components/RibbonExample.vue the
-                     tabs that they can open, theme/line-of-text.ts what the bars of these two do with their line of
-                     text, theme/components/RichTextEditorExample.vue the text that they can format,
-                     page-scripts.ts and theme/run-page-scripts.ts what lets these three run the very scripts that
-                     their pages print (`page-scripts:`), together with the files that such a script imports, which stand
-                     in theme/ too, such as theme/password-words.ts with the words out of which the example of the
-                     Password Field suggests one, the last of the three also in the very HTML of its page (`page-html:`),
-                     theme/field-links.ts what leads the
-                     links of its plain examples to their fields, theme/components/RoleSwatch.vue the swatch of
-                     a color role with its usual color and the one with more contrast, theme/box-picture.ts what
-                     cuts the box in the picture of a Selection List as the script of its page cuts the real one,
-                     until the library has the component; vue-library.ts builds the library of
+                     of the type specimens; the switch for light and dark mode and the button for more contrast in
+                     the header are components of the library (D-083), theme/picture-sources.ts lets the pictures
+                     of the manual follow that switch (D-064); theme/components/ErrorSummaryExample.vue holds the
+                     form that people can send on the page of the Error Summary,
+                     theme/components/ToolbarExample.vue the bar whose gray buttons they can try, on the page of the
+                     Tooltip with symbols alone, theme/components/RibbonExample.vue the tabs that they can open,
+                     theme/components/CarouselExample.vue the pictures, the Cards and the talk that they can go
+                     through, theme/components/RichTextEditorExample.vue the text that they can format, and
+                     DialogExample.vue, PopoverExample.vue and DataTableExample.vue beside it what they can open,
+                     sort and delete on those pages, all of them built from components of the library; beside them
+                     stands what these examples and those in the Markdown work with: theme/line-of-text.ts what the
+                     bars of two of them do with their line of text, theme/talk.ts the words of the slides,
+                     theme/selection-options.ts what people choose from in the Selection Lists,
+                     theme/new-password.ts the rules of the Password Fields and how one suggests a password,
+                     theme/password-words.ts the words for it, which the script of that page imports too;
+                     page-scripts.ts lets the manual and its tests run the very scripts that the pages print
+                     (`page-scripts:`), theme/field-links.ts is what leads the links of its plain examples to their
+                     fields, theme/components/RoleSwatch.vue the swatch of
+                     a color role with its usual color and the one with more contrast; vue-library.ts builds the library of
                      Vue components from the folder beside this repository, theme/index.ts makes its
                      components known to every page (D-083); config.ts and code-colors.ts highlight
                      code samples with the color roles (D-079), config.ts also lets the build write
@@ -1101,11 +1101,11 @@ node scripts/website-sitemap.mjs         # lists the published pages of the manu
 - **It builds what our pages say.** Its tests read them: they compare every component with the section „Schnittstelle: Vue und Nuxt“ of its page, and what it renders with the HTML of the samples. So the page changes first and the component after it, also where a rule is still proposed. After a change to an interface, a sample or a class, run its tests (see "Commands") and name in the report what no longer agrees.
 - **It takes `packages/css` from the working tree of this repository,** through a link: every change reaches it at once. Finish an edit there quickly, keep the names of classes, attributes and properties that it uses, and name every change of them in the report.
 - **A script that a component needs goes there, not here** – that of the navigation as decided, those of dialogs, popovers and whatever comes next in the same way (proposed, D-083): this repository specifies in the manual what the script does and brings the CSS.
-- **The manual shows its components** (decided, D-083). `docs/.vitepress/vue-library.ts` builds them from the sources in the folder beside this repository; every page can use them by their names: `<DbfSwitch :model-value="true">Untertitel</DbfSwitch>` keeps a state of its own without `v-model`. An example that needs a script is such a component; the test `tests/unit/examples.spec.ts` finds one that is not. An example that needs none, and a picture in an `inert` stage, stay plain HTML, like the sample below them (proposed). The build puts the base path before the `to` of a component, as before the `href` of raw HTML (`config.ts`). A component that takes the focus when it appears, such as an Error Summary, never stands there when a page opens; the links of its plain examples lead to their fields with the function of the library (`theme/field-links.ts`), because typing after such a link is lost in Safari otherwise. The stage of an example whose links lead to its own fields carries `vp-raw`, or the router of VitePress catches the click – never the whole figure, or „Zurück“ from a link in the caption leads to the top of the page. An example that does nothing without a script leaves paper and pages without JavaScript with `.example-with-script`. Until the library has a component, its example is a component of the theme, and best one that runs the very scripts that the page prints (`import('page-scripts:toggle-button,popover,toolbar')`, `usePageScripts()`): built once more in TypeScript, the examples of the Toolbar and the Ribbon did other things than the scripts below them.
+- **The manual shows its components** (decided, D-083). `docs/.vitepress/vue-library.ts` builds them from the sources in the folder beside this repository; every page can use them by their names: `<DbfSwitch :model-value="true">Untertitel</DbfSwitch>` keeps a state of its own without `v-model`. An example that needs a script is such a component; the test `tests/unit/examples.spec.ts` finds one that is not. An example that needs none, and a picture in an `inert` stage, stay plain HTML, like the sample below them (proposed). The build puts the base path before the `to` of a component, as before the `href` of raw HTML (`config.ts`). A component that takes the focus when it appears, such as an Error Summary, never stands there when a page opens; the links of its plain examples lead to their fields with the function of the library (`theme/field-links.ts`), because typing after such a link is lost in Safari otherwise. The stage of an example whose links lead to its own fields carries `vp-raw`, or the router of VitePress catches the click – never the whole figure, or „Zurück“ from a link in the caption leads to the top of the page. An example that does nothing without a script leaves paper and pages without JavaScript with `.example-with-script`. The header of the manual uses them, too, for its switch and its button for more contrast. The manual has no script of its own for what a component of the library does (D-122): until the library has a component, its example is a picture, because an example built by hand does other things than the component and the script that the page prints, as those of the Toolbar and the Ribbon did.
 - **Always its newest state** (proposed): the workflow fetches its branch `main` from GitHub beside this repository and publishes the very commit that its tests have seen. After a change of the library alone, somebody starts the workflow by hand (`gh workflow run Manual`), or the manual keeps the state of its last run.
 - **The order of a change** (proposed): the page first, then the library, then the examples. Each project is tested online with the published state of the other; an example that shows what the library has not published yet stops the publication of the manual.
 - The scripts that the pages print for websites without Vue stay (proposed), and the tests run them as they are written. They do what the components do.
-- Its demo is planned below `/demo/` of the manual's address; the workflow does nothing of that yet (open, D-083).
+- **Its demo, an invented app, stands below `/demo/`** (D-123). Only the workflow puts it there: it builds the demo from the state of the library that the tests have seen. After a build on one's own computer links to it lead nowhere; `npm run build && npx nuxt dev demo` in `../incl-vue` shows it on http://localhost:3000/demo/. A link to it in Markdown is written like any other, one in raw HTML carries `target="_self"`, and `scripts/check-links.mjs` checks both where the build holds the demo.
 - TypeScript stays at version 6 (proposed, an exception to D-031): Vue's compiler reads the types of the library's props with an interface that TypeScript 7 does not offer yet.
 - The package holds every file that it imports or shows. Inside this repository a path to a folder beside it works, in a packed version it leads nowhere; `tests/unit/css-package.spec.ts` packs it and builds it outside.
 

@@ -27,7 +27,7 @@ const DOCS = fileURLToPath(new URL('../../docs/', import.meta.url))
  * they are links above their sections.
  */
 const NEEDS_SCRIPT =
-  /class="[^"]*(?:\b(?:toggle-button-control|segment-control|switch-control|field-dropdown-control|popover-button)\b|(?<=[" ])accordion[" ])|<dialog\b|\scommandfor=|\sdata-(?:limit|enables)=|stage"><nav class="navigation navigation-row"[^>]*><details|class="toolbar"[\s\S]*?\saria-disabled=|(?<!demo-column-phone">)<div class="tabs["\s]|<div class="(?:carousel|ribbon|field rich-text-editor)["\s]/
+  /class="[^"]*(?:\b(?:toggle-button-control|segment-control|switch-control|field-dropdown-control|field-password-button|field-code|popover-button|dialog|callout|data-table|selection-list)\b|(?<=[" ])accordion[" ])|<dialog\b|\scommandfor=|\sdata-(?:limit|enables)=|stage"><nav class="navigation navigation-row"[^>]*><details|class="toolbar"[\s\S]*?\saria-disabled=|(?<!demo-column-phone">)<div class="tabs["\s]|<div class="(?:carousel|ribbon|field rich-text-editor)["\s]/
 
 /** The start tag of a stage, and whether people can use what it holds. */
 const STAGE = /<div class="example-stage[^>]*>/

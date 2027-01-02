@@ -411,7 +411,8 @@ test('at 200 % text size on phones, a quiet button as wide as the column keeps a
     await page.setViewportSize({ width, height: 900 })
     await page.goto('/komponenten/popover')
     await page.evaluate(() => document.fonts.ready)
-    await expect(page.locator('main .button-quiet', { hasText: 'Audiodeskription?' })).toHaveCount(1)
+    // In a picture, and in the example that people can use.
+    await expect(page.locator('main .button-quiet', { hasText: 'Audiodeskription?' })).toHaveCount(2)
     expect(await brokenWordsInActions(page), `${width} px`).toEqual([])
   }
 })

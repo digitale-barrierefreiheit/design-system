@@ -26,7 +26,12 @@ export const GROUPS: [name: string, path: string, group: string, width: number][
     320,
   ],
   ['the switch of a website', '/muster/termine', 'header .color-scheme-switch', 1280],
-  ['the switch of the manual', '/komponenten/radio-button', '.manual-header .color-scheme', 1280],
+  [
+    'the switch of the manual',
+    '/komponenten/radio-button',
+    '.manual-header .color-scheme-switch',
+    1280,
+  ],
 ]
 
 /** How far the ring reaches out of its element, and a pixel more. The name of a symbol opens further away. */

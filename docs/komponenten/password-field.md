@@ -6,9 +6,7 @@ platforms: [web, vue]
 ---
 
 <script setup>
-import { usePageScripts } from '../.vitepress/theme/run-page-scripts'
-
-usePageScripts(() => import('page-scripts:tooltip,password-field'))
+import { findProblem, LONG, MIXED, suggestPassword } from '../.vitepress/theme/new-password'
 </script>
 
 # <span lang="en">Password Field</span>
@@ -17,7 +15,7 @@ usePageScripts(() => import('page-scripts:tooltip,password-field'))
 
 Status: Entwurf. Regeln und Schnittstellen können sich noch ändern.
 
-<figure class="example"><div class="example-stage"><div class="field"><label class="field-label" for="passwort-neu">Neues Passwort</label><p class="field-hint" id="passwort-neu-hint">Dein Passwort braucht:</p><ul class="field-rules" role="list"><li data-rule="length" data-least="15"><span id="passwort-neu-laenge">mindestens 15&nbsp;Zeichen<span class="visually-hidden">,</span></span> <span class="visually-hidden"></span></li></ul><div class="field-password"><input class="field-input" id="passwort-neu" type="password" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false" aria-required="true" aria-invalid="false" aria-describedby="passwort-neu-hint passwort-neu-laenge"><button class="button-quiet field-password-button" type="button"><span class="icon icon-show" aria-hidden="true"></span><span class="visually-hidden">Neues Passwort anzeigen</span></button></div><div class="field-suggestion"><button class="button-secondary" type="button">Passwort vorschlagen</button><button class="button-quiet" type="button" hidden>Rückgängig machen</button><p></p></div><p class="visually-hidden" role="status"></p></div></div><figcaption class="example-caption">Ein Password Field für ein neues Passwort.<span class="example-on-screen"> Probier es aus: Nichts wird gesendet. Nimm trotzdem kein echtes Passwort.</span></figcaption></figure>
+<figure class="example"><div class="example-stage"><DbfPasswordField id="passwort-neu" model-value="" label="Neues Passwort" autocomplete="new-password" :rules="LONG" :suggest="suggestPassword" /></div><figcaption class="example-caption">Ein Password Field für ein neues Passwort.<span class="example-on-screen"> Probier es aus: Nichts wird gesendet. Nimm trotzdem kein echtes Passwort.</span></figcaption></figure>
 
 ## Wann verwenden
 
@@ -32,7 +30,7 @@ Nimm ein Password Field überall dort, wo jemand ein Passwort eingibt: beim Anme
 
 ## Anatomie
 
-<figure class="example"><div class="example-stage" inert><div class="field" data-has-script><label class="field-label" for="passwort-anatomie">Neues Passwort</label><p class="field-hint" id="passwort-anatomie-hint">Für dein Passwort gilt:</p><ul class="field-rules" role="list"><li data-rule="length" data-least="8" data-met><span id="passwort-anatomie-laenge">mindestens 8&nbsp;Zeichen<span class="visually-hidden">,</span></span> <span class="visually-hidden">erfüllt</span></li><li data-rule="kinds" data-least="3"><span id="passwort-anatomie-arten">drei dieser vier Arten von Zeichen: große Buchstaben, kleine Buchstaben, Ziffern, andere wie Ausrufe<span class="word-joint"></span>zeichen oder Leerzeichen<span class="visually-hidden">,</span></span> <span class="visually-hidden">noch nicht erfüllt</span></li><li data-rule="letters"><span id="passwort-anatomie-buchstaben">bei Buchstaben nur A bis Z, kein ä, ö, ü oder ß<span class="visually-hidden">,</span></span> <span class="visually-hidden">noch nicht erfüllt</span></li></ul><div class="field-password"><input class="field-input" id="passwort-anatomie" type="text" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false" aria-required="true" aria-invalid="false" aria-describedby="passwort-anatomie-hint passwort-anatomie-laenge passwort-anatomie-arten passwort-anatomie-buchstaben" value="grüner tee"><span class="button-quiet field-password-button"><span class="icon icon-hide" aria-hidden="true"></span><span class="visually-hidden">Neues Passwort verbergen</span></span></div><p class="field-problem">Bei Buchstaben gehen nur A bis Z. Schreib ä, ö, ü und ß als ae, oe, ue und ss.</p><div class="field-suggestion"><button class="button-secondary" type="button">Passwort vorschlagen</button><p></p></div></div></div><figcaption class="example-caption">Ein neues Passwort, während jemand es schreibt: mit Beschriftung, Regeln, Eingabefeld, Auge, Satz zu den Zeichen und Vorschlag.</figcaption></figure>
+<figure class="example"><div class="example-stage" inert><div class="field" data-has-script><label class="field-label" for="passwort-anatomie">Neues Passwort</label><p class="field-hint" id="passwort-anatomie-hint">Für dein Passwort gilt:</p><ul class="field-rules" role="list"><li data-rule="length" data-least="8" data-met><span id="passwort-anatomie-laenge">mindestens 8&nbsp;Zeichen<span class="visually-hidden">,</span></span> <span class="visually-hidden">erfüllt</span></li><li data-rule="kinds" data-least="3"><span id="passwort-anatomie-arten">drei dieser vier Arten von Zeichen: große Buchstaben, kleine Buchstaben, Ziffern, andere wie Satzzeichen oder Leerzeichen<span class="visually-hidden">,</span></span> <span class="visually-hidden">noch nicht erfüllt</span></li><li data-rule="letters"><span id="passwort-anatomie-buchstaben">bei Buchstaben nur A bis Z, kein ä, ö, ü oder ß<span class="visually-hidden">,</span></span> <span class="visually-hidden">noch nicht erfüllt</span></li></ul><div class="field-password"><input class="field-input" id="passwort-anatomie" type="text" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false" aria-required="true" aria-invalid="false" aria-describedby="passwort-anatomie-hint passwort-anatomie-laenge passwort-anatomie-arten passwort-anatomie-buchstaben" value="grüner tee"><span class="button-quiet field-password-button"><span class="icon icon-hide" aria-hidden="true"></span><span class="visually-hidden">Neues Passwort verbergen</span></span></div><p class="field-problem">Bei Buchstaben gehen nur A bis Z. Schreib ä, ö, ü und ß als ae, oe, ue und ss.</p><div class="field-suggestion"><button class="button-secondary" type="button">Passwort vorschlagen</button><p></p></div></div></div><figcaption class="example-caption">Ein neues Passwort, während jemand es schreibt: mit Beschriftung, Regeln, Eingabefeld, Auge, Satz zu den Zeichen und Vorschlag.</figcaption></figure>
 
 1. Beschriftung (<span lang="en">label</span>), Fehlermeldung (<span lang="en">error</span>) und Leiste (<span lang="en">bar</span>): wie in der [Anatomie des Text Fields](/komponenten/text-field#anatomie)
 2. Regeln (<span lang="en">rules</span>), nur bei einem neuen Passwort: was dein System verlangt. Vor jeder Regel steht ein Punkt. Ist sie erfüllt, steht dort ein Haken im Kreis, das Symbol „Erledigt“.
@@ -55,7 +53,7 @@ Beim Anmelden gibt es das Passwort schon. Die Beschriftung heißt dann nur „Pa
 
 Manche Systeme verlangen eine Mischung aus Zeichen oder nehmen keine Umlaute an. Kannst du das nicht ändern, stehen auch diese Regeln über dem Feld, bevor jemand schreibt. Sagt eine Regel, was nicht geht, heißt der Hilfetext davor „Für dein Passwort gilt:“.
 
-<figure class="example"><div class="example-stage"><div class="field"><label class="field-label" for="passwort-mischung">Neues Passwort</label><p class="field-hint" id="passwort-mischung-hint">Für dein Passwort gilt:</p><ul class="field-rules" role="list"><li data-rule="length" data-least="8"><span id="passwort-mischung-laenge">mindestens 8&nbsp;Zeichen<span class="visually-hidden">,</span></span> <span class="visually-hidden"></span></li><li data-rule="kinds" data-least="3"><span id="passwort-mischung-arten">drei dieser vier Arten von Zeichen: große Buchstaben, kleine Buchstaben, Ziffern, andere wie Ausrufe<span class="word-joint"></span>zeichen oder Leerzeichen<span class="visually-hidden">,</span></span> <span class="visually-hidden"></span></li><li data-rule="letters"><span id="passwort-mischung-buchstaben">bei Buchstaben nur A bis Z, kein ä, ö, ü oder ß<span class="visually-hidden">,</span></span> <span class="visually-hidden"></span></li></ul><div class="field-password"><input class="field-input" id="passwort-mischung" type="password" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false" aria-required="true" aria-invalid="false" aria-describedby="passwort-mischung-hint passwort-mischung-laenge passwort-mischung-arten passwort-mischung-buchstaben"><button class="button-quiet field-password-button" type="button"><span class="icon icon-show" aria-hidden="true"></span><span class="visually-hidden">Neues Passwort anzeigen</span></button></div><p class="field-problem"></p><p class="visually-hidden" role="status"></p></div></div><figcaption class="example-caption">Ein Feld für ein System, das drei Arten von Zeichen verlangt und keine Umlaute annimmt.<span class="example-on-screen"> Schreib zum Beispiel ein ä.</span></figcaption></figure>
+<figure class="example"><div class="example-stage"><DbfPasswordField id="passwort-mischung" model-value="" label="Neues Passwort" hint="Für dein Passwort gilt:" autocomplete="new-password" :rules="MIXED" :problem="findProblem" /></div><figcaption class="example-caption">Ein Feld für ein System, das drei Arten von Zeichen verlangt und keine Umlaute annimmt.<span class="example-on-screen"> Schreib zum Beispiel ein ä.</span></figcaption></figure>
 
 ### Mit oder ohne Vorschlag
 
@@ -690,14 +688,13 @@ So sieht das HTML für ein neues Passwort aus, mit dem Konto darüber:
 
 Hinter jeder Regel steht ein verstecktes Komma. Damit machen Screenreader zwischen zwei Regeln eine Pause.
 
-Verlangt dein System eine Mischung, kommt eine zweite Regel in die Liste. Ihre `id` nennst du auch in `aria-describedby`. Auf schmalen Bildschirmen teilt eine [Trennstelle](/digital/bausteine#trennstelle-word-joint) das lange Wort „Ausrufezeichen“:
+Verlangt dein System eine Mischung, kommt eine zweite Regel in die Liste. Ihre `id` nennst du auch in `aria-describedby`:
 
 ```html
 <li data-rule="kinds" data-least="3">
   <span id="passwort-arten">
     drei dieser vier Arten von Zeichen: große Buchstaben,
-    kleine Buchstaben, Ziffern, andere wie
-    Ausrufe<span class="word-joint"></span>zeichen
+    kleine Buchstaben, Ziffern, andere wie Satzzeichen
     oder Leerzeichen<span class="visually-hidden">,</span>
   </span>
   <span class="visually-hidden"></span>

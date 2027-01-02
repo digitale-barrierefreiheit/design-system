@@ -89,7 +89,9 @@ test('every switch is one in the accessibility tree, reports whether it is on, a
         .count(),
       `${route}: a switch in a form with a button`,
     ).toBe(0)
-    const selector = 'main .example-stage:not([inert]) .switch-control'
+    // One in a closed popover is there for nobody before somebody opens it.
+    const selector =
+      'main .example-stage:not([inert]) .switch-control:not([popover]:not(:popover-open) *)'
     const shown = await page.locator(selector).evaluateAll((inputs) =>
       (inputs as HTMLInputElement[]).map((input) => ({
         type: input.type,

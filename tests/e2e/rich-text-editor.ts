@@ -2208,12 +2208,15 @@ export async function checkEditorNames(page: Page): Promise<void> {
 }
 
 /**
- * What a part of a page consists of: its elements with their classes and their words, whatever stands between them,
- * without the words that a script writes into a line for screen readers.
+ * What a part of a page consists of: its elements with their classes and their words, whatever stands between them.
+ * Without the words that a script writes into a line for screen readers, the comments that Vue leaves, and the reasons of
+ * gray buttons, which the library takes away with the gray.
  */
 const readStructure = (part: Locator): Promise<unknown> =>
   part.evaluate((root) => {
     const read = (node: Node): unknown[] => {
+      if (node instanceof Comment) return []
+      if (node instanceof Element && node.matches('.popover-reason')) return []
       if (node instanceof Element && node.matches('[role="status"]')) return [node.localName]
       if (node instanceof Element)
         return [[node.localName, [...node.classList].sort(), [...node.childNodes].flatMap(read)]]
@@ -2294,7 +2297,7 @@ export async function checkEditorChoice(page: Page): Promise<void> {
     .first()
     .evaluate((link: HTMLElement) => link.click())
   await expect(page.locator('h1')).toHaveText('Toolbar')
-  await expect(page.locator('.tooltip')).toHaveCount(0)
+  await expect(signs).toHaveCount(0)
   await header.hover()
   await expect(signs).toHaveText(['Dunkel'])
 }
@@ -2335,7 +2338,8 @@ export async function checkEditorExample(page: Page): Promise<void> {
   await stage.getByRole('button', { name: 'Verlinken' }).click()
   const dialog = page.getByRole('dialog', { name: 'Link einfügen' })
   await expect(dialog).toBeVisible()
-  await skip(page, DIALOG_OPENS)
+  // The library waits with a timer, which no test moves forward.
+  await page.waitForTimeout(DIALOG_OPENS)
   await dialog.locator('.button').click()
   await expect(dialog.locator('.field-error').first()).toBeVisible()
   await dialog.getByLabel(ADDRESS).fill('w3.org')

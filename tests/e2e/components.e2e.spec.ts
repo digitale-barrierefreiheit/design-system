@@ -37,7 +37,7 @@ test('every page starts as the build has written it, with every component that i
   let components = 0
   for (route of ROUTES) {
     await page.goto(route)
-    await expect(page.locator('.manual-header .color-scheme'), route).toHaveClass(/is-ready/)
+    await untilScriptsHaveRun(page)
     const unknown = await page.evaluate(() =>
       [...document.querySelectorAll('*')]
         .map((element) => element.localName)
@@ -124,7 +124,6 @@ test('nothing but links and controls listens for clicks on itself', async ({ pag
   let controls = 0
   for (const route of ROUTES) {
     await page.goto(route)
-    await expect(page.locator('.manual-header .color-scheme'), route).toHaveClass(/is-ready/)
     await untilScriptsHaveRun(page)
     const { result } = await cdp.send('Runtime.evaluate', { expression: 'document.body' })
     const { listeners } = await cdp.send('DOMDebugger.getEventListeners', {

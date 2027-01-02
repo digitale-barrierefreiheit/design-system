@@ -61,7 +61,7 @@ import { expect, test, type Locator, type Page } from '@playwright/test'
 import { computed, luminance, painted, ratio } from './contrast'
 import { setTextSize, TEXT_SPACING } from './reader-settings'
 import { ROUTES } from './routes'
-import { openWithStyles } from './samples'
+import { openWithStyles, untilScriptsHaveRun } from './samples'
 import { checkShortSegments } from './short-segments'
 
 declare global {
@@ -85,19 +85,24 @@ const PAGES = [
   '/komponenten/toolbar',
   '/komponenten/ribbon',
   '/komponenten/rich-text-editor',
+  '/komponenten/tooltip',
+  '/komponenten/callout',
   '/marke/symbole',
 ]
 
-/** Those of them on which one is on from the start. In the examples of the bars all are off. */
-const WITH_ONE_ON = PAGES.filter((route) => !/toolbar|ribbon|editor/.test(route))
+/**
+ * Those of them on which one is on from the start, on screens and on paper. In the examples of the bars all are off, and
+ * that of the Callout does not print.
+ */
+const WITH_ONE_ON = PAGES.filter((route) => !/toolbar|ribbon|editor|tooltip|callout/.test(route))
 
 /**
- * Pages that show them only in pictures, which nobody can use: as filters, in a popover, beside a callout, and the switch
- * for light and dark mode, on the page of the colors and in the pictures of a Header (color-scheme.e2e.spec.ts).
+ * Pages that show them only in pictures, which nobody can use: as filters, in a popover, and the switch for light and dark
+ * mode, on the page of the colors and in the pictures of a Header (color-scheme.e2e.spec.ts). Those in the example of the
+ * Popover work, but only once somebody has opened it (usable-examples.e2e.spec.ts).
  */
 const PICTURES = [
   '/komponenten/badge',
-  '/komponenten/callout',
   '/komponenten/data-table',
   '/komponenten/header',
   '/komponenten/popover',
@@ -114,6 +119,7 @@ const LIVE = `main .example-stage:not([inert]) ${BUTTON}`
 async function openPage(page: Page, route: string): Promise<void> {
   await page.goto(route)
   await expect(page.locator(LIVE).first()).toBeVisible()
+  await expect(page.locator('.rich-text-editor:not([data-has-script], [inert] *)')).toHaveCount(0)
 }
 
 /** Segmented buttons that work. */
@@ -321,7 +327,8 @@ test('toggle buttons and segmented buttons appear only on the pages whose tests 
   expect(found.sort()).toEqual([...PAGES, ...PICTURES].sort())
   for (const route of PICTURES) {
     await page.goto(route)
-    await expect(page.locator(LIVE), `buttons that work on ${route}`).toHaveCount(0)
+    const working = page.locator(LIVE).filter({ visible: true })
+    await expect(working, `buttons that work on ${route}`).toHaveCount(0)
   }
 })
 
@@ -524,12 +531,12 @@ for (const route of PAGES) {
           if (input.matches(':disabled')) return []
           // Beside a symbol, and where no mark shows because its author left it out, the words keep their place too.
           const beside =
-            (label.querySelector(':scope > .icon') &&
-              !label.querySelector(':scope > .visually-hidden')) ||
-            (!matchMedia('(prefers-contrast: more)').matches &&
-              label.matches(
-                '.toggle-button-without-check-mark, .segmented-button-without-check-mark *',
-              ))
+            !label.querySelector(':scope > .visually-hidden') &&
+            (label.querySelector(':scope > .icon') ||
+              (!matchMedia('(prefers-contrast: more)').matches &&
+                label.matches(
+                  '.toggle-button-without-check-mark, .segmented-button-without-check-mark *',
+                )))
           const width = label.getBoundingClientRect().width
           const start = beside ? window.dbfWordStart(label) : 0
           const was = input.checked
@@ -2403,11 +2410,11 @@ for (const { route, control } of EXAMPLES) {
     page,
   }) => {
     await page.goto(route)
-    await expect(page.locator('.manual-header .color-scheme')).toHaveClass(/is-ready/)
+    await untilScriptsHaveRun(page)
     await checkExample(page, control)
     // A page and its components may both answer the key.
     await page.reload()
-    await expect(page.locator('.manual-header .color-scheme')).toHaveClass(/is-ready/)
+    await untilScriptsHaveRun(page)
     await page.addScriptTag({ content: shownScript() })
     await checkExample(page, control)
   })

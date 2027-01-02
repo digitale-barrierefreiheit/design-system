@@ -1,63 +1,63 @@
 <script setup lang="ts">
 /**
- * Toolbar that people can use on its page (docs/komponenten/toolbar.md, section „Nicht verfügbar“, D-106), until the
- * library of Vue components has one (D-083). Its four buttons act on one line of a recipe (line-of-text.ts). They turn
- * gray when they can do nothing, and the scripts that the page prints or names say why once somebody presses them.
+ * Toolbar that people can use on two pages, built from the library of Vue components (D-083): with words on its own
+ * (docs/komponenten/toolbar.md, section „Nicht verfügbar“, D-106), and with symbols alone, whose names a sign shows, on
+ * that of the Tooltip (docs/komponenten/tooltip.md, section „Verhalten“, D-123). Its four buttons act on one line of a
+ * recipe (line-of-text.ts). They turn gray when they can do nothing, and say why once somebody presses them.
  */
+import {
+  DbfToggleButton,
+  DbfToolbar,
+  DbfToolbarButton,
+  DbfToolbarGroup,
+} from '@digitale-barrierefreiheit/vue'
 import { useLineOfText } from '../line-of-text'
-import { usePageScripts } from '../run-page-scripts'
 
-const scripts = usePageScripts(() => import('page-scripts:toggle-button,popover,toolbar'))
-const { id, look, reasons, describe, change, changeKind, step } = useLineOfText(scripts)
+const { labels = 'words' } = defineProps<{
+  /** What the buttons show. */
+  labels?: 'words' | 'symbols'
+}>()
+
+const { look, reasons, status, change, changeKind, step } = useLineOfText()
 </script>
 
 <template>
   <div>
-    <div class="toolbar" role="group" aria-label="Zeile gestalten">
-      <div class="toolbar-group">
-        <button
-          type="button"
-          class="button-secondary button-backward"
-          v-bind="describe('undo')"
-          @click="step($event, -1)"
+    <DbfToolbar v-model:status="status" label="Zeile gestalten" :labels="labels">
+      <DbfToolbarGroup>
+        <DbfToolbarButton
+          icon="undo"
+          direction="backward"
+          :disabled-reason="reasons.undo"
+          @click="step(-1)"
         >
           Rückgängig
-        </button>
-        <div :id="`${id}-undo`" class="popover popover-reason" popover>{{ reasons.undo }}</div>
-        <button
-          type="button"
-          class="button-secondary"
-          v-bind="describe('redo')"
-          @click="step($event, 1)"
-        >
+        </DbfToolbarButton>
+        <DbfToolbarButton icon="redo" :disabled-reason="reasons.redo" @click="step(1)">
           Wiederholen
-        </button>
-        <div :id="`${id}-redo`" class="popover popover-reason" popover>{{ reasons.redo }}</div>
-      </div>
-      <div class="toolbar-group">
-        <label class="toggle-button toggle-button-without-check-mark">
-          <input
-            class="toggle-button-control"
-            type="checkbox"
-            :checked="look.kind === 'heading'"
-            @click="changeKind('heading')"
-          />
+        </DbfToolbarButton>
+      </DbfToolbarGroup>
+      <DbfToolbarGroup>
+        <DbfToggleButton
+          :model-value="look.kind === 'heading'"
+          icon="heading"
+          hide-check-mark
+          @update:model-value="changeKind('heading')"
+        >
           Überschrift
-        </label>
-        <label class="toggle-button toggle-button-without-check-mark">
-          <input
-            class="toggle-button-control"
-            type="checkbox"
-            :checked="look.kind === 'heading' || look.bold"
-            v-bind="describe('bold')"
-            @click="change({ bold: !look.bold })"
-          />
+        </DbfToggleButton>
+        <DbfToggleButton
+          :model-value="look.kind === 'heading' || look.bold"
+          :disabled="!!reasons.bold"
+          :hint="reasons.bold"
+          icon="bold"
+          hide-check-mark
+          @update:model-value="change({ bold: $event })"
+        >
           Fett
-        </label>
-        <div :id="`${id}-bold`" class="popover popover-reason" popover>{{ reasons.bold }}</div>
-      </div>
-      <p class="visually-hidden" role="status"></p>
-    </div>
+        </DbfToggleButton>
+      </DbfToolbarGroup>
+    </DbfToolbar>
     <div class="demo-toolbar-content">
       <h4 v-if="look.kind === 'heading'" class="demo-toolbar-heading">Apfelkuchen vom Blech</h4>
       <p v-else>

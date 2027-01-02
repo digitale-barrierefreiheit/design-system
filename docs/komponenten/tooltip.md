@@ -5,11 +5,15 @@ status: entwurf
 platforms: [web, vue, compose, swiftui]
 ---
 
+<script setup>
+import ToolbarExample from '../.vitepress/theme/components/ToolbarExample.vue'
+</script>
+
 # Tooltip
 
 <p class="lead">Ein Tooltip ist ein kleines Schild. Es zeigt den Namen eines Symbols, neben dem kein Wort steht. Es erscheint, wenn der Mauszeiger auf dem Symbol ruht oder der Fokus dort liegt.</p>
 
-Status: Entwurf. Regeln und Schnittstellen können sich noch ändern. Die Beispiele sind noch Bilder, die man nicht bedienen kann.
+Status: Entwurf. Regeln und Schnittstellen können sich noch ändern.
 
 <figure class="example"><div class="example-stage" inert><div class="actions"><button class="button-quiet button-icon-only" type="button"><span class="icon icon-search" aria-hidden="true"></span><span class="visually-hidden">Suchen</span></button><span class="demo-tooltip"><button class="button-quiet button-icon-only demo-pointer" type="button"><span class="icon icon-print" aria-hidden="true"></span><span class="visually-hidden">Drucken</span></button><span class="demo-tooltip-sign" aria-hidden="true">Drucken</span><svg class="demo-cursor" viewBox="0 0 15 21" aria-hidden="true"><path d="M1.5 1.5v15.2l3.6-3.2 2.5 5.6 2.6-1.1-2.5-5.6h5z"/></svg></span><a class="button-quiet button-icon-only" href="/"><span class="icon icon-home" aria-hidden="true"></span><span class="visually-hidden">Startseite</span></a></div></div><figcaption class="example-caption">Der Zeiger ruht auf dem Drucker. Das Schild zeigt den Namen des Symbols: „Drucken“.</figcaption></figure>
 
@@ -81,6 +85,10 @@ In den Kontrastmodi von Windows nimmt das Schild die Farben des Kontrastmodus an
 Auf Papier gibt es keinen Tooltip, denn dort zeigt niemand auf etwas.
 
 ## Verhalten
+
+<p class="example-with-script">Hier kannst du Tooltips ausprobieren, mit der Maus oder mit der Tabulatortaste. Die Symbole wirken auf die Zeile „Apfelkuchen vom Blech“.</p>
+
+<figure class="example example-with-script"><div class="example-stage"><ToolbarExample labels="symbols" /></div><figcaption class="example-caption">Drück die Escape-Taste, solange ein Schild zu sehen ist: Es verschwindet, und der Fokus bleibt auf dem Symbol.</figcaption></figure>
 
 - Es ist immer nur ein Schild zu sehen. Liegen Zeiger und Fokus auf verschiedenen Symbolen, zählt, was zuletzt bewegt wurde.
 - Ist ein Schild offen und der Zeiger wandert zum nächsten Symbol, wechselt der Name ohne Wartezeit.

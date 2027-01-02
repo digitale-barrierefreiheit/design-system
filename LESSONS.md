@@ -2,6 +2,10 @@
 
 Findings of reviews that could recur, and the rules derived from them. Newest first. When a rule proves general, move it into `AGENTS.md`, a checklist or a test and note that here.
 
+## 2027-01-02 – The manual runs the library (D-123)
+
+- **A page of a test that is simpler than a real one hides a fault.** The script of the Popover closed it as soon as the focus had left button and popover. Our own frame of a website prescribes `<main tabindex="-1">`, and that takes the focus with each click on words, in Safari also with one on a switch or a button. So on every real page a click on the words of a setting closed the popover, and nothing was set. The library did the same, because it follows the script. No test had such a `<main>`; the first example that people can use showed it at once. Rule: `openAbove()` gives every page of these tests a `<main>` that can take the focus, and a rule about where the focus goes asks what surrounds the component, too.
+
 ## 2027-01-02 – A second look at the two fields, after their corrections
 
 - **What moves into view must not push anything else out of it** (accessibility review). The sentence about letters came into view in a low window and pushed out the field in which somebody was writing. Rule: after everything that scrolls, a test looks at the field in use too, in a window as low as that of a phone with its keyboard and with large text.

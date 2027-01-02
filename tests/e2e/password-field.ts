@@ -60,7 +60,7 @@ const PLAIN = `<div class="field"><label class="field-label" for="name">Dein Nam
 /** The three rules of that field in words, as people read and hear them. */
 const LENGTH_IN_WORDS = 'mindestens 8 Zeichen'
 const KINDS_IN_WORDS =
-  'drei dieser vier Arten von Zeichen: große Buchstaben, kleine Buchstaben, Ziffern, andere wie Ausrufezeichen oder Leerzeichen'
+  'drei dieser vier Arten von Zeichen: große Buchstaben, kleine Buchstaben, Ziffern, andere wie Satzzeichen oder Leerzeichen'
 const LETTERS_IN_WORDS = 'bei Buchstaben nur A bis Z, kein ä, ö, ü oder ß'
 
 const IS_RIGHT = 'Dein Passwort erfüllt alle Regeln.'

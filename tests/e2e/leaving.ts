@@ -47,7 +47,7 @@ export const chooseAndLeave = (group: Locator, way: Way, next: string): Promise<
 export async function checkChoiceOnLeaving(page: Page): Promise<void> {
   await page.setViewportSize({ width: 1280, height: 800 })
   await page.emulateMedia({ colorScheme: 'light' })
-  const group = page.locator('.manual-header .color-scheme.is-ready')
+  const group = page.locator('.manual-header .color-scheme-switch[data-has-script]')
   for (const way of ['click', 'arrow key', 'held arrow key'] as const) {
     await page.goto('/')
     await page.evaluate(() => localStorage.clear())

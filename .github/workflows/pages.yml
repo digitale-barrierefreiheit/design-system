@@ -8,6 +8,10 @@
 # nothing is published that no test has seen. After a change of the library alone, run this workflow
 # by hand, or the manual keeps the state of its last run.
 #
+# The demo of the library, an app to try below /demo/ (D-123), belongs to the same publication. It is
+# built from that commit, whose own workflow has tested it, and stands among the files of the manual
+# before the links are checked.
+#
 # The browser tests run in three parts at the same time, because one after the other they take more
 # than half an hour. All three have to pass.
 name: Manual
@@ -109,7 +113,9 @@ jobs:
         with:
           node-version: lts/*
           cache: npm
-          cache-dependency-path: design-system/package-lock.json
+          cache-dependency-path: |
+            design-system/package-lock.json
+            incl-vue/package-lock.json
       - id: pages
         uses: actions/configure-pages@v6
       - run: npm ci
@@ -117,6 +123,13 @@ jobs:
         run: npm run docs:build
         env:
           DOCS_BASE: ${{ steps.pages.outputs.base_path }}
+      - name: Build the demo of the library and put it below /demo/
+        working-directory: incl-vue
+        run: |
+          npm ci
+          npm run build
+          npx nuxt generate demo
+          cp -r demo/.output/public ../design-system/docs/.vitepress/dist/demo
       - name: Links of the build
         run: node scripts/check-links.mjs
         env:

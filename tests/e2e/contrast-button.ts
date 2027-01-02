@@ -273,7 +273,7 @@ export async function checkContrastInManual(open: Page): Promise<void> {
   await page.emulateMedia({ colorScheme: 'light', contrast: 'more' })
   await page.goto('/komponenten/card')
   const button = page.locator('.manual-header .contrast-switch')
-  await expect(page.locator('.manual-header .color-scheme.is-ready')).toBeVisible()
+  await expect(page.locator('.manual-header .color-scheme-switch[data-has-script]')).toBeVisible()
   await expect(button).toBeHidden()
   const stronger = await linkColor(page)
   await page.emulateMedia({ contrast: 'no-preference' })

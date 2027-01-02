@@ -5,11 +5,15 @@ status: entwurf
 platforms: [web, vue, compose, swiftui]
 ---
 
+<script setup>
+import PopoverExample from '../.vitepress/theme/components/PopoverExample.vue'
+</script>
+
 # <span lang="en">Popover</span>
 
 <p class="lead">Ein Popover ist eine kleine Fläche, die sich mit einem Klick neben ihrem Button öffnet. Es zeigt eine kurze Erklärung oder ein paar Einstellungen. Der Rest der Seite bleibt dabei bedienbar.</p>
 
-Status: Entwurf. Regeln und Schnittstellen können sich noch ändern. Die Beispiele sind noch Bilder, die man nicht bedienen kann.
+Status: Entwurf. Regeln und Schnittstellen können sich noch ändern.
 
 <figure class="example"><div class="example-stage" inert><div class="stack"><div class="demo-video"><p class="demo-video-title">So entstehen gute Untertitel</p><p class="demo-video-subtitle">Zuerst schreibst du auf, was gesagt wird.</p></div><div class="demo-popover"><div class="demo-popover-place"><button class="button-secondary popover-button" type="button">Untertitel einstellen</button><div class="popover"><fieldset class="segmented-button" role="radiogroup"><legend>Größe der Untertitel</legend><label class="segment"><input class="segment-control" type="radio" name="bild-groesse" checked>Normal</label><label class="segment"><input class="segment-control" type="radio" name="bild-groesse">Groß</label></fieldset><label class="switch switch-with-check-mark"><input class="switch-control" type="checkbox" role="switch" checked>Dunkle Fläche hinter den Untertiteln</label></div></div><div class="demo-popover-page stack"><p>Das Video erklärt in drei Minuten, worauf es bei Untertiteln ankommt. Wer lieber liest, findet hier alles als Text.</p><p>Schreib zuerst auf, was im Video gesagt wird. Viele Programme machen dir dafür einen Vorschlag. Lies ihn genau durch, denn Namen und Fachwörter stimmen oft nicht.</p><p>Zeig das Video danach jemandem, der es noch nicht kennt. Kann diese Person alles mitlesen, ohne anzuhalten? Dann sind die Untertitel lang genug zu sehen.</p></div></div></div></div><figcaption class="example-caption">Zwei Einstellungen für die Untertitel. Das Popover verdeckt nur Text, das Video bleibt zu sehen.</figcaption></figure>
 
@@ -125,6 +129,10 @@ In den Kontrastmodi von Windows fehlt der Schatten, und allein der Rahmen zeigt,
 Auf Papier fehlt ein Popover, auch ein offenes. Es enthält nichts, was man dort vermissen würde.
 
 ## Verhalten
+
+<p class="example-with-script">Hier kannst du zwei Popover ausprobieren. Die Einstellungen wirken sofort auf den Untertitel im Bild darüber.</p>
+
+<figure class="example example-with-script"><div class="example-stage"><PopoverExample /></div><figcaption class="example-caption">Öffne die Einstellungen und danach die Erklärung: Das erste Popover schließt sich dann von selbst.</figcaption></figure>
 
 | Taste | Wirkung |
 | --- | --- |
@@ -292,14 +300,18 @@ for (const type of ['scroll', 'resize'])
 
 // Verlässt der Fokus Button und Popover, schließt sich
 // das Popover. Sonst könnte es verdecken, was jetzt den
-// Fokus hat.
+// Fokus hat. Was beide umgibt, zählt nicht: Ein Klick auf
+// Wörter im Popover gibt <main tabindex="-1"> den Fokus,
+// in Safari auch ein Klick auf einen Button.
 document.addEventListener('focusin', ({ target }) => {
   const popovers = document.querySelectorAll(
     '.popover:popover-open',
   )
   for (const popover of popovers) {
     const button = popover.previousElementSibling
-    if (!button.contains(target) && !popover.contains(target))
+    const isInside =
+      button.contains(target) || popover.contains(target)
+    if (!isInside && !target.contains(popover))
       popover.hidePopover()
   }
 })

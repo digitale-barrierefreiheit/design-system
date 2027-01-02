@@ -58,6 +58,7 @@ import {
   checkDialogRing,
   checkNothingAboveOnPaper,
   checkPopover,
+  checkPopoverClicks,
   checkPopoverPlaces,
   checkPopoverScroll,
   checkSessionDialog,
@@ -320,7 +321,7 @@ import {
   checkTurningRing,
 } from './progress'
 import { checkSaidLater, PLACES } from './said-later'
-import { openWithStyles, samples, untilReady } from './samples'
+import { openWithStyles, samples, untilReady, untilScriptsHaveRun } from './samples'
 import {
   checkClearedList,
   checkListAfterReturn,
@@ -345,7 +346,7 @@ import {
   checkBoxHeight,
   checkBoxOnPaper,
   checkBoxOnReturn,
-  checkBoxPicture,
+  checkBoxExample,
   checkBoxWithoutScript,
   checkChosenNames,
   checkClearedBox,
@@ -559,7 +560,7 @@ for (const engine of [firefox, webkit]) {
     // people can send. Without a script WebKit shows the focus in the field and drops what people type.
     test('after a link of an Error Summary people can type at once', async () => {
       await page.goto('/komponenten/error-summary')
-      await expect(page.locator('.manual-header .color-scheme')).toHaveClass(/is-ready/)
+      await untilScriptsHaveRun(page)
       await page.getByRole('button', { name: 'Anmeldung absenden' }).click()
       const summaries = page.locator('main .example-stage:not([inert]) .error-summary')
       await expect(summaries).toHaveCount(3)
@@ -814,7 +815,7 @@ for (const engine of [firefox, webkit]) {
 
     test('the Tab key takes the possibility with the focus in the open list of a dropdown', async () => {
       const { select, open, isOpen } = await openDropdowns()
-      await expect(page.locator('.manual-header .color-scheme')).toHaveClass(/is-ready/)
+      await untilScriptsHaveRun(page)
       await select.focus()
       await open(select)
       await page.keyboard.press('ArrowDown')
@@ -949,6 +950,8 @@ for (const engine of [firefox, webkit]) {
       checkSessionDialog(page))
     test('a popover opens and closes with its button, and closes once the focus has left it', () =>
       checkPopover(page))
+    test('a popover stays open while somebody clicks in it, also where the browser gives the focus to what is around it', () =>
+      checkPopoverClicks(page))
     test('a popover scrolls to its end and keeps its place when its last setting changes', () =>
       checkPopoverScroll(page))
     test('a popover stands at its button and inside the window at every place', () =>
@@ -1325,8 +1328,8 @@ for (const engine of [firefox, webkit]) {
       checkBoxHeight(page))
     test('the box of a Selection List ends inside the words of a row whatever changes its rows', () =>
       checkBoxAfterChanges(page))
-    test('the picture of the box of a Selection List ends inside the words of a row at every width', () =>
-      checkBoxPicture(page))
+    test('the box in the example of a Selection List ends inside the words of a row at every width', () =>
+      checkBoxExample(page))
     test('the Tab key goes through the box of a Selection List, and the box is no stop of its own', () =>
       checkKeysInBox(page))
     test('the row with the focus stays in view in the box of a Selection List, and a click moves nothing', () =>

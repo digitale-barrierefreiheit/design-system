@@ -14,6 +14,7 @@
  * @module
  */
 import { expect, type Browser, type Locator, type Page } from '@playwright/test'
+import { untilScriptsHaveRun } from './samples'
 
 /**
  * Names the key that leads to the next link: in Safari the Tab key reaches links only with a setting of the
@@ -762,7 +763,7 @@ export async function checkMenuBeforeScripts(page: Page): Promise<void> {
     const link = menu(used).getByRole('link').nth(3)
     await link.focus()
     release()
-    await expect(page.locator('.manual-header .color-scheme')).toHaveClass(/is-ready/)
+    await untilScriptsHaveRun(page)
     await settled(page)
     for (const name of ['Kapitel', 'Auf dieser Seite']) {
       const label = `„${name}“, after somebody has opened „${used}“`
@@ -969,7 +970,7 @@ export async function checkSectionAtStart(page: Page): Promise<void> {
     await page.setViewportSize({ width, height: 800 })
     await page.goto('about:blank')
     await page.goto('/komponenten/selection-list#verhalten')
-    await expect(page.locator('.manual-header .color-scheme')).toHaveClass(/is-ready/)
+    await untilScriptsHaveRun(page)
     const lower = () =>
       page.locator('.selection-list-scrolling > .field-choices').evaluate((box) => {
         const height = box.getBoundingClientRect().height

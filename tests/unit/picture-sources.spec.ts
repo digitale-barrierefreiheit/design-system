@@ -1,12 +1,12 @@
 /**
- * The rewrite of media queries for a chosen mode (D-064, docs/.vitepress/theme/color-scheme.ts):
+ * The rewrite of media queries for a chosen mode (D-064, docs/.vitepress/theme/picture-sources.ts):
  * a source of a picture answers on screens as the device would if it were set like the choice,
  * and on paper as if it were light; queries the rewrite cannot read stay as they are.
  *
  * @module
  */
 import { describe, expect, it } from 'vitest'
-import { adaptMediaQuery } from '../../docs/.vitepress/theme/color-scheme'
+import { adaptMediaQuery } from '../../docs/.vitepress/theme/picture-sources'
 
 describe('adaptMediaQuery', () => {
   it('turns a dark query into a screen query for „Dunkel“ and removes it for „Hell“', () => {
@@ -38,7 +38,9 @@ describe('adaptMediaQuery', () => {
   })
 
   it('reads every query of a list and tolerates spacing and capitals', () => {
-    expect(adaptMediaQuery('(prefers-color-scheme:dark), (min-width: 90rem)', 'light')).toBe('(min-width: 90rem)')
+    expect(adaptMediaQuery('(prefers-color-scheme:dark), (min-width: 90rem)', 'light')).toBe(
+      '(min-width: 90rem)',
+    )
     expect(adaptMediaQuery('SCREEN AND ( Prefers-Color-Scheme : Dark )', 'dark')).toBe('screen')
   })
 

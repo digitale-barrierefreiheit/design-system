@@ -57,6 +57,8 @@ So sehen die anderen drei im Browser aus:
 - [Muster einer App mit dunkelblauem Kopf und schlichter Spalte](/muster/pruefbuch-in-dunkelblau)
 - [Muster einer App in einer Spalte](/muster/pruefbuch-in-einer-spalte)
 
+In der [Demo unserer Bibliothek für Vue](/demo/), einer erfundenen App, wechselst du zwischen allen vier Varianten.
+
 ### Kleine App {#kleine-app}
 
 Mit höchstens fünf Bereichen passt alles in eine Zeile, und der Inhalt hat die ganze Breite für sich. Den Kopf bildet dann der [Header](/komponenten/header) einer Website: [Muster einer kleinen App](/muster/leihregal).

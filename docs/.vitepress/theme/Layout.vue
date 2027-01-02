@@ -9,11 +9,11 @@
  */
 import { computed, nextTick, onBeforeMount, onMounted, onUnmounted, ref, watch } from 'vue'
 import { Content, useData, useRoute, useRouter, withBase } from 'vitepress'
+import { DbfColorSchemeSwitch, DbfContrastSwitch } from '@digitale-barrierefreiheit/vue'
 import countHeldKeyOnce from 'page-scripts:disclosure'
-import ColorSchemeSwitch from './components/ColorSchemeSwitch.vue'
-import ContrastSwitch from './components/ContrastSwitch.vue'
 import { clearStatus, copyAsPlainCode, copyCode } from './code-copy'
 import { focusText, rememberPage, restorePage, setOpen, type FoldingNavigation } from './page-return'
+import { usePicturesInChosenMode } from './picture-sources'
 
 /** A link of the chapter navigation. */
 interface ChapterLink {
@@ -51,6 +51,7 @@ interface Heading {
 const { page, theme, frontmatter } = useData()
 const route = useRoute()
 const router = useRouter()
+usePicturesInChosenMode()
 
 /** Chapters of the manual, from the sidebar configuration. */
 const chapters = computed<Chapter[]>(() => theme.value.sidebar ?? [])
@@ -625,8 +626,8 @@ function isCurrent(link: string): boolean {
       <div class="manual-name-and-settings">
         <p class="manual-name">Design-System</p>
         <div class="appearance">
-          <ColorSchemeSwitch />
-          <ContrastSwitch />
+          <DbfColorSchemeSwitch hide-legend />
+          <DbfContrastSwitch hide-label />
         </div>
       </div>
     </div>

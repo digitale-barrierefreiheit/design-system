@@ -1327,7 +1327,7 @@ export async function checkActionsInPictures(page: Page): Promise<void> {
     await page.setViewportSize({ width: 1280, height })
     await page.goto(`/${PAGE}`)
     const read = await page
-      .locator('main .example-stage .data-table:not(.demo-scrolled > *) .data-table-actions')
+      .locator('main .example-stage[inert] .data-table:not(.demo-scrolled > *) .data-table-actions')
       .evaluateAll((bars) =>
         bars.map((bar) => {
           const { top, bottom } = bar.getBoundingClientRect()

@@ -47,6 +47,9 @@ const CHOICE_ROUTES = ['/komponenten/checkbox', '/komponenten/radio-button']
 /** The page of the switch, whose rows are targets like those of a checkbox (switch.e2e.spec.ts tests the rest). */
 const SWITCH = '/komponenten/switch'
 
+/** What people choose in a group. The field that searches a Selection List (selection-list.md) is none of it. */
+const CHOICE = 'input:not(.selection-list-search *)'
+
 /** Text as a screen reader gets it: whitespace collapsed, ends trimmed. */
 const normalize = (text: string | null | undefined) => (text ?? '').replace(/\s+/g, ' ').trim()
 
@@ -66,11 +69,12 @@ type AXNode = {
  *   group and each of its inputs.
  */
 async function readGroups(page: Page) {
-  const shown = await page.locator('main .field-group').evaluateAll((groups) =>
+  const shown = await page.locator('main .field-group').evaluateAll((groups, choice) =>
     groups.flatMap((group, index) => {
       if (group.closest('[inert]')) return []
       const text = (element: Element | null) => (element?.textContent ?? '').replace(/\s+/g, ' ').trim()
-      const inputs = [...group.querySelectorAll('input')]
+      // A closed title hides the rest of a long list from everybody.
+      const inputs = [...group.querySelectorAll<HTMLInputElement>(choice)].filter((input) => input.checkVisibility())
       return [
         {
           index,
@@ -96,6 +100,7 @@ async function readGroups(page: Page) {
         },
       ]
     }),
+    CHOICE,
   )
   const cdp = await page.context().newCDPSession(page)
   await cdp.send('DOM.enable')
@@ -124,7 +129,7 @@ async function readGroups(page: Page) {
     const element = `document.querySelectorAll('main .field-group')[${group.index}]`
     const inputs = []
     for (const input of group.inputs) {
-      inputs.push({ ...input, ax: await read(`${element}.querySelectorAll('input')[${input.position}]`) })
+      inputs.push({ ...input, ax: await read(`${element}.querySelectorAll('${CHOICE}')[${input.position}]`) })
     }
     groups.push({ ...group, ax: await read(element), inputs })
   }

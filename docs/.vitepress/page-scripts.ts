@@ -1,16 +1,13 @@
 /**
- * The scripts that the pages of components print for websites without Vue, for the examples on the same pages: what
- * people try there runs the very scripts that they read below it, so neither can do something that the other does not.
+ * The scripts that the pages of components print for websites without Vue, for the manual itself and for its tests: both
+ * run the very scripts that people read there, so neither can do something that the other does not.
  *
  * ```ts
  * import run from 'page-scripts:toggle-button,popover,toolbar'
- * import samples from 'page-html:rich-text-editor'
  * ```
  *
- * The first gives a function that runs the scripts of these pages of docs/komponenten/, in this order, and returns all
- * functions that they declare, as another script of the same website could call them. The examples run it with
- * `usePageScripts()` (theme/run-page-scripts.ts). The second gives the samples in HTML, for an example that shows them
- * as they are written.
+ * This gives a function that runs the scripts of these pages of docs/komponenten/, in this order, and returns all
+ * functions that they declare, as another script of the same website could call them.
  *
  * @module
  */
@@ -18,8 +15,8 @@ import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import type { Plugin } from 'vite'
 
-/** The address of such a module, once Vite has found it: what it gives, and of which pages. */
-const ADDRESS = /^\0page-(scripts|html):(.+)$/
+/** The address of such a module, once Vite has found it, with the names of the pages. */
+const ADDRESS = /^\0page-scripts:(.+)$/
 
 /** Folder of the pages about components. */
 const PAGES = fileURLToPath(new URL('../komponenten/', import.meta.url))
@@ -56,7 +53,7 @@ export function toModule(scripts: string[]): string {
 }
 
 /**
- * Lets Vite find these modules, and build an example anew once a script on a page changes.
+ * Lets Vite find these modules, and build them anew once a script on a page changes.
  *
  * @returns The plugin.
  */
@@ -69,15 +66,11 @@ export function pageScripts(): Plugin {
         return fileURLToPath(new URL(`${id.slice(2, -3)}.ts`, IMPORTED))
     },
     load(id) {
-      const [, kind, pages] = ADDRESS.exec(id) ?? []
+      const [, pages] = ADDRESS.exec(id) ?? []
       if (!pages) return
       const files = pages.split(',').map((page) => `${PAGES}${page}.md`)
       for (const file of files) this.addWatchFile(file)
-      const read = (language: 'js' | 'html') =>
-        files.flatMap((file) => readSamples(readFileSync(file, 'utf8'), language))
-      return kind === 'html'
-        ? `export default ${JSON.stringify(read('html'))}`
-        : toModule(read('js'))
+      return toModule(files.flatMap((file) => readSamples(readFileSync(file, 'utf8'), 'js')))
     },
   }
 }

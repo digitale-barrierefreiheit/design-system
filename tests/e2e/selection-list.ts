@@ -1,7 +1,7 @@
 /**
  * What has to work in every engine where a page shows a Selection List (docs/komponenten/selection-list.md, D-101),
- * with its script for websites without Vue as the page prints it. The script runs on the pictures of the page, so
- * that these show what works, and on the HTML that the page prints.
+ * with its script for websites without Vue as the page prints it. The script runs on the HTML that the page prints, with
+ * the possibilities of its examples.
  *
  * One line above the list says how many possibilities there are and how many are chosen; it follows every choice, also
  * that in the closed rest, and is right again after „Zurück“. A search leaves what fits, in one list, whatever people
@@ -26,9 +26,10 @@
  * @module
  */
 import { expect, type Locator, type Page } from '@playwright/test'
+import { CRITERIA, LANGUAGES } from '../../docs/.vitepress/theme/selection-options'
 import { tabKey } from './manual-navigation'
 import { TEXT_SPACING } from './reader-settings'
-import { openWithStyles, pictures, samples } from './samples'
+import { openWithStyles, samples } from './samples'
 
 const PAGE = 'komponenten/selection-list'
 const [SCRIPT] = samples(PAGE, 'js')
@@ -43,18 +44,44 @@ const withPart = (texts: string[], part: string): string => {
 const HTML = withPart(samples(PAGE, 'html'), 'class="selection-list"')
 export const BOX_HTML = withPart(samples(PAGE, 'html'), 'selection-list-scrolling')
 
-/** Takes every choice out of a list, so that it stands there as a page has it when it loads. */
-const withoutChoice = (list: string): string =>
-  list
-    .replaceAll('aria-invalid="false" checked>', 'aria-invalid="false">')
-    .replaceAll(/(<input class="field-radio"[^>]*?) checked>/g, '$1>')
-    .replaceAll(/\d&nbsp;ausgewählt/g, 'nichts ausgewählt')
-    .replaceAll(/<li>[^<]*<\/li>/g, '')
+/** The rows of possibilities, on one line. */
+const rowsOf = (name: string, options: typeof LANGUAGES): string =>
+  options
+    .map(({ value, label, synonyms }) => {
+      const others = synonyms?.length ? ` data-synonyms="${synonyms.join(' ')}"` : ''
+      return `<label class="field-choice"${others}><input class="field-checkbox" type="checkbox" name="${name}" value="${value}" aria-invalid="false"> ${label}</label>`
+    })
+    .join('')
 
-/** The list with checkboxes, that with radio buttons and that with a box, all of them without an answer. */
-export const LIST = withoutChoice(withPart(pictures(PAGE), 'class="selection-list"'))
-export const RADIOS = withoutChoice(withPart(pictures(PAGE), 'role="radiogroup"'))
-export const BOX = withoutChoice(withPart(pictures(PAGE), 'selection-list-scrolling'))
+/** Writes all rows into the HTML that the page prints, which shows one or two of them and dots for the others. */
+const withAllRows = (html: string, ...rows: string[]): string =>
+  html.replaceAll(
+    /(<div class="field-choices"[^>]*>).*?(<\/div>)/gs,
+    (_, start: string, end: string) => start + rows.shift() + end,
+  )
+
+/** The list with checkboxes that the page prints, with the languages of its first example and without an answer. */
+export const LIST = withAllRows(
+  HTML,
+  rowsOf('sprachen', LANGUAGES.slice(0, 8)),
+  rowsOf('sprachen', LANGUAGES.slice(8)),
+)
+
+/** The same list for a single answer, whose radio buttons say nothing below it. */
+export const RADIOS = LIST.replaceAll(
+  'class="field-checkbox" type="checkbox"',
+  'class="field-radio" type="radio"',
+)
+  .replaceAll(' aria-invalid="false"', '')
+  .replace(
+    '<fieldset class="field-group"',
+    '$& role="radiogroup" aria-required="true" aria-invalid="false"',
+  )
+  .replace(', nichts ausgewählt', '')
+  .replace(/<div class="selection-list-chosen">.*?<\/div>/s, '')
+
+/** The box that the page prints, with the criteria of its example and without an answer, and with its question. */
+export const BOX = `<fieldset class="field-group" aria-describedby="kriterien-hint"><legend class="field-legend">Welche Kriterien der Stufe AA prüfst du?</legend><p class="field-hint" id="kriterien-hint">Wähle alle Kriterien aus, die du prüfst.</p>${withAllRows(BOX_HTML, rowsOf('kriterien', CRITERIA))}</fieldset>`
 
 /**
  * Opens a page of a test with a Selection List in a form and the script for it.

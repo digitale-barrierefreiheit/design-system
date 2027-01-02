@@ -30,7 +30,7 @@ import { expect, test, type Locator, type Page } from '@playwright/test'
 import { accessibleElements } from './accessibility-tree'
 import { setTextSize } from './reader-settings'
 import { ROUTES } from './routes'
-import { openWithStyles, samples, withoutManualScripts } from './samples'
+import { openWithStyles, samples, withoutManualScripts, untilScriptsHaveRun } from './samples'
 import { checkSentNotice } from './sent-notice'
 
 const SUMMARY = '/komponenten/error-summary'
@@ -53,7 +53,7 @@ const REGION = '> :is([aria-live], [role="status"])'
  * @param page - The page of the component.
  */
 async function send(page: Page): Promise<void> {
-  await expect(page.locator('.manual-header .color-scheme')).toHaveClass(/is-ready/)
+  await untilScriptsHaveRun(page)
   await page.locator(FORM).getByRole('button', { name: 'Anmeldung absenden' }).click()
 }
 
@@ -712,7 +712,7 @@ test('after „Zurück“ from the link in the caption of a form, the page is wh
 }) => {
   await page.setViewportSize({ width: 1280, height: 700 })
   await page.goto(SUMMARY)
-  await expect(page.locator('.manual-header .color-scheme')).toHaveClass(/is-ready/)
+  await untilScriptsHaveRun(page)
   const link = page.locator('main .example-caption').getByRole('link', { name: 'Verhalten' })
   await link.scrollIntoViewIfNeeded()
   const place = () => page.evaluate(() => Math.round(scrollY))

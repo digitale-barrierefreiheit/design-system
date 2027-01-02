@@ -16,7 +16,7 @@
 import { expect, test, type Page } from '@playwright/test'
 import { computed } from './contrast'
 import { setTextSize } from './reader-settings'
-import { samples, withoutManualScripts } from './samples'
+import { samples, withoutManualScripts, untilScriptsHaveRun } from './samples'
 
 const AREA = '/komponenten/text-area'
 
@@ -223,7 +223,7 @@ async function checkCount(page: Page): Promise<void> {
 test('the count follows the text, and screen readers hear it after a pause', async ({ page }) => {
   await page.clock.install()
   await page.goto(AREA)
-  await expect(page.locator('.manual-header .color-scheme')).toHaveClass(/is-ready/)
+  await untilScriptsHaveRun(page)
   await checkCount(page)
 })
 

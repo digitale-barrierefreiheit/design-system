@@ -10,8 +10,8 @@
  * and the names below it as a list –, and the looks: the measures and contrasts that the page states, rows that are
  * targets over their whole width in both forms, a row under a pointer like the picture of one, contrast themes, also
  * with the bar of a box, and a narrow window with large text, where the frame has no sides and every word stays whole.
- * The pictures of the page say what they show, those of a search show what the script finds, and that of a box names
- * below it what is chosen in it.
+ * The examples of the page, which are components of the library, and its pictures say what they show, those of a search
+ * show what the script finds, and the box names below it what is chosen in it.
  *
  * @module
  */
@@ -43,7 +43,6 @@ import {
   words,
 } from './selection-list'
 import {
-  BOX_WITH_LINK,
   checkAnswerInBox,
   checkBar,
   checkBoxAfterChanges,
@@ -52,7 +51,7 @@ import {
   checkBoxHeight,
   checkBoxOnPaper,
   checkBoxOnReturn,
-  checkBoxPicture,
+  checkBoxExample,
   checkBoxWithoutScript,
   checkChosenNames,
   checkClearedBox,
@@ -125,8 +124,9 @@ test('a box ends inside the words of a row whatever changes its rows, also in an
   page,
 }) => checkBoxAfterChanges(page))
 
-test('the picture of a box ends inside the words of a row at every width', ({ page }) =>
-  checkBoxPicture(page))
+test('the box in the example of the page ends inside the words of a row at every width', ({
+  page,
+}) => checkBoxExample(page))
 
 test('the Tab key goes through every row of a box with its neighbors in view, and the keys that scroll a page scroll it', ({
   page,
@@ -269,13 +269,13 @@ test('assistive technology gets a group named by its question, a search and poss
     form.querySelector<HTMLInputElement>('.field-checkbox')!.checked = true
     return [...new FormData(form).keys()]
   })
-  expect(sent).toEqual(['liste-erste'])
+  expect(sent).toEqual(['sprachen'])
 })
 
 test('assistive technology gets the link past a box first, and the box itself says nothing', async ({
   page,
 }) => {
-  await openList(page, BOX_WITH_LINK)
+  await openList(page, BOX)
   const [link] = await accessibleElements(page, '.selection-list-skip')
   expect(link).toMatchObject({ role: 'link', name: 'Kriterien überspringen' })
   const first = await page
@@ -543,13 +543,13 @@ test('in contrast themes a row under a pointer has a frame in the color of selec
   }
 })
 
-test('the pictures of the page say what they show, and those of a search show what the script finds', async ({
+test('the examples of the page say what they show, and the pictures of a search show what the script finds', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1280, height: 1000 })
   await page.goto(ROUTE)
-  const all = page.locator('main .example-stage[inert] .selection-list')
-  await expect(all).toHaveCount(6)
+  await expect(page.locator('main .example-stage .selection-list')).toHaveCount(6)
+  await expect(page.locator('main .example-stage[inert] .selection-list')).toHaveCount(3)
   const lists = page.locator('.example-stage .selection-list:not(.selection-list-scrolling)')
   const read = await lists.evaluateAll((elements) =>
     elements.map((list) => {
@@ -585,7 +585,7 @@ test('the pictures of the page say what they show, and those of a search show wh
     // An open rest shows what is chosen in it, and its title does not count it.
     const chosenInRest = onInRest.length && !isOpen ? `, ${onInRest.length} ausgewählt` : ''
     expect(title, caption).toBe(`${inRest} weitere Sprachen${chosenInRest}`)
-    expect(status, `${caption}: nothing is said in a picture`).toBe('')
+    expect(status, `${caption}: nothing is said`).toBe('')
     if (kind === 'radio') expect([on, names], caption).toEqual([1, '–'])
     if (!search) {
       const chosen = kind === 'radio' ? '' : `, ${on} ausgewählt`
@@ -607,19 +607,19 @@ test('the pictures of the page say what they show, and those of a search show wh
   }
   const [first, , states] = read
   expect(first.caption).toContain(
-    'Zwei Sprachen sind ausgewählt. Acht Sprachen stehen vorn, 21 weitere öffnet der Titel am Ende.',
+    'Zwei von 29 Sprachen sind ausgewählt. Acht Sprachen stehen vorn, 21 weitere öffnet der Titel am Ende.',
   )
   expect([first.on, first.shown.length, first.inRest]).toEqual([2, 8, 21])
   expect(states.caption).toMatch(/^Zwei Sprachen vorn und eine im Rest sind ausgewählt\./)
   expect([states.on, states.onInRest]).toEqual([3, ['Dänisch']])
 })
 
-test('the picture of a box says what is chosen in it, as the script of the page does', async ({
+test('the box in the example of the page says what is chosen in it, as the script does', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1280, height: 1000 })
   await page.goto(ROUTE)
-  const box = page.locator('.example-stage[inert] .selection-list-scrolling')
+  const box = page.locator('.example-stage .selection-list-scrolling')
   const read = await box.evaluate((list) => ({
     rows: list.querySelectorAll('.field-choice').length,
     on: [...list.querySelectorAll(':checked')].map((input) =>
@@ -636,7 +636,7 @@ test('the picture of a box says what is chosen in it, as the script of the page 
   expect(await words(page)).toEqual(said)
 })
 
-test('the lists that the tests use are those of the page, with nothing chosen', () => {
+test('the lists that the tests use have all possibilities and nothing chosen', () => {
   for (const [list, rows] of [
     [LIST, 29],
     [RADIOS, 29],

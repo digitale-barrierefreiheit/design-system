@@ -5,11 +5,17 @@ status: entwurf
 platforms: [web, vue, compose, swiftui]
 ---
 
+<script setup>
+import { ref } from 'vue'
+
+const view = ref('liste')
+</script>
+
 # <span lang="en">Callout</span>
 
 <p class="lead">Ein Callout ist eine Sprechblase, die auf eine Stelle der Seite zeigt und sie erklärt. Meistens geht es um eine neue Funktion. Wer den Callout gelesen hat, schließt ihn, und er kommt nicht wieder.</p>
 
-Status: Entwurf. Regeln und Schnittstellen können sich noch ändern. Die Beispiele sind noch Bilder, die man nicht bedienen kann.
+Status: Entwurf. Regeln und Schnittstellen können sich noch ändern.
 
 <figure class="example"><div class="example-stage" inert><div class="callout"><p><strong>Neu:</strong> Du kannst dir die Termine jetzt auch als Kalender ansehen.</p><button class="button-quiet" type="button">Hinweis schließen</button></div><fieldset class="segmented-button" role="radiogroup"><legend>Termine zeigen als</legend><label class="segment"><input class="segment-control" type="radio" name="bild-ansicht" checked>Liste</label><label class="segment"><input class="segment-control" type="radio" name="bild-ansicht">Kalender</label></fieldset></div><figcaption class="example-caption">Der Callout steht direkt über dem Segmented Button, von dem er spricht.</figcaption></figure>
 
@@ -72,6 +78,10 @@ Im dunklen Modus sind die Linien hellblau. In den Kontrastmodi von Windows nehme
 Auf Papier fehlt der Callout. Er spricht von etwas, das man nur am Bildschirm tut.
 
 ## Verhalten
+
+<p class="example-with-script">Hier kannst du einen Callout schließen. Anders als auf einer echten Website ist er wieder da, wenn du die Seite neu lädst.</p>
+
+<figure class="example example-with-script"><div class="example-stage"><DbfCallout><strong>Neu:</strong> Du kannst dir die Termine jetzt auch als Kalender ansehen.</DbfCallout><DbfSegmentedButton v-model="view" legend="Termine zeigen als"><DbfSegment value="liste">Liste</DbfSegment><DbfSegment value="kalender">Kalender</DbfSegment></DbfSegmentedButton></div><figcaption class="example-caption">Nach dem Schließen steht der Fokus auf „Liste“, dem ersten Segment des erklärten Segmented Buttons.</figcaption></figure>
 
 - Der Callout steht im Text der Seite wie jeder Absatz. Er verdeckt nichts und schiebt nichts weg, während jemand liest.
 - Er ist schon da, wenn die Seite erscheint. Später taucht er nicht mehr auf.
