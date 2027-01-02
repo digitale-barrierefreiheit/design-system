@@ -264,7 +264,7 @@ WCAG&nbsp;2.2: 1.3.1 Info und Beziehungen, 1.3.2 Bedeutungstragende Reihenfolge,
 
 ## Inhaltliche Richtlinien
 
-- Der Titel nennt, worum es geht: „Entwurf löschen?“ statt „Bist du sicher?“.
+- Der Titel nennt, worum es geht: „Entwurf löschen?“ statt „Bist du sicher?“
 - Der Text sagt, was danach anders ist, und wiederholt nicht den Titel.
 - Jeder Button sagt, was er tut, nie „Ja“, „Nein“ oder „OK“. Nur ein Angebot lehnt man mit „Nein, danke“ ab.
 - Der Button auf der Seite, der Titel und der Hauptbutton verwenden dieselben Wörter, hier „Entwurf löschen“. So merkt man sofort, dass man richtig ist. In einer Toolbar genügt ein Wort, etwa „Verlinken“ für „Link einfügen“.

@@ -15,7 +15,7 @@ Die Regeln auf dieser Seite können sich noch ändern. Beide Varianten kannst du
 
 Die Bücherei, ihre Apps und alle Angaben darin sind erfunden. Die Muster bemerken keine Fehler, und sie verschicken und speichern nichts. Am Ende zeigen sie deshalb immer dieselben Antworten, auch wenn du andere eingibst.
 
-<figure class="example"><div class="example-stage"><div class="demo-columns demo-columns-of-phones"><div class="demo-column"><p class="example-side-title">Eine Frage je Seite</p><picture><source srcset="/layouts/form-question-phone_dark.webp" media="screen and (prefers-color-scheme: dark)"><img class="window-picture" src="/layouts/form-question-phone_light.webp" alt="„Wo möchtest du Geräte abholen?“, drei Antworten, „Zurück“ und „Weiter“" width="784" height="1696" loading="lazy"></picture></div><div class="demo-column"><p class="example-side-title">Fragen in Gruppen</p><picture><source srcset="/layouts/form-group-phone_dark.webp" media="screen and (prefers-color-scheme: dark)"><img class="window-picture" src="/layouts/form-group-phone_light.webp" alt="„Wer bis wann prüft“, darunter die Fragen nach Person und Frist" width="784" height="1696" loading="lazy"></picture></div></div></div><figcaption class="example-caption">Steht eine Frage allein, ist sie der Titel der Seite. Bei einer Gruppe nennt der Titel das Thema.</figcaption></figure>
+<figure class="example"><div class="example-stage"><div class="demo-columns demo-columns-of-phones"><div class="demo-column"><p class="example-side-title">Eine Frage je Seite</p><picture><source srcset="/layouts/form-question-phone_dark.webp" media="screen and (prefers-color-scheme: dark)"><img class="window-picture" src="/layouts/form-question-phone_light.webp" alt="Schritt 2 von 4: „Wo möchtest du Geräte abholen?“, drei Antworten, zwei Buttons" width="784" height="1696" loading="lazy"></picture></div><div class="demo-column"><p class="example-side-title">Fragen in Gruppen</p><picture><source srcset="/layouts/form-group-phone_dark.webp" media="screen and (prefers-color-scheme: dark)"><img class="window-picture" src="/layouts/form-group-phone_light.webp" alt="„Wer bis wann prüft“, darunter die Fragen nach Person und Frist" width="784" height="1696" loading="lazy"></picture></div></div></div><figcaption class="example-caption">Steht eine Frage allein, ist sie der Titel der Seite. Bei einer Gruppe nennt der Titel das Thema.</figcaption></figure>
 
 ## Wann in Schritten {#wann}
 
@@ -42,12 +42,12 @@ Bist du unsicher, beginnst du mit einer Frage je Seite. Denn manches, was für d
 
 ## Ablauf {#ablauf}
 
-1. Die erste Seite sagt, wofür das Formular ist und was der Antrag kostet. Sie nennt auch die Unterlagen, die man braucht, und die Zahl der Fragen, wenn diese feststeht (W3C 2019). Muss sich niemand anmelden, steht dort außerdem, wie lange die Antworten gespeichert bleiben. Vor „Antrag beginnen“ steht ein Link zum Datenschutz.
+1. Die erste Seite sagt, wofür das Formular ist und was der Antrag kostet. Sie nennt auch die Unterlagen, die man braucht, und die Zahl der Schritte, wenn diese feststeht (W3C 2019). Muss sich niemand anmelden, steht dort außerdem, wie lange die Antworten gespeichert bleiben. Vor „Antrag beginnen“ steht ein Link zum Datenschutz.
 2. Jede Frage oder jede Gruppe von Fragen bekommt eine eigene Seite.
 3. Eine Seite zeigt alle Antworten zum Prüfen.
 4. Die letzte Seite sagt, dass alles geklappt hat und was jetzt passiert.
 
-<figure class="example"><div class="example-stage"><div class="demo-columns demo-columns-of-phones"><div class="demo-column"><p class="example-side-title">1. Anfang</p><picture><source srcset="/layouts/form-start-phone_dark.webp" media="screen and (prefers-color-scheme: dark)"><img class="window-picture" src="/layouts/form-start-phone_light.webp" alt="„Ausweis beantragen“, was er kostet, und „Antrag beginnen“" width="392" height="848" loading="lazy"></picture></div><div class="demo-column"><p class="example-side-title">2. Fragen</p><picture><source srcset="/layouts/form-address-phone_dark.webp" media="screen and (prefers-color-scheme: dark)"><img class="window-picture" src="/layouts/form-address-phone_light.webp" alt="Die Frage nach der Adresse, drei Felder, „Zurück“ und „Weiter“" width="392" height="848" loading="lazy"></picture></div><div class="demo-column"><p class="example-side-title">3. Prüfen</p><picture><source srcset="/layouts/form-check-phone_dark.webp" media="screen and (prefers-color-scheme: dark)"><img class="window-picture" src="/layouts/form-check-phone_light.webp" alt="„Prüf deine Antworten“, drei Antworten mit Links zum Ändern und der Button" width="784" height="1696" loading="lazy"></picture></div><div class="demo-column"><p class="example-side-title">4. Ende</p><picture><source srcset="/layouts/form-sent-phone_dark.webp" media="screen and (prefers-color-scheme: dark)"><img class="window-picture" src="/layouts/form-sent-phone_light.webp" alt="„Dein Antrag ist angekommen“, wann der Ausweis kommt und „Geräte ansehen“" width="784" height="1696" loading="lazy"></picture></div></div></div><figcaption class="example-caption">Die vier Teile auf dem Smartphone. Am Anfang steht, was der Ausweis kostet und wie viele Fragen kommen.</figcaption></figure>
+<figure class="example"><div class="example-stage"><div class="demo-columns demo-columns-of-phones"><div class="demo-column"><p class="example-side-title">1. Anfang</p><picture><source srcset="/layouts/form-start-phone_dark.webp" media="screen and (prefers-color-scheme: dark)"><img class="window-picture" src="/layouts/form-start-phone_light.webp" alt="„Ausweis beantragen“, was er kostet, und „Antrag beginnen“" width="392" height="848" loading="lazy"></picture></div><div class="demo-column"><p class="example-side-title">2. Fragen</p><picture><source srcset="/layouts/form-address-phone_dark.webp" media="screen and (prefers-color-scheme: dark)"><img class="window-picture" src="/layouts/form-address-phone_light.webp" alt="Schritt 3 von 4: die Frage nach der Adresse mit drei Feldern" width="392" height="848" loading="lazy"></picture></div><div class="demo-column"><p class="example-side-title">3. Prüfen</p><picture><source srcset="/layouts/form-check-phone_dark.webp" media="screen and (prefers-color-scheme: dark)"><img class="window-picture" src="/layouts/form-check-phone_light.webp" alt="Schritt 4 von 4: „Prüf deine Antworten“, unter jeder Antwort ein Link" width="784" height="1696" loading="lazy"></picture></div><div class="demo-column"><p class="example-side-title">4. Ende</p><picture><source srcset="/layouts/form-sent-phone_dark.webp" media="screen and (prefers-color-scheme: dark)"><img class="window-picture" src="/layouts/form-sent-phone_light.webp" alt="„Dein Antrag ist angekommen“, wann der Ausweis kommt und „Geräte ansehen“" width="784" height="1696" loading="lazy"></picture></div></div></div><figcaption class="example-caption">Die vier Teile auf dem Smartphone. Am Anfang steht, was der Ausweis kostet und wie viele Schritte folgen.</figcaption></figure>
 
 Nicht jedes Formular braucht alle vier Teile:
 
@@ -58,13 +58,14 @@ Nicht jedes Formular braucht alle vier Teile:
 
 <div class="picture-with-list picture-with-list-phone">
 
-<figure class="example"><div class="example-stage"><div class="numbered-picture"><picture><source srcset="/layouts/form-name-phone_dark.webp" media="screen and (prefers-color-scheme: dark)"><img class="window-picture" src="/layouts/form-name-phone_light.webp" alt="„Wie heißt du?“ mit Zahlen am Rand, die zu den Teilen in der Liste gehören" width="784" height="1696" loading="lazy"></picture><span class="picture-number" style="--at: 11.2%" aria-hidden="true">1</span><span class="picture-number" style="--at: 29.2%" aria-hidden="true">2</span><span class="picture-number" style="--at: 36.4%" aria-hidden="true">3</span><span class="picture-number" style="--at: 52.9%" aria-hidden="true">4</span><span class="picture-number" style="--at: 70.8%" aria-hidden="true">5</span></div></div><figcaption class="example-caption">Eine Frage auf dem Smartphone. Die Liste dazu erklärt die Zahlen.</figcaption></figure>
+<figure class="example"><div class="example-stage"><div class="numbered-picture"><picture><source srcset="/layouts/form-name-phone_dark.webp" media="screen and (prefers-color-scheme: dark)"><img class="window-picture" src="/layouts/form-name-phone_light.webp" alt="„Wie heißt du?“ mit Zahlen am Rand, die zu den Teilen in der Liste gehören" width="784" height="1696" loading="lazy"></picture><span class="picture-number" style="--at: 11.2%" aria-hidden="true">1</span><span class="picture-number" style="--at: 30.5%" aria-hidden="true">2</span><span class="picture-number" style="--at: 39.7%" aria-hidden="true">3</span><span class="picture-number" style="--at: 46.8%" aria-hidden="true">4</span><span class="picture-number" style="--at: 63.4%" aria-hidden="true">5</span><span class="picture-number" style="--at: 81.3%" aria-hidden="true">6</span></div></div><figcaption class="example-caption">Eine Frage auf dem Smartphone. Die Liste dazu erklärt die Zahlen.</figcaption></figure>
 
 1. Oben stehen die Organisation und der Name der App. Solange niemand angemeldet ist, fehlen dort Bereiche und Konto, denn sie führen noch nirgendwohin.
-2. Die Frage ist der Titel der Seite und zugleich die Beschriftung des Felds. Stünde sie als Titel und noch einmal als Beschriftung da, hörte man sie mit einem Screenreader doppelt (GOV.UK 2026a).
-3. Ein Hilfetext sagt, was genau gebraucht wird und wofür, wenn das nicht von selbst klar ist.
-4. „Zurück“ und „Weiter“ stehen gleich unter der Antwort.
-5. Zum Schluss steht da, wer bei Fragen hilft.
+2. Der [Step Indicator](/komponenten/step-indicator) zeigt, wie weit man ist. Nicht jedes Formular braucht ihn (siehe [Wie weit man ist](#wie-weit)).
+3. Die Frage ist der Titel der Seite und zugleich die Beschriftung des Felds. Stünde sie als Titel und noch einmal als Beschriftung da, hörte man sie mit einem Screenreader doppelt (GOV.UK 2026a).
+4. Ein Hilfetext sagt, was genau gebraucht wird und wofür, wenn das nicht von selbst klar ist.
+5. „Zurück“ und „Weiter“ stehen gleich unter der Antwort.
+6. Zum Schluss steht da, wer bei Fragen hilft.
 
 </div>
 
@@ -74,7 +75,7 @@ Nicht jedes Formular braucht alle vier Teile:
 
 <figure class="example"><div class="example-stage"><div class="numbered-picture"><picture><source srcset="/layouts/form-group-phone_dark.webp" media="screen and (prefers-color-scheme: dark)"><img class="window-picture" src="/layouts/form-group-phone_light.webp" alt="„Wer bis wann prüft“ mit Zahlen am Rand, die zu den Teilen in der Liste gehören" width="784" height="1696" loading="lazy"></picture><span class="picture-number" style="--at: 21.9%" aria-hidden="true">1</span><span class="picture-number" style="--at: 26.8%" aria-hidden="true">2</span><span class="picture-number" style="--at: 33.2%" aria-hidden="true">3</span><span class="picture-number" style="--at: 81.2%" aria-hidden="true">4</span></div></div><figcaption class="example-caption">Zwei Fragen, die zusammengehören. Die Liste dazu erklärt die Zahlen.</figcaption></figure>
 
-1. Die [Dachzeile](/digital/bausteine#dachzeile-kicker) sagt, wie weit man schon ist. Sie passt auch, wenn jede Seite nur eine Frage stellt (siehe [Schritte](/komponenten/progress#schritte)).
+1. Die [Dachzeile](/digital/bausteine#dachzeile-kicker) sagt, wie weit man ist. Bei zwei oder drei Schritten genügt sie (siehe [Wie weit man ist](#wie-weit)).
 2. Der Titel nennt das Thema. Er beschriftet kein Feld, denn er gehört zu allen Fragen der Seite.
 3. Jede Frage hat ihre eigene Beschriftung. Alle sind gleich gebaut: „Person“ und „Frist“, nicht „Person“ und „Bis wann?“ (GOV.UK 2018).
 4. Der letzte Button nennt, was passiert. Auf den Seiten davor steht „Weiter“.
@@ -96,7 +97,17 @@ Nicht jedes Formular braucht alle vier Teile:
 - Eine Frage kann mehrere Felder haben: Eine Adresse besteht aus Straße, Postleitzahl und Ort.
 - Ist die Antwort freiwillig, steht das hinter der Frage: „Wohin sollen wir antworten? (freiwillig)“. Wer nichts angeben will, lässt das Feld leer und geht weiter.
 - Jede Seite hat einen eigenen Titel, auch im Browser: „Wie heißt du? – Ausweis beantragen – Leihregal“. Der Name der Organisation steht nur darin, wenn jemand angemeldet ist. Er hilft Menschen, die für mehrere arbeiten.
-- Ob du zeigst, wie weit jemand schon ist, hängt vom Formular ab (siehe [Schritte](/komponenten/progress#schritte)). Das Muster des Antrags zeigt es nicht, denn seine erste Seite nennt die Zahl der Fragen. Im Muster der neuen Prüfung fehlt eine solche Seite. Deshalb steht dort „Schritt 1 von 3“.
+
+### Wie weit man ist {#wie-weit}
+
+Probier jedes Formular zuerst ohne Fortschrittsanzeige aus (GOV.UK 2026a). Du brauchst eine, wenn Menschen dabei die Übersicht fehlt oder wenn keine Seite am Anfang sagt, wie viele Schritte folgen. Welche passt, hängt von der Zahl der Schritte ab:
+
+- Bei zwei oder drei Schritten genügen Worte über dem Titel: „Schritt 1 von 3“.
+- Ab vier Schritten kannst du einen [Step Indicator](/komponenten/step-indicator) nehmen. Er zeigt auf einen Blick, welche Schritte fertig sind und wie viele noch folgen. Genügen im Test die Worte, bleibst du dabei.
+
+In beiden Fällen beginnt auch der Titel im Browser mit dem Schritt: „Schritt 1 von 4: Wie heißt du? – Ausweis beantragen – Leihregal“.
+
+Im Muster des Antrags steht ein Step Indicator, damit du ihn ausprobieren kannst. Nötig wäre er dort nicht, denn schon die erste Seite nennt die Zahl der Schritte. Das Muster der neuen Prüfung hat keine solche Seite, deshalb steht dort „Schritt 1 von 3“.
 
 ### „Zurück“ und „Weiter“ {#zurueck-und-weiter}
 
@@ -223,9 +234,10 @@ Auch ein Formular auf einer Website kannst du ausprobieren. Darin meldet jemand 
 Tauscht ein Skript nur den Inhalt aus, übernimmt es, was sonst der Browser tut:
 
 - Der Titel im Browser wechselt mit jeder Seite.
-- Das Skript scrollt zuerst an den Anfang der Seite. Erst danach setzt es den Fokus auf die neue `<h1>`, damit diese Überschrift auch in einem niedrigen Fenster ganz zu sehen ist. Den Fokus bekommt sie nur mit dem Attribut `tabindex="-1"`. In Tests mit fünf Personen nutzten zwei einen Screenreader. Beide fanden es am besten, wenn der Fokus auf die Überschrift kam (Sutton 2019).
-- Den Fokus setzt das Skript erst nach dem neuen Inhalt, mit `setTimeout()`. Sonst las der Screenreader Orca in unserem Test mit Chromium gar nichts vor. In Vue reicht `nextTick()` dafür nicht.
-- Steht „Schritt 2 von 3“ über dem Titel, verweist die `<h1>` mit `aria-describedby` auf diese Zeile. Sonst las Orca in unserem Test mit Firefox nur den Titel vor.
+- Auch die `<h1>` ist auf jeder Seite ein neues Element, nicht nur ein neuer Text im alten. Sonst las der Screenreader Orca in unserem Test mit Chromium den Titel der vorigen Seite vor. In Vue hilft dafür ein `key`, der mit jeder Seite wechselt.
+- Das Skript scrollt zuerst an den Anfang der Seite. Erst danach setzt es den Fokus auf die neue `<h1>`, damit diese Überschrift auch in einem niedrigen Fenster ganz zu sehen ist. Den Fokus bekommt sie nur mit dem Attribut `tabindex="-1"`. Schreibt in Vue ein Feld mit `asPageTitle` die `<h1>`, setzt dein Skript das Attribut selbst. In Tests mit fünf Personen nutzten zwei einen Screenreader. Beide fanden es am besten, wenn der Fokus auf die Überschrift kam (Sutton 2019).
+- Den Fokus setzt das Skript erst nach dem neuen Inhalt, mit `setTimeout()`. Sonst las Orca in unserem Test mit Chromium gar nichts vor. In Vue reicht `nextTick()` dafür nicht.
+- Steht „Schritt 2 von 3“ über dem Titel, verweist die `<h1>` mit `aria-describedby` auf diese Zeile. Sonst las Orca in unserem Test mit Firefox nur den Titel vor. Den Verweis setzt die Vue-Komponente des Step Indicators von selbst.
 - Jede Seite bekommt einen eigenen Eintrag im Verlauf, damit der Browser zur vorigen Seite zurückführt.
 
 ## Schmale Fenster und Papier {#schmale-fenster}
@@ -238,6 +250,8 @@ Tauscht ein Skript nur den Inhalt aus, übernimmt es, was sonst der Browser tut:
 ## HTML
 
 In einer App stehen die folgenden Teile im Element `main` mit der Klasse `app-content` (siehe [HTML einer App](/layouts/app-im-browser#html-einer-seite)). Auf einer Website stehen sie im Element `main` in einem `<div class="page-head">`.
+
+Ein [Step Indicator](/komponenten/step-indicator) ist das erste Element im Formular, nur eine Error Summary steht noch davor. Auf der Seite zum Prüfen beginnt das Formular erst unter den Antworten. Dort steht der Step Indicator deshalb außerhalb des Formulars, direkt vor dem Titel.
 
 ### Eine Frage mit einem Feld {#html-frage}
 
@@ -414,7 +428,7 @@ Hier benennt die Frage die ganze Gruppe, und jedes Feld behält seine eigene Bes
 
 ### Mehrere Fragen auf einer Seite {#html-gruppe}
 
-Das HTML ist dasselbe wie bei einer Frage mit mehreren Feldern, nur steht in der `<legend>` das Thema. Zeigst du keine Schritte, fehlt die Zeile mit der Klasse `kicker`.
+Das HTML ist dasselbe wie bei einer Frage mit mehreren Feldern, nur steht in der `<legend>` das Thema. Die Zeile mit der Klasse `kicker` steht nur da, wenn du in Worten zeigst, wie weit man ist. Mit einem Step Indicator fehlt sie.
 
 <!-- sample: questions-in-group -->
 

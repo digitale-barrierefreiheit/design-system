@@ -24,8 +24,9 @@
  * in the last row, and from which people come back to their place in a long text, which some engines lose; and a Rich
  * Text Editor, where each engine marks, writes, pastes and scrolls to the caret in ways of its own; and a Password Field
  * and a Code Field, whose scripts change what stands in an input while somebody writes, where each engine keeps the caret
- * and „Rückgängig“ in ways of its own; and the pictures that are drawn larger or smaller, where one engine counts a unit
- * twice. On
+ * and „Rückgängig“ in ways of its own; and a Step Indicator, whose look and names follow the width of its line, which each
+ * engine rounds in its own way, and whose arrows and thin lines each engine cuts and paints by itself; and the pictures that are drawn larger or smaller, where one engine
+ * counts a unit twice. On
  * 2026-12-22 an Error Summary that a script inserts had the focus in WebKit 27 and stayed out of sight, the open
  * list lost its frame there as soon as it stood above its field, its check marks stood 3 px too high, because the
  * engine gives them a type of their own, the Tab key dropped the possibility with the focus, in five of 16 cases a
@@ -85,6 +86,7 @@ import {
   checkAppOrder,
   checkColumnInView,
   checkEndOfColumn,
+  checkLabelOfOrganisation,
   checkLongNames,
   checkNameBesideMenu,
   checkRingsInColumn,
@@ -417,7 +419,21 @@ import {
   checkTabsWidth,
   checkTextAboveTabs,
 } from './tabs'
+import { checkThinLines } from './phone-picture'
 import { checkShortSegments } from './short-segments'
+import {
+  checkCirclesAboveNames,
+  checkColorBehindNames,
+  checkFrameOfOpenArrow,
+  checkJoints,
+  checkLineStrength,
+  checkLooks,
+  checkMiddle,
+  checkNames,
+  checkPieces,
+  checkSharedLines,
+  checkZooms,
+} from './step-indicator'
 import {
   checkReasonInView,
   checkReasonPlaces,
@@ -1433,6 +1449,8 @@ for (const engine of [firefox, webkit]) {
         await checkMenuTitle(page, path)
         await checkNameBesideMenu(page, path)
       })
+      test(`the word „Organisation“ of an app with ${name} shows at every width, or nowhere`, () =>
+        checkLabelOfOrganisation(page, path))
       test(`signet and switch of an app with ${name} fit their surface`, async () => {
         await checkLogos(page, path, { top: 'logo', isTopDark })
         await checkSwitchOnBar(page, path)
@@ -1536,6 +1554,28 @@ for (const engine of [firefox, webkit]) {
           '',
         )
       })
+    test('a sign for the steps of a form has the look for which its line has room, and no name is missing', () =>
+      checkLooks(page))
+    test('each name of a step stands there in a form, also when somebody enlarges the page a little', () =>
+      checkZooms(page))
+    test('every name of a step stays inside its own piece', () => checkNames(page))
+    test('the parts, circles and arrows of steps end at their places, also from right to left', () =>
+      checkPieces(page))
+    test('the line between two circles reaches both, in lines of every width and at every scaling', () =>
+      checkJoints(page))
+    test('the line between two empty arrows is equally strong in lines of every width', () =>
+      checkSharedLines(page))
+    test('circles with names share the whole line, so that a name on a phone stands below its own', () =>
+      checkCirclesAboveNames(page))
+    test('numbers, check marks and names of steps stand in the middle of their piece', () =>
+      checkMiddle(page))
+    test('the frame of the open arrow has one color, and the letters of a name keep clear of it', () =>
+      checkFrameOfOpenArrow(page))
+    test('a name in an arrow carries the color of its piece, and nobody sees that', () =>
+      checkColorBehindNames(page))
+    test('the lines of an empty arrow are as strong as those of the bar, at every scaling', () =>
+      checkLineStrength(page))
+    test('a picture of a phone keeps its thin lines at half size', () => checkThinLines(page))
     test('a picture that is drawn larger or smaller has the measures that it has in Chromium', ({
       playwright,
       baseURL,

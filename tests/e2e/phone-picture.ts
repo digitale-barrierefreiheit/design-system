@@ -4,7 +4,8 @@
  *
  * @module
  */
-import type { Page, PlaywrightWorkerArgs } from '@playwright/test'
+import { expect, type Page, type PlaywrightWorkerArgs } from '@playwright/test'
+import { shownAt } from './contrast'
 import { setTextSize } from './reader-settings'
 import { openWithStyles } from './samples'
 
@@ -98,4 +99,46 @@ export async function comparePhones(
   }
   await browser.close()
   return { count: drawn[0].length, faults }
+}
+
+/**
+ * Checks that the pictures of a phone keep the thin lines of what they show: of each later step, in arrows and in a bar,
+ * the line above and the one below, and of each card of a Ribbon that is not open, the one above its name. Both phones are
+ * drawn at half size, and there Firefox rounds the straight lines of a box to whole pixels of the screen, half of them to
+ * nothing.
+ *
+ * @param page - A page.
+ */
+export async function checkThinLines(page: Page): Promise<void> {
+  await page.setViewportSize({ width: 1280, height: 1000 })
+  for (const [path, boxes, lines] of [
+    ['/komponenten/step-indicator', '.demo-phone .step-indicator-sign > :nth-child(n + 3)', 2],
+    ['/komponenten/ribbon', '.demo-phone .ribbon-tab[aria-selected="false"]', 1],
+  ] as const) {
+    await page.goto(path)
+    await page.evaluate(() => document.fonts.ready)
+    await page.locator('.demo-phone').first().scrollIntoViewIfNeeded()
+    const columns = await page.locator(boxes).evaluateAll(
+      (all, lines) =>
+        all.map((box) => {
+          const { left, top, width, height } = box.getBoundingClientRect()
+          // Across the whole part, beside the number in its middle, and 1 px beyond it, because browsers put a line on
+          // whole pixels. Of a card only the upper edge, beside the line at its side.
+          const [x, from, to] =
+            lines === 2
+              ? [left + 0.35 * width, top - 1, top + height + 1]
+              : [left + 3, top, top + 4]
+          return Array.from({ length: Math.ceil(to - from) }, (_, y) => ({ x, y: from + y }))
+        }),
+      lines,
+    )
+    expect(columns.length, path).toBe(4)
+    for (const column of columns) {
+      const isLine = (await shownAt(page, column)).map(
+        (color) => Math.min(...color.match(/\d+/g)!.map(Number)) < 247,
+      )
+      const seen = isLine.filter((is, place) => is && !isLine[place - 1]).length
+      expect(seen, `lines in a part that is not open, ${path}`).toBe(lines)
+    }
+  }
 }

@@ -220,7 +220,7 @@ Inhalts-Bausteine sind wiederkehrende Elemente von Texten. Einige greifen eine F
 
 Eine kurze Zeile über einer Überschrift, die das Thema oder die Rubrik nennt. Vor ihr steht ein Streifen aus dem Logo, auf dem betonten Band in Gelb. In Fenstern unter 20&#8239;rem Breite, etwa auf einem Smartphone mit doppelter Textgröße, steht der Streifen darüber. So haben lange Wörter die ganze Zeile. Die Dachzeile ist ein Absatz, keine Überschrift. Sie gehört deshalb vor die Überschrift, nicht in sie.
 
-Hat die Seite [Breadcrumbs](/komponenten/breadcrumbs), nennen diese den Bereich schon. In Fenstern unter 40&#8239;rem Breite blendet das CSS die Dachzeile über dem Titel dann aus.
+Hat die Seite [Breadcrumbs](/komponenten/breadcrumbs), nennen diese den Bereich schon. In Fenstern unter 40&#8239;rem Breite blendet das CSS die Dachzeile über dem Titel dann aus. Deshalb steht in ihr nichts, was die Breadcrumbs nicht auch sagen.
 
 <figure class="example"><div class="example-stage"><div class="stack"><p class="kicker">Veranstaltung</p><h4>Barrierefreie PDFs in der Praxis</h4></div></div><figcaption class="example-caption">Dachzeile mit dem Streifen aus dem Logo über einer Überschrift.</figcaption></figure>
 

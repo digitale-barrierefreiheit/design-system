@@ -47,6 +47,9 @@ export const LOOKS = [
   },
 ]
 
+/** The looks in which the organisation stands at the top of a column, with the word „Organisation“ above its name. */
+const LABELLED = ['/pruefbuch-in-einer-spalte', '/pruefbuch-mit-organisation-in-der-spalte']
+
 /** What a narrow window of an app shows under „Menü“ only, and what everybody needs at every width. */
 export const APP_FOLDABLE = [
   '.app-header .app-account',
@@ -307,6 +310,64 @@ export async function checkNameBesideMenu(page: Page, path: string): Promise<voi
       if (path !== SMALL_APP)
         expect(found.toChange, `px between „Menü“ and „Wechseln“, ${where}`).toBeGreaterThan(7.9)
     }
+}
+
+/**
+ * Checks the word „Organisation“. In a bar only screen readers hear it, in a wide and in a narrow window. At the top of a
+ * column it stands above the name, and then in a narrow window and on paper, too: right above it, further from the signet,
+ * and clear of the focus ring of „Wechseln“, also beside a short name.
+ *
+ * @param page - The page, in any engine.
+ * @param path - Address of a sample page of the app.
+ */
+export async function checkLabelOfOrganisation(page: Page, path: string): Promise<void> {
+  for (const [width, media] of [
+    [320, 'screen'],
+    [392, 'screen'],
+    [800, 'screen'],
+    [1023, 'screen'],
+    [1024, 'screen'],
+    [1280, 'screen'],
+    [718, 'print'],
+  ] as const) {
+    await page.setViewportSize({ width, height: 800 })
+    await page.emulateMedia({ media })
+    await openSample(page, path)
+    const found = await page.evaluate(() => {
+      const box = (selector: string) => document.querySelector(selector)!.getBoundingClientRect()
+      const label = document.querySelector('.app-tenant-label')!
+      const words = document.createRange()
+      words.selectNode(label.firstChild!)
+      const name = document.querySelector('.app-tenant > strong')!
+      const lines = { label: label.getBoundingClientRect(), name: name.getBoundingClientRect() }
+      name.textContent = 'VdK'
+      const ring = parseFloat(getComputedStyle(label).getPropertyValue('--dbf-focus-halo'))
+      return {
+        text: label.firstChild!.textContent,
+        width: lines.label.width,
+        toName: lines.name.top - lines.label.bottom,
+        toSignet: lines.label.top - box('.app-name img').bottom,
+        isAtStart: Math.abs(lines.name.left - words.getBoundingClientRect().left) < 1,
+        toRing: box('.app-tenant > a').left - ring - words.getBoundingClientRect().right,
+      }
+    })
+    const where = `${path} at ${width} px, ${media}`
+    expect(found.text, where).toBe('Organisation')
+    if (!LABELLED.includes(path)) {
+      expect(found.width, `a label for screen readers alone, ${where}`).toBe(1)
+      continue
+    }
+    expect(found.width, where).toBeGreaterThan(80)
+    expect(Math.abs(found.toName), `px between the lines of label and name, ${where}`).toBeLessThan(
+      1,
+    )
+    expect(found.toSignet, `px between signet and label, ${where}`).toBeGreaterThan(4)
+    expect(found.isAtStart, `one edge for both, ${where}`).toBe(true)
+    // In the column of a wide window the link stands below the name, and paper has none.
+    if (width < 1024 && media === 'screen')
+      expect(found.toRing, `px between the label and the focus ring, ${where}`).toBeGreaterThan(0)
+  }
+  await page.emulateMedia({ media: 'screen' })
 }
 
 /**

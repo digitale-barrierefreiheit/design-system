@@ -109,8 +109,9 @@ const INSPECTION = '/pruefbuch/buecherei/neu'
  * The end of the line above their pages: whoever tries them would take it for a fault that nothing is checked, and whoever
  * wants to report a barrier has to know that nobody reads this. Short enough for one line in a low window.
  */
-const INVENTED_APPLICATION = 'Die App ist erfunden. Das Formular prüft und verschickt nichts.'
-const INVENTED_REPORT = 'Das Formular ist erfunden. Es prüft und verschickt nichts.'
+const INVENTED_APPLICATION =
+  'Die App ist erfunden. Das Formular prüft, speichert und verschickt nichts.'
+const INVENTED_REPORT = 'Das Formular ist erfunden. Es prüft, speichert und verschickt nichts.'
 const INVENTED_INSPECTION = 'Die App ist erfunden. Das Formular prüft und speichert nichts.'
 
 /** A column that holds no areas, or more than a list of them, has no button that hides their names. */
@@ -247,6 +248,34 @@ const toChange = (
       /<button class="button">Weiter[\s\S]*?<\/button>/,
       '<button class="button">Änderung speichern</button>',
     ],
+  ],
+})
+
+/** How many steps the form has: its three questions, and the page that shows all answers. */
+const STEPS = 4
+
+/**
+ * A page of the form with the sign that shows how far somebody is. A page to which „… ändern“ leads
+ * has none, because it is no step of its own.
+ *
+ * @param page - The page.
+ * @param step - Which step it is, from 1 on.
+ * @returns The page with its sign, and with the step at the start of its title in the browser.
+ */
+const atStep = (page: SamplePage, step: number): SamplePage => ({
+  ...page,
+  titleStart: `${page.titleStart ?? ''}Schritt ${step} von ${STEPS}: `,
+  changes: [
+    // First in the form, or above the title of a page that begins with one.
+    [/(?<=novalidate>)|(?=<div class="app-head">)/, '\n  <!-- picture: step-indicator -->\n'],
+    ['Schritt 2 von 4', `Schritt ${step} von ${STEPS}`],
+    [
+      /<span><\/span>\s*<span aria-current="step"><\/span>(?:\s*<span><\/span>)+/,
+      Array.from({ length: STEPS }, (_, index) =>
+        index + 1 === step ? '<span aria-current="step"></span>' : '<span></span>',
+      ).join('\n    '),
+    ],
+    ...(page.changes ?? []),
   ],
 })
 
@@ -696,41 +725,47 @@ export const PAGES: SamplePage[] = [
   {
     path: FORM,
     title: 'Ausweis beantragen',
-    description: 'Drei Fragen, dann kommt der Ausweis mit der Post.',
+    description: 'Vier Schritte, dann kommt der Ausweis mit der Post.',
     parts: ['application-start', 'form-help'],
     explainedBy: 'layouts/formular-in-schritten',
   },
-  NAME,
+  atStep(NAME, 1),
   toChange(NAME, [[/(?=\n\s*aria-required)/, '\n      value="Kim Beispiel"']]),
-  PICK_UP,
+  atStep(PICK_UP, 2),
   toChange(PICK_UP, [['value="bus"', 'value="bus"\n          checked']]),
-  ADDRESS,
+  atStep(ADDRESS, 3),
   toChange(ADDRESS, [
     ...STREET_AND_TOWN,
     [/(?<=autocomplete="postal-code")/, '\n        value="12345"'],
   ]),
-  {
-    ...ADDRESS,
-    path: `${FORM}/adresse-mit-fehler`,
-    titleStart: 'Fehler: ',
-    description: 'Eine Frage, deren Antwort noch nicht stimmt.',
-    changes: [
-      ...STREET_AND_TOWN,
-      // Above the question, at the beginning of the form.
-      [/(?<=novalidate>)/, '\n  <!-- picture: address-errors -->'],
-      [
-        /<div class="field">\s*<label class="field-label" for="plz">[\s\S]*?<\/div>/,
-        '<!-- picture: postcode-with-error -->',
+  atStep(
+    {
+      ...ADDRESS,
+      path: `${FORM}/adresse-mit-fehler`,
+      titleStart: 'Fehler: ',
+      description: 'Eine Frage, deren Antwort noch nicht stimmt.',
+      changes: [
+        ...STREET_AND_TOWN,
+        // At the beginning of the form, above the step and the question.
+        [/(?<=novalidate>)/, '\n  <!-- picture: address-errors -->'],
+        [
+          /<div class="field">\s*<label class="field-label" for="plz">[\s\S]*?<\/div>/,
+          '<!-- picture: postcode-with-error -->',
+        ],
       ],
-    ],
-  },
-  {
-    path: `${FORM}/pruefen`,
-    title: 'Prüf deine Antworten',
-    description: 'Alle Antworten auf einen Blick, bevor der Antrag abgeschickt wird.',
-    parts: ['check-answers', 'form-help'],
-    explainedBy: 'layouts/formular-in-schritten',
-  },
+    },
+    3,
+  ),
+  atStep(
+    {
+      path: `${FORM}/pruefen`,
+      title: 'Prüf deine Antworten',
+      description: 'Alle Antworten auf einen Blick, bevor der Antrag abgeschickt wird.',
+      parts: ['check-answers', 'form-help'],
+      explainedBy: 'layouts/formular-in-schritten',
+    },
+    4,
+  ),
   {
     path: `${FORM}/beantragt`,
     title: 'Dein Antrag ist angekommen',

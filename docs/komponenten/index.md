@@ -26,6 +26,7 @@ Der [Status](#status) sagt dir, wie verlässlich die Seite einer Komponente ist.
 | [Notice](/komponenten/notice){lang=en} | Entwurf | Meldet einen Fehler, eine Warnung, einen Hinweis, einen Erfolg oder etwas Wichtiges – immer mit Farbe, Symbol und Wort. |
 | [Error Summary](/komponenten/error-summary){lang=en} | Entwurf | Nennt oben im Formular alle Fehler und verlinkt auf ihre Felder. |
 | [Progress](/komponenten/progress){lang=en} | Entwurf | Zeigt, dass etwas noch läuft oder wie weit es ist, etwa beim Hochladen einer Datei. |
+| [Step Indicator](/komponenten/step-indicator){lang=en} | Entwurf | Zeigt, welche Schritte eines Formulars fertig sind, welcher offen ist und wie viele noch folgen. |
 | [Badge](/komponenten/badge){lang=en} | Entwurf | Ein kleines Etikett hinter einem Namen, mit einem Wort oder einer Zahl, etwa „Ausgebucht“ hinter einem Termin. |
 | [Disclosure](/komponenten/disclosure){lang=en} | Entwurf | Zeigt Zusatzinformationen auf Wunsch, in einem Bereich zum Ausklappen. |
 | [Accordion](/komponenten/accordion){lang=en} | Entwurf | Mehrere Bereiche zum Ausklappen, untereinander. Nur einer ist offen (Standard), auf Wunsch auch mehrere. |

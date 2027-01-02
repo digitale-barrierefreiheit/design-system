@@ -55,7 +55,7 @@ Es gibt eine Form. Auch ein einzelner Fehler steht als Link in der Liste.
 | Abstand zwischen Titel und Liste | 8&#8239;px |
 | Links | mindestens 44&#8239;px hoch, 8&#8239;px voneinander entfernt |
 | Abstand zum ersten Feld | 32&#8239;px, wie zwischen zwei Feldern |
-| Abstand zum Titel der Seite in einem [Formular in Schritten](/layouts/formular-in-schritten) oder zur Dachzeile darüber | 48&#8239;px |
+| Abstand zu dem, was in einem [Formular in Schritten](/layouts/formular-in-schritten) darunter folgt: Titel der Seite, Dachzeile oder [Step Indicator](/komponenten/step-indicator) | 48&#8239;px |
 
 In Fenstern unter 20&#8239;rem Breite, etwa auf einem Smartphone mit doppelter Textgröße, ist der Titel nur so groß wie der Text. Vor den Links fehlen dann die Punkte. So haben lange Wörter Platz.
 

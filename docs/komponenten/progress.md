@@ -1,6 +1,6 @@
 ---
 title: Progress
-description: Progress zeigt, dass etwas noch läuft oder wie weit es ist. Ladezeichen, Balken, Schritte und Ziele mit Schnittstellen für Web, Vue, Android und iOS.
+description: Progress zeigt, dass etwas noch läuft oder wie weit es ist. Ladezeichen, Balken und Ziele mit Schnittstellen für Web, Vue, Android und iOS.
 status: entwurf
 platforms: [web, vue, compose, swiftui]
 ---
@@ -19,7 +19,7 @@ Status: Entwurf. Regeln und Schnittstellen können sich noch ändern.
 | --- | --- |
 | Es dauert länger als eine Sekunde, und niemand weiß, wie lange noch | [Ladezeichen](#ladezeichen) |
 | Wie viel schon geschafft ist, etwa beim Hochladen einer Datei | [Balken](#balken) |
-| Eine Aufgabe geht über mehrere Seiten | [Schritte](#schritte), in Worten |
+| Ein Formular geht über mehrere Seiten | [Schritte](#schritte) |
 | Viele Menschen wollen zusammen etwas erreichen, etwa mit Spenden | [Ziel](#ziel) |
 
 ## Wann nicht verwenden
@@ -77,16 +77,7 @@ Der Balken beginnt gerade und endet rund, wie die [Buttons](/komponenten/button)
 
 ### Schritte
 
-Geht ein Formular über mehrere Seiten, kann es anzeigen, wie weit jemand schon ist. Ob es das tut, entscheidest du für jedes Formular neu (siehe [Formular in Schritten](/layouts/formular-in-schritten)). Probier es zuerst ohne diese Anzeige aus. Das rät auch die britische Regierung in ihrem Design-System. In einem ihrer Online-Anträge hatten die meisten die Anzeige gar nicht gesehen, und manche hatte sie verunsichert. Ohne sie füllten genauso viele den Antrag fertig aus (Holliday 2014).
-
-Zeig die Schritte, wenn Menschen im Test die Übersicht fehlt oder wenn keine Seite vor den Fragen sagt, wie viele es sind. Schreib die Schritte dann in Worten über den Titel, als [Dachzeile](/digital/bausteine#dachzeile-kicker):
-
-<figure class="example"><div class="example-stage"><p class="kicker">Schritt 2 von 5</p><p class="example-section-title">Wie können wir dich erreichen?</p></div><figcaption class="example-caption">Der Schritt steht in Worten über dem Titel der Seite.</figcaption></figure>
-
-- Dasselbe steht im `<title>` der Seite: „Schritt 2 von 5: Wie können wir dich erreichen?“. So hören es auch Menschen mit Screenreader.
-- Die Gesamtzahl nennst du nur, wenn sie sicher stimmt. Fallen je nach Antwort Schritte weg, heißt es „Schritt 2“.
-- Die Seite, auf der man alle Antworten prüft, zählt als Schritt mit. Die Seite nach dem Absenden zählt nicht, denn dort ist nichts mehr zu tun.
-- Hat ein Ablauf genau drei Schritte, dürfen die [drei Punkte](/marke/motive#drei-punkte-der-armbinde) aus dem Logo neben den Worten stehen. Sie ersetzen die Worte nie.
+Geht ein Formular über mehrere Seiten, kann ein [Step Indicator](/komponenten/step-indicator) zeigen, welche Schritte fertig sind und wie viele noch folgen. Probier das Formular aber zuerst ohne ihn aus. Bei zwei oder drei Schritten genügen [Worte über dem Titel](/komponenten/step-indicator#nur-in-worten).
 
 ### Ziel
 
@@ -218,7 +209,6 @@ WCAG&nbsp;2.2: 1.1.1 Nicht-Text-Inhalt, 1.4.1 Benutzung von Farbe, 1.4.10 Umflus
 | --- | --- |
 | „Die Termine werden geladen.“ | „Bitte warten …“ |
 | Ein Zeichen für den ganzen Bereich | Ein Ring in jeder Card |
-| „Schritt 2 von 5“ über dem Titel | Eine Reihe aus fünf Kreisen ohne Worte |
 | Nach 15 Sekunden eine Notice mit „Erneut versuchen“ | Ein Ring, der sich dreht, bis jemand die Seite schließt |
 
 ## Schnittstelle: CSS-Klassen
@@ -672,6 +662,7 @@ DbfProgress(
 ## Verwandte Komponenten
 
 - [Button](/komponenten/button) – zeigt den Ring, während seine Aktion läuft
+- [Step Indicator](/komponenten/step-indicator){lang=en} – zeigt, wie weit jemand in einem Formular mit mehreren Seiten ist
 - [Notice](/komponenten/notice){lang=en} – das Ergebnis, wenn etwas nicht geklappt hat
 - [Motive aus dem Logo](/marke/motive) – woher der Ring kommt
 - [Alle Komponenten](/komponenten/) – Übersicht mit dem Status jeder Komponente
@@ -680,8 +671,6 @@ DbfProgress(
 
 - Nielsen (1993): [Response Times: The 3 Important Limits](https://www.nngroup.com/articles/response-times-3-important-limits/){lang=en}. <span lang="en">Nielsen Norman Group</span> – bis zu einer Sekunde reißt der Gedanke nicht ab. Ab etwa zehn Sekunden soll man sehen, wie weit etwas ist.
 - Viget (2017): [A Bone to Pick with Skeleton Screens](https://web.archive.org/web/2024/https://www.viget.com/articles/a-bone-to-pick-with-skeleton-screens){lang=en}. Archiviert vom <span lang="en">Internet Archive</span> – 136 Menschen, drei Arten zu warten. Die grauen Flächen schnitten in allen Messungen am schlechtesten ab.
-- Holliday (2014): [Do less – Problems as shared spaces](https://designnotes.blog.gov.uk/2014/07/07/do-less-problems-as-shared-spaces/){lang=en}. <span lang="en">Design in government</span> – die meisten sahen die Fortschrittsanzeige nicht. Ohne sie füllten genauso viele den Antrag fertig aus.
-- GOV.UK (2026): [Question pages](https://design-system.service.gov.uk/patterns/question-pages/){lang=en}. <span lang="en">GOV.UK Design System</span> – zuerst ohne Fortschrittsanzeige testen, sonst in Worten.
 - Cryder und andere (2013): [Goal gradient in helping behavior](https://www.cmu.edu/dietrich/sds/docs/loewenstein/GoalGradBeh.pdf){lang=en}. <span lang="en">Journal of Experimental Social Psychology</span> – ein Versuch mit Spendenbriefen und drei Ständen: 10, 66 und 85&#8239;%.
 - Apple (2026): [Progress indicators](https://developer.apple.com/design/human-interface-guidelines/progress-indicators){lang=en}. <span lang="en">Human Interface Guidelines</span> – genaue Angaben statt „Lädt“, ein ehrliches Tempo, möglichst ein Button zum Abbrechen.
 - Roselli (2020): [More Accessible Skeletons](https://adrianroselli.com/2020/11/more-accessible-skeletons.html){lang=en} – von fünf Screenreadern beachtete nur JAWS `aria-busy`.

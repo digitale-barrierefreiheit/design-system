@@ -124,15 +124,16 @@
     padding-inline: var(--dbf-table-scroll-room);
     --dbf-scroll-edge: linear-gradient(var(--dbf-color-role-border-control), var(--dbf-color-role-border-control));
     --dbf-scroll-cover: linear-gradient(var(--dbf-color-role-background), var(--dbf-color-role-background));
-    /* The lines stay a hairline inside their covers on every side: browsers round the two
-       differently where an edge of a table falls between two pixels, as it often does on a screen
-       scaled to 125 or 150 % or in a window of an odd width, and a line would show there as a
-       small stroke beside the first or the last row or as a faint line along the table. */
+    /* The lines stay inside their covers on every side, a hairline along the table and two at its
+       ends: browsers round the two differently where an edge of a table falls between two pixels,
+       as it often does on a screen scaled to 125 or 150 % or in a window of an odd width, and a
+       line would show there as a small stroke beside the first or the last row or as a faint line
+       along the table. Its length is rounded twice, its start and its height. */
     background:
       var(--dbf-scroll-cover) left / calc(var(--spacing) * 2) 100% no-repeat local,
       var(--dbf-scroll-cover) right / calc(var(--spacing) * 2) 100% no-repeat local,
-      var(--dbf-scroll-edge) left var(--dbf-border-hairline) top var(--dbf-border-hairline) / var(--dbf-border-control) calc(100% - 2 * var(--dbf-border-hairline)) no-repeat scroll,
-      var(--dbf-scroll-edge) right var(--dbf-border-hairline) top var(--dbf-border-hairline) / var(--dbf-border-control) calc(100% - 2 * var(--dbf-border-hairline)) no-repeat scroll;
+      var(--dbf-scroll-edge) left var(--dbf-border-hairline) top calc(2 * var(--dbf-border-hairline)) / var(--dbf-border-control) calc(100% - 4 * var(--dbf-border-hairline)) no-repeat scroll,
+      var(--dbf-scroll-edge) right var(--dbf-border-hairline) top calc(2 * var(--dbf-border-hairline)) / var(--dbf-border-control) calc(100% - 4 * var(--dbf-border-hairline)) no-repeat scroll;
 
     @media print {
       @apply max-w-full;

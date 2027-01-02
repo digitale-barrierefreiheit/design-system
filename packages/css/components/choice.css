@@ -57,7 +57,7 @@
    * have a visible edge, like a text field, and keep its 32 px.
    */
   :is(.form, .form-section)
-    > :not(legend, .kicker, .field-group:has(> .field-choices))
+    > :not(legend, .kicker, .step-indicator, .field-group:has(> .field-choices))
     + .field-group:has(> .field-choices) {
     @apply mt-4;
   }
@@ -305,7 +305,8 @@
 
 /*
  * The check mark of every control that says „on“ or „chosen“ with one: checkboxes, toggle buttons and
- * segments (toggle-button.css), switches (switch.css) and the open list of a dropdown (dropdown.css).
+ * segments (toggle-button.css), switches (switch.css) and the open list of a dropdown (dropdown.css). A Step
+ * Indicator shows it for what is done (step-indicator.css).
  * A line with round ends, like those of our symbols, an eighth of the control thick, so that it stays
  * strong at a small size (D-081). It is drawn once, in icons/own/check-mark.svg, on the grid of a box as
  * large as the control (`--dbf-check-mark`, by default `control.choice`): a border fills that box, and

@@ -10,6 +10,7 @@
  * - A heading that begins a text has no room above itself, and what stands beside a heading begins at its height.
  * - An event that is cancelled says so first and behind its old day, and asks nobody to register any more, or to say
  *   what they need.
+ * - The facts of a post stand below their names beside the text, and in a row behind them in a narrow window and on paper.
  * - Nothing in the color of the footer stands directly above it.
  * - Every picture, taken again, looks like its file, in light and in dark mode, and each number beside one stands at the
  *   part that the list explains, on a phone too. Windows side by side begin at one height, four phones stand in one row or
@@ -360,6 +361,51 @@ test('a cancelled event says so right below its title and asks nobody to registe
   // Questions stay, and with them the ways to ask.
   await expect(page.getByRole('heading', { name: 'Fragen', exact: true })).toBeVisible()
   await expect(page.locator('main a[href^="tel:"], main a[href^="mailto:"]')).toHaveCount(2)
+})
+
+test('the facts of a post stand below their names, and in a row above its text behind them', async ({
+  page,
+}) => {
+  await openSample(page, '/beitraege/overlay-tools')
+  for (const [width, media] of [
+    [1280, 'screen'],
+    [768, 'screen'],
+    [767, 'screen'],
+    [392, 'screen'],
+    [320, 'screen'],
+    [718, 'print'],
+  ] as const) {
+    await page.setViewportSize({ width, height: 800 })
+    await page.emulateMedia({ media })
+    await laidOut(page)
+    const facts = await page.locator('.post-facts > div').evaluateAll((pairs) =>
+      pairs.map((pair) => {
+        const [name, value] = [...pair.children].map((part) => {
+          const words = document.createRange()
+          words.selectNodeContents(part)
+          return words.getBoundingClientRect()
+        })
+        return {
+          name: pair.firstElementChild!.textContent,
+          mark: getComputedStyle(pair.firstElementChild!, '::after').content,
+          size: [name, value].map(({ width, height }) => width > 20 && height > 15),
+          isBehind: Math.abs(value.top - name.top) < 1 && value.left > name.right,
+          isBelow: Math.abs(value.left - name.left) < 1 && value.top >= name.bottom,
+        }
+      }),
+    )
+    const isInRow = width < 768
+    expect(facts, `${width} px, ${media}`).toEqual(
+      ['Thema', 'Veröffentlicht', 'Geschrieben von'].map((name) => ({
+        name,
+        // A mark for the eyes: screen readers hear the name, then its value.
+        mark: isInRow ? '":" / ""' : 'none',
+        size: [true, true],
+        isBehind: isInRow,
+        isBelow: !isInRow,
+      })),
+    )
+  }
 })
 
 test('nothing directly above the footer has its color, or both would be one surface', async ({

@@ -206,7 +206,7 @@ Das HTML für [eine ganze Seite](/layouts/app-im-browser#html-einer-seite) und i
 | `.app-bar` | Die Zeile oben mit Name, Organisation, Konto und Darstellung |
 | `.app-name` | Bildmarke und Name der App, ein Link zur Übersicht |
 | `.app-tenant` | Name der Organisation und „Wechseln“ |
-| `.app-tenant-label` | Das Wort „Organisation“. In der Zeile oben hören es nur Screenreader, in der Spalte steht es über dem Namen. |
+| `.app-tenant-label` | Das Wort „Organisation“. In der Zeile oben lesen es nur Screenreader vor. Steht die Organisation in der Spalte, ist es über dem Namen zu sehen, auch in einem schmalen Fenster. |
 | `.app-account` | Liste mit dem eigenen Namen und „Abmelden“ |
 | `.app-areas` | Die Navigation mit den Bereichen |
 | `.app-area-name` | Der Name eines Bereichs mit seiner Zahl, hinter dem Symbol |

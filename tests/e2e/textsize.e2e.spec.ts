@@ -156,7 +156,7 @@ test('in a window narrower than 20 rem, the words of a kicker have the whole lin
    that compare the usual colors with those with more contrast, and every picture that stands for a window itself,
    such as a page behind a dialog or a small phone, whose title stands beside it in the column. A stage with a
    surface of its own keeps its room, because a logo on it needs its clear space: a quarter of the width of
-   its mark (page „Logo“). The picture of a wide page, which nobody could read in such a window, does not show. */
+   its mark (page „Logo“). */
 test('in a window narrower than 20 rem, an example is as wide as its column, a band as the window, and a logo keeps its clear space on its surface', async ({
   page,
 }) => {
@@ -165,6 +165,7 @@ test('in a window narrower than 20 rem, an example is as wide as its column, a b
   const surfaces = '.example-stage-dark-mode, .example-stage-light-mode'
   let stages = 0
   let bands = 0
+  let darkOnes = 0
   for (const route of ROUTES) {
     await page.goto(route)
     const windows = ':is(.demo-window, .demo-phone-with-large-text, .demo-phone-doubled)'
@@ -177,9 +178,26 @@ test('in a window narrower than 20 rem, an example is as wide as its column, a b
     )
     expect(ends, `bands of ${route}`).toEqual(ends.map(() => [0, 320]))
     bands += ends.length
-    const shown = 'main .example:not(:has(.demo-wide-page)) > .example-stage'
-    await expect(page.locator('main .example:has(.demo-wide-page)').filter({ visible: true }), route).toHaveCount(0)
-    const lost = await page.locator(shown).evaluateAll(
+    // A figure that shows nothing there is a caption about nothing.
+    const empty = await page.locator('main .example-stage').evaluateAll((stages) =>
+      stages
+        .filter((stage) => stage.checkVisibility())
+        .filter((stage) => ![...stage.children].some((part) => part.getBoundingClientRect().height > 2))
+        .map((stage) => stage.closest('figure')?.querySelector('figcaption')?.textContent?.trim()),
+    )
+    expect(empty, `figures of ${route} that show nothing`).toEqual([])
+    // A dark example has its words in the column too, and its surface reaches into the margins of the page around them.
+    const dark = await page.locator('main .example-mode-colors > .example-stage').evaluateAll((stages) =>
+      stages.map((stage) => {
+        const [surface, column] = [stage, stage.parentElement!].map((box) => box.getBoundingClientRect())
+        const { paddingInlineStart, paddingInlineEnd } = getComputedStyle(stage)
+        const room = [paddingInlineStart, paddingInlineEnd, column.left - surface.left, surface.right - column.right]
+        return [...room.map(parseFloat), surface.left > 0 && surface.right < 320]
+      }),
+    )
+    expect(dark, `dark examples of ${route}`).toEqual(dark.map(() => [8, 8, 8, 8, true]))
+    darkOnes += dark.length
+    const lost = await page.locator('main .example > .example-stage').evaluateAll(
       (elements, own) =>
         elements
           .filter((stage) => !stage.matches(`${own}, :has(> .band, > .contrast-panel, > .demo-window)`))
@@ -198,6 +216,7 @@ test('in a window narrower than 20 rem, an example is as wide as its column, a b
   }
   expect(stages).toBeGreaterThan(80)
   expect(bands).toBeGreaterThan(15)
+  expect(darkOnes).toBeGreaterThan(2)
   await page.goto('/marke/logo')
   for (const width of [320, 640, 1280]) {
     await page.setViewportSize({ width, height: 900 })

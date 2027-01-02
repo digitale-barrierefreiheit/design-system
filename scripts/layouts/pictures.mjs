@@ -214,7 +214,7 @@ export const PICTURES = [
     name: 'form-name-phone',
     page: 'leihregal/ausweis-beantragen/name',
     window: 'phone',
-    parts: ['.header', 'h1', '.field-hint', '.actions', '.form-help'],
+    parts: ['.header', '.step-indicator', 'h1', '.field-hint', '.actions', '.form-help'],
   },
   {
     name: 'form-group-phone',

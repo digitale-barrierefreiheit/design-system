@@ -274,6 +274,16 @@
         "$value": 0.73,
         "$description": "The room of one character of such a code, digit or gap, as a share of its size, in groups of four digits: with its letter spacing it takes up to 0.71, and 0.73 with the text spacing that some people set (WCAG 1.4.12). A field for a code knows from it how wide it has to be, and how large its digits can be in a narrow column.",
         "$extensions": { "org.digitale-barrierefreiheit": { "platforms": ["web"] } }
+      },
+      "digit-spaced": {
+        "$value": 0.77,
+        "$description": "The room of one digit of such a code with the text spacing that some people set. Long groups, and a code without a gap, need more room than the share above gives them. Measured at 14 to 44 px in Chromium, Firefox and WebKit: up to 0.7684, because browsers round small type.",
+        "$extensions": { "org.digitale-barrierefreiheit": { "platforms": ["web"] } }
+      },
+      "gap-spaced": {
+        "$value": 0.57,
+        "$description": "The room of a gap between two groups with that text spacing, which puts less between two words than we do: measured up to 0.5617.",
+        "$extensions": { "org.digitale-barrierefreiheit": { "platforms": ["web"] } }
       }
     },
     "measure": {

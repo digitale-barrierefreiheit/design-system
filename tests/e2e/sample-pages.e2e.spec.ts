@@ -20,11 +20,11 @@
  * @module
  */
 import { expect, test, type Page } from '@playwright/test'
-import AxeBuilder from '@axe-core/playwright'
 import { PAGES } from '../../docs/.vitepress/samples/pages'
 import { SHRINKING } from './app-column'
 import { openWithColumn } from './app-frame'
 import { changesAroundText } from './around-text'
+import { axeViolations } from './axe'
 import { brokenWords } from './broken-words'
 import { isOfApp } from './frame'
 import { setTextSize, TEXT_SPACING } from './reader-settings'
@@ -60,17 +60,6 @@ async function open(page: Page, route: string, withMenu = false): Promise<void> 
   if (withMenu && (await menu.count()) && (await menu.isVisible())) await menu.click()
 }
 
-/** What axe-core finds on the open page. */
-async function violations(page: Page): Promise<string[]> {
-  const results = await new AxeBuilder({ page })
-    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'])
-    .options({ rules: { 'color-contrast-enhanced': { enabled: true } } })
-    .analyze()
-  return results.violations.map(
-    ({ id, nodes }) => `${id}: ${nodes.map(({ target }) => target.join(' ')).join(', ')}`,
-  )
-}
-
 /** By how many px the page is wider than its window. */
 const beyond = (page: Page): Promise<number> =>
   page.evaluate(() => document.documentElement.scrollWidth - innerWidth)
@@ -84,7 +73,7 @@ for (const { route, path, title, titleStart = '' } of SAMPLES) {
         await page.setViewportSize({ width, height: 800 })
         await page.emulateMedia({ colorScheme })
         await open(page, route, true)
-        expect(await violations(page), `${colorScheme} at ${width} px`).toEqual([])
+        expect(await axeViolations(page), `${colorScheme} at ${width} px`).toEqual([])
       }
 
     await expect(page).toHaveTitle(new RegExp(`^${RegExp.escape(titleStart + title)} – `))
@@ -234,23 +223,30 @@ for (const { route, path, title, titleStart = '' } of SAMPLES) {
   })
 }
 
-test('pages to which a sample only leads say so in their title and hold nothing else', async ({
+test('pages to which a sample only leads hold their title, the sentence of their list and that they are empty', async ({
   page,
 }) => {
   expect(EMPTY.length).toBeGreaterThan(20)
   await page.setViewportSize({ width: 320, height: 800 })
+  const together = (...words: string[]) => words.join('').replace(/\s+/g, '')
+  let sentences = 0
   for (const route of EMPTY) {
     await page.goto(route)
-    const [title, heading, text] = await page.evaluate(() => [
+    const [title, heading, lead, text] = await page.evaluate(() => [
       document.title,
       document.querySelector('h1')!.textContent!,
+      document.querySelector('main .lead')?.textContent ?? '',
       document.querySelector('main')!.textContent!,
     ])
     expect(title.startsWith(`${heading} – `), `${route}: ${title}`).toBe(true)
-    expect(text, route).toContain('Diese Seite ist im Muster leer.')
+    // A list with pictures leaves out the sentence below a title in a narrow window: there the page begins with it.
+    const end = `${lead ? 'Der Rest der' : 'Diese'} Seite ist im Muster leer.`
+    expect(together(text), route).toBe(together(heading, lead, end))
+    if (lead) sentences++
     expect(await beyond(page), route).toBeLessThanOrEqual(0)
     expect(await brokenWords(page, WORDS), route).toEqual([])
   }
+  expect(sentences).toBeGreaterThan(10)
 })
 
 for (const [name, first] of [
@@ -261,7 +257,7 @@ for (const [name, first] of [
     for (const colorScheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme })
       await open(page, first)
-      expect(await violations(page), colorScheme).toEqual([])
+      expect(await axeViolations(page), colorScheme).toEqual([])
     }
   })
 
@@ -274,7 +270,7 @@ for (const { name, path } of SHRINKING)
       for (const contrast of ['no-preference', 'more'] as const) {
         await page.emulateMedia({ colorScheme, contrast })
         await openWithColumn(page, path, 'symbols')
-        expect(await violations(page), `${colorScheme}, contrast ${contrast}`).toEqual([])
+        expect(await axeViolations(page), `${colorScheme}, contrast ${contrast}`).toEqual([])
       }
   })
 

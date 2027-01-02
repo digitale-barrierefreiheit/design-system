@@ -23,6 +23,7 @@
 import { readFileSync } from 'node:fs'
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Locator, type Page } from '@playwright/test'
+import { takeScrollEdgesAway } from './axe'
 import { computed, luminance, ratio } from './contrast'
 import { setTextSize } from './reader-settings'
 import { ROUTES, SAMPLE_ROUTES } from './routes'
@@ -259,6 +260,11 @@ async function faintLines(
       for (const element of document.querySelectorAll('body *')) {
         const seen = element.checkVisibility({ visibilityProperty: true, opacityProperty: true })
         if (!seen || element.closest(exceptions)) continue
+        // The check mark of a step that is done lies on the fill of this step, which another box draws.
+        const place = [...(element.parentElement?.children ?? [])].indexOf(element)
+        const step = element
+          .closest('.step-indicator')
+          ?.querySelector(`.step-indicator-sign > :nth-child(${place + 1})`)
         for (const pseudo of [null, '::before', '::after']) {
           const style = getComputedStyle(element, pseudo)
           if (pseudo && ['none', 'normal'].includes(style.content)) continue
@@ -269,6 +275,11 @@ async function faintLines(
             if (!width || /, 0\)$|\/ 0\)$/.test(color)) continue
             const beside = [surfaces(element), surfaces(element.parentElement)]
             if (pseudo) beside.push([...surfaces(element), style.backgroundColor])
+            if (pseudo && step)
+              beside.push([
+                ...surfaces(element),
+                getComputedStyle(step, '::before').backgroundColor,
+              ])
             const pairs = beside.map((layers): [string, string] => [
               paint([...layers, color]),
               paint(layers),
@@ -323,6 +334,7 @@ for (const route of ROUTES) {
       await page
         .locator('[inert]')
         .evaluateAll((pictures) => pictures.forEach((picture) => picture.removeAttribute('inert')))
+      await takeScrollEdgesAway(page)
       const least = { expected: 9 }
       const axe = new AxeBuilder({ page }).options({
         runOnly: { type: 'rule', values: ['color-contrast-enhanced'] },

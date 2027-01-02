@@ -172,6 +172,7 @@ const sidebar = [
       { text: 'Notice', link: '/komponenten/notice', lang: 'en' },
       { text: 'Error Summary', link: '/komponenten/error-summary', lang: 'en' },
       { text: 'Progress', link: '/komponenten/progress', lang: 'en' },
+      { text: 'Step Indicator', link: '/komponenten/step-indicator', lang: 'en' },
       { text: 'Badge', link: '/komponenten/badge', lang: 'en' },
       { text: 'Disclosure', link: '/komponenten/disclosure', lang: 'en' },
       { text: 'Accordion', link: '/komponenten/accordion', lang: 'en' },

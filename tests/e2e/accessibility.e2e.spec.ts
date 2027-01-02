@@ -11,13 +11,35 @@
  * @module
  */
 import { expect, test } from '@playwright/test'
-import AxeBuilder from '@axe-core/playwright'
+import { axeViolations } from './axe'
 import { TEXT_SPACING } from './reader-settings'
 import { ROUTES } from './routes'
-import { untilScriptsHaveRun } from './samples'
+import { openWithStyles, untilScriptsHaveRun } from './samples'
 
 /** Screen widths: wide and the narrowest supported (400 % zoom of 1280 px). */
 const WIDTHS = [1440, 320]
+
+// Both went missing once, because of the order in which a test had told axe-core about them.
+test('axe looks at targets of less than 24 px, at the contrasts of level AAA and at the words of a table', async ({
+  page,
+}) => {
+  await openWithStyles(
+    page,
+    `<main><h1>Titel</h1><p class="on-page" style="color: #6b6b6b">5,3 : 1</p>
+      <div class="table-scroll"><p class="in-table" style="color: #8a8a8a">3,5 : 1</p></div>
+      ${'<button style="inline-size: 12px; block-size: 12px" aria-label="Klein"></button>'.repeat(2)}</main>`,
+  )
+  const edges = () => page.locator('.table-scroll').evaluate((box) => getComputedStyle(box).backgroundImage)
+  const before = await edges()
+  expect(before, 'a table draws its edges with gradients').toContain('linear-gradient')
+  const found = await axeViolations(page, { without: ['document-title', 'html-has-lang'] })
+  expect(found.sort()).toEqual([
+    'color-contrast-enhanced: .on-page',
+    'color-contrast: .in-table',
+    expect.stringMatching(/^target-size: /),
+  ])
+  expect(await edges(), 'the edges are there again').toBe(before)
+})
 
 for (const route of ROUTES) {
   for (const colorScheme of ['light', 'dark'] as const) {
@@ -29,13 +51,7 @@ for (const route of ROUTES) {
         await untilScriptsHaveRun(page)
         await page.evaluate(() => document.fonts.ready)
 
-        const results = await new AxeBuilder({ page })
-          .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'])
-          .options({ rules: { 'color-contrast-enhanced': { enabled: true } } })
-          .analyze()
-        expect(
-          results.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`),
-        ).toEqual([])
+        expect(await axeViolations(page)).toEqual([])
 
         const overflow = await page.evaluate(
           () => document.documentElement.scrollWidth - document.documentElement.clientWidth,

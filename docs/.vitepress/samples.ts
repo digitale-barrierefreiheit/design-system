@@ -272,10 +272,26 @@ function noteAbout(page: SamplePage, base: string): string {
 }
 
 /**
+ * The sentences below the titles in all lists, by the addresses to which these titles lead. A list
+ * with pictures leaves its sentences out in a narrow window, because those pages begin with them.
+ */
+function sentencesInLists(html: string[]): Map<string, string> {
+  const sentences = new Map<string, string>()
+  for (const entry of html.flatMap((page) => page.split('<li class="collection-item').slice(1))) {
+    const [content] = entry.split('</ul>')
+    const href = /\shref="([^"#?]*)/.exec(content)?.[1]
+    const sentence = /<p>\s*([\s\S]*?)\s*<\/p>/.exec(content)?.[1]
+    if (href && sentence) sentences.set(href, sentence)
+  }
+  return sentences
+}
+
+/**
  * Writes a page for every address to which a sample leads without having it, so that no link ends
  * in an error. Its title is the name of the link.
  */
 function missingPages(html: string[]): SamplePage[] {
+  const sentences = sentencesInLists(html)
   const missing = new Map<string, SamplePage>()
   for (const page of html) {
     for (const [, action] of page.matchAll(/<form\b[^>]*?\saction="(\/[^"#?]*)/g)) {
@@ -288,12 +304,21 @@ function missingPages(html: string[]): SamplePage[] {
       if (KNOWN.has(href) || missing.has(href) || FILES.test(href) || href.startsWith('/files/'))
         continue
       const title = wordsOf(words)
+      const sentence = sentences.get(href)
       if (title)
         missing.set(href, {
           path: href,
           title,
           description: title,
           parts: [frameOf(href).missing],
+          changes: sentence
+            ? [
+                [
+                  '<p>Diese Seite ist',
+                  `<p class="lead">${sentence}</p>\n  <p>Der Rest der Seite ist`,
+                ],
+              ]
+            : [],
           explainedBy: 'layouts/',
         })
     }

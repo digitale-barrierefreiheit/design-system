@@ -26,7 +26,8 @@
  *   - `.opening-with-words`: the title over the whole width, with its most important words in a `.key-phrase`.
  * - `.opening-with-facts`: the title of an opening one step smaller, because a Description List stands below its lead.
  * - `.post-content`: what follows the title of a post: `.post-facts`, a Description List, and `.post-text`. The facts come
- *   first in the HTML. In a wide window they stand beside the text, in a narrow one in one quiet row above it.
+ *   first in the HTML. In a wide window they stand beside the text, in a narrow one in a quiet row above it, each behind
+ *   its name („Thema: Technik“).
  * - `.event-facts`: what people decide by, right below the title of an event, on the calm band: `.event-date` with the day
  *   as a large number, date, time and the way to register, and a Description List.
  * - `.newsletter-about`: what somebody gets who orders the newsletter, beside the form, with a picture of the last issue
@@ -356,12 +357,22 @@
   .post-content > .post-facts {
     @apply md:col-start-2 print:col-start-1;
 
-    /* Beside each other these facts are clear without their names, which screen readers still read. */
+    /* In a row every fact stands behind its name and a colon. Whoever enlarges a page sees no less than others (WCAG
+       1.4.10), and a name alone does not say whether somebody has written the post or drawn its picture. */
     @variant max-md {
-      @apply flex flex-wrap gap-x-5 gap-y-1 -mt-6 text-small text-text-muted;
+      @apply flex flex-wrap gap-x-5 gap-y-1 -mt-6 text-small;
+
+      & > div {
+        @apply flex flex-wrap gap-x-1 gap-y-0;
+      }
 
       & dt {
-        @apply sr-only;
+        @apply font-normal;
+
+        &::after {
+          content: ':';
+          content: ':' / '';
+        }
       }
     }
   }

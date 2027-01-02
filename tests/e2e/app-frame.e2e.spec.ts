@@ -50,6 +50,7 @@ import {
   checkColumnInView,
   checkCurrentInApps,
   checkEndOfColumn,
+  checkLabelOfOrganisation,
   checkLastRow,
   checkLongNames,
   checkNameBesideMenu,
@@ -115,6 +116,12 @@ for (const { name, path, column, isTopDark } of LOOKS) {
 
   test(`${name}: a short name stands beside „Menü“ on every phone`, async ({ page }) => {
     await checkNameBesideMenu(page, path)
+  })
+
+  test(`${name}: the word „Organisation“ shows above its name at every width, or nowhere`, async ({
+    page,
+  }) => {
+    await checkLabelOfOrganisation(page, path)
   })
 }
 

@@ -12,10 +12,10 @@
  * @module
  */
 import { readFileSync } from 'node:fs'
-import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 import { DIALOG_OPENS } from './above-page'
 import { accessibleElements } from './accessibility-tree'
+import { axeViolations } from './axe'
 import { computed, luminance, painted, ratio, shownAt } from './contrast'
 import { setTextSize, TEXT_SPACING } from './reader-settings'
 import { openWithStyles, untilScriptsHaveRun } from './samples'
@@ -1001,16 +1001,9 @@ test('without JavaScript a text area stands there, without a bar that does nothi
 
 test('axe finds nothing in any state, in every mode', async ({ page }) => {
   const look = async (state: string) => {
-    const { violations } = await new AxeBuilder({ page })
-      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'])
-      .options({ rules: { 'color-contrast-enhanced': { enabled: true } } })
-      // The page of a test has no title and no heading of its own.
-      .disableRules(['document-title', 'page-has-heading-one', 'region', 'heading-order'])
-      .analyze()
-    expect(
-      violations.map(({ id, nodes }) => `${id}: ${nodes.map((node) => node.target).join(', ')}`),
-      state,
-    ).toEqual([])
+    // The page of a test has no title and no heading of its own.
+    const without = ['document-title', 'page-has-heading-one', 'region', 'heading-order']
+    expect(await axeViolations(page, { without }), state).toEqual([])
   }
   for (const [mode, options] of Object.entries(MODES)) {
     if ('forcedColors' in options) continue
@@ -1044,14 +1037,8 @@ test('axe finds nothing in any form of the bar, with the list of symbols open', 
     for (const { look, labels } of FORMS) {
       await openEditor(page, { text: RICH, field: inForm(FIELD_WITH_MORE, look, labels) })
       await page.locator('.disclosure-title').click()
-      const { violations } = await new AxeBuilder({ page })
-        .include('.field')
-        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'])
-        .options({ rules: { 'color-contrast-enhanced': { enabled: true } } })
-        .disableRules(['region', 'heading-order'])
-        .analyze()
       expect(
-        violations.map(({ id, nodes }) => `${id}: ${nodes.map((node) => node.target).join(', ')}`),
+        await axeViolations(page, { part: '.field', without: ['region', 'heading-order'] }),
         `${labels}, ${look}, ${colorScheme}`,
       ).toEqual([])
     }

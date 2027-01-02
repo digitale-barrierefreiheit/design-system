@@ -25,6 +25,7 @@
 @import './components/button.css';
 @import './components/notice.css';
 @import './components/progress.css';
+@import './components/step-indicator.css';
 @import './components/badge.css';
 @import './components/disclosure.css';
 @import './components/tabs.css';

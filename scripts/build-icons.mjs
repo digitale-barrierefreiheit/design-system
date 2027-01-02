@@ -417,7 +417,7 @@ export function generateIcons() {
     const svg = normalize(loadSource(mark.source), mark.name, 'mark')
     checkMargin(svg, mark.name)
     files.set(`packages/icons/svg/${mark.name}.svg`, `${svg}\n`)
-    css += `\n/* ${mark.de} (${mark.source}, ${mark.decision}): only controls draw it, with the border of a square box, as large\n   as the control, that this shape clips. No class for markup. */\n@utility ${mark.name}-shape {\n  clip-path: ${shapeOf(svg, mark.name)};\n}\n`
+    css += `\n/* ${mark.de} (${mark.source}, ${mark.decision}): only components draw it, with the border of a square box, as\n   large as the control, that this shape clips. No class for markup. */\n@utility ${mark.name}-shape {\n  clip-path: ${shapeOf(svg, mark.name)};\n}\n`
     return { ...mark, svg }
   })
   files.set('packages/css/icons.css', css)

@@ -40,7 +40,7 @@ In deutschen Sätzen stehen die Namen ohne Anführungszeichen. Ihr Artikel ist f
 
 - die: Card, Collection, Notice, Error Summary, Text Area, Disclosure, Navigation, Pagination, Toolbar, Data Table, Description List und Selection List
 - das: Text Field, Password Field, Code Field, Dropdown, Segment, Accordion, Popover, Badge, Carousel und Ribbon
-- der: Header, Footer, Radio Button, Toggle Button, Segmented Button, Switch, Dialog, Tooltip, Callout, Tree und Rich Text Editor
+- der: Header, Footer, Step Indicator, Radio Button, Toggle Button, Segmented Button, Switch, Dialog, Tooltip, Callout, Tree und Rich Text Editor
 
 Die Breadcrumbs stehen immer in der Mehrzahl, und die Einzahl von Tabs ist der Tab. Progress steht ohne Artikel. Zusammensetzungen bekommen Bindestriche. Jede Seite sagt im ersten Satz auf Deutsch, was die Komponente ist.
 

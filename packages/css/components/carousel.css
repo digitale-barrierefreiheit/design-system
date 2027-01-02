@@ -220,7 +220,8 @@
       @apply box-border size-3 rounded-full border-(length:--dbf-border-control) border-border-control;
 
       /* One border that is higher than the dot and grows with the text as the dot does. Two would leave a hole in its
-         middle where browsers round them down to whole pixels of the screen. The path makes it round: with a radius
+         middle where browsers round them down to whole pixels of the screen. Those are larger than our pixels on a page
+         that somebody has made smaller, so this one is 4 px higher than the dot. The path makes it round: with a radius
          alone Firefox draws the corners square where the border ends. The border begins 1 px outside the dot, or its
          own rounded edge would show. */
       &[data-in-view] {
@@ -229,7 +230,7 @@
 
         &::before {
           @apply absolute -inset-px border-0 border-inherit;
-          border-block-start-width: calc(var(--spacing) * 3 + 2px);
+          border-block-start-width: calc(var(--spacing) * 3 + 4px);
           content: '';
         }
       }

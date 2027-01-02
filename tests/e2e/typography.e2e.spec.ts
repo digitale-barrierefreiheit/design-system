@@ -1,6 +1,6 @@
 /**
  * Typographic details of the built manual that a contrast or axe-core check does not see: figures of equal width in
- * columns of numbers only, marked words in contrast themes, and the space around headings.
+ * columns of numbers only, letters in small pictures, marked words in contrast themes, and the space around headings.
  *
  * @module
  */
@@ -32,6 +32,30 @@ test('only columns of numbers get tabular figures', async ({ page }) => {
     numericCells += cells.filter((cell) => cell.numeric).length
   }
   expect(numericCells).toBeGreaterThan(0)
+})
+
+test('letters keep their distances in every picture that is drawn smaller, also in buttons and fields', async ({ page }) => {
+  // There browsers round the width of each letter to whole pixels, and controls have a value of their own: the buttons of
+  // a Carousel read „N ächste F olie“ (2027-01-02).
+  const classes = ['demo-page-on-phone', 'demo-wide-page', 'demo-phone']
+  let controls = 0
+  for (const route of ROUTES) {
+    const html = await (await page.request.get(route)).text()
+    if (!classes.some((name) => html.includes(name))) continue
+    await page.goto(route)
+    const parts = await page.locator(`:is(.${classes.join(', .')}) *`).evaluateAll((elements) =>
+      elements
+        .filter((element) => element instanceof HTMLElement)
+        .map((element) => ({
+          what: element.outerHTML.slice(0, 80),
+          isControl: element.matches('button, input, select, textarea'),
+          isEven: getComputedStyle(element).textRendering.toLowerCase() === 'geometricprecision',
+        })),
+    )
+    expect(parts.filter(({ isEven }) => !isEven).map(({ what }) => what), route).toEqual([])
+    controls += parts.filter(({ isControl }) => isControl).length
+  }
+  expect(controls).toBeGreaterThan(20)
 })
 
 for (const colorScheme of ['light', 'dark'] as const) {

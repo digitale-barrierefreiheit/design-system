@@ -22,7 +22,18 @@
        caret. Behind a complete code as much stays free as before it: with more, a digit would seem to be missing. So
        this room takes the place of the padding there, and only a rest of that remains. */
     --dbf-field-code-length: 14;
-    --dbf-field-code-room: calc((var(--dbf-field-code-length) + 0.3) * var(--dbf-text-character-share-digits));
+    --dbf-field-code-caret: 0.3;
+    /* That text spacing widens digits and narrows gaps. So long groups, and a code without a gap, need more room than
+       other codes of the same length: for them every digit and every gap counts by itself. */
+    --dbf-field-code-group: 4;
+    --dbf-field-code-digits: calc(
+      (var(--dbf-field-code-length) + 1) * var(--dbf-field-code-group) / (var(--dbf-field-code-group) + 1)
+    );
+    --dbf-field-code-room: max(
+      (var(--dbf-field-code-length) + var(--dbf-field-code-caret)) * var(--dbf-text-character-share-digits),
+      var(--dbf-field-code-digits) * var(--dbf-text-character-share-digit-spaced) +
+        (var(--dbf-field-code-length) - var(--dbf-field-code-digits)) * var(--dbf-text-character-share-gap-spaced)
+    );
     --dbf-field-code-end: calc(var(--spacing) / 2);
     --dbf-field-code-sides: calc(
       var(--dbf-field-padding-inline) + var(--dbf-field-code-end) + 2 * var(--dbf-border-control)
@@ -39,7 +50,12 @@
     word-spacing: var(--dbf-text-word-spacing-digits);
     inline-size: calc(var(--dbf-field-code-room) * 1em + var(--dbf-field-code-sides));
 
-    /* The usual lengths, for browsers that cannot yet read a number from an attribute: 6, 8 and 16 digits. */
+    /* The usual lengths, for browsers that cannot yet read a number from an attribute: 5, 6, 8, 9 and 16 digits. */
+    &[size='5'] {
+      --dbf-field-code-length: 5;
+      --dbf-field-code-group: 5;
+    }
+
     &[size='7'] {
       --dbf-field-code-length: 7;
     }
@@ -48,12 +64,17 @@
       --dbf-field-code-length: 9;
     }
 
+    &[size='11'] {
+      --dbf-field-code-length: 11;
+    }
+
     &[size='19'] {
       --dbf-field-code-length: 19;
     }
 
     @supports (x: attr(x type(*))) {
       --dbf-field-code-length: attr(size type(<number>), 14);
+      --dbf-field-code-group: attr(data-group type(<number>), 4);
     }
 
     @apply max-narrow:code-field-narrow;
@@ -67,7 +88,7 @@
 @utility code-field-narrow {
   --dbf-field-padding-inline: calc(var(--spacing) * 2);
   --dbf-field-code-end: 0px;
-  --dbf-field-code-room: calc((var(--dbf-field-code-length) + 0.2) * var(--dbf-text-character-share-digits));
+  --dbf-field-code-caret: 0.2;
   min-block-size: var(--dbf-target-web-floor);
   padding-block: calc(var(--spacing) * 1.5);
 }

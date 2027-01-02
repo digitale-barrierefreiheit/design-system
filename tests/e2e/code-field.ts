@@ -224,7 +224,8 @@ export async function checkPastedCode(page: Page): Promise<void> {
 }
 
 /**
- * Checks a code that a program or the server writes, groups of three, and text that somebody drags into the field.
+ * Checks a code that a program or the server writes, groups of three and of the author's own size, and text that
+ * somebody drags into the field.
  *
  * @param page - A page.
  */
@@ -275,6 +276,23 @@ export async function checkFilledInCode(page: Page): Promise<void> {
   expect(await written(page), 'groups of three').toBe('482 173|')
   await fillIn('482173', 'event')
   await expect(input(page), 'proposed by the browser').toHaveValue('482 173')
+
+  for (const [size, group, digits, code] of [
+    [11, 3, '482173901', '482 173 901'],
+    [11, 5, '4821739011', '48217 39011'],
+    [5, 5, '48217', '48217'],
+  ] as const) {
+    await openCode(
+      page,
+      MESSAGE.replace('size="7"', `size="${size}"`).replace(
+        'data-group="3"',
+        `data-group="${group}"`,
+      ),
+    )
+    await input(page).focus()
+    await page.keyboard.type(digits)
+    expect(await written(page), `${digits.length} digits, ${group} in a group`).toBe(`${code}|`)
+  }
 }
 
 /**
@@ -336,13 +354,21 @@ export async function checkScannedCode(page: Page): Promise<void> {
   }
 }
 
-/** The codes of the page, each with its `size` and its groups. */
+/**
+ * The codes of the page, each with its `size` and its groups, then two whose long groups keep more room free for the text
+ * spacing of a reader: up to two thirds of a digit.
+ */
 const CODES = [
-  { size: 7, value: '482 173' },
-  { size: 9, value: '4821 7390' },
-  { size: 14, value: '4821 7390 1156' },
-  { size: 19, value: '4821 7390 1156 3377' },
+  { size: 5, group: 5, value: '48217' },
+  { size: 7, group: 3, value: '482 173' },
+  { size: 9, group: 4, value: '4821 7390' },
+  { size: 11, group: 3, value: '482 173 901' },
+  { size: 14, group: 4, value: '4821 7390 1156' },
+  { size: 19, group: 4, value: '4821 7390 1156 3377' },
+  { size: 11, group: 5, value: '48217 39011' },
+  { size: 13, group: 13, value: '4821739011563' },
 ]
+const WITH_LONG_GROUPS = 6
 
 /** The windows and settings in which the whole code has to be in view, 196 px as on a phone enlarged to 200 %. */
 const SETTINGS = [
@@ -368,8 +394,8 @@ const SETTINGS = [
  */
 export async function checkRoomOfCode(page: Page, index: number): Promise<void> {
   const { width, isLarge = false, hasSpacing = false } = SETTINGS[index]
-  // High enough for all four fields, or a picture would miss the last one.
-  await page.setViewportSize({ width, height: 2400 })
+  // High enough for all eight fields, or a picture would miss the last one.
+  await page.setViewportSize({ width, height: 3200 })
   const style = [
     isLarge ? await withLargeText(page) : '',
     hasSpacing ? `<style>${TEXT_SPACING}</style>` : '',
@@ -379,10 +405,10 @@ export async function checkRoomOfCode(page: Page, index: number): Promise<void> 
     await openWithStyles(
       page,
       `${style}<script>document.dir = '${direction}'</script><main class="page-content"><div class="form">${CODES.map(
-        ({ size, value }) =>
-          LETTER.replaceAll('code', `code-${size}`)
-            .replaceAll(`field-code-${size}`, 'field-code')
-            .replace('size="14"', `size="${size}" value="${value}"`),
+        ({ size, group, value }, index) =>
+          LETTER.replaceAll('code', `code-${index}`)
+            .replaceAll(`field-code-${index}`, 'field-code')
+            .replace('size="14"', `size="${size}" data-group="${group}" value="${value}"`),
       ).join('')}</div></main>`,
     )
     const fields = await page.locator('.field-code > input').evaluateAll((inputs) =>
@@ -444,10 +470,11 @@ export async function checkRoomOfCode(page: Page, index: number): Promise<void> 
       }),
     )
     expect(fields.map(({ size }) => size)).toEqual(CODES.map(({ size }) => size))
-    for (const field of fields) {
+    for (const [index, field] of fields.entries()) {
       const seen = `${where}: ${JSON.stringify(field)}`
       expect(field.code, `the whole code in view, ${seen}`).toBeLessThanOrEqual(field.room)
       const behind = field.room - field.code + field.after
+      const most = field.isNarrow ? 5 : field.digit / 2
       if (hasSpacing)
         expect(behind, `as if one digit were missing, ${seen}`).toBeLessThan(field.digit)
       else if (!isLarge || field.isNarrow)
@@ -455,7 +482,7 @@ export async function checkRoomOfCode(page: Page, index: number): Promise<void> 
         expect(
           Math.abs(behind - field.before),
           `as much room behind the code as before it, ${seen}`,
-        ).toBeLessThan(field.isNarrow ? 5 : field.digit / 2)
+        ).toBeLessThan(index < WITH_LONG_GROUPS ? most : (field.digit * 2) / 3)
       expect(field.unequal, `digits of one width, ${seen}`).toBeLessThan(0.05)
       if (!hasSpacing)
         expect(Math.abs(field.gap / field.digit - 1), `a gap like a digit, ${seen}`).toBeLessThan(
@@ -482,13 +509,17 @@ export async function checkRoomOfCode(page: Page, index: number): Promise<void> 
     if (hasSpacing) continue
     for (const [index, { frame, size }] of fields.entries()) {
       const box = (await page.locator('.field-code > input').nth(index).boundingBox())!
-      // One pixel more than the frame, whose edge can lie between two of them.
-      const edge = frame + 1
+      // Browsers paint the frame on whole pixels, wherever the field lies. A picture has to begin on one, too, or it is
+      // drawn anew between two of them.
+      const [left, top] = [box.x, box.y].map((edge) => Math.round(edge) + frame)
+      const [right, bottom] = [box.x + box.width, box.y + box.height].map(
+        (edge) => Math.round(edge) - frame,
+      )
       const { above, below } = await inkIn(page, {
-        x: box.x + edge,
-        y: box.y + edge,
-        width: box.width - 2 * edge,
-        height: box.height - 2 * edge,
+        x: left,
+        y: top,
+        width: right - left,
+        height: bottom - top,
       })
       // At most 1 px out of the middle: browsers round the height of a line to whole pixels.
       expect(

@@ -330,6 +330,12 @@
     @apply sm:px-6 print:px-4;
   }
 
+  /* Each name of a Step Indicator stands at its own step from 38 rem on, and its circles and arrows show from 18.5 rem on
+     (step-indicator.css): so they do in a window of 1280 px and on a phone of 360 px, as on a page there. */
+  .example-stage:has(.step-indicator):not(:has(.demo-phone)) {
+    @apply narrow:max-sm:px-2.5 sm:px-6 print:px-4;
+  }
+
   /* On a phone its numbers use the room at the sides of the example, which they only seem to leave: a figure stands
      in the middle of its target. So they fit in one row there, as on a page. */
   .example-stage .pagination-list {
@@ -737,12 +743,13 @@
 
   /* An example that shows the colors of a mode, such as notices in dark mode for people who read in light mode:
      paper and contrast themes have colors of their own, so there it is missing. It holds no logo that needs clear
-     space, so in a window narrower than 20 rem it has the whole column, like every other example. */
+     space, so in a window narrower than 20 rem its content has the whole column, like that of every other example. Its
+     surface reaches 8 px into the margin of the page there, or words would touch the edge of a dark box. */
   .example-mode-colors {
     @apply print:hidden forced:hidden;
 
     & .example-stage {
-      @apply max-narrow:px-0;
+      @apply max-narrow:px-(--dbf-target-gap-floor) max-narrow:-mx-(--dbf-target-gap-floor);
     }
   }
 
@@ -1004,6 +1011,15 @@
       color: inherit;
       text-wrap: inherit;
     }
+  }
+
+  /* The same where that question stands above checkboxes or radio buttons (choice.css). */
+  .field-legend > .example-section-title {
+    @apply block max-w-title;
+  }
+
+  .field-legend:has(> .example-section-title) {
+    @apply pb-3;
   }
 
   /* A heading at the top of a manual page has to be one of level 2. In an example it would look like the first
@@ -2159,7 +2175,8 @@
   }
 
   /* A picture of a page wider than the column of this manual, as wide as two Cards and the arrows beside them need it.
-     It shrinks as a whole to the width of its stage. In a window narrower than 20 rem nobody could read it. */
+     It shrinks as a whole to the width of its stage, also in a narrow window: what it shows is how things are arranged,
+     and that can be seen where its words are too small to be read. */
   .example-stage:has(:is(.demo-wide-page, .demo-page-on-phone)) {
     container-type: inline-size;
   }
@@ -2185,6 +2202,13 @@
     inline-size: var(--dbf-demo-width);
     /* The quotient of two lengths, which not every browser can divide. */
     zoom: tan(atan2(100cqi, var(--dbf-demo-width)));
+    /* The widths of small letters as they are, or the words would stand apart in their middle. */
+    text-rendering: geometricPrecision;
+  }
+
+  /* Browsers give the words of their controls a value of their own. */
+  :is(.demo-page-on-phone, .demo-wide-page, .demo-phone) :is(button, input, select, textarea) {
+    text-rendering: inherit;
   }
 
   /* Safari counts `cqi` twice inside an element with `zoom`, and the arrows on a picture or beside it would stand far
@@ -2198,10 +2222,6 @@
       var(--dbf-demo-width) / 2 - var(--dbf-carousel-arrow),
       var(--dbf-carousel-widest) / 2
     );
-  }
-
-  .example:has(.demo-wide-page) {
-    @apply max-narrow:hidden;
   }
 
   /* The end of its list, which nobody can scroll to in a picture. */
@@ -2933,8 +2953,14 @@
     & > * {
       @apply pt-8 px-(--dbf-layout-gutter-narrow);
       inline-size: 200%;
-      transform: scale(0.5);
+      transform: scale(0.5) rotate(var(--dbf-demo-turn, 0deg));
       transform-origin: 0 0;
+    }
+
+    /* Firefox rounds the straight lines of a box that is drawn smaller to whole pixels of the screen, half of them to
+       nothing. In a box that is turned it draws them as thin as they are: nobody sees a turn as small as this. */
+    @supports (-moz-appearance: none) {
+      --dbf-demo-turn: 0.005deg;
     }
 
     /* A form keeps its buttons apart from its fields itself. */

@@ -37,14 +37,22 @@ Zum Anmelden darf ein Code auf Papier nie der einzige Weg sein, denn nicht alle 
 
 ## Varianten
 
-Der Code bestimmt, wie breit das Feld ist und wie viele Ziffern eine Gruppe hat:
+Der Code bestimmt, wie breit das Feld ist. Wie groß die Gruppen sind, hängt davon ab, wie viele Ziffern der Code hat:
+
+- Lässt sich ihre Zahl durch vier teilen, stehen je vier zusammen.
+- Lässt sie sich durch drei teilen, aber nicht durch vier, stehen je drei zusammen.
+- In allen anderen Fällen stehen die Ziffern ohne Lücke da.
 
 | Code | Ziffern in einer Gruppe | Breite | Im HTML |
 | --- | --- | --- | --- |
+| 5&nbsp;Ziffern | alle fünf | 103&#8239;px | `size="5"` und `data-group="5"` |
 | 6&nbsp;Ziffern, zum Beispiel aus einer SMS | drei | 135&#8239;px | `size="7"` und `data-group="3"` |
 | 8&nbsp;Ziffern | vier | 167&#8239;px | `size="9"` |
+| 9&nbsp;Ziffern | drei | 199&#8239;px | `size="11"` und `data-group="3"` |
 | 12&nbsp;Ziffern, zum Beispiel aus einem Brief | vier | 248&#8239;px | `size="14"` |
 | 16&nbsp;Ziffern, zum Beispiel von einer Karte | vier | 328&#8239;px | `size="19"` |
+
+Du kannst die Größe der Gruppen auch selbst festlegen, etwa zwei Gruppen zu fünf bei einem Code mit zehn Ziffern. Ist der Code schon anders gedruckt, zum Beispiel auf einer Karte, nimmst du die Gruppen von dort. Denn im Feld und auf der Karte sollen dieselben Gruppen stehen.
 
 ### Aus einem Brief
 
@@ -131,7 +139,7 @@ Manche Websites zeigen für jede Ziffer ein eigenes Kästchen. Das macht Mühe:
 ### Ein Code, den man gut abschreiben kann
 
 - Nimm nur Ziffern. Auf einem Smartphone erscheint dafür eine Tastatur mit großen Tasten, und niemand verwechselt O und 0.
-- Nimm so wenige Ziffern, wie es die Sicherheit erlaubt.
+- Nimm so wenige Ziffern, wie es die Sicherheit erlaubt. Am besten lässt sich ihre Zahl durch drei oder vier teilen, denn dann sind alle Gruppen gleich lang.
 - Druck den Code größer als den Text und in eine eigene Zeile. Nimm dafür nicht Facit, sondern eine Schrift mit [klar unterscheidbaren Zeichen](/marke/typografie#das-kleine-l-austauschen).
 - Druck die Null ohne Schrägstrich, so wie das Feld sie zeigt.
 - Auch die Adresse der Seite bekommt eine eigene Zeile. So kann man sie leichter abschreiben.
@@ -321,8 +329,8 @@ Die Klassen liegen im Paket `@digitale-barrierefreiheit/css`. Für alles rund um
 | Klasse oder Attribut | Wirkung |
 | --- | --- |
 | `.field-code` | Steht um das Eingabefeld. Die Ziffern darin sind größer und alle gleich breit. |
-| `size` | Auf dem `<input>`: wie viele Ziffern und Lücken der Code hat. Ältere Browser kennen nur 7, 9, 14 und 19. Mit jeder anderen Zahl ist das Feld dort so breit wie mit 14. |
-| `data-group` | Auf dem `<input>`: wie viele Ziffern eine Gruppe hat. Ohne das Attribut sind es vier. |
+| `size` | Auf dem `<input>`: wie viele Ziffern und Lücken der Code hat. Ältere Browser kennen nur 5, 7, 9, 11, 14 und 19. Mit jeder anderen Zahl ist das Feld dort so breit wie mit 14. |
+| `data-group` | Auf dem `<input>`: wie viele Ziffern eine Gruppe hat. Ohne das Attribut sind es immer vier. |
 
 So sieht das HTML für einen Code aus einem Brief aus:
 
@@ -387,7 +395,6 @@ Dieser Abschnitt beschreibt nur die Schnittstelle. Die Umsetzung entsteht in der
   label="Code aus der SMS"
   hint="Wir haben ihn dir gerade geschickt. Er hat 6 Ziffern."
   :digits="6"
-  :group-size="3"
   autocomplete="one-time-code"
   name="code" />
 ```
@@ -401,7 +408,7 @@ const {
   error,
   asPageTitle = false,
   digits,
-  groupSize = 4,
+  groupSize,
   autocomplete = 'off',
 } = defineProps<{
   label: string
@@ -419,7 +426,7 @@ const code = defineModel<string>({ required: true })
 | Name | Art | Typ | Standard | Beschreibung |
 | --- | --- | --- | --- | --- |
 | `digits` | Prop | `number` | – | Pflicht. Wie viele Ziffern der Code hat. Daraus berechnet die Komponente `size`. |
-| `groupSize` | Prop | `number` | `4` | Wie viele Ziffern eine Gruppe hat |
+| `groupSize` | Prop | `number` | – | Wie viele Ziffern eine Gruppe hat. Ohne diesen Prop sind es vier oder drei, je nachdem, wodurch sich `digits` teilen lässt (siehe [Varianten](#varianten)). Geht beides nicht, bleibt der Code ohne Lücke. |
 | `autocomplete` | Prop | `'off' \| 'one-time-code'` | `'off'` | `'one-time-code'` für einen Code aus einer SMS oder einer App |
 | `v-model` | Model | `string` | – | Pflicht. Der Code ohne Lücken, Bindestriche, Punkte und Schrägstriche. Steht noch etwas anderes im Feld, steht es auch hier. |
 
@@ -437,6 +444,7 @@ Das Code Field nimmt die [Design-Tokens des Text Fields](/komponenten/text-field
 | `--dbf-text-tracking-digits` | Abstand zwischen zwei Ziffern, 0,06&#8239;em |
 | `--dbf-text-word-spacing-digits` | Macht die Lücke so breit wie eine Ziffer, 0,36&#8239;em |
 | `--dbf-text-character-share-digits` | Platz für jedes Zeichen, 0,73&#8239;em. Damit rechnet das CSS die Breite des Felds aus. |
+| `--dbf-text-character-share-digit-spaced`, `--dbf-text-character-share-gap-spaced` | Platz für eine Ziffer und für eine Lücke, wenn jemand größere Buchstabenabstände eingestellt hat, 0,77 und 0,57&#8239;em. Damit ist das Feld auch für einen Code ohne Lücken breit genug. |
 
 ## Verwandte Komponenten
 

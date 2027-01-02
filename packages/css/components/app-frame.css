@@ -11,6 +11,7 @@
  * - `.app-tenant`: the organisation, or whatever else people work in and could mix up, such as a client or a project: its
  *   name, before it what it is (`.app-tenant-label`), after it the link that changes it. As the first thing in
  *   `.app-areas` instead it stands at the top of the column. In a narrow window it has the second line in either case.
+ *   Only screen readers hear the label in the bar. In a column it shows above the name, and then in a narrow window, too.
  * - `.app-account`: a `.navigation-list` with the name of the person, which leads to the page about the account, and the
  *   button „Abmelden“.
  * - `.app-areas`: a `.navigation` with a `.navigation-menu`. The column stays in view in a window at least 40 rem high
@@ -166,6 +167,28 @@
 
   .app-tenant-label {
     @apply sr-only;
+  }
+
+  /* What a wide window shows in the column shows in a narrow one, too, or whoever enlarges the page would lose it (WCAG
+     1.4.10). There the link beside the name makes its line higher than its words: the label takes that room back, or it
+     would stand closer to the signet above it. A short name is as wide as the word „Organisation“, so that the focus ring
+     of the link begins behind that word. */
+  :is(.app-areas > .app-tenant, .app-frame-in-one-column .app-tenant) {
+    & > .app-tenant-label {
+      @apply not-sr-only basis-full text-small text-text-muted;
+    }
+
+    @media screen {
+      @variant max-lg {
+        & > .app-tenant-label {
+          @apply narrow:-mb-2;
+        }
+
+        & > strong {
+          @apply min-w-24;
+        }
+      }
+    }
   }
 
   .app-account {
@@ -583,10 +606,6 @@
 
           & > * {
             @apply block w-fit;
-          }
-
-          & > .app-tenant-label {
-            @apply not-sr-only text-small text-text-muted;
           }
         }
 

@@ -9,6 +9,7 @@
  *
  * @module
  */
+import { readFileSync } from 'node:fs'
 import { expect, test } from '@playwright/test'
 import { accessibleElements } from './accessibility-tree'
 import { bundled } from './bundled-scripts'
@@ -83,6 +84,19 @@ test('assistive technology gets the name, the hint and what a QR code has change
   expect(scanned.description).toBe(FILLED_IN)
 })
 
+/** The lengths of the table on the page: digits, what it says about their groups, the width in px, and the HTML. */
+const LENGTHS = [
+  ...readFileSync(
+    new URL('../../docs/komponenten/code-field.md', import.meta.url),
+    'utf8',
+  ).matchAll(
+    /^\| (\d+)&nbsp;Ziffern[^|]*\| ([^|]+) \| (\d+)&#8239;px \| `size="(\d+)"`(?: und `data-group="(\d+)"`)? \|$/gm,
+  ),
+].map(([, digits, groups, width, size, group = '4']) => ({
+  groups,
+  ...{ digits: +digits, width: +width, size: +size, group: +group },
+}))
+
 test('the measures that the page states', async ({ page }) => {
   await page.setViewportSize({ width: 900, height: 900 })
   const measure = () =>
@@ -90,16 +104,18 @@ test('the measures that the page states', async ({ page }) => {
       const { width, height } = input.getBoundingClientRect()
       return [Math.round(width), height, parseFloat(getComputedStyle(input).fontSize)]
     })
-  const ofSize = (size: number) =>
-    samples('komponenten/code-field', 'html')[0].replace('"14"', `"${size}"`)
-  for (const [size, width] of [
-    [14, 248],
-    [7, 135],
-    [9, 167],
-    [19, 328],
-  ]) {
-    await openCode(page, ofSize(size))
-    expect(await measure(), `${size} characters`).toEqual([width, 48, 22])
+  const ofSize = (size: number, group = 4) =>
+    samples('komponenten/code-field', 'html')[0].replace('"14"', `"${size}" data-group="${group}"`)
+  expect(LENGTHS.map(({ digits }) => digits)).toEqual([5, 6, 8, 9, 12, 16])
+  for (const { digits, groups, width, size, group } of LENGTHS) {
+    const where = `${digits} digits`
+    // Groups of four, of three where only three divides the number, and no gap where neither does.
+    const expected = [4, 3].find((divisor) => digits % divisor === 0) ?? digits
+    expect(group, where).toBe(expected)
+    expect(groups, where).toBe({ 3: 'drei', 4: 'vier' }[expected] ?? 'alle fünf')
+    expect(size, `digits and gaps, ${where}`).toBe(digits + digits / group - 1)
+    await openCode(page, ofSize(size, group))
+    expect(await measure(), where).toEqual([width, 48, 22])
   }
   // On the phone of the picture, with text twice as large: smaller than 44 px where the whole code would not fit.
   await page.setViewportSize({ width: 392, height: 704 })

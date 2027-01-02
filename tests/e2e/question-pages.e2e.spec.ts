@@ -8,7 +8,8 @@
  * - A question that stands alone is the title of its page and names its field or its group, so that nobody hears it twice,
  *   whatever kind of field it asks for, in an app and on a website.
  * - Where a page asks several questions, its title names their topic and every question has a label of its own.
- * - „Schritt 3 von 3“ stands 12 px above the title, whatever the page asks.
+ * - „Schritt 3 von 3“ stands 12 px above the title, whatever the page asks, and a Step Indicator 32 px above it, also on the
+ *   page for checking.
  * - A page that comes back with an error, or with two, stands at its top, with the focus on its Error Summary, 48 px above
  *   the title or the step; its links lead to the answers, in the order of the questions. One that is higher than the
  *   window shows its beginning, unless somebody has read on by then.
@@ -48,6 +49,7 @@ import {
 } from './question-pages'
 import { setTextSize } from './reader-settings'
 import { openWithStyles, samples } from './samples'
+import { stepIndicator } from './step-indicator'
 
 /** The samples of the page: three questions, a group, the page with all answers, the last page and the note about help. */
 const [NAME, PLACE, ADDRESS, GROUP, , , HELP] = samples('layouts/formular-in-schritten', 'html')
@@ -540,4 +542,35 @@ test('on the page for checking the title of each group belongs to its answers, i
       }
     }
   }
+})
+
+test('on the page for checking the step stands above the title, in words or as a sign, as far away as in a form', async ({
+  page,
+}) => {
+  for (const { place, start, end } of PLACES)
+    for (const [step, distance] of [
+      ['<p class="kicker">Schritt 4 von 4</p>', 12],
+      [stepIndicator(4, 4), 32],
+      [stepIndicator(4, ['Name', 'Abholort', 'Adresse', 'Prüfen'], 'arrows'), 32],
+    ] as const) {
+      const title = '<h1>Prüf deine Antworten</h1>'
+      await openWithStyles(
+        page,
+        `${start}${step}${place === 'in an app' ? `<div class="app-head">${title}</div>` : title}<p>Noch ist nichts abgeschickt.</p><dl class="description-list"><div><dt>Name</dt><dd><strong>Kim Beispiel</strong></dd></div></dl><form action="/" method="post"><button class="button">Antrag abschicken</button></form>${HELP}${end}`,
+      )
+      for (const width of [320, PHONE.width, WIDE.width]) {
+        await page.setViewportSize({ width, height: 800 })
+        await laidOut(page)
+        const found = await page.evaluate(() => {
+          const above = document.querySelector('main :is(.kicker, .step-indicator)')!
+          const [box, title] = [above, document.querySelector('main h1')!].map((element) =>
+            element.getBoundingClientRect(),
+          )
+          return { below: title.top - box.bottom, aside: title.left - box.left }
+        })
+        const where = `${step.slice(0, 40)}… ${place} at ${width} px`
+        expect(found.below, `${where}: px above the title`).toBeCloseTo(distance, 0)
+        expect(found.aside, `${where}: begins with the title`).toBeCloseTo(0, 1)
+      }
+    }
 })

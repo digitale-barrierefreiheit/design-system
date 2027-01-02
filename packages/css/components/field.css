@@ -88,7 +88,7 @@
   }
 
   /* 32 px of the form and 32 px more: 64 px between sections. Below a step, a section is the page of that step. */
-  .form > .form-section:not(:first-child, .kicker + *) {
+  .form > .form-section:not(:first-child, :is(.kicker, .step-indicator) + *) {
     @apply mt-8;
   }
 
@@ -99,12 +99,15 @@
 
   /* An Error Summary stands 48 px above the title of its page, whether that is a question or the topic of several ones, and
      above the step that stands over it. */
-  .form > .error-summary + :is(.kicker, :is(.field, .field-group, .form-section):has(h1)) {
+  .form > .error-summary + :is(.kicker, .step-indicator, :is(.field, .field-group, .form-section):has(h1)) {
     @apply mt-4;
   }
 
-  /* „Schritt 2 von 5“ belongs to the title below it: 12 px. */
-  .form > .kicker {
+  /* „Schritt 2 von 5“ belongs to the title below it: 12 px. On the page for checking it stands above the answers, where the
+     form begins only below them. */
+  .form > .kicker,
+  .app-content > .kicker,
+  .page-head:has(> .description-list) > .kicker {
     margin-block-end: calc(var(--spacing) * -5);
   }
 

@@ -453,7 +453,7 @@ Ein Symbol aus der Form des Logos folgt dem Vorbild „Wichtig“: Es überträg
 
 ### Das Häkchen in Bedienelementen
 
-Das Häkchen einer ausgewählten Checkbox gehört zum Bedienelement und ist kein Symbol, das du selbst neben ein Wort stellst. Dasselbe Häkchen steht in der offenen Liste eines [Dropdowns](/komponenten/dropdown) und in Toggle Buttons, Segmenten und Switches, wenn sie ein Häkchen zeigen. Wie es gezeichnet ist, siehst du im Abschnitt [Eigene Symbole](#eigene-symbole). Eine eigene Klasse für dein HTML hat das Häkchen nicht: Die Bedienelemente zeichnen es selbst. Willst du zeigen, dass etwas erledigt ist, nimmst du das Symbol „Erledigt“. Auch der Strich für [„teilweise ausgewählt“](/komponenten/checkbox#teilweise-ausgewahlt) ist kein Symbol, denn nur eine Checkbox zeichnet ihn.
+Das Häkchen einer ausgewählten Checkbox gehört zum Bedienelement und ist kein Symbol, das du selbst neben ein Wort stellst. Dasselbe Häkchen steht in der offenen Liste eines [Dropdowns](/komponenten/dropdown) und in Toggle Buttons, Segmenten und Switches, wenn sie ein Häkchen zeigen. Auch ein [Step Indicator](/komponenten/step-indicator) mit Kreisen oder Pfeilen zeigt es bei jedem fertigen Schritt. Wie es gezeichnet ist, siehst du im Abschnitt [Eigene Symbole](#eigene-symbole). Eine eigene Klasse für dein HTML hat das Häkchen nicht: Die Komponenten zeichnen es selbst. Willst du an einer anderen Stelle zeigen, dass etwas erledigt ist, nimmst du das Symbol „Erledigt“. Auch der Strich für [„teilweise ausgewählt“](/komponenten/checkbox#teilweise-ausgewahlt) ist kein Symbol, denn nur eine Checkbox zeichnet ihn.
 
 ### Ein neues Symbol aufnehmen
 

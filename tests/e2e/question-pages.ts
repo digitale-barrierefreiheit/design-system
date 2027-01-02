@@ -286,9 +286,11 @@ export async function checkPagesWithErrors(page: Page): Promise<void> {
         await page.waitForTimeout(pause)
         await expect(summary, where).toBeFocused()
         await expect(summary, where).toBeInViewport({ ratio: 1 })
+        // With room for one more line: until its font is there, the text above can take one more, and then the browser
+        // scrolls in a window in which the Error Summary only just has room.
         const { scrolled, hasRoom } = await summary.evaluate((element) => ({
           scrolled: Math.round(scrollY),
-          hasRoom: element.getBoundingClientRect().bottom + scrollY <= innerHeight,
+          hasRoom: element.getBoundingClientRect().bottom + scrollY + 32 <= innerHeight,
         }))
         if (hasRoom) expect(scrolled, `${where}: the page`).toBe(0)
       }
@@ -431,7 +433,8 @@ export async function checkHighErrorSummary(page: Page): Promise<void> {
   const place = () =>
     summary.evaluate((element) => {
       const { top, height } = element.getBoundingClientRect()
-      return { top, isHigher: height > innerHeight, scrolled: scrollY }
+      const title = element.querySelector('.notice-title')!.getBoundingClientRect().top
+      return { top, title, isHigher: height > innerHeight, scrolled: scrollY }
     })
   await page.setViewportSize({ width: 320, height: 256 })
   // Several times, because the browser and the script could each be the first.
@@ -440,9 +443,10 @@ export async function checkHighErrorSummary(page: Page): Promise<void> {
     await openSample(page, WITH_ERROR)
     await page.waitForTimeout(round ? 100 : 700)
     await expect(summary).toBeFocused()
-    const { top, isHigher } = await place()
+    const { top, title, isHigher } = await place()
     expect(isHigher, 'higher than the window').toBe(true)
-    expect(top, 'px below the upper edge of the window').toBeGreaterThanOrEqual(0)
+    // In Safari's engine the text above can lose a line once its font is there, so the title counts, not the edge above it.
+    expect(title, 'px between the upper edge of the window and the title').toBeGreaterThanOrEqual(0)
     expect(top, 'px below the upper edge of the window').toBeLessThanOrEqual(24)
   }
   // Somebody reads on before the scripts are there.

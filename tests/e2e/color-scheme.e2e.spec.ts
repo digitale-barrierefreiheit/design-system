@@ -23,7 +23,7 @@
  * @module
  */
 import { expect, test, type Locator, type Page } from '@playwright/test'
-import AxeBuilder from '@axe-core/playwright'
+import { axeViolations } from './axe'
 import { luminance, painted, ratio } from './contrast'
 import { checkAppearance, checkContrastInManual } from './contrast-button'
 import { checkChoiceOnLeaving } from './leaving'
@@ -587,12 +587,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
     await workingSwitch(page)
     await segments(page).nth(1).hover()
     expect(await sign(page, 1)).toBeDefined()
-    const results = await new AxeBuilder({ page })
-      .include('.manual-header')
-      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'])
-      .withRules(['color-contrast-enhanced'])
-      .analyze()
-    expect(results.violations.map((violation) => violation.id)).toEqual([])
+    expect(await axeViolations(page, { part: '.manual-header' })).toEqual([])
   })
 }
 

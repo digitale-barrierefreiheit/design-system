@@ -196,6 +196,9 @@
   --dbf-container-carousel-row: 24rem;
   --dbf-container-shortcuts-symbol: 22rem;
   --dbf-container-accordion-icons: 18rem;
+  --dbf-container-steps-signs: 18.5rem;
+  --dbf-container-steps-signs-many: 30.5rem;
+  --dbf-container-steps-names: 38rem;
   --dbf-container-cards-two-on-paper: 30rem;
   --dbf-container-cards-two: 38rem;
   --dbf-container-band-ring: 48rem;
@@ -254,6 +257,8 @@
   --dbf-text-tracking-digits: 0.06em;
   --dbf-text-word-spacing-digits: 0.36em;
   --dbf-text-character-share-digits: 0.73;
+  --dbf-text-character-share-digit-spaced: 0.77;
+  --dbf-text-character-share-gap-spaced: 0.57;
   --dbf-text-measure-reading: 34em;
   --dbf-text-measure-easy: 24em;
   --dbf-text-measure-title: 14em;

@@ -1,0 +1,536 @@
+/*
+ * Step Indicator (docs/komponenten/step-indicator.md, D-124): how many steps of a form or another process are done, which
+ * one is open and how many follow.
+ *
+ * - `.step-indicator`: around all of its parts. In a form of several pages it stands above the title of each page.
+ * - `.step-indicator-words`: „Schritt 2 von 4“. These words say everything, also without the sign below them. Where the
+ *   steps have names, that of the open one follows in hidden words, because not every screen reader says which entry of a
+ *   list is the open one.
+ * - `.step-indicator-sign`: the sign, one empty `<span>` for each step. `aria-current="step"` marks the open one: what stands
+ *   before it is done, what stands behind it follows. It repeats the words and is hidden from screen readers
+ *   (`aria-hidden="true"`).
+ * - `.step-indicator-names`: the names of all steps, optional, an `<ol role="list">`. `aria-current="step"` marks the open one
+ *   here too, and what is done says so in hidden words. Where the line has room, each name stands at its own step; in a
+ *   narrower line they follow each other below the sign, with their numbers. None of them ever disappears (WCAG 1.4.10).
+ *
+ * Nobody can press it, so it has no look for a pointer or the focus.
+ *
+ * Three looks. The bar is the default: one part for each step, and the open one is higher, so that it also stands out
+ * without colors. `.step-indicator-with-circles` shows numbers in circles that a line joins,
+ * `.step-indicator-with-arrows` pieces that point at the next one and together have the outline of our buttons. Where
+ * these two have no room, or a process has more than eight steps, the bar stands in their place.
+ */
+@layer components {
+  /* As wide as the fields of a form, whose type is larger: each of its parts sets its own size. */
+  .step-indicator {
+    @apply grid grid-cols-1 gap-y-3 m-0 w-full max-w-reading text-text;
+    container-type: inline-size;
+    break-inside: avoid;
+    overflow-wrap: anywhere;
+
+    & > * {
+      @apply m-0 text-small;
+    }
+  }
+
+  .step-indicator-words {
+    @apply font-semibold;
+  }
+
+  /* Its parts carry what people have to tell apart, so they keep their colors on paper. */
+  .step-indicator-sign {
+    @apply grid gap-x-1 leading-heading;
+    grid-template-rows: calc(var(--spacing) * 5);
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    counter-reset: dbf-step;
+
+    & > * {
+      --dbf-step-frame: var(--dbf-color-role-selected);
+      --dbf-step-fill: var(--dbf-color-role-selected);
+      --dbf-step-text: var(--dbf-color-role-on-selected);
+      --dbf-step-line: var(--dbf-border-hairline);
+      @apply grid items-center;
+      counter-increment: dbf-step;
+      print-color-adjust: exact;
+
+      &::before {
+        @apply box-border h-3;
+        background-color: var(--dbf-step-fill);
+        border: var(--dbf-step-line) solid var(--dbf-step-frame);
+        content: '';
+      }
+
+      &:last-child::before {
+        @apply rounded-e-stripe;
+      }
+    }
+
+    & > [aria-current] {
+      --dbf-step-frame: var(--dbf-color-role-text);
+      --dbf-step-fill: var(--dbf-color-role-accent);
+      --dbf-step-text: var(--dbf-color-role-on-accent);
+      --dbf-step-line: var(--dbf-border-control);
+      @apply font-semibold;
+
+      &::before {
+        @apply h-5;
+      }
+    }
+
+    & > [aria-current] ~ * {
+      --dbf-step-frame: var(--dbf-color-role-border-control);
+      --dbf-step-fill: var(--dbf-color-role-background);
+      --dbf-step-text: var(--dbf-color-role-text);
+
+      @variant more-contrast {
+        --dbf-step-line: var(--dbf-border-control);
+      }
+    }
+
+    @variant forced {
+      & > * {
+        --dbf-step-frame: Highlight;
+        --dbf-step-fill: Highlight;
+        --dbf-step-text: HighlightText;
+        forced-color-adjust: none;
+      }
+
+      & > [aria-current] {
+        --dbf-step-frame: CanvasText;
+        --dbf-step-fill: CanvasText;
+        --dbf-step-text: Canvas;
+      }
+
+      & > [aria-current] ~ * {
+        --dbf-step-frame: CanvasText;
+        --dbf-step-fill: Canvas;
+        --dbf-step-text: CanvasText;
+      }
+    }
+  }
+
+  /*
+   * A row that wraps: so every name stays in view in a narrow line, as on a phone or when somebody enlarges the page, and
+   * with more steps than a line has room for. There each name needs its number, because it stands below another step.
+   */
+  .step-indicator-names {
+    @apply flex flex-wrap gap-x-4 gap-y-1 -mt-1.5 p-0 list-none leading-heading text-text-muted;
+    counter-reset: dbf-step;
+
+    /* Circles and pieces fill their row, parts of the bar only the middle of it. */
+    :is(.step-indicator-with-circles, .step-indicator-with-arrows) > & {
+      @apply -mt-1;
+    }
+
+    & > li {
+      @apply m-0;
+      counter-increment: dbf-step;
+
+      /* A box of its own, so that a name wider than the rest of its line stays whole below its number. */
+      &::before {
+        @apply inline-block;
+        margin-inline-end: 0.35em;
+        content: counter(dbf-step);
+        content: counter(dbf-step) / '';
+      }
+    }
+
+    & > [aria-current] {
+      @apply font-semibold text-text;
+    }
+  }
+
+  @variant @steps-signs {
+    .step-indicator-with-circles > .step-indicator-sign:not(:has(> :nth-child(6))) {
+      @apply steps-as-circles;
+    }
+
+    .step-indicator-with-arrows > .step-indicator-sign:not(:has(> :nth-child(6))) {
+      @apply steps-as-arrows;
+    }
+  }
+
+  @variant @steps-signs-many {
+    .step-indicator-with-circles > .step-indicator-sign:not(:has(> :nth-child(9))) {
+      @apply steps-as-circles;
+    }
+
+    .step-indicator-with-arrows > .step-indicator-sign:not(:has(> :nth-child(9))) {
+      @apply steps-as-arrows;
+    }
+  }
+
+  /* With names the circles share the whole line, as the other looks do, also where the names follow each other below them:
+     closer together, a name would stand below the circle of another step. */
+  .step-indicator-with-circles > .step-indicator-sign:has(+ .step-indicator-names) {
+    grid-auto-columns: minmax(0, 1fr);
+    justify-content: normal;
+
+    & > * {
+      inline-size: auto;
+    }
+  }
+
+  /* Each name at its own step. In an arrow it has less room. `:where()` adds no weight, or this rule would outweigh the one
+     for circles. */
+  @variant @steps-names {
+    .step-indicator:not(:where(.step-indicator-with-arrows)) > .step-indicator-names:not(:has(> :nth-child(6))) {
+      @apply step-names-below;
+    }
+
+    .step-indicator-with-circles > .step-indicator-names:not(:has(> :nth-child(6))) {
+      @apply step-names-below-circles;
+    }
+
+    /* So far apart that the line between them can keep clear of them */
+    .step-indicator-with-circles > .step-indicator-sign:has(+ .step-indicator-names):not(:has(> :nth-child(6))) {
+      --dbf-step-gap: calc(var(--spacing) * 1.5);
+    }
+
+    .step-indicator-with-arrows > .step-indicator-sign:has(+ .step-indicator-names):not(:has(> :nth-child(5))) {
+      @apply steps-as-arrows-behind-names;
+    }
+
+    .step-indicator-with-arrows > .step-indicator-names:not(:has(> :nth-child(5))) {
+      @apply step-names-in-arrows;
+    }
+  }
+
+  /* A tip is as deep as the round end of the last piece: half of the least height, so its angle is a right one. */
+  .step-indicator-with-arrows {
+    --dbf-step-tip: calc(var(--spacing) * 4.5);
+  }
+}
+
+/*
+ * Circles 4 rem apart, joined by a line, which each step draws as its background from its own circle to the next. Its box
+ * reaches 4 px under the next circle, and the line begins as far under its own one: where both only met, browsers would
+ * leave a gap at some widths and zooms. What is done shows our check mark in the place of its number.
+ */
+@utility steps-as-circles {
+  --dbf-step-size: calc(var(--spacing) * 10);
+  --dbf-step-under: var(--spacing);
+  --dbf-step-gap: calc(-1 * var(--dbf-step-under));
+  grid-template-rows: var(--dbf-step-size);
+  grid-auto-columns: auto;
+  justify-content: start;
+  column-gap: 0;
+
+  & > * {
+    --dbf-step-line: var(--dbf-border-control);
+    --dbf-step-to-next: var(--dbf-step-frame);
+    inline-size: calc(var(--spacing) * 16 + var(--dbf-step-under));
+    margin-inline-end: calc(-1 * var(--dbf-step-under));
+    background: linear-gradient(var(--dbf-step-to-next), var(--dbf-step-to-next)) no-repeat;
+    background-position: calc(
+        50% + var(--dbf-reading-direction, 1) * (var(--dbf-step-size) - var(--dbf-step-under)) / 2
+      )
+      50%;
+    background-size: calc(100% - var(--dbf-step-under) - var(--dbf-step-size) - 2 * var(--dbf-step-gap))
+      var(--dbf-border-control);
+
+    &:last-child {
+      inline-size: var(--dbf-step-size);
+      margin-inline-end: 0;
+      background: none;
+    }
+
+    &::before {
+      @apply grid place-items-center size-(--dbf-step-size) rounded-dot;
+      grid-area: 1 / 1;
+      color: var(--dbf-step-text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    &::after {
+      @apply check-mark;
+      grid-area: 1 / 1;
+      place-self: center start;
+      margin-inline-start: calc((var(--dbf-step-size) - var(--dbf-control-choice)) / 2);
+      border-color: var(--dbf-step-text);
+      content: '';
+    }
+  }
+
+  & > [aria-current] {
+    @apply step-open-with-more-contrast;
+  }
+
+  & > [aria-current],
+  & > [aria-current] ~ * {
+    --dbf-step-to-next: var(--dbf-color-role-border-control);
+
+    @variant forced {
+      --dbf-step-to-next: CanvasText;
+    }
+
+    &::before {
+      content: counter(dbf-step);
+      content: counter(dbf-step) / '';
+    }
+
+    &::after {
+      content: none;
+    }
+  }
+}
+
+/* With more contrast the frames of all steps are nearly equally dark, and yellow hardly differs from white: there the frame
+   of the open one is twice as strong. In the bar its height says enough. */
+@utility step-open-with-more-contrast {
+  @variant more-contrast {
+    --dbf-step-line: calc(2 * var(--dbf-border-control));
+  }
+}
+
+/*
+ * Pieces that point at the next one. The first begins straight and the last ends round, so all of them together have the
+ * outline of our buttons, though they are lower than one: nobody can press them. They touch and share one line; only behind
+ * what is done a seam stays open.
+ *
+ * Two boxes draw each piece, one in the color of its frame and above it one in that of its fill. Both are clipped to the
+ * same six corners, the upper one further inside by the width of a slanted line, which is 1.414 times as wide along the
+ * row as it is strong. The straight lines are a border, as in the bar, and the clip reaches past them: browsers put a
+ * border on whole pixels of the screen and a clip between them, where a thin line blurs. The fill ends inside that border:
+ * below it, a hairline of yellow would run through the corners of a dark frame, along the edge that clips both. What is
+ * done shows our check mark in the place of its number, as in a circle: in dark mode its light blue is hardly darker than
+ * the yellow beside it.
+ *
+ * Firefox puts each piece on whole pixels by itself, so two of them can lie over each other by most of a pixel. So only one
+ * piece draws a line that two share, and the other one reaches a pixel under it: the open piece draws its own and lies above
+ * the next one, and behind it every piece draws the line of its notch.
+ */
+@utility steps-as-arrows {
+  isolation: isolate;
+  grid-template-rows: auto;
+  column-gap: 0;
+
+  & > * {
+    --dbf-step-past: var(--dbf-border-hairline);
+    --dbf-step-slant: calc(var(--dbf-step-line) * 1.414);
+    --dbf-step-notch: var(--dbf-step-tip);
+    --dbf-step-notch-line: var(--dbf-step-slant);
+    --dbf-step-point: var(--dbf-step-tip);
+    --dbf-step-point-line: var(--dbf-step-slant);
+    --dbf-step-seam: calc(var(--spacing) * 1.414);
+    --dbf-step-in-start: 0px;
+    --dbf-step-in-end: var(--dbf-step-seam);
+    /* Numbers and marks stand in the middle of what people see between notch and tip. */
+    @apply relative isolate flex justify-center min-h-9 ps-1.5;
+    margin-inline: calc(var(--dbf-step-tip) / -2);
+    background-color: var(--dbf-step-frame);
+    color: var(--dbf-step-text);
+
+    &::before {
+      --dbf-step-in-start: var(--dbf-step-notch-line);
+      --dbf-step-in-end: calc(var(--dbf-step-seam) + var(--dbf-step-point-line));
+      @apply absolute inset-0 -z-1 h-auto border-x-0 bg-clip-padding;
+    }
+
+    &::after {
+      @apply check-mark flex-none;
+      content: '';
+    }
+  }
+
+  /* Each corner by its distance from the middle, so that it also holds where people read from right to left. */
+  & > *,
+  & > *::before {
+    --dbf-step-above: calc(-1 * var(--dbf-step-past));
+    --dbf-step-below: calc(100% + var(--dbf-step-past));
+    --dbf-step-start: calc(
+      50% + var(--dbf-reading-direction, 1) * (var(--dbf-step-in-start) - var(--dbf-step-past) - 50%)
+    );
+    --dbf-step-shoulder: calc(
+      50% + var(--dbf-reading-direction, 1) *
+        (50% - var(--dbf-step-in-end) - var(--dbf-step-point) - var(--dbf-step-past))
+    );
+    clip-path: polygon(
+      var(--dbf-step-start) var(--dbf-step-above),
+      var(--dbf-step-shoulder) var(--dbf-step-above),
+      calc(50% + var(--dbf-reading-direction, 1) * (50% - var(--dbf-step-in-end))) 50%,
+      var(--dbf-step-shoulder) var(--dbf-step-below),
+      var(--dbf-step-start) var(--dbf-step-below),
+      calc(50% + var(--dbf-reading-direction, 1) * (var(--dbf-step-in-start) + var(--dbf-step-notch) - 50%)) 50%
+    );
+  }
+
+  & > [aria-current],
+  & > [aria-current] ~ * {
+    --dbf-step-seam: 0px;
+    @apply ps-3;
+
+    &::after {
+      @apply size-auto border-0;
+      clip-path: none;
+      font-variant-numeric: tabular-nums;
+      content: counter(dbf-step);
+      content: counter(dbf-step) / '';
+    }
+  }
+
+  & > [aria-current] {
+    @apply z-1 step-open-with-more-contrast;
+  }
+
+  & > [aria-current] ~ * {
+    --dbf-step-seam: calc(-1 * var(--dbf-step-past));
+    --dbf-step-point-line: 0px;
+  }
+
+  & > [aria-current] + * {
+    --dbf-step-in-start: calc(-1 * var(--dbf-step-past));
+    --dbf-step-notch-line: calc(-1 * var(--dbf-step-past));
+  }
+
+  /* Nothing to clip at the straight start and at the round end: there the clip reaches past the box, too. */
+  & > :first-child {
+    --dbf-step-notch: 0px;
+    --dbf-step-notch-line: calc(-1 * var(--dbf-step-past));
+    --dbf-step-in-start: calc(-1 * var(--dbf-step-past));
+    @apply ms-0 ps-0 pe-2;
+
+    &::before {
+      border-inline-start-width: var(--dbf-step-line);
+    }
+  }
+
+  & > [aria-current]:first-child {
+    @apply pe-1;
+  }
+
+  & > :last-child {
+    --dbf-step-seam: calc(-2 * var(--dbf-step-past));
+    --dbf-step-point: 0px;
+    --dbf-step-point-line: 0px;
+    @apply me-0 ps-3.5 rounded-e-stripe;
+
+    &::before {
+      border-inline-end-width: var(--dbf-step-line);
+    }
+  }
+}
+
+@utility steps-as-arrows-behind-names {
+  grid-area: 2 / 1;
+
+  & > *::after {
+    content: none;
+  }
+}
+
+/* The names take the columns of the sign. */
+@utility step-names-below {
+  @apply grid gap-x-1;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+
+  & > li {
+    @apply pe-0.5;
+
+    &::before {
+      content: none;
+    }
+  }
+}
+
+@utility step-names-below-circles {
+  @apply gap-x-0;
+
+  & > li {
+    padding-inline-end: calc(var(--spacing) * 1.25);
+  }
+}
+
+/*
+ * A name takes the place of the number in the middle of its piece, also on two lines. What is done keeps its check mark,
+ * in the line of the first word, so that both lines of a name keep one middle. Its drawing fills the middle half of its
+ * box: the box gives back what is empty around it, or its line would be higher than the others. There a seam takes some of
+ * the end, so the name begins earlier and ends further from its box.
+ *
+ * With more contrast the frame of the open piece reaches 2 px further inward. Its name keeps as much more room at both
+ * sides, and every name above and below, so that the row is equally high on all pages of a form.
+ *
+ * A name also carries the color of its piece, cut to what lies inside the frame. Nobody sees that, but programs that
+ * measure contrasts need it: they see no pseudo-element and would compare the words with the frame or with the page.
+ */
+@utility step-names-in-arrows {
+  @apply relative grid gap-0 mt-0;
+  grid-area: 2 / 1;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+
+  & > li {
+    --dbf-step-fill: var(--dbf-color-role-selected);
+    @apply block content-center py-1.25 more-contrast:py-1.75 text-center text-on-selected;
+    background: var(--dbf-step-fill) content-box;
+    border-start-end-radius: calc(var(--dbf-step-tip) + var(--spacing) * 3) 50%;
+    border-end-end-radius: calc(var(--dbf-step-tip) + var(--spacing) * 3) 50%;
+    margin-inline: calc(var(--dbf-step-tip) / -2);
+    padding-inline: calc(var(--dbf-step-tip) + var(--spacing)) calc(var(--dbf-step-tip) - var(--spacing) * 0.3);
+    print-color-adjust: exact;
+
+    &::before {
+      @apply check-mark inline-block align-middle -mt-1.5 -mb-1 -ms-1.5 me-0.5;
+      content: '';
+    }
+
+    &:first-child {
+      @apply ms-0 ps-2;
+    }
+
+    &:last-child {
+      @apply me-0;
+    }
+  }
+
+  & > [aria-current],
+  & > [aria-current] ~ li {
+    padding-inline: calc(var(--dbf-step-tip) + var(--spacing) * 2 + var(--dbf-step-room, 0px))
+      calc(var(--dbf-step-tip) - var(--spacing) + var(--dbf-step-room, 0px));
+
+    &::before {
+      content: none;
+    }
+
+    &:first-child {
+      padding-inline-start: calc(var(--spacing) * 3 + var(--dbf-step-room, 0px));
+    }
+
+    &:last-child {
+      padding-inline-end: calc(var(--spacing) * 3 + var(--dbf-step-room, 0px));
+    }
+  }
+
+  & > [aria-current] {
+    --dbf-step-fill: var(--dbf-color-role-accent);
+    @apply text-on-accent;
+
+    @variant more-contrast {
+      --dbf-step-room: calc(var(--spacing) * 0.5);
+    }
+  }
+
+  & > [aria-current] ~ li {
+    --dbf-step-fill: var(--dbf-color-role-background);
+    @apply text-text-muted;
+  }
+
+  /* `Highlight` can be translucent, as in Firefox: laid over the piece once more, it would show. */
+  @variant forced {
+    & > li {
+      forced-color-adjust: none;
+      background: none;
+      color: HighlightText;
+    }
+
+    & > [aria-current] {
+      color: Canvas;
+    }
+
+    & > [aria-current] ~ li {
+      color: CanvasText;
+    }
+  }
+}

@@ -24,7 +24,7 @@ Status: Entwurf. Regeln und Schnittstellen können sich noch ändern.
 - Auch eine [Landingpage](/layouts/landingpage) hat keine Breadcrumbs. Sonst wäre ihr Aufruf in manchen Fenstern erst zu sehen, wenn man scrollt.
 - Hat die Website nur eine oder zwei Ebenen, genügt die [Navigation](/komponenten/navigation).
 - Breadcrumbs ersetzen die Navigation nicht. Sie führen nur nach oben, nicht zu den Seiten daneben.
-- Für Seiten, die man der Reihe nach ausfüllt, etwa ein [Formular in Schritten](/layouts/formular-in-schritten), sind Breadcrumbs nicht gedacht.
+- Für Seiten, die man der Reihe nach ausfüllt, etwa ein [Formular in Schritten](/layouts/formular-in-schritten), sind Breadcrumbs nicht gedacht. Wie weit man dort ist, kann ein [Step Indicator](/komponenten/step-indicator) zeigen.
 - In Apps für Android und iOS gibt es keine Breadcrumbs. Dort führt der Button „Zurück“ eine Ebene höher.
 
 ## Anatomie

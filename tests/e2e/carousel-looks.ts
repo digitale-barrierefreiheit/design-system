@@ -349,7 +349,8 @@ export async function checkCardsWhole(page: Page): Promise<void> {
 /**
  * The dot of the picture in view is a filled circle in every mode and at every text size: without a hole in its middle,
  * which a border of a fixed width leaves in a large one, and without the square corners that Firefox draws where a border
- * ends. The dot beside it is empty.
+ * ends. The dot beside it is empty. On a page that somebody has made smaller, and in a small picture of one, the border
+ * still reaches beyond the dot, or its lower edge would be flat.
  */
 export async function checkDots(page: Page): Promise<void> {
   const usual = { colorScheme: 'light', contrast: 'no-preference', forcedColors: 'none' } as const
@@ -388,6 +389,20 @@ export async function checkDots(page: Page): Promise<void> {
         empty,
       ])
     }
+  }
+  await page.emulateMedia(usual)
+  await openCarousel(page, withSlides(5))
+  await untilAt(page.locator('.carousel'), 1, 5)
+  for (const zoom of [0.33, 0.42, 0.5, 0.67, 0.84, 1, 1.25]) {
+    const [border, height] = await page
+      .locator('.carousel-dots > [data-in-view]')
+      .evaluate((dot, zoom) => {
+        document.documentElement.style.zoom = String(zoom)
+        const filling = getComputedStyle(dot, '::before')
+        return [filling.borderTopWidth, getComputedStyle(dot).height].map(parseFloat)
+      }, zoom)
+    // It begins 1 px above the dot.
+    expect(border - 1, `px that are filled at ${zoom * 100} %`).toBeGreaterThan(height - 0.05)
   }
 }
 

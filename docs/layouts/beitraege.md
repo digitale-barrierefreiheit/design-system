@@ -46,7 +46,7 @@ Dagegen spricht: Die Titel stehen nicht untereinander, deshalb überfliegt man s
 
 Oben stehen Titel und Zusammenfassung, darunter der Text und daneben die Angaben dazu. Auch diese Seite kannst du ansehen: [Muster eines Beitrags](/muster/beitraege/overlay-tools).
 
-<figure class="example"><div class="example-stage"><div class="window-pair"><picture><source srcset="/layouts/post_dark.webp" media="screen and (prefers-color-scheme: dark)"><img class="window-picture" src="/layouts/post_light.webp" alt="Titel, Zusammenfassung und Bild eines Beitrags, daneben Thema, Datum und Name" width="1040" height="650" loading="lazy"></picture><picture><source srcset="/layouts/post-phone_dark.webp" media="screen and (prefers-color-scheme: dark)"><img class="window-picture" src="/layouts/post-phone_light.webp" alt="Titel, Zusammenfassung, Thema, Datum und Name, darunter beginnt das Bild" width="392" height="848" loading="lazy"></picture></div></div><figcaption class="example-caption">Der Anfang eines Beitrags. Auf dem Smartphone stehen die Angaben ohne ihre Namen über dem Bild.</figcaption></figure>
+<figure class="example"><div class="example-stage"><div class="window-pair"><picture><source srcset="/layouts/post_dark.webp" media="screen and (prefers-color-scheme: dark)"><img class="window-picture" src="/layouts/post_light.webp" alt="Titel, Zusammenfassung und Bild eines Beitrags, daneben Thema, Datum und Name" width="1040" height="650" loading="lazy"></picture><picture><source srcset="/layouts/post-phone_dark.webp" media="screen and (prefers-color-scheme: dark)"><img class="window-picture" src="/layouts/post-phone_light.webp" alt="Titel, Zusammenfassung, Thema, Datum und Name, darunter beginnt das Bild" width="392" height="848" loading="lazy"></picture></div></div><figcaption class="example-caption">Der Anfang eines Beitrags. Auf dem Smartphone stehen die Angaben über dem Bild, jede hinter ihrem Namen.</figcaption></figure>
 
 ### Aufbau
 
@@ -80,7 +80,7 @@ Ab etwa fünf Abschnitten bekommt der Beitrag eine Liste „Auf dieser Seite“ 
 
 ## Schmale Fenster und Papier {#schmale-fenster}
 
-In Fenstern unter 48&#8239;rem Breite und auf Papier stehen die Angaben hintereinander über dem Bild. Ihre Namen wie „Thema“ und „Veröffentlicht“ sind dort nicht zu sehen, Screenreader lesen sie weiter vor. Jede Angabe muss deshalb auch ohne ihren Namen klar sein.
+In Fenstern unter 48&#8239;rem Breite und auf Papier stehen die Angaben über dem Bild, jede hinter ihrem Namen: „Thema: Technik“. So versteht man jede Angabe auch, wenn man die Seite stark vergrößert. Wo sie Platz haben, stehen mehrere Angaben in einer Zeile. Den Doppelpunkt setzt das CSS.
 
 Auf Papier bleiben die Bilder, Flächen entfallen.
 
@@ -271,7 +271,7 @@ Diese Klassen gibt es nur für Beiträge. Sie liegen im Paket `@digitale-barrier
 | Klasse | Wirkung |
 | --- | --- |
 | `.post-content` | Alles unter dem Titel: Text und Angaben |
-| `.post-facts` | Zusätzlich zu `.description-list`: Die Angaben stehen neben dem Text, in schmalen Fenstern hintereinander darüber. |
+| `.post-facts` | Zusätzlich zu `.description-list`: Die Angaben stehen neben dem Text, in schmalen Fenstern darüber, jede hinter ihrem Namen. |
 | `.post-text` | Bild und Text. Das Bild ist etwas breiter als der Text. |
 
 Unter „Rahmen einer Website“ stehen die [Klassen für alle Seiten](/layouts/website#klassen), etwa `.page-head` und `.page-list`.

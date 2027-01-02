@@ -156,7 +156,7 @@ Wir verwenden die drei Punkte – immer mit Respekt vor den Menschen, für die d
 
 Passende Einsätze:
 
-- als Schrittanzeige neben den Worten, wenn ein Ablauf genau drei Schritte hat (siehe [Schritte](/komponenten/progress#schritte))
+- als Schrittanzeige neben den Worten, wenn ein Ablauf genau drei Schritte hat (siehe [Step Indicator nur in Worten](/komponenten/step-indicator#nur-in-worten))
 - als Abschluss eines Videos, wenn sich die drei Punkte zur Armbinde im Logo fügen
 - als ruhiges Zeichen am Rand von Titelseiten, Plakaten und Folien, die sich mit Sehen und Blindheit befassen
 
